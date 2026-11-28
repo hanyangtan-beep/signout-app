@@ -40,11 +40,18 @@ function makePart(templateId, label, overrides = {}) {
   return { ...base, label, templateId, values: { ...base.values, ...overrides } };
 }
 
-test('extractLungStation parses numeric and named IASLC stations', () => {
+test('extractLungStation parses numeric, named, and institutional IASLC stations', () => {
   assert.equal(extractLungStation('Station 4R lymph node'), '4R');
   assert.equal(extractLungStation('7 (subcarinal)'), '7');
   assert.equal(extractLungStation('Right station 11'), '11R');
   assert.equal(extractLungStation('Subcarinal lymph node'), 'subcarinal');
+  assert.equal(extractLungStation('AP window lymph node'), '5');
+  assert.equal(extractLungStation('A-P window'), '5');
+  assert.equal(extractLungStation('Right parabronchial'), '10R');
+  assert.equal(extractLungStation('Left parabronchial lymph node'), '10L');
+  assert.equal(extractLungStation('Paraesophageal'), '8');
+  assert.equal(extractLungStation('Subcarina'), '7');
+  assert.equal(extractLungStation('Pre-vascular'), '3');
   assert.equal(extractLungStation('Lymph node, unspecified'), '');
 });
 

@@ -39,6 +39,13 @@ const isCancerSynoptic = (schema, gen) => {
 // Extract an IASLC lung station code or named station from a lymph node part's site string.
 const LUNG_NUM_RE = /(?:station\s*)?(?:level\s*)?\b(1[0-4]|[1-9])\s*([RL])?\b/i;
 const LUNG_NAMED_RE = /\b(supraclavicular|scalene|subcarinal|hilar|interlobar|lobar|segmental|subsegmental|intrapulmonary|paratracheal|prevascular|retrotracheal|para-?aortic|aorto-?pulmonary|subaortic|paraoesophageal|pulmonary ligament)\b(?:\s+([RL]|right|left)\b)?/i;
+const LUNG_ALIAS_RULES = [
+  [/\ba-?p\s*window\b/i, '5'],
+  [/\bparabronchial\b/i, '10'],
+  [/\bparaesophageal\b/i, '8'],
+  [/\bsubcarina\b/i, '7'],
+  [/\bpre-vascular\b/i, '3']
+];
 
 export function extractLungStation(site) {
   const s = String(site || '').trim();
@@ -58,6 +65,12 @@ export function extractLungStation(site) {
     const rawSd = (mNamed[2] || '').toLowerCase();
     const sd = rawSd === 'r' || rawSd === 'right' ? 'R' : rawSd === 'l' || rawSd === 'left' ? 'L' : '';
     return sd ? `${name} ${sd}` : name;
+  }
+  for (const [re, num] of LUNG_ALIAS_RULES) {
+    if (re.test(s)) {
+      const sd = /\bright\b/i.test(s) ? 'R' : /\bleft\b/i.test(s) ? 'L' : '';
+      return num === '10' && sd ? `10${sd}` : num;
+    }
   }
   return '';
 }
