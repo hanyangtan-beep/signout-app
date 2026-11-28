@@ -40,7 +40,8 @@
     "procedure": [
       "appendicectomy",
       "appendectomy",
-      "resection"
+      "resection",
+      "excision"
     ],
     "clinical": [
       "appendicitis"

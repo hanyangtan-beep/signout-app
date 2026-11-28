@@ -17,6 +17,7 @@ import endometrialGen from '../generators/endometrial_carcinoma.js';
 import ovaryGen from '../generators/ovary_ft_peritoneum.js';
 import appendixGen from '../generators/appendix_carcinoma.js';
 import gastricGen from '../generators/gastric_carcinoma.js';
+import oralGen from '../generators/oral_carcinoma.js';
 
 const loadSchema = (name) => JSON.parse(readFileSync(resolve(`schemas/${name}.json`), 'utf8'));
 
@@ -30,7 +31,8 @@ const templates = {
   endometrial_carcinoma: { schema: loadSchema('endometrial_carcinoma'), generator: endometrialGen },
   ovary_ft_peritoneum: { schema: loadSchema('ovary_ft_peritoneum'), generator: ovaryGen },
   appendix_carcinoma: { schema: loadSchema('appendix_carcinoma'), generator: appendixGen },
-  gastric_carcinoma: { schema: loadSchema('gastric_carcinoma'), generator: gastricGen }
+  gastric_carcinoma: { schema: loadSchema('gastric_carcinoma'), generator: gastricGen },
+  oral_carcinoma: { schema: loadSchema('oral_carcinoma'), generator: oralGen }
 };
 
 function makePart(templateId, label, overrides = {}) {
@@ -319,4 +321,34 @@ test('breast_carcinoma + separate anterior cavity shave appends bracketed (B) li
   const out2 = generateCase(templates, cs);
   assert.equal(out2.reconciliation.items.find((i) => i.kind === 'margin').status, 'synced');
   assert.match(out2.comment, /\(B\) Anterior cavity shave \(clear\)/);
+});
+
+test('oral_carcinoma + bilateral neck dissection lymph_node parts reconciles levels, laterality, ENE, and pN3b', () => {
+  const cs = {
+    templateId: 'oral_carcinoma',
+    options: { printPTNM: true },
+    meta: {},
+    parts: [
+      makePart('oral_carcinoma', 'A', { laterality: 'Right', nodesExamined: '0', nodesInvolved: '0' }),
+      makePart('lymph_node', 'B', { specimenName: 'Right neck level II', procedure: 'Dissection', nodesTotal: '8', result: 'Metastatic carcinoma', positiveNodes: '2', largestDeposit: '24', extranodal: 'Present', eneExtent: 'More than 2 mm' }),
+      makePart('lymph_node', 'C', { specimenName: 'Left neck level II', procedure: 'Dissection', nodesTotal: '6', result: 'Metastatic carcinoma', positiveNodes: '1', largestDeposit: '12' })
+    ]
+  };
+
+  const out1 = generateCase(templates, cs);
+  const item = out1.reconciliation.items.find((i) => i.kind === 'nodes');
+  assert.ok(item);
+  assert.equal(item.status, 'needs-sync');
+  assert.equal(item.totals.pNPreview, 'pN3b');
+  assert.equal(item.patch.fields.nodesExamined, '14');
+  assert.equal(item.patch.fields.nodesInvolved, '3');
+  assert.equal(item.patch.fields.nodeLaterality, 'Bilateral');
+  assert.equal(item.patch.fields.ene, 'Present, major (more than 2 mm from the capsule)');
+  assert.equal(item.patch.fields.largestDepositMm, '24');
+  assert.match(item.patch.fields.nodeLevels, /\(B\) Right neck level II: 2\/8; \(C\) Left neck level II: 1\/6/);
+
+  Object.assign(cs.parts[0].values, item.patch.fields);
+  const out2 = generateCase(templates, cs);
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
+  assert.match(out2.comment, /\(B\) Right neck level II \(2\/8\), \(C\) Left neck level II \(1\/6\)/);
 });

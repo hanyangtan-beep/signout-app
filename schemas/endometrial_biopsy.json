@@ -1,1079 +1,1082 @@
 {
- "id": "endometrial_biopsy",
- "version": "2026.10",
- "name": "Endometrial biopsy",
- "shortName": "Endometrium · biopsy",
- "label": "Endometrium",
- "organ": "ENDOMETRIUM",
- "system": "Gynae",
- "kind": "biopsy",
- "rank": 9,
- "aliases": [
-  "pipelle",
-  "endometrial aspirate",
-  "curettings",
-  "D&C",
-  "hyperplasia",
-  "EIN",
-  "PMB",
-  "products of gestation",
-  "POG",
-  "tissue mass",
-  "ERPC",
-  "miscarriage",
-  "hydatidiform mole"
- ],
- "match": {
-  "site": [
-   "endometrium",
-   "endometrial",
-   "pipelle",
-   "uterine cavity",
-   "tissue mass",
-   "products of gestation",
-   "products of conception",
-   "product of gestation",
-   "product of conception",
-   "gestational product",
-   "retained product",
-   "ERPC",
-   "ERPOC",
-   "evacuation",
-   "evacuate",
-   "miscarriage"
+  "id": "endometrial_biopsy",
+  "version": "2026.10",
+  "name": "Endometrial biopsy",
+  "shortName": "Endometrium · biopsy",
+  "label": "Endometrium",
+  "organ": "ENDOMETRIUM",
+  "system": "Gynae",
+  "kind": "biopsy",
+  "rank": 9,
+  "aliases": [
+    "pipelle",
+    "endometrial aspirate",
+    "curettings",
+    "D&C",
+    "hyperplasia",
+    "EIN",
+    "PMB",
+    "products of gestation",
+    "POG",
+    "tissue mass",
+    "ERPC",
+    "miscarriage",
+    "hydatidiform mole"
   ],
-  "procedure": [
-   "biopsy",
-   "curettings",
-   "pipelle",
-   "D&C",
-   "curettage",
-   "hysteroscopic",
-   "polypectomy",
-   "evacuation",
-   "evacuate",
-   "suction",
-   "per vagina",
-   "per vaginam",
-   "ERPC",
-   "ERPOC"
-  ],
-  "clinical": [
-   "PMB",
-   "postmenopausal bleeding",
-   "menorrhagia",
-   "AUB",
-   "thickened endometrium",
-   "hyperplasia",
-   "miscarriage",
-   "missed abortion",
-   "retained product"
-  ],
-  "bare": true,
-  "exclude": [
-   "haematoma",
-   "hematoma",
-   "subdural",
-   "extradural",
-   "abscess",
-   "soft tissue",
-   "breast",
-   "placenta"
-  ],
-  "fill": [
-   {
-    "field": "specimenType",
-    "from": "map",
-    "map": [
-     [
-      "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(suction|vacuum|\\bMVA\\b)",
-      "Uterus, suction evacuation"
-     ],
-     [
-      "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(evacuat|\\bE?RPO?C\\b|retained products)",
-      "Uterus, evacuation of retained products of gestation"
-     ],
-     [
-      "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(vagin|passed|\\bPV\\b)",
-      "Tissue mass, per vaginam"
-     ],
-     [
-      "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(tissue mass|products of (gestation|conception)|miscarriage)",
-      "Tissue mass"
-     ],
-     [
-      "polypectom|hysteroscop[\\s\\S]*\\bpolyp|\\bpolyp[\\s\\S]*hysteroscop",
-      "Endometrial polypectomy"
-     ],
-     [
-      "hysteroscop",
-      "Hysteroscopic biopsy"
-     ],
-     [
-      "aspirat|pipelle|vabra|\\bEA\\b",
-      "Endometrial aspirate"
-     ],
-     [
-      "curett|\\bD\\s*&\\s*C\\b",
-      "Endometrial curettings"
-     ],
-     [
-      "biops",
-      "Endometrial biopsy"
-     ],
-     [
-      "\\bpolyp",
-      "Endometrial polypectomy"
-     ]
+  "match": {
+    "site": [
+      "endometrium",
+      "endometrial",
+      "pipelle",
+      "uterine cavity",
+      "tissue mass",
+      "products of gestation",
+      "products of conception",
+      "product of gestation",
+      "product of conception",
+      "gestational product",
+      "retained product",
+      "ERPC",
+      "ERPOC",
+      "evacuation",
+      "evacuate",
+      "miscarriage",
+      "uterine curettage",
+      "uterine curettings"
+    ],
+    "procedure": [
+      "biopsy",
+      "curettings",
+      "pipelle",
+      "D&C",
+      "curettage",
+      "hysteroscopic",
+      "polypectomy",
+      "evacuation",
+      "evacuate",
+      "suction",
+      "per vagina",
+      "per vaginam",
+      "ERPC",
+      "ERPOC",
+      "curetting"
+    ],
+    "clinical": [
+      "PMB",
+      "postmenopausal bleeding",
+      "menorrhagia",
+      "AUB",
+      "thickened endometrium",
+      "hyperplasia",
+      "miscarriage",
+      "missed abortion",
+      "retained product"
+    ],
+    "bare": true,
+    "exclude": [
+      "haematoma",
+      "hematoma",
+      "subdural",
+      "extradural",
+      "abscess",
+      "soft tissue",
+      "breast",
+      "placenta"
+    ],
+    "fill": [
+      {
+        "field": "specimenType",
+        "from": "map",
+        "map": [
+          [
+            "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(suction|vacuum|\\bMVA\\b)",
+            "Uterus, suction evacuation"
+          ],
+          [
+            "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(evacuat|\\bE?RPO?C\\b|retained products)",
+            "Uterus, evacuation of retained products of gestation"
+          ],
+          [
+            "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(vagin|passed|\\bPV\\b)",
+            "Tissue mass, per vaginam"
+          ],
+          [
+            "^(?![\\s\\S]*(endometri|pipelle|curett|polypectomy|hysteroscop|d&c|uterine cavity))[\\s\\S]*(tissue mass|products of (gestation|conception)|miscarriage)",
+            "Tissue mass"
+          ],
+          [
+            "polypectom|hysteroscop[\\s\\S]*\\bpolyp|\\bpolyp[\\s\\S]*hysteroscop",
+            "Endometrial polypectomy"
+          ],
+          [
+            "hysteroscop",
+            "Hysteroscopic biopsy"
+          ],
+          [
+            "aspirat|pipelle|vabra|\\bEA\\b",
+            "Endometrial aspirate"
+          ],
+          [
+            "curett|\\bD\\s*&\\s*C\\b",
+            "Endometrial curettings"
+          ],
+          [
+            "biops",
+            "Endometrial biopsy"
+          ],
+          [
+            "\\bpolyp",
+            "Endometrial polypectomy"
+          ]
+        ]
+      },
+      {
+        "field": "phase",
+        "from": "map",
+        "map": [
+          [
+            "tissue mass|products of (gestation|conception)|retained products|evacuat|\\bE?RPO?C\\b|miscarriage|decidua",
+            "Gestational (decidua and hypersecretory glands)"
+          ]
+        ]
+      }
     ]
-   },
-   {
-    "field": "phase",
-    "from": "map",
-    "map": [
-     [
-      "tissue mass|products of (gestation|conception)|retained products|evacuat|\\bE?RPO?C\\b|miscarriage|decidua",
-      "Gestational (decidua and hypersecretory glands)"
-     ]
-    ]
-   }
-  ]
- },
- "specimenNoun": "aspirate",
- "maxParts": 4,
- "defaultParts": 1,
- "generator": "endometrial",
- "style": {
-  "british": true
- },
- "caseFields": [
-  {
-   "id": "clinical",
-   "label": "Clinical indication",
-   "placeholder": "PMB; on tamoxifen",
-   "help": "Optional; used only in the hyperplasia / carcinoma comment snippets."
-  }
- ],
- "options": [
-  {
-   "$use": "includeHeader"
   },
-  {
-   "id": "mmrLine",
-   "label": "Add the MMR / p53 interpretive line after the diagnosis when these stains are recorded",
-   "type": "checkbox",
-   "default": true
-  }
- ],
- "partDefaults": [
-  {
-   "specimenType": "Endometrial aspirate"
+  "specimenNoun": "aspirate",
+  "maxParts": 4,
+  "defaultParts": 1,
+  "generator": "endometrial",
+  "style": {
+    "british": true
   },
-  {
-   "specimenType": "Endometrial polypectomy"
-  }
- ],
- "fields": [
-  {
-   "id": "specimenType",
-   "label": "Specimen",
-   "type": "select",
-   "options": [
-    "Endometrial aspirate",
-    "Endometrial curettings",
-    "Endometrial biopsy",
-    "Hysteroscopic biopsy",
-    "Endometrial polypectomy",
-    "Tissue mass",
-    "Tissue mass, per vaginam",
-    "Uterus, suction evacuation",
-    "Uterus, evacuation of retained products of gestation"
-   ],
-   "default": "Endometrial aspirate",
-   "help": "Aspirate covers Pipelle and the other suction samplers."
-  },
-  {
-   "id": "villi",
-   "label": "Chorionic villi",
-   "type": "select",
-   "options": [
-    "Present",
-    "Absent",
-    "Absent; implantation-site trophoblast present"
-   ],
-   "default": "",
-   "showIf": {
-    "field": "specimenType",
-    "is": [
-     "Tissue mass",
-     "Tissue mass, per vaginam",
-     "Uterus, suction evacuation",
-     "Uterus, evacuation of retained products of gestation"
-    ]
-   }
-  },
-  {
-   "id": "villousAppearance",
-   "label": "Villi: appearance",
-   "type": "select",
-   "options": [
-    "Unremarkable",
-    "Hydropic change",
-    "Sclerotic"
-   ],
-   "default": "Unremarkable",
-   "showIf": {
-    "all": [
-     {
-      "field": "specimenType",
-      "is": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     },
-     {
-      "field": "villi",
-      "is": "Present"
-     }
-    ]
-   }
-  },
-  {
-   "id": "villitis",
-   "label": "Villi: villitis",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Present"
-   ],
-   "default": "Absent",
-   "showIf": {
-    "all": [
-     {
-      "field": "specimenType",
-      "is": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     },
-     {
-      "field": "villi",
-      "is": "Present"
-     }
-    ]
-   }
-  },
-  {
-   "id": "gtd",
-   "label": "Gestational trophoblastic disease",
-   "type": "select",
-   "options": [
-    "No evidence",
-    "Partial hydatidiform mole",
-    "Complete hydatidiform mole"
-   ],
-   "default": "No evidence",
-   "showIf": {
-    "all": [
-     {
-      "field": "specimenType",
-      "is": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     },
-     {
-      "field": "villi",
-      "is": "Present"
-     }
-    ]
-   }
-  },
-  {
-   "id": "decidua",
-   "label": "Decidua",
-   "type": "select",
-   "options": [
-    "Present",
-    "Absent"
-   ],
-   "default": "Present",
-   "showIf": {
-    "field": "specimenType",
-    "is": [
-     "Tissue mass",
-     "Tissue mass, per vaginam",
-     "Uterus, suction evacuation",
-     "Uterus, evacuation of retained products of gestation"
-    ]
-   }
-  },
-  {
-   "id": "hypersecretory",
-   "label": "Hypersecretory endometrium",
-   "type": "select",
-   "options": [
-    "Present",
-    "Absent"
-   ],
-   "default": "Present",
-   "showIf": {
-    "field": "specimenType",
-    "is": [
-     "Tissue mass",
-     "Tissue mass, per vaginam",
-     "Uterus, suction evacuation",
-     "Uterus, evacuation of retained products of gestation"
-    ]
-   }
-  },
-  {
-   "id": "foetalParts",
-   "label": "Foetal parts",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Present"
-   ],
-   "default": "Absent",
-   "showIf": {
-    "field": "specimenType",
-    "is": [
-     "Tissue mass",
-     "Tissue mass, per vaginam",
-     "Uterus, suction evacuation",
-     "Uterus, evacuation of retained products of gestation"
-    ]
-   }
-  },
-  {
-   "id": "amount",
-   "label": "Amount of endometrium",
-   "type": "select",
-   "options": [
-    "Moderate",
-    "Abundant",
-    "Scanty (limited assessment)",
-    "Scanty (inadequate for assessment)",
-    "No endometrium (mucus, blood and cervical tissue only)"
-   ],
-   "default": "Moderate",
-   "showIf": {
-    "field": "specimenType",
-    "not": [
-     "Tissue mass",
-     "Tissue mass, per vaginam",
-     "Uterus, suction evacuation",
-     "Uterus, evacuation of retained products of gestation"
-    ]
-   }
-  },
-  {
-   "id": "phase",
-   "label": "Background endometrium",
-   "type": "select",
-   "options": [
-    "Proliferative",
-    "Weakly proliferative",
-    "Disordered proliferative",
-    "Secretory",
-    "Interval",
-    "Early secretory",
-    "Mid-secretory",
-    "Late secretory",
-    "Menstrual / disintegrating",
-    "Inactive (atrophic)",
-    "Progestogen effect",
-    "Gestational (decidua and hypersecretory glands)",
-    "Not assessable (replaced by lesion)"
-   ],
-   "default": "Proliferative",
-   "showIf": {
-    "all": [
-     {
-      "field": "amount",
-      "not": [
-       "Scanty (inadequate for assessment)",
-       "No endometrium (mucus, blood and cervical tissue only)"
-      ]
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "polyp",
-   "label": "Endometrial polyp",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Present",
-    "Fragments suggestive of polyp"
-   ],
-   "default": "Absent",
-   "showIf": {
-    "all": [
-     {
-      "field": "amount",
-      "not": [
-       "No endometrium (mucus, blood and cervical tissue only)"
-      ]
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "metaplasia",
-   "label": "Metaplasia / other change",
-   "type": "select",
-   "options": [
-    "None",
-    "Tubal (ciliated) metaplasia",
-    "Squamous metaplasia / morules",
-    "Mucinous metaplasia",
-    "Eosinophilic and papillary syncytial change",
-    "Stromal breakdown"
-   ],
-   "default": "None",
-   "showIf": {
-    "all": [
-     {
-      "field": "amount",
-      "not": [
-       "No endometrium (mucus, blood and cervical tissue only)"
-      ]
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "endometritis",
-   "label": "Endometritis",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Chronic endometritis (plasma cells)",
-    "Acute endometritis"
-   ],
-   "default": "Absent",
-   "showIf": {
-    "all": [
-     {
-      "field": "amount",
-      "not": [
-       "No endometrium (mucus, blood and cervical tissue only)"
-      ]
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "cd138",
-   "label": "CD138",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Confirms plasma cells",
-    "Negative"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "all": [
-     {
-      "field": "endometritis",
-      "is": "Chronic endometritis (plasma cells)"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "hyperplasia",
-   "label": "Hyperplasia",
-   "type": "select",
-   "options": [
-    "None",
-    "Hyperplasia without atypia",
-    "Atypical hyperplasia / EIN"
-   ],
-   "default": "None",
-   "showIf": {
-    "all": [
-     {
-      "field": "amount",
-      "not": [
-       "Scanty (inadequate for assessment)",
-       "No endometrium (mucus, blood and cervical tissue only)"
-      ]
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "hyperplasiaExtent",
-   "label": "Extent",
-   "type": "select",
-   "options": [
-    "Focal",
-    "Diffuse"
-   ],
-   "default": "Focal",
-   "showIf": {
-    "all": [
-     {
-      "field": "hyperplasia",
-      "not": "None"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "carcinoma",
-   "label": "Carcinoma",
-   "type": "select",
-   "options": [
-    "None",
-    "Endometrioid carcinoma",
-    "Serous carcinoma",
-    "Serous endometrial intraepithelial carcinoma (SEIC)",
-    "Clear cell carcinoma",
-    "Carcinosarcoma",
-    "Undifferentiated / dedifferentiated carcinoma",
-    "Other malignancy (specify in notes)"
-   ],
-   "default": "None",
-   "showIf": {
-    "all": [
-     {
-      "field": "amount",
-      "not": [
-       "Scanty (inadequate for assessment)",
-       "No endometrium (mucus, blood and cervical tissue only)"
-      ]
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "figoGrade",
-   "label": "FIGO grade",
-   "type": "select",
-   "options": [
-    "1",
-    "2",
-    "3"
-   ],
-   "default": "1",
-   "showIf": {
-    "all": [
-     {
-      "field": "carcinoma",
-      "is": "Endometrioid carcinoma"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "mi",
-   "label": "Myometrial invasion on biopsy",
-   "type": "select",
-   "options": [
-    "Not assessable on biopsy",
-    "Not identified in the fragments",
-    "Present in fragments of myometrium"
-   ],
-   "default": "Not assessable on biopsy",
-   "showIf": {
-    "all": [
-     {
-      "field": "carcinoma",
-      "not": "None"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "p53",
-   "label": "p53",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Wild type",
-    "Aberrant (overexpression)",
-    "Aberrant (null)",
-    "Aberrant (cytoplasmic)"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "all": [
-     {
-      "field": "carcinoma",
-      "not": "None"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "mmr",
-   "label": "Mismatch repair proteins",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Retained (MMR proficient)",
-    "Loss of MLH1 and PMS2",
-    "Loss of MSH2 and MSH6",
-    "Loss of MSH6",
-    "Loss of PMS2"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "all": [
-     {
-      "field": "carcinoma",
-      "not": "None"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "er",
-   "label": "ER",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Positive",
-    "Patchy positive",
-    "Negative"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "all": [
-     {
-      "field": "carcinoma",
-      "not": "None"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "pr",
-   "label": "PR",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Positive",
-    "Patchy positive",
-    "Negative"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "all": [
-     {
-      "field": "carcinoma",
-      "not": "None"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "ihcOther",
-   "label": "Other IHC",
-   "type": "text",
-   "placeholder": "p16 diffuse; napsin A negative",
-   "default": "",
-   "showIf": {
-    "all": [
-     {
-      "field": "carcinoma",
-      "not": "None"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "poc",
-   "label": "Gestational tissue",
-   "type": "select",
-   "options": [
-    "None",
-    "Chorionic villi present",
-    "Decidua and hypersecretory endometrium without villi",
-    "Implantation-site trophoblast without villi"
-   ],
-   "default": "None",
-   "showIf": {
-    "all": [
-     {
-      "field": "phase",
-      "is": "Gestational (decidua and hypersecretory glands)"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "endocervix",
-   "label": "Endocervical tissue",
-   "type": "select",
-   "options": [
-    "Not represented",
-    "Unremarkable endocervical tissue also present",
-    "Fragments of endocervical polyp also present"
-   ],
-   "default": "Not represented",
-   "showIf": {
-    "field": "specimenType",
-    "not": [
-     "Tissue mass",
-     "Tissue mass, per vaginam",
-     "Uterus, suction evacuation",
-     "Uterus, evacuation of retained products of gestation"
-    ]
-   }
-  },
-  {
-   "id": "additionalNotes",
-   "label": "Additional microscopy",
-   "type": "textarea",
-   "placeholder": "",
-   "default": ""
-  }
- ],
- "snippets": [
-  {
-   "id": "endo_ah_comment",
-   "label": "Atypical hyperplasia / EIN comment",
-   "auto": {
-    "all": [
-     {
-      "field": "hyperplasia",
-      "is": "Atypical hyperplasia / EIN"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   },
-   "text": "Atypical hyperplasia / endometrioid intraepithelial neoplasia is associated with concurrent endometrioid carcinoma in a substantial proportion of subsequent hysterectomy specimens. Management in line with local gynaecological oncology guidelines is suggested."
-  },
-  {
-   "id": "endo_scanty_comment",
-   "label": "Scanty sample caveat",
-   "auto": {
-    "all": [
-     {
-      "field": "amount",
-      "is": "Scanty (limited assessment)"
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   },
-   "text": "The sample is scanty and assessment of the endometrium is limited. Repeat sampling is suggested if clinically indicated."
-  },
-  {
-   "id": "endo_mmr_lynch",
-   "label": "MMR loss — Lynch follow-up",
-   "auto": {
-    "all": [
-     {
-      "field": "mmr",
-      "is": [
-       "Loss of MLH1 and PMS2",
-       "Loss of MSH2 and MSH6",
-       "Loss of MSH6",
-       "Loss of PMS2"
-      ]
-     },
-     {
-      "field": "specimenType",
-      "not": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     }
-    ]
-   },
-   "text": "Loss of mismatch repair protein expression is identified. MLH1 promoter hypermethylation testing (for MLH1 / PMS2 loss) or referral for genetic counselling and germline testing (for other patterns) is suggested."
-  },
-  {
-   "id": "pog_partial_mole",
-   "label": "Partial hydatidiform mole — ploidy and hCG follow-up",
-   "auto": {
-    "all": [
-     {
-      "field": "specimenType",
-      "is": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     },
-     {
-      "field": "villi",
-      "is": "Present"
-     },
-     {
-      "field": "gtd",
-      "is": "Partial hydatidiform mole"
-     }
-    ]
-   },
-   "text": "p57KIP2 immunohistochemistry cannot distinguish a partial hydatidiform mole from a non-molar hydropic or aneuploid gestation; ploidy analysis or molecular genotyping is suggested to confirm the diagnosis. Serial serum hCG monitoring and referral to the trophoblastic disease service are recommended."
-  },
-  {
-   "id": "pog_complete_mole",
-   "label": "Complete hydatidiform mole — p57 and hCG follow-up",
-   "auto": {
-    "all": [
-     {
-      "field": "specimenType",
-      "is": [
-       "Tissue mass",
-       "Tissue mass, per vaginam",
-       "Uterus, suction evacuation",
-       "Uterus, evacuation of retained products of gestation"
-      ]
-     },
-     {
-      "field": "villi",
-      "is": "Present"
-     },
-     {
-      "field": "gtd",
-      "is": "Complete hydatidiform mole"
-     }
-    ]
-   },
-   "text": "p57KIP2 immunohistochemistry is suggested to confirm the diagnosis; loss of nuclear expression in the villous cytotrophoblast and stroma supports a complete hydatidiform mole. Serial serum hCG monitoring and referral to the trophoblastic disease service are recommended."
-  },
-  {
-   "id": "pog_no_villi",
-   "label": "No villi — ectopic pregnancy to be excluded",
-   "text": "No chorionic villi or implantation-site trophoblast are identified. The possibility of an ectopic pregnancy should be considered; correlation with the serum hCG level and ultrasound findings is suggested."
-  }
- ],
- "example": {
-  "caseTitle": "",
-  "clinical": "Postmenopausal bleeding",
-  "options": {
-   "includeHeader": false,
-   "mmrLine": true
-  },
-  "parts": [
-   {
-    "label": "A",
-    "values": {
-     "specimenType": "Endometrial aspirate",
-     "amount": "Moderate",
-     "phase": "Inactive (atrophic)",
-     "polyp": "Absent",
-     "metaplasia": "None",
-     "endometritis": "Absent",
-     "cd138": "Not performed",
-     "hyperplasia": "None",
-     "hyperplasiaExtent": "Focal",
-     "carcinoma": "Endometrioid carcinoma",
-     "figoGrade": "1",
-     "mi": "Not assessable on biopsy",
-     "p53": "Wild type",
-     "mmr": "Retained (MMR proficient)",
-     "er": "Positive",
-     "pr": "Positive",
-     "ihcOther": "",
-     "poc": "None",
-     "endocervix": "Not represented",
-     "additionalNotes": ""
+  "caseFields": [
+    {
+      "id": "clinical",
+      "label": "Clinical indication",
+      "placeholder": "PMB; on tamoxifen",
+      "help": "Optional; used only in the hyperplasia / carcinoma comment snippets."
     }
-   },
-   {
-    "label": "B",
-    "values": {
-     "specimenType": "Endometrial polypectomy",
-     "amount": "Moderate",
-     "phase": "Inactive (atrophic)",
-     "polyp": "Present",
-     "metaplasia": "None",
-     "endometritis": "Absent",
-     "cd138": "Not performed",
-     "hyperplasia": "None",
-     "hyperplasiaExtent": "Focal",
-     "carcinoma": "None",
-     "figoGrade": "1",
-     "mi": "Not assessable on biopsy",
-     "p53": "Not performed",
-     "mmr": "Not performed",
-     "er": "Not performed",
-     "pr": "Not performed",
-     "ihcOther": "",
-     "poc": "None",
-     "endocervix": "Not represented",
-     "additionalNotes": ""
+  ],
+  "options": [
+    {
+      "$use": "includeHeader"
+    },
+    {
+      "id": "mmrLine",
+      "label": "Add the MMR / p53 interpretive line after the diagnosis when these stains are recorded",
+      "type": "checkbox",
+      "default": true
     }
-   }
-  ]
- }
+  ],
+  "partDefaults": [
+    {
+      "specimenType": "Endometrial aspirate"
+    },
+    {
+      "specimenType": "Endometrial polypectomy"
+    }
+  ],
+  "fields": [
+    {
+      "id": "specimenType",
+      "label": "Specimen",
+      "type": "select",
+      "options": [
+        "Endometrial aspirate",
+        "Endometrial curettings",
+        "Endometrial biopsy",
+        "Hysteroscopic biopsy",
+        "Endometrial polypectomy",
+        "Tissue mass",
+        "Tissue mass, per vaginam",
+        "Uterus, suction evacuation",
+        "Uterus, evacuation of retained products of gestation"
+      ],
+      "default": "Endometrial aspirate",
+      "help": "Aspirate covers Pipelle and the other suction samplers."
+    },
+    {
+      "id": "villi",
+      "label": "Chorionic villi",
+      "type": "select",
+      "options": [
+        "Present",
+        "Absent",
+        "Absent; implantation-site trophoblast present"
+      ],
+      "default": "",
+      "showIf": {
+        "field": "specimenType",
+        "is": [
+          "Tissue mass",
+          "Tissue mass, per vaginam",
+          "Uterus, suction evacuation",
+          "Uterus, evacuation of retained products of gestation"
+        ]
+      }
+    },
+    {
+      "id": "villousAppearance",
+      "label": "Villi: appearance",
+      "type": "select",
+      "options": [
+        "Unremarkable",
+        "Hydropic change",
+        "Sclerotic"
+      ],
+      "default": "Unremarkable",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "is": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          },
+          {
+            "field": "villi",
+            "is": "Present"
+          }
+        ]
+      }
+    },
+    {
+      "id": "villitis",
+      "label": "Villi: villitis",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "is": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          },
+          {
+            "field": "villi",
+            "is": "Present"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gtd",
+      "label": "Gestational trophoblastic disease",
+      "type": "select",
+      "options": [
+        "No evidence",
+        "Partial hydatidiform mole",
+        "Complete hydatidiform mole"
+      ],
+      "default": "No evidence",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "is": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          },
+          {
+            "field": "villi",
+            "is": "Present"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decidua",
+      "label": "Decidua",
+      "type": "select",
+      "options": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Present",
+      "showIf": {
+        "field": "specimenType",
+        "is": [
+          "Tissue mass",
+          "Tissue mass, per vaginam",
+          "Uterus, suction evacuation",
+          "Uterus, evacuation of retained products of gestation"
+        ]
+      }
+    },
+    {
+      "id": "hypersecretory",
+      "label": "Hypersecretory endometrium",
+      "type": "select",
+      "options": [
+        "Present",
+        "Absent"
+      ],
+      "default": "Present",
+      "showIf": {
+        "field": "specimenType",
+        "is": [
+          "Tissue mass",
+          "Tissue mass, per vaginam",
+          "Uterus, suction evacuation",
+          "Uterus, evacuation of retained products of gestation"
+        ]
+      }
+    },
+    {
+      "id": "foetalParts",
+      "label": "Foetal parts",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "field": "specimenType",
+        "is": [
+          "Tissue mass",
+          "Tissue mass, per vaginam",
+          "Uterus, suction evacuation",
+          "Uterus, evacuation of retained products of gestation"
+        ]
+      }
+    },
+    {
+      "id": "amount",
+      "label": "Amount of endometrium",
+      "type": "select",
+      "options": [
+        "Moderate",
+        "Abundant",
+        "Scanty (limited assessment)",
+        "Scanty (inadequate for assessment)",
+        "No endometrium (mucus, blood and cervical tissue only)"
+      ],
+      "default": "Moderate",
+      "showIf": {
+        "field": "specimenType",
+        "not": [
+          "Tissue mass",
+          "Tissue mass, per vaginam",
+          "Uterus, suction evacuation",
+          "Uterus, evacuation of retained products of gestation"
+        ]
+      }
+    },
+    {
+      "id": "phase",
+      "label": "Background endometrium",
+      "type": "select",
+      "options": [
+        "Proliferative",
+        "Weakly proliferative",
+        "Disordered proliferative",
+        "Secretory",
+        "Interval",
+        "Early secretory",
+        "Mid-secretory",
+        "Late secretory",
+        "Menstrual / disintegrating",
+        "Inactive (atrophic)",
+        "Progestogen effect",
+        "Gestational (decidua and hypersecretory glands)",
+        "Not assessable (replaced by lesion)"
+      ],
+      "default": "Proliferative",
+      "showIf": {
+        "all": [
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "polyp",
+      "label": "Endometrial polyp",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present",
+        "Fragments suggestive of polyp"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "all": [
+          {
+            "field": "amount",
+            "not": [
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "metaplasia",
+      "label": "Metaplasia / other change",
+      "type": "select",
+      "options": [
+        "None",
+        "Tubal (ciliated) metaplasia",
+        "Squamous metaplasia / morules",
+        "Mucinous metaplasia",
+        "Eosinophilic and papillary syncytial change",
+        "Stromal breakdown"
+      ],
+      "default": "None",
+      "showIf": {
+        "all": [
+          {
+            "field": "amount",
+            "not": [
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "endometritis",
+      "label": "Endometritis",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Chronic endometritis (plasma cells)",
+        "Acute endometritis"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "all": [
+          {
+            "field": "amount",
+            "not": [
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd138",
+      "label": "CD138",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Confirms plasma cells",
+        "Negative"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "endometritis",
+            "is": "Chronic endometritis (plasma cells)"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hyperplasia",
+      "label": "Hyperplasia",
+      "type": "select",
+      "options": [
+        "None",
+        "Hyperplasia without atypia",
+        "Atypical hyperplasia / EIN"
+      ],
+      "default": "None",
+      "showIf": {
+        "all": [
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hyperplasiaExtent",
+      "label": "Extent",
+      "type": "select",
+      "options": [
+        "Focal",
+        "Diffuse"
+      ],
+      "default": "Focal",
+      "showIf": {
+        "all": [
+          {
+            "field": "hyperplasia",
+            "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "carcinoma",
+      "label": "Carcinoma",
+      "type": "select",
+      "options": [
+        "None",
+        "Endometrioid carcinoma",
+        "Serous carcinoma",
+        "Serous endometrial intraepithelial carcinoma (SEIC)",
+        "Clear cell carcinoma",
+        "Carcinosarcoma",
+        "Undifferentiated / dedifferentiated carcinoma",
+        "Other malignancy (specify in notes)"
+      ],
+      "default": "None",
+      "showIf": {
+        "all": [
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "figoGrade",
+      "label": "FIGO grade",
+      "type": "select",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Endometrioid carcinoma"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mi",
+      "label": "Myometrial invasion on biopsy",
+      "type": "select",
+      "options": [
+        "Not assessable on biopsy",
+        "Not identified in the fragments",
+        "Present in fragments of myometrium"
+      ],
+      "default": "Not assessable on biopsy",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p53",
+      "label": "p53",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Wild type",
+        "Aberrant (overexpression)",
+        "Aberrant (null)",
+        "Aberrant (cytoplasmic)"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmr",
+      "label": "Mismatch repair proteins",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Retained (MMR proficient)",
+        "Loss of MLH1 and PMS2",
+        "Loss of MSH2 and MSH6",
+        "Loss of MSH6",
+        "Loss of PMS2"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "er",
+      "label": "ER",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Positive",
+        "Patchy positive",
+        "Negative"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr",
+      "label": "PR",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Positive",
+        "Patchy positive",
+        "Negative"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ihcOther",
+      "label": "Other IHC",
+      "type": "text",
+      "placeholder": "p16 diffuse; napsin A negative",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "poc",
+      "label": "Gestational tissue",
+      "type": "select",
+      "options": [
+        "None",
+        "Chorionic villi present",
+        "Decidua and hypersecretory endometrium without villi",
+        "Implantation-site trophoblast without villi"
+      ],
+      "default": "None",
+      "showIf": {
+        "all": [
+          {
+            "field": "phase",
+            "is": "Gestational (decidua and hypersecretory glands)"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "endocervix",
+      "label": "Endocervical tissue",
+      "type": "select",
+      "options": [
+        "Not represented",
+        "Unremarkable endocervical tissue also present",
+        "Fragments of endocervical polyp also present"
+      ],
+      "default": "Not represented",
+      "showIf": {
+        "field": "specimenType",
+        "not": [
+          "Tissue mass",
+          "Tissue mass, per vaginam",
+          "Uterus, suction evacuation",
+          "Uterus, evacuation of retained products of gestation"
+        ]
+      }
+    },
+    {
+      "id": "additionalNotes",
+      "label": "Additional microscopy",
+      "type": "textarea",
+      "placeholder": "",
+      "default": ""
+    }
+  ],
+  "snippets": [
+    {
+      "id": "endo_ah_comment",
+      "label": "Atypical hyperplasia / EIN comment",
+      "auto": {
+        "all": [
+          {
+            "field": "hyperplasia",
+            "is": "Atypical hyperplasia / EIN"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      },
+      "text": "Atypical hyperplasia / endometrioid intraepithelial neoplasia is associated with concurrent endometrioid carcinoma in a substantial proportion of subsequent hysterectomy specimens. Management in line with local gynaecological oncology guidelines is suggested."
+    },
+    {
+      "id": "endo_scanty_comment",
+      "label": "Scanty sample caveat",
+      "auto": {
+        "all": [
+          {
+            "field": "amount",
+            "is": "Scanty (limited assessment)"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      },
+      "text": "The sample is scanty and assessment of the endometrium is limited. Repeat sampling is suggested if clinically indicated."
+    },
+    {
+      "id": "endo_mmr_lynch",
+      "label": "MMR loss — Lynch follow-up",
+      "auto": {
+        "all": [
+          {
+            "field": "mmr",
+            "is": [
+              "Loss of MLH1 and PMS2",
+              "Loss of MSH2 and MSH6",
+              "Loss of MSH6",
+              "Loss of PMS2"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      },
+      "text": "Loss of mismatch repair protein expression is identified. MLH1 promoter hypermethylation testing (for MLH1 / PMS2 loss) or referral for genetic counselling and germline testing (for other patterns) is suggested."
+    },
+    {
+      "id": "pog_partial_mole",
+      "label": "Partial hydatidiform mole — ploidy and hCG follow-up",
+      "auto": {
+        "all": [
+          {
+            "field": "specimenType",
+            "is": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          },
+          {
+            "field": "villi",
+            "is": "Present"
+          },
+          {
+            "field": "gtd",
+            "is": "Partial hydatidiform mole"
+          }
+        ]
+      },
+      "text": "p57KIP2 immunohistochemistry cannot distinguish a partial hydatidiform mole from a non-molar hydropic or aneuploid gestation; ploidy analysis or molecular genotyping is suggested to confirm the diagnosis. Serial serum hCG monitoring and referral to the trophoblastic disease service are recommended."
+    },
+    {
+      "id": "pog_complete_mole",
+      "label": "Complete hydatidiform mole — p57 and hCG follow-up",
+      "auto": {
+        "all": [
+          {
+            "field": "specimenType",
+            "is": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          },
+          {
+            "field": "villi",
+            "is": "Present"
+          },
+          {
+            "field": "gtd",
+            "is": "Complete hydatidiform mole"
+          }
+        ]
+      },
+      "text": "p57KIP2 immunohistochemistry is suggested to confirm the diagnosis; loss of nuclear expression in the villous cytotrophoblast and stroma supports a complete hydatidiform mole. Serial serum hCG monitoring and referral to the trophoblastic disease service are recommended."
+    },
+    {
+      "id": "pog_no_villi",
+      "label": "No villi — ectopic pregnancy to be excluded",
+      "text": "No chorionic villi or implantation-site trophoblast are identified. The possibility of an ectopic pregnancy should be considered; correlation with the serum hCG level and ultrasound findings is suggested."
+    }
+  ],
+  "example": {
+    "caseTitle": "",
+    "clinical": "Postmenopausal bleeding",
+    "options": {
+      "includeHeader": false,
+      "mmrLine": true
+    },
+    "parts": [
+      {
+        "label": "A",
+        "values": {
+          "specimenType": "Endometrial aspirate",
+          "amount": "Moderate",
+          "phase": "Inactive (atrophic)",
+          "polyp": "Absent",
+          "metaplasia": "None",
+          "endometritis": "Absent",
+          "cd138": "Not performed",
+          "hyperplasia": "None",
+          "hyperplasiaExtent": "Focal",
+          "carcinoma": "Endometrioid carcinoma",
+          "figoGrade": "1",
+          "mi": "Not assessable on biopsy",
+          "p53": "Wild type",
+          "mmr": "Retained (MMR proficient)",
+          "er": "Positive",
+          "pr": "Positive",
+          "ihcOther": "",
+          "poc": "None",
+          "endocervix": "Not represented",
+          "additionalNotes": ""
+        }
+      },
+      {
+        "label": "B",
+        "values": {
+          "specimenType": "Endometrial polypectomy",
+          "amount": "Moderate",
+          "phase": "Inactive (atrophic)",
+          "polyp": "Present",
+          "metaplasia": "None",
+          "endometritis": "Absent",
+          "cd138": "Not performed",
+          "hyperplasia": "None",
+          "hyperplasiaExtent": "Focal",
+          "carcinoma": "None",
+          "figoGrade": "1",
+          "mi": "Not assessable on biopsy",
+          "p53": "Not performed",
+          "mmr": "Not performed",
+          "er": "Not performed",
+          "pr": "Not performed",
+          "ihcOther": "",
+          "poc": "None",
+          "endocervix": "Not represented",
+          "additionalNotes": ""
+        }
+      }
+    ]
+  }
 }

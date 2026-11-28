@@ -490,6 +490,7 @@ export function contribution(part) {
     itc,
     depositMm: mm,
     ene,
+    eneExtent: v.eneExtent || '',
     result: v.result || ''
   };
 }

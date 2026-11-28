@@ -411,7 +411,14 @@
           "prostatic",
           "TRUS",
           "transperineal",
-          "sextant"
+          "sextant",
+          "lateral base",
+          "medial base",
+          "lateral mid-zone",
+          "medial mid-zone",
+          "lateral apex",
+          "medial apex",
+          "mid-zone"
         ],
         "procedure": [
           "biopsy",
@@ -422,7 +429,13 @@
           "transperineal",
           "targeted",
           "systematic",
-          "sector"
+          "sector",
+          "lateral base",
+          "medial base",
+          "lateral mid-zone",
+          "medial mid-zone",
+          "lateral apex",
+          "medial apex"
         ],
         "clinical": [
           "PSA",
@@ -535,7 +548,8 @@
           "cervix",
           "cervical",
           "endocervical",
-          "ECC"
+          "ECC",
+          "endocervix"
         ],
         "procedure": [
           "biopsy",
@@ -544,7 +558,9 @@
           "colposcopy",
           "polyp",
           "polypectomy",
-          "avulsion"
+          "avulsion",
+          "curetting",
+          "curettage"
         ],
         "clinical": [
           "CIN",
@@ -715,7 +731,9 @@
           "ERPOC",
           "evacuation",
           "evacuate",
-          "miscarriage"
+          "miscarriage",
+          "uterine curettage",
+          "uterine curettings"
         ],
         "procedure": [
           "biopsy",
@@ -731,7 +749,8 @@
           "per vagina",
           "per vaginam",
           "ERPC",
-          "ERPOC"
+          "ERPOC",
+          "curetting"
         ],
         "clinical": [
           "PMB",
@@ -854,7 +873,13 @@
           "transbronchial",
           "endobronchial",
           "CT-guided",
-          "core"
+          "core",
+          "TBBx",
+          "TBB",
+          "TBLB",
+          "EBBx",
+          "EBB",
+          "bx"
         ],
         "clinical": [
           "lung mass",
@@ -1803,7 +1828,8 @@
         ],
         "procedure": [
           "cholecystectomy",
-          "resection"
+          "resection",
+          "excision"
         ],
         "clinical": [
           "cholecystitis",
@@ -1958,7 +1984,8 @@
         "procedure": [
           "appendicectomy",
           "appendectomy",
-          "resection"
+          "resection",
+          "excision"
         ],
         "clinical": [
           "appendicitis"
@@ -2010,7 +2037,13 @@
           "TAHBSO",
           "myomectomy",
           "resection",
-          "subtotal"
+          "subtotal",
+          "TLHBSO",
+          "TLH",
+          "LAVH",
+          "VH",
+          "TAH-BSO",
+          "TLH-BSO"
         ],
         "clinical": [
           "fibroid",

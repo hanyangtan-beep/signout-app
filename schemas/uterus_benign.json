@@ -50,7 +50,13 @@
       "TAHBSO",
       "myomectomy",
       "resection",
-      "subtotal"
+      "subtotal",
+      "TLHBSO",
+      "TLH",
+      "LAVH",
+      "VH",
+      "TAH-BSO",
+      "TLH-BSO"
     ],
     "clinical": [
       "fibroid",

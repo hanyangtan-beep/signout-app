@@ -410,6 +410,90 @@ function reconcileEndometrial(primary, primaryIndex, schema, contribs) {
   };
 }
 
+function oralNodeLaterality(primarySide, contribs) {
+  let right = false;
+  let left = false;
+  for (const c of contribs) {
+    if ((c.positive || 0) <= 0) continue;
+    const s = c.site || '';
+    if (/\bbilateral\b/i.test(s)) { right = true; left = true; }
+    else if (/\b(right|rt\.?)\b/i.test(s)) right = true;
+    else if (/\b(left|lt\.?)\b/i.test(s)) left = true;
+  }
+  if (right && left) return 'Bilateral';
+  if (!right && !left) return '';
+  const p = String(primarySide || '').toLowerCase();
+  if (p === 'right') return left ? 'Contralateral' : 'Ipsilateral (including midline)';
+  if (p === 'left') return right ? 'Contralateral' : 'Ipsilateral (including midline)';
+  return 'Ipsilateral (including midline)';
+}
+
+function reconcileOral(primary, primaryIndex, schema, contribs) {
+  const v = primary.values || {};
+  const agg = summarizeNodes(contribs);
+  const curEx = intOrNull(v.nodesExamined) || 0;
+  const curPos = intOrNull(v.nodesInvolved) || 0;
+
+  const fields = {};
+  if (curEx < agg.examined || curPos < agg.positive) {
+    fields.nodesExamined = String(agg.examined);
+    fields.nodesInvolved = String(agg.positive);
+  }
+
+  const lat = oralNodeLaterality(v.laterality, contribs);
+  if (lat && v.nodeLaterality !== lat) fields.nodeLaterality = lat;
+
+  const hasMajorEne = contribs.some((c) => c.ene === 'Present' && /more than 2 mm/i.test(c.eneExtent || ''));
+  if (agg.enePresent && !/^Present/i.test(v.ene || '')) {
+    fields.ene = hasMajorEne
+      ? 'Present, major (more than 2 mm from the capsule)'
+      : 'Present, minor (2 mm or less from the capsule)';
+  }
+
+  const curMm = numOrNull(v.largestDepositMm);
+  if (agg.maxDepositMm !== null && (curMm === null || agg.maxDepositMm > curMm)) {
+    fields.largestDepositMm = String(agg.maxDepositMm);
+    if (agg.maxDepositSite && !String(v.largestDepositSite || '').trim()) fields.largestDepositSite = agg.maxDepositSite;
+  }
+
+  const levelSummary = contribs.map((c) => `(${c.partLabel}) ${c.site || 'Neck nodes'}: ${c.positive}/${c.examined}`).join('; ');
+  if (levelSummary && !String(v.nodeLevels || '').includes(`(${contribs[0].partLabel})`)) {
+    fields.nodeLevels = levelSummary;
+  }
+
+  const needsSync = Object.keys(fields).length > 0;
+  const satLabels = contribs.map((c) => c.partLabel);
+  const effEne = agg.enePresent || /^Present/i.test(v.ene || '');
+  const effLat = lat || v.nodeLaterality || '';
+  const effMm = Math.max(curMm || 0, agg.maxDepositMm || 0);
+  const pNPreview = agg.positive === 0 ? 'pN0'
+    : effEne ? (agg.positive === 1 && effMm <= 30 && !/contralateral|bilateral/i.test(effLat) ? 'pN2a' : 'pN3b')
+      : effMm > 60 ? 'pN3a'
+        : /contralateral|bilateral/i.test(effLat) ? 'pN2c'
+          : agg.positive > 1 ? 'pN2b'
+            : effMm > 30 ? 'pN2a'
+              : 'pN1';
+
+  return {
+    id: `nodes:${primaryIndex}`,
+    kind: 'nodes',
+    primaryIndex,
+    primaryLabel: primary.label,
+    primaryTemplateId: primary.templateId,
+    primaryName: schema.name || primary.templateId,
+    satelliteLabels: satLabels,
+    status: needsSync ? 'needs-sync' : 'synced',
+    summary: needsSync
+      ? `${listLabels(satLabels)} (${agg.positive}/${agg.examined} neck nodes → ${pNPreview}) not yet reflected in (${primary.label})`
+      : `${listLabels(satLabels)} (${agg.positive}/${agg.examined} neck nodes, ${pNPreview}) synced with (${primary.label})`,
+    detail: needsSync
+      ? `Updates (${primary.label}) to ${agg.positive}/${agg.examined} nodes${lat ? `, ${lat.toLowerCase()}` : ''}${fields.ene ? ', ENE present' : ''}.`
+      : 'Primary oral carcinoma nodal fields already reflect the separate neck dissection part(s).',
+    patch: needsSync ? { partIndex: primaryIndex, fields } : null,
+    totals: { examined: agg.examined, positive: agg.positive, pNPreview }
+  };
+}
+
 function reconcileGenericNodes(primary, primaryIndex, schema, contribs) {
   const fieldIds = new Set((schema.fields || []).map((f) => f.id));
   const exField = fieldIds.has('nodesExamined') ? 'nodesExamined' : '';
@@ -863,6 +947,7 @@ export function reconcileCase(templates, caseState, parts) {
       else if (part.templateId === 'breast_carcinoma') item = reconcileBreast(part, index, schema, otherNodes);
       else if (part.templateId === 'colon_resection') item = reconcileColon(part, index, schema, otherNodes);
       else if (part.templateId === 'endometrial_carcinoma') item = reconcileEndometrial(part, index, schema, otherNodes);
+      else if (part.templateId === 'oral_carcinoma') item = reconcileOral(part, index, schema, otherNodes);
       else item = reconcileGenericNodes(part, index, schema, otherNodes);
       if (item) items.push(item);
     }
