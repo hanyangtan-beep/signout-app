@@ -441,8 +441,28 @@ function oralNodeLaterality(primarySide, contribs) {
   return 'Ipsilateral (including midline)';
 }
 
-function reconcileOral(primary, primaryIndex, schema, contribs) {
+const HEAD_NECK_NODE_TEMPLATES = new Set([
+  'oral_carcinoma',
+  'larynx_carcinoma',
+  'hypopharynx_oropharynx_carcinoma',
+  'nasopharyngeal_carcinoma',
+  'sinonasal_carcinoma',
+  'skin_scc'
+]);
+
+function pickEneOption(schema, hasMajorEne) {
+  const f = (schema.fields || []).find((x) => x.id === 'ene');
+  const opts = f?.options || [];
+  if (!opts.length) return '';
+  if (hasMajorEne) {
+    return opts.find((o) => /^Present.*major/i.test(o)) || opts.find((o) => /^Present$/i.test(o)) || opts.find((o) => /^Present/i.test(o)) || '';
+  }
+  return opts.find((o) => /^Present.*minor/i.test(o)) || opts.find((o) => /^Present$/i.test(o)) || opts.find((o) => /^Present/i.test(o)) || '';
+}
+
+function reconcileHeadNeck(primary, primaryIndex, schema, contribs) {
   const v = primary.values || {};
+  const fieldIds = new Set((schema.fields || []).map((f) => f.id));
   const agg = summarizeNodes(contribs);
   const curEx = intOrNull(v.nodesExamined) || 0;
   const curPos = intOrNull(v.nodesInvolved) || 0;
@@ -454,24 +474,28 @@ function reconcileOral(primary, primaryIndex, schema, contribs) {
   }
 
   const lat = oralNodeLaterality(v.laterality, contribs);
-  if (lat && v.nodeLaterality !== lat) fields.nodeLaterality = lat;
+  if (fieldIds.has('nodeLaterality') && lat && v.nodeLaterality !== lat) fields.nodeLaterality = lat;
 
   const hasMajorEne = contribs.some((c) => c.ene === 'Present' && /more than 2 mm/i.test(c.eneExtent || ''));
-  if (agg.enePresent && !/^Present/i.test(v.ene || '')) {
-    fields.ene = hasMajorEne
-      ? 'Present, major (more than 2 mm from the capsule)'
-      : 'Present, minor (2 mm or less from the capsule)';
+  if (fieldIds.has('ene') && agg.enePresent && !/^Present/i.test(v.ene || '')) {
+    const eneOpt = pickEneOption(schema, hasMajorEne);
+    if (eneOpt) fields.ene = eneOpt;
   }
 
-  const curMm = numOrNull(v.largestDepositMm);
-  if (agg.maxDepositMm !== null && (curMm === null || agg.maxDepositMm > curMm)) {
-    fields.largestDepositMm = String(agg.maxDepositMm);
-    if (agg.maxDepositSite && !String(v.largestDepositSite || '').trim()) fields.largestDepositSite = agg.maxDepositSite;
+  const depField = fieldIds.has('largestDepositMm') ? 'largestDepositMm' : fieldIds.has('largestNodeMm') ? 'largestNodeMm' : '';
+  const curMm = depField ? numOrNull(v[depField]) : null;
+  if (depField && agg.maxDepositMm !== null && (curMm === null || agg.maxDepositMm > curMm)) {
+    fields[depField] = String(agg.maxDepositMm);
+    if (fieldIds.has('largestDepositSite') && agg.maxDepositSite && !String(v.largestDepositSite || '').trim()) {
+      fields.largestDepositSite = agg.maxDepositSite;
+    }
   }
 
-  const levelSummary = contribs.map((c) => `(${c.partLabel}) ${c.site || 'Neck nodes'}: ${c.positive}/${c.examined}`).join('; ');
-  if (levelSummary && !String(v.nodeLevels || '').includes(`(${contribs[0].partLabel})`)) {
-    fields.nodeLevels = levelSummary;
+  if (fieldIds.has('nodeLevels')) {
+    const levelSummary = contribs.map((c) => `(${c.partLabel}) ${c.site || 'Neck nodes'}: ${c.positive}/${c.examined}`).join('; ');
+    if (levelSummary && !String(v.nodeLevels || '').includes(`(${contribs[0].partLabel})`)) {
+      fields.nodeLevels = levelSummary;
+    }
   }
 
   const needsSync = Object.keys(fields).length > 0;
@@ -497,11 +521,11 @@ function reconcileOral(primary, primaryIndex, schema, contribs) {
     satelliteLabels: satLabels,
     status: needsSync ? 'needs-sync' : 'synced',
     summary: needsSync
-      ? `${listLabels(satLabels)} (${agg.positive}/${agg.examined} neck nodes → ${pNPreview}) not yet reflected in (${primary.label})`
+      ? `${listLabels(satLabels)} (${agg.positive}/${agg.examined} neck nodes \u2192 ${pNPreview}) not yet reflected in (${primary.label})`
       : `${listLabels(satLabels)} (${agg.positive}/${agg.examined} neck nodes, ${pNPreview}) synced with (${primary.label})`,
     detail: needsSync
       ? `Updates (${primary.label}) to ${agg.positive}/${agg.examined} nodes${lat ? `, ${lat.toLowerCase()}` : ''}${fields.ene ? ', ENE present' : ''}.`
-      : 'Primary oral carcinoma nodal fields already reflect the separate neck dissection part(s).',
+      : 'Primary head and neck nodal fields already reflect the separate neck dissection part(s).',
     patch: needsSync ? { partIndex: primaryIndex, fields } : null,
     totals: { examined: agg.examined, positive: agg.positive, pNPreview }
   };
@@ -580,6 +604,245 @@ function reconcileGastric(primary, primaryIndex, schema, contribs) {
       : 'Primary gastric carcinoma regional and non-regional nodal fields already reflect the separate node part(s).',
     patch: needsSync ? { partIndex: primaryIndex, fields } : null,
     totals: { examined: reg.examined, positive: reg.positive, pNPreview, pM1: nonRegPos.length > 0 }
+  };
+}
+
+const THYROID_CENTRAL_RE = /\b(central|level\s*(?:vi|vii|6|7)\b|pretracheal|paratracheal|prelaryngeal|delphian|perithyroid|mediastin)/i;
+
+function reconcileThyroid(primary, primaryIndex, schema, contribs) {
+  const v = primary.values || {};
+  const centralList = contribs.filter((c) => THYROID_CENTRAL_RE.test(c.site || ''));
+  const lateralList = contribs.filter((c) => !THYROID_CENTRAL_RE.test(c.site || ''));
+  const cen = summarizeNodes(centralList);
+  const lat = summarizeNodes(lateralList);
+  const agg = summarizeNodes(contribs);
+
+  const fields = {};
+  if (centralList.length && ((intOrNull(v.centralExamined) || 0) < cen.examined || (intOrNull(v.centralInvolved) || 0) < cen.positive)) {
+    fields.centralExamined = String(cen.examined);
+    fields.centralInvolved = String(cen.positive);
+    const sites = centralList.map((c) => `${c.site || 'Central compartment'} (${c.partLabel})`).join(', ');
+    if (sites && !String(v.centralSites || '').includes(`(${centralList[0].partLabel})`)) fields.centralSites = sites;
+  }
+  if (lateralList.length && ((intOrNull(v.lateralExamined) || 0) < lat.examined || (intOrNull(v.lateralInvolved) || 0) < lat.positive)) {
+    fields.lateralExamined = String(lat.examined);
+    fields.lateralInvolved = String(lat.positive);
+    const sites = lateralList.map((c) => `${c.site || 'Lateral neck'} (${c.partLabel})`).join(', ');
+    if (sites && !String(v.lateralSites || '').includes(`(${lateralList[0].partLabel})`)) fields.lateralSites = sites;
+  }
+  if (agg.enePresent && v.ene !== 'Present') fields.ene = 'Present';
+  const curDep = numOrNull(v.largestDepositMm);
+  if (agg.maxDepositMm !== null && (curDep === null || agg.maxDepositMm > curDep)) {
+    fields.largestDepositMm = String(agg.maxDepositMm);
+    const best = contribs.find((c) => c.depositMm === agg.maxDepositMm);
+    if (best && !String(v.largestDepositSite || '').trim()) fields.largestDepositSite = `${best.site || 'Lymph node'} (${best.partLabel})`;
+  }
+
+  const needsSync = Object.keys(fields).length > 0;
+  const satLabels = contribs.map((c) => c.partLabel);
+  const pNPreview = lat.positive > 0 ? 'pN1b' : cen.positive > 0 ? 'pN1a' : 'pN0';
+  const desc = [
+    centralList.length ? `central ${cen.positive}/${cen.examined}` : '',
+    lateralList.length ? `lateral ${lat.positive}/${lat.examined}` : ''
+  ].filter(Boolean).join(', ');
+  return {
+    id: `nodes:${primaryIndex}`,
+    kind: 'nodes',
+    primaryIndex,
+    primaryLabel: primary.label,
+    primaryTemplateId: primary.templateId,
+    primaryName: schema.name || primary.templateId,
+    satelliteLabels: satLabels,
+    status: needsSync ? 'needs-sync' : 'synced',
+    summary: needsSync
+      ? `${listLabels(satLabels)} (${desc} \u2192 ${pNPreview}) not yet reflected in (${primary.label})`
+      : `${listLabels(satLabels)} (${desc}, ${pNPreview}) synced with (${primary.label})`,
+    detail: needsSync
+      ? `Updates (${primary.label}) thyroid nodal compartments (${desc}).`
+      : 'Central and lateral thyroid nodal compartments already reflect the separate node part(s).',
+    patch: needsSync ? { partIndex: primaryIndex, fields } : null,
+    totals: { examined: agg.examined, positive: agg.positive, pNPreview }
+  };
+}
+
+function reconcileCervical(primary, primaryIndex, schema, contribs) {
+  const v = primary.values || {};
+  const paContribs = contribs.filter((c) => /\b(para-?aortic|aortic)\b/i.test(c.site || ''));
+  const pelvicContribs = contribs.filter((c) => !/\b(para-?aortic|aortic)\b/i.test(c.site || ''));
+  const pelvic = summarizeNodes(pelvicContribs);
+  const pa = summarizeNodes(paContribs);
+  const agg = summarizeNodes(contribs);
+
+  const fields = {};
+  if (pelvic.examined > 0) {
+    if ((intOrNull(v.pelvicExamined) || 0) < pelvic.examined || (intOrNull(v.pelvicMacro) || 0) < pelvic.macro || (intOrNull(v.pelvicMicro) || 0) < pelvic.micro || (intOrNull(v.pelvicItc) || 0) < pelvic.itc) {
+      fields.pelvicExamined = String(pelvic.examined);
+      fields.pelvicMacro = String(pelvic.macro);
+      fields.pelvicMicro = String(pelvic.micro);
+      fields.pelvicItc = String(pelvic.itc);
+      if (pelvic.sentinelExamined > 0) fields.pelvicSentinel = String(pelvic.sentinelExamined);
+    }
+    const sites = pelvicContribs.map((c) => `${c.site || 'Pelvic'} (${c.partLabel})`).join(', ');
+    if (sites && !String(v.pelvicSites || '').includes(`(${pelvicContribs[0].partLabel})`) && !String(v.pelvicSites || '').trim()) fields.pelvicSites = sites;
+    if (pelvic.enePresent && v.pelvicEne !== 'Present') fields.pelvicEne = 'Present';
+    const curDep = numOrNull(v.pelvicDepositMm);
+    if (pelvic.maxDepositMm !== null && (curDep === null || pelvic.maxDepositMm > curDep)) fields.pelvicDepositMm = String(pelvic.maxDepositMm);
+  }
+  if (pa.examined > 0) {
+    if ((intOrNull(v.paExamined) || 0) < pa.examined || (intOrNull(v.paMacro) || 0) < pa.macro || (intOrNull(v.paMicro) || 0) < pa.micro || (intOrNull(v.paItc) || 0) < pa.itc) {
+      fields.paExamined = String(pa.examined);
+      fields.paMacro = String(pa.macro);
+      fields.paMicro = String(pa.micro);
+      fields.paItc = String(pa.itc);
+      if (pa.sentinelExamined > 0) fields.paSentinel = String(pa.sentinelExamined);
+    }
+    const sites = paContribs.map((c) => `${c.site || 'Para-aortic'} (${c.partLabel})`).join(', ');
+    if (sites && !String(v.paSites || '').includes(`(${paContribs[0].partLabel})`) && !String(v.paSites || '').trim()) fields.paSites = sites;
+    if (pa.enePresent && v.paEne !== 'Present') fields.paEne = 'Present';
+    const curDep = numOrNull(v.paDepositMm);
+    if (pa.maxDepositMm !== null && (curDep === null || pa.maxDepositMm > curDep)) fields.paDepositMm = String(pa.maxDepositMm);
+  }
+
+  const needsSync = Object.keys(fields).length > 0;
+  const satLabels = contribs.map((c) => c.partLabel);
+  const figoHint = pa.positive > 0 ? 'FIGO IIIC2' : pelvic.positive > 0 ? 'FIGO IIIC1' : 'pN0';
+  const partsDesc = [
+    pelvic.examined ? `pelvic ${pelvic.positive}/${pelvic.examined}` : '',
+    pa.examined ? `para-aortic ${pa.positive}/${pa.examined}` : ''
+  ].filter(Boolean).join(', ');
+  return {
+    id: `nodes:${primaryIndex}`,
+    kind: 'nodes',
+    primaryIndex,
+    primaryLabel: primary.label,
+    primaryTemplateId: primary.templateId,
+    primaryName: schema.name || primary.templateId,
+    satelliteLabels: satLabels,
+    status: needsSync ? 'needs-sync' : 'synced',
+    summary: needsSync
+      ? `${listLabels(satLabels)} (${partsDesc} \u2192 ${figoHint}) not yet reflected in (${primary.label})`
+      : `${listLabels(satLabels)} (${partsDesc}, ${figoHint}) synced with (${primary.label})`,
+    detail: needsSync
+      ? `Updates (${primary.label}) pelvic/para-aortic lymph node counts (${partsDesc}).`
+      : 'Cervical pelvic and para-aortic lymph node counts already reflect the separate node part(s).',
+    patch: needsSync ? { partIndex: primaryIndex, fields } : null,
+    totals: { examined: agg.examined, positive: agg.positive, figoHint }
+  };
+}
+
+function reconcileOvaryNodes(primary, primaryIndex, schema, contribs) {
+  const v = primary.values || {};
+  let examined = 0;
+  let macro10 = 0;
+  let micro10 = 0;
+  let itc = 0;
+  let enePresent = false;
+  let maxDepositMm = null;
+  let maxDepositSite = '';
+
+  for (const c of contribs) {
+    examined += c.examined || 0;
+    itc += c.itc || 0;
+    if ((c.positive || 0) > 0) {
+      if (c.depositMm !== null && c.depositMm > 10) macro10 += c.positive;
+      else micro10 += c.positive;
+    }
+    if (c.ene === 'Present') enePresent = true;
+    if (c.depositMm !== null && c.depositMm !== undefined && (maxDepositMm === null || c.depositMm > maxDepositMm)) {
+      maxDepositMm = c.depositMm;
+      maxDepositSite = `${c.site || 'Lymph node'} (${c.partLabel})`;
+    }
+  }
+
+  const curEx = intOrNull(v.nodesExamined) || 0;
+  const curMacro = intOrNull(v.nodesMacro) || 0;
+  const curMicro = intOrNull(v.nodesMicro) || 0;
+  const curItc = intOrNull(v.nodesItc) || 0;
+  const fields = {};
+  if (curEx < examined || curMacro < macro10 || curMicro < micro10 || curItc < itc) {
+    fields.nodesExamined = String(examined);
+    fields.nodesMacro = String(macro10);
+    fields.nodesMicro = String(micro10);
+    fields.nodesItc = String(itc);
+  }
+  const siteDesc = contribs.map((c) => `${c.site || 'Lymph node'} ${c.examined} (${c.partLabel})`).join(', ');
+  if (siteDesc && !String(v.nodesSites || '').includes(`(${contribs[0].partLabel})`) && !String(v.nodesSites || '').trim()) {
+    fields.nodesSites = siteDesc;
+  }
+  if (enePresent && v.nodeEne !== 'Present') fields.nodeEne = 'Present';
+  const curDep = numOrNull(v.nodeDepositMm);
+  if (maxDepositMm !== null && (curDep === null || maxDepositMm > curDep)) {
+    fields.nodeDepositMm = String(maxDepositMm);
+    if (maxDepositSite && !String(v.nodeDepositSite || '').trim()) fields.nodeDepositSite = maxDepositSite;
+  }
+
+  const needsSync = Object.keys(fields).length > 0;
+  const satLabels = contribs.map((c) => c.partLabel);
+  const pos = macro10 + micro10;
+  const pNPreview = macro10 > 0 ? 'pN1b (FIGO IIIA1(ii))' : micro10 > 0 ? 'pN1a (FIGO IIIA1(i))' : itc > 0 ? 'pN0(i+)' : 'pN0';
+  return {
+    id: `nodes:${primaryIndex}`,
+    kind: 'nodes',
+    primaryIndex,
+    primaryLabel: primary.label,
+    primaryTemplateId: primary.templateId,
+    primaryName: schema.name || primary.templateId,
+    satelliteLabels: satLabels,
+    status: needsSync ? 'needs-sync' : 'synced',
+    summary: needsSync
+      ? `${listLabels(satLabels)} (${pos}/${examined} nodes \u2192 ${pNPreview}) not yet reflected in (${primary.label})`
+      : `${listLabels(satLabels)} (${pos}/${examined} nodes, ${pNPreview}) synced with (${primary.label})`,
+    detail: needsSync
+      ? `Updates (${primary.label}) to ${examined} examined (${macro10} >10 mm, ${micro10} <=10 mm, ${itc} ITC).`
+      : 'Ovarian nodal counts already reflect the separate lymph node part(s).',
+    patch: needsSync ? { partIndex: primaryIndex, fields } : null,
+    totals: { examined, positive: pos, pNPreview }
+  };
+}
+
+function reconcileBladder(primary, primaryIndex, schema, contribs) {
+  const v = primary.values || {};
+  const agg = summarizeNodes(contribs);
+  const commonIliac = contribs.filter((c) => /\bcommon\s+iliac\b/i.test(c.site || ''));
+  const ciPos = commonIliac.reduce((s, c) => s + (c.positive || 0), 0);
+  const curEx = intOrNull(v.nodesExamined) || 0;
+  const curPos = intOrNull(v.nodesInvolved) || 0;
+  const curCi = intOrNull(v.commonIliacInvolved) || 0;
+
+  const fields = {};
+  if (curEx < agg.examined || curPos < agg.positive) {
+    fields.nodesExamined = String(agg.examined);
+    fields.nodesInvolved = String(agg.positive);
+  }
+  if (ciPos > 0 && curCi < ciPos) fields.commonIliacInvolved = String(ciPos);
+  const siteDesc = contribs.map((c) => `${c.site || 'Pelvic'} (${c.partLabel})`).join(', ');
+  if (siteDesc && !String(v.nodeSites || '').includes(`(${contribs[0].partLabel})`) && !String(v.nodeSites || '').trim()) {
+    fields.nodeSites = siteDesc;
+  }
+  if (agg.enePresent && v.ene !== 'Present') fields.ene = 'Present';
+  const curDep = numOrNull(v.largestDepositMm);
+  if (agg.maxDepositMm !== null && (curDep === null || agg.maxDepositMm > curDep)) fields.largestDepositMm = String(agg.maxDepositMm);
+
+  const needsSync = Object.keys(fields).length > 0;
+  const satLabels = contribs.map((c) => c.partLabel);
+  const pNPreview = ciPos > 0 ? 'pN3' : agg.positive > 1 ? 'pN2' : agg.positive === 1 ? 'pN1' : 'pN0';
+  return {
+    id: `nodes:${primaryIndex}`,
+    kind: 'nodes',
+    primaryIndex,
+    primaryLabel: primary.label,
+    primaryTemplateId: primary.templateId,
+    primaryName: schema.name || primary.templateId,
+    satelliteLabels: satLabels,
+    status: needsSync ? 'needs-sync' : 'synced',
+    summary: needsSync
+      ? `${listLabels(satLabels)} (${agg.positive}/${agg.examined} nodes${ciPos ? `, ${ciPos} common iliac` : ''} \u2192 ${pNPreview}) not yet reflected in (${primary.label})`
+      : `${listLabels(satLabels)} (${agg.positive}/${agg.examined} nodes, ${pNPreview}) synced with (${primary.label})`,
+    detail: needsSync
+      ? `Updates (${primary.label}) to ${agg.positive}/${agg.examined} regional nodes${ciPos ? ` (${ciPos} common iliac)` : ''}.`
+      : 'Bladder regional and common iliac nodal counts already reflect the separate node part(s).',
+    patch: needsSync ? { partIndex: primaryIndex, fields } : null,
+    totals: { examined: agg.examined, positive: agg.positive, pNPreview }
   };
 }
 
@@ -1037,7 +1300,11 @@ export function reconcileCase(templates, caseState, parts) {
       else if (part.templateId === 'breast_carcinoma') item = reconcileBreast(part, index, schema, otherNodes);
       else if (part.templateId === 'colon_resection') item = reconcileColon(part, index, schema, otherNodes);
       else if (part.templateId === 'endometrial_carcinoma') item = reconcileEndometrial(part, index, schema, otherNodes);
-      else if (part.templateId === 'oral_carcinoma') item = reconcileOral(part, index, schema, otherNodes);
+      else if (part.templateId === 'cervical_carcinoma') item = reconcileCervical(part, index, schema, otherNodes);
+      else if (part.templateId === 'ovary_ft_peritoneum') item = reconcileOvaryNodes(part, index, schema, otherNodes);
+      else if (part.templateId === 'thyroid_carcinoma') item = reconcileThyroid(part, index, schema, otherNodes);
+      else if (part.templateId === 'bladder_carcinoma') item = reconcileBladder(part, index, schema, otherNodes);
+      else if (HEAD_NECK_NODE_TEMPLATES.has(part.templateId)) item = reconcileHeadNeck(part, index, schema, otherNodes);
       else if (part.templateId === 'gastric_carcinoma') item = reconcileGastric(part, index, schema, otherNodes);
       else item = reconcileGenericNodes(part, index, schema, otherNodes);
       if (item) items.push(item);

@@ -18,6 +18,10 @@ import ovaryGen from '../generators/ovary_ft_peritoneum.js';
 import appendixGen from '../generators/appendix_carcinoma.js';
 import gastricGen from '../generators/gastric_carcinoma.js';
 import oralGen from '../generators/oral_carcinoma.js';
+import thyroidGen from '../generators/thyroid_carcinoma.js';
+import cervicalGen from '../generators/cervical_carcinoma.js';
+import bladderGen from '../generators/bladder_carcinoma.js';
+import larynxGen from '../generators/larynx_carcinoma.js';
 
 const loadSchema = (name) => JSON.parse(readFileSync(resolve(`schemas/${name}.json`), 'utf8'));
 
@@ -32,7 +36,11 @@ const templates = {
   ovary_ft_peritoneum: { schema: loadSchema('ovary_ft_peritoneum'), generator: ovaryGen },
   appendix_carcinoma: { schema: loadSchema('appendix_carcinoma'), generator: appendixGen },
   gastric_carcinoma: { schema: loadSchema('gastric_carcinoma'), generator: gastricGen },
-  oral_carcinoma: { schema: loadSchema('oral_carcinoma'), generator: oralGen }
+  oral_carcinoma: { schema: loadSchema('oral_carcinoma'), generator: oralGen },
+  thyroid_carcinoma: { schema: loadSchema('thyroid_carcinoma'), generator: thyroidGen },
+  cervical_carcinoma: { schema: loadSchema('cervical_carcinoma'), generator: cervicalGen },
+  bladder_carcinoma: { schema: loadSchema('bladder_carcinoma'), generator: bladderGen },
+  larynx_carcinoma: { schema: loadSchema('larynx_carcinoma'), generator: larynxGen }
 };
 
 function makePart(templateId, label, overrides = {}) {
@@ -396,4 +404,121 @@ test('gastric_carcinoma + D2 regional stations, Station 16 (pM1), and separate o
   assert.equal(out2.reconciliation.items.find((i) => i.kind === 'margin').status, 'synced');
   assert.match(out2.synoptic, /pN2/);
   assert.match(out2.synoptic, /pM1/);
+});
+
+test('thyroid_carcinoma + central (Level VI) and lateral (Level III) lymph_node parts reconciles pN1b', () => {
+  const cs = {
+    templateId: 'thyroid_carcinoma',
+    options: { printPTNM: true },
+    meta: {},
+    parts: [
+      makePart('thyroid_carcinoma', 'A', { centralExamined: '0', lateralExamined: '0' }),
+      makePart('lymph_node', 'B', { specimenName: 'Central compartment level VI', nodesTotal: '5', result: 'Metastatic carcinoma', positiveNodes: '2', largestDeposit: '6' }),
+      makePart('lymph_node', 'C', { specimenName: 'Right lateral neck level III', nodesTotal: '10', result: 'Metastatic carcinoma', positiveNodes: '1', largestDeposit: '14', extranodal: 'Present' })
+    ]
+  };
+  const out1 = generateCase(templates, cs);
+  const item = out1.reconciliation.items.find((i) => i.kind === 'nodes');
+  assert.equal(item.status, 'needs-sync');
+  assert.equal(item.totals.pNPreview, 'pN1b');
+  assert.equal(item.patch.fields.centralExamined, '5');
+  assert.equal(item.patch.fields.centralInvolved, '2');
+  assert.equal(item.patch.fields.lateralExamined, '10');
+  assert.equal(item.patch.fields.lateralInvolved, '1');
+  assert.equal(item.patch.fields.ene, 'Present');
+  assert.equal(item.patch.fields.largestDepositMm, '14');
+  Object.assign(cs.parts[0].values, item.patch.fields);
+  const out2 = generateCase(templates, cs);
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
+  assert.match(out2.synoptic, /pN1b/);
+});
+
+test('cervical_carcinoma + pelvic sentinel and para-aortic lymph_node parts reconciles FIGO IIIC2', () => {
+  const cs = {
+    templateId: 'cervical_carcinoma',
+    options: { printPTNM: true },
+    meta: {},
+    parts: [
+      makePart('cervical_carcinoma', 'A', { pelvicExamined: '0', paExamined: '0' }),
+      makePart('lymph_node', 'B', { specimenName: 'Right pelvic sentinel node', procedure: 'Sentinel lymph node biopsy', nodesTotal: '2', result: 'Negative - reactive' }),
+      makePart('lymph_node', 'C', { specimenName: 'Para-aortic lymph nodes', nodesTotal: '6', result: 'Metastatic carcinoma', positiveNodes: '1', largestDeposit: '8' })
+    ]
+  };
+  const out1 = generateCase(templates, cs);
+  const item = out1.reconciliation.items.find((i) => i.kind === 'nodes');
+  assert.equal(item.status, 'needs-sync');
+  assert.equal(item.totals.figoHint, 'FIGO IIIC2');
+  assert.equal(item.patch.fields.pelvicExamined, '2');
+  assert.equal(item.patch.fields.pelvicSentinel, '2');
+  assert.equal(item.patch.fields.paExamined, '6');
+  assert.equal(item.patch.fields.paMacro, '1');
+  Object.assign(cs.parts[0].values, item.patch.fields);
+  const out2 = generateCase(templates, cs);
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
+});
+
+test('ovary_ft_peritoneum + lymph_node >10 mm reconciles nodesMacro and pN1b (FIGO IIIA1(ii))', () => {
+  const cs = {
+    templateId: 'ovary_ft_peritoneum',
+    meta: {},
+    parts: [
+      makePart('ovary_ft_peritoneum', 'A', { nodesExamined: '' }),
+      makePart('lymph_node', 'B', { specimenName: 'Right pelvic lymph nodes', nodesTotal: '7', result: 'Metastatic carcinoma', positiveNodes: '1', largestDeposit: '15' }),
+      makePart('lymph_node', 'C', { specimenName: 'Para-aortic lymph nodes', nodesTotal: '4', result: 'Metastatic carcinoma', positiveNodes: '1', largestDeposit: '6' })
+    ]
+  };
+  const out1 = generateCase(templates, cs);
+  const item = out1.reconciliation.items.find((i) => i.kind === 'nodes');
+  assert.equal(item.status, 'needs-sync');
+  assert.equal(item.patch.fields.nodesExamined, '11');
+  assert.equal(item.patch.fields.nodesMacro, '1');
+  assert.equal(item.patch.fields.nodesMicro, '1');
+  assert.equal(item.patch.fields.nodeDepositMm, '15');
+  Object.assign(cs.parts[0].values, item.patch.fields);
+  const out2 = generateCase(templates, cs);
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
+});
+
+test('bladder_carcinoma + common iliac lymph_node reconciles commonIliacInvolved to pN3', () => {
+  const cs = {
+    templateId: 'bladder_carcinoma',
+    options: { printPTNM: true },
+    meta: {},
+    parts: [
+      makePart('bladder_carcinoma', 'A', { nodesExamined: '0', nodesInvolved: '0' }),
+      makePart('lymph_node', 'B', { specimenName: 'Right pelvic lymph nodes', nodesTotal: '8', result: 'Negative - reactive' }),
+      makePart('lymph_node', 'C', { specimenName: 'Left common iliac lymph nodes', nodesTotal: '4', result: 'Metastatic carcinoma', positiveNodes: '1', largestDeposit: '9' })
+    ]
+  };
+  const out1 = generateCase(templates, cs);
+  const item = out1.reconciliation.items.find((i) => i.kind === 'nodes');
+  assert.equal(item.status, 'needs-sync');
+  assert.equal(item.totals.pNPreview, 'pN3');
+  assert.equal(item.patch.fields.nodesExamined, '12');
+  assert.equal(item.patch.fields.nodesInvolved, '1');
+  assert.equal(item.patch.fields.commonIliacInvolved, '1');
+  Object.assign(cs.parts[0].values, item.patch.fields);
+  const out2 = generateCase(templates, cs);
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
+  assert.match(out2.synoptic, /pN3/);
+});
+
+test('larynx_carcinoma reuses H&N nodal reconciliation with schema-specific ENE wording', () => {
+  const cs = {
+    templateId: 'larynx_carcinoma',
+    meta: {},
+    parts: [
+      makePart('larynx_carcinoma', 'A', { laterality: 'Left', nodesExamined: '0', nodesInvolved: '0' }),
+      makePart('lymph_node', 'B', { specimenName: 'Right neck level III', nodesTotal: '9', result: 'Metastatic carcinoma', positiveNodes: '1', largestDeposit: '18', extranodal: 'Present', eneExtent: 'More than 2 mm' })
+    ]
+  };
+  const out1 = generateCase(templates, cs);
+  const item = out1.reconciliation.items.find((i) => i.kind === 'nodes');
+  assert.equal(item.status, 'needs-sync');
+  assert.equal(item.patch.fields.nodeLaterality, 'Contralateral');
+  assert.equal(item.patch.fields.ene, 'Present, major (> 2 mm)');
+  assert.equal(item.patch.fields.largestNodeMm, '18');
+  Object.assign(cs.parts[0].values, item.patch.fields);
+  const out2 = generateCase(templates, cs);
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
 });
