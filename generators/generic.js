@@ -67,11 +67,12 @@ export function contribution(part) {
   const target = /\b(proximal|upper|oral|ileal|oesophageal|esophageal)\b/.test(lc) ? 'proximal'
     : /\b(distal|lower|anal|rectal|duodenal)\b/.test(lc) ? 'distal'
       : /\b(radial|circumferential|\bcrm\b|mesenteric)\b/.test(lc) ? 'radial'
-        : /\bbronchial\b/.test(lc) ? 'bronchial'
-          : /\bvascular\b/.test(lc) ? 'vascular'
-            : /\b(parenchymal|staple)\b/.test(lc) ? 'parenchymal'
-              : /\b(cavity|shave)\b/.test(lc) || face ? 'cavity'
-                : 'other';
+        : /\b(omental|omentum)\b/.test(lc) ? 'omental'
+          : /\bbronchial\b/.test(lc) ? 'bronchial'
+            : /\bvascular\b/.test(lc) ? 'vascular'
+              : /\b(parenchymal|staple)\b/.test(lc) ? 'parenchymal'
+                : /\b(cavity|shave)\b/.test(lc) || face ? 'cavity'
+                  : 'other';
 
   const dm = DIST_MM_RE.exec(text);
   const distanceMm = dm ? parseFloat(dm[1]) : null;

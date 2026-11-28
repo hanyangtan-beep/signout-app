@@ -352,3 +352,41 @@ test('oral_carcinoma + bilateral neck dissection lymph_node parts reconciles lev
   assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
   assert.match(out2.comment, /\(B\) Right neck level II \(2\/8\), \(C\) Left neck level II \(1\/6\)/);
 });
+
+test('gastric_carcinoma + D2 regional stations, Station 16 (pM1), and separate omental margin reconciles pN + pM1', () => {
+  const cs = {
+    templateId: 'gastric_carcinoma',
+    options: { printPTNM: true },
+    meta: {},
+    parts: [
+      makePart('gastric_carcinoma', 'A', { nodesExamined: '0', nodesInvolved: '0', distantMets: ['Not identified'], omentalMargin: 'Cannot be assessed' }),
+      makePart('lymph_node', 'B', { specimenName: 'Station 8a', nodesTotal: '6', result: 'Metastatic carcinoma', positiveNodes: '3', largestDeposit: '11', extranodal: 'Present' }),
+      makePart('lymph_node', 'C', { specimenName: 'Station 16 para-aortic', nodesTotal: '3', result: 'Metastatic carcinoma', positiveNodes: '1' }),
+      makePart('generic', 'D', { specimenName: 'Greater omental margin', diagnosis: 'No evidence of malignancy' })
+    ]
+  };
+
+  const out1 = generateCase(templates, cs);
+  const nodeItem = out1.reconciliation.items.find((i) => i.kind === 'nodes');
+  const marginItem = out1.reconciliation.items.find((i) => i.kind === 'margin');
+  assert.ok(nodeItem);
+  assert.equal(nodeItem.status, 'needs-sync');
+  assert.equal(nodeItem.totals.pNPreview, 'pN2');
+  assert.equal(nodeItem.totals.pM1, true);
+  assert.equal(nodeItem.patch.fields.nodesExamined, '6');
+  assert.equal(nodeItem.patch.fields.nodesInvolved, '3');
+  assert.equal(nodeItem.patch.fields.ene, 'Present');
+  assert.equal(nodeItem.patch.fields.largestDepositMm, '11');
+  assert.equal(nodeItem.patch.fields.largestNodeSite, 'Station 8a (B)');
+  assert.deepEqual(nodeItem.patch.fields.distantMets, ['Non-regional lymph node(s)']);
+  assert.match(nodeItem.patch.fields.distantDetail, /Station 16 para-aortic \(C\)/);
+  assert.ok(marginItem);
+  assert.equal(marginItem.patch.fields.omentalMargin, 'Uninvolved (specify distance)');
+
+  Object.assign(cs.parts[0].values, nodeItem.patch.fields, marginItem.patch.fields);
+  const out2 = generateCase(templates, cs);
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
+  assert.equal(out2.reconciliation.items.find((i) => i.kind === 'margin').status, 'synced');
+  assert.match(out2.synoptic, /pN2/);
+  assert.match(out2.synoptic, /pM1/);
+});

@@ -494,6 +494,82 @@ function reconcileOral(primary, primaryIndex, schema, contribs) {
   };
 }
 
+const GASTRIC_M1_STATION_RE = /(?:\bstation\s*(?:13|14|15|16[ab]?|16)\b|\b(?:para-?aortic|retropancreatic|mesenteric root|middle colic|supraclavicular|virchow)\b)/i;
+
+function isGastricNonRegional(site) {
+  return GASTRIC_M1_STATION_RE.test(String(site || ''));
+}
+
+function reconcileGastric(primary, primaryIndex, schema, contribs) {
+  const v = primary.values || {};
+  const regional = contribs.filter((c) => !isGastricNonRegional(c.site));
+  const nonRegional = contribs.filter((c) => isGastricNonRegional(c.site));
+  const nonRegPos = nonRegional.filter((c) => (c.positive || 0) > 0);
+
+  const reg = summarizeNodes(regional);
+  const curEx = intOrNull(v.nodesExamined) || 0;
+  const curPos = intOrNull(v.nodesInvolved) || 0;
+
+  const fields = {};
+  if (regional.length && (curEx < reg.examined || curPos < reg.positive)) {
+    fields.nodesExamined = String(reg.examined);
+    fields.nodesInvolved = String(reg.positive);
+  }
+  if (reg.enePresent && v.ene !== 'Present') fields.ene = 'Present';
+
+  const curDep = numOrNull(v.largestDepositMm);
+  if (reg.maxDepositMm !== null && (curDep === null || reg.maxDepositMm > curDep)) {
+    fields.largestDepositMm = String(reg.maxDepositMm);
+    const best = regional.find((c) => c.depositMm === reg.maxDepositMm);
+    if (best && !String(v.largestNodeSite || '').trim()) {
+      fields.largestNodeSite = `${best.site || 'Lymph node'} (${best.partLabel})`;
+    }
+  }
+
+  if (nonRegPos.length) {
+    const mergedMets = mergeMulti(v.distantMets, ['Non-regional lymph node(s)']);
+    if (mergedMets) {
+      fields.distantMets = mergedMets;
+      const desc = nonRegPos.map((c) => `${c.site || 'Non-regional node'} (${c.partLabel})`).join(', ');
+      if (!String(v.distantDetail || '').trim()) fields.distantDetail = desc;
+    }
+  }
+
+  const needsSync = Object.keys(fields).length > 0;
+  const satLabels = contribs.map((c) => c.partLabel);
+  const effPos = Math.max(curPos, reg.positive);
+  const pNPreview = !regional.length ? ''
+    : effPos === 0 ? 'pN0'
+      : effPos <= 2 ? 'pN1'
+        : effPos <= 6 ? 'pN2'
+          : effPos <= 15 ? 'pN3a'
+            : 'pN3b';
+  const stageTag = [pNPreview, nonRegPos.length ? 'pM1' : ''].filter(Boolean).join(' ');
+  const partsDesc = [
+    regional.length ? `${reg.positive}/${reg.examined} regional` : '',
+    nonRegPos.length ? `${nonRegPos.reduce((s, c) => s + (c.positive || 0), 0)} non-regional (pM1)` : ''
+  ].filter(Boolean).join(', ');
+
+  return {
+    id: `nodes:${primaryIndex}`,
+    kind: 'nodes',
+    primaryIndex,
+    primaryLabel: primary.label,
+    primaryTemplateId: primary.templateId,
+    primaryName: schema.name || primary.templateId,
+    satelliteLabels: satLabels,
+    status: needsSync ? 'needs-sync' : 'synced',
+    summary: needsSync
+      ? `${listLabels(satLabels)} (${partsDesc}${stageTag ? ` \u2192 ${stageTag}` : ''}) not yet reflected in (${primary.label})`
+      : `${listLabels(satLabels)} (${partsDesc}${stageTag ? `, ${stageTag}` : ''}) synced with (${primary.label})`,
+    detail: needsSync
+      ? `Updates (${primary.label})${fields.nodesExamined ? ` regional nodes to ${fields.nodesInvolved}/${fields.nodesExamined}` : ''}${fields.distantMets ? `${fields.nodesExamined ? ' and' : ''} distant metastasis to Non-regional lymph node(s)` : ''}.`
+      : 'Primary gastric carcinoma regional and non-regional nodal fields already reflect the separate node part(s).',
+    patch: needsSync ? { partIndex: primaryIndex, fields } : null,
+    totals: { examined: reg.examined, positive: reg.positive, pNPreview, pM1: nonRegPos.length > 0 }
+  };
+}
+
 function reconcileGenericNodes(primary, primaryIndex, schema, contribs) {
   const fieldIds = new Set((schema.fields || []).map((f) => f.id));
   const exField = fieldIds.has('nodesExamined') ? 'nodesExamined' : '';
@@ -825,6 +901,7 @@ function reconcileSelectMargins(primary, primaryIndex, schema, contribs) {
       proximal: 'proximalMargin',
       distal: 'distalMargin',
       radial: 'radialMargin',
+      omental: 'omentalMargin',
       bronchial: 'bronchialMargin',
       vascular: 'vascularMargin',
       parenchymal: 'parenchymalMargin'
@@ -948,6 +1025,7 @@ export function reconcileCase(templates, caseState, parts) {
       else if (part.templateId === 'colon_resection') item = reconcileColon(part, index, schema, otherNodes);
       else if (part.templateId === 'endometrial_carcinoma') item = reconcileEndometrial(part, index, schema, otherNodes);
       else if (part.templateId === 'oral_carcinoma') item = reconcileOral(part, index, schema, otherNodes);
+      else if (part.templateId === 'gastric_carcinoma') item = reconcileGastric(part, index, schema, otherNodes);
       else item = reconcileGenericNodes(part, index, schema, otherNodes);
       if (item) items.push(item);
     }
