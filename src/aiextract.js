@@ -263,6 +263,14 @@ export const INTAKE_SYSTEM_PROMPT = [
 ].join('\n');
 
 const SEPARATE_MARGIN_RE = /\b(resection\s+margin|proximal\s+margin|distal\s+margin|radial\s+margin|margin\s+of|anastomotic\s+ring|donut|doughnut|cavity\s+shave)\b/i;
+const COMPLEX_INTAKE_RE = /\b(debulking|carcinomatosis|ca\s+peritoneum|peritoneal\s+carcinoma|primary\s+peritoneal|exenteration|whipple|pancreaticoduodenectomy|neck\s+dissection|multivisceral)\b/i;
+
+/** True when a specimen list warrants bumping Parse with AI from gemini-3.8-flash to gemini-4-neon (LOW). */
+export function isComplexIntake({ raw = '', clinical = '', macro = '', parsedParts = [] } = {}) {
+  if (Array.isArray(parsedParts) && parsedParts.length >= 5) return true;
+  if (String(macro || '').trim().length >= 800) return true;
+  return COMPLEX_INTAKE_RE.test(`${clinical || ''} ${raw || ''}`);
+}
 
 /** Build the multi-part intake prompt from raw LIS text, clinical history, optional macro, and manifest. */
 export function buildIntakePrompt({ raw = '', clinical = '', macro = '', manifest = [] } = {}) {

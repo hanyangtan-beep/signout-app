@@ -34,7 +34,7 @@ import { isAuditEligible, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditRep
 import { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply, appendIhcComment } from './aiihc.js';
 import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vetBlockKeyReply, applyBlockKeyFieldPatch } from './aiblockkey.js';
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
-import { EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields, CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields, INTAKE_RESPONSE_SCHEMA, buildIntakePrompt, parseIntakeReply, vetIntakeParts } from './aiextract.js';
+import { EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields, CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields, INTAKE_RESPONSE_SCHEMA, isComplexIntake, buildIntakePrompt, parseIntakeReply, vetIntakeParts } from './aiextract.js';
 
 // The CNS-only code (guided intake, pathway drawer and family plates, about 180 kB) loads the
 // first time a CNS form opens rather than at start-up (docs/specs/speed.md, Phase 79). ensureTemplate
@@ -766,7 +766,7 @@ function openPalette(mode = {}) {
   palette.mode = mode;
   palette.index = 0;
   nodes.paletteSearch.value = '';
-  nodes.paletteSearch.placeholder = mode.exclude?.includes('biopsy') ? 'Type a resection, cytology or alias (e.g. LEEP, frozen, thyroid FNA)' : 'Type a template, organ or alias (e.g. LEEP, Marsh, pylori)';
+  nodes.paletteSearch.placeholder = mode.placeholder || (mode.exclude?.includes('biopsy') ? 'Type a resection, cytology or alias (e.g. LEEP, frozen, thyroid FNA)' : 'Type a template, organ or alias (e.g. LEEP, Marsh, pylori)');
   renderPalette();
   if (!nodes.dlgPalette.open) nodes.dlgPalette.showModal();
   nodes.paletteSearch.focus();
@@ -774,6 +774,12 @@ function openPalette(mode = {}) {
 
 function choosePaletteItem(t) {
   nodes.dlgPalette.close();
+  if (typeof palette.mode?.onPick === 'function') {
+    const cb = palette.mode.onPick;
+    palette.mode = {};
+    cb(t);
+    return;
+  }
   switchTemplate(t.id).catch((e) => toast(e.message));
 }
 
@@ -3796,23 +3802,28 @@ async function parseIntakeWithAi() {
     renderIntake();
     return toast(intake.aiNote);
   }
+  const complex = isComplexIntake({ raw, clinical: meta.clinical || '', macro: meta.macro || '', parsedParts: parseIntake(raw).parts });
   intake.aiBusy = true;
-  intake.aiNote = 'Asking Gemini to split parts and match templates\u2026';
+  intake.aiNote = complex ? 'Asking Gemini 4 Neon (complex multi-part)\u2026' : 'Asking Gemini 3.8 Flash to split parts and match templates\u2026';
   renderIntake();
   try {
-    const ans = await vertexDraft({
+    const callOpts = {
       system: withAiRules(req.system),
       prompt: req.prompt,
       responseSchema: INTAKE_RESPONSE_SCHEMA,
+      thinkingLevel: 'LOW',
       maxOutputTokens: 2048,
       proxyUrl: loadVertexSettings().proxyUrl,
       token
-    });
+    };
+    const ans = complex
+      ? await vertexAudit({ ...callOpts, timeout: 60000 })
+      : await vertexDraft(callOpts);
     if ((state.caseState?.meta?.specimen || '') !== raw) return;
     const parsedReply = parseIntakeReply(ans.text);
     if (!parsedReply.readable) throw new Error('Gemini returned an unreadable specimen list; try again.');
     const { parsed, rows } = vetIntakeParts(parsedReply, state.manifest, meta.clinical || '');
-    recordAiEvent({ workflow: 'intake', action: 'run', model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: rows.length });
+    recordAiEvent({ workflow: 'intake', action: 'run', model: ans.model || (complex ? 'gemini-4-neon' : 'gemini-3.8-flash'), seconds: ans.seconds || 0, count: rows.length });
     if (!rows.length) {
       intake.aiNote = `Gemini (${ans.seconds || 0}s) found no specimen parts.`;
       return toast(intake.aiNote);
@@ -3859,24 +3870,66 @@ function renderIntake() {
     return;
   }
   const TIER = { confident: ['✓', 'Confident match'], choose: ['?', 'Close call — check the template'], none: ['—', 'No matching template: generic free-text form'] };
+  const q = String(intake.filter || '').trim().toLowerCase();
+  const matchesFilter = (t) => !q || [t.name, t.shortName, t.id, t.organ, t.system, ...(t.aliases || [])].some((s) => String(s || '').toLowerCase().includes(q));
   const allOpts = state.manifest.filter((t) => t.id !== GENERIC_ID).slice().sort((a, b) => a.name.localeCompare(b.name));
-  const table = el('table', {}, ...rows.map((r) => {
+  const filteredOpts = q ? allOpts.filter(matchesFilter) : allOpts;
+  const buildTable = () => el('table', {}, ...rows.map((r) => {
+    const pickedId = intake.picks[r.label] || GENERIC_ID;
     const cands = r.candidates.filter((c) => c.score >= 0).map((c) => entryOf(c.id)).filter(Boolean);
-    const rest = allOpts.filter((t) => !cands.some((c) => c.id === t.id));
+    const restPool = filteredOpts.filter((t) => !cands.some((c) => c.id === t.id));
+    if (pickedId !== GENERIC_ID && !cands.some((c) => c.id === pickedId) && !restPool.some((c) => c.id === pickedId)) {
+      const cur = entryOf(pickedId);
+      if (cur) restPool.unshift(cur);
+    }
     const sel = el('select', { class: 'input', 'aria-label': `Template for part ${r.label}`, onchange: (e) => { intake.picks[r.label] = e.target.value; intake.userPicks.add(r.label); renderIntake(); } },
       el('option', { value: GENERIC_ID, text: 'Generic (free text)' }),
       ...(cands.length ? [el('optgroup', { label: 'Suggested' }, ...cands.map((t) => el('option', { value: t.id, text: t.name })))] : []),
-      el('optgroup', { label: 'All templates' }, ...rest.map((t) => el('option', { value: t.id, text: t.name })))
+      el('optgroup', { label: q ? `Matching (${restPool.length})` : 'All templates' }, ...restPool.map((t) => el('option', { value: t.id, text: t.name })))
     );
-    sel.value = intake.picks[r.label] || GENERIC_ID;
+    sel.value = pickedId;
+    const pickBtn = el('button', {
+      type: 'button',
+      class: 'btn ghost small intake-pick-btn',
+      title: `Search templates for (${r.label})`,
+      'aria-label': `Search templates for part ${r.label}`,
+      text: '⌕',
+      onclick: () => openPalette({
+        placeholder: `Search template for (${r.label}) ${r.text}`,
+        onPick: (t) => {
+          intake.picks[r.label] = t.id;
+          intake.userPicks.add(r.label);
+          renderIntake();
+        }
+      })
+    });
     const [mark, tip] = TIER[r.tier] || TIER.none;
     return el('tr', {},
       el('td', { class: 'letter', text: `(${r.label})` }),
       el('td', { class: 'text', text: r.text, title: r.aiReason ? `${r.raw} — ${r.aiReason}` : r.raw }),
-      el('td', { class: 'pick' }, sel),
+      el('td', { class: 'pick' }, el('div', { class: 'intake-pick-wrap' }, sel, pickBtn)),
       el('td', { class: `tier tier-${r.tier}`, text: mark, title: r.aiReason || tip }));
   }));
   const hasParts = rows.length > 0;
+  const filterInput = el('input', {
+    type: 'search',
+    id: 'intake-tpl-search',
+    class: 'input intake-search',
+    placeholder: 'Filter template dropdowns (e.g. ovary, peritoneum, appendix, lung)…',
+    'aria-label': 'Filter template dropdowns',
+    value: intake.filter || '',
+    oninput: (e) => {
+      intake.filter = e.target.value;
+      const pos = e.target.selectionStart;
+      renderIntake();
+      const fresh = $('#intake-tpl-search');
+      if (fresh) { fresh.focus(); if (pos !== null) fresh.setSelectionRange(pos, pos); }
+    }
+  });
+  const filterBar = hasParts ? el('div', { class: 'intake-search-bar' },
+    filterInput,
+    q ? el('span', { class: 'muted', text: `${filteredOpts.length} match${filteredOpts.length === 1 ? '' : 'es'}` }) : null,
+    q ? el('button', { type: 'button', class: 'btn ghost small', text: 'Clear', onclick: () => { intake.filter = ''; renderIntake(); } }) : null) : null;
   const replacing = partsTouched();
   const build = el('button', { type: 'button', class: 'btn primary small', id: 'btn-build-parts', text: replacing ? 'Replace parts' : 'Build parts', disabled: !hasParts || intake.aiBusy, onclick: () => buildPartsFromIntake().catch((e) => toast(e.message)) });
   const aiBtn = aiEnabled() ? el('button', { type: 'button', class: 'btn small ai-btn', id: 'btn-intake-ai', text: intake.aiBusy ? 'Parsing\u2026' : 'Parse with AI', disabled: intake.aiBusy, title: 'Use Gemini (Vertex AI) to split messy multi-part lists and pick the best template for each part', onclick: () => parseIntakeWithAi() }) : null;
@@ -3884,7 +3937,7 @@ function renderIntake() {
   const warns = [...(parsed?.warnings || [])];
   const foot = el('div', { class: 'intake-foot' }, build, aiBtn, el('span', { class: 'muted', text: summary }),
     ...warns.map((w) => el('span', { class: 'intake-warn', text: w })));
-  strip.replaceChildren(...(hasParts ? [table] : []), foot);
+  strip.replaceChildren(...(hasParts ? [filterBar, buildTable()] : []), foot);
   strip.hidden = false;
 }
 

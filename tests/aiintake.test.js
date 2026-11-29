@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { parseIntake, matchParts } from '../src/intake.js';
-import { buildIntakePrompt, vetIntakeParts } from '../src/aiextract.js';
+import { isComplexIntake, buildIntakePrompt, vetIntakeParts } from '../src/aiextract.js';
 
 const manifest = JSON.parse(readFileSync('./templates/manifest.json', 'utf8')).templates;
 
@@ -54,4 +54,11 @@ test('vetIntakeParts clamps separate margin cancer assignments to generic and re
   assert.equal(byLabel.E.templateId, 'ovary_ft_peritoneum');
   assert.equal(byLabel.G.templateId, 'generic');
   assert.equal(byLabel.I.templateId, 'appendix');
+});
+
+test('isComplexIntake bumps 5+ part lists, long macro pastes, and debulking histories to Neon', () => {
+  assert.equal(isComplexIntake({ raw: '(A) Antrum, biopsy', clinical: 'Gastritis', macro: '2 pieces', parsedParts: [{}] }), false);
+  assert.equal(isComplexIntake({ raw: DEBULKING_RAW, clinical: 'CA peritoneum', parsedParts: parseIntake(DEBULKING_RAW).parts }), true);
+  assert.equal(isComplexIntake({ raw: '(A) Colon', clinical: 'CRC', macro: 'x'.repeat(850), parsedParts: [{}] }), true);
+  assert.equal(isComplexIntake({ raw: '(A) Uterus', clinical: 'Interval debulking', parsedParts: [{}] }), true);
 });
