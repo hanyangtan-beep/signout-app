@@ -67,15 +67,16 @@ export const AUDIT_RESPONSE_SCHEMA = {
 };
 
 export const AUDIT_SYSTEM_PROMPT = [
-  'You are a consultant surgical pathologist performing a pre-sign-out staging and clinical QA audit on a cancer resection, biomarker, or complex pathology report (British English).',
+  'You are a consultant surgical pathologist performing a pre-sign-out staging, multi-part reconciliation, and clinical QA audit on a cancer resection, biomarker, or complex pathology report (British English).',
   '',
   'Check ONLY high-value clinical and diagnostic accuracy:',
   '1. Staging & grading arithmetic: AJCC 8th/9th pT/pN/ypT/ypN vs stated tumour size, depth of invasion, anatomical extent, and positive/total lymph node counts; Nottingham, Gleason/ISUP, WHO CNS5, FIGO, and FNCLCC score/grade consistency.',
-  '2. Cross-part reconciliation: separate lymph node, sentinel node, or margin parts contradicting the primary resection part (e.g. total positive nodes across Parts A + B vs pN stage).',
+  '2. Cross-part & complex debulking reconciliation: reconcile free-text generic or secondary-organ parts (e.g. extrinsic serosal colon or appendiceal involvement in a peritoneal/gynae debulking, or multi-primary cases matched by laterality/site) into the primary synoptic using bracketed part letters like (B) or (D) — never "Part B". Do NOT duplicate items already marked [synced] in [MULTI-PART RECONCILIATION (DETERMINISTIC)].',
   '3. Raw LIS paste vs form/report contradictions: laterality, tumour size, margin distance, or specimen type in [SPECIMEN PASTE] or [MACRO PASTE] disagreeing with [FORM STATE] or [REPORT].',
   '4. Margin, LVI, PNI, and extranodal extension concordance across [MACRO], [MICRO], and [DX].',
   '5. Clinical history alignment: [HISTORY] mentions neoadjuvant therapy (NACT/CRT) without ypT/ypN or treatment response, or asks a specific question left unaddressed.',
   '6. Mandatory biomarker/synoptic completeness: e.g. invasive breast carcinoma lacking ER/PR/HER2 mention/pending note, colorectal carcinoma lacking MMR/MSI, or involved/close margin missing distance.',
+  '7. Revision & manual-edit coherence: when a [REPORT] section is tagged (manually edited), check for stale contradictions between [FORM STATE] and the edited prose (e.g. edited [DX] reflects newer IHC/diagnosis while [FORM STATE] or [MICRO] still holds an older value). Emit fieldPatch to bring the form up to date, or textPatch when an edited report line is stale.',
   '',
   'Working backwards into the form:',
   '- When a discrepancy has a clear fix in [FORM STATE], include "fieldPatch" with the exact 0-based "partIndex", exact "fieldId", and exact allowed option string in "value" (or array of allowed options in "values" for multiselect, plain number string for number, "true"/"false" for checkbox).',
@@ -84,6 +85,7 @@ export const AUDIT_SYSTEM_PROMPT = [
   '',
   'Strict anti-noise rules:',
   '- NEVER comment on grammar, punctuation, telegraphic phrasing, or wording style.',
+  '- Do NOT re-flag items listed under [PREVIOUSLY REVIEWED & DISMISSED BY CONSULTANT] unless the underlying clinical facts have changed.',
   '- If no genuine clinical, staging, grading, margin, biomarker, or cross-part issue exists, reply {"verdict":"clear","summary":"No staging or clinical discrepancies found.","findings":[]}.',
   '- Reply with one JSON object matching the schema only.'
 ].join('\n');
@@ -106,7 +108,7 @@ function describeFormField(f, values) {
 }
 
 /** Build the audit prompt from case state, visible form fields, and generated report sections. */
-export function buildAuditPrompt({ caseState, parts = [], schemaFor, sections = [], reconciliation = null } = {}) {
+export function buildAuditPrompt({ caseState, parts = [], schemaFor, sections = [], reconciliation = null, edited = null, dismissedNotes = [] } = {}) {
   if (!sections.length) return { error: 'Nothing in the report to audit yet.' };
   const lines = [
     'TASK: audit',
@@ -118,10 +120,12 @@ export function buildAuditPrompt({ caseState, parts = [], schemaFor, sections = 
   const specimenPaste = String(caseState?.meta?.specimen || '').trim();
   const macroPaste = String(caseState?.meta?.macro || '').trim();
   const reconSummary = formatReconciliationForAudit(reconciliation);
+  const dismissedClean = (Array.isArray(dismissedNotes) ? dismissedNotes : []).map((s) => String(s || '').trim()).filter(Boolean).slice(-20);
   if (clinical) lines.push('[HISTORY]', clinical, '');
   if (specimenPaste) lines.push('[SPECIMEN PASTE]', specimenPaste, '');
   if (macroPaste) lines.push('[MACRO PASTE]', macroPaste, '');
   if (reconSummary) lines.push('[MULTI-PART RECONCILIATION (DETERMINISTIC)]', reconSummary, '');
+  if (dismissedClean.length) lines.push('[PREVIOUSLY REVIEWED & DISMISSED BY CONSULTANT]', ...dismissedClean.map((d) => `- ${d}`), '');
 
   lines.push('[FORM STATE]');
   parts.forEach((part, i) => {
@@ -133,7 +137,10 @@ export function buildAuditPrompt({ caseState, parts = [], schemaFor, sections = 
   });
 
   lines.push('[REPORT]');
-  for (const s of sections) lines.push(`[${s.tag}]`, s.text, '');
+  for (const s of sections) {
+    const tag = edited?.[s.key] ? `${s.tag} (manually edited)` : s.tag;
+    lines.push(`[${tag}]`, s.text, '');
+  }
   lines.push('Reply with the JSON object only.');
 
   const prompt = lines.join('\n');
@@ -284,4 +291,30 @@ export function applyAuditFieldPatch(schema, generator, part, patch) {
   applyDerived(generator, part, patch.fieldId);
   normalisePart(schema, part);
   return snapshot;
+}
+
+/** Build a compact JSON-serializable audit record persisted on `caseState.audit`. */
+export function makeAuditRecord(result, sections = [], dismissed = [], dismissedNotes = []) {
+  return {
+    at: new Date().toISOString(),
+    verdict: result?.verdict || 'clear',
+    summary: result?.summary || '',
+    model: result?.model || 'gemini-4-neon',
+    seconds: result?.seconds || 0,
+    findings: Array.isArray(result?.findings) ? result.findings : [],
+    dismissed: [...new Set((dismissed || []).filter(Boolean))],
+    dismissedNotes: [...new Set((dismissedNotes || []).filter(Boolean))].slice(-20),
+    sections: Object.fromEntries((sections || []).map((s) => [s.key, fingerprint(s.text)]))
+  };
+}
+
+/** Return section labels whose printed text has changed since `record` was captured. */
+export function auditChangedSections(record, sections = []) {
+  if (!record?.sections) return [];
+  const changed = [];
+  for (const s of sections || []) {
+    const prev = record.sections[s.key];
+    if (prev !== undefined && prev !== fingerprint(s.text)) changed.push(s.label || s.key);
+  }
+  return changed;
 }

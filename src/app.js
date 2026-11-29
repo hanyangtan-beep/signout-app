@@ -30,7 +30,8 @@ import { writeBack, carryPatches, carryText, blockText, showValue, patchFor } fr
 import { loadSettings as loadProofSettings, saveSettings as saveProofSettings, status as hanSlideStatus, proofread as hanSlideProofread, describeStatus, normaliseCode } from './hanslide.js';
 import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, vertexExtract, vertexAudit, vertexDraft, vertexIhc, describeVertexStatus, VERTEX_PROOFREAD_SYSTEM_PROMPT } from './vertexai.js';
 import { DRAFT_RESPONSE_SCHEMA, buildDraftPrompt, parseDraftReply, vetDraftReply, applyDraftToPart, FORM_FILL_RESPONSE_SCHEMA, buildFormFillPrompt, parseFormFillReply, vetFormFillReply, applyFormFillToPart } from './aidraft.js';
-import { isAuditEligible, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch } from './aiaudit.js';
+import { isAuditEligible, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
+import { spliceEditedBlocks } from './reconcile.js';
 import { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply, appendIhcComment } from './aiihc.js';
 import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vetBlockKeyReply, applyBlockKeyFieldPatch } from './aiblockkey.js';
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
@@ -99,7 +100,7 @@ const state = {
   // Proofreading in progress (docs/specs/proofreading.md): `ticks` are the changes of each rewrite
   // ticked to accept (by suggestion key), `note` what the last accept put into the form.
   proof: { busy: false, error: '', caseState: null, startedAt: 0, copyAnyway: '', ticks: new Map(), previewMode: new Map(), note: null },
-  audit: { busy: false, error: '', caseState: null, startedAt: 0, result: null, dismissed: new Set(), undo: null, note: '' },
+  audit: { busy: false, error: '', caseState: null, startedAt: 0, result: null, dismissed: new Set(), dismissedNotes: [], undo: null, note: '' },
   reconcileUndo: null,
   ihc: { busy: false, error: '', caseState: null, startedAt: 0, notes: '', result: null, undo: null, note: '' },
   blockCheck: { busy: false, error: '', caseState: null, startedAt: 0, result: null, dismissed: new Set(), undo: null, note: '' },
@@ -318,6 +319,16 @@ function setCase(caseState, activePart = 0) {
   state.caseState.edits = state.caseState.edits || {};
   state.editing = null;
   state.proof.copyAnyway = '';
+  const savedAudit = state.caseState.audit;
+  state.audit = savedAudit?.at
+    ? {
+      busy: false, error: '', caseState: state.caseState, startedAt: 0,
+      result: { verdict: savedAudit.verdict || 'clear', summary: savedAudit.summary || '', model: savedAudit.model || 'gemini-4-neon', seconds: savedAudit.seconds || 0, findings: Array.isArray(savedAudit.findings) ? savedAudit.findings : [] },
+      dismissed: new Set(savedAudit.dismissed || []),
+      dismissedNotes: [...(savedAudit.dismissedNotes || [])],
+      undo: null, note: ''
+    }
+    : { busy: false, error: '', caseState: state.caseState, startedAt: 0, result: null, dismissed: new Set(), dismissedNotes: [], undo: null, note: '' };
   syncPrimary();
   state.dirty = false;
   state.activePart = Math.min(activePart, caseState.parts.length - 1);
@@ -2473,6 +2484,8 @@ function applyReconcilePatch(item) {
   const cs = state.caseState;
   const patch = item?.patch;
   if (!cs || !patch || !cs.parts[patch.partIndex]) return;
+  const beforeGen = state.lastOut?.generated || generateCase(state.templates, cs).generated;
+  const prevEdits = cs.edits ? { ...cs.edits } : {};
   const target = cs.parts[patch.partIndex];
   const prev = {};
   for (const [k, v] of Object.entries(patch.fields || {})) {
@@ -2480,12 +2493,16 @@ function applyReconcilePatch(item) {
     prev[k] = Array.isArray(cur) ? [...cur] : cur;
     target.values[k] = Array.isArray(v) ? [...v] : v;
   }
-  state.reconcileUndo = { caseState: cs, partIndex: patch.partIndex, prev };
+  const afterOut = generateCase(state.templates, cs);
+  const splice = spliceEditedBlocks(cs.edits, beforeGen, afterOut.generated);
+  if (splice.updated.length) cs.edits = splice.edits;
+  state.reconcileUndo = { caseState: cs, partIndex: patch.partIndex, prev, prevEdits };
   markDirty();
   cacheCase(cs);
   render();
   const label = item.kind === 'deposit' ? 'peritoneal findings' : item.kind === 'margin' ? 'separate margins' : 'satellite nodes';
-  toast(`Synced ${label} into (${item.primaryLabel})`);
+  const editNote = splice.skipped.length ? ` (${splice.skipped.join(', ')} has manual edits on that line — review or run Proofread & audit)` : splice.updated.length ? ` and updated edited ${splice.updated.join(', ')}` : '';
+  toast(`Synced ${label} into (${item.primaryLabel})${editNote}`);
 }
 
 function undoReconcileSync() {
@@ -2497,6 +2514,7 @@ function undoReconcileSync() {
     if (v === undefined) delete target.values[k];
     else target.values[k] = v;
   }
+  if (u.prevEdits) cs.edits = { ...u.prevEdits };
   state.reconcileUndo = null;
   markDirty();
   cacheCase(cs);
@@ -2560,7 +2578,11 @@ function renderProofBox(out) {
     } else if (busy) {
       box.append(el('p', { class: 'proof-line', text: `Proofreading running since ${clock(state.proof.startedAt)}.${auditResult ? ` Staging audit: ${auditResult.summary} (${auditResult.model || 'gemini-4-neon'} HIGH, ${auditResult.seconds || 0}s)` : ' You can keep working.'}` }));
     } else if (auditResult || record?.at) {
-      if (auditResult) box.append(el('p', { class: 'proof-line', text: `Staging audit: ${auditResult.summary} (${auditResult.model || 'gemini-4-neon'} HIGH, ${auditResult.seconds || 0}s)` }));
+      if (auditResult) {
+        const stale = auditChangedSections(state.caseState?.audit, sections);
+        const staleNote = stale.length ? ` — changed since audit: ${stale.join(', ')}` : '';
+        box.append(el('p', { class: 'proof-line', text: `Staging audit: ${auditResult.summary} (${auditResult.model || 'gemini-4-neon'} HIGH, ${auditResult.seconds || 0}s)${staleNote}` }));
+      }
       if (record?.at) box.append(el('p', { class: 'proof-line', text: recordSummary(record, sections) }));
     } else {
       box.append(el('p', { class: 'proof-line', text: autoProofreadOn() ? 'Runs Staging audit (Neon HIGH) and Proofreading (Neon MEDIUM) in parallel. Marking Ready auto-runs proofreading only.' : 'Runs Staging audit (Neon HIGH) and Proofreading (Neon MEDIUM) in parallel.' }));
@@ -3060,7 +3082,18 @@ function auditRow(f, out) {
   const suggestedRule = `In staging audit, do not flag: ${f.title}`;
   actions.append(el('button', { type: 'button', class: 'btn ghost small', text: 'Flag', title: 'Flag bad audit item or save a personal rule', onclick: () => { aiFlag.key = aiFlag.key === fKey ? '' : fKey; renderReport(); } }));
   actions.append(el('button', { type: 'button', class: 'btn ghost small', text: '+ Rule', title: 'Save a personal AI preference rule', onclick: () => promptAddAiRule(suggestedRule) }));
-  actions.append(el('button', { type: 'button', class: 'btn ghost small', text: 'Dismiss', onclick: () => { state.audit.dismissed.add(f.key); recordAiEvent({ workflow: 'audit', action: 'dismissed', templateId: activeTemplateId(), tag: f.category }); renderReport(); } }));
+  actions.append(el('button', { type: 'button', class: 'btn ghost small', text: 'Dismiss', onclick: () => {
+    state.audit.dismissed.add(f.key);
+    const noteLine = `${f.category}: ${f.title}`;
+    state.audit.dismissedNotes = [...new Set([...(state.audit.dismissedNotes || []), noteLine])].slice(-20);
+    if (state.caseState?.audit) {
+      state.caseState.audit.dismissed = [...state.audit.dismissed];
+      state.caseState.audit.dismissedNotes = [...state.audit.dismissedNotes];
+      cacheCase(state.caseState);
+    }
+    recordAiEvent({ workflow: 'audit', action: 'dismissed', templateId: activeTemplateId(), tag: f.category });
+    renderReport();
+  } }));
   const picker = flagPickerRow({ workflow: 'audit', key: fKey, model: state.audit.result?.model || 'gemini-4-neon', tag: f.category, suggestedRule });
   const itemCls = f.severity === 'critical' ? 'flag' : f.fieldPatch || f.textPatch ? 'edit' : 'look';
   return el('li', { class: `proof-item ${itemCls} audit-${sevKey}` }, head, body, actions, picker);
@@ -3074,7 +3107,16 @@ async function runStagingAudit({ quiet = false, token: sharedToken = '' } = {}) 
     return { ok: false, count: 0 };
   }
   const sections = reportSections(state.lastOut);
-  const req = buildAuditPrompt({ caseState: cs, parts: cs.parts, schemaFor: (p) => schemaOf(p), sections, reconciliation: state.lastOut?.reconciliation });
+  const priorNotes = state.audit.caseState === cs ? [...(state.audit.dismissedNotes || [])] : [...(cs.audit?.dismissedNotes || [])];
+  const req = buildAuditPrompt({
+    caseState: cs,
+    parts: cs.parts,
+    schemaFor: (p) => schemaOf(p),
+    sections,
+    reconciliation: state.lastOut?.reconciliation,
+    edited: state.lastOut?.edited,
+    dismissedNotes: priorNotes
+  });
   if (req.error) {
     if (!quiet) toast(req.error);
     return { ok: false, count: 0, error: req.error };
@@ -3086,7 +3128,7 @@ async function runStagingAudit({ quiet = false, token: sharedToken = '' } = {}) 
     if (!quiet) toast('Sign in to Google first to run Staging audit');
     return { ok: false, count: 0, error: 'auth' };
   }
-  state.audit = { busy: true, error: '', caseState: cs, startedAt: Date.now(), result: null, dismissed: new Set(), undo: null, note: '' };
+  state.audit = { busy: true, error: '', caseState: cs, startedAt: Date.now(), result: null, dismissed: new Set(), dismissedNotes: priorNotes, undo: null, note: '' };
   renderReport();
   let ok = false;
   let count = 0;
@@ -3103,6 +3145,8 @@ async function runStagingAudit({ quiet = false, token: sharedToken = '' } = {}) 
     if (!parsed.readable) throw new Error('Gemini returned an unreadable audit response; try again.');
     const vetted = vetAuditFindings(parsed, cs.parts, (p) => schemaOf(p), sections);
     state.audit.result = { ...vetted, model: ans.model || 'gemini-4-neon', seconds: ans.seconds || 0 };
+    cs.audit = makeAuditRecord(state.audit.result, sections, [...state.audit.dismissed], state.audit.dismissedNotes);
+    cacheCase(cs);
     recordAiEvent({ workflow: 'audit', action: 'run', templateId: activeTemplateId(), model: ans.model || 'gemini-4-neon', seconds: ans.seconds || 0, count: vetted.findings.length });
     ok = true;
     count = vetted.findings.length;
@@ -3123,15 +3167,23 @@ function applyAuditFix(f) {
     const fp = f.fieldPatch;
     const part = cs.parts[fp.partIndex];
     if (!part) return toast('Target part no longer exists');
+    const beforeGen = state.lastOut?.generated || generateCase(state.templates, cs).generated;
+    const prevEdits = cs.edits ? { ...cs.edits } : {};
     const snap = applyAuditFieldPatch(schemaOf(part), templateOf(part).generator, part, fp);
-    state.audit.undo = { caseState: cs, partIndex: fp.partIndex, ...snap };
+    const afterOut = generateCase(state.templates, cs);
+    const splice = spliceEditedBlocks(cs.edits, beforeGen, afterOut.generated);
+    if (splice.updated.length) cs.edits = splice.edits;
+    state.audit.undo = { caseState: cs, partIndex: fp.partIndex, prevEdits, ...snap };
     state.audit.dismissed.add(f.key);
-    state.audit.note = `Updated Part ${fp.partLabel} · ${fp.fieldLabel} in the form (Undo last fix reverts it).`;
+    if (cs.audit) cs.audit.dismissed = [...state.audit.dismissed];
+    const editNote = splice.skipped.length ? ` (${splice.skipped.join(', ')} has manual edits on that line)` : splice.updated.length ? ` and updated edited ${splice.updated.join(', ')}` : '';
+    state.audit.note = `Updated (${fp.partLabel}) · ${fp.fieldLabel} in the form${editNote} (Undo last fix reverts it).`;
     state.activePart = fp.partIndex;
     recordAiEvent({ workflow: 'audit', action: 'applied', templateId: templateIdOf(cs, part), tag: f.category });
     markDirty();
+    cacheCase(cs);
     render();
-    toast(`Updated ${fp.fieldLabel} in Part ${fp.partLabel}`);
+    toast(`Updated ${fp.fieldLabel} in (${fp.partLabel})${editNote}`);
     return;
   }
   if (f.textPatch) {
@@ -3152,8 +3204,10 @@ function applyAuditFix(f) {
     }
     state.audit.undo = { caseState: cs, kind: 'case', snapCase };
     state.audit.dismissed.add(f.key);
+    if (cs.audit) cs.audit.dismissed = [...state.audit.dismissed];
     recordAiEvent({ workflow: 'audit', action: 'applied', templateId: activeTemplateId(), tag: f.category });
     markDirty();
+    cacheCase(cs);
     render();
     toast(`Applied fix to ${tp.sectionLabel}`);
   }
@@ -3168,6 +3222,7 @@ function undoAuditFix() {
     if (part && part.label === u.partLabel) {
       part.values = Object.fromEntries(u.previous.map(([k, v]) => [k, Array.isArray(v) ? [...v] : v]));
     }
+    if (u.prevEdits) cs.edits = { ...u.prevEdits };
   } else if (u.kind === 'case' && u.snapCase) {
     Object.assign(cs, u.snapCase);
   }

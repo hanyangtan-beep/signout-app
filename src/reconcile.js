@@ -1343,3 +1343,66 @@ export function formatReconciliationForAudit(recon) {
   }
   return lines.join('\n');
 }
+
+const SPLICE_BLOCKS = ['microscopy', 'diagnosis', 'comment'];
+
+function replaceOnce(haystack, needle, replacement) {
+  if (!needle) return null;
+  const at = haystack.indexOf(needle);
+  if (at < 0 || haystack.indexOf(needle, at + 1) >= 0) return null;
+  return haystack.slice(0, at) + replacement + haystack.slice(at + needle.length);
+}
+
+/**
+ * Carry the minimal generated-text diff (`beforeGen` -> `afterGen`) into any manually `edited`
+ * report blocks (`edits[block]`) without touching unrelated custom prose.
+ * Returns `{ edits, updated, skipped }`.
+ */
+export function spliceEditedBlocks(edits, beforeGen = {}, afterGen = {}) {
+  const nextEdits = edits ? { ...edits } : {};
+  const updated = [];
+  const skipped = [];
+
+  for (const key of SPLICE_BLOCKS) {
+    const curEdit = nextEdits[key];
+    if (typeof curEdit !== 'string' || !curEdit.trim()) continue;
+    const beforeText = String(beforeGen?.[key] ?? '').trim();
+    const afterText = String(afterGen?.[key] ?? '').trim();
+    if (beforeText === afterText) continue;
+
+    const bLines = beforeText ? beforeText.split('\n') : [];
+    const aLines = afterText ? afterText.split('\n') : [];
+    let prefix = 0;
+    while (prefix < bLines.length && prefix < aLines.length && bLines[prefix] === aLines[prefix]) prefix++;
+    let suffix = 0;
+    while (
+      suffix < (bLines.length - prefix) &&
+      suffix < (aLines.length - prefix) &&
+      bLines[bLines.length - 1 - suffix] === aLines[aLines.length - 1 - suffix]
+    ) suffix++;
+
+    const oldChunk = bLines.slice(prefix, bLines.length - suffix).join('\n');
+    const newChunk = aLines.slice(prefix, aLines.length - suffix).join('\n');
+
+    let patched = null;
+    if (oldChunk) {
+      patched = replaceOnce(curEdit, oldChunk, newChunk);
+      if (patched !== null && !newChunk) patched = patched.replace(/\n{3,}/g, '\n\n').trim();
+    } else if (newChunk) {
+      // Pure insertion: anchor on the immediately preceding or following unchanged line.
+      const prevAnchor = prefix > 0 ? bLines[prefix - 1] : '';
+      const nextAnchor = suffix > 0 ? bLines[bLines.length - suffix] : '';
+      if (prevAnchor) patched = replaceOnce(curEdit, prevAnchor, `${prevAnchor}\n${newChunk}`);
+      if (patched === null && nextAnchor) patched = replaceOnce(curEdit, nextAnchor, `${newChunk}\n${nextAnchor}`);
+    }
+
+    if (patched !== null && patched !== curEdit) {
+      nextEdits[key] = patched;
+      updated.push(key);
+    } else {
+      skipped.push(key);
+    }
+  }
+
+  return { edits: nextEdits, updated, skipped };
+}

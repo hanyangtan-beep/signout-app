@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { generateCase, createPart } from '../src/engine.js';
-import { extractLungStation, formatReconciliationForAudit } from '../src/reconcile.js';
-import { buildAuditPrompt } from '../src/aiaudit.js';
+import { extractLungStation, formatReconciliationForAudit, spliceEditedBlocks } from '../src/reconcile.js';
+import { buildAuditPrompt, makeAuditRecord, auditChangedSections } from '../src/aiaudit.js';
 
 import lymphNodeGen from '../generators/lymphnode.js';
 import peritonealGen from '../generators/peritoneal_nodule.js';
@@ -521,4 +521,57 @@ test('larynx_carcinoma reuses H&N nodal reconciliation with schema-specific ENE 
   Object.assign(cs.parts[0].values, item.patch.fields);
   const out2 = generateCase(templates, cs);
   assert.equal(out2.reconciliation.items.find((i) => i.kind === 'nodes').status, 'synced');
+});
+
+test('spliceEditedBlocks updates changed staging lines inside manually edited blocks and preserves custom prose', () => {
+  const beforeGen = {
+    diagnosis: '(A) ASCENDING COLON, right hemicolectomy\n- INVASIVE ADENOCARCINOMA, moderately differentiated\n- margins clear\n- pT3 (AJCC 8th edition)'
+  };
+  const afterGen = {
+    diagnosis: '(A) ASCENDING COLON, right hemicolectomy\n- INVASIVE ADENOCARCINOMA, moderately differentiated\n- 1 of 3 lymph nodes involved; margins clear\n- pT3 pN1a (AJCC 8th edition), stage IIIB (if cM0)'
+  };
+  // User customised the tumour wording but left the margin & stage lines untouched
+  const edits = {
+    diagnosis: '(A) ASCENDING COLON, right hemicolectomy\n- INVASIVE ADENOCARCINOMA, poorly differentiated with mucinous features (hand-edited)\n- margins clear\n- pT3 (AJCC 8th edition)'
+  };
+  const res = spliceEditedBlocks(edits, beforeGen, afterGen);
+  assert.deepEqual(res.updated, ['diagnosis']);
+  assert.deepEqual(res.skipped, []);
+  assert.match(res.edits.diagnosis, /hand-edited/);
+  assert.match(res.edits.diagnosis, /pT3 pN1a/);
+
+  // Conflict case: user already hand-rewrote the staging line -> skip safely
+  const conflict = spliceEditedBlocks({ diagnosis: '(A) COLON\n- custom stage line' }, beforeGen, afterGen);
+  assert.deepEqual(conflict.updated, []);
+  assert.deepEqual(conflict.skipped, ['diagnosis']);
+  assert.equal(conflict.edits.diagnosis, '(A) COLON\n- custom stage line');
+});
+
+test('buildAuditPrompt tags manually edited blocks and includes previously dismissed notes', () => {
+  const cs = { templateId: 'colon_resection', meta: {}, parts: [makePart('colon_resection', 'A', {})] };
+  const req = buildAuditPrompt({
+    caseState: cs,
+    parts: cs.parts,
+    schemaFor: (p) => templates[p.templateId].schema,
+    sections: [{ key: 'diagnosis', tag: 'DX', label: 'Diagnosis', text: '(A) COLON - custom edited dx' }],
+    edited: { diagnosis: true },
+    dismissedNotes: ['margins: Radial margin distance pending further levels']
+  });
+  assert.match(req.prompt, /\[DX \(manually edited\)\]/);
+  assert.match(req.prompt, /\[PREVIOUSLY REVIEWED & DISMISSED BY CONSULTANT\]/);
+  assert.match(req.prompt, /Radial margin distance pending/);
+});
+
+test('makeAuditRecord and auditChangedSections track stale sections across revisions', () => {
+  const s1 = [
+    { key: 'microscopy', label: 'Synoptic', text: 'Synoptic v1' },
+    { key: 'diagnosis', label: 'Diagnosis', text: 'Diagnosis v1' }
+  ];
+  const rec = makeAuditRecord({ verdict: 'clear', summary: 'Clear', findings: [] }, s1, ['k1'], ['staging: reviewed']);
+  assert.deepEqual(auditChangedSections(rec, s1), []);
+  const s2 = [
+    { key: 'microscopy', label: 'Synoptic', text: 'Synoptic v1' },
+    { key: 'diagnosis', label: 'Diagnosis', text: 'Diagnosis v2 (updated IHC)' }
+  ];
+  assert.deepEqual(auditChangedSections(rec, s2), ['Diagnosis']);
 });
