@@ -736,8 +736,8 @@ function renderCaseId() {
 /** Example / New / Open collapse into this menu on narrower screens; the inline buttons stay the source of truth. */
 function initCaseMenu() {
   const items = [['Example', () => nodes.example.click()], ['New case', () => nodes.newCase.click()],
-    // Where Save & new would add a row to the bar (860 px and below) it is listed here instead.
-    ['Save & new', () => nodes.saveNew.click(), 'narrow-only'], ['Open…', () => nodes.open.click()], ['Batch frozen…', () => openFrozenBatch()]];
+    // Where Save & new and Open Doc would add a row to the bar (860 px and below) they are listed here instead.
+    ['Save & new', () => nodes.saveNew.click(), 'narrow-only'], ['Open Doc', () => openCurrentDoc(), 'narrow-only'], ['Open…', () => nodes.open.click()], ['Batch frozen…', () => openFrozenBatch()]];
   // Walking away from a shared reporting station mid-list: drop the token and return to the gate.
   if (gateEnabled(location.hostname)) items.push(['Lock', () => lockApp()]);
   nodes.caseMenuList.replaceChildren(...items.map(([label, run, only]) => el('button', {
@@ -4133,10 +4133,18 @@ function renderSaveStatus() {
       ? (state.dirty ? `Open Google Doc (edited since save · ${relTime(d.savedAt)})` : `Open Google Doc (saved ${relTime(d.savedAt)})`)
       : (acc ? `Look up saved Google Doc for ${acc} in Drive` : 'Save case to Drive first');
   }
-  nodes.save.classList.toggle('primary', state.dirty && !!state.caseState?.meta?.accession);
+  const saveLabel = state.saving ? 'Saving…' : (d?.savedAt && !state.dirty ? 'Saved' : 'Save');
+  const savePrimary = state.dirty && !!state.caseState?.meta?.accession;
+  nodes.save.classList.toggle('primary', savePrimary);
   nodes.save.classList.toggle('is-dirty', state.dirty);
   nodes.save.classList.toggle('is-saved', !state.dirty && !!d?.savedAt);
   nodes.save.title = text;
+  const mSave = $('#m-save');
+  if (mSave) {
+    mSave.textContent = saveLabel;
+    mSave.disabled = state.saving;
+    mSave.classList.toggle('primary', savePrimary);
+  }
   renderCaseId();
 }
 
