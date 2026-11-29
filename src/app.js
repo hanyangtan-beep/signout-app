@@ -4600,7 +4600,7 @@ async function parseFrozenBatchWithAi() {
     toast(msg);
   } finally {
     fb.busy = false;
-    if (aiBtn) { aiBtn.disabled = false; aiBtn.textContent = 'Parse with AI'; }
+    if (aiBtn) { aiBtn.disabled = false; aiBtn.textContent = 'Parse & tidy with AI'; }
     renderFrozenBatch();
   }
 }

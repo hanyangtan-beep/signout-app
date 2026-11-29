@@ -441,3 +441,51 @@ test('Wave 3A: AI batch transcript prompt, house-style gross formatting, block-k
   assert.match(built.meta.blockKey, /Blocks 1-2: Tumour tissue/);
   assert.doesNotMatch(built.meta.macro, /Blocks 1-2:/);
 });
+
+test('continuation sublabels without repeated accession, period before Sublabel A, colonless Specimen label, and ORGAN house head preservation', () => {
+  const sample = `Specimen number 26BX33881. Sublabel A, left cheek skin. Received fresh two strips of skin tissue. The larger piece measures 1.5 x 0.1 x 0.1 cm, and the smaller piece measures 0.6 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen number 26BX33881B. Specimen label left lower lid margin. Received fresh a piece of cauterised tan coloured tissue measuring 0.3 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen C, left upper lid margin. Received fresh a piece of cauterised tissue measuring 0.2 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen D, left lower lid conjunctiva. Received fresh a strip of tan coloured tissue measuring 0.5 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen E, left upper lid conjunctiva. A piece of tan coloured tissue measuring 0.2 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen number 26BX33882A. Specimen label left lower lid skin. A strip of skin tissue measuring 1.0 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen B, lateral skin. A strip of skin tissue measuring 2.2 x 0.1 x 0.1 cm, bisected, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen C, left orbital septum. A strip of tan coloured tissue measuring 1.8 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen D, upper lid. A strip of skin tissue measuring 1.1 x 0.2 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.
+
+Specimen E, left lower lid OOM. A strip of cauterised tissue measuring 0.2 x 0.1 x 0.1 cm, all embedded in one frozen block, subsequently converted to paraffin block.`;
+
+  const res = parseFrozenBatch(sample);
+  assert.equal(res.unparsed.length, 0);
+  assert.equal(res.cases.length, 2);
+  assert.deepEqual(res.cases[0].parts.map((p) => p.assignedLabel), ['A', 'B', 'C', 'D', 'E']);
+  assert.equal(res.cases[0].parts[0].specimenLabel, 'left cheek skin');
+  assert.equal(res.cases[0].parts[1].specimenLabel, 'left lower lid margin');
+  assert.equal(res.cases[0].parts[2].specimenLabel, 'left upper lid margin');
+  assert.deepEqual(res.cases[1].parts.map((p) => p.assignedLabel), ['A', 'B', 'C', 'D', 'E']);
+  assert.equal(res.cases[1].parts[0].specimenLabel, 'left lower lid skin');
+  assert.equal(res.cases[1].parts[4].specimenLabel, 'left lower lid OOM');
+
+  // AI-formatted ORGAN, site house head is preserved verbatim in diagnosis lines
+  const aiVetted = vetFrozenBatchAiReply(parseFrozenBatchAiReply(JSON.stringify({
+    cases: [{
+      accession: '26BX33881',
+      parts: [
+        { sublabel: 'A', specimenLabel: 'SKIN, left cheek skin', grossDescription: 'Received in a fresh state are two strips of skin tissue measuring 1.5 x 0.1 x 0.1 cm and 0.6 x 0.1 x 0.1 cm. All embedded in 1 frozen block, and subsequently converted to paraffin block.' },
+        { sublabel: 'B', specimenLabel: 'EYELID, left lower lid margin', grossDescription: 'Received in a fresh state is a piece of cauterised tan-coloured tissue measuring 0.3 x 0.1 x 0.1 cm. All embedded in 1 frozen block, and subsequently converted to paraffin block.' }
+      ]
+    }]
+  })));
+  const built = buildFrozenBatchCase(aiVetted.cases[0], frozenSchema);
+  const out = generateCase(templates, built);
+  assert.match(out.diagnosis, /\(A\) SKIN, left cheek skin, frozen section -/);
+  assert.match(out.diagnosis, /\(B\) EYELID, left lower lid margin, frozen section -/);
+});

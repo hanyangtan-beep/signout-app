@@ -25,19 +25,24 @@ const ACC_SRC = '(?:[0-9]{2}[A-Z]{2}[0-9]{4,6}|[A-Z]{1,3}[0-9]{2}[-/]?[0-9]{4,6}
 //   "Specimen number 26BX30466..."
 //   "Specimen no. 26BX30467B..."
 //   "Case 26BX30468, sublabel A..."
-//   or a bare accession at the start of a line: "26BX32822. Frozen section diagnosis: ..."
+//   a bare accession at the start of a line: "26BX32822. Frozen section diagnosis: ..."
+//   or a continuation sublabel line inheriting the active accession: "Specimen C, left upper lid margin."
+const CONT_HEAD_SRC = '(?:Specimen|Sublabel|Part)\\s+[A-Z](?:\\s*[,.:-]|\\s+)(?!\\s*(?:number|no\\.?|label)\\b)';
 const ENTRY_SPLIT = new RegExp(
-  `(?=(?:^|\\n)\\s*(?:(?:Specimen\\s+(?:number|no\\.?)|Case(?:\\s+(?:number|no\\.?))?)\\s+${ACC_SRC}|${ACC_SRC}(?:[A-Z])?(?:\\.|\\s*,\\s*sublabel\\b|\\s*\\([A-Z]\\))))`,
+  `(?=(?:^|\\n)\\s*(?:(?:Specimen\\s+(?:number|no\\.?)|Case(?:\\s+(?:number|no\\.?))?)\\s+${ACC_SRC}|${ACC_SRC}(?:[A-Z])?(?:\\.|\\s*,\\s*sublabel\\b|\\s*\\([A-Z]\\))|${CONT_HEAD_SRC}))`,
   'i'
 );
 
-// Header line inside one entry
+// Header line inside one entry (handles "26BX33881. Sublabel A, ...", "26BX33881, sublabel A.", "26BX33881B.")
 const ENTRY_HEAD = new RegExp(
-  `^\\s*(?:(?:Specimen\\s+(?:number|no\\.?)|Case(?:\\s+(?:number|no\\.?))?)\\s+)?(${ACC_SRC})(?:([A-Z])(?=\\b|[\\s.,;:])|\\s*(?:,\\s*)?sublabel\\s+([A-Z])\\b|\\s*\\(([A-Z])\\))?\\.?\\s*([\\s\\S]*)$`,
+  `^\\s*(?:(?:Specimen\\s+(?:number|no\\.?)|Case(?:\\s+(?:number|no\\.?))?)\\s+)?(${ACC_SRC})(?:([A-Z])(?=\\b|[\\s.,;:])|\\s*(?:[.,]\\s*)?sublabel\\s+([A-Z])\\b|\\s*\\(([A-Z])\\))?\\s*[.,;:-]?\\s*([\\s\\S]*)$`,
   'i'
 );
 
-const EXPLICIT_LABEL = /^Specimen\s+label\s*:\s*([^.\n]+)\.?\s*([\s\S]*)$/i;
+// Continuation entry without repeated accession (e.g. "Specimen C, left upper lid margin.")
+const CONT_HEAD = /^\s*(?:Specimen|Sublabel|Part)\s+([A-Z])\b\s*[.,;:-]?\s*([\s\S]*)$/i;
+
+const EXPLICIT_LABEL = /^Specimen\s+label(?:\s*:\s*|\s+)([^.\n]+)\.?\s*([\s\S]*)$/i;
 
 // Lead-in words that indicate the gross description has already begun (no implicit label before them)
 const GROSS_LEAD = /^(?:Received|An?\s+(?:ellipse|piece|wedge|circular|irregular|flat|large|small)|Continued\b|Submitted\b|Consists?\b|(?:One|Two|Three|Four|Five|\d+)\s+(?:pieces?|cores?|representative|frozen))/i;
@@ -307,15 +312,29 @@ export function parseFrozenBatch(raw) {
     return byAccession.get(accession);
   };
 
+  let lastAccession = '';
+
   for (const chunk of chunks) {
+    let accession = '';
+    let sublabel = '';
+    let rest = '';
     const m = ENTRY_HEAD.exec(chunk);
-    if (!m) {
-      unparsed.push(chunk);
-      continue;
+    if (m) {
+      accession = normaliseAccession(m[1]);
+      sublabel = (m[2] || m[3] || m[4] || '').toUpperCase();
+      rest = (m[5] || '').trim();
+      lastAccession = accession;
+    } else {
+      const mc = CONT_HEAD.exec(chunk);
+      if (mc && lastAccession) {
+        accession = lastAccession;
+        sublabel = mc[1].toUpperCase();
+        rest = (mc[2] || '').trim();
+      } else {
+        unparsed.push(chunk);
+        continue;
+      }
     }
-    const accession = normaliseAccession(m[1]);
-    const sublabel = (m[2] || m[3] || m[4] || '').toUpperCase();
-    const rest = (m[5] || '').trim();
 
     // Case A: Diagnosis-only bottom summary line ("26BX32822. Frozen section diagnosis: ...")
     if (/^(?:Frozen\s+section\s+diagnosis|Frozen\s+diagnosis|Intraoperative\s+(?:consultation|diagnosis)|FS\s+(?:diagnosis|dx)|Frozen\s+result)\s*[:-]/i.test(rest)) {
@@ -735,7 +754,8 @@ export function buildFrozenBatchCase(batchCase, frozenSchema, {
     if (!preset.scenario && p.scenario) preset.scenario = p.scenario;
     const before = { ...part.values };
     Object.assign(part.values, preset);
-    if (cleanLbl && !part.values.specimenName && !(part.values.scenario === 'Margin' && part.values.mgOrgan && part.values.mgDescriptor)) {
+    const isHouseHead = /^[A-Z][A-Z /()-]{1,30},\s*\S/.test(cleanLbl);
+    if (cleanLbl && (isHouseHead || p.aiFormatted || (!part.values.specimenName && !(part.values.scenario === 'Margin' && part.values.mgOrgan && part.values.mgDescriptor)))) {
       part.values.specimenName = cleanLbl;
     }
     if (part.values.scenario === 'Sentinel lymph node') {
@@ -807,30 +827,39 @@ export const FROZEN_BATCH_RESPONSE_SCHEMA = {
   required: ['cases']
 };
 
-/** Build a structured-JSON Vertex AI prompt to parse messy multi-case frozen section transcripts and polish gross descriptions into house style. */
+/** Build a structured-JSON Vertex AI prompt to parse messy multi-case frozen section transcripts and polish specimen labels and gross descriptions into house style. */
 export function buildFrozenBatchAiPrompt(raw) {
   const text = String(raw || '').trim();
   if (!text) return { error: 'Paste a dictated frozen section transcript first.' };
   const system = [
     'You are a histopathology transcription normaliser for a Hong Kong hospital sign-out app (British English: tumour, haemorrhagic, cauterised, oesophageal, discolouration, tan-coloured, greyish, labelled).',
-    'Split the dictated frozen-section transcript into grouped cases by accession number (e.g. 26BX30467), with one entry per sublabel/part (A, B, C...).',
+    'Split the dictated frozen-section transcript into grouped cases by accession number (e.g. 26BX33881), with one entry per sublabel/part (A, B, C...).',
     '',
     'Rules:',
-    '1. Merge any bottom summary list of frozen section diagnoses and phone-report details onto the matching accession and exact part letters (including mixed per-part diagnoses such as "(A) Carcinoma present. (B)-(C) No malignancy.").',
-    '2. Format every `grossDescription` into concise Hong Kong histopathology house style:',
+    '1. Continuation parts without a repeated accession number (e.g. "Specimen B, lateral skin.", "Specimen C, left upper lid margin.", "Sublabel D, ...") belong to the IMMEDIATELY PRECEDING accession number. Group every continuation part under that accession with its exact part letter.',
+    '2. Format every `specimenLabel` into concise Hong Kong histopathology house head-line style: `ORGAN, site/detail` (UPPERCASE organ followed by comma and lowercase anatomical site/margin/procedure). Strip dictation prefixes like "Sublabel A,", "Specimen label", or "Specimen C,". Do NOT include "(A)" or ", frozen section" in `specimenLabel` (the app adds part letters and ", frozen section" automatically). Examples:',
+    '   - "Sublabel A, left cheek skin" -> "SKIN, left cheek skin"',
+    '   - "Specimen label left lower lid margin" -> "EYELID, left lower lid margin"',
+    '   - "Specimen D, left lower lid conjunctiva" -> "EYELID, left lower lid conjunctiva"',
+    '   - "Specimen C, left orbital septum" -> "ORBITAL SEPTUM, left"',
+    '   - "Specimen E, left lower lid OOM" -> "EYELID, left lower lid orbicularis oculi muscle"',
+    '   - "Specimen label pancreatic margin" -> "PANCREAS, pancreatic margin"',
+    '   - "Specimen label lung left upper lobe apical trisegmentectomy" -> "LUNG, left upper lobe, apical trisegmentectomy"',
+    '3. Merge any bottom summary list of frozen section diagnoses and phone-report details onto the matching accession and exact part letters (including mixed per-part diagnoses such as "(A) Carcinoma present. (B)-(C) No malignancy.").',
+    '4. Format every `grossDescription` into concise Hong Kong histopathology house style:',
     '   - Open with formal passive receipt phrasing: "Received in a fresh state is [a piece of ... / an ellipse of skin / a strip of tan-coloured tissue / a wedge of lung tissue] measuring [L] x [W] x [D] cm." (or "Received in a fresh state are [two/three/multiple] pieces of ... measuring ... and ..."). Preserve area-plus-thickness ("measuring 2 x 0.4 cm in area and up to 0.3 cm thick") and clock-face measurements when dictated.',
     '   - Standardise dimensions to " x " (e.g. "1.3 x 0.4 x 0.5 cm", no "by" or redundant "cm x").',
     '   - Smooth orientation, inking, node-stripping, clip, and smear sentences into crisp prose (e.g. "A stitch marks the tumour side. The stitch side is inked blue and the non-stitch side is inked black.", "The fatty tissue is stripped off.", "A metallic marker clip is identified within.", "Smears are taken.").',
     '   - When block count/handling IS dictated, close with house-style wording using Arabic numerals: e.g. "Serially sectioned in a bread-loaf fashion and all embedded in 1 frozen block, and subsequently converted to paraffin block." / "Bisected and all embedded in 2 frozen blocks, and subsequently converted to paraffin blocks." / "All embedded in 1 frozen block, and subsequently converted to paraffin block." Only include "and subsequently converted to paraffin block(s)" when paraffin conversion was dictated (keep "kept frozen" or "in 1 block" if dictated that way).',
-    '   - When block contents are dictated (e.g. "Block one: one bisected lymph node. Block two: fatty tissue."), put them at the end of `grossDescription` on separate bullet lines starting with "- Block 1: ...", "- Block 2: ...", or "- Blocks 1-2: ..." so the app can split them into the Block key automatically.',
+    '   - When block contents are dictated (e.g. "Block one: one bisected lymph node. Block two: fatty tissue." or "block one, frozen block; block two, paraffin block"), put them at the end of `grossDescription` on separate bullet lines starting with "- Block 1: ...", "- Block 2: ...", or "- Blocks 1-2: ..." so the app can split them into the Block key automatically.',
     '   - Do NOT prepend "(A)" or "(B)" to `grossDescription` (the app adds part letters automatically).',
-    '3. Preserve all clinical facts, dimensions, inking, orientation, and block keys faithfully; fix obvious speech-to-text typos ONLY when unambiguous (e.g. "representative plot" -> "representative block", "BRIAN" -> "BRAIN", "Continued fresh" -> "Received in a fresh state") and note any fix in `notes`.',
-    '4. NEVER invent a frozen diagnosis, block count, dimension, conversion, or clinician name that was not dictated — leave omitted fields as empty strings "" and omit undictated sentences so QC checks still catch missing items.',
-    '5. Never include patient names or HKID numbers.'
+    '5. Preserve all clinical facts, dimensions, inking, orientation, and block keys faithfully; fix obvious speech-to-text typos ONLY when unambiguous (e.g. "representative plot" -> "representative block", "BRIAN" -> "BRAIN", "Continued fresh" -> "Received in a fresh state") and note any fix in `notes`.',
+    '6. NEVER invent a frozen diagnosis, block count, dimension, conversion, or clinician name that was not dictated — leave omitted fields as empty strings "" and omit undictated sentences so QC checks still catch missing items.',
+    '7. Never include patient names or HKID numbers.'
   ].join('\n');
   return {
     system,
-    prompt: `Parse the following dictated frozen section transcript into grouped cases and parts, formatting each grossDescription into house style:\n\n${text}`
+    prompt: `Parse the following dictated frozen section transcript into grouped cases and parts, formatting each specimenLabel into ORGAN, site house style and each grossDescription into house style:\n\n${text}`
   };
 }
 
@@ -890,7 +919,8 @@ export function vetFrozenBatchAiReply(parsed) {
         finalDiagnosis,
         blocks,
         scenario,
-        warnings
+        warnings,
+        aiFormatted: true
       };
       entries.push(entry);
       return entry;
