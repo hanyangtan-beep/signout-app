@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { parseFrozenBatch, buildFrozenBatchCase, standardiseDimensions } from '../src/frozenbatch.js';
+import { parseFrozenBatch, buildFrozenBatchCase, standardiseDimensions, splitMultiPartFrozenDx, buildFrozenBatchAiPrompt, parseFrozenBatchAiReply, vetFrozenBatchAiReply } from '../src/frozenbatch.js';
 import { generateCase, applyPreset } from '../src/engine.js';
 import frozen, { marginOrgan, pairTemplate, stageable, isSkinFrozen } from '../generators/frozen.js';
 import skinexcision from '../generators/skinexcision.js';
@@ -347,4 +347,97 @@ test('skin frozen specimens pair with skin_excision and prefillFromFrozen maps s
   assert.equal(pre.marginScheme, 'Clock-face (12 / 3 / 6 / 9 / deep)');
   assert.equal(pre.diagnosis, 'Nodular basal cell carcinoma');
   assert.equal(pre.completeness, 'Complete');
+});
+
+test('Wave 1: multi-part differential frozen Dx, hyphenated DCIS, phone variants, SLN1, and safe Other fallback', () => {
+  const segs = splitMultiPartFrozenDx('(A) Carcinoma present. (B)-(D)&(F) Negative. (E) Focal low grade dysplasia.');
+  assert.equal(segs.length, 3);
+  assert.deepEqual(segs[0].letters, ['A']);
+  assert.deepEqual(segs[1].letters, ['B', 'C', 'D', 'F']);
+  assert.deepEqual(segs[2].letters, ['E']);
+
+  const transcript = `Specimen number 26BX70001, sublabel A. Right breast medial margin. Received fresh fibroadipose tissue measuring 2 by 1 by 0.5 cm. All embedded in one frozen block. Frozen section diagnosis: Ductal carcinoma in-situ (high grade), involves the non-stitched margin. The frozen section report was phone reported to Dr Mak at 11:39 on 12/07/2026.
+
+Specimen number 26BX70002. Right breast medial margin. Received fresh fibroadipose tissue measuring 2 by 1 by 0.5 cm. All embedded in one frozen block. Frozen section diagnosis: DCIS with cancerization of lobules; 0.7 mm from non-stitched margin. The frozen section was phone reported to Dr Mak at 13:30 on 12/07/2026.
+
+Specimen number 26BX70003. Left thyroid tumour. Received fresh a nodule measuring 2 by 1 by 1 cm. All embedded in one frozen block. Frozen section diagnosis: Follicular lesion with Hurthle cell change.
+
+Specimen number 26BX70004. Right upper lobe bronchial resection margin. Received fresh a piece of tissue measuring 1 by 0.4 by 0.2 cm. All embedded in one frozen block. Frozen section diagnosis: No malignancy.`;
+
+  const parsed = parseFrozenBatch(transcript);
+  assert.equal(parsed.cases.length, 4);
+  assert.equal(parsed.cases[0].fsReportedTo, 'Dr Mak');
+  assert.equal(parsed.cases[1].fsTime, '13:30');
+
+  const c1 = buildFrozenBatchCase(parsed.cases[0], frozenSchema);
+  assert.equal(c1.parts[0].values.marginResult, 'DCIS present at margin');
+
+  const c2 = buildFrozenBatchCase(parsed.cases[1], frozenSchema);
+  assert.equal(c2.parts[0].values.marginResult, 'DCIS close to margin');
+  assert.equal(c2.parts[0].values.marginDistance, '0.7');
+
+  // Unmapped follicular/Hurthle lesion must fall back to Other (never Benign!)
+  const c3 = buildFrozenBatchCase(parsed.cases[2], frozenSchema);
+  assert.equal(c3.parts[0].values.scenario, 'Other');
+  assert.match(generateCase(templates, c3).intraop, /Follicular lesion with Hurthle cell change/);
+
+  // Bronchial resection margin must route to Margin (never Lung wedge -> Adenocarcinoma!)
+  const c4 = buildFrozenBatchCase(parsed.cases[3], frozenSchema);
+  assert.equal(c4.parts[0].values.scenario, 'Margin');
+  assert.match(generateCase(templates, c4).intraop, /No malignancy\./);
+});
+
+test('Wave 2A: Peritoneum / omentum scenario routes cleanly and generates negative & metastatic reports', () => {
+  const transcript = `Specimen number 26BX71001, sublabel A. Peritoneal biopsy. Received fresh a piece of fibroadipose tissue measuring 0.8 by 0.5 by 0.2 cm. All embedded in one frozen block.
+
+Specimen number 26BX71001, sublabel B. Omentum biopsy. Received fresh a piece of fibroadipose tissue measuring 1 by 0.6 by 0.3 cm. All embedded in one frozen block.
+
+26BX71001. Frozen section diagnosis: (A) Negative for malignancy. (B) Metastatic adenocarcinoma.`;
+
+  const parsed = parseFrozenBatch(transcript);
+  const built = buildFrozenBatchCase(parsed.cases[0], frozenSchema);
+  assert.equal(built.parts[0].values.scenario, 'Peritoneum / omentum');
+  assert.equal(built.parts[1].values.scenario, 'Peritoneum / omentum');
+  assert.equal(built.parts[0].values.peritResult, 'Negative');
+  assert.equal(built.parts[1].values.peritResult, 'Metastatic adenocarcinoma');
+  const out = generateCase(templates, built);
+  assert.match(out.intraop, /\(A\) Negative for malignancy\./);
+  assert.match(out.intraop, /\(B\) Metastatic adenocarcinoma\./);
+  assert.match(out.microscopy, /benign mesothelium/);
+});
+
+test('Wave 3A: AI batch transcript prompt, house-style gross formatting, block-key splitting, and vetting', () => {
+  const req = buildFrozenBatchAiPrompt('Specimen number 26BX72001. BRIAN tumour. Received fresh 1 by 1 cm. Frozen section diagnosis: Meningioma.');
+  assert.ok(!req.error && req.system && req.prompt);
+  assert.match(req.system, /Received in a fresh state is/);
+  assert.match(req.system, /subsequently converted to paraffin block/);
+  assert.match(req.system, /- Block 1:/);
+  const reply = parseFrozenBatchAiReply(JSON.stringify({
+    cases: [{
+      accession: '26bx72001',
+      fsReportedTo: 'dr low',
+      fsTime: '1530',
+      fsDate: '16/12/2026',
+      parts: [{
+        sublabel: 'a',
+        specimenLabel: 'Brain tumour, right frontal,',
+        grossDescription: '(A) Received in a fresh state is a piece of soft whitish tissue measuring 1 x 1 cm. Smears are taken. All embedded in 3 frozen blocks, and subsequently converted to paraffin blocks.\n- Blocks 1-2: Tumour tissue\n- Block 3: Remaining tissue',
+        frozenDiagnosis: 'Meningioma.'
+      }]
+    }],
+    notes: ['Corrected STT typo BRIAN -> Brain']
+  }));
+  assert.equal(reply.readable, true);
+  const vetted = vetFrozenBatchAiReply(reply);
+  assert.equal(vetted.cases.length, 1);
+  assert.equal(vetted.cases[0].accession, '26BX72001');
+  assert.equal(vetted.cases[0].fsReportedTo, 'Dr Low');
+  assert.equal(vetted.cases[0].parts[0].specimenLabel, 'Brain tumour, right frontal');
+  assert.ok(!vetted.cases[0].parts[0].grossDescription.startsWith('(A)'));
+  const built = buildFrozenBatchCase(vetted.cases[0], frozenSchema);
+  assert.equal(built.parts[0].values.scenario, 'CNS / pituitary');
+  assert.equal(built.parts[0].values.cnsResult, 'Meningioma');
+  assert.equal(built.meta.useLisBlockKey, true);
+  assert.match(built.meta.blockKey, /Blocks 1-2: Tumour tissue/);
+  assert.doesNotMatch(built.meta.macro, /Blocks 1-2:/);
 });

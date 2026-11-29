@@ -15,7 +15,7 @@ import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus,
 import { normaliseAccession, phiWarnings, STATUSES, statusOf } from './docformat.js';
 import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget } from './lisbridge.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
-import { parseFrozenBatch, buildFrozenBatchCase } from './frozenbatch.js';
+import { parseFrozenBatch, buildFrozenBatchCase, FROZEN_BATCH_RESPONSE_SCHEMA, buildFrozenBatchAiPrompt, parseFrozenBatchAiReply, vetFrozenBatchAiReply } from './frozenbatch.js';
 import { applyMacroToCase } from './macroparse.js';
 import { britishise } from './style.js';
 import { spanFull, groupProgress as progressOf } from './formlayout.js';
@@ -4548,10 +4548,72 @@ async function saveSelectedFrozenBatch() {
   }
 }
 
+async function parseFrozenBatchWithAi() {
+  if (fb.busy) return;
+  const raw = $('#fb-input')?.value || '';
+  const req = buildFrozenBatchAiPrompt(raw);
+  const progress = $('#fb-progress');
+  const aiBtn = $('#fb-parse-ai');
+  if (req.error) { if (progress) progress.textContent = req.error; return toast(req.error); }
+  const token = await getToken(state.config, { interactive: false }).catch(() => '');
+  if (!token) {
+    const msg = 'Sign in to Google first to parse transcripts with AI.';
+    if (progress) progress.textContent = msg;
+    return toast(msg);
+  }
+  fb.busy = true;
+  if (aiBtn) { aiBtn.disabled = true; aiBtn.textContent = 'Parsing…'; }
+  if (progress) progress.textContent = 'Asking Gemini 3.8 Flash to parse transcript and format gross into house style…';
+  renderFrozenBatch();
+  try {
+    const ans = await vertexDraft({
+      system: withAiRules(req.system),
+      prompt: req.prompt,
+      responseSchema: FROZEN_BATCH_RESPONSE_SCHEMA,
+      thinkingLevel: 'LOW',
+      maxOutputTokens: 8192,
+      proxyUrl: loadVertexSettings().proxyUrl,
+      token
+    });
+    const parsedReply = parseFrozenBatchAiReply(ans.text);
+    if (!parsedReply.readable) throw new Error('Gemini returned an unreadable batch transcript; try again.');
+    const vetted = vetFrozenBatchAiReply(parsedReply);
+    recordAiEvent({ workflow: 'frozen-batch', action: 'run', templateId: 'frozen_section', model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: vetted.cases.length });
+    if (!vetted.cases.length) {
+      const msg = `Gemini (${ans.seconds || 0}s) found no cases in that transcript.`;
+      if (progress) progress.textContent = msg;
+      return toast(msg);
+    }
+    fb.parsed = vetted;
+    fb.saved.clear();
+    fb.selected = new Set(
+      vetted.cases
+        .filter((c) => c.accession && !fb.existing.has(normaliseAccession(c.accession)))
+        .map((_, i) => i)
+    );
+    const msg = `AI parsed ${vetted.entries.length} entr${vetted.entries.length === 1 ? 'y' : 'ies'} into ${vetted.cases.length} case${vetted.cases.length === 1 ? '' : 's'} (${ans.seconds || 0}s)`;
+    if (progress) progress.textContent = msg;
+    toast(msg);
+  } catch (err) {
+    const msg = err?.message || 'AI batch parsing failed.';
+    if (progress) progress.textContent = msg;
+    toast(msg);
+  } finally {
+    fb.busy = false;
+    if (aiBtn) { aiBtn.disabled = false; aiBtn.textContent = 'Parse with AI'; }
+    renderFrozenBatch();
+  }
+}
+
 function renderFrozenBatch() {
   const summary = $('#fb-summary');
   const preview = $('#fb-preview');
   const saveBtn = $('#fb-save-all');
+  const aiBtn = $('#fb-parse-ai');
+  if (aiBtn) {
+    aiBtn.hidden = !aiEnabled();
+    aiBtn.disabled = fb.busy || !($('#fb-input')?.value || '').trim();
+  }
   if (!summary || !preview || !saveBtn) return;
   const p = fb.parsed;
   if (!p || !p.cases.length) {
@@ -4625,6 +4687,7 @@ function renderFrozenBatch() {
 function initFrozenBatch() {
   nodes.frozenBatch?.addEventListener('click', openFrozenBatch);
   $('#fb-input')?.addEventListener('input', parseFrozenBatchInput);
+  $('#fb-parse-ai')?.addEventListener('click', () => parseFrozenBatchWithAi());
   $('#fb-clear')?.addEventListener('click', () => {
     if (fb.busy) return;
     if ($('#fb-input')) $('#fb-input').value = '';

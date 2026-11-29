@@ -97,6 +97,11 @@
         "scenario": "Ovarian / adnexal mass"
       },
       {
+        "field": "peritSite",
+        "from": "options",
+        "scenario": "Peritoneum / omentum"
+      },
+      {
         "field": "slnSide",
         "from": "side",
         "scenario": "Sentinel lymph node"
@@ -187,6 +192,7 @@
         "Lymph node",
         "Parathyroid",
         "Ovarian / adnexal mass",
+        "Peritoneum / omentum",
         "Lung wedge / nodule",
         "Sentinel lymph node",
         "Pancreatic / bile duct margin",
@@ -300,6 +306,8 @@
         "LIVER",
         "GALLBLADDER",
         "BILE DUCT",
+        "LUNG",
+        "BRONCHUS",
         "Other"
       ],
       "group": "Margin",
@@ -1071,6 +1079,70 @@
       "showIf": {
         "field": "scenario",
         "is": "Ovarian / adnexal mass"
+      }
+    },
+    {
+      "id": "peritSite",
+      "label": "Site",
+      "type": "select",
+      "group": "Peritoneum / omentum",
+      "options": [
+        "",
+        "Peritoneum",
+        "Omentum",
+        "Mesentery",
+        "Falciform ligament",
+        "Pelvic peritoneum",
+        "Diaphragmatic peritoneum",
+        "Other"
+      ],
+      "optionLabels": {
+        "": "Not stated"
+      },
+      "default": "",
+      "showIf": {
+        "field": "scenario",
+        "is": "Peritoneum / omentum"
+      }
+    },
+    {
+      "id": "peritResult",
+      "label": "Frozen result",
+      "type": "select",
+      "group": "Peritoneum / omentum",
+      "options": [
+        "Negative",
+        "Metastatic adenocarcinoma",
+        "Metastatic carcinoma",
+        "Atypical cells present",
+        "Suspicious cells present",
+        "Deferred"
+      ],
+      "optionLabels": {
+        "Negative": "Negative for malignancy",
+        "Atypical cells present": "Atypical cells present, immunostains required",
+        "Suspicious cells present": "Scanty suspicious cells present",
+        "Deferred": "Defer to paraffin"
+      },
+      "default": "Negative",
+      "showIf": {
+        "field": "scenario",
+        "is": "Peritoneum / omentum"
+      }
+    },
+    {
+      "id": "peritPrimary",
+      "label": "Favoured primary (optional)",
+      "type": "text",
+      "group": "Peritoneum / omentum",
+      "placeholder": "gynaecological / gastrointestinal / pancreatobiliary",
+      "default": "",
+      "showIf": {
+        "field": "peritResult",
+        "is": [
+          "Metastatic adenocarcinoma",
+          "Metastatic carcinoma"
+        ]
       }
     },
     {

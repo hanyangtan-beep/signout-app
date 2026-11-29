@@ -1431,6 +1431,11 @@
             "scenario": "Ovarian / adnexal mass"
           },
           {
+            "field": "peritSite",
+            "from": "options",
+            "scenario": "Peritoneum / omentum"
+          },
+          {
             "field": "slnSide",
             "from": "side",
             "scenario": "Sentinel lymph node"

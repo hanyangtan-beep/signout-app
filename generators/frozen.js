@@ -131,6 +131,7 @@ const deferred = (v) => v.correlation === 'Deferred'
   || (v.scenario === LU && v.lungResult === 'Deferred')
   || (v.scenario === SLN && v.slnResult === 'Deferred')
   || (v.scenario === 'Nodule / mass' && ['Deferred', 'Inadequate for diagnosis', 'Atypical cells present'].includes(v.noduleResult))
+  || (v.scenario === PERIT && ['Deferred', 'Atypical cells present'].includes(v.peritResult))
   || (v.scenario === CNS && CNS_DEFERRED.includes(v.cnsResult))
   || (v.scenario === PD && v.pdResult === 'Atypical, deferred');
 
@@ -282,6 +283,47 @@ export function ovSummary(v) {
     side: v.ovSide || '', specimen: v.ovSpecimen || '', received: v.ovReceived || 'Intact', sizeMm: num(v.ovSizeMm), weightG: num(v.ovWeightG),
     surface: v.ovSurface || 'Smooth', result: v.ovaryResult || 'Benign', type: ovType(v), caveats: ovCaveats(v)
   };
+}
+
+// ---------- peritoneum / omentum scenario ----------
+
+export const PERIT = 'Peritoneum / omentum';
+const PERIT_MALIGNANT = ['Metastatic adenocarcinoma', 'Metastatic carcinoma'];
+
+function peritResultLine(v, ctx) {
+  const p = stripDot(v.peritPrimary);
+  switch (v.peritResult || 'Negative') {
+    case 'Metastatic adenocarcinoma': return `Metastatic adenocarcinoma${p ? `, favour ${lc1(p)} primary` : ''}.`;
+    case 'Metastatic carcinoma': return `Metastatic carcinoma${p ? `, favour ${lc1(p)} primary` : ''}.`;
+    case 'Atypical cells present': return 'Atypical cells present; immunostaining is required for confirmation.';
+    case 'Suspicious cells present': return 'Scanty suspicious cells present.';
+    case 'Deferred': return 'Deferred to paraffin sections.';
+    default: return negative(ctx, 'Negative for malignancy');
+  }
+}
+
+function peritTissue(v) {
+  const p = stripDot(v.peritPrimary);
+  switch (v.peritResult || 'Negative') {
+    case 'Metastatic adenocarcinoma': return `fibroadipose tissue infiltrated by metastatic adenocarcinoma${p ? `, consistent with a ${lc1(p)} primary` : ''}`;
+    case 'Metastatic carcinoma': return `fibroadipose tissue infiltrated by metastatic carcinoma${p ? `, consistent with a ${lc1(p)} primary` : ''}`;
+    case 'Atypical cells present':
+    case 'Suspicious cells present':
+    case 'Deferred': return 'fibroadipose tissue with scattered atypical cells';
+    default: return 'fibroadipose tissue lined by benign mesothelium';
+  }
+}
+
+function peritFinalDx(v) {
+  const p = stripDot(v.peritPrimary);
+  switch (v.peritResult || 'Negative') {
+    case 'Metastatic adenocarcinoma': return `METASTATIC ADENOCARCINOMA${p ? `, favour ${lc1(p)} primary` : ''}`;
+    case 'Metastatic carcinoma': return `METASTATIC CARCINOMA${p ? `, favour ${lc1(p)} primary` : ''}`;
+    case 'Atypical cells present':
+    case 'Suspicious cells present':
+    case 'Deferred': return 'SEE MICROSCOPIC EXAMINATION';
+    default: return 'NO EVIDENCE OF MALIGNANCY';
+  }
 }
 
 // ---------- lung wedge / nodule scenario (spec: docs/specs/lung-pair.md, Part (a); house wording docs/reference/frozen-section-examples.md §10) ----------
@@ -929,6 +971,7 @@ export function frozenResult(part, ctx) {
       const caveats = ovCaveats(v).map((c) => CAVEAT_TEXT[c]).filter(Boolean);
       return caveats.length ? `${line} ${caveats.join(' ')}` : line;
     }
+    case PERIT: return peritResultLine(v, ctx);
     case LU: return luResultLine(v);
     case SLN:
     case SLN_LEGACY: return slnResultLine(v, ctx);
@@ -1017,6 +1060,8 @@ const MARGIN_TISSUE_BY_ORGAN = {
   LIVER: 'liver tissue',
   GALLBLADDER: 'gallbladder wall',
   'BILE DUCT': 'bile duct tissue',
+  LUNG: 'lung parenchyma',
+  BRONCHUS: 'bronchial wall lined by respiratory epithelium',
 };
 
 // "Tissue as received" is a macroscopic field, so it is only allowed to set the microscopy default
@@ -1056,6 +1101,8 @@ const ORGAN_FROM_NAME = [
   [/\blaryn\w*|\bvocal cord\b|\bglottis\b|\bepiglottis\b/i, 'LARYNX'],
   [/\bpharyn\w*|\bhypophar\w*/i, 'PHARYNX'],
   [/\btrachea\w*/i, 'TRACHEA'],
+  [/\bbronch\w*/i, 'BRONCHUS'],
+  [/\blung\b/i, 'LUNG'],
   [/\boesophag\w*|\besophag\w*/i, 'OESOPHAGUS'],
   [/\bstomach\b|\bgastric\b|\bantrum\b|\bcardia\b/i, 'STOMACH'],
   [/\bliver\b|\bhepatic parenchyma\b/i, 'LIVER'],
@@ -1142,6 +1189,8 @@ function defaultTissue(v) {
       }
     case 'Ovarian / adnexal mass':
       return ovType(v) ? `features of ${lc1(ovType(v))}` : 'ovarian stroma with the lesion described';
+    case PERIT:
+      return peritTissue(v);
     case LU:
       return luTissue(v);
     case SLN:
@@ -1159,6 +1208,7 @@ function malignant(v) {
     || (v.scenario === PD && PD_MALIGNANT.includes(pdResult(v)))
     || (v.scenario === 'Lymph node' && ['Macrometastasis', 'Micrometastasis'].includes(v.nodeResult))
     || (v.scenario === 'Ovarian / adnexal mass' && ['Malignant', 'Malignant, favour metastatic'].includes(v.ovaryResult))
+    || (v.scenario === PERIT && PERIT_MALIGNANT.includes(v.peritResult || 'Negative'))
     || (v.scenario === LU && LU_MALIGNANT.includes(v.lungResult || 'Adenocarcinoma'))
     || (v.scenario === SLN && SLN_POSITIVE.includes(v.slnResult))
     || (v.scenario === CNS && CNS_MALIGNANT.includes(cnsResult(v)))
@@ -1236,7 +1286,7 @@ export function organPhrase(part) {
     const side = String(v.ovSide || '').trim().toLowerCase();
     return `${organ}, ${side ? `${side}, ` : ''}${proc} x frozen section`;
   }
-  const name = specimenName(part).trim();
+  const name = specimenName(part).trim().replace(/[\s,:;]+$/, '');
   const i = name.indexOf(',');
   // Several nodes under a singular label: the head says LYMPH NODES, as the sentinel lines do. Only
   // the words "lymph node" turn plural; a name without them ("Right SLN1", "Node") stays as typed.
@@ -1312,6 +1362,7 @@ export function finalDx(part) {
         default: return t ? t.toUpperCase() : 'BENIGN; no evidence of malignancy';
       }
     }
+    case PERIT: return peritFinalDx(v);
     case LU: return luFinalDx(v);
     case SLN:
     case SLN_LEGACY: return slnFinalDx(v);
@@ -1491,4 +1542,4 @@ export function validate(part, ctx) {
   return out;
 }
 
-export default { specimens, specimenName, marginName, blockClause, macro, intraop, microscopy, diagnosis, validate, organPhrase, stageable, applyRegister, PAIRED_TEMPLATE, PAIR_SEPARATE, pairTemplate, marginSummary, PD, PD_SITES, SLN, SLN_LEGACY, CNS };
+export default { specimens, specimenName, marginName, blockClause, macro, intraop, microscopy, diagnosis, validate, organPhrase, stageable, applyRegister, PAIRED_TEMPLATE, PAIR_SEPARATE, pairTemplate, marginSummary, PD, PD_SITES, SLN, SLN_LEGACY, CNS, PERIT };

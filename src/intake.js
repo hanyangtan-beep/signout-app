@@ -756,12 +756,14 @@ export function frozenScenario(text) {
   // not on a line about the scalp, skin, pleura, peritoneum or a node ("parietal pleura", "occipital node").
   if (/\bbrain\b|cerebell|cerebral|pituitar|sellar|craniotomy|burr hole|meningioma|glioma|schwannoma|intracranial|cerebellopontine|\bcpa\b|(?:frontal|temporal|parietal|occipital)\s+lobe/.test(t)) return 'CNS / pituitary';
   if (/\b(?:frontal|temporal|parietal|occipital)\b(?!\s+(?:bone|sinus|artery|arteries|muscle))|\b(?:fronto|temporo|parieto|occipito)-?(?:frontal|temporal|parietal|occipital)\b/.test(t) && !/scalp|\bskin\b|cutaneous|pleura|peritone|lymph|\bnodes?\b/.test(t)) return 'CNS / pituitary';
-  if (/\bsln\b|sentinel/.test(t)) return 'Sentinel lymph node';
+  if (/\bsln\d*\b|sentinel/.test(t)) return 'Sentinel lymph node';
   if (/parathyroid/.test(t)) return 'Parathyroid';
   if (/lymph\s*nodes?\b|\blevel\s+[i1-5]\b|\bnodal\b/.test(t)) return 'Lymph node';
   if (/pancrea|bile duct|cystic duct|ampull/.test(t)) return 'Pancreatic / bile duct margin';
+  if (/\b(?:bronch\w*|vascular|pulmonary)\b.*\bmargin\b|\bmargin\b.*\b(?:bronch\w*|vascular)\b/.test(t)) return 'Margin';
   if (/\blung\b|pleura|wedge|lobe/.test(t)) return 'Lung wedge / nodule';
-  if (/ovar|adnex|fallopian|omentum|omental|peritone/.test(t)) return 'Ovarian / adnexal mass';
+  if (/ovar|adnex|fallopian/.test(t)) return 'Ovarian / adnexal mass';
+  if (/oment|peritone|mesenter|falciform/.test(t)) return 'Peritoneum / omentum';
   if (/margin|\bstump\b|staple line|transection|resection margin/.test(t)) return 'Margin';
   if (/nodule|\bmass\b|tumou?r|lesion/.test(t)) return 'Nodule / mass';
   return '';
