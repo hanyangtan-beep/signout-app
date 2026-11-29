@@ -76,7 +76,11 @@
       "debulking",
       "interval debulking",
       "neoadjuvant",
-      "BRCA"
+      "BRCA",
+      "CA peritoneum",
+      "peritoneal carcinoma",
+      "peritoneal cancer",
+      "primary peritoneal"
     ]
   },
   "macroExtract": {

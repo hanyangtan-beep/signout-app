@@ -3788,7 +3788,7 @@ function intakeNodes() { return { box: nodes.meta.specimen, strip: $('#intake-pr
 async function parseIntakeWithAi() {
   const meta = state.caseState?.meta || {};
   const raw = meta.specimen || '';
-  const req = buildIntakePrompt({ raw, clinical: meta.clinical || '', manifest: state.manifest });
+  const req = buildIntakePrompt({ raw, clinical: meta.clinical || '', macro: meta.macro || '', manifest: state.manifest });
   if (req.error) return toast(req.error);
   const token = await getToken(state.config, { interactive: false }).catch(() => '');
   if (!token) {
@@ -3800,10 +3800,11 @@ async function parseIntakeWithAi() {
   intake.aiNote = 'Asking Gemini to split parts and match templates\u2026';
   renderIntake();
   try {
-    const ans = await vertexExtract({
+    const ans = await vertexDraft({
       system: withAiRules(req.system),
       prompt: req.prompt,
       responseSchema: INTAKE_RESPONSE_SCHEMA,
+      maxOutputTokens: 2048,
       proxyUrl: loadVertexSettings().proxyUrl,
       token
     });
@@ -3811,7 +3812,7 @@ async function parseIntakeWithAi() {
     const parsedReply = parseIntakeReply(ans.text);
     if (!parsedReply.readable) throw new Error('Gemini returned an unreadable specimen list; try again.');
     const { parsed, rows } = vetIntakeParts(parsedReply, state.manifest, meta.clinical || '');
-    recordAiEvent({ workflow: 'intake', action: 'run', model: ans.model || 'gemini-3.5-flash-lite', seconds: ans.seconds || 0, count: rows.length });
+    recordAiEvent({ workflow: 'intake', action: 'run', model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: rows.length });
     if (!rows.length) {
       intake.aiNote = `Gemini (${ans.seconds || 0}s) found no specimen parts.`;
       return toast(intake.aiNote);

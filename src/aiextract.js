@@ -251,16 +251,21 @@ export const INTAKE_SYSTEM_PROMPT = [
   'You parse surgical pathology LIS specimen lists into ordered specimen parts and match each part to the best installed reporting template.',
   '',
   'Rules:',
-  '- Split [SPECIMEN] into ordered specimen parts labelled A, B, C... (single uppercase letters, up to Z). Preserve explicit container letters when present; map numbered containers (1., 2., 3.) to A, B, C.',
+  '- Split [SPECIMEN] into ordered specimen parts labelled A, B, C... (single uppercase letters, up to Z). Preserve explicit container letters when present (including leading "A)" without opening parenthesis); map numbered containers (1., 2., 3.) to A, B, C.',
   '- Separate any clinical history embedded inside [SPECIMEN] into "history" — never turn clinical history into a specimen part.',
   '- Write each part\'s "text" as a clean, concise LIS specimen line preserving laterality, organ, subsite, clock position, lymph node station, and procedure (e.g. "Breast, right 11 o\'clock, core biopsy").',
-  '- Choose "templateId" strictly from the [TEMPLATES] list using BOTH the part text and [CLINICAL HISTORY] (e.g. cancer history -> cancer resection template; benign/polyp/biopsy -> biopsy or benign resection template; lymph node / SLN -> lymph_node or lymphoma_node; HER2 DISH request -> breast_biomarkers; if no template clearly fits, use "generic").',
+  '- Choose "templateId" strictly from the [TEMPLATES] list using the part text, [CLINICAL HISTORY], and [MACRO] (if provided).',
+  '- Separate margin / anastomotic donut / cavity shave parts (e.g. "Proximal resection margin of colon", "Distal donut", "Anterior cavity shave") MUST use "generic" — NEVER assign a full cancer resection synoptic to a separate margin part.',
+  '- Multi-part debulking / secondary-involvement cases (e.g. "CA peritoneum" or ovarian/tubo-ovarian debulking with separate colon, sigmoid, appendix, omentum, POD, paracolic gutter): assign the primary cancer synoptic ONLY to the primary debulking organ part (e.g. "ovary_ft_peritoneum" for "Uterus & appendages & pelvic peritoneum" in CA peritoneum), "peritoneal_nodule" to peritoneal/omental/POD/paracolic gutter biopsies or nodules, "appendix" to an incidentally or serosally involved appendix, and "generic" to secondary bowel segments or separate margins.',
+  '- Never assign a "cancer resection" template to a biopsy, core, polyp, or curettings part. Use "lymph_node" (not "lymphoma_node") for nodal staging/dissections alongside a solid-organ cancer.',
   '- Keep "reason" concise (<= 10 words).',
   '- Reply with one JSON object matching the schema only.'
 ].join('\n');
 
-/** Build the multi-part intake prompt from raw LIS text and the installed template manifest. */
-export function buildIntakePrompt({ raw = '', clinical = '', manifest = [] } = {}) {
+const SEPARATE_MARGIN_RE = /\b(resection\s+margin|proximal\s+margin|distal\s+margin|radial\s+margin|margin\s+of|anastomotic\s+ring|donut|doughnut|cavity\s+shave)\b/i;
+
+/** Build the multi-part intake prompt from raw LIS text, clinical history, optional macro, and manifest. */
+export function buildIntakePrompt({ raw = '', clinical = '', macro = '', manifest = [] } = {}) {
   const sp = String(raw || '').trim();
   if (!sp) return { error: 'Paste a specimen list first.' };
   const catalogue = manifest
@@ -278,6 +283,8 @@ export function buildIntakePrompt({ raw = '', clinical = '', manifest = [] } = {
   ];
   const cl = String(clinical || '').trim();
   if (cl) lines.push('[CLINICAL HISTORY]', cl, '');
+  const mc = String(macro || '').trim();
+  if (mc) lines.push('[MACRO]', mc.length > 4000 ? `${mc.slice(0, 4000)}\n...(truncated)` : mc, '');
   lines.push('[SPECIMEN]', sp, '', 'Reply with the JSON object only.');
   const prompt = lines.join('\n');
   if (prompt.length > MAX_PROMPT_CHARS) {
@@ -314,6 +321,7 @@ export function parseIntakeReply(text) {
  * so buildPartsFromIntake() works identically to deterministic intake.
  */
 export function vetIntakeParts(parsed, manifest = [], fallbackHistory = '') {
+  const byId = Object.fromEntries(manifest.map((t) => [t.id, t]));
   const validIds = new Set(manifest.map((t) => t.id));
   validIds.add(GENERIC_ID);
   const history = parsed?.history || String(fallbackHistory || '').trim();
@@ -327,7 +335,11 @@ export function vetIntakeParts(parsed, manifest = [], fallbackHistory = '') {
     const idx = rawParts.length;
     const rawLabel = String(p?.label ?? '').trim().toUpperCase().replace(/[^A-Z]/g, '');
     const label = rawLabel.length === 1 ? rawLabel : (LETTERS[idx] || String(idx + 1));
-    const tid = typeof p?.templateId === 'string' && validIds.has(p.templateId.trim()) ? p.templateId.trim() : GENERIC_ID;
+    let tid = typeof p?.templateId === 'string' && validIds.has(p.templateId.trim()) ? p.templateId.trim() : GENERIC_ID;
+    // Guardrail: never assign a full cancer resection synoptic to a separate margin / donut / cavity shave part.
+    if (SEPARATE_MARGIN_RE.test(body) && /cancer/i.test(byId[tid]?.kind || '')) {
+      tid = GENERIC_ID;
+    }
     rawParts.push({ label, text: tidyText(body), raw: body, ...splitTriple(body) });
     chosenIds.push(tid);
     reasons.push(String(p?.reason ?? '').trim().slice(0, 100));
@@ -335,12 +347,19 @@ export function vetIntakeParts(parsed, manifest = [], fallbackHistory = '') {
 
   const parsedObj = { history, casePrefix: '', parts: rawParts, warnings: [] };
   const matched = matchParts(parsedObj, history, manifest);
-  const rows = matched.map((r, i) => ({
-    ...r,
-    templateId: chosenIds[i],
-    tier: chosenIds[i] === GENERIC_ID ? 'none' : 'confident',
-    aiReason: reasons[i]
-  }));
+  const rows = matched.map((r, i) => {
+    let tid = chosenIds[i];
+    // Guardrail: if AI fell back to generic when deterministic matchParts is confident (and not a separate margin), keep deterministic.
+    if (tid === GENERIC_ID && r.tier === 'confident' && r.templateId !== GENERIC_ID && !SEPARATE_MARGIN_RE.test(rawParts[i].raw)) {
+      tid = r.templateId;
+    }
+    return {
+      ...r,
+      templateId: tid,
+      tier: tid === GENERIC_ID ? 'none' : 'confident',
+      aiReason: reasons[i]
+    };
+  });
   return { parsed: parsedObj, rows };
 }
 

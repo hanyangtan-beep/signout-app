@@ -86,7 +86,10 @@
       "bowel cancer"
     ],
     "not": [
-      "polyp"
+      "polyp",
+      "margin",
+      "donut",
+      "doughnut"
     ],
     "fill": [
       {

@@ -74,7 +74,7 @@ export function parseIntake(raw) {
   let start = -1;
   for (let i = 0; i < lines.length; i++) if (SPECIMEN_HEADING.test(lines[i])) start = i + 1;
   if (start < 0) {
-    const a = lines.findIndex((l) => /\(A\)/.test(l));
+    const a = lines.findIndex((l) => /\(A\)|^\s*A\)\s/.test(l));
     if (a >= 0) {
       start = a;
       while (start > 0 && lines[start - 1].trim() !== '' && !HISTORY_HEADING.test(lines[start - 1])) start--;
@@ -84,7 +84,9 @@ export function parseIntake(raw) {
   // The list is then the last block of the paste and whatever sits above it is the history.
   if (start < 0) start = lastBlockStart(lines);
   const history = historyOf(lines.slice(0, start));
-  const list = lines.slice(start).join('\n').trim();
+  const list = lines.slice(start).join('\n').trim()
+    .replace(/^\s*([A-Z])\)(?=\s)/, '($1)')
+    .replace(/(\n)\s*([A-Z])\)(?=\s)/g, '$1($2)');
   const first = list.search(MARKER);
   const parts = [];
   MARKER.lastIndex = 0;

@@ -4003,7 +4003,10 @@
           "bowel cancer"
         ],
         "not": [
-          "polyp"
+          "polyp",
+          "margin",
+          "donut",
+          "doughnut"
         ],
         "fill": [
           {
@@ -4830,7 +4833,11 @@
           "debulking",
           "interval debulking",
           "neoadjuvant",
-          "BRCA"
+          "BRCA",
+          "CA peritoneum",
+          "peritoneal carcinoma",
+          "peritoneal cancer",
+          "primary peritoneal"
         ]
       },
       "version": "2026.10",
@@ -9944,7 +9951,9 @@
           "bony",
           "cartilage",
           "cartilaginous",
-          "osteochondral"
+          "osteochondral",
+          "uterus",
+          "appendages"
         ],
         "not": [
           "colon",
