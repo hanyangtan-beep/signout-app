@@ -398,14 +398,20 @@
         "Positive",
         "Close",
         "Dysplasia only",
-        "Atypical, deferred"
+        "Atypical, deferred",
+        "DCIS present at margin",
+        "DCIS close to margin",
+        "DCIS present, new margin clear"
       ],
       "optionLabels": {
         "Negative": "No malignancy",
         "Positive": "Carcinoma present at margin",
         "Close": "Negative, tumour close to margin",
         "Dysplasia only": "Dysplasia, no invasive malignancy",
-        "Atypical, deferred": "Atypical cells, defer to paraffin"
+        "Atypical, deferred": "Atypical cells, defer to paraffin",
+        "DCIS present at margin": "DCIS present at new margin",
+        "DCIS close to margin": "DCIS close to new margin (< 2 mm)",
+        "DCIS present, new margin clear": "DCIS present (tumour side), new margin clear"
       },
       "default": "Negative",
       "showIf": {
@@ -422,7 +428,11 @@
       "min": 0,
       "showIf": {
         "field": "marginResult",
-        "is": "Close"
+        "is": [
+          "Close",
+          "DCIS close to margin",
+          "DCIS present, new margin clear"
+        ]
       },
       "group": "Margin"
     },
@@ -1560,6 +1570,21 @@
       }
     },
     {
+      "id": "slnClip",
+      "label": "Metallic clip / marker identified",
+      "type": "checkbox",
+      "group": "Sentinel lymph node",
+      "default": false,
+      "showIf": {
+        "field": "scenario",
+        "is": [
+          "Sentinel lymph node",
+          "Breast sentinel lymph node",
+          "Lymph node"
+        ]
+      }
+    },
+    {
       "id": "slnBlocks",
       "label": "Frozen blocks",
       "type": "number",
@@ -2229,6 +2254,16 @@
       "of": "lymph nodes?|nodes?",
       "near": "node"
     },
+    "slnClip": {
+      "concept": "choice",
+      "boolean": true,
+      "map": [
+        [
+          "metallic\\s+(?:marker|clip)|marker\\s+clip|\\bclip\\s+(?:is\\s+)?identified\\b",
+          "true"
+        ]
+      ]
+    },
     "lnExamined": {
       "concept": "count",
       "unit": "count",
@@ -2300,6 +2335,18 @@
         { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "medial", "mgProcedure": "excision" } },
         { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "deep", "mgProcedure": "excision" } }
       ]
+    },
+    {
+      "id": "breast_cavity_shaves_5",
+      "label": "Breast cavity shaves (5 margins)",
+      "help": "Superior, inferior, medial, lateral and anterior breast cavity shave margins",
+      "parts": [
+        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "superior", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
+        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "inferior", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
+        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "medial", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
+        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "lateral", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
+        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "anterior", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } }
+      ]
     }
   ],
   "snippets": [
@@ -2322,6 +2369,11 @@
       "id": "pd_peribiliary_glands",
       "label": "Bile duct — peribiliary glands caveat",
       "text": "Lobules of benign peribiliary glands are noted within the bile duct wall and should not be misinterpreted as infiltrating adenocarcinoma."
+    },
+    {
+      "id": "breast_fs_dcis_caveat",
+      "label": "Breast frozen margin — DCIS / ADH limitation caveat",
+      "text": "Assessment of low-grade ductal carcinoma in situ and atypical ductal hyperplasia is limited by freezing artefact; definitive assessment of margin clearance and in-situ disease awaits paraffin sections."
     }
   ]
 }

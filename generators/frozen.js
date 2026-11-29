@@ -105,6 +105,7 @@ export function macro(part, ctx) {
     received = `are ${word(n)} pieces of ${noun}${size}${agg}`;
   }
   if (noun !== 'lymph node' && lnMany(v)) within = ` ${uc1(word(lnCount(v)))} lymph nodes are identified within.`;
+  const clip = v.scenario === 'Lymph node' && v.slnClip ? ' A metallic marker clip is identified within.' : '';
   // One generated block sentence. The measured file carries six variants across ~900 occurrences
   // that differ only in digit-versus-word and one serial comma; the house form is the digit and the
   // comma (774 of them). 32 cases do not convert the block, which is the `converted` flag.
@@ -118,7 +119,7 @@ export function macro(part, ctx) {
   const tail = v.cnsPrep === 'Smear only' ? '' : ` ${handling}`;
   const reserved = isCns(v) ? cnsTissueSentences(v) : '';
   const pdExtra = isPd(v) ? pdMacroNote(v) : '';
-  return `(${part.label}) Received in a fresh state ${received}.${within}${smear ? ` ${smear}` : ''}${tail}${pdExtra}${reserved}`;
+  return `(${part.label}) Received in a fresh state ${received}.${within}${clip}${smear ? ` ${smear}` : ''}${tail}${pdExtra}${reserved}`;
 }
 
 // ---------- frozen (intraoperative) diagnosis ----------
@@ -582,6 +583,7 @@ function slnMacro(part) {
       : `${uc1(word(n))} ${nodeNoun} ${n === 1 ? 'is' : 'are'} identified within${sizes ? `,${sizes}` : ''}.`);
     if (v.slnFatStripped !== false && n > 0) sentences.push('The fatty tissue is stripped off.');
   }
+  if (v.slnClip) sentences.push('A metallic marker clip is identified within.');
   sentences.push(`All embedded ${blockClause(blocks, v.converted !== false)}.`);
   return `(${part.label}) ${sentences.join(' ')}`;
 }
@@ -869,6 +871,15 @@ export function frozenResult(part, ctx) {
         }
         case 'Dysplasia only': return `${v.dysplasiaGrade || 'Moderate'} dysplasia; no invasive malignancy.`;
         case 'Atypical, deferred': return 'Atypical cells present; deferred to paraffin sections.';
+        case 'DCIS present at margin': return 'Ductal carcinoma in situ (DCIS) present at the new margin.';
+        case 'DCIS close to margin': {
+          const d = num(v.marginDistance);
+          return `Ductal carcinoma in situ (DCIS) close to the new margin (${d === null ? 'less than 2' : fmt(d)} mm).`;
+        }
+        case 'DCIS present, new margin clear': {
+          const d = num(v.marginDistance);
+          return `Ductal carcinoma in situ (DCIS) present on the tumour side; new margin clear${d === null ? '' : ` (${fmt(d)} mm)`}.`;
+        }
         default: return negative(ctx, 'No malignancy');
       }
     case 'Lymph node':
@@ -1041,7 +1052,7 @@ const ORGAN_FROM_NAME = [
   [/\bnasal\b|\bsinonasal\b|\bmaxillary sinus\b|\bethmoid\b/i, 'NASAL CAVITY'],
   [/\bsoft palate\b/i, 'SOFT PALATE'],
   [/\btongue\b/i, 'TONGUE'],
-  [/\bbuccal\b|\bgingiv\w*|\balveol\w*|\bretromolar\b|\bhard palate\b|\bfloor of (the )?mouth\b|\boral cavity\b|\blip\b/i, 'ORAL CAVITY'],
+  [/\bbuccal\b|\bgingiv\w*|\balveol\w*|\bretromolar\b|\brmt\b|\bhard palate\b|\bfloor of (the )?mouth\b|\boral cavity\b|\blip\b/i, 'ORAL CAVITY'],
   [/\blaryn\w*|\bvocal cord\b|\bglottis\b|\bepiglottis\b/i, 'LARYNX'],
   [/\bpharyn\w*|\bhypophar\w*/i, 'PHARYNX'],
   [/\btrachea\w*/i, 'TRACHEA'],
@@ -1058,7 +1069,7 @@ const ORGAN_FROM_NAME = [
   [/\bnerve\b|\bneural\b/i, 'NERVE'],
   [/\bskin\b|\bcutaneous\b/i, 'SKIN'],
   [/\bface\b|\bcheek\b|\bnose\b|\bear\b|\bscalp\b|\bforehead\b|\btemple\b/i, 'FACE'],
-  [/\bsoft tissue\b/i, 'SOFT TISSUE'],
+  [/\bsoft tissue\b|\bpterygoid(?:\s+plate)?\b|\btps\b/i, 'SOFT TISSUE'],
 ];
 
 export function marginOrgan(v) {
@@ -1078,9 +1089,11 @@ export function marginTissue(v) {
   return TISSUE_IF_ORGAN_UNKNOWN[desc] || 'the tissue described';
 }
 
+const MARGIN_DCIS = ['DCIS present at margin', 'DCIS close to margin', 'DCIS present, new margin clear'];
+
 // True when the paraffin sentence has nothing to go on and falls back to "the tissue described".
 export function marginTissueUnknown(v) {
-  return v.scenario === 'Margin' && v.marginResult !== 'Positive' && !String(v.tissue || '').trim()
+  return v.scenario === 'Margin' && v.marginResult !== 'Positive' && !MARGIN_DCIS.includes(v.marginResult) && !String(v.tissue || '').trim()
     && marginTissue(v) === 'the tissue described';
 }
 
@@ -1088,7 +1101,7 @@ export function marginTissueUnknown(v) {
 export function marginTissueConflict(v) {
   const organ = marginOrgan(v);
   const desc = marginTissueDesc(v);
-  if (v.scenario !== 'Margin' || v.marginResult === 'Positive' || String(v.tissue || '').trim()) return false;
+  if (v.scenario !== 'Margin' || v.marginResult === 'Positive' || MARGIN_DCIS.includes(v.marginResult) || String(v.tissue || '').trim()) return false;
   if (desc === 'skin') return !SKIN_BEARING.includes(organ);
   return false;
 }
@@ -1100,9 +1113,11 @@ function defaultTissue(v) {
     case PD:
       return pdTissue(v);
     case 'Margin':
-      return v.marginResult === 'Positive'
-        ? `infiltrating ${lc1(tumour(v, 'carcinoma'))} involving the margin`
-        : marginTissue(v);
+      if (v.marginResult === 'Positive') return `infiltrating ${lc1(tumour(v, 'carcinoma'))} involving the margin`;
+      if (v.marginResult === 'DCIS present at margin') return 'fibrofatty breast tissue with ductal carcinoma in situ (DCIS) involving the inked new margin';
+      if (v.marginResult === 'DCIS close to margin') return 'fibrofatty breast tissue with ductal carcinoma in situ (DCIS) lying close to the inked new margin';
+      if (v.marginResult === 'DCIS present, new margin clear') return 'fibrofatty breast tissue with ductal carcinoma in situ (DCIS) on the tumour side, clear of the inked new margin';
+      return marginTissue(v);
     case 'Lymph node': {
       const met = ['Macrometastasis', 'Micrometastasis'].includes(v.nodeResult);
       if (!lnMany(v)) {
@@ -1160,6 +1175,7 @@ function closingSentence(v) {
   if (isPd(v) && pdResult(v) === 'Denuded epithelium (cannot assess)') return '';
   if (isPd(v) && /dysplasia only$/i.test(pdResult(v))) return 'There is no evidence of invasive carcinoma.';
   if (isPd(v)) return 'There is no evidence of dysplasia or malignancy.';
+  if (v.scenario === 'Margin' && MARGIN_DCIS.includes(v.marginResult)) return 'There is no evidence of invasive carcinoma.';
   if (v.scenario === 'Margin' && v.marginResult === 'Dysplasia only') return 'There is no evidence of invasive malignancy.';
   if (v.scenario === 'Margin') return 'There is no evidence of dysplasia or malignancy.';
   if (v.scenario === 'Ovarian / adnexal mass' && v.ovaryResult === 'Borderline') return 'There is no evidence of stromal invasion.';
@@ -1248,6 +1264,15 @@ export function finalDx(part) {
         }
         case 'Dysplasia only': return `${(v.dysplasiaGrade || 'Moderate').toUpperCase()} DYSPLASIA; no evidence of invasive malignancy`;
         case 'Atypical, deferred': return 'SEE MICROSCOPIC EXAMINATION';
+        case 'DCIS present at margin': return 'DUCTAL CARCINOMA IN SITU (DCIS) PRESENT AT THE NEW MARGIN; no evidence of invasive carcinoma';
+        case 'DCIS close to margin': {
+          const d = num(v.marginDistance);
+          return `DUCTAL CARCINOMA IN SITU (DCIS) CLOSE TO THE NEW MARGIN (${d === null ? '< 2' : fmt(d)} mm); no evidence of invasive carcinoma`;
+        }
+        case 'DCIS present, new margin clear': {
+          const d = num(v.marginDistance);
+          return `DUCTAL CARCINOMA IN SITU (DCIS) PRESENT ON THE TUMOUR SIDE; NEW MARGIN CLEAR${d === null ? '' : ` (${fmt(d)} mm)`}; no evidence of invasive carcinoma`;
+        }
         default: return 'NO EVIDENCE OF MALIGNANCY';
       }
     case 'Lymph node': {
@@ -1307,16 +1332,27 @@ export function finalDx(part) {
 /** Frozen scenario -> synoptic template that can be linked under the same letter (engine card "Stage this part"). */
 export const PAIRED_TEMPLATE = { 'Ovarian / adnexal mass': 'ovary_ft_peritoneum', 'Lung wedge / nodule': 'lung_carcinoma', [SLN]: 'breast_carcinoma', [SLN_LEGACY]: 'breast_carcinoma', [PD]: 'pancreas_carcinoma' };
 
+/** True when a frozen section part represents a cutaneous excision/margin (excluding breast skin margins). */
+export function isSkinFrozen(v) {
+  if (!v || !['Margin', 'Nodule / mass', 'Other'].includes(v.scenario)) return false;
+  const name = String(v.specimenName || '');
+  if (/\bbreast\b/i.test(name) || String(v.mgOrgan || '').toUpperCase() === 'BREAST') return false;
+  const organ = marginOrgan(v);
+  if (['SKIN', 'FACE', 'EYELID'].includes(organ)) return true;
+  return /\b(?:bcc|basal\s+cell|nose|nasal\s+(?:ala|tip|bridge|dorsum|sidewall)|cheek|eyelid|scalp|skin)\b/i.test(name);
+}
+
 /**
  * The paired template for one frozen part. Most scenarios map straight off PAIRED_TEMPLATE; the
  * pancreatobiliary margin picks pancreas or ampulla from the stated origin, because the same neck
- * shaving is sent for both operations. The app prefers this over the static map.
+ * shaving is sent for both operations. Cutaneous frozen specimens pair with `skin_excision`.
  */
 export function pairTemplate(values) {
   if (values?.scenario === PD) return PD_ORIGIN_TEMPLATE[values.pdOrigin] || 'pancreas_carcinoma';
   // The sentinel scenario is no longer breast-only: only a breast sentinel node has a breast
   // synoptic to link to. A vulval or oral sentinel node pairs with nothing yet.
   if (isSln(values || {}) && !slnIsBreast(values || {})) return '';
+  if (isSkinFrozen(values || {})) return 'skin_excision';
   return PAIRED_TEMPLATE[values?.scenario] || '';
 }
 
@@ -1325,16 +1361,19 @@ export function pairTemplate(values) {
  *  result (negative included) can add it. */
 export const PAIR_SEPARATE = { [SLN]: true, [SLN_LEGACY]: true, [PD]: true };
 
-/** True when the scenario has a paired synoptic template and (for same-letter pairs) the result is malignant. */
+/** True when the scenario has a paired template and (for cancer synoptics) the result is malignant. */
 export function stageable(part) {
   const sc = part.values.scenario;
-  return !!pairTemplate(part.values) && (!!PAIR_SEPARATE[sc] || malignant(part.values));
+  const pair = pairTemplate(part.values);
+  if (!pair) return false;
+  if (pair === 'skin_excision') return true;
+  return !!PAIR_SEPARATE[sc] || malignant(part.values);
 }
 
 export function diagnosis(part, ctx) {
   const organ = organPhrase(part);
-  // Ovarian frozen with a linked synoptic part in the same case: the synoptic carries the definitive line.
-  const pairId = PAIRED_TEMPLATE[part.values.scenario];
+  // Frozen with a linked same-letter template in the same case: the paired report carries the definitive line.
+  const pairId = pairTemplate(part.values);
   const linked = !!pairId && !PAIR_SEPARATE[part.values.scenario] && (ctx?.case?.parts || []).some((p) => p !== part && p.templateId === pairId);
   const line = `${organ}${organ.endsWith(' x frozen section') ? '' : ', frozen section'} - ${finalDx(part)}${linked ? ', see synoptic report' : ''}`;
   return `(${part.label}) ${applyRegister(line, ctx?.case?.register)}`;
@@ -1345,13 +1384,22 @@ export function diagnosis(part, ctx) {
 export function validate(part, ctx) {
   const v = part.values;
   const out = [];
-  const info = (message) => out.push({ level: 'info', message });
-  const warn = (message) => out.push({ level: 'warn', message });
+  const info = (message, field) => out.push(field ? { level: 'info', message, field } : { level: 'info', message });
+  const warn = (message, field) => out.push(field ? { level: 'warn', message, field } : { level: 'warn', message });
   if (marginTissueUnknown(v)) {
     info('Paraffin microscopy has nothing to describe: pick the organ, or type the tissue seen. Without either the sentence reads "It shows the tissue described."', 'mgOrgan');
   }
   if (marginTissueConflict(v)) {
     warn(`Received as skin but the organ is ${v.mgOrgan}: the paraffin sentence says skin. Type the tissue seen if that is not what the section shows.`, 'tissueDesc');
+  }
+  if (v.scenario === 'Margin' && MARGIN_DCIS.includes(v.marginResult)) {
+    const d = num(v.marginDistance);
+    if (v.marginResult === 'DCIS close to margin') {
+      if (d === null) info('Record the DCIS clearance to the new margin in mm (SSO-ASTRO / RCPath threshold for DCIS is 2 mm).', 'marginDistance');
+      else if (d >= 2) warn(`DCIS clearance of ${fmt(d)} mm: 2 mm or more is considered clear for DCIS — consider "DCIS present (tumour side), new margin clear".`, 'marginDistance');
+    } else if (v.marginResult === 'DCIS present, new margin clear' && d !== null && d < 2) {
+      warn(`DCIS clearance of ${fmt(d)} mm is less than 2 mm: consider "DCIS close to new margin (< 2 mm)".`, 'marginDistance');
+    }
   }
   if (isPd(v)) {
     const d = num(v.pdDistanceMm);

@@ -643,4 +643,57 @@ export function diagnosis(part) {
   return `(${part.label}) SKIN, ${site ? `${site}, ` : ''}${procWord(v)} - ${clauses.join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+/**
+ * Pre-fill a linked skin excision part from a frozen section part (e.g. nasal/facial BCC frozen
+ * converted to paraffin). Maps site, procedure, dimensions, blocks, orientation, diagnosis, and
+ * margin completeness without fabricating unstated measurements.
+ */
+export function prefillFromFrozen(fv = {}) {
+  const out = {};
+  const rawName = String(fv.specimenName || '').trim();
+  const site = rawName
+    .replace(/\b(?:skin|frozen\s+section|excision|incisional\s+biopsy|biopsy|shave|punch|curettings|margin)\b/gi, '')
+    .replace(/^[,\s-]+|[,\s-]+$/g, '')
+    .replace(/\s*,\s*,\s*/g, ', ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  if (site) out.specimenName = site;
+
+  if (/\bincision/i.test(rawName) || fv.mgProcedure === 'incision') out.procedure = 'Incision';
+  else if (/\bshave\b/i.test(rawName) || fv.mgProcedure === 'shave') out.procedure = 'Shave';
+  else if (/\bpunch\b/i.test(rawName) || fv.mgProcedure === 'punch') out.procedure = 'Punch';
+  else if (/\bcurett/i.test(rawName)) out.procedure = 'Curettings';
+  else out.procedure = 'Excision';
+
+  if (fv.size) out.ellipseSize = String(fv.size).trim();
+  if (fv.blocks) out.blocks = String(fv.blocks).trim();
+
+  const ctxText = `${rawName} ${fv.additionalNotes || ''}`;
+  if (/12\s*o'?clock/i.test(ctxText)) {
+    out.orientation = /superior/i.test(ctxText) ? "Suture at 12 o'clock = superior" : "Suture at 12 o'clock";
+    out.marginScheme = /superior/i.test(ctxText) ? SCHEME_ANATOMICAL : SCHEME_CLOCK;
+  }
+
+  const dxText = `${fv.tumourType || ''} ${fv.freeResult || ''} ${rawName}`;
+  if (/\b(?:bcc|basal\s+cell)\b/i.test(dxText)) {
+    if (/\binfiltrat/i.test(dxText)) out.diagnosis = 'Infiltrative BCC';
+    else if (/\bsuperficial\b/i.test(dxText)) out.diagnosis = 'Superficial BCC';
+    else if (/\bmicronodular\b/i.test(dxText)) out.diagnosis = 'Micronodular BCC';
+    else out.diagnosis = 'Nodular basal cell carcinoma';
+  } else if (/\bscc\b|\bsquamous\s+cell\s+carcinoma\b/i.test(dxText)) {
+    out.diagnosis = /\bin\s+situ\b|\bbowen\b/i.test(dxText)
+      ? 'Squamous cell carcinoma in situ (Bowen disease)'
+      : 'Invasive SCC – see comment';
+  } else if (/\bmelanoma\b/i.test(dxText)) {
+    out.diagnosis = 'Melanoma – see comment';
+  }
+
+  if (fv.scenario === 'Margin') {
+    if (fv.marginResult === 'Positive') out.completeness = 'Involved – which';
+    else if (fv.marginResult === 'Close') out.completeness = 'Close < 1 mm';
+    else if (fv.marginResult === 'Negative') out.completeness = 'Complete';
+  }
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, prefillFromFrozen };

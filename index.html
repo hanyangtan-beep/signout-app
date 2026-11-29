@@ -78,6 +78,7 @@
           <button class="btn ghost" id="btn-example" type="button" title="Load example">Example</button>
           <button class="btn ghost" id="btn-new" type="button" title="New case">New</button>
           <button class="btn ghost" id="btn-open" type="button" title="Open a saved case">Open</button>
+          <button class="btn ghost" id="btn-frozen-batch" type="button" title="Batch create multiple frozen section cases from a dictated transcript">Batch FS</button>
         </div>
         <button class="btn save-btn" id="btn-save" type="button" title="Save to Drive (Cmd/Ctrl + S)">Save</button>
         <button class="btn ghost save-new-btn" id="btn-save-new" type="button" title="Save to Drive, then start a new case">Save &amp; new</button>
@@ -236,6 +237,32 @@
       <input class="input mono" id="open-search" type="search" placeholder="Search accession" autocomplete="off" />
       <div id="open-list" class="case-list" role="list"></div>
       <p id="open-note" class="open-note" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-frozen-batch" class="dialog frozen-batch" aria-labelledby="fb-title">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="fb-title">Batch frozen section creator</h2>
+        <button class="btn ghost small" value="cancel" type="submit">Close</button>
+      </div>
+      <p class="field-note">Paste a dictated transcript containing multiple accessions and sublabels (e.g. <code>Specimen number 26BX30467, sublabel A.</code> or <code>26BX30467B.</code>). Each accession is grouped with its parts, gross descriptions, and optional frozen section diagnosis.</p>
+      <textarea class="input mono" id="fb-input" rows="7" placeholder="Specimen number 26BX30467, sublabel A. Specimen label: left infraclavicular incisional biopsy skin. An ellipse of skin measures 1.1 by 0.5 by 0.2 cm..." spellcheck="false"></textarea>
+      <div class="fb-opts">
+        <div class="field"><label for="fb-pathologists">Reported by (optional)</label><input class="input" id="fb-pathologists" type="text" placeholder="Prof. A Cheung / Dr. HY Tan" /></div>
+        <div class="field"><label for="fb-date">Date (optional)</label><input class="input" id="fb-date" type="text" placeholder="DD/MM/YYYY" /></div>
+      </div>
+      <div class="fb-checks">
+        <label class="check"><input type="checkbox" id="fb-verbatim" checked /> Keep verbatim dictated gross as Macroscopic description</label>
+        <label class="check"><input type="checkbox" id="fb-dims" checked /> Standardise &ldquo;by&rdquo; &rarr; &ldquo;x&rdquo; in dimensions</label>
+      </div>
+      <div id="fb-summary" class="fb-summary" role="status" aria-live="polite"></div>
+      <div id="fb-preview" class="fb-preview"></div>
+      <div class="dialog-actions fb-actions">
+        <button class="btn ghost small" id="fb-clear" type="button">Clear</button>
+        <span id="fb-progress" class="fb-progress" role="status" aria-live="polite"></span>
+        <button class="btn primary" id="fb-save-all" type="button" disabled>Save selected to Drive</button>
+      </div>
     </form>
   </dialog>
 

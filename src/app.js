@@ -15,6 +15,7 @@ import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus,
 import { normaliseAccession, phiWarnings, STATUSES, statusOf } from './docformat.js';
 import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget } from './lisbridge.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
+import { parseFrozenBatch, buildFrozenBatchCase } from './frozenbatch.js';
 import { applyMacroToCase } from './macroparse.js';
 import { britishise } from './style.js';
 import { spanFull, groupProgress as progressOf } from './formlayout.js';
@@ -146,6 +147,7 @@ const nodes = {
   newCase: $('#btn-new'),
   theme: $('#theme-toggle'),
   open: $('#btn-open'),
+  frozenBatch: $('#btn-frozen-batch'),
   save: $('#btn-save'),
   saveNew: $('#btn-save-new'),
   openDoc: $('#btn-open-doc'),
@@ -154,6 +156,7 @@ const nodes = {
   roadmap: $('#btn-roadmap'),
   suggest: $('#btn-suggest'),
   dlgOpen: $('#dlg-open'),
+  dlgFrozenBatch: $('#dlg-frozen-batch'),
   openSearch: $('#open-search'),
   openList: $('#open-list'),
   openNote: $('#open-note'),
@@ -734,7 +737,7 @@ function renderCaseId() {
 function initCaseMenu() {
   const items = [['Example', () => nodes.example.click()], ['New case', () => nodes.newCase.click()],
     // Where Save & new would add a row to the bar (860 px and below) it is listed here instead.
-    ['Save & new', () => nodes.saveNew.click(), 'narrow-only'], ['Open…', () => nodes.open.click()]];
+    ['Save & new', () => nodes.saveNew.click(), 'narrow-only'], ['Open…', () => nodes.open.click()], ['Batch frozen…', () => openFrozenBatch()]];
   // Walking away from a shared reporting station mid-list: drop the token and return to the gate.
   if (gateEnabled(location.hostname)) items.push(['Lock', () => lockApp()]);
   nodes.caseMenuList.replaceChildren(...items.map(([label, run, only]) => el('button', {
@@ -860,6 +863,13 @@ function renderCaseFields() {
     type: 'button', class: 'btn ghost small', text: pr.label, title: pr.help || `Replace the parts with the ${pr.label} set`,
     onclick: () => applyCasePreset(pr)
   }));
+  if (schema().id === 'frozen_section') {
+    presets.unshift(el('button', {
+      type: 'button', class: 'btn small ai-btn', text: 'Batch create from transcript…',
+      title: 'Paste a multi-case dictated frozen section transcript to create multiple cases and parts at once',
+      onclick: () => openFrozenBatch()
+    }));
+  }
   const presetRow = presets.length ? el('div', { class: 'field presets' }, el('div', { class: 'field-label', text: 'Presets' }), el('div', { class: 'preset-buttons' }, ...presets)) : null;
   nodes.caseFields.replaceChildren(...[presetRow].filter(Boolean), ...fields.map((f) => {
     const id = `case-${f.id}`;
@@ -2022,7 +2032,13 @@ function renderPanel() {
     picker,
     el('div', { class: 'part-actions' },
       canUpgrade(i) ? el('button', { type: 'button', class: 'btn small', text: 'Upgrade this part', title: 'Switch this part to the synoptic template for the ticked neoplasm, carrying over what the benign form already answered', onclick: () => upgradeThisPart(i).catch((err) => { toast(err.message); render(); }) }) : null,
-      canStage(i) ? el('button', { type: 'button', class: 'btn small', text: hostGen(part)?.PAIR_BUTTON?.text || (pairSeparate(part.values.scenario) ? 'Add breast synoptic' : 'Stage this part'), title: hostGen(part)?.PAIR_BUTTON?.title || (pairSeparate(part.values.scenario) ? 'Add the breast carcinoma resection as the next part, with the sentinel node counts pre-filled' : 'Add the paired cancer synoptic under the same letter, pre-filled from the frozen section'), onclick: () => stageThisPart(i).catch((err) => { toast(err.message); render(); }) }) : null,
+      canStage(i) ? el('button', {
+        type: 'button',
+        class: 'btn small',
+        text: hostGen(part)?.PAIR_BUTTON?.text || (pairIdFor(part) === 'skin_excision' ? 'Add skin excision' : pairSeparate(part.values.scenario) ? 'Add breast synoptic' : 'Stage this part'),
+        title: hostGen(part)?.PAIR_BUTTON?.title || (pairIdFor(part) === 'skin_excision' ? 'Add the skin excision form under the same letter, pre-filled from the frozen section' : pairSeparate(part.values.scenario) ? 'Add the breast carcinoma resection as the next part, with the sentinel node counts pre-filled' : 'Add the paired cancer synoptic under the same letter, pre-filled from the frozen section'),
+        onclick: () => stageThisPart(i).catch((err) => { toast(err.message); render(); })
+      }) : null,
       i > 0 && !part.linked ? el('button', { type: 'button', class: 'btn ghost small', text: 'Same as previous', onclick: () => copyFromPrevious(i) }) : null,
       wizardSupported(s) ? el('button', {
         type: 'button', class: `btn small${wizardOpen(i) ? '' : ' ghost'}`,
@@ -4431,6 +4447,194 @@ async function doOpen() {
   }
 }
 
+// ---------- Batch frozen section creator (src/frozenbatch.js) ----------
+const fb = { parsed: null, selected: new Set(), existing: new Set(), saved: new Map(), busy: false };
+
+function fbExistingSet() {
+  return new Set((state.cases || []).map((r) => normaliseAccession(r.accession)).filter(Boolean));
+}
+
+function openFrozenBatch() {
+  if (!nodes.dlgFrozenBatch) return;
+  const curPath = $('#fb-pathologists');
+  if (curPath && !curPath.value && state.caseState?.fsPathologists) curPath.value = state.caseState.fsPathologists;
+  fb.existing = fbExistingSet();
+  nodes.dlgFrozenBatch.showModal();
+  renderFrozenBatch();
+  $('#fb-input')?.focus();
+  if (isSignedIn() && state.config?.clientId && !state.cases.length) {
+    listCases(state.config).then((rows) => {
+      state.cases = rows;
+      fb.existing = fbExistingSet();
+      if (nodes.dlgFrozenBatch.open) renderFrozenBatch();
+    }).catch(() => { /* offline or not signed in */ });
+  }
+}
+
+function parseFrozenBatchInput() {
+  const raw = $('#fb-input')?.value || '';
+  fb.parsed = parseFrozenBatch(raw);
+  fb.saved.clear();
+  fb.selected = new Set(
+    fb.parsed.cases
+      .filter((c) => c.accession && !fb.existing.has(normaliseAccession(c.accession)))
+      .map((_, i) => i)
+  );
+  renderFrozenBatch();
+}
+
+function fbBuildOpts() {
+  return {
+    useVerbatimMacro: $('#fb-verbatim')?.checked !== false,
+    standardiseDims: $('#fb-dims')?.checked !== false,
+    fsPathologists: ($('#fb-pathologists')?.value || '').trim(),
+    fsDate: ($('#fb-date')?.value || '').trim()
+  };
+}
+
+async function openBatchCaseInWorkspace(c) {
+  const { schema: frozenSchema } = await ensureTemplate('frozen_section');
+  const cs = buildFrozenBatchCase(c, frozenSchema, fbBuildOpts());
+  nodes.dlgFrozenBatch.close();
+  setCase(cs, 0);
+  markDirty();
+  toast(`Loaded ${cs.meta.accession} (${cs.parts.length} part${cs.parts.length === 1 ? '' : 's'})`);
+}
+
+async function saveSelectedFrozenBatch() {
+  if (fb.busy || !fb.parsed?.cases?.length) return;
+  const indices = [...fb.selected].filter((i) => fb.parsed.cases[i]?.accession);
+  if (!indices.length) return toast('Select at least one case to save');
+  const progress = $('#fb-progress');
+  const btn = $('#fb-save-all');
+  fb.busy = true;
+  if (btn) btn.disabled = true;
+  try {
+    await ensureSignedIn(true, 'save');
+    const { schema: frozenSchema } = await ensureTemplate('frozen_section');
+    const opts = fbBuildOpts();
+    let okCount = 0;
+    let failCount = 0;
+    for (let k = 0; k < indices.length; k++) {
+      const idx = indices[k];
+      const c = fb.parsed.cases[idx];
+      if (progress) progress.textContent = `Saving ${k + 1} of ${indices.length}: ${c.accession}…`;
+      try {
+        const cs = buildFrozenBatchCase(c, frozenSchema, opts);
+        const out = generateCase(state.templates, cs);
+        await driveSave(state.config, cs, out);
+        fb.saved.set(idx, { ok: true });
+        fb.existing.add(normaliseAccession(cs.meta.accession));
+        fb.selected.delete(idx);
+        okCount++;
+      } catch (err) {
+        fb.saved.set(idx, { ok: false, error: err?.message || 'Save failed' });
+        failCount++;
+      }
+      renderFrozenBatch();
+    }
+    state.cases = await listCases(state.config).catch(() => state.cases);
+    const msg = failCount
+      ? `Saved ${okCount} case${okCount === 1 ? '' : 's'} to Drive (${failCount} failed)`
+      : `Saved ${okCount} frozen section case${okCount === 1 ? '' : 's'} to Drive`;
+    if (progress) progress.textContent = msg;
+    toast(msg);
+  } catch (err) {
+    if (progress) progress.textContent = err?.message || 'Batch save cancelled';
+    toast(err?.message || 'Batch save failed');
+  } finally {
+    fb.busy = false;
+    renderFrozenBatch();
+  }
+}
+
+function renderFrozenBatch() {
+  const summary = $('#fb-summary');
+  const preview = $('#fb-preview');
+  const saveBtn = $('#fb-save-all');
+  if (!summary || !preview || !saveBtn) return;
+  const p = fb.parsed;
+  if (!p || !p.cases.length) {
+    summary.textContent = p?.warnings?.length ? p.warnings.join(' · ') : '';
+    preview.replaceChildren();
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Save selected to Drive';
+    return;
+  }
+  const totalParts = p.entries.length;
+  const warnCount = p.cases.reduce((n, c) => n + c.warnings.length, 0);
+  summary.textContent = `Parsed ${totalParts} dictated entr${totalParts === 1 ? 'y' : 'ies'} into ${p.cases.length} case${p.cases.length === 1 ? '' : 's'}${warnCount ? ` · ${warnCount} QC flag${warnCount === 1 ? '' : 's'} to review` : ''}${p.warnings.length ? ` · ${p.warnings.join('; ')}` : ''}`;
+
+  const allChecked = p.cases.length > 0 && p.cases.every((_, i) => fb.selected.has(i));
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, el('input', {
+      type: 'checkbox', 'aria-label': 'Select all cases', checked: allChecked, disabled: fb.busy,
+      onchange: (e) => {
+        fb.selected = e.target.checked ? new Set(p.cases.map((_, i) => i)) : new Set();
+        renderFrozenBatch();
+      }
+    })),
+    el('th', { text: 'Accession' }),
+    el('th', { text: 'Parts' }),
+    el('th', { text: 'Specimens & QC' }),
+    el('th', { text: 'FS Dx' }),
+    el('th', { text: '' })
+  ));
+
+  const tbody = el('tbody', {}, ...p.cases.map((c, i) => {
+    const accNorm = normaliseAccession(c.accession);
+    const inDrive = fb.existing.has(accNorm);
+    const saved = fb.saved.get(i);
+    const subList = c.parts.map((x) => x.assignedLabel).join(', ');
+    const labels = c.parts.map((x) => (c.parts.length > 1 ? `(${x.assignedLabel}) ${x.specimenLabel || '—'}` : (x.specimenLabel || '—'))).join(' · ');
+    const badges = [];
+    if (saved?.ok) badges.push(el('span', { class: 'fb-badge is-saved', text: 'Saved to Drive' }));
+    else if (saved && !saved.ok) badges.push(el('span', { class: 'fb-badge is-err', text: saved.error || 'Failed' }));
+    else if (inDrive) badges.push(el('span', { class: 'fb-badge is-drive', text: 'Already in Drive (tick to overwrite)' }));
+    for (const w of c.warnings) badges.push(el('span', { class: 'fb-badge', text: w }));
+
+    const accInput = el('input', {
+      type: 'text', class: 'input fb-acc-in', value: c.accession, disabled: fb.busy, 'aria-label': `Accession for row ${i + 1}`,
+      oninput: (e) => { c.accession = normaliseAccession(e.target.value); }
+    });
+    const phoneBits = [c.fsReportedTo, c.fsTime].filter(Boolean).join(' · ');
+    const dxLabel = c.hasFrozenDx ? (phoneBits ? `Included (${phoneBits})` : 'Included') : 'Not dictated';
+    return el('tr', {},
+      el('td', {}, el('input', {
+        type: 'checkbox', checked: fb.selected.has(i), disabled: fb.busy, 'aria-label': `Select ${c.accession}`,
+        onchange: (e) => { if (e.target.checked) fb.selected.add(i); else fb.selected.delete(i); renderFrozenBatch(); }
+      })),
+      el('td', {}, accInput),
+      el('td', { class: 'fb-parts', text: c.parts.length > 1 ? `${c.parts.length} (${subList})` : '1' }),
+      el('td', {}, el('div', { class: 'fb-labels', text: labels }), badges.length ? el('div', { class: 'fb-warns' }, ...badges) : null),
+      el('td', { class: `fb-dx${c.hasFrozenDx ? ' has-dx' : ''}`, text: dxLabel }),
+      el('td', {}, el('button', {
+        type: 'button', class: 'btn ghost small', text: 'Open', disabled: fb.busy,
+        title: `Load ${c.accession} directly into the workspace`,
+        onclick: () => openBatchCaseInWorkspace(c).catch((err) => toast(err.message))
+      }))
+    );
+  }));
+
+  preview.replaceChildren(el('table', { class: 'fb-table' }, thead, tbody));
+  const nSel = fb.selected.size;
+  saveBtn.disabled = fb.busy || nSel === 0;
+  saveBtn.textContent = fb.busy ? 'Saving…' : (nSel ? `Save ${nSel} case${nSel === 1 ? '' : 's'} to Drive` : 'Save selected to Drive');
+}
+
+function initFrozenBatch() {
+  nodes.frozenBatch?.addEventListener('click', openFrozenBatch);
+  $('#fb-input')?.addEventListener('input', parseFrozenBatchInput);
+  $('#fb-clear')?.addEventListener('click', () => {
+    if (fb.busy) return;
+    if ($('#fb-input')) $('#fb-input').value = '';
+    if ($('#fb-progress')) $('#fb-progress').textContent = '';
+    fb.parsed = null; fb.selected.clear(); fb.saved.clear();
+    renderFrozenBatch();
+  });
+  $('#fb-save-all')?.addEventListener('click', () => saveSelectedFrozenBatch());
+}
+
 /**
  * Read the Settings form back into the stored config. Shared by the workspace and the gate, which
  * has no `initDrive` to hang a submit handler on but must still be able to fix a wrong client id
@@ -4538,6 +4742,7 @@ function initDrive() {
   nodes.saveNew.addEventListener('click', saveAndNew);
   nodes.openDoc?.addEventListener('click', () => openCurrentDoc());
   nodes.open.addEventListener('click', doOpen);
+  initFrozenBatch();
   nodes.openSearch.addEventListener('input', (e) => renderCaseList(e.target.value));
   nodes.google.addEventListener('click', async () => {
     if (!state.config.clientId) { openSettings(); return toast('Paste the Google OAuth client id first'); }
