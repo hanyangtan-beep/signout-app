@@ -8,10 +8,13 @@
 //     numbers with HTTP 400 before Vertex AI is ever called.
 //   - Tiered routing + explicit thinking caps + automatic fallback on 403/429/503:
 //       * intake / macro / extract -> gemini-3.5-flash-lite (LOW) -> gemini-3.8-flash (LOW)
+//       * label (Han Slide 768 px JPEG vision) -> gemini-3.8-flash (LOW) -> gemini-3.5-flash-lite (LOW)
+//       * block_key (Han Slide reconciliation) -> gemini-3.8-flash (LOW) -> gemini-4-hydrogen (MEDIUM)
+//       * block_key_complex (multi-part escalation) -> gemini-4-neon (MEDIUM) -> gemini-3.8-flash (MEDIUM) -> gemini-4-hydrogen (MEDIUM)
 //       * proofread (biopsy/benign) -> gemini-3.8-flash (LOW) -> gemini-4-hydrogen (MEDIUM)
 //       * proofread (cancer resection / biomarker) or audit ->
 //           gemini-4-neon (MEDIUM) -> gemini-3.8-flash (MEDIUM) -> gemini-4-hydrogen (MEDIUM)
-//   - Zero prompt logging: stdout records only timing, model, token counts, and HTTP status.
+//   - Zero prompt/image logging: stdout records only timing, model, token counts, and HTTP status.
 
 import http from 'node:http';
 import crypto from 'node:crypto';
@@ -22,7 +25,10 @@ const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT || process.env.GCLOUD_PROJEC
 const VERTEX_LOCATION = process.env.VERTEX_LOCATION || 'global';
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://hanyangtan-beep.github.io';
 const ALLOW_LOCALHOST = process.env.ALLOW_LOCALHOST === 'true';
-const MAX_BODY_BYTES = 128 * 1024; // 128 KB ceiling
+const MAX_BODY_BYTES = 128 * 1024; // 128 KB ceiling for text-only requests
+const MAX_LABEL_BODY_BYTES = 1024 * 1024; // 1 MB ceiling for label vision requests
+const MAX_IMAGE_BYTES = 768 * 1024; // 768 KB decoded image ceiling
+const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png']);
 
 // Exact SHA-256 digests from src/gate.js (salted with "signout-gate:v1:").
 export const BUILT_IN_ALLOWED = new Set(
@@ -64,15 +70,32 @@ const PHONE = /\b(\+?852[\s-]?)?[2-9]\d{3}[\s-]?\d{4}\b/;
 const DOB = /\b(dob|date of birth|d\.o\.b)\b/i;
 const ACCESSION = /\b[A-Z]{1,3}\s?\d{2}\s?[-/]\s?\d{4,6}\b/i;
 
-export function checkPhi(text) {
+export function checkPhi(text, { allowAccession = false } = {}) {
   const s = String(text || '');
   const hits = [];
   if (HKID.test(s)) hits.push('looks like an HKID');
   if (HONORIFIC.test(s)) hits.push('looks like a patient name');
   if (PHONE.test(s)) hits.push('looks like a phone number');
   if (DOB.test(s)) hits.push('mentions a date of birth');
-  if (ACCESSION.test(s)) hits.push('looks like an accession number');
+  if (!allowAccession && ACCESSION.test(s)) hits.push('looks like an accession number');
   return hits;
+}
+
+export function validateImage(image) {
+  if (!image || typeof image !== 'object') return { ok: false, error: 'Invalid image payload.' };
+  const mimeType = String(image.mimeType || '').trim().toLowerCase();
+  if (!ALLOWED_IMAGE_MIMES.has(mimeType)) {
+    return { ok: false, error: 'Unsupported image MIME type (use image/jpeg or image/png).' };
+  }
+  const data = String(image.data || '').replace(/\s+/g, '');
+  if (!data || !/^[A-Za-z0-9+/]+=*$/.test(data)) {
+    return { ok: false, error: 'Image data must be valid base64.' };
+  }
+  const decodedBytes = Math.floor((data.length * 3) / 4);
+  if (decodedBytes > MAX_IMAGE_BYTES) {
+    return { ok: false, error: 'Image exceeds 768 KB decoded ceiling.' };
+  }
+  return { ok: true, image: { mimeType, data } };
 }
 
 export function isAllowedOrigin(origin) {
@@ -96,6 +119,25 @@ export function routeChain({ task = 'proofread', kind = '' } = {}) {
   const k = String(kind).toLowerCase();
   const isComplex = k.includes('cancer') || k.includes('biomarker') || t === 'audit';
 
+  if (t === 'label') {
+    return [
+      { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 1024 },
+      { model: flashLite, thinkingLevel: 'LOW', maxOutputTokens: 1024 }
+    ];
+  }
+  if (t === 'block_key') {
+    return [
+      { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 2048 },
+      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
+    ];
+  }
+  if (t === 'block_key_complex') {
+    return [
+      { model: neon, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
+      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
+      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
+    ];
+  }
   if (t === 'intake' || t === 'macro' || t === 'extract') {
     return [
       { model: flashLite, thinkingLevel: 'LOW', maxOutputTokens: 2048 },
@@ -125,9 +167,12 @@ function isRetryableError(err) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Execute against Vertex AI with automatic fallback across the route chain. */
-export async function callWithFallback(aiClient, { task, kind, system, prompt, responseSchema, maxOutputTokens, thinkingLevel }) {
+export async function callWithFallback(aiClient, { task, kind, system, prompt, image = null, responseSchema, maxOutputTokens, thinkingLevel }) {
   const chain = routeChain({ task, kind });
   const errors = [];
+  const contents = image
+    ? [{ text: prompt }, { inlineData: { mimeType: image.mimeType, data: image.data } }]
+    : prompt;
 
   for (let i = 0; i < chain.length; i++) {
     const step = chain[i];
@@ -150,7 +195,7 @@ export async function callWithFallback(aiClient, { task, kind, system, prompt, r
         }
         const res = await aiClient.models.generateContent({
           model: step.model,
-          contents: prompt,
+          contents,
           config
         });
         const ms = Date.now() - start;
@@ -219,13 +264,13 @@ export async function verifyGoogleToken(authHeader, fetchImpl = globalThis.fetch
   return { ok: true, digest };
 }
 
-function readJsonBody(req) {
+function readJsonBody(req, maxBytes = MAX_LABEL_BODY_BYTES) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
     req.on('data', (c) => {
       total += c.length;
-      if (total > MAX_BODY_BYTES) {
+      if (total > maxBytes) {
         reject(Object.assign(new Error('Request payload too large.'), { status: 413 }));
         req.destroy();
         return;
@@ -234,7 +279,8 @@ function readJsonBody(req) {
     });
     req.on('end', () => {
       try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'));
+        const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+        resolve({ body: parsed, bytes: total });
       } catch {
         reject(Object.assign(new Error('Invalid JSON body.'), { status: 400 }));
       }
@@ -292,12 +338,15 @@ export function createServer({ aiClient, verifyToken = verifyGoogleToken } = {})
     if (url.pathname === '/v1/status' && req.method === 'GET') {
       return sendJson(res, 200, {
         app: 'signout-vertex-proxy',
-        version: '1.0.0',
+        version: '1.1.0',
         ready: true,
         project: PROJECT_ID,
         location: VERTEX_LOCATION,
         routes: {
           extract: routeChain({ task: 'extract' }).map((r) => `${r.model}:${r.thinkingLevel}`),
+          label: routeChain({ task: 'label' }).map((r) => `${r.model}:${r.thinkingLevel}`),
+          blockKey: routeChain({ task: 'block_key' }).map((r) => `${r.model}:${r.thinkingLevel}`),
+          blockKeyComplex: routeChain({ task: 'block_key_complex' }).map((r) => `${r.model}:${r.thinkingLevel}`),
           proofreadBiopsy: routeChain({ task: 'proofread', kind: 'biopsy' }).map((r) => `${r.model}:${r.thinkingLevel}`),
           proofreadCancer: routeChain({ task: 'proofread', kind: 'cancer resection' }).map((r) => `${r.model}:${r.thinkingLevel}`)
         }
@@ -306,30 +355,48 @@ export function createServer({ aiClient, verifyToken = verifyGoogleToken } = {})
 
     if (url.pathname === '/v1/ai' && req.method === 'POST') {
       try {
-        const body = await readJsonBody(req);
+        const { body, bytes } = await readJsonBody(req);
+        const task = String(body.task || 'proofread').toLowerCase();
+        const isLabel = task === 'label';
+        if (!isLabel && bytes > MAX_BODY_BYTES) {
+          return sendJson(res, 413, { error: 'Request payload too large.' }, origin);
+        }
         if (typeof body.prompt !== 'string' || !body.prompt.trim()) {
           return sendJson(res, 400, { error: 'Missing prompt.' }, origin);
         }
-        const phiHits = checkPhi(`${body.prompt}\n${body.system || ''}`);
+        let validImage = null;
+        if (body.image != null) {
+          if (!isLabel) {
+            return sendJson(res, 400, { error: 'Image payloads are only allowed for task "label".' }, origin);
+          }
+          const checked = validateImage(body.image);
+          if (!checked.ok) {
+            return sendJson(res, 400, { error: checked.error }, origin);
+          }
+          validImage = checked.image;
+        }
+        const phiHits = checkPhi(`${body.prompt}\n${body.system || ''}`, { allowAccession: isLabel });
         if (phiHits.length) {
           return sendJson(res, 400, { error: `Blocked by PHI guard: ${phiHits.join(', ')}.` }, origin);
         }
 
         const out = await callWithFallback(ai, {
-          task: body.task || 'proofread',
+          task,
           kind: body.kind || '',
           system: typeof body.system === 'string' ? body.system : '',
           prompt: body.prompt,
+          image: validImage,
           responseSchema: body.responseSchema || null,
           maxOutputTokens: body.maxOutputTokens,
           thinkingLevel: body.thinkingLevel
         });
 
-        // Metadata-only audit log (never logs report text or user email).
+        // Metadata-only audit log (never logs report text, image bytes, or user email).
         console.log(JSON.stringify({
           ts: new Date().toISOString(),
-          task: body.task || 'proofread',
+          task,
           kind: body.kind || '',
+          hasImage: Boolean(validImage),
           model: out.model,
           thinkingLevel: out.thinkingLevel,
           fallbackUsed: out.fallbackUsed,
