@@ -3793,13 +3793,19 @@ function applyCapture(fields) {
   const cs = state.caseState;
   markDirty();
   for (const [key, text] of Object.entries(fields)) {
-    cs.meta[key] = text;
-    if (nodes.meta[key]) nodes.meta[key].value = text;
+    const val = key === 'accession' ? (normaliseAccession(text) || text.trim()) : text;
+    cs.meta[key] = val;
+    if (nodes.meta[key]) nodes.meta[key].value = val;
   }
   if (typeof fields.macro === 'string' && fields.macro.trim()) cs.meta.useLisMacro = true;
   // A captured macro refills the macro fields the same way a typed one does; a captured specimen
   // re-runs the intake strip. Everything else only changes the report.
-  if (fields.macro !== undefined) { applyMacro(); render(); } else { renderIntake(); renderReport(); }
+  if (fields.macro !== undefined) { applyMacro(); render(); }
+  else {
+    if (fields.accession !== undefined) renderSaveStatus();
+    renderIntake();
+    renderReport();
+  }
   cacheCase(cs);
 }
 
@@ -3832,7 +3838,7 @@ async function captureFromLis() {
   warnOnCapture(fields);
 }
 
-const CAPTURE_LABELS = { specimen: 'Specimen', clinical: 'Clinical history', macro: 'Macroscopic', blockKey: 'Block key' };
+const CAPTURE_LABELS = { accession: 'Accession', specimen: 'Specimen', clinical: 'Clinical history', macro: 'Macroscopic', blockKey: 'Block key' };
 function captureLabel(key) { return CAPTURE_LABELS[key] || key; }
 
 function setCaptureStatus(msg, warn = false) {

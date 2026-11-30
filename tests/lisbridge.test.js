@@ -49,6 +49,9 @@ test('block labels read as sentences', () => {
 
 test('a marked harvest routes each block to its box', () => {
   const text = [
+    '<<<ACCESSION>>>',
+    '26BX33881',
+    '',
     '<<<SPECIMEN>>>',
     'Antrum',
     '',
@@ -62,7 +65,8 @@ test('a marked harvest routes each block to its box', () => {
   const { fields, found, unknown, marked } = parseHarvest(text);
   assert.equal(marked, true);
   assert.deepEqual(unknown, []);
-  assert.deepEqual(found, ['specimen', 'clinical', 'macro']);
+  assert.deepEqual(found, ['accession', 'specimen', 'clinical', 'macro']);
+  assert.equal(fields.accession, '26BX33881');
   assert.equal(fields.specimen, 'Antrum');
   assert.equal(fields.clinical, 'Epigastric pain. Rule out H. pylori.');
   assert.ok(fields.macro.includes('largest measuring 3 mm'), 'a multi-line block keeps its line breaks');
@@ -319,11 +323,15 @@ test('field advance is the LIS key, and auto-advance ships off', () => {
   assert.match(AHK, /AUTO_NEXT\s*:=\s*false/, 'auto-advance must ship off; one wrong advance misfiles a diagnosis');
 });
 
-test('the window criteria carry a title, not bare wfica32', () => {
+test('the window criteria carry a title, not bare executable names', () => {
   const m = /LIS_WIN\s*:=\s*"([^"]*)"/.exec(AHK);
   assert.ok(m, 'LIS_WIN not found');
-  assert.ok(/\bahk_exe\s+wfica32\.exe/i.test(m[1]), 'the Citrix executable must be part of the criteria');
-  const title = m[1].replace(/\s*ahk_exe\s+wfica32\.exe\s*/i, '').trim();
-  assert.ok(title.length > 0, 'wfica32.exe alone matches every published app the user has open');
+  const entries = [...AHK.matchAll(/GroupAdd\s+"LisWindow"\s*,\s*"([^"]+)"/g)].map((g) => g[1]);
+  const targets = m[1] === 'ahk_group LisWindow' ? entries : [m[1]];
+  assert.ok(targets.some((t) => /\bahk_exe\s+SBCSession\.exe/i.test(t)), 'the Sangfor VDI executable (SBCSession.exe) must be part of the criteria');
+  for (const t of targets) {
+    const title = t.replace(/\s*ahk_(?:class|exe)\s+\S+\s*/gi, ' ').trim();
+    assert.ok(title.length > 0, `bare executable/class criteria "${t}" would match every published app`);
+  }
   assert.match(AHK, /SetTitleMatchMode\s+2/, 'a partial title needs match mode 2');
 });

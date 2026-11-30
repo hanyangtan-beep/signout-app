@@ -3,10 +3,11 @@
 ;
 ; Sign-out app <-> LIS clipboard bridge.
 ;
-; The LIS is a Citrix published application: ahk_class "Transparent Windows Client",
-; ahk_exe wfica32.exe, and Window Spy shows no ClassNN for any field because the window is a
-; picture of a screen drawn on a server. ControlGetText and UI Automation therefore have nothing
-; to read, and the clipboard is the entire interface. Both directions were measured working.
+; The LIS is a published virtual application — Sangfor VDI (ahk_class "layer_window_class",
+; ahk_exe SBCSession.exe) or Citrix (ahk_class "Transparent Windows Client", ahk_exe wfica32.exe).
+; Window Spy shows no ClassNN for any field because the window is a picture of a screen drawn on a
+; server. ControlGetText and UI Automation therefore have nothing to read, and the clipboard is
+; the entire interface.
 ;
 ; Because the session is remote, every keystroke crosses a network. SendInput is near-instantaneous
 ; by design and gets dropped or reordered on the way, so this script uses event mode with a real
@@ -23,8 +24,8 @@
 ; both walks.
 ;
 ;   LIS -> app
-;   Ctrl+Alt+H     Harvest: read the fields FIELDS marks with a `get` into one payload,
-;                  then click "Capture from LIS" in the app once.
+;   Ctrl+Alt+H     Harvest: read the fields FIELDS marks with a `get` plus the read-only
+;                  accession box into one payload, then click "Capture from LIS" (or Ctrl+Shift+V).
 ;
 ;   app -> LIS
 ;   Ctrl+Alt+L     Load the queue, after "Copy for LIS" in the app.
@@ -40,6 +41,8 @@
 ;   setup
 ;   Ctrl+Alt+P     Probe: walk PROBE_DEPTH fields and dump each one next to the FIELDS table,
 ;                  so the two can be compared. Read-only. Run after any change to the LIS.
+;   Ctrl+Alt+A     Calibrate accession box: hover over the accession number and press to save
+;                  its Client X, Y coordinates to lis-bridge.ini (if resolution/monitor changes).
 ;
 ; The marker format is shared with src/lisbridge.js. Change one and you must change the other;
 ; tests/lisbridge.test.js reads this file and fails if they drift. `npm run validate:ahk` runs the
@@ -51,15 +54,20 @@ SetKeyDelay 60, 50        ; raise both if characters go missing
 SetTitleMatchMode 2
 
 ; ---- settings -------------------------------------------------------------------------------
-; Title first, then ahk_exe, one space between. SetTitleMatchMode 2 above means the title only has
-; to appear somewhere in the real title, so use a short stable fragment — not a session or server id
-; that changes on reconnect, or the hotkeys silently stop firing. wfica32 alone would match EVERY
-; published app you have open.
-LIS_WIN     := "Anatomical Pathology ahk_exe wfica32.exe"
+; Title fragment first, then ahk_class / ahk_exe. SetTitleMatchMode 2 above means the title only
+; has to appear somewhere in the real title, so use a short stable fragment — not a server ID or
+; screen number (e.g. ID(70)-Screen(1)) that changes on reconnect, or the hotkeys silently stop
+; firing. Both Sangfor VDI and Citrix are grouped so either reporting station works.
+GroupAdd "LisWindow", "Virtual App-Server ahk_class layer_window_class ahk_exe SBCSession.exe"
+GroupAdd "LisWindow", "Anatomical Pathology ahk_exe wfica32.exe"
+LIS_WIN     := "ahk_group LisWindow"
 FIELD_NEXT  := "^]"                    ; the LIS field-advance key
-CLIP_WAIT   := 300                     ; ms for Citrix to mirror a new clipboard into the session
+CLIP_WAIT   := 300                     ; ms for VDI/Citrix to mirror a new clipboard into the session
 PASTE_WAIT  := 250                     ; ms after a paste before the next keystroke
 PROBE_DEPTH := 10                      ; how many fields Ctrl+Alt+P walks from the caret
+ACC_X       := 135                     ; Client X of the read-only accession box (Ctrl+Alt+A updates)
+ACC_Y       := 182                     ; Client Y of the read-only accession box (Ctrl+Alt+A updates)
+ACC_INI     := A_ScriptDir "\lis-bridge.ini"
 
 ; ---- the report entry screen ------------------------------------------------------------------
 ; One row per field, top to bottom, in the order Ctrl+] visits them. This is the only place the
@@ -105,6 +113,29 @@ SKIP_FILLED   := true                  ; Ctrl+Alt+F reads each destination first
                                        ; the usual case. Setting this false replaces field contents.
 
 Q := { items: [], at: 0 }
+LoadAccessionPos()
+
+LoadAccessionPos() {
+    global ACC_X, ACC_Y, ACC_INI
+    if !FileExist(ACC_INI)
+        return
+    x := IniRead(ACC_INI, "Accession", "X", "")
+    y := IniRead(ACC_INI, "Accession", "Y", "")
+    if (x != "" && y != "")
+        ACC_X := Integer(x), ACC_Y := Integer(y)
+}
+
+SetAccessionPos() {
+    global ACC_X, ACC_Y, ACC_INI
+    CoordMode "Mouse", "Client"
+    MouseGetPos &mx, &my
+    ACC_X := mx, ACC_Y := my
+    try {
+        IniWrite ACC_X, ACC_INI, "Accession", "X"
+        IniWrite ACC_Y, ACC_INI, "Accession", "Y"
+    }
+    Flash("Saved accession box position: Client " ACC_X ", " ACC_Y)
+}
 
 ; ---- probe: read the field order off the screen ----------------------------------------------
 ; Read-only. Ctrl+A, Ctrl+C, Ctrl+] and nothing else - it never types into the LIS. Run it on a
@@ -156,6 +187,29 @@ ReadField(timeout := 2) {
     return ClipWait(timeout) ? Trim(A_Clipboard, " `t`r`n") : ""
 }
 
+; Read the read-only accession box after the Ctrl+] walk so focus in field 1 is never disturbed.
+; Tries Click + Ctrl+A + Ctrl+C first (keeps hyphens like S26-01234 intact), falling back to
+; double-click + Ctrl+C if Ctrl+A returns empty or grabs multiple lines.
+ReadAccession() {
+    global ACC_X, ACC_Y
+    if (ACC_X <= 0 || ACC_Y <= 0)
+        return ""
+    CoordMode "Mouse", "Client"
+    MouseGetPos &mx, &my
+    Click ACC_X, ACC_Y
+    Sleep 120
+    got := ReadField(1.5)
+    if (got = "" || InStr(got, "`n") || StrLen(got) > 40) {
+        A_Clipboard := ""
+        Click ACC_X, ACC_Y, 2
+        Sleep 120
+        Send "^c"
+        got := ClipWait(1.5) ? Trim(A_Clipboard, " `t`r`n") : ""
+    }
+    MouseMove mx, my, 0
+    return (InStr(got, "`n") || StrLen(got) > 40) ? "" : got
+}
+
 Harvest() {
     global FIELDS, FIELD_NEXT, PASTE_WAIT
     last := 0
@@ -182,16 +236,19 @@ Harvest() {
             Sleep PASTE_WAIT
         }
     }
+    acc := ReadAccession()
+    if (acc != "")
+        payload := "<<<ACCESSION>>>`r`n" acc "`r`n`r`n" payload
     A_Clipboard := payload
     if !ClipWait(2) {
         Flash("Could not put the payload on the clipboard")
         return
     }
-    if (blank = want)
+    if (blank = want && acc = "")
         Flash("All " want " fields came back empty.`nCtrl+Alt+P will show what the walk is landing on.")
     else
-        Flash("Harvested " (want - blank) " of " want " fields."
-            . "`nSwitch to the app and click Capture from LIS.")
+        Flash("Harvested " (want - blank) " of " want " fields" (acc != "" ? " + " acc : "") "."
+            . "`nSwitch to the app and press Ctrl+Shift+V (or Capture from LIS).")
 }
 
 ; ---- write-back: app -> LIS -----------------------------------------------------------------
@@ -392,6 +449,7 @@ Flash(msg) {
 ; ---- bindings ---------------------------------------------------------------------------------
 #HotIf WinActive(LIS_WIN)
 ^!p::Probe()
+^!a::SetAccessionPos()
 ^!h::Harvest()
 ^!l::LoadQueue()
 ^!f::FillFields()

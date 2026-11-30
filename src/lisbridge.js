@@ -31,6 +31,9 @@ const MARKER_LINE = /^[ \t]*<<<[ \t]*([A-Za-z][A-Za-z0-9 _-]*?)[ \t]*>>>[ \t]*$/
 /** Marker key -> the case meta field it fills. Several spellings reach the same box so the script
  *  and a hand-typed payload can both be read; MACRO and MACROSCOPIC are the same field. */
 export const HARVEST_FIELDS = {
+  ACCESSION: 'accession',
+  ACCESSIONNO: 'accession',
+  ACCNO: 'accession',
   SPECIMEN: 'specimen',
   SPECIMENS: 'specimen',
   HISTORY: 'clinical',
