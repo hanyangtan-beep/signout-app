@@ -20,6 +20,7 @@ import { applyMacroToCase } from './macroparse.js';
 import { britishise } from './style.js';
 import { spanFull, groupProgress as progressOf } from './formlayout.js';
 import { calculatorView, MIN_NUCLEI } from '../generators/dish_calculator.js';
+import { CORE_GRADES, prostateCalcView, normaliseCoreRow } from '../generators/prostate_calculator.js';
 import { organIcon, mountOrganSprite } from './organicons.js';
 import { openRoadmap, openSuggest } from './panels.js';
 import { choiceSummary } from './suggest.js';
@@ -1112,6 +1113,7 @@ function focusFieldNode(node) {
 
 function renderField(field, part, index) {
   if (field.type === 'dishCounter') return dishCounterField(field, part);
+  if (field.type === 'prostateCoreCalc') return prostateCoreCalcField(field, part);
   const visible = isVisible(field, part.values);
   const id = `f-${part.label}-${field.id}`;
   const value = part.values[field.id];
@@ -1315,6 +1317,191 @@ function paintDishSummary(node, values) {
   node.replaceChildren(
     el('div', { class: 'dish-stats' }, stat('Nuclei', nucleiText), stat('HER2 per cell', v.her2Text), stat('CEP17 per cell', v.cep17Text), stat('Ratio', v.ratioText)),
     el('div', { class: `dish-verdict ${v.state}` }, ...say));
+}
+
+// ---------- Prostate core-by-core calculator (field type `prostateCoreCalc`; generators/prostate_calculator.js) ----------
+function prostateCoreCalcField(field, part) {
+  const stored = Array.isArray(part.values[field.id]) ? part.values[field.id].map(normaliseCoreRow) : [];
+  const id = `f-${part.label}-${field.id}`;
+  const summary = el('div', { class: 'dish-summary pcalc-summary', 'aria-live': 'polite' });
+  const rowInputs = [];
+  const focusOrder = [];
+
+  const blankRow = () => ({ lengthMm: '', tumourMm: '', grade: 'Benign', pct4: '', discontinuous: false });
+  const read = () => rowInputs.map((r) => ({
+    lengthMm: r.len.value.trim(),
+    tumourMm: r.tum.value.trim(),
+    grade: r.grade.value,
+    pct4: r.pct4.value.trim(),
+    discontinuous: r.disc.checked
+  }));
+
+  const commitInPlace = () => {
+    markDirty();
+    part.values[field.id] = read();
+    const changed = applyDerived(templateOf(part).generator, part, field.id);
+    if (changed.length) {
+      syncControls(part, changed);
+      syncVisibility(part);
+    }
+    paintProstateCalcSummary(summary, part.values);
+    renderReport();
+    cacheCase(state.caseState);
+  };
+
+  const onKey = (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const at = focusOrder.indexOf(e.target) + (e.shiftKey ? -1 : 1);
+    if (focusOrder[at]) { focusOrder[at].focus(); focusOrder[at].select?.(); }
+  };
+
+  const setRows = (nextRows, focusIdx = -1) => {
+    markDirty();
+    part.values[field.id] = nextRows;
+    applyDerived(templateOf(part).generator, part, field.id);
+    render();
+    if (focusIdx >= 0) requestAnimationFrame(() => document.getElementById(`${id}-len-${focusIdx}`)?.focus());
+  };
+
+  const makePresetBtn = (n) => el('button', {
+    type: 'button', class: 'btn ghost small', text: `${n} cores`,
+    title: `Start with ${n} core rows in this container`,
+    onclick: () => setRows(Array.from({ length: n }, blankRow), 0)
+  });
+
+  const actions = el('div', { class: 'dish-actions' });
+  if (!stored.length) {
+    actions.append(makePresetBtn(2), makePresetBtn(3), makePresetBtn(4), el('button', {
+      type: 'button', class: 'btn ghost small', text: '+ Core',
+      onclick: () => setRows([blankRow()], 0)
+    }));
+  } else {
+    actions.append(
+      el('button', {
+        type: 'button', class: 'btn ghost small', text: '+ Core',
+        onclick: () => setRows([...read(), blankRow()], stored.length)
+      }),
+      el('button', {
+        type: 'button', class: 'btn ghost small', text: 'All benign',
+        title: 'Mark every core in this container as Benign and clear tumour lengths',
+        onclick: () => setRows(read().map((r) => ({ ...r, tumourMm: '', grade: 'Benign', pct4: '', discontinuous: false })))
+      }),
+      el('button', {
+        type: 'button', class: 'btn ghost small danger', text: 'Clear',
+        onclick: () => { if (confirm('Clear all core rows in this container?')) setRows([]); }
+      })
+    );
+  }
+
+  const wrap = el('div', { class: 'field dish-calc prostate-calc', 'data-field': field.id },
+    el('div', { class: 'dish-head' }, el('div', { class: 'field-label', id: `${id}-label`, text: field.label }), actions));
+  if (field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
+
+  if (stored.length) {
+    const table = el('div', { class: 'pcalc-table', role: 'group', 'aria-labelledby': `${id}-label` },
+      el('div', { class: 'pcalc-row pcalc-head' },
+        el('span', { text: '#' }),
+        el('span', { text: 'Core mm' }),
+        el('span', { text: 'Tumour mm' }),
+        el('span', { text: 'Gleason' }),
+        el('span', { text: '% GP4' }),
+        el('span', { text: 'Disc.' }),
+        el('span', { text: '' })
+      ));
+
+    stored.forEach((r, idx) => {
+      const len = el('input', {
+        class: 'input pcalc-in', type: 'number', id: `${id}-len-${idx}`, min: '0', step: '0.5', inputmode: 'decimal',
+        placeholder: '14', 'aria-label': `Core ${idx + 1} length in mm`, oninput: commitInPlace, onkeydown: onKey
+      });
+      len.value = r.lengthMm;
+
+      const tum = el('input', {
+        class: 'input pcalc-in', type: 'number', id: `${id}-tum-${idx}`, min: '0', step: '0.5', inputmode: 'decimal',
+        placeholder: '0', 'aria-label': `Core ${idx + 1} summed tumour length in mm`,
+        oninput: () => {
+          const tVal = parseFloat(tum.value);
+          if (Number.isFinite(tVal) && tVal > 0 && grade.value === 'Benign') grade.value = '3+3';
+          else if ((!tum.value.trim() || tVal === 0) && grade.value !== 'Benign' && !pct4.value.trim()) grade.value = 'Benign';
+          syncPct4Disabled();
+          commitInPlace();
+        },
+        onkeydown: onKey
+      });
+      tum.value = r.tumourMm;
+
+      const grade = el('select', {
+        class: 'input pcalc-grade', id: `${id}-gr-${idx}`, 'aria-label': `Core ${idx + 1} Gleason grade`,
+        onchange: () => { syncPct4Disabled(); commitInPlace(); }
+      }, ...CORE_GRADES.map((g) => el('option', { value: g, text: g, selected: g === r.grade })));
+
+      const pct4 = el('input', {
+        class: 'input pcalc-in', type: 'text', id: `${id}-p4-${idx}`, inputmode: 'decimal',
+        placeholder: '–', 'aria-label': `Core ${idx + 1} percent Gleason pattern 4`, oninput: commitInPlace, onkeydown: onKey
+      });
+      pct4.value = r.pct4;
+
+      const syncPct4Disabled = () => {
+        const gs7 = grade.value === '3+4' || grade.value === '4+3';
+        pct4.disabled = !gs7;
+        pct4.placeholder = gs7 ? '20' : '–';
+        if (!gs7) pct4.value = '';
+      };
+      syncPct4Disabled();
+
+      const disc = el('input', {
+        type: 'checkbox', class: 'pcalc-disc', id: `${id}-dc-${idx}`,
+        title: 'Discontinuous tumour foci (individual foci summed, excluding intervening benign tissue)',
+        'aria-label': `Core ${idx + 1} discontinuous foci summed`,
+        onchange: commitInPlace
+      });
+      disc.checked = !!r.discontinuous;
+
+      const rm = el('button', {
+        type: 'button', class: 'btn ghost small pcalc-rm', text: '×', title: `Remove core ${idx + 1}`, 'aria-label': `Remove core ${idx + 1}`,
+        onclick: () => {
+          const cur = read();
+          cur.splice(idx, 1);
+          setRows(cur);
+        }
+      });
+
+      rowInputs.push({ len, tum, grade, pct4, disc });
+      focusOrder.push(len, tum, pct4);
+      table.append(el('div', { class: 'pcalc-row' },
+        el('span', { class: 'dish-n', text: String(idx + 1) }),
+        len, tum, grade, pct4,
+        el('label', { class: 'pcalc-disc-wrap' }, disc),
+        rm
+      ));
+    });
+    paintProstateCalcSummary(summary, part.values);
+    wrap.append(table, summary);
+  }
+  return wrap;
+}
+
+function paintProstateCalcSummary(node, values) {
+  const v = prostateCalcView(values);
+  const stat = (label, value) => el('span', { class: 'dish-stat' }, `${label} `, el('b', { text: value || '–' }));
+  const verdictNodes = [];
+  if (v.state === 'empty') {
+    verdictNodes.push('Enter core lengths and tumour lengths (sum discontinuous foci); container fields below update automatically.');
+  } else if (v.state === 'benign') {
+    verdictNodes.push(el('span', { class: 'dish-group', text: 'Benign' }), ` across ${v.coresText.split('/')[1]?.trim() || ''} cores.`);
+  } else {
+    verdictNodes.push(el('span', { class: 'dish-group', text: v.gradeText }));
+    if (v.pct4Text !== '–') verdictNodes.push(` · Pattern 4: ${v.pct4Text}`);
+    if (v.heteroNote) verdictNodes.push(el('div', { class: 'pcalc-hetero', text: v.heteroNote }));
+  }
+  node.replaceChildren(
+    el('div', { class: 'dish-stats' },
+      stat('Cores+', v.coresText),
+      stat('Total mm', v.lengthText),
+      stat('Max core', v.extentText),
+      stat('% Tissue', v.pctText)),
+    el('div', { class: `dish-verdict ${v.state}` }, ...verdictNodes));
 }
 
 /** A field's node in the form: the histology column, or the macroscopy column of a three-column layout. */

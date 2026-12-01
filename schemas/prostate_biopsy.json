@@ -1,6 +1,6 @@
 {
   "id": "prostate_biopsy",
-  "version": "2026.09",
+  "version": "2026.12",
   "name": "Prostate biopsy",
   "shortName": "Prostate · biopsy",
   "label": "Prostate",
@@ -11,12 +11,21 @@
   "aliases": [
     "TRUS",
     "transperineal",
+    "LATP",
+    "Ginsburg",
+    "multisector",
+    "MRI-targeted",
+    "fusion",
+    "PIRADS",
+    "PI-RADS",
+    "ROI",
     "core",
     "Gleason",
     "ISUP",
     "grade group",
     "PIN",
     "HGPIN",
+    "IDC-P",
     "adenocarcinoma"
   ],
   "match": {
@@ -25,7 +34,19 @@
       "prostatic",
       "TRUS",
       "transperineal",
+      "LATP",
+      "Ginsburg",
       "sextant",
+      "sector",
+      "target",
+      "ROI",
+      "anterior sector",
+      "posterior sector",
+      "mid sector",
+      "basal sector",
+      "apical sector",
+      "transition zone",
+      "peripheral zone",
       "lateral base",
       "medial base",
       "lateral mid-zone",
@@ -41,8 +62,13 @@
       "cores",
       "TRUS",
       "transperineal",
+      "LATP",
+      "Ginsburg",
+      "fusion",
       "targeted",
+      "MRI-targeted",
       "systematic",
+      "multisector",
       "sector",
       "lateral base",
       "medial base",
@@ -55,8 +81,11 @@
       "PSA",
       "raised PSA",
       "MRI",
+      "mpMRI",
       "PIRADS",
       "PI-RADS",
+      "ROI",
+      "target",
       "nodule",
       "adenocarcinoma"
     ],
@@ -65,25 +94,93 @@
         "field": "specimenName",
         "from": "detail",
         "fallback": "text",
-        "strip": "\\b(prostate|prostatic|gland|needle|cores?|biops(?:y|ies)|bx|trus|transrectal|transperineal|ultrasound|us|guided|systematic|sextant|specimen)\\b"
+        "strip": "\\b(prostate|prostatic|gland|needle|cores?|biops(?:y|ies)|bx|trus|transrectal|transperineal|latp|ultrasound|us|guided|systematic|sextant|specimen)\\b"
       }
     ]
   },
   "specimenNoun": "needle core biopsy",
-  "maxParts": 16,
+  "maxParts": 24,
   "defaultParts": 1,
   "generator": "prostate",
   "style": {
     "british": true
   },
   "caseFields": [],
+  "presets": [
+    {
+      "id": "sextant_12",
+      "label": "12-core systematic",
+      "help": "12 systematic sextant + lateral sites (1 core per pot)",
+      "parts": [
+        { "values": { "specimenName": "Right base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Right mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Right apex", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Left base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Left mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Left apex", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Right lateral base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Right lateral mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Right lateral apex", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Left lateral base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Left lateral mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
+        { "values": { "specimenName": "Left lateral apex", "samplingType": "Systematic / sector", "coresTotal": "1" } }
+      ]
+    },
+    {
+      "id": "ginsburg_10",
+      "label": "Ginsburg 10-sector (TP)",
+      "help": "10 transperineal sectors (2 cores per pot)",
+      "parts": [
+        { "values": { "specimenName": "Right anterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right mid sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right posterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right basal sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right apical sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left anterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left mid sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left posterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left basal sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left apical sector", "samplingType": "Systematic / sector", "coresTotal": "2" } }
+      ]
+    },
+    {
+      "id": "tp12_plus_2mri",
+      "label": "12-sector TP + 2 MRI targets",
+      "help": "12 systematic transperineal sectors (2 cores each) plus 2 MRI-targeted lesions (3 cores each)",
+      "parts": [
+        { "values": { "specimenName": "Right anterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right anterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right anterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right posterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right posterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Right posterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left anterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left anterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left anterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left posterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left posterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Left posterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
+        { "values": { "specimenName": "Target 1", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } },
+        { "values": { "specimenName": "Target 2", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } }
+      ]
+    },
+    {
+      "id": "mri_targets_2",
+      "label": "MRI-targeted (2 targets)",
+      "help": "2 MRI-targeted ROI containers (3 cores each)",
+      "parts": [
+        { "values": { "specimenName": "Target 1", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } },
+        { "values": { "specimenName": "Target 2", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } }
+      ]
+    }
+  ],
   "options": [
     {
       "$use": "includeHeader"
     },
     {
       "id": "summary",
-      "label": "Case summary line after the diagnosis (cores positive, highest grade)",
+      "label": "Case summary after the diagnosis (MRI-targeted vs systematic, highest & aggregate grade)",
       "type": "checkbox",
       "default": true
     }
@@ -141,10 +238,47 @@
   "fields": [
     {
       "id": "specimenName",
-      "label": "Site",
+      "label": "Site / target",
       "type": "text",
-      "placeholder": "Right base",
+      "placeholder": "Right base or Target 1 (right anterior TZ)",
       "default": ""
+    },
+    {
+      "id": "samplingType",
+      "label": "Sampling type",
+      "type": "select",
+      "options": [
+        "Systematic / sector",
+        "MRI-targeted"
+      ],
+      "optionLabels": {
+        "Systematic / sector": "Systematic / sector",
+        "MRI-targeted": "MRI-targeted (ROI)"
+      },
+      "default": "Systematic / sector"
+    },
+    {
+      "id": "pirads",
+      "label": "MRI PI-RADS score",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "PI-RADS 3",
+        "PI-RADS 4",
+        "PI-RADS 5"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "samplingType",
+        "is": "MRI-targeted"
+      }
+    },
+    {
+      "id": "coreEntries",
+      "label": "Core-by-core calculator (optional)",
+      "type": "prostateCoreCalc",
+      "default": [],
+      "help": "Enter individual cores in this container to auto-calculate cores involved, total/max tumour length (mm), % tissue, length-weighted aggregate Gleason score, and % pattern 4 (5% increments). Sum discontinuous foci (excluding intervening benign tissue)."
     },
     {
       "id": "coresTotal",
@@ -154,6 +288,18 @@
       "min": 1
     },
     {
+      "id": "totalCoreMm",
+      "label": "Total core length (mm)",
+      "type": "number",
+      "default": "",
+      "step": 0.5,
+      "suffix": "mm",
+      "showIf": {
+        "field": "category",
+        "not": "Inadequate"
+      }
+    },
+    {
       "id": "category",
       "label": "Diagnosis",
       "type": "select",
@@ -161,6 +307,8 @@
         "Benign",
         "HGPIN",
         "ASAP",
+        "AIP",
+        "Isolated IDC-P",
         "Adenocarcinoma",
         "Inadequate"
       ],
@@ -168,6 +316,8 @@
         "Benign": "Benign prostatic tissue",
         "HGPIN": "High grade PIN",
         "ASAP": "ASAP (atypical small acinar proliferation)",
+        "AIP": "AIP (atypical intraductal proliferation)",
+        "Isolated IDC-P": "Isolated IDC-P (ungraded)",
         "Adenocarcinoma": "Acinar adenocarcinoma",
         "Inadequate": "Inadequate for diagnosis"
       },
@@ -420,7 +570,9 @@
         "is": [
           "Benign",
           "HGPIN",
-          "ASAP"
+          "ASAP",
+          "AIP",
+          "Isolated IDC-P"
         ]
       }
     },
@@ -432,6 +584,7 @@
         "Absent",
         "Atrophy",
         "Partial atrophy",
+        "Nodular hyperplasia (BPH)",
         "Basal cell hyperplasia",
         "Adenosis"
       ],
@@ -441,7 +594,9 @@
         "is": [
           "Benign",
           "HGPIN",
-          "ASAP"
+          "ASAP",
+          "AIP",
+          "Isolated IDC-P"
         ]
       },
       "reference": {
@@ -1062,15 +1217,15 @@
     {
       "id": "pct45",
       "label": "Percentage of pattern 4/5",
-      "type": "number",
+      "type": "text",
       "default": "",
-      "placeholder": "e.g. 20",
+      "placeholder": "e.g. <5, 10, 20",
       "suffix": "%",
       "showIf": {
         "field": "category",
         "is": "Adenocarcinoma"
       },
-      "help": "Recorded when pattern 4 or 5 is present. Leave blank for 3+3 or 5+5."
+      "help": "Recorded in 5% increments (or <5) when pattern 4 or 5 is present. Leave blank for 3+3 or 5+5."
     },
     {
       "id": "cribriform",
@@ -1197,11 +1352,13 @@
     },
     {
       "id": "idcp",
-      "label": "Intraductal carcinoma (IDC-P)",
+      "label": "Intraductal carcinoma (IDC-P, CAP)",
       "type": "select",
       "options": [
         "Absent",
-        "Present"
+        "Present, IDC incorporated in grade",
+        "Present, IDC not incorporated in grade",
+        "Cannot be determined"
       ],
       "default": "Absent",
       "showIf": {
@@ -1410,8 +1567,20 @@
       }
     },
     {
+      "id": "totalTumourMm",
+      "label": "Total linear tumour length (mm)",
+      "type": "number",
+      "default": "",
+      "step": 0.5,
+      "suffix": "mm",
+      "showIf": {
+        "field": "category",
+        "is": "Adenocarcinoma"
+      }
+    },
+    {
       "id": "extentMm",
-      "label": "Maximum linear extent (mm)",
+      "label": "Maximum single-core linear extent (mm)",
       "type": "number",
       "default": "",
       "step": 0.5,
@@ -1427,6 +1596,30 @@
       "type": "number",
       "default": "",
       "suffix": "%",
+      "showIf": {
+        "field": "category",
+        "is": "Adenocarcinoma"
+      }
+    },
+    {
+      "id": "discontinuousFoci",
+      "label": "Discontinuous tumour foci",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present (foci summed)"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "field": "category",
+        "is": "Adenocarcinoma"
+      }
+    },
+    {
+      "id": "showCoreBreakdown",
+      "label": "Include per-core breakdown in microscopy",
+      "type": "checkbox",
+      "default": false,
       "showIf": {
         "field": "category",
         "is": "Adenocarcinoma"
@@ -1711,6 +1904,15 @@
         "is": "Inadequate"
       },
       "text": "As no prostatic glandular tissue is sampled ({parts}), repeat sampling is advised if clinically indicated."
+    },
+    {
+      "id": "prostate_isolated_idcp_note",
+      "label": "Isolated IDC-P — unsampled invasive carcinoma caveat",
+      "auto": {
+        "field": "category",
+        "is": "Isolated IDC-P"
+      },
+      "text": "Intraductal carcinoma of the prostate without identifiable invasive carcinoma ({parts}) is strongly associated with high-grade, high-volume invasive prostatic adenocarcinoma elsewhere in the gland; it is not assigned a Gleason grade, and repeat sampling or clinical correlation is advised."
     }
   ]
 }

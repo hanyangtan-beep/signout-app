@@ -130,7 +130,7 @@ export function buildAuditPrompt({ caseState, parts = [], schemaFor, sections = 
   lines.push('[FORM STATE]');
   parts.forEach((part, i) => {
     const s = schemaFor(part);
-    const vis = (s?.fields || []).filter((f) => f.type !== 'dishCounter' && isVisible(f, part.values || {}));
+    const vis = (s?.fields || []).filter((f) => f.type !== 'dishCounter' && f.type !== 'prostateCoreCalc' && isVisible(f, part.values || {}));
     lines.push(`### partIndex ${i} — Part (${part.label})${part.linked ? ' [linked synoptic]' : ''}: ${s?.name || ''}`);
     for (const f of vis) lines.push(describeFormField(f, part.values || {}));
     lines.push('');
@@ -197,7 +197,7 @@ function vetFieldPatch(fp, parts, schemaFor) {
   const schema = schemaFor(part);
   const fieldId = typeof fp.fieldId === 'string' ? fp.fieldId.trim() : '';
   const field = (schema?.fields || []).find((f) => f.id === fieldId);
-  if (!field || field.type === 'dishCounter') return null;
+  if (!field || field.type === 'dishCounter' || field.type === 'prostateCoreCalc') return null;
 
   const values = part.values || {};
   let next;

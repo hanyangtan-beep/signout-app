@@ -721,6 +721,24 @@ textarea.input { min-height: 64px; resize: vertical; }
 .dish-group { font-weight: 600; color: var(--color-primary); }
 .dish-verdict.needs-ihc .dish-group, .dish-recount { color: var(--color-warn); }
 
+/* Prostate core-by-core calculator (field type `prostateCoreCalc`) */
+.pcalc-table { display: grid; gap: 4px; overflow-x: auto; }
+.pcalc-row {
+  display: grid;
+  grid-template-columns: 1.8em minmax(62px, 0.85fr) minmax(70px, 0.95fr) minmax(88px, 1.1fr) minmax(56px, 0.75fr) 2.4em 28px;
+  gap: 6px;
+  align-items: center;
+}
+.pcalc-head { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500; padding-bottom: 2px; }
+.pcalc-head > span:first-child { text-align: right; }
+.pcalc-in, .pcalc-grade { min-height: 32px; padding: 2px 6px; font-family: var(--font-mono); font-size: 13px; }
+.pcalc-in:disabled { opacity: 0.45; background: var(--color-surface-2); }
+.pcalc-disc-wrap { display: inline-flex; justify-content: center; align-items: center; min-height: 32px; cursor: pointer; }
+.pcalc-disc { width: 16px; height: 16px; margin: 0; accent-color: var(--color-primary); }
+.pcalc-rm { min-height: 28px; padding: 0; width: 28px; color: var(--color-text-faint); font-size: 16px; line-height: 1; }
+.pcalc-rm:hover { color: var(--color-alert); }
+.pcalc-hetero { margin-top: 4px; font-size: var(--text-xs); color: var(--color-warn); font-weight: 500; }
+
 /* Multiselect chips and case presets */
 .chips.multi .chip[aria-pressed='true']::before { content: '\2713\00a0'; color: var(--color-primary); }
 .field-hint { font-weight: 400; color: var(--color-text-faint); font-size: var(--text-xs); }
@@ -1401,6 +1419,10 @@ html[data-gate] body > *:not(#gate):not(#toast):not(#dlg-settings) { display: no
   input, select, textarea, .input.mono, .part-head .part-template { font-size: 16px; }
   .input, textarea.input, select.input { font-size: 16px; min-height: 44px; }
   textarea.input { min-height: 64px; }
+  .pcalc-row { grid-template-columns: 1.5em minmax(64px, 1fr) minmax(72px, 1fr) minmax(92px, 1.1fr) minmax(60px, 0.8fr) 44px 44px; gap: 4px; }
+  .pcalc-disc-wrap { min-height: 44px; }
+  .pcalc-disc { width: 22px; height: 22px; }
+  .pcalc-rm { width: 44px; min-height: 44px; }
   /* Intake preview stacks each specimen cleanly above its template picker instead of crushing text. */
   .intake-preview { padding: var(--space-2); margin-bottom: var(--space-3); }
   .intake-preview .intake-search { min-height: 44px; font-size: 16px; }

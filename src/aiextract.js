@@ -63,7 +63,7 @@ export function extractableFields(schema) {
   const primary = [];
   const secondary = [];
   for (const f of fields) {
-    if (!f?.id || f.type === 'dishCounter') continue;
+    if (!f?.id || f.type === 'dishCounter' || f.type === 'prostateCoreCalc') continue;
     if (f.id in macroExtract || macroGroups.has(f.group) || macroIds.has(f.id)) {
       primary.push(f);
     } else if (MACRO_GROUP_RE.test(f.group || '') || INTAKE_ID_RE.test(f.id)) {
