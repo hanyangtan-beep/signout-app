@@ -3479,9 +3479,16 @@ function renderIhcBox() {
         el('span', { class: 'proof-text' }, el('strong', { text: d.entity }), ` \u2014 ${d.rationale}`, d.profile ? el('span', { class: 'muted', text: ` [${d.profile}]` }) : null)))));
     }
     if (result.nextStains.length) {
-      box.append(el('ul', { class: 'proof-list' }, ...result.nextStains.map((st) => el('li', { class: 'proof-item look' },
-        el('span', { class: 'proof-kind', text: 'Next stain' }),
-        el('span', { class: 'proof-text' }, el('strong', { text: st.marker }), st.purpose ? ` \u2014 ${st.purpose}` : '')))));
+      box.append(el('ul', { class: 'proof-list' }, ...result.nextStains.map((st) => {
+        const badge = st.inHouse === true
+          ? el('span', { class: 'ihc-badge is-inhouse', text: 'In-house', title: st.lisCode ? `Available in-house (QMH LIS code: ${st.lisCode})` : 'Available in-house' })
+          : st.inHouse === false
+            ? el('span', { class: 'ihc-badge is-sendout', text: 'Not in-house', title: 'Not in QMH in-house IHC/ISH inventory (send-out or molecular test)' })
+            : null;
+        return el('li', { class: `proof-item ${st.inHouse === false ? 'flag' : 'look'}` },
+          el('span', { class: 'proof-kind' }, document.createTextNode('Next stain '), badge),
+          el('span', { class: 'proof-text' }, el('strong', { text: st.marker }), st.purpose ? ` \u2014 ${st.purpose}` : ''));
+      })));
     }
     if (result.pitfalls.length) {
       box.append(el('ul', { class: 'proof-list' }, ...result.pitfalls.map((p) => el('li', { class: 'proof-item flag' },

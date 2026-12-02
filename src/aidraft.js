@@ -10,6 +10,7 @@
 import { optionsFor, applyLinkedDefaults, applyDerived, normalisePart } from './engine.js';
 import { HOUSE_STYLE } from './proofread.js';
 import { britishise, toAscii, houseConnectors } from './style.js';
+import { HOSPITAL_IHC_PROMPT_LIST } from './ihcinventory.js';
 
 const MAX_PROMPT_CHARS = 36000;
 const MAX_FORM_FIELDS = 90;
@@ -35,10 +36,15 @@ export const DRAFT_SYSTEM_PROMPT = [
   'Strict clinical rules:',
   '- Expand ONLY facts explicitly stated in [SHORTHAND], [SPECIMEN], [CLINICAL HISTORY], or [MACROSCOPIC].',
   '- NEVER invent measurements, margin distances, grades, stages, IHC results, or negative findings (such as "no LVI" or "margins clear") unless explicitly mentioned in the input.',
+  '- Use standard pathology names for immunostains and ISH probes (e.g. Ki-67, AE1/AE3, SMA, TTF-1, 34betaE12, HepPar-1, CD117) rather than LIS abbreviations.',
   '- "specimenName": concise "Organ, side/site, procedure" (e.g. "Buccal mucosa, right, excision"). Leave empty "" if the existing specimen name is already complete.',
   '- "microscopy": fluent, concise consultant histopathologist prose opening with "Sections show ...". Keep immunohistochemistry inside this paragraph. Do NOT include a part letter like "(A)".',
   '- "diagnosis": ONLY the diagnostic phrase(s) (e.g. "MODERATELY DIFFERENTIATED SQUAMOUS CELL CARCINOMA"). Do NOT repeat the part letter or specimen name — the app prepends "ORGAN, site, procedure - " automatically.',
   '- "comment": leave empty "" unless [SHORTHAND] explicitly asks for a comment, clinical correlation, or pending stain note.',
+  '',
+  'Hospital in-house IHC/ISH inventory (prefer these standard names when expanding pending-stain notes):',
+  HOSPITAL_IHC_PROMPT_LIST,
+  '',
   '- Reply with one JSON object matching the schema only.'
 ].join('\n');
 

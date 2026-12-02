@@ -796,6 +796,12 @@ textarea.input { min-height: 64px; resize: vertical; }
 .audit-badge.is-critical { background: var(--color-alert-highlight); color: var(--color-alert); }
 .audit-badge.is-warn { background: var(--color-warn-highlight); color: var(--color-warn); }
 .audit-badge.is-info { background: var(--color-primary-highlight); color: var(--color-primary); }
+.ihc-badge {
+  display: inline-block; padding: 0 6px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; vertical-align: baseline;
+}
+.ihc-badge.is-inhouse { background: oklch(0.52 0.11 155 / 0.14); color: var(--color-ok); }
+.ihc-badge.is-sendout { background: var(--color-warn-highlight); color: var(--color-warn); }
 .proof-item.audit-critical { border-left: 3px solid var(--color-alert); padding-left: var(--space-2); }
 .proof-item.audit-warn { border-left: 2px solid var(--color-warn); padding-left: var(--space-2); }
 .proof-line { margin: 0 0 var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }

@@ -6,6 +6,7 @@
 
 import { HOUSE_STYLE } from './proofread.js';
 import { britishise, toAscii } from './style.js';
+import { HOSPITAL_IHC_PROMPT_LIST, findHospitalStain, normalizeStainKey } from './ihcinventory.js';
 
 const MAX_PROMPT_CHARS = 36000;
 
@@ -52,9 +53,12 @@ export const IHC_SYSTEM_PROMPT = [
   'Tasks:',
   '1. "summary": 1 concise sentence synthesising the morphological/immunophenotypic problem.',
   '2. "differential": 3 to 5 ranked diagnostic entities ("primary" = leading diagnosis, "consider" = key alternative, "exclude" = important mimic to rule out). Include concise "rationale" (<= 25 words) and expected "profile" (e.g. "CK7+, GATA3+, ER+, SOX10-").',
-  '3. "nextStains": 3 to 8 high-yield, discriminating next IHC stains or molecular tests (do NOT repeat stains already reported as done unless a different clone/re-evaluation is needed). Explain briefly in "purpose" what positive vs negative distinguishes.',
+  '3. "nextStains": 3 to 8 high-yield, discriminating next IHC stains or molecular tests (do NOT repeat stains already reported as done unless a different clone/re-evaluation is needed). Always use standard pathology names (e.g. Ki-67, AE1/AE3, SMA, TTF-1, 34betaE12, HepPar-1, CD117, Chromogranin A, Synaptophysin) — never cryptic LIS codes. Prioritise stains available in the hospital\'s in-house inventory below; only suggest a stain outside the inventory or a molecular test when clinically essential, and note in "purpose" that it is a send-out or molecular test. Explain briefly in "purpose" what positive vs negative distinguishes.',
   '4. "pitfalls": 0 to 3 high-value IHC/diagnostic caveats (e.g. aberrant expression, focal positivity, clone sensitivity, fixation artefacts).',
   '5. "commentDraft": a concise, LIS-ready British-English Comment paragraph (2 to 4 sentences, plain text, no Markdown, no bullet points, no smart quotes) suitable for pasting into the report\'s Comment block if the pathologist chooses to insert it.',
+  '',
+  'Hospital in-house IHC/ISH inventory:',
+  HOSPITAL_IHC_PROMPT_LIST,
   '',
   'House style for commentDraft:',
   ...HOUSE_STYLE.map((r) => `- ${r}`),
@@ -143,11 +147,23 @@ export function vetIhcReply(parsed) {
   const seenMarkers = new Set();
   const nextStains = [];
   for (const s of parsed?.nextStains || []) {
-    const marker = tidyPlain(s?.marker || '').slice(0, 80);
+    const rawMarker = tidyPlain(s?.marker || '').slice(0, 80);
     const purpose = tidyPlain(s?.purpose || '').slice(0, 220);
-    if (!marker || seenMarkers.has(marker.toLowerCase())) continue;
-    seenMarkers.add(marker.toLowerCase());
-    nextStains.push({ marker, purpose });
+    if (!rawMarker) continue;
+    const hit = findHospitalStain(rawMarker);
+    const marker = hit && normalizeStainKey(rawMarker) === normalizeStainKey(hit.code)
+      ? hit.displayName
+      : rawMarker;
+    const dedupKey = hit ? `qmh:${hit.code.toUpperCase()}` : marker.toLowerCase();
+    if (seenMarkers.has(dedupKey)) continue;
+    seenMarkers.add(dedupKey);
+    nextStains.push({
+      marker,
+      purpose,
+      inHouse: Boolean(hit),
+      lisCode: hit?.code || '',
+      reqType: hit?.reqType || ''
+    });
     if (nextStains.length >= 8) break;
   }
 
