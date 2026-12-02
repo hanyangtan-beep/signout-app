@@ -34,6 +34,7 @@ import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, 
 import { DRAFT_RESPONSE_SCHEMA, buildDraftPrompt, parseDraftReply, vetDraftReply, applyDraftToPart, FORM_FILL_RESPONSE_SCHEMA, buildFormFillPrompt, parseFormFillReply, vetFormFillReply, applyFormFillToPart } from './aidraft.js';
 import { isAuditEligible, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
 import { spliceEditedBlocks } from './reconcile.js';
+import { computeReadiness, makeReadinessRecord, BAND_META } from './readiness.js';
 import { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply, appendIhcComment } from './aiihc.js';
 import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vetBlockKeyReply, applyBlockKeyFieldPatch } from './aiblockkey.js';
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
@@ -93,6 +94,7 @@ const state = {
   editing: null,          // report block key currently open in the in-place editor
   lastOut: null,
   lastOutCase: null,      // the case lastOut was generated for (proofreading changes follow its form changes)
+  lastReadiness: null,
   config: loadConfig(),
   dirty: false,           // edited since last Drive save
   saving: false,
@@ -322,6 +324,7 @@ function setCase(caseState, activePart = 0) {
   state.caseState = ensureMeta(caseState);
   state.caseState.edits = state.caseState.edits || {};
   state.editing = null;
+  state.lastReadiness = null;
   state.proof.copyAnyway = '';
   const savedAudit = state.caseState.audit;
   state.audit = savedAudit?.at
@@ -725,9 +728,16 @@ function renderCaseId() {
   if (state.saving) { saveText = 'Saving…'; saveClass = 'saving'; }
   else if (d?.savedAt && !state.dirty) { saveText = `Saved ${relTime(d.savedAt)}`; saveClass = 'saved'; }
   else if (d?.savedAt) { saveText = `Edited ${relTime(d.savedAt)}`; saveClass = 'unsaved'; }
+  const r = state.lastReadiness;
+  const rPill = r ? el('span', {
+    class: `readiness-pill is-${r.tone}`,
+    text: `${r.score}`,
+    title: `Readiness ${r.score}/100 \u2014 ${r.label}`
+  }) : null;
   nodes.caseId.replaceChildren(
     el('span', { class: 'ci-acc' + (acc ? '' : ' none'), text: acc || 'New case' }),
     el('span', { class: 'ci-status', 'data-status': meta.status || 'draft', text: status }),
+    ...(rPill ? [rPill] : []),
     el('span', { class: `ci-save ${saveClass}` }, el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { text: saveText }))
   );
   nodes.caseId.title = acc ? `${acc} · ${status} · ${saveText} — go to the accession field` : 'No accession yet — go to the accession field';
@@ -2448,7 +2458,21 @@ function renderReport() {
     checksBox.open = localStorage.getItem('signout.checks') !== 'closed';
     checksBox.addEventListener('toggle', () => localStorage.setItem('signout.checks', checksBox.open ? 'open' : 'closed'));
   }
-  const checks = [checksBox, renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
+  const auditMine = state.audit.caseState === state.caseState;
+  const blockMine = state.blockCheck.caseState === state.caseState;
+  const readiness = computeReadiness({
+    caseState: state.caseState,
+    out,
+    schemas: schemasInUse(),
+    auditResult: auditMine ? state.audit.result : null,
+    auditDismissed: auditMine ? state.audit.dismissed : new Set(),
+    blockResult: blockMine ? state.blockCheck.result : null,
+    blockDismissed: blockMine ? state.blockCheck.dismissed : new Set()
+  });
+  state.caseState.readiness = makeReadinessRecord(readiness);
+  state.lastReadiness = readiness;
+  renderCaseId();
+  const checks = [renderReadinessBox(readiness), checksBox, renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
   const footerBoxes = [renderIhcBox(out)].filter(Boolean);
   nodes.blocks.replaceChildren(
     ...checks,
@@ -3212,6 +3236,50 @@ async function testHanSlide() {
 const AUDIT_SEV = { critical: 'Critical', warn: 'Review', info: 'Note' };
 const AUDIT_CAT = { staging: 'Staging', grading: 'Grading', margins: 'Margins', laterality: 'Laterality', 'cross-part': 'Cross-part', biomarkers: 'Biomarkers', history: 'History', omission: 'Omission' };
 
+function renderReadinessBox(r) {
+  if (!r) return null;
+  const cls = `checks readiness is-${r.tone}`;
+  const pill = el('span', { class: `readiness-pill is-${r.tone}`, text: `${r.score}/100` });
+  const summaryMeta = r.blockingCount
+    ? `${r.label} \u00b7 ${r.blockingCount} blocking`
+    : r.label;
+  const box = el('details', { class: cls },
+    el('summary', {},
+      el('div', { class: 'checks-head' },
+        el('h3', { text: 'Readiness' }),
+        pill,
+        el('span', { class: 'muted', text: summaryMeta }))));
+  if (r.blocking.length) {
+    box.append(el('ul', { class: 'readiness-blocking' },
+      ...r.blocking.map((b) => el('li', {
+        class: b.field ? 'error jump' : 'error',
+        title: b.field ? 'Go to the field this refers to' : undefined,
+        onclick: b.field ? () => focusFieldNode(nodes.panel.querySelector(`.field[data-field="${CSS.escape(b.field)}"]`) || nodes.macroPanel.querySelector(`.field[data-field="${CSS.escape(b.field)}"]`)) : undefined,
+        text: b.label
+      }))));
+  }
+  const grid = el('div', { class: 'readiness-grid' },
+    ...r.buckets.map((b) => {
+      const pct = b.max > 0 ? Math.max(0, Math.min(100, Math.round((b.score / b.max) * 100))) : 100;
+      const barTone = b.score < b.max * 0.6 ? 'is-low' : b.score < b.max ? 'is-mid' : 'is-full';
+      const detailText = b.items.length
+        ? b.items.map((d) => `${d.label} (${d.pts > 0 ? `\u2212${d.pts}` : '0'})`).join('; ')
+        : 'Clear';
+      return el('div', { class: 'readiness-bucket', title: detailText },
+        el('div', { class: 'rb-head' },
+          el('span', { class: 'rb-label', text: b.label }),
+          el('span', { class: 'rb-score', text: `${b.score}/${b.max}` })),
+        el('div', { class: 'readiness-bar' },
+          el('div', { class: `readiness-bar-fill ${barTone}`, style: `width:${pct}%` })),
+        b.items.length ? el('div', { class: 'rb-note', text: detailText }) : null);
+    }));
+  box.append(grid);
+  const stored = localStorage.getItem('signout.readiness');
+  box.open = stored === 'open';
+  box.addEventListener('toggle', () => localStorage.setItem('signout.readiness', box.open ? 'open' : 'closed'));
+  return box;
+}
+
 function renderAuditBox(out) {
   if (!aiEnabled() || isUnifiedReview()) return null;
   const eligible = isAuditEligible(schemasInUse());
@@ -3969,6 +4037,12 @@ async function copyForLis() {
   const out = state.lastOut;
   const keys = payloadKeys(out || {});
   if (!keys.length) return toast('Nothing in the report to copy yet');
+  const r = state.lastReadiness;
+  if (r?.band === 'blocked') {
+    const first = r.blocking[0];
+    const detail = first ? `\n\nFirst blocking item: ${first.label}` : '';
+    if (!window.confirm(`Readiness is Not ready (${r.score}/100, ${r.blockingCount} blocking item${r.blockingCount === 1 ? '' : 's'}).${detail}\n\nCopy for LIS anyway?`)) return;
+  }
   // Open proofreading suggestions are asked about once: the same ones do not ask again.
   const { sections, record, items } = proofView(out);
   const open = items.map((i) => i.key).join(' ');
@@ -4628,6 +4702,17 @@ function renderCaseList(filter = '') {
       text: 'Delete',
       onclick: (e) => { e.stopPropagation(); deleteFromList(r, del); }
     });
+    const hasScore = r.review_score !== '' && r.review_score !== undefined && r.review_score !== null;
+    const bandMeta = BAND_META[r.review_band] || null;
+    const rBadge = (hasScore || bandMeta) ? el('span', {
+      class: `readiness-pill is-${bandMeta?.tone || 'info'}`,
+      text: hasScore ? `${r.review_score}` : (bandMeta?.shortLabel || r.review_band),
+      title: [
+        hasScore ? `Readiness ${r.review_score}/100` : '',
+        bandMeta?.label || r.review_band || '',
+        r.review_at ? `reviewed ${relTime(r.review_at)}` : ''
+      ].filter(Boolean).join(' \u00b7 ')
+    }) : null;
     return el('div', {
       class: 'case-row', role: 'listitem',
       onclick: (e) => { if (!e.target.closest('.case-status, .case-delete')) openFromList(r); }
@@ -4635,6 +4720,7 @@ function renderCaseList(filter = '') {
     el('button', { type: 'button', class: 'case-open', title: `Open ${r.accession}` },
       el('span', { class: 'acc', text: r.accession }),
       el('span', { class: 'sub', text: `${String(r.template).split('+').map((id) => entryOf(id)?.label || id).join(' + ')} · ${r.parts} part${r.parts === '1' ? '' : 's'}` })),
+    ...(rBadge ? [rBadge] : []),
     statusMenu(r),
     el('span', { class: 'sub', text: relTime(r.updated) }),
     del);

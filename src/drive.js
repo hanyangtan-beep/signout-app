@@ -95,10 +95,12 @@ function colLetter(n) { return String.fromCharCode(64 + n); }
 
 const rowHints = new Map(); // `${sheetId}|${accession}` -> row number seen this session
 const hintKey = (sheetId, accession) => `${sheetId}|${accession}`;
-const DOC_COL = colLetter(SHEET_HEADER.indexOf('doc_id') + 1); // G
-const LAST_COL = colLetter(SHEET_HEADER.length);                // H, the case JSON
-const LIST_COL = colLetter(SHEET_HEADER.length - 1);            // G: everything but the case JSON
-const STATUS_COL = colLetter(SHEET_HEADER.indexOf('status') + 1); // C
+const DOC_COL = colLetter(SHEET_HEADER.indexOf('doc_id') + 1);       // G
+const CASE_COL = colLetter(SHEET_HEADER.indexOf('case_json') + 1);   // H, the case JSON
+const LAST_COL = colLetter(SHEET_HEADER.length);                     // K, trailing review columns
+const LIST_COL = colLetter(SHEET_HEADER.indexOf('doc_id') + 1);      // G: everything before case_json
+const REVIEW_START_COL = colLetter(SHEET_HEADER.indexOf('review_score') + 1); // I: review_score..review_at
+const STATUS_COL = colLetter(SHEET_HEADER.indexOf('status') + 1);    // C
 
 /**
  * Row number and Doc id of an accession, from one read of the accession and Doc id columns.
@@ -141,7 +143,7 @@ async function writeRow(config, sheetId, rowNumber, row, accession, api) {
   const res = await api(config, `${SHEETS}/${sheetId}/values/A1:${LAST_COL}1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body
   });
-  // The reply names the range it wrote (updates.updatedRange, e.g. "Sheet1!A12:H12").
+  // The reply names the range it wrote (updates.updatedRange, e.g. "Sheet1!A12:K12").
   const written = /!\$?[A-Z]+\$?(\d+)/.exec((await res.json().catch(() => null))?.updates?.updatedRange || '');
   if (!written) return null;
   rowHints.set(hintKey(sheetId, accession), Number(written[1]));
@@ -149,7 +151,7 @@ async function writeRow(config, sheetId, rowNumber, row, accession, api) {
 }
 
 /**
- * The row that holds this accession now, A to H, with its number: one read when the row seen last
+ * The row that holds this accession now, A to K, with its number: one read when the row seen last
  * still holds the accession, else the row is looked up first. null when there is none.
  */
 async function readCaseRow(config, sheetId, accession, api) {
@@ -166,12 +168,20 @@ async function readCaseRow(config, sheetId, accession, api) {
   return rowNumber ? readRow(rowNumber) : null;
 }
 
-/** Every saved case for the Open list: columns A to G, without the case JSON. */
+/** Every saved case for the Open list: columns A to G and trailing review columns I to K, without case_json (H). */
 export async function listCases(config, api = gfetch) {
   const id = await ensureSheet(config, api);
-  const res = await api(config, `${SHEETS}/${id}/values/A2:${LIST_COL}?majorDimension=ROWS`);
-  const { values = [] } = await res.json();
-  const rows = values.map((row, i) => ({ rowNumber: i + 2, ...fromSheetRow(row) })).filter((r) => r.accession);
+  const ranges = q([['ranges', `A2:${LIST_COL}`], ['ranges', `${REVIEW_START_COL}2:${LAST_COL}`], ['majorDimension', 'ROWS']]);
+  const res = await api(config, `${SHEETS}/${id}/values:batchGet?${ranges}`);
+  const { valueRanges = [] } = await res.json();
+  const ag = valueRanges[0]?.values || [];
+  const ik = valueRanges[1]?.values || [];
+  const rows = ag.map((row, i) => {
+    const padded = Array.from({ length: 7 }, (_, idx) => row?.[idx] ?? '');
+    const rev = ik[i] || [];
+    const merged = [...padded, '', rev[0] ?? '', rev[1] ?? '', rev[2] ?? ''];
+    return { rowNumber: i + 2, ...fromSheetRow(merged) };
+  }).filter((r) => r.accession);
   for (const r of rows) rowHints.set(hintKey(id, normaliseAccession(r.accession)), r.rowNumber);
   return rows;
 }
@@ -301,7 +311,7 @@ export async function setCaseStatus(config, accession, status, docId = '', api =
   const data = [{ range: `${STATUS_COL}${row.rowNumber}`, values: [[next]] }];
   if (row.caseState) {
     row.caseState.meta = { ...(row.caseState.meta || {}), status: next };
-    data.push({ range: `${LAST_COL}${row.rowNumber}`, values: [[JSON.stringify(row.caseState)]] });
+    data.push({ range: `${CASE_COL}${row.rowNumber}`, values: [[JSON.stringify(row.caseState)]] });
   }
   await api(config, `${SHEETS}/${sheetId}/values:batchUpdate`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },

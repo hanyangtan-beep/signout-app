@@ -3,7 +3,7 @@
 
 import { templateLabel } from './engine.js';
 
-export const SHEET_HEADER = ['accession', 'updated', 'status', 'template', 'parts', 'doc_url', 'doc_id', 'case_json'];
+export const SHEET_HEADER = ['accession', 'updated', 'status', 'template', 'parts', 'doc_url', 'doc_id', 'case_json', 'review_score', 'review_band', 'review_at'];
 
 export const STATUSES = ['draft', 'ready', 'signed'];
 
@@ -95,6 +95,7 @@ export function withDocStatus(text, status) {
 
 export function toSheetRow(caseState, docId, docUrl, now = new Date()) {
   const meta = caseState.meta || {};
+  const r = caseState.readiness;
   return [
     normaliseAccession(meta.accession),
     now.toISOString(),
@@ -103,7 +104,10 @@ export function toSheetRow(caseState, docId, docUrl, now = new Date()) {
     String(caseState.parts.length),
     docUrl || '',
     docId || '',
-    JSON.stringify(caseState)
+    JSON.stringify(caseState),
+    r && r.score !== undefined && r.score !== null ? String(r.score) : '',
+    r?.band || '',
+    r?.at || ''
   ];
 }
 

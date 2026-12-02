@@ -22,8 +22,9 @@ const docText = (acc, status = 'draft') => [
 
 /**
  * A fake gfetch. `rows` is the Sheet below its header: [accession, updated, status, template,
- * parts, doc_url, doc_id, case_json]; `docs` maps a Doc id to its text, and a Doc not in it answers
- * 404. `fail` names calls to refuse with a 500 ('batchUpdate', 'upload').
+ * parts, doc_url, doc_id, case_json, review_score, review_band, review_at]; `docs` maps a Doc id
+ * to its text, and a Doc not in it answers 404. `fail` names calls to refuse with a 500
+ * ('batchUpdate', 'upload').
  */
 function google({ rows = [], docs = {}, fail = [] } = {}) {
   const log = [];
@@ -32,14 +33,19 @@ function google({ rows = [], docs = {}, fail = [] } = {}) {
   const refuse = (status, message) => { throw Object.assign(new Error(`Google API ${status}: ${message}`), { status }); };
   const answer = (c) => {
     const u = c.url;
-    if (u.includes('values:batchGet')) return { valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] };
+    if (u.includes('values:batchGet')) {
+      if (u.includes('majorDimension=ROWS')) {
+        return { valueRanges: [{ values: rows.map((r) => r.slice(0, 7)) }, { values: rows.map((r) => r.slice(8, 11)) }] };
+      }
+      return { valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] };
+    }
     if (u.includes('values:batchUpdate')) {
       if (fail.includes('batchUpdate')) refuse(500, 'QA outage');
       const { valueInputOption, data } = JSON.parse(c.body);
       assert.equal(valueInputOption, 'RAW');
       for (const { range, values } of data) {
-        const [, col, n] = /^([A-H])(\d+)$/.exec(range);
-        rows[n - 2]['ABCDEFGH'.indexOf(col)] = values[0][0];
+        const [, col, n] = /^([A-K])(\d+)$/.exec(range);
+        rows[n - 2]['ABCDEFGHIJK'.indexOf(col)] = values[0][0];
       }
       return { totalUpdatedCells: data.length };
     }
@@ -54,7 +60,7 @@ function google({ rows = [], docs = {}, fail = [] } = {}) {
     }
     m = /\/values\/A2:G\?majorDimension=ROWS$/.exec(u);
     if (m) return { values: rows.map((r) => r.slice(0, 7)) };
-    m = /\/values\/A(\d+):H(\d+)\?majorDimension=ROWS$/.exec(u);
+    m = /\/values\/A(\d+):K(\d+)\?majorDimension=ROWS$/.exec(u);
     if (m) return { values: rows[m[1] - 2] ? [rows[m[1] - 2]] : undefined };
     throw new Error(`unexpected call: ${c.method} ${u}`);
   };
@@ -75,7 +81,7 @@ function google({ rows = [], docs = {}, fail = [] } = {}) {
 
 const caseOf = (acc, status = 'draft') => ({ schemaId: 'gastric_biopsy', parts: [{ templateId: 'gastric_biopsy' }], meta: { accession: acc, status, clinical: 'Dyspepsia.' }, drive: { docId: 'D?' } });
 const row = (acc, doc, status = 'draft', cs = caseOf(acc, status)) =>
-  [acc, '2026-10-25T09:30:00.000Z', status, 'Gastric biopsy', '1', `https://docs.google.com/document/d/${doc}/edit`, doc, JSON.stringify(cs)];
+  [acc, '2026-10-25T09:30:00.000Z', status, 'Gastric biopsy', '1', `https://docs.google.com/document/d/${doc}/edit`, doc, JSON.stringify(cs), '', '', ''];
 const kinds = (log) => log.map((c) => `${c.round} ${c.method} ${c.url.replace(/^https:\/\/[^/]+/, '').replace(/STATUS\d+/, 'S').replace(/\?.*$/, '')}`);
 const savedStatus = (r) => JSON.parse(r[7]).meta.status;
 
@@ -115,7 +121,7 @@ test('from the Open list: the row and the Doc are read together, the row is writ
   assert.deepEqual(got, { status: 'signed', doc: 'updated' });
   assert.equal(g.rounds(), 3);
   assert.deepEqual(kinds(g.log), [
-    '1 GET /v4/spreadsheets/S/values/A3:H3',
+    '1 GET /v4/spreadsheets/S/values/A3:K3',
     '1 GET /drive/v3/files/D2/export',
     '2 POST /v4/spreadsheets/S/values:batchUpdate',
     '3 PATCH /upload/drive/v3/files/D2'
@@ -142,7 +148,7 @@ test('a row not seen this session is looked up first; the Doc is read meanwhile'
   assert.deepEqual(kinds(g.log), [
     '1 GET /v4/spreadsheets/S/values:batchGet',
     '1 GET /drive/v3/files/D1/export',
-    '2 GET /v4/spreadsheets/S/values/A2:H2',
+    '2 GET /v4/spreadsheets/S/values/A2:K2',
     '3 POST /v4/spreadsheets/S/values:batchUpdate',
     '4 PATCH /upload/drive/v3/files/D1'
   ]);
@@ -196,7 +202,7 @@ test('the row names the Doc: a list that showed another Doc has the row\'s one c
 });
 
 test('a row with no Doc or no saved case: the status column is still written', async () => {
-  const bare = ['S2601001', '2026-10-25T09:30:00.000Z', 'draft', 'Gastric biopsy', '1', '', '', ''];
+  const bare = ['S2601001', '2026-10-25T09:30:00.000Z', 'draft', 'Gastric biopsy', '1', '', '', '', '', '', ''];
   const g = google({ rows: [bare] });
   assert.deepEqual(await setCaseStatus(configFor(), 'S2601001', 'ready', '', g.api), { status: 'ready', doc: 'none' });
   const write = g.log.find((c) => c.url.includes('values:batchUpdate'));

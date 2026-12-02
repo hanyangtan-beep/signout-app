@@ -1,44 +1,43 @@
-# Perplexity report review — brief
+# Report Readiness Score (rubric v1)
 
-Later card "Perplexity report review with readiness score". Carded early at the user's request (2026-09-10); build near the end, once most templates are populated and the Doc / Sheet layout has stopped changing.
+In-app diagnostic Readiness Score (`src/readiness.js`) replacing the earlier Perplexity external-review concept. Runs live on every `renderReport()` pass from deterministic checks plus any Gemini AI review results already run (`aiaudit`, `proofread`, `aiblockkey`), and persists summary columns to the Drive Sheet so readiness badges appear in the **Open…** dialog.
 
-## Goal
+## Calibration
 
-After a case is drafted and saved, Perplexity reads it from Drive and returns a review: every expected element present, macro / micro / synoptic / diagnosis mutually consistent, staging appropriate, house style respected, with concrete redrafts where wording can be improved — and a readiness score that says whether the report is fit to sign.
+Rubric `v1` was calibrated empirically against 9,337 authorised historical reports in `/Users/hanyangtan/Downloads/210101-260914-BX-anonymised.xlsx`:
 
-## Inputs (already saved by the app)
+- **American spelling (`why === 'British spelling'`) deducts 0 pts** — CAP templates and the hospital LIS accept American spelling (`15.68%` of authorised reports contained US spellings).
+- **`cm` vs `mm` unit differences** between macroscopy and microscopy/synoptic are a **non-blocking −5** deduction in *Reconciliation* (normalised scale changes are common in signed reports).
+- **Unclosed brackets** are a **non-blocking −2** deduction in *House style*.
+- **Unsynced `reconcile.js` items (`needs-sync`)** deduct **−12** in *Reconciliation* and cap the band at **Reconcile before signing (≤ 74)**.
+- **Real proofreading edits (−2) and rewrites (−4)** cap the band at **Minor edits (≤ 89)**.
 
-- `Sign-out cases` Sheet row: `accession, updated, status, template, parts, doc_url, doc_id, case_json`. `case_json` holds the structured field values per part, case options, LIS override text and per-block edits — the ground truth for consistency checks.
-- Case Doc: the final text as it will be pasted into the LIS (generated blocks, with LIS-pasted macro / block key and edited blocks substituted).
-- Template schema and generator from the app (which fields are required, showIf, staging protocol, snippet rules), and the QMH / CAP element list for synoptic templates.
+## 6 Weighted Buckets (100 pts total)
 
-## Checks (each yields findings with a severity and a suggested fix)
+1. **Completeness (25)** — deterministic placeholders (`___`, `XX`, `TBC`, `??`, `[ ]`, `<...>`) and engine errors/warnings on completeness.
+2. **Reconciliation (25)** — specimen-vs.-diagnosis laterality or part-letter mismatches, `reconcile.js` `needs-sync` items, `aiblockkey` findings, and `cm` vs `mm` mismatches.
+3. **Staging & grading (20)** — staging/grading engine errors and `aiaudit` findings (`staging`, `margin`, `biomarker`, `grade`).
+4. **Diagnosis ↔ body (15)** — missing/extra part letters, `aiaudit` findings (`diagnosis`, `history`, `concordance`), and diagnosis proofreading/engine issues.
+5. **Ancillary & IHC (5)** — IHC/biomarker/ancillary engine errors, warnings, or `aiaudit` `ancillary` findings.
+6. **House style (10)** — real proofreading typos/grammar/edits/rewrites (excluding `British spelling`), unclosed brackets, and style warnings.
 
-1. **Completeness** — every required element for the template present in the text; synoptic elements in protocol order; none left as `…`, `[ ]`, "describe", "see comment" without a comment; part letters continuous; block key covers every block referenced in microscopy.
-2. **Macro ↔ micro ↔ synoptic reconciliation** — tumour size, number of lesions / polyps / cores, laterality, site, margin distances, node counts (examined / positive), specimen dimensions and pieces, "all embedded" vs blocks stated; LIS-pasted macro compared with the fields the app used.
-3. **Staging** — recompute pT / pN / pM and stage group from the stated facts using the app's staging module and compare with the printed stage and the diagnosis line; descriptors (y, m, r) justified by the treatment / multiplicity fields; risk categories (GIST) and grades (Gleason arithmetic, Nottingham score, WHO grade) re-derived.
-4. **Diagnosis line ↔ body** — every claim in the DIAGNOSIS block (type, grade, size, margins, stage, IHC summary, "molecular to follow") supported in microscopy / synoptic; nothing in the body missing from the diagnosis that house convention expects.
-5. **Ancillary and follow-through** — IHC / molecular requested but no result or "to follow"; MMR / HER2 / PD-L1 hooks unfilled where the template expects them; snippet-worthy situations without the comment (e.g. fewer than 12 nodes, SDHB-deficient).
-6. **House style** — British spelling (fetal kept), "Sections show…", microscopy + IHC in one paragraph, "no evidence of malignancy", no filler, uppercase organ lead in diagnosis lines, single-part case without "(A)", `x frozen section -` joiner for frozen lines.
-7. **Redrafts** — for any paragraph flagged for wording, offer a rewrite that changes structure and flow (not word substitution), preserving facts.
+## Blocking Findings (cap total score at 49 → `Not ready`)
 
-## Readiness score
+- Engine `Checks` (`out.issues`) with `level === 'error'`
+- `aiaudit` or `aiblockkey` findings with `severity === 'critical'` (excluding dismissed)
+- Unresolved placeholders (`___`, `XX`, `TBC`, `??`, `[ ]`, `<...>`)
+- Specimen-vs.-Diagnosis laterality conflict or missing/extra part letter in Diagnosis
 
-0–100 with bands: **Ready to sign** ≥ 90 and no blocking finding; **Minor edits** 75–89; **Reconcile before signing** 50–74; **Not ready** < 50 or any blocking finding. Blocking findings (score capped at 49): stage inconsistent with stated facts, contradictory measurements or counts between blocks, required synoptic element missing, diagnosis line contradicting the body, unresolved placeholder text. Weights (initial): completeness 25, reconciliation 25, staging 20, diagnosis ↔ body 15, ancillary 5, style 10. The rubric lives in this file and is versioned; the review output states the rubric version.
+## Bands & AI Verification
 
-## Output
+- **`Ready to sign` (`ready`, ≥ 90, no blocking)** — simple biopsies and benign resections can reach `ready` on deterministic checks alone; `auditEligible` cancer/synoptic cases require a fresh `aiaudit` (`!stale`).
+- **`Checks OK · run audit` (`unverified`, ≥ 90 deterministic)** — `auditEligible` case whose deterministic checks are clean but `aiaudit` has not been run yet or is stale after post-audit edits.
+- **`Minor edits` (`minor`, 75–89)** — non-blocking wording, grammar, or minor review items.
+- **`Reconcile before signing` (`reconcile`, 50–74)** — unsynced `reconcile.js` items or larger reconciliation/completeness deductions.
+- **`Not ready` (`blocked`, ≤ 49)** — any blocking finding.
 
-- A review Doc (`<accession> — review`) in the same folder: score and band at the top, findings grouped by check with the exact sentence quoted, the fix, and redrafts; a "Reconciliation table" (value, macro, micro, synoptic, diagnosis, status).
-- Sheet columns appended: `review_score`, `review_band`, `review_at`, `review_url` (the app tolerates extra trailing columns; the Open dialog and Open Doc button can show the badge).
-- Nothing is written into the case Doc itself; the pathologist applies changes in the app so the edits are saved with the case.
+## Sheet & UI Integration
 
-## Triggers
-
-- On demand: "review S26-01234" in a Perplexity thread (or a **Review with Perplexity** button in the app that copies the accession and opens a prefilled thread; the app has no server, so the review runs in Perplexity, not in the browser).
-- Optional scheduled sweep: every evening, review cases whose `status` is `ready` and not yet reviewed, so the morning sign-out list carries scores.
-
-## Prerequisites and risks
-
-- Most templates populated and their required-element lists stable; staging modules exposed as a small Node script the review can call (`node tools/restage.js case.json`) so the check uses the app's own rules rather than re-deriving them by hand.
-- Case text passes through Perplexity — agree the scope (accessions only, no patient identifiers in Docs; the PHI guard already blocks names / HKID in free text).
-- Score calibration: run the rubric over 20 signed cases first and adjust weights before showing bands in the app.
+- **`case_json` (`H`)**: stores `caseState.readiness` via `makeReadinessRecord(readiness)`.
+- **Trailing Sheet columns (`I:K`)**: `review_score`, `review_band`, `review_at` written by `toSheetRow` and fetched by `listCases` via `values:batchGet` (`A2:G` + `I2:K`, skipping `case_json`) so the **Open…** dialog displays readiness badges (`96`, `48`, etc.) without downloading full case JSONs.
+- **In-app UI**: top-bar `.readiness-pill` in `renderCaseId()`, collapsible 6-bucket **Readiness** card at the top of the report column, and a confirmation prompt on **Copy for LIS** when `band === 'blocked'`.

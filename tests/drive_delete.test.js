@@ -14,6 +14,9 @@ function google({ rows = [], docs = {}, fail = [] } = {}) {
     log.push({ method, url: u, body: init.body });
 
     if (u.includes('values:batchGet')) {
+      if (u.includes('majorDimension=ROWS')) {
+        return { ok: true, status: 200, json: async () => ({ valueRanges: [{ values: rows.map((r) => r.slice(0, 7)) }, { values: rows.map((r) => r.slice(8, 11)) }] }) };
+      }
       return { ok: true, status: 200, json: async () => ({ valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] }) };
     }
     let m = /\/values\/A(\d+)\?majorDimension=COLUMNS$/.exec(u);
@@ -25,11 +28,11 @@ function google({ rows = [], docs = {}, fail = [] } = {}) {
     if (m) {
       return { ok: true, status: 200, json: async () => ({ values: rows.map((r) => r.slice(0, 7)) }) };
     }
-    m = /\/values\/A(\d+):H(\d+):clear$/.exec(u);
+    m = /\/values\/A(\d+):K(\d+):clear$/.exec(u);
     if (m && method === 'POST') {
       if (fail.includes('clear')) refuse(500, 'Sheet clear failed');
-      rows[m[1] - 2] = ['', '', '', '', '', '', '', ''];
-      return { ok: true, status: 200, json: async () => ({ clearedRange: `A${m[1]}:H${m[1]}` }) };
+      rows[m[1] - 2] = ['', '', '', '', '', '', '', '', '', '', ''];
+      return { ok: true, status: 200, json: async () => ({ clearedRange: `A${m[1]}:K${m[1]}` }) };
     }
     m = /\/drive\/v3\/files\/([^/?]+)\?fields=id,trashed$/.exec(u);
     if (m && method === 'PATCH') {
