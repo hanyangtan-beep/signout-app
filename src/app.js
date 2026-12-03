@@ -225,10 +225,15 @@ function initTheme() {
   let saved = null;
   try { saved = localStorage.getItem('signout.theme'); } catch { /* preview iframe */ }
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const syncLabel = () => {
+    nodes.theme.textContent = document.documentElement.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  };
   document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+  syncLabel();
   nodes.theme.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
+    syncLabel();
     try { localStorage.setItem('signout.theme', next); } catch { /* ignore */ }
   });
 }
@@ -799,6 +804,8 @@ function paletteMatches(query) {
 }
 
 function openPalette(mode = {}) {
+  closeSysmenu();
+  closeCaseMenu();
   palette.mode = mode;
   palette.index = 0;
   nodes.paletteSearch.value = '';
