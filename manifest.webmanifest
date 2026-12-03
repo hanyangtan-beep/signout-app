@@ -1,7 +1,7 @@
 {
-  "name": "Sign-out",
-  "short_name": "Sign-out",
-  "description": "Schema-driven pathology sign-out: small biopsy and synoptic reporting.",
+  "name": "Sign-out Assistant",
+  "short_name": "Sign-out Assistant",
+  "description": "Schema-driven pathology sign-out assistant: small biopsy and synoptic reporting.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

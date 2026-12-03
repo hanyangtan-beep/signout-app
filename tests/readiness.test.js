@@ -168,6 +168,44 @@ test('unsynced reconcile.js item deducts 12 and caps band at reconcile (<= 74)',
   assert.equal(r.band, 'reconcile');
 });
 
+test('untouched blank case shows neutral Drafting (pending) and null record instead of 100', () => {
+  const schema = { id: 'gastric_biopsy', kind: 'biopsy', fields: [{ id: 'site', default: 'antrum' }] };
+  const blankState = {
+    schemaId: 'gastric_biopsy',
+    parts: [{ label: 'A', values: { site: 'antrum' } }],
+    meta: { accession: '', status: 'draft', specimen: '', clinical: '', imaging: '', macro: '', blockKey: '' },
+    edits: {}
+  };
+  const r = computeReadiness({
+    caseState: blankState,
+    out: { specimens: 'Stomach', microscopy: 'Default mucosa.', diagnosis: 'STOMACH - NORMAL', issues: [] },
+    schemas: [schema]
+  });
+  assert.equal(r.band, 'pending');
+  assert.equal(r.score, null);
+  assert.equal(r.label, 'Drafting');
+  assert.equal(makeReadinessRecord(r), null);
+});
+
+test('active case without accession caps at Minor edits and empty diagnosis blocks at <= 49', () => {
+  const c1 = cleanCase();
+  c1.caseState.meta.accession = '';
+  const r1 = computeReadiness(c1);
+  assert.equal(r1.band, 'minor');
+  assert.ok(r1.score <= 89);
+
+  const c2 = cleanCase();
+  c2.out.diagnosis = '';
+  const r2 = computeReadiness(c2);
+  assert.equal(r2.band, 'blocked');
+  assert.ok(r2.score <= 49);
+
+  const c3 = cleanCase();
+  c3.out.microscopy = '';
+  const r3 = computeReadiness(c3);
+  assert.equal(r3.score, 90);
+});
+
 test('makeReadinessRecord produces compact persistence record', () => {
   const r = computeReadiness(cleanCase());
   const rec = makeReadinessRecord(r, '2026-12-01T12:00:00.000Z');

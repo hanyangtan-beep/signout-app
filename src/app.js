@@ -730,8 +730,8 @@ function renderCaseId() {
   const r = state.lastReadiness;
   const rPill = r ? el('span', {
     class: `readiness-pill is-${r.tone}`,
-    text: `${r.score}`,
-    title: `Readiness ${r.score}/100 \u2014 ${r.label}`
+    text: r.score === null ? '\u2014' : `${r.score}`,
+    title: r.score === null ? `Readiness \u2014 ${r.label} (enter case details to score)` : `Readiness ${r.score}/100 \u2014 ${r.label}`
   }) : null;
   nodes.caseId.replaceChildren(
     el('span', { class: 'ci-acc' + (acc ? '' : ' none'), text: acc || 'New case' }),
@@ -3250,7 +3250,8 @@ const AUDIT_CAT = { staging: 'Staging', grading: 'Grading', margins: 'Margins', 
 function renderReadinessBox(r) {
   if (!r) return null;
   const cls = `checks readiness is-${r.tone}`;
-  const pill = el('span', { class: `readiness-pill is-${r.tone}`, text: `${r.score}/100` });
+  const isPending = r.score === null || r.band === 'pending';
+  const pill = el('span', { class: `readiness-pill is-${r.tone}`, text: isPending ? '\u2014' : `${r.score}/100` });
   const summaryMeta = r.blockingCount
     ? `${r.label} \u00b7 ${r.blockingCount} blocking`
     : r.label;
@@ -3260,6 +3261,13 @@ function renderReadinessBox(r) {
         el('h3', { text: 'Readiness' }),
         pill,
         el('span', { class: 'muted', text: summaryMeta }))));
+  if (isPending) {
+    box.append(el('p', { class: 'proof-line', text: 'Enter an accession number, paste from LIS, or fill in the form to calculate readiness.' }));
+    const stored = localStorage.getItem('signout.readiness');
+    box.open = stored === 'open';
+    box.addEventListener('toggle', () => localStorage.setItem('signout.readiness', box.open ? 'open' : 'closed'));
+    return box;
+  }
   if (r.blocking.length) {
     box.append(el('ul', { class: 'readiness-blocking' },
       ...r.blocking.map((b) => el('li', {

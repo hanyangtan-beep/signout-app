@@ -19,6 +19,7 @@ export const BUCKETS = [
 ];
 
 export const BAND_META = {
+  pending: { id: 'pending', label: 'Drafting', shortLabel: '—', tone: 'muted' },
   ready: { id: 'ready', label: 'Ready to sign', shortLabel: 'Ready', tone: 'ready' },
   unverified: { id: 'unverified', label: 'Checks OK · run audit', shortLabel: 'Run audit', tone: 'info' },
   minor: { id: 'minor', label: 'Minor edits', shortLabel: 'Minor edits', tone: 'minor' },
@@ -97,6 +98,39 @@ function blockCheckBucketFor(category) {
   }
 }
 
+function isEmptyVal(v) {
+  if (v === null || v === undefined || v === '' || v === false) return true;
+  if (Array.isArray(v)) return v.length === 0;
+  return false;
+}
+
+function hasUserInput(caseState, schemas = [], auditResult = null, blockResult = null) {
+  if (!caseState) return false;
+  const meta = caseState.meta || {};
+  if (String(meta.accession || '').trim()) return true;
+  if (String(meta.specimen || '').trim()) return true;
+  if (String(meta.clinical || '').trim()) return true;
+  if (String(meta.imaging || '').trim()) return true;
+  if (String(meta.macro || '').trim()) return true;
+  if (String(meta.blockKey || '').trim()) return true;
+  if (String(caseState.comment || '').trim()) return true;
+  if (Object.keys(caseState.edits || {}).length > 0) return true;
+  if (caseState.drive?.savedAt || caseState.audit?.at || caseState.proofread?.at || auditResult || blockResult) return true;
+  const parts = Array.isArray(caseState.parts) ? caseState.parts : [];
+  if (parts.length > 1) return true;
+  const byId = Object.fromEntries((schemas || []).filter((s) => s?.id).map((s) => [s.id, s]));
+  for (const part of parts) {
+    const s = byId[part?.templateId || caseState.schemaId] || schemas?.[0] || null;
+    const defaults = Object.fromEntries((s?.fields || []).map((f) => [f.id, f.default]));
+    for (const [k, v] of Object.entries(part?.values || {})) {
+      if (isEmptyVal(v)) continue;
+      const def = defaults[k];
+      if (JSON.stringify(v) !== JSON.stringify(def)) return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Compute the calibrated 0-100 Readiness Score from current deterministic + AI outputs.
  */
@@ -114,6 +148,27 @@ export function computeReadiness({
   const blocking = [];
   let hasNeedsSync = false;
   let hasStyleIssue = false;
+  let missingAccession = false;
+
+  // Untouched new case: show neutral Drafting (—) rather than a false 100.
+  if (!hasUserInput(caseState, schemas, auditResult, blockResult)) {
+    const meta = BAND_META.pending;
+    return {
+      rubricVersion: READINESS_RUBRIC_VERSION,
+      score: null,
+      rawScore: null,
+      band: meta.id,
+      label: meta.label,
+      shortLabel: meta.shortLabel,
+      tone: meta.tone,
+      blockingCount: 0,
+      blocking: [],
+      auditEligible: isAuditEligible(schemas, caseState),
+      aiVerified: false,
+      stale: false,
+      buckets: BUCKETS.map((b) => ({ ...b, score: 0, deducted: 0, items: [] }))
+    };
+  }
 
   const deduct = (bucketId, pts, entry) => {
     const b = buckets[bucketId];
@@ -125,6 +180,37 @@ export function computeReadiness({
     if (entry) b.items.push(entry);
     if (entry?.blocking) blocking.push(entry);
   };
+
+  // 0. Baseline sign-out completeness (accession, diagnosis, microscopy)
+  if (!String(out?.diagnosis || '').trim()) {
+    deduct('completeness', 25, {
+      source: 'baseline',
+      level: 'error',
+      blocking: true,
+      pts: 25,
+      label: 'Diagnosis is empty'
+    });
+  }
+  if (!String(caseState?.meta?.accession || '').trim()) {
+    missingAccession = true;
+    deduct('completeness', 5, {
+      source: 'baseline',
+      level: 'warn',
+      blocking: false,
+      pts: 5,
+      label: 'Accession number is missing'
+    });
+  }
+  const biomarkerOnly = (schemas || []).length > 0 && (schemas || []).every((s) => s?.kind === 'biomarker');
+  if (!biomarkerOnly && !String(out?.microscopy || '').trim()) {
+    deduct('completeness', 10, {
+      source: 'baseline',
+      level: 'warn',
+      blocking: false,
+      pts: 10,
+      label: 'Microscopic examination is empty'
+    });
+  }
 
   // 1. Engine Checks (out.issues)
   for (const iss of out?.issues || []) {
@@ -214,7 +300,7 @@ export function computeReadiness({
   let score = rawScore;
   if (blocking.length) score = Math.min(score, 49);
   else if (hasNeedsSync) score = Math.min(score, 74);
-  else if (hasStyleIssue) score = Math.min(score, 89);
+  else if (hasStyleIssue || missingAccession) score = Math.min(score, 89);
 
   // 7. Verification & staleness
   const auditEligible = isAuditEligible(schemas, caseState);
@@ -228,7 +314,7 @@ export function computeReadiness({
   let band;
   if (blocking.length || score < 50) band = 'blocked';
   else if (score < 75 || hasNeedsSync) band = 'reconcile';
-  else if (score < 90 || hasStyleIssue) band = 'minor';
+  else if (score < 90 || hasStyleIssue || missingAccession) band = 'minor';
   else if (auditEligible && (!hasAudit || auditStale)) band = 'unverified';
   else band = 'ready';
 
@@ -252,7 +338,7 @@ export function computeReadiness({
 
 /** Compact JSON-serializable summary persisted on caseState.readiness and Sheet columns I-K. */
 export function makeReadinessRecord(r, at = new Date().toISOString()) {
-  if (!r) return null;
+  if (!r || r.score === null || r.score === undefined || r.band === 'pending') return null;
   return {
     score: r.score,
     band: r.band,
