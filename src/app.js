@@ -724,10 +724,9 @@ function renderCaseId() {
   const status = STATUS_LABEL[meta.status] || 'Draft';
   const d = state.caseState?.drive;
   let saveText = 'Unsaved';
-  let saveClass = 'unsaved';
-  if (state.saving) { saveText = 'Saving…'; saveClass = 'saving'; }
-  else if (d?.savedAt && !state.dirty) { saveText = `Saved ${relTime(d.savedAt)}`; saveClass = 'saved'; }
-  else if (d?.savedAt) { saveText = `Edited ${relTime(d.savedAt)}`; saveClass = 'unsaved'; }
+  if (state.saving) saveText = 'Saving…';
+  else if (d?.savedAt && !state.dirty) saveText = `Saved ${relTime(d.savedAt)}`;
+  else if (d?.savedAt) saveText = `Edited ${relTime(d.savedAt)}`;
   const r = state.lastReadiness;
   const rPill = r ? el('span', {
     class: `readiness-pill is-${r.tone}`,
@@ -737,24 +736,36 @@ function renderCaseId() {
   nodes.caseId.replaceChildren(
     el('span', { class: 'ci-acc' + (acc ? '' : ' none'), text: acc || 'New case' }),
     el('span', { class: 'ci-status', 'data-status': meta.status || 'draft', text: status }),
-    ...(rPill ? [rPill] : []),
-    el('span', { class: `ci-save ${saveClass}` }, el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { text: saveText }))
+    ...(rPill ? [rPill] : [])
   );
   nodes.caseId.title = acc ? `${acc} · ${status} · ${saveText} — go to the accession field` : 'No accession yet — go to the accession field';
   renderColRails();
 }
 
-/** Example / New / Open collapse into this menu on narrower screens; the inline buttons stay the source of truth. */
+/** Overflow / utilities menu (⋯): secondary actions always live here; core buttons join on narrow screens. */
 function initCaseMenu() {
-  const items = [['Example', () => nodes.example.click()], ['New case', () => nodes.newCase.click()],
-    // Where Save & new and Open Doc would add a row to the bar (860 px and below) they are listed here instead.
-    ['Save & new', () => nodes.saveNew.click(), 'narrow-only'], ['Open Doc', () => openCurrentDoc(), 'narrow-only'], ['Open…', () => nodes.open.click()], ['Batch frozen…', () => openFrozenBatch()]];
+  const narrowItems = [
+    ['New case', () => nodes.newCase.click()],
+    ['Open…', () => nodes.open.click()],
+    ['Save & new', () => nodes.saveNew.click()]
+  ];
+  const first = nodes.caseMenuList.firstChild;
+  for (const [label, run] of narrowItems) {
+    nodes.caseMenuList.insertBefore(el('button', {
+      type: 'button', role: 'menuitem', class: 'menu-item narrow-only', text: label,
+      onclick: () => { closeCaseMenu(); run(); }
+    }), first);
+  }
   // Walking away from a shared reporting station mid-list: drop the token and return to the gate.
-  if (gateEnabled(location.hostname)) items.push(['Lock', () => lockApp()]);
-  nodes.caseMenuList.replaceChildren(...items.map(([label, run, only]) => el('button', {
-    type: 'button', role: 'menuitem', class: only ? `menu-item ${only}` : 'menu-item', text: label,
-    onclick: () => { closeCaseMenu(); run(); }
-  })));
+  if (gateEnabled(location.hostname)) {
+    nodes.caseMenuList.append(
+      el('hr', { class: 'menu-sep' }),
+      el('button', { type: 'button', role: 'menuitem', class: 'menu-item', text: 'Lock', onclick: () => { closeCaseMenu(); lockApp(); } })
+    );
+  }
+  nodes.caseMenuList.addEventListener('click', (e) => {
+    if (e.target.closest('.menu-item')) closeCaseMenu();
+  });
   nodes.caseMenuBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const open = !nodes.caseMenuList.hidden;

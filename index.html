@@ -62,44 +62,30 @@
       </button>
 
       <div class="topbar-right">
-      <div class="col-switch" role="group" aria-label="Workspace columns">
-        <button class="col-btn" id="col-case" type="button" aria-pressed="true" title="Toggle Case column (Alt+1)">Case</button>
-        <button class="col-btn" id="col-histo" type="button" aria-pressed="true" title="Toggle Histology column (Alt+2)">Histology</button>
-        <button class="col-btn" id="col-report" type="button" aria-pressed="true" title="Toggle Report column (Alt+3)">Report</button>
-      </div>
-      <button class="case-id" id="case-id" type="button" title="Go to the accession field"></button>
-
       <div class="topbar-actions">
-        <div class="case-menu">
-          <button class="btn ghost" id="btn-case-menu" type="button" aria-haspopup="menu" aria-expanded="false" title="Example, new and saved cases">Case <span aria-hidden="true">&#9662;</span></button>
-          <div class="casemenu" id="case-menu-list" role="menu" aria-label="Case" hidden></div>
-        </div>
         <div class="case-inline">
-          <button class="btn ghost" id="btn-example" type="button" title="Load example">Example</button>
           <button class="btn ghost" id="btn-new" type="button" title="New case">New</button>
           <button class="btn ghost" id="btn-open" type="button" title="Open a saved case">Open</button>
-          <button class="btn ghost" id="btn-frozen-batch" type="button" title="Batch create multiple frozen section cases from a dictated transcript">Batch FS</button>
         </div>
         <button class="btn save-btn" id="btn-save" type="button" title="Save to Drive (Cmd/Ctrl + S)">Save</button>
         <button class="btn ghost save-new-btn" id="btn-save-new" type="button" title="Save to Drive, then start a new case">Save &amp; new</button>
-        <button class="btn ghost open-doc-btn" id="btn-open-doc" type="button" title="Open saved Google Doc" disabled>Open Doc</button>
         <button class="icon-btn account" id="btn-google" type="button" title="Google account" aria-label="Google account">
           <svg class="anon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span class="initial" aria-hidden="true"></span>
         </button>
-        <button class="icon-btn" id="btn-roadmap" type="button" aria-haspopup="dialog" aria-label="Roadmap" title="Roadmap: what is being built now, next and later">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
-        </button>
-        <button class="icon-btn" id="btn-suggest" type="button" aria-haspopup="dialog" aria-label="Suggest a change" title="Suggest a change or report an error (opens a Google Form)">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5v5M9.5 11h5"/></svg>
-        </button>
-        <button class="icon-btn" id="btn-settings" type="button" aria-label="Settings" title="Settings">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-        </button>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
+        <div class="case-menu">
+          <button class="icon-btn" id="btn-case-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More actions" title="Open Doc, Batch FS, Settings, Roadmap, Suggest, Theme">&#8943;</button>
+          <div class="casemenu" id="case-menu-list" role="menu" aria-label="More actions" hidden>
+            <button class="menu-item" id="btn-open-doc" type="button" role="menuitem" title="Open saved Google Doc" disabled>Open Doc</button>
+            <button class="menu-item" id="btn-frozen-batch" type="button" role="menuitem" title="Batch create multiple frozen section cases from a dictated transcript">Batch FS&#8230;</button>
+            <button class="menu-item" id="btn-example" type="button" role="menuitem" title="Load example">Load example</button>
+            <hr class="menu-sep" />
+            <button class="menu-item" id="btn-settings" type="button" role="menuitem">Settings</button>
+            <button class="menu-item" id="btn-roadmap" type="button" role="menuitem" aria-haspopup="dialog">Roadmap</button>
+            <button class="menu-item" id="btn-suggest" type="button" role="menuitem" aria-haspopup="dialog">Suggest a change</button>
+            <button class="menu-item" id="theme-toggle" type="button" role="menuitem">Toggle dark mode</button>
+          </div>
+        </div>
       </div>
       </div>
     </div>
@@ -121,6 +107,7 @@
       </button>
       <div class="col-head case-head">
         <h2 id="case-heading">Case</h2>
+        <button class="case-id" id="case-id" type="button" title="Go to the accession field"></button>
         <button class="btn ghost small col-collapse" id="collapse-case" type="button" aria-label="Collapse Case column" title="Collapse Case column (Alt+1)">&laquo;</button>
       </div>
       <div class="case-card">
