@@ -140,3 +140,31 @@ test('dermatoses carry illustrated galleries on the pattern, blister, granuloma,
     for (const im of g.images) assert.match(im.caption, /skin explant assay/, `${im.src} says it is from the skin explant assay`);
   }
 });
+
+test('IBD biopsy series carries illustrated galleries across chronicity, activity, granulomas, mimics, CMV and dysplasia fields', () => {
+  const schema = registry.ibd_biopsy.schema;
+  const fields = new Map(schema.fields.map((f) => [f.id, f]));
+  const dir = 'assets/reference/ibd_biopsy/';
+  const expectedFields = ['distortion', 'basalPlasma', 'metaplasia', 'activity', 'granulomas', 'specialPattern', 'cmv', 'dysplasia', 'p53Ihc'];
+  let placements = 0;
+  const files = new Set();
+  for (const id of expectedFields) {
+    const f = fields.get(id);
+    assert.ok(f && f.reference, `${id} has a reference gallery`);
+    const withImages = f.reference.groups.filter((g) => (g.images || []).length > 0);
+    assert.ok(withImages.length >= 2, `${id} has at least two illustrated groups`);
+    for (const g of f.reference.groups) {
+      for (const im of g.images || []) {
+        assert.ok(existsSync(path.join(root, im.src)), `${im.src} exists`);
+        assert.ok(statSync(path.join(root, im.src)).size <= 150 * 1024, `${im.src} is at most 150 kB`);
+        assert.ok(im.caption && im.credit, `${im.src} has caption and credit`);
+        assert.match(im.license, /^(CC0|CC BY|Public domain|NIH|TCGA|Open access)/i, `${im.src} carries open CC licence`);
+        assert.match(im.url, /^https:\/\//, `${im.src} carries source url`);
+        placements += 1;
+        if (im.src.startsWith(dir)) files.add(im.src.slice(dir.length));
+      }
+    }
+  }
+  assert.ok(placements >= 45, `IBD galleries hold ${placements} image placements`);
+  assert.deepEqual([...files].sort(), readdirSync(path.join(root, dir)).sort(), 'every file in assets/reference/ibd_biopsy/ is referenced with no orphans');
+});

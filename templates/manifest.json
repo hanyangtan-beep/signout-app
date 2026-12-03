@@ -317,7 +317,18 @@
         "ileum",
         "surveillance",
         "mapping",
-        "inflammatory bowel disease"
+        "inflammatory bowel disease",
+        "microscopic colitis",
+        "collagenous colitis",
+        "lymphocytic colitis",
+        "pouchitis",
+        "ileal pouch",
+        "CMV colitis",
+        "ischaemic colitis",
+        "pancolitis",
+        "proctitis",
+        "ileitis",
+        "Nancy index"
       ],
       "match": {
         "site": [
@@ -342,7 +353,9 @@
           "rectosigmoid",
           "ileocaecal",
           "TI",
-          "random colon"
+          "random colon",
+          "ileal pouch",
+          "rectal cuff"
         ],
         "siteAbbrev": [
           "AC",
@@ -367,7 +380,13 @@
           "inflammatory bowel",
           "surveillance",
           "mapping",
-          "dysplasia surveillance"
+          "dysplasia surveillance",
+          "microscopic colitis",
+          "collagenous colitis",
+          "lymphocytic colitis",
+          "pouchitis",
+          "chronic diarrhoea",
+          "chronic diarrhea"
         ],
         "not": [
           "polyp",
@@ -380,7 +399,7 @@
           }
         ]
       },
-      "version": "2026.09",
+      "version": "2026.12",
       "generator": "ibd",
       "generatorPath": "generators/ibd.js",
       "schemaPath": "schemas/ibd_biopsy.json"
