@@ -12,6 +12,8 @@
   "style": { "british": true },
   "source": "Banff 2022 Classification of Renal Allograft Pathology (Naesens et al., Am J Transplant 2024) and WHO Classification of Urinary and Male Genital Tumours (5th ed.) for cystic / end-stage renal disease",
   "aliases": [
+    "KEX",
+    "BKV",
     "kidney explant",
     "renal allograft nephrectomy",
     "transplant nephrectomy",

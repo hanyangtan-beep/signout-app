@@ -1,0 +1,1242 @@
+{
+ "id": "kidney_benign",
+ "version": "2026.12",
+ "name": "Kidney — non-neoplastic nephrectomy",
+ "shortName": "Kidney · non-neoplastic nephrectomy",
+ "label": "Kidney",
+ "organ": "KIDNEY",
+ "system": "GU",
+ "kind": "benign resection",
+ "rank": 54,
+ "aliases": [
+  "simple nephrectomy",
+  "non-functioning kidney",
+  "polycystic kidney",
+  "ADPKD",
+  "acquired cystic kidney disease",
+  "renal cyst",
+  "cyst deroofing",
+  "graft nephrectomy",
+  "chronic pyelonephritis",
+  "xanthogranulomatous pyelonephritis",
+  "end-stage kidney",
+  "hydronephrosis",
+  "angiomyolipoma",
+  "AML",
+  "multicystic renal dysplasia"
+ ],
+ "layout": {
+  "pack": true,
+  "macroGroups": [
+   "Macroscopy"
+  ],
+  "macroFields": [
+   "specimenName"
+  ]
+ },
+ "source": {
+  "template": "RCPath G099 Tissue pathways for urological pathology (V3, Sept 2024) §2.1 Non-neoplastic nephrectomy; WHO 5th edition Urinary and Male Genital Tumours (angiomyolipoma); Banff 2022 (failed renal allograft).",
+  "url": "https://www.rcpath.org/static/88d7ee53-9a54-4b9b-8bb89b03318b4c47/g099-tissue-pathways-for-urological-pathology.pdf",
+  "grounding": "docs/reference/kidney_benign-morphology.md"
+ },
+ "match": {
+  "site": [
+   "kidney",
+   "renal",
+   "nephrectomy",
+   "simple nephrectomy",
+   "graft nephrectomy",
+   "renal cyst",
+   "kidney cyst"
+  ],
+  "procedure": [
+   "simple nephrectomy",
+   "graft nephrectomy",
+   "transplant nephrectomy",
+   "partial nephrectomy",
+   "nephrectomy",
+   "cyst deroofing",
+   "deroofing",
+   "decortication",
+   "fenestration",
+   "cyst wall excision",
+   "excision",
+   "resection"
+  ],
+  "clinical": [
+   "non-functioning",
+   "nonfunctioning",
+   "end-stage",
+   "end stage",
+   "ESRD",
+   "ESRF",
+   "chronic pyelonephritis",
+   "pyelonephritis",
+   "xanthogranulomatous",
+   "pyonephrosis",
+   "hydronephrosis",
+   "PUJ obstruction",
+   "reflux nephropathy",
+   "polycystic",
+   "ADPKD",
+   "ARPKD",
+   "acquired cystic",
+   "renal cyst",
+   "simple cyst",
+   "multicystic",
+   "dysplastic kidney",
+   "MCDK",
+   "failed graft",
+   "failed allograft",
+   "rejection",
+   "transplant failure",
+   "angiomyolipoma",
+   "AML",
+   "staghorn",
+   "calculous",
+   "nephrolithiasis",
+   "atrophic kidney",
+   "contracted kidney"
+  ],
+  "gate": "^(?![\\s\\S]*\\b(?:biops(?:y|ies)|bx|core|cores|fna|cytology|washing|washings|urine|nephro-?ureterectom\\w*|renal\\s+pelvis|urothelial|tcc|utuc|wilms|nephroblastoma|carcinoma|rcc|cancer|malignan\\w*|tumou?r|mass(?:es)?|neoplasm|sarcoma|lymphoma|metasta\\w*|oncocytoma|cystic\\s+nephroma|donor|frozen|fs|bladder|vesical|prostate|ovar\\w*|liver|hepatic|pancrea\\w*)\\b)[\\s\\S]*(?:\\bsimple\\s+nephrectom\\w*|\\bgraft\\s+nephrectom\\w*|\\btransplant\\s+nephrectom\\w*|\\bfailed\\s+(?:renal\\s+)?(?:allo)?graft\\b|\\ballograft\\b|\\brejection\\b|\\b(?:renal|kidney)\\s+cyst\\b|\\bcyst\\s+(?:deroofing|decortication|fenestration|wall|excision)\\b|\\b(?:deroofing|decortication|fenestration)\\b|\\bnon[-\\s]?functioning\\b|\\bend[-\\s]?stage\\b|\\besrd\\b|\\besrf\\b|\\bpyelonephritis\\b|\\bxanthogranulomatous\\b|\\bpyonephrosis\\b|\\bhydronephros\\w*|\\bpuj\\s+obstruction\\b|\\breflux\\s+nephropathy\\b|\\batrophic\\s+kidney\\b|\\bcontracted\\s+kidney\\b|\\bstaghorn\\b|\\bcalculous\\b|\\bnephrolithiasis\\b|\\bpolycystic\\b|\\badpkd\\b|\\barpkd\\b|\\bacquired\\s+cystic\\b|\\bmulticystic\\b|\\bmcdk\\b|\\brenal\\s+dysplasia\\b|\\bdysplastic\\s+kidney\\b|\\bangiomyolipoma\\b|\\baml\\b|\\bnon[-\\s]?neoplastic\\b|\\bbenign\\b)",
+  "exclude": [
+   "biopsy",
+   "biopsies",
+   "bx",
+   "core",
+   "cores",
+   "fna",
+   "cytology",
+   "washing",
+   "washings",
+   "nephroureterectomy",
+   "renal pelvis",
+   "urothelial",
+   "wilms",
+   "nephroblastoma",
+   "carcinoma",
+   "RCC",
+   "cancer",
+   "tumour",
+   "tumor",
+   "mass",
+   "malignancy",
+   "malignant",
+   "neoplasm",
+   "cystic nephroma",
+   "oncocytoma",
+   "donor",
+   "lymph node",
+   "LN",
+   "frozen",
+   "FS",
+   "bladder",
+   "ovary",
+   "ovarian",
+   "liver",
+   "hepatic"
+  ],
+  "bias": 5,
+  "sideFromText": true,
+  "fill": [
+   {
+    "field": "procedure",
+    "from": "map",
+    "map": [
+     [
+      "deroof|decorticat|fenestrat",
+      "Cyst deroofing"
+     ],
+     [
+      "cyst\\s+wall|renal\\s+cyst|kidney\\s+cyst",
+      "Cyst wall excision"
+     ],
+     [
+      "graft\\s+nephrect|transplant\\s+nephrect|allograft|failed\\s+graft",
+      "Graft nephrectomy"
+     ],
+     [
+      "partial\\s+nephrect|nephron[-\\s]?sparing",
+      "Partial nephrectomy"
+     ],
+     [
+      "simple\\s+nephrect|nephrect",
+      "Simple nephrectomy"
+     ]
+    ]
+   },
+   {
+    "field": "category",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "allograft|graft\\s+nephrect|transplant\\s+nephrect|failed\\s+graft|rejection",
+      "Failed renal allograft"
+     ],
+     [
+      "angiomyolipoma|\\baml\\b",
+      "Angiomyolipoma"
+     ],
+     [
+      "polycystic|\\badpkd\\b|\\barpkd\\b|acquired\\s+cystic|multicystic|\\bmcdk\\b|renal\\s+dysplasia|dysplastic\\s+kidney|renal\\s+cyst|kidney\\s+cyst|simple\\s+cyst|deroof|decorticat|fenestrat",
+      "Cystic renal disease"
+     ],
+     [
+      "pyelonephritis|xanthogranulomatous|hydronephros|obstruct|reflux|non[-\\s]?functioning|end[-\\s]?stage|\\besrd\\b|\\besrf\\b|pyonephrosis|staghorn|calculous|nephrolithiasis|atrophic|contracted|infarct",
+      "End-stage / chronic parenchymal damage"
+     ]
+    ]
+   },
+   {
+    "field": "cystPattern",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "\\badpkd\\b|adult\\s+polycystic|autosomal\\s+dominant|polycystic",
+      "Autosomal dominant polycystic kidney disease (ADPKD)"
+     ],
+     [
+      "\\barpkd\\b|autosomal\\s+recessive",
+      "Autosomal recessive polycystic kidney disease (ARPKD)"
+     ],
+     [
+      "acquired\\s+cystic|\\backd\\b",
+      "Acquired cystic kidney disease (ACKD)"
+     ],
+     [
+      "multicystic|\\bmcdk\\b|renal\\s+dysplasia|dysplastic\\s+kidney",
+      "Multicystic renal dysplasia"
+     ],
+     [
+      "simple\\s+(?:renal\\s+)?cyst|renal\\s+cyst|kidney\\s+cyst|deroof|decorticat|fenestrat",
+      "Simple renal cyst"
+     ]
+    ]
+   },
+   {
+    "field": "chronicCause",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "xanthogranulomatous|\\bxgp\\b",
+      "Xanthogranulomatous pyelonephritis"
+     ],
+     [
+      "pyelonephritis|reflux",
+      "Chronic pyelonephritis / reflux nephropathy"
+     ],
+     [
+      "hydronephros|obstruct|\\bpuj\\b",
+      "Obstructive nephropathy / hydronephrosis"
+     ],
+     [
+      "hypertens|arterionephroscler|nephroscler",
+      "Hypertensive nephrosclerosis / arterionephrosclerosis"
+     ],
+     [
+      "diabet",
+      "Diabetic nephropathy"
+     ],
+     [
+      "glomerulonephrit",
+      "Chronic glomerulonephritis, NOS"
+     ],
+     [
+      "ischa?em|infarct",
+      "Ischaemic nephropathy / renal infarction"
+     ]
+    ]
+   },
+   {
+    "field": "blockScheme",
+    "from": "map",
+    "map": [
+     [
+      "deroof|decorticat|fenestrat|cyst\\s+wall|renal\\s+cyst|kidney\\s+cyst",
+      "All embedded"
+     ]
+    ]
+   },
+   {
+    "field": "blocks",
+    "from": "map",
+    "map": [
+     [
+      "deroof|decorticat|fenestrat|cyst\\s+wall|renal\\s+cyst|kidney\\s+cyst",
+      "1"
+     ]
+    ]
+   }
+  ]
+ },
+ "macroExtract": {
+  "weight": {
+   "concept": "weight",
+   "unit": "g"
+  },
+  "dimensions": {
+   "concept": "specimenDims",
+   "unit": "cm"
+  },
+  "blocks": {
+   "concept": "blocks",
+   "unit": "count"
+  },
+  "blockKeyText": {
+   "concept": "blockKey"
+  },
+  "blockScheme": {
+   "concept": "choice",
+   "map": [
+    [
+     "\\ball\\s+(?:the\\s+tissue\\s+)?(?:is\\s+|are\\s+|been\\s+)?embedded|\\bentirely\\s+(?:embedded|submitted)",
+     "All embedded"
+    ],
+    [
+     "representative\\s+(?:sections?|blocks?)|partially\\s+embedded",
+     "Representative sections"
+    ]
+   ]
+  }
+ },
+ "specimenNoun": "specimen",
+ "maxParts": 6,
+ "defaultParts": 1,
+ "generator": "kidney_benign",
+ "style": {
+  "british": true
+ },
+ "caseFields": [],
+ "partDefaults": [],
+ "options": [
+  {
+   "$use": "includeHeader"
+  },
+  {
+   "id": "macro",
+   "label": "Generate the macroscopic description and block key",
+   "type": "checkbox",
+   "default": true
+  }
+ ],
+ "fields": [
+  {
+   "id": "specimenName",
+   "label": "Specimen as received",
+   "type": "text",
+   "placeholder": "Left kidney, simple nephrectomy",
+   "default": ""
+  },
+  {
+   "id": "procedure",
+   "label": "Procedure",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Simple nephrectomy",
+    "Partial nephrectomy",
+    "Cyst deroofing",
+    "Cyst wall excision",
+    "Graft nephrectomy",
+    "Other"
+   ],
+   "default": "Simple nephrectomy"
+  },
+  {
+   "id": "procedureOther",
+   "label": "Procedure (specify)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. Heminephrectomy",
+   "default": "",
+   "showIf": {
+    "field": "procedure",
+    "is": "Other"
+   }
+  },
+  {
+   "id": "side",
+   "label": "Side",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Left",
+    "Right",
+    "Bilateral"
+   ],
+   "default": "Not stated"
+  },
+  {
+   "id": "weight",
+   "label": "Weight (g)",
+   "group": "Macroscopy",
+   "type": "number",
+   "min": 1,
+   "step": 1,
+   "placeholder": "e.g. 115",
+   "default": "",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "dimensions",
+   "label": "Dimensions (cm)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. 9.5 x 5.0 x 3.5",
+   "default": ""
+  },
+  {
+   "id": "capsule",
+   "label": "Capsule and external surface",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Strips easily; smooth cortical surface",
+    "Adherent; coarsely scarred cortical surface",
+    "Adherent; finely granular cortical surface",
+    "Bosselated by innumerable cysts",
+    "Distorted by a circumscribed mass"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "cutSurface",
+   "label": "Cut surface",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Thinned, scarred cortex with blunted calyces",
+    "Markedly dilated pelvicalyceal system with attenuated cortex",
+    "Replaced by innumerable thin-walled cysts",
+    "Contracted end-stage parenchyma with multiple small cysts",
+    "Swollen, haemorrhagic and infarcted parenchyma",
+    "Yellow-orange lobulated parenchyma distorting pelvicalyceal system",
+    "Well-circumscribed yellow-tan solid mass",
+    "Unremarkable corticomedullary architecture"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "cortexMm",
+   "label": "Cortical thickness (mm)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. 3",
+   "default": "",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "maxCystCm",
+   "label": "Largest cyst diameter (cm)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. 6.5",
+   "default": "",
+   "showIf": {
+    "any": [
+     {
+      "field": "category",
+      "is": "Cystic renal disease"
+     },
+     {
+      "field": "procedure",
+      "is": [
+       "Cyst deroofing",
+       "Cyst wall excision"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "calculi",
+   "label": "Calculi",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Absent",
+    "Present — renal pelvis / calyces",
+    "Present — staghorn calculus"
+   ],
+   "default": "Absent",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "ureterLength",
+   "label": "Attached ureter length (cm)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. 4.5",
+   "default": "",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "blocks",
+   "label": "Blocks",
+   "group": "Macroscopy",
+   "type": "number",
+   "min": 1,
+   "step": 1,
+   "default": "4",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Cyst deroofing": "1",
+     "Cyst wall excision": "1"
+    }
+   }
+  },
+  {
+   "id": "blockScheme",
+   "label": "Sampling",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Representative sections",
+    "All embedded"
+   ],
+   "default": "Representative sections",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Cyst deroofing": "All embedded",
+     "Cyst wall excision": "All embedded"
+    }
+   }
+  },
+  {
+   "id": "blockKeyText",
+   "label": "Block key (optional override)",
+   "group": "Macroscopy",
+   "type": "textarea",
+   "placeholder": "Leave blank to generate a standard block key, or enter e.g.\n1. Hilar vessels and ureteric margin\n2-4. Renal cortex and medulla",
+   "default": ""
+  },
+  {
+   "id": "macroNotes",
+   "label": "Additional macroscopic notes",
+   "group": "Macroscopy",
+   "type": "textarea",
+   "placeholder": "Optional gross observations (e.g. cyst fluid, mass dimensions, thrombus)",
+   "default": ""
+  },
+  {
+   "id": "category",
+   "label": "Primary pathology",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "End-stage / chronic parenchymal damage",
+    "Cystic renal disease",
+    "Failed renal allograft",
+    "Angiomyolipoma",
+    "No specific abnormality / descriptive"
+   ],
+   "default": "End-stage / chronic parenchymal damage",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Cyst deroofing": "Cystic renal disease",
+     "Cyst wall excision": "Cystic renal disease",
+     "Graft nephrectomy": "Failed renal allograft"
+    }
+   },
+   "reference": {
+    "title": "Non-neoplastic kidney reference gallery",
+    "intro": "Open-licence gross and histological references for ADPKD, xanthogranulomatous pyelonephritis, renal allograft rejection and BK polyomavirus nephropathy (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Autosomal dominant polycystic kidney disease (ADPKD)",
+      "points": [
+       "Markedly enlarged kidney diffusely replaced by variably sized fluid- or haemorrhage-filled cysts",
+       "Cysts lined by flattened to cuboidal bland epithelium with compressed, sclerotic intervening parenchyma",
+       "Sample thickened cyst walls and solid or haemorrhagic nodules to exclude incidental RCC"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_explant/adpkd_gross.jpg",
+        "caption": "ADPKD — massively enlarged kidney diffusely replaced by cortical and medullary cysts (gross).",
+        "credit": "Ed Uthman (Wikimedia Commons)",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adult_Polycystic_Kidney.jpg"
+       },
+       {
+        "src": "assets/reference/kidney_explant/adpkd_he.jpg",
+        "caption": "Polycystic kidney disease — multiple dilated cysts lined by bland flattened to cuboidal epithelium with fibrotic intervening parenchyma (H&E).",
+        "credit": "Nephron (Wikimedia Commons)",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polycystic_kidney_disease_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Xanthogranulomatous pyelonephritis (XGP)",
+      "points": [
+       "Sheets of lipid-laden foamy macrophages (CD68+), lymphocytes, plasma cells and giant cells replacing parenchyma",
+       "Radiological and gross mimic of RCC; negative for PAX8 and AE1/AE3"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_explant/xgp_cd68.jpg",
+        "caption": "Xanthogranulomatous pyelonephritis — dense sheets of CD68-positive foamy histiocytes and giant cells.",
+        "credit": "Nephron (Wikimedia Commons)",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Xanthogranulomatous_pyelonephritis_cd68.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Failed renal allograft (Banff 2022) & BK polyomavirus",
+      "points": [
+       "TCMR: interstitial mononuclear infiltrate, tubulitis, intimal arteritis and chronic allograft arteriopathy",
+       "ABMR: microvascular inflammation (glomerulitis, peritubular capillaritis), transplant glomerulopathy and peritubular capillary C4d",
+       "BK polyomavirus nephropathy: basophilic ground-glass intranuclear inclusions confirmed by SV40 IHC"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_explant/renal_acr.jpg",
+        "caption": "Acute cellular rejection in renal allograft — dense interstitial lymphocytic infiltrate with tubulitis (H&E).",
+        "credit": "Dept of Pathology, Calicut Medical College (Wikimedia Commons)",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_cellular_rejection,_renal_graft_biopsy.jpg"
+       },
+       {
+        "src": "assets/reference/kidney_explant/bk_polyoma.jpg",
+        "caption": "BK polyomavirus — enlarged tubular epithelial nuclei with ground-glass basophilic intranuclear inclusions.",
+        "credit": "Nephron (Wikimedia Commons)",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus.jpg"
+       }
+      ]
+     }
+    ],
+    "note": "RCPath G099 (V3, Sept 2024) §2.1 & Banff 2022 criteria. Click any thumbnail to enlarge."
+   }
+  },
+  {
+   "id": "chronicCause",
+   "label": "Primary pattern / cause",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Chronic pyelonephritis / reflux nephropathy",
+    "Xanthogranulomatous pyelonephritis",
+    "Obstructive nephropathy / hydronephrosis",
+    "Hypertensive nephrosclerosis / arterionephrosclerosis",
+    "Diabetic nephropathy",
+    "Chronic glomerulonephritis, NOS",
+    "Ischaemic nephropathy / renal infarction",
+    "End-stage kidney, cause not determined",
+    "Other"
+   ],
+   "default": "Chronic pyelonephritis / reflux nephropathy",
+   "showIf": {
+    "field": "category",
+    "is": "End-stage / chronic parenchymal damage"
+   }
+  },
+  {
+   "id": "chronicCauseOther",
+   "label": "Specify cause",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Analgesic nephropathy",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "End-stage / chronic parenchymal damage"
+     },
+     {
+      "field": "chronicCause",
+      "is": "Other"
+     }
+    ]
+   }
+  },
+  {
+   "id": "damageSeverity",
+   "label": "Severity of chronic damage",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "End-stage / severe",
+    "Moderate",
+    "Mild",
+    "Not graded"
+   ],
+   "default": "End-stage / severe",
+   "showIf": {
+    "field": "category",
+    "is": "End-stage / chronic parenchymal damage"
+   }
+  },
+  {
+   "id": "chronicFeatures",
+   "label": "Chronic parenchymal damage",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "Global glomerulosclerosis",
+    "Tubular atrophy and interstitial fibrosis",
+    "Thyroidisation of tubules",
+    "Vascular sclerosis (arteriosclerosis and arteriolosclerosis)",
+    "Chronic interstitial inflammation",
+    "Active / acute pyelonephritis",
+    "Periglomerular fibrosis",
+    "Corticomedullary scarring",
+    "Calcium oxalate crystals",
+    "Calcification / nephrocalcinosis",
+    "Abscess / pyonephrosis",
+    "Foamy macrophages and giant cells"
+   ],
+   "default": [
+    "Global glomerulosclerosis",
+    "Tubular atrophy and interstitial fibrosis",
+    "Vascular sclerosis (arteriosclerosis and arteriolosclerosis)"
+   ],
+   "showIf": {
+    "field": "category",
+    "is": "End-stage / chronic parenchymal damage"
+   }
+  },
+  {
+   "id": "cystPattern",
+   "label": "Cyst pattern",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Autosomal dominant polycystic kidney disease (ADPKD)",
+    "Acquired cystic kidney disease (ACKD)",
+    "Simple renal cyst",
+    "Multicystic renal dysplasia",
+    "Autosomal recessive polycystic kidney disease (ARPKD)",
+    "Other benign cyst"
+   ],
+   "default": "Autosomal dominant polycystic kidney disease (ADPKD)",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Cyst deroofing": "Simple renal cyst",
+     "Cyst wall excision": "Simple renal cyst"
+    }
+   },
+   "showIf": {
+    "field": "category",
+    "is": "Cystic renal disease"
+   }
+  },
+  {
+   "id": "cystOther",
+   "label": "Specify benign cyst type",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Parapelvic cyst",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Cystic renal disease"
+     },
+     {
+      "field": "cystPattern",
+      "is": "Other benign cyst"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cystLining",
+   "label": "Cyst lining",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Flattened to cuboidal bland epithelium",
+    "Flattened epithelium with focal denudation",
+    "Cuboidal epithelium with focal papillary hyperplasia",
+    "Eosinophilic / hobnail epithelium (ACKD-type)",
+    "Fibrous wall without residual epithelium"
+   ],
+   "default": "Flattened to cuboidal bland epithelium",
+   "showIf": {
+    "field": "category",
+    "is": "Cystic renal disease"
+   }
+  },
+  {
+   "id": "cystWallFeatures",
+   "label": "Cyst wall and intervening parenchyma",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "Fibrous wall with chronic inflammation",
+    "Haemorrhage and haemosiderin-laden macrophages",
+    "Dystrophic calcification",
+    "Compressed, sclerotic intervening renal parenchyma",
+    "Global glomerulosclerosis and tubular atrophy",
+    "Calcium oxalate crystals",
+    "Primitive ducts with fibromuscular collars",
+    "Metaplastic cartilage",
+    "No cytological atypia"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "category",
+    "is": "Cystic renal disease"
+   }
+  },
+  {
+   "id": "graftPattern",
+   "label": "Primary graft pathology",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Chronic active T-cell-mediated rejection",
+    "Active T-cell-mediated rejection",
+    "Chronic active antibody-mediated rejection",
+    "Active antibody-mediated rejection",
+    "Mixed T-cell-mediated and antibody-mediated rejection",
+    "Severe chronic allograft nephropathy / IFTA",
+    "Allograft vascular thrombosis with infarction",
+    "BK polyomavirus nephropathy",
+    "Calcineurin inhibitor nephrotoxicity",
+    "Other"
+   ],
+   "default": "Chronic active T-cell-mediated rejection",
+   "showIf": {
+    "field": "category",
+    "is": "Failed renal allograft"
+   }
+  },
+  {
+   "id": "graftPatternOther",
+   "label": "Specify graft pathology",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Recurrent IgA nephropathy",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Failed renal allograft"
+     },
+     {
+      "field": "graftPattern",
+      "is": "Other"
+     }
+    ]
+   }
+  },
+  {
+   "id": "graftThrombosis",
+   "label": "Vascular thrombosis",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Absent",
+    "Renal artery thrombosis",
+    "Renal vein thrombosis",
+    "Arterial and venous thrombosis",
+    "Thrombotic microangiopathy (TMA)"
+   ],
+   "default": "Absent",
+   "showIf": {
+    "field": "category",
+    "is": "Failed renal allograft"
+   }
+  },
+  {
+   "id": "graftInfarction",
+   "label": "Infarction",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Absent",
+    "Focal cortical infarction",
+    "Extensive / global coagulative infarction"
+   ],
+   "default": "Absent",
+   "showIf": {
+    "field": "category",
+    "is": "Failed renal allograft"
+   }
+  },
+  {
+   "id": "graftFeatures",
+   "label": "Allograft histological features",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "Interstitial mononuclear inflammation and tubulitis",
+    "Intimal arteritis / endarteritis",
+    "Chronic allograft arteriopathy (concentric fibrointimal thickening)",
+    "Microvascular inflammation (glomerulitis and peritubular capillaritis)",
+    "Transplant glomerulopathy (basement membrane double contours)",
+    "Severe interstitial fibrosis and tubular atrophy (IFTA)",
+    "Global glomerulosclerosis",
+    "Arteriolar hyalinosis",
+    "Basophilic intranuclear viral inclusions"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "category",
+    "is": "Failed renal allograft"
+   }
+  },
+  {
+   "id": "c4d",
+   "label": "C4d IHC (peritubular capillaries)",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Negative (C4d0)",
+    "Minimal (C4d1)",
+    "Focal (C4d2)",
+    "Diffuse (C4d3)"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "field": "category",
+    "is": "Failed renal allograft"
+   }
+  },
+  {
+   "id": "sv40",
+   "label": "SV40 (BK polyomavirus) IHC",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Negative",
+    "Positive in tubular epithelial nuclei"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "field": "category",
+    "is": "Failed renal allograft"
+   }
+  },
+  {
+   "id": "amlSubtype",
+   "label": "Angiomyolipoma subtype",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Classic (triphasic) angiomyolipoma",
+    "Fat-poor / smooth muscle-predominant angiomyolipoma",
+    "Angiomyolipoma with epithelial cysts (AMLEC)",
+    "Epithelioid angiomyolipoma"
+   ],
+   "default": "Classic (triphasic) angiomyolipoma",
+   "showIf": {
+    "field": "category",
+    "is": "Angiomyolipoma"
+   }
+  },
+  {
+   "id": "amlSizeMm",
+   "label": "Tumour size (mm)",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. 42",
+   "default": "",
+   "showIf": {
+    "field": "category",
+    "is": "Angiomyolipoma"
+   }
+  },
+  {
+   "id": "amlMargin",
+   "label": "Excision margin",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Clear (completely excised)",
+    "Involved",
+    "Cannot be assessed / fragmented",
+    "Not applicable (nephrectomy)"
+   ],
+   "default": "Clear (completely excised)",
+   "showIf": {
+    "field": "category",
+    "is": "Angiomyolipoma"
+   }
+  },
+  {
+   "id": "amlAtypia",
+   "label": "Cytological atypia / necrosis / mitoses",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Absent",
+    "Present — see comment"
+   ],
+   "default": "Absent",
+   "showIf": {
+    "field": "category",
+    "is": "Angiomyolipoma"
+   }
+  },
+  {
+   "id": "amlIhc",
+   "label": "Immunohistochemistry",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "HMB45 positive",
+    "Melan-A positive",
+    "SMA positive",
+    "AE1/AE3 negative",
+    "PAX8 negative"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "category",
+    "is": "Angiomyolipoma"
+   }
+  },
+  {
+   "id": "descriptiveFinding",
+   "label": "Descriptive finding",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Unremarkable renal parenchyma",
+    "Mild non-specific chronic inflammation and fibrosis",
+    "Focal cortical scarring and mild vascular sclerosis",
+    "Fibrous cyst wall without epithelial lining",
+    "Haemorrhage and organising haematoma (trauma / rupture)"
+   ],
+   "default": "Unremarkable renal parenchyma",
+   "showIf": {
+    "field": "category",
+    "is": "No specific abnormality / descriptive"
+   }
+  },
+  {
+   "id": "renalArtery",
+   "label": "Renal artery / hilar vessels",
+   "group": "Vessels, urothelium and malignancy screen",
+   "type": "select",
+   "options": [
+    "Unremarkable",
+    "Not identified / not sampled",
+    "Atherosclerosis / arteriosclerosis",
+    "Fibromuscular dysplasia",
+    "Renal artery stenosis",
+    "Thrombosis",
+    "Aneurysm",
+    "Vasculitis",
+    "Chronic allograft arteriopathy"
+   ],
+   "default": "Unremarkable",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "urothelium",
+   "label": "Pelvicalyceal / ureteric urothelium",
+   "group": "Vessels, urothelium and malignancy screen",
+   "type": "select",
+   "options": [
+    "Unremarkable",
+    "Not sampled",
+    "Chronic pyelitis / reactive urothelial hyperplasia",
+    "Squamous metaplasia",
+    "Pyelitis cystica et glandularis",
+    "Ulceration and acute inflammation",
+    "Urothelial dysplasia / carcinoma in situ (CIS)",
+    "Invasive urothelial carcinoma — use Ureter / pelvis Ca template"
+   ],
+   "default": "Unremarkable",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst deroofing",
+     "Cyst wall excision"
+    ]
+   }
+  },
+  {
+   "id": "malignancy",
+   "label": "Malignancy screen",
+   "group": "Vessels, urothelium and malignancy screen",
+   "type": "select",
+   "options": [
+    "No evidence of malignancy",
+    "Papillary adenoma (<= 15 mm, benign)",
+    "Incidental renal cell carcinoma — upgrade to Kidney Ca template",
+    "Incidental urothelial carcinoma — use Ureter / pelvis Ca template",
+    "Other malignancy — see comment"
+   ],
+   "default": "No evidence of malignancy"
+  },
+  {
+   "id": "additionalNotes",
+   "label": "Additional microscopy",
+   "group": "Vessels, urothelium and malignancy screen",
+   "type": "textarea",
+   "placeholder": "Free text appended to the microscopy for this part",
+   "default": ""
+  }
+ ],
+ "snippets": [
+  {
+   "id": "kidney_incidental_rcc",
+   "label": "Incidental RCC — synoptic staging",
+   "auto": {
+    "field": "malignancy",
+    "is": "Incidental renal cell carcinoma — upgrade to Kidney Ca template"
+   },
+   "text": "An incidental renal cell carcinoma is identified ({parts}). Formal synoptic staging should be completed using the Kidney carcinoma resection template."
+  },
+  {
+   "id": "kidney_incidental_uc",
+   "label": "Urothelial carcinoma — synoptic staging",
+   "auto": {
+    "flag": "urothelialCancer"
+   },
+   "text": "Urothelial carcinoma is identified ({parts}). Formal synoptic reporting should be completed using the Ureter and renal pelvis urothelial carcinoma template."
+  },
+  {
+   "id": "kidney_epithelioid_aml",
+   "label": "Epithelioid / atypical angiomyolipoma follow-up",
+   "auto": {
+    "flag": "epithelioidOrAtypicalAml"
+   },
+   "text": "Epithelioid angiomyolipoma or angiomyolipoma with atypical features is identified ({parts}). Clinical and radiological follow-up and multidisciplinary team discussion are advised."
+  },
+  {
+   "id": "kidney_graft_banff",
+   "label": "Failed renal allograft clinical correlation",
+   "auto": {
+    "field": "category",
+    "is": "Failed renal allograft"
+   },
+   "text": "Correlation with donor-specific HLA antibody status, immunosuppression history and pre-explant clinical findings is recommended."
+  },
+  {
+   "id": "kidney_ackd_sampling",
+   "label": "ACKD — extensive sampling, no malignancy",
+   "auto": {
+    "flag": "ackdBenign"
+   },
+   "text": "Representative sampling of thickened cyst walls and solid areas shows no evidence of acquired cystic disease-associated renal cell carcinoma."
+  }
+ ],
+ "example": {
+  "caseTitle": "",
+  "options": {
+   "includeHeader": false,
+   "macro": true
+  },
+  "parts": [
+   {
+    "label": "A",
+    "values": {
+     "specimenName": "",
+     "procedure": "Simple nephrectomy",
+     "procedureOther": "",
+     "side": "Left",
+     "weight": "95",
+     "dimensions": "8.5 x 4.5 x 3.2",
+     "capsule": "Adherent; coarsely scarred cortical surface",
+     "cutSurface": "Thinned, scarred cortex with blunted calyces",
+     "cortexMm": "3",
+     "maxCystCm": "",
+     "calculi": "Absent",
+     "ureterLength": "4.0",
+     "blocks": "4",
+     "blockScheme": "Representative sections",
+     "blockKeyText": "",
+     "macroNotes": "",
+     "category": "End-stage / chronic parenchymal damage",
+     "chronicCause": "Chronic pyelonephritis / reflux nephropathy",
+     "chronicCauseOther": "",
+     "damageSeverity": "End-stage / severe",
+     "chronicFeatures": [
+      "Global glomerulosclerosis",
+      "Tubular atrophy and interstitial fibrosis",
+      "Thyroidisation of tubules",
+      "Vascular sclerosis (arteriosclerosis and arteriolosclerosis)"
+     ],
+     "cystPattern": "Autosomal dominant polycystic kidney disease (ADPKD)",
+     "cystOther": "",
+     "cystLining": "Flattened to cuboidal bland epithelium",
+     "cystWallFeatures": [],
+     "graftPattern": "Chronic active T-cell-mediated rejection",
+     "graftPatternOther": "",
+     "graftThrombosis": "Absent",
+     "graftInfarction": "Absent",
+     "graftFeatures": [],
+     "c4d": "Not performed",
+     "sv40": "Not performed",
+     "amlSubtype": "Classic (triphasic) angiomyolipoma",
+     "amlSizeMm": "",
+     "amlMargin": "Clear (completely excised)",
+     "amlAtypia": "Absent",
+     "amlIhc": [],
+     "descriptiveFinding": "Unremarkable renal parenchyma",
+     "renalArtery": "Atherosclerosis / arteriosclerosis",
+     "urothelium": "Chronic pyelitis / reactive urothelial hyperplasia",
+     "malignancy": "No evidence of malignancy",
+     "additionalNotes": ""
+    }
+   }
+  ]
+ }
+}

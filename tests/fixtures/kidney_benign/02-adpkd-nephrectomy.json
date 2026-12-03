@@ -1,0 +1,35 @@
+{
+  "description": "Right simple nephrectomy for autosomal dominant polycystic kidney disease (ADPKD)",
+  "templateId": "kidney_benign",
+  "values": {
+    "procedure": "Simple nephrectomy",
+    "side": "Right",
+    "weight": "1920",
+    "dimensions": "24.0 x 14.5 x 11.0",
+    "capsule": "Bosselated by innumerable cysts",
+    "cutSurface": "Replaced by innumerable thin-walled cysts",
+    "maxCystCm": "6.5",
+    "ureterLength": "5.0",
+    "blocks": "8",
+    "blockScheme": "Representative sections",
+    "category": "Cystic renal disease",
+    "cystPattern": "Autosomal dominant polycystic kidney disease (ADPKD)",
+    "cystLining": "Flattened to cuboidal bland epithelium",
+    "cystWallFeatures": [
+      "Compressed, sclerotic intervening renal parenchyma",
+      "Global glomerulosclerosis and tubular atrophy"
+    ],
+    "renalArtery": "Atherosclerosis / arteriosclerosis",
+    "urothelium": "Unremarkable",
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Kidney, right, simple nephrectomy\n\nReceived in formalin is a right nephrectomy specimen weighing 1920 g and measuring 24.0 x 14.5 x 11.0 cm. An attached segment of ureter measures 5.0 cm in length. The external surface is bosselated by innumerable thin-walled cysts. On sectioning, the renal parenchyma is extensively replaced by innumerable thin-walled cysts. The largest cyst measures 6.5 cm in diameter. Representative sections in 8 blocks.\n\n(1) Hilar vessels and ureteric margin. (2-8) Renal cortex, medulla and pelvicalyceal system, representative sections.\n\nSections show renal parenchyma extensively replaced by numerous cysts of variable size, in keeping with autosomal dominant polycystic kidney disease. The cysts are lined by bland flattened to cuboidal epithelium. Associated features include compressed, sclerotic intervening renal parenchyma and global glomerulosclerosis and tubular atrophy. The renal artery shows atherosclerosis and fibrointimal thickening. The pelvicalyceal and ureteric urothelium is unremarkable. There is no evidence of malignancy.\n\nKIDNEY, right, simple nephrectomy - AUTOSOMAL DOMINANT POLYCYSTIC KIDNEY DISEASE",
+  "checks": [
+    {
+      "level": "info",
+      "message": "Sample any thickened cyst wall or solid / haemorrhagic nodule to exclude incidental renal cell carcinoma.",
+      "field": "malignancy",
+      "part": "A"
+    }
+  ]
+}

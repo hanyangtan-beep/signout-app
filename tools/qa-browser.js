@@ -3326,6 +3326,41 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
   }
 });
 
+// Benign resections batch 4: Kidney — non-neoplastic nephrectomy (`kidney_benign`).
+await check('kidney benign: simple nephrectomy and cyst deroofing route, render house lines, hide nephrectomy fields on deroofing, and upgrade incidental RCC to Kidney Ca', async () => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(600);
+  const shows = async (id) => (await page.locator(`.field[data-field="${id}"]:visible`).count()) > 0;
+  let routed = await pasteAndBuild('Left kidney, simple nephrectomy');
+  assert(routed === 'kidney_benign', `simple nephrectomy routed to ${routed}`);
+  await page.fill('#f-A-dimensions', '8.5 x 4.5 x 3.2');
+  await page.waitForTimeout(300);
+  let report = await reportText();
+  assert(report.includes('KIDNEY, left, simple nephrectomy - END-STAGE KIDNEY with CHRONIC PYELONEPHRITIS'), `nephrectomy diagnosis wrong: ${report.slice(-400)}`);
+  assert(await shows('renalArtery') && await shows('urothelium'), 'renal artery and urothelium should show on simple nephrectomy');
+
+  // Incidental RCC offers Upgrade this part into kidney_carcinoma.
+  await pickField('malignancy', 'Incidental renal cell carcinoma — upgrade to Kidney Ca template');
+  await page.waitForTimeout(300);
+  const up = page.locator('button', { hasText: 'Upgrade this part' }).first();
+  assert(await up.count(), 'Upgrade this part should show for incidental RCC');
+  await up.click();
+  await page.waitForTimeout(700);
+  const upgraded = await page.locator('select[aria-label="Template for part A"]').first().inputValue();
+  assert(upgraded === 'kidney_carcinoma', `incidental RCC upgraded to ${upgraded}`);
+
+  // Cyst deroofing routes cleanly and hides nephrectomy-only fields.
+  await clearMeta(page);
+  await page.waitForTimeout(300);
+  routed = await pasteAndBuild('Renal cyst, deroofing');
+  assert(routed === 'kidney_benign', `cyst deroofing routed to ${routed}`);
+  assert(!(await shows('weight')) && !(await shows('renalArtery')) && !(await shows('urothelium')), 'nephrectomy fields should hide on cyst deroofing');
+  report = await reportText();
+  assert(report.includes('KIDNEY, cyst deroofing - SIMPLE RENAL CYST'), `cyst deroofing diagnosis wrong: ${report.slice(-300)}`);
+  return 'simple nephrectomy and cyst deroofing route to kidney_benign; cyst deroofing hides weight/vessels/urothelium; incidental RCC upgrades in place to kidney_carcinoma';
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

@@ -1,0 +1,22 @@
+{
+  "description": "Left renal cyst deroofing showing a benign simple renal cyst",
+  "templateId": "kidney_benign",
+  "values": {
+    "procedure": "Cyst deroofing",
+    "side": "Left",
+    "dimensions": "4.5 x 3.0 x 0.2",
+    "maxCystCm": "5.5",
+    "blocks": "1",
+    "blockScheme": "All embedded",
+    "category": "Cystic renal disease",
+    "cystPattern": "Simple renal cyst",
+    "cystLining": "Flattened to cuboidal bland epithelium",
+    "cystWallFeatures": [
+      "Fibrous wall with chronic inflammation",
+      "No cytological atypia"
+    ],
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Kidney, left, cyst deroofing\n\nReceived in formalin is a piece of membranous cyst wall labelled left renal cyst, measuring 4.5 x 3.0 x 0.2 cm. The cyst measures up to 5.5 cm in diameter. All embedded in 1 block.\n\n(1) Renal cyst wall, all embedded.\n\nSections show a simple renal cyst wall composed of fibrous connective tissue. The cyst is lined by bland flattened to cuboidal epithelium. Associated features include chronic inflammation within the fibrous wall. No cytological atypia is identified. There is no evidence of malignancy.\n\nKIDNEY, left, cyst deroofing - SIMPLE RENAL CYST",
+  "checks": []
+}

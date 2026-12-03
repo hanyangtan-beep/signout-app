@@ -1,6 +1,6 @@
 {
   "generated": "scripts/build-manifest.mjs",
-  "count": 139,
+  "count": 140,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -7101,6 +7101,270 @@
       "schemaPath": "schemas/hernia_sac.json"
     },
     {
+      "id": "kidney_benign",
+      "name": "Kidney — non-neoplastic nephrectomy",
+      "shortName": "Kidney · non-neoplastic nephrectomy",
+      "label": "Kidney",
+      "organ": "KIDNEY",
+      "system": "GU",
+      "kind": "benign resection",
+      "rank": 54,
+      "aliases": [
+        "simple nephrectomy",
+        "non-functioning kidney",
+        "polycystic kidney",
+        "ADPKD",
+        "acquired cystic kidney disease",
+        "renal cyst",
+        "cyst deroofing",
+        "graft nephrectomy",
+        "chronic pyelonephritis",
+        "xanthogranulomatous pyelonephritis",
+        "end-stage kidney",
+        "hydronephrosis",
+        "angiomyolipoma",
+        "AML",
+        "multicystic renal dysplasia"
+      ],
+      "match": {
+        "site": [
+          "kidney",
+          "renal",
+          "nephrectomy",
+          "simple nephrectomy",
+          "graft nephrectomy",
+          "renal cyst",
+          "kidney cyst"
+        ],
+        "procedure": [
+          "simple nephrectomy",
+          "graft nephrectomy",
+          "transplant nephrectomy",
+          "partial nephrectomy",
+          "nephrectomy",
+          "cyst deroofing",
+          "deroofing",
+          "decortication",
+          "fenestration",
+          "cyst wall excision",
+          "excision",
+          "resection"
+        ],
+        "clinical": [
+          "non-functioning",
+          "nonfunctioning",
+          "end-stage",
+          "end stage",
+          "ESRD",
+          "ESRF",
+          "chronic pyelonephritis",
+          "pyelonephritis",
+          "xanthogranulomatous",
+          "pyonephrosis",
+          "hydronephrosis",
+          "PUJ obstruction",
+          "reflux nephropathy",
+          "polycystic",
+          "ADPKD",
+          "ARPKD",
+          "acquired cystic",
+          "renal cyst",
+          "simple cyst",
+          "multicystic",
+          "dysplastic kidney",
+          "MCDK",
+          "failed graft",
+          "failed allograft",
+          "rejection",
+          "transplant failure",
+          "angiomyolipoma",
+          "AML",
+          "staghorn",
+          "calculous",
+          "nephrolithiasis",
+          "atrophic kidney",
+          "contracted kidney"
+        ],
+        "gate": "^(?![\\s\\S]*\\b(?:biops(?:y|ies)|bx|core|cores|fna|cytology|washing|washings|urine|nephro-?ureterectom\\w*|renal\\s+pelvis|urothelial|tcc|utuc|wilms|nephroblastoma|carcinoma|rcc|cancer|malignan\\w*|tumou?r|mass(?:es)?|neoplasm|sarcoma|lymphoma|metasta\\w*|oncocytoma|cystic\\s+nephroma|donor|frozen|fs|bladder|vesical|prostate|ovar\\w*|liver|hepatic|pancrea\\w*)\\b)[\\s\\S]*(?:\\bsimple\\s+nephrectom\\w*|\\bgraft\\s+nephrectom\\w*|\\btransplant\\s+nephrectom\\w*|\\bfailed\\s+(?:renal\\s+)?(?:allo)?graft\\b|\\ballograft\\b|\\brejection\\b|\\b(?:renal|kidney)\\s+cyst\\b|\\bcyst\\s+(?:deroofing|decortication|fenestration|wall|excision)\\b|\\b(?:deroofing|decortication|fenestration)\\b|\\bnon[-\\s]?functioning\\b|\\bend[-\\s]?stage\\b|\\besrd\\b|\\besrf\\b|\\bpyelonephritis\\b|\\bxanthogranulomatous\\b|\\bpyonephrosis\\b|\\bhydronephros\\w*|\\bpuj\\s+obstruction\\b|\\breflux\\s+nephropathy\\b|\\batrophic\\s+kidney\\b|\\bcontracted\\s+kidney\\b|\\bstaghorn\\b|\\bcalculous\\b|\\bnephrolithiasis\\b|\\bpolycystic\\b|\\badpkd\\b|\\barpkd\\b|\\bacquired\\s+cystic\\b|\\bmulticystic\\b|\\bmcdk\\b|\\brenal\\s+dysplasia\\b|\\bdysplastic\\s+kidney\\b|\\bangiomyolipoma\\b|\\baml\\b|\\bnon[-\\s]?neoplastic\\b|\\bbenign\\b)",
+        "exclude": [
+          "biopsy",
+          "biopsies",
+          "bx",
+          "core",
+          "cores",
+          "fna",
+          "cytology",
+          "washing",
+          "washings",
+          "nephroureterectomy",
+          "renal pelvis",
+          "urothelial",
+          "wilms",
+          "nephroblastoma",
+          "carcinoma",
+          "RCC",
+          "cancer",
+          "tumour",
+          "tumor",
+          "mass",
+          "malignancy",
+          "malignant",
+          "neoplasm",
+          "cystic nephroma",
+          "oncocytoma",
+          "donor",
+          "lymph node",
+          "LN",
+          "frozen",
+          "FS",
+          "bladder",
+          "ovary",
+          "ovarian",
+          "liver",
+          "hepatic"
+        ],
+        "bias": 5,
+        "sideFromText": true,
+        "fill": [
+          {
+            "field": "procedure",
+            "from": "map",
+            "map": [
+              [
+                "deroof|decorticat|fenestrat",
+                "Cyst deroofing"
+              ],
+              [
+                "cyst\\s+wall|renal\\s+cyst|kidney\\s+cyst",
+                "Cyst wall excision"
+              ],
+              [
+                "graft\\s+nephrect|transplant\\s+nephrect|allograft|failed\\s+graft",
+                "Graft nephrectomy"
+              ],
+              [
+                "partial\\s+nephrect|nephron[-\\s]?sparing",
+                "Partial nephrectomy"
+              ],
+              [
+                "simple\\s+nephrect|nephrect",
+                "Simple nephrectomy"
+              ]
+            ]
+          },
+          {
+            "field": "category",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "allograft|graft\\s+nephrect|transplant\\s+nephrect|failed\\s+graft|rejection",
+                "Failed renal allograft"
+              ],
+              [
+                "angiomyolipoma|\\baml\\b",
+                "Angiomyolipoma"
+              ],
+              [
+                "polycystic|\\badpkd\\b|\\barpkd\\b|acquired\\s+cystic|multicystic|\\bmcdk\\b|renal\\s+dysplasia|dysplastic\\s+kidney|renal\\s+cyst|kidney\\s+cyst|simple\\s+cyst|deroof|decorticat|fenestrat",
+                "Cystic renal disease"
+              ],
+              [
+                "pyelonephritis|xanthogranulomatous|hydronephros|obstruct|reflux|non[-\\s]?functioning|end[-\\s]?stage|\\besrd\\b|\\besrf\\b|pyonephrosis|staghorn|calculous|nephrolithiasis|atrophic|contracted|infarct",
+                "End-stage / chronic parenchymal damage"
+              ]
+            ]
+          },
+          {
+            "field": "cystPattern",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "\\badpkd\\b|adult\\s+polycystic|autosomal\\s+dominant|polycystic",
+                "Autosomal dominant polycystic kidney disease (ADPKD)"
+              ],
+              [
+                "\\barpkd\\b|autosomal\\s+recessive",
+                "Autosomal recessive polycystic kidney disease (ARPKD)"
+              ],
+              [
+                "acquired\\s+cystic|\\backd\\b",
+                "Acquired cystic kidney disease (ACKD)"
+              ],
+              [
+                "multicystic|\\bmcdk\\b|renal\\s+dysplasia|dysplastic\\s+kidney",
+                "Multicystic renal dysplasia"
+              ],
+              [
+                "simple\\s+(?:renal\\s+)?cyst|renal\\s+cyst|kidney\\s+cyst|deroof|decorticat|fenestrat",
+                "Simple renal cyst"
+              ]
+            ]
+          },
+          {
+            "field": "chronicCause",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "xanthogranulomatous|\\bxgp\\b",
+                "Xanthogranulomatous pyelonephritis"
+              ],
+              [
+                "pyelonephritis|reflux",
+                "Chronic pyelonephritis / reflux nephropathy"
+              ],
+              [
+                "hydronephros|obstruct|\\bpuj\\b",
+                "Obstructive nephropathy / hydronephrosis"
+              ],
+              [
+                "hypertens|arterionephroscler|nephroscler",
+                "Hypertensive nephrosclerosis / arterionephrosclerosis"
+              ],
+              [
+                "diabet",
+                "Diabetic nephropathy"
+              ],
+              [
+                "glomerulonephrit",
+                "Chronic glomerulonephritis, NOS"
+              ],
+              [
+                "ischa?em|infarct",
+                "Ischaemic nephropathy / renal infarction"
+              ]
+            ]
+          },
+          {
+            "field": "blockScheme",
+            "from": "map",
+            "map": [
+              [
+                "deroof|decorticat|fenestrat|cyst\\s+wall|renal\\s+cyst|kidney\\s+cyst",
+                "All embedded"
+              ]
+            ]
+          },
+          {
+            "field": "blocks",
+            "from": "map",
+            "map": [
+              [
+                "deroof|decorticat|fenestrat|cyst\\s+wall|renal\\s+cyst|kidney\\s+cyst",
+                "1"
+              ]
+            ]
+          }
+        ]
+      },
+      "version": "2026.12",
+      "generator": "kidney_benign",
+      "generatorPath": "generators/kidney_benign.js",
+      "schemaPath": "schemas/kidney_benign.json"
+    },
+    {
       "id": "nail_digit",
       "name": "Nail and digit",
       "shortName": "Nail · digit",
@@ -12504,6 +12768,8 @@
       "system": "GU",
       "kind": "benign resection",
       "aliases": [
+        "KEX",
+        "BKV",
         "kidney explant",
         "renal allograft nephrectomy",
         "transplant nephrectomy",

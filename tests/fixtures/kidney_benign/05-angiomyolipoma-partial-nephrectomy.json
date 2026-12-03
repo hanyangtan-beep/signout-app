@@ -1,0 +1,31 @@
+{
+  "description": "Left partial nephrectomy for classic triphasic angiomyolipoma with IHC confirmation",
+  "templateId": "kidney_benign",
+  "values": {
+    "procedure": "Partial nephrectomy",
+    "side": "Left",
+    "weight": "68",
+    "dimensions": "5.5 x 4.5 x 4.0",
+    "capsule": "Distorted by a circumscribed mass",
+    "cutSurface": "Well-circumscribed yellow-tan solid mass",
+    "blocks": "5",
+    "blockScheme": "Representative sections",
+    "category": "Angiomyolipoma",
+    "amlSubtype": "Classic (triphasic) angiomyolipoma",
+    "amlSizeMm": "42",
+    "amlMargin": "Clear (completely excised)",
+    "amlAtypia": "Absent",
+    "amlIhc": [
+      "HMB45 positive",
+      "Melan-A positive",
+      "SMA positive",
+      "AE1/AE3 negative",
+      "PAX8 negative"
+    ],
+    "renalArtery": "Not identified / not sampled",
+    "urothelium": "Not sampled",
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Kidney, left, partial nephrectomy\n\nReceived in formalin is a left partial nephrectomy specimen weighing 68 g and measuring 5.5 x 4.5 x 4.0 cm. The external contour is distorted by a circumscribed mass. On sectioning, a well-circumscribed yellow-tan solid mass is identified. Representative sections in 5 blocks.\n\n(1-4) Renal mass with interface and margin. (5) Background renal parenchyma.\n\nSections show a well-circumscribed triphasic mesenchymal neoplasm composed of mature adipose tissue, thick-walled dysplastic blood vessels and bundles of bland spindle-shaped smooth muscle cells, in keeping with angiomyolipoma. The tumour measures 42 mm in greatest dimension. There is no significant cytological atypia, coagulative tumour necrosis or increased mitotic activity. The excision margin is clear. On immunohistochemistry, the tumour cells are positive for HMB45, Melan-A and SMA and negative for AE1/AE3 and PAX8. There is no evidence of malignancy.\n\nKIDNEY, left, partial nephrectomy - ANGIOMYOLIPOMA; excision margin clear",
+  "checks": []
+}

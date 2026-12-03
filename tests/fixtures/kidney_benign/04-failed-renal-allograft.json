@@ -1,0 +1,29 @@
+{
+  "description": "Right failed renal allograft nephrectomy with chronic active TCMR, arterial thrombosis and focal infarction",
+  "templateId": "kidney_benign",
+  "values": {
+    "procedure": "Graft nephrectomy",
+    "side": "Right",
+    "weight": "185",
+    "dimensions": "11.5 x 6.5 x 4.5",
+    "capsule": "Adherent; finely granular cortical surface",
+    "cutSurface": "Swollen, haemorrhagic and infarcted parenchyma",
+    "blocks": "6",
+    "blockScheme": "Representative sections",
+    "category": "Failed renal allograft",
+    "graftPattern": "Chronic active T-cell-mediated rejection",
+    "graftThrombosis": "Renal artery thrombosis",
+    "graftInfarction": "Focal cortical infarction",
+    "graftFeatures": [
+      "Global glomerulosclerosis",
+      "Severe interstitial fibrosis and tubular atrophy (IFTA)"
+    ],
+    "c4d": "Negative (C4d0)",
+    "sv40": "Negative",
+    "renalArtery": "Chronic allograft arteriopathy",
+    "urothelium": "Unremarkable",
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Kidney, right, graft nephrectomy\n\nReceived in formalin is a right failed renal allograft nephrectomy specimen weighing 185 g and measuring 11.5 x 6.5 x 4.5 cm. The capsule is adherent, revealing a finely granular cortical surface. On sectioning, the parenchyma is swollen, mottled, haemorrhagic and infarcted. Representative sections in 6 blocks.\n\n(1) Hilar vessels and ureteric margin. (2-6) Renal cortex, medulla and pelvicalyceal system, representative sections.\n\nSections of the failed renal allograft show chronic active T-cell-mediated rejection with interstitial mononuclear inflammation, lymphocytic tubulitis and chronic allograft arteriopathy. Vascular thrombosis is present (renal artery thrombosis). Focal cortical infarction is present. Additional allograft features include global glomerulosclerosis and severe interstitial fibrosis and tubular atrophy (IFTA). Immunohistochemistry for C4d in peritubular capillaries is negative (C4d0). Immunohistochemistry for SV40 is negative. The renal artery shows concentric fibrointimal thickening consistent with chronic allograft arteriopathy. The pelvicalyceal and ureteric urothelium is unremarkable. There is no evidence of malignancy.\n\nKIDNEY, right, graft nephrectomy - FAILED RENAL ALLOGRAFT with CHRONIC ACTIVE T-CELL-MEDIATED REJECTION; RENAL ARTERY THROMBOSIS; FOCAL CORTICAL INFARCTION\n\nCorrelation with donor-specific HLA antibody status, immunosuppression history and pre-explant clinical findings is recommended.",
+  "checks": []
+}
