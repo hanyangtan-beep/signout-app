@@ -49,6 +49,7 @@ export function buildDocText(caseState, out) {
   const blockKey = merged('blockKey', '\n');
   const sections = [
     ['CLINICAL HISTORY', meta.clinical],
+    ...(meta.imaging && meta.imaging.trim() !== '' ? [['CLINICAL & IMAGING NOTES', meta.imaging]] : []),
     ['SPECIMEN', out.specimens],
     ['MACROSCOPIC DESCRIPTION', macro],
     ['BLOCK KEY', blockKey],

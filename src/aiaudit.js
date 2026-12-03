@@ -14,8 +14,14 @@ const MAX_FINDINGS = 8;
 const BY_TAG = Object.fromEntries(SECTIONS.map((s) => [s.tag, s]));
 const SEVERITY_ORDER = { critical: 0, warn: 1, info: 2 };
 
-/** True when the case includes a cancer resection, biomarker, CNS, lymphoma, or melanoma template. */
-export function isAuditEligible(schemas = []) {
+/** True when the user has pasted imaging or extra clinical notes for CPC correlation. */
+export function hasCpcContext(caseState = null) {
+  return String(caseState?.meta?.imaging || '').trim().length > 0;
+}
+
+/** True when the case is a cancer/biomarker/complex template OR carries imaging/clinical CPC notes. */
+export function isAuditEligible(schemas = [], caseState = null) {
+  if (hasCpcContext(caseState)) return true;
   return (schemas || []).some((s) => {
     const kind = String(s?.kind || '').toLowerCase();
     const id = String(s?.id || '').toLowerCase();
@@ -36,9 +42,10 @@ export const AUDIT_RESPONSE_SCHEMA = {
         type: 'OBJECT',
         properties: {
           severity: { type: 'STRING', enum: ['critical', 'warn', 'info'] },
-          category: { type: 'STRING', enum: ['staging', 'grading', 'margins', 'laterality', 'cross-part', 'biomarkers', 'history', 'omission'] },
+          category: { type: 'STRING', enum: ['staging', 'grading', 'margins', 'laterality', 'cross-part', 'biomarkers', 'history', 'cpc', 'omission'] },
           title: { type: 'STRING' },
           detail: { type: 'STRING' },
+          suggestedComment: { type: 'STRING' },
           fieldPatch: {
             type: 'OBJECT',
             properties: {
@@ -67,21 +74,26 @@ export const AUDIT_RESPONSE_SCHEMA = {
 };
 
 export const AUDIT_SYSTEM_PROMPT = [
-  'You are a consultant surgical pathologist performing a pre-sign-out staging, multi-part reconciliation, and clinical QA audit on a cancer resection, biomarker, or complex pathology report (British English).',
+  'You are a consultant surgical pathologist performing a pre-sign-out staging, multi-part reconciliation, and clinical–pathological correlation (CPC) QA audit on a surgical pathology report (British English).',
   '',
   'Check ONLY high-value clinical and diagnostic accuracy:',
-  '1. Staging & grading arithmetic: AJCC 8th/9th pT/pN/ypT/ypN vs stated tumour size, depth of invasion, anatomical extent, and positive/total lymph node counts; Nottingham, Gleason/ISUP, WHO CNS5, FIGO, and FNCLCC score/grade consistency.',
+  '1. Staging & grading arithmetic (cancer/synoptic cases): AJCC 8th/9th pT/pN/ypT/ypN vs stated tumour size, depth of invasion, anatomical extent, and positive/total lymph node counts; Nottingham, Gleason/ISUP, WHO CNS5, FIGO, and FNCLCC score/grade consistency.',
   '2. Cross-part & complex debulking reconciliation: reconcile free-text generic or secondary-organ parts (e.g. extrinsic serosal colon or appendiceal involvement in a peritoneal/gynae debulking, or multi-primary cases matched by laterality/site) into the primary synoptic using bracketed part letters like (B) or (D) — never "Part B". Do NOT duplicate items already marked [synced] in [MULTI-PART RECONCILIATION (DETERMINISTIC)].',
   '3. Raw LIS paste vs form/report contradictions: laterality, tumour size, margin distance, or specimen type in [SPECIMEN PASTE] or [MACRO PASTE] disagreeing with [FORM STATE] or [REPORT].',
   '4. Margin, LVI, PNI, and extranodal extension concordance across [MACRO], [MICRO], and [DX].',
-  '5. Clinical history alignment: [HISTORY] mentions neoadjuvant therapy (NACT/CRT) without ypT/ypN or treatment response, or asks a specific question left unaddressed.',
+  '5. Clinical history & radiological correlation (category "cpc" or "history"): whenever [HISTORY] or [IMAGING / CLINICAL CONTEXT] is provided, check for:',
+  '   a. Radiology–pathology discordance (e.g. BI-RADS 4/5, LI-RADS 4/5, suspicious mass/nodule/stricture, or elevated tumour markers vs benign/non-representative biopsy — flag as critical or warn and advise correlation/repeat sampling).',
+  '   b. Imaging vs pathology laterality, anatomical site, or lesion size contradiction.',
+  '   c. Prior therapy / history triggers (neoadjuvant chemo/radiotherapy without ypT/ypN or treatment effect, known primary malignancy elsewhere raising metastasis vs primary, immunosuppression/transplant stains, hereditary syndromes like Lynch/BRCA).',
+  '   d. Specific clinical questions (e.g. "rule out vasculitis / amyloid / IgG4 / H. pylori") left unaddressed in the draft.',
   '6. Mandatory biomarker/synoptic completeness: e.g. invasive breast carcinoma lacking ER/PR/HER2 mention/pending note, colorectal carcinoma lacking MMR/MSI, or involved/close margin missing distance.',
   '7. Revision & manual-edit coherence: when a [REPORT] section is tagged (manually edited), check for stale contradictions between [FORM STATE] and the edited prose (e.g. edited [DX] reflects newer IHC/diagnosis while [FORM STATE] or [MICRO] still holds an older value). Emit fieldPatch to bring the form up to date, or textPatch when an edited report line is stale.',
   '',
   'Working backwards into the form:',
   '- When a discrepancy has a clear fix in [FORM STATE], include "fieldPatch" with the exact 0-based "partIndex", exact "fieldId", and exact allowed option string in "value" (or array of allowed options in "values" for multiselect, plain number string for number, "true"/"false" for checkbox).',
   '- When a fix belongs in a free-text report section (e.g. a hand-edited block or [COMMENT]) rather than a single picklist field, include "textPatch" with exact "section", verbatim one-line "find", and "replace".',
-  '- Omit both patches when human judgement is required (e.g. two sections disagree and neither is clearly authoritative).',
+  '- When a CPC or clinical/radiological discordance warrants a brief correlation note in [COMMENT], include "suggestedComment" (1–2 concise British-English sentences suitable for a hospital pathology report).',
+  '- Omit patches when human judgement is required (e.g. two sections disagree and neither is clearly authoritative).',
   '',
   'Strict anti-noise rules:',
   '- NEVER comment on grammar, punctuation, telegraphic phrasing, or wording style.',
@@ -117,11 +129,13 @@ export function buildAuditPrompt({ caseState, parts = [], schemaFor, sections = 
   ];
 
   const clinical = String(caseState?.meta?.clinical || '').trim();
+  const imaging = String(caseState?.meta?.imaging || '').trim();
   const specimenPaste = String(caseState?.meta?.specimen || '').trim();
   const macroPaste = String(caseState?.meta?.macro || '').trim();
   const reconSummary = formatReconciliationForAudit(reconciliation);
   const dismissedClean = (Array.isArray(dismissedNotes) ? dismissedNotes : []).map((s) => String(s || '').trim()).filter(Boolean).slice(-20);
   if (clinical) lines.push('[HISTORY]', clinical, '');
+  if (imaging) lines.push('[IMAGING / CLINICAL CONTEXT]', imaging, '');
   if (specimenPaste) lines.push('[SPECIMEN PASTE]', specimenPaste, '');
   if (macroPaste) lines.push('[MACRO PASTE]', macroPaste, '');
   if (reconSummary) lines.push('[MULTI-PART RECONCILIATION (DETERMINISTIC)]', reconSummary, '');
@@ -263,10 +277,12 @@ export function vetAuditFindings(parsed, parts, schemaFor, sections) {
     const category = String(f?.category || 'staging').toLowerCase();
     const fieldPatch = vetFieldPatch(f.fieldPatch, parts, schemaFor);
     const textPatch = fieldPatch ? null : vetTextPatch(f.textPatch, sections);
+    const rawComment = String(f?.suggestedComment || '').trim().slice(0, 600);
+    const suggestedComment = rawComment ? britishise(rawComment) : '';
     const key = fingerprint(`${severity}|${category}|${title}|${fieldPatch?.fieldId || textPatch?.find || ''}`);
     if (seen.has(key)) continue;
     seen.add(key);
-    findings.push({ key, severity, category, title, detail, fieldPatch, textPatch });
+    findings.push({ key, severity, category, title, detail, fieldPatch, textPatch, ...(suggestedComment ? { suggestedComment } : {}) });
   }
   findings.sort((a, b) => (SEVERITY_ORDER[a.severity] ?? 1) - (SEVERITY_ORDER[b.severity] ?? 1));
   const capped = findings.slice(0, MAX_FINDINGS);

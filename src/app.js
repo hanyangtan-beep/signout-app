@@ -32,7 +32,7 @@ import { writeBack, carryPatches, carryText, blockText, showValue, patchFor } fr
 import { loadSettings as loadProofSettings, saveSettings as saveProofSettings, status as hanSlideStatus, proofread as hanSlideProofread, describeStatus, normaliseCode } from './hanslide.js';
 import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, vertexExtract, vertexAudit, vertexDraft, vertexIhc, describeVertexStatus, VERTEX_PROOFREAD_SYSTEM_PROMPT } from './vertexai.js';
 import { DRAFT_RESPONSE_SCHEMA, buildDraftPrompt, parseDraftReply, vetDraftReply, applyDraftToPart, FORM_FILL_RESPONSE_SCHEMA, buildFormFillPrompt, parseFormFillReply, vetFormFillReply, applyFormFillToPart } from './aidraft.js';
-import { isAuditEligible, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
+import { isAuditEligible, hasCpcContext, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
 import { spliceEditedBlocks } from './reconcile.js';
 import { computeReadiness, makeReadinessRecord, BAND_META } from './readiness.js';
 import { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply, appendIhcComment } from './aiihc.js';
@@ -111,9 +111,9 @@ const state = {
   hiddenCols: { case: false, histo: false, report: false }
 };
 
-const META_FIELDS = ['accession', 'status', 'specimen', 'clinical', 'macro', 'blockKey'];
+const META_FIELDS = ['accession', 'status', 'specimen', 'clinical', 'imaging', 'macro', 'blockKey'];
 function ensureMeta(caseState) {
-  caseState.meta = { accession: '', status: 'draft', specimen: '', clinical: '', macro: '', blockKey: '', useLisMacro: false, useLisBlockKey: false, ...(caseState.meta || {}) };
+  caseState.meta = { accession: '', status: 'draft', specimen: '', clinical: '', imaging: '', macro: '', blockKey: '', useLisMacro: false, useLisBlockKey: false, ...(caseState.meta || {}) };
   caseState.drive = caseState.drive || null;
   return caseState;
 }
@@ -2672,7 +2672,7 @@ function proofTarget() {
 
 /** True when Proofreading and Staging audit run together in one unified panel (Build 2b). */
 function isUnifiedReview() {
-  return loadProofSettings().on && proofTarget().useVertex && isAuditEligible(schemasInUse());
+  return loadProofSettings().on && proofTarget().useVertex && isAuditEligible(schemasInUse(), state.caseState);
 }
 
 /** Deterministic multi-part reconciliation box under Checks (always active, independent of AI toggle). */
@@ -3102,7 +3102,7 @@ async function runProofread({ auto = false, withAudit = false } = {}) {
   const cs = state.caseState;
   if (!settings.on || !cs || !state.lastOut) return;
   const target = proofTarget();
-  const runAuditToo = withAudit && !auto && target.useVertex && isAuditEligible(schemasInUse());
+  const runAuditToo = withAudit && !auto && target.useVertex && isAuditEligible(schemasInUse(), cs);
   if (state.proof.busy || (runAuditToo && state.audit.busy)) {
     if (!auto) toast(state.proof.caseState === cs ? 'Proofreading & audit already running' : 'Proofreading is still running on the previous case; try again in a minute');
     return;
@@ -3234,7 +3234,7 @@ async function testHanSlide() {
 
 // ---------- Cancer synoptic staging & clinical QA audit (src/aiaudit.js) ----------
 const AUDIT_SEV = { critical: 'Critical', warn: 'Review', info: 'Note' };
-const AUDIT_CAT = { staging: 'Staging', grading: 'Grading', margins: 'Margins', laterality: 'Laterality', 'cross-part': 'Cross-part', biomarkers: 'Biomarkers', history: 'History', omission: 'Omission' };
+const AUDIT_CAT = { staging: 'Staging', grading: 'Grading', margins: 'Margins', laterality: 'Laterality', 'cross-part': 'Cross-part', biomarkers: 'Biomarkers', history: 'History', cpc: 'CPC / Radiology', omission: 'Omission' };
 
 function renderReadinessBox(r) {
   if (!r) return null;
@@ -3282,7 +3282,8 @@ function renderReadinessBox(r) {
 
 function renderAuditBox(out) {
   if (!aiEnabled() || isUnifiedReview()) return null;
-  const eligible = isAuditEligible(schemasInUse());
+  const eligible = isAuditEligible(schemasInUse(), state.caseState);
+  const cpc = hasCpcContext(state.caseState);
   const mine = state.audit.caseState === state.caseState;
   const busy = state.audit.busy && mine;
   const error = mine ? state.audit.error : '';
@@ -3298,10 +3299,10 @@ function renderAuditBox(out) {
   const summary = busy ? 'Gemini 4 Neon is auditing\u2026' : error ? 'did not run' : result ? (counts || 'no issues found') : 'ready to audit';
   const cls = `checks proof ${error || nCrit ? 'has-error' : nWarn ? 'has-warn' : 'info-only'}`;
   const box = el('details', { class: cls },
-    el('summary', {}, el('div', { class: 'checks-head' }, el('h3', { text: 'Staging audit' }), el('span', { class: 'muted', text: summary }))));
-  const line = busy ? `Auditing staging, margins, and cross-part concordance via Vertex AI at ${clock(state.audit.startedAt)}. You can keep working.`
+    el('summary', {}, el('div', { class: 'checks-head' }, el('h3', { text: cpc ? 'Staging & CPC audit' : 'Staging audit' }), el('span', { class: 'muted', text: summary }))));
+  const line = busy ? `Auditing staging, margins, cross-part concordance, and clinical/radiological correlation via Vertex AI at ${clock(state.audit.startedAt)}. You can keep working.`
     : result ? `${result.summary} (${result.model || 'gemini-4-neon'}, ${result.seconds || 0}s)`
-      : 'Checks staging/grading arithmetic, cross-part totals, margins, biomarkers, and clinical history — and can write fixes back into the form.';
+      : 'Checks staging/grading arithmetic, cross-part totals, margins, biomarkers, and clinical/radiological correlation — and can write fixes or a CPC comment back into the report.';
   box.append(el('p', { class: 'proof-line', text: line }));
   if (error) box.append(el('p', { class: 'proof-error', role: 'alert', text: error }));
   if (note) {
@@ -3338,9 +3339,15 @@ function auditRow(f, out) {
     const tp = f.textPatch;
     body.append(' ', el('span', { class: 'muted', text: `[${tp.sectionLabel}: ` }), el('del', { text: tp.find }), ' \u2192 ', el('ins', { text: tp.replace }), el('span', { class: 'muted', text: ']' }));
   }
+  if (f.suggestedComment) {
+    body.append(' ', el('span', { class: 'muted', text: `[Comment: "${f.suggestedComment}"]` }));
+  }
   const actions = el('span', { class: 'proof-actions' });
   if (f.fieldPatch || (f.textPatch && applyEdit(printedText(out, f.textPatch.section), f.textPatch) !== null)) {
     actions.append(el('button', { type: 'button', class: 'btn small', text: 'Apply to form', title: 'Write this change back into the form and regenerate the report', onclick: () => applyAuditFix(f) }));
+  }
+  if (f.suggestedComment) {
+    actions.append(el('button', { type: 'button', class: 'btn small', text: 'Insert CPC comment', title: 'Append this correlation sentence to the Comment block', onclick: () => insertAuditComment(f) }));
   }
   if (f.fieldPatch) {
     actions.append(el('button', { type: 'button', class: 'btn ghost small', text: 'Jump', title: `Focus ${f.fieldPatch.fieldLabel} on Part ${f.fieldPatch.partLabel}`, onclick: () => {
@@ -3376,6 +3383,10 @@ async function runStagingAudit({ quiet = false, token: sharedToken = '' } = {}) 
   if (state.audit.busy) {
     if (!quiet) toast('Staging audit is already running');
     return { ok: false, count: 0 };
+  }
+  const phi = phiWarnings({ 'Clinical history': cs.meta?.clinical, 'Imaging & clinical notes': cs.meta?.imaging });
+  if (phi.length && !window.confirm(`Possible patient identifiers in clinical/imaging context:\n\n${phi.join('\n')}\n\nSend to Vertex AI audit anyway?`)) {
+    return { ok: false, count: 0, error: 'phi' };
   }
   const sections = reportSections(state.lastOut);
   const priorNotes = state.audit.caseState === cs ? [...(state.audit.dismissedNotes || [])] : [...(cs.audit?.dismissedNotes || [])];
@@ -3482,6 +3493,23 @@ function applyAuditFix(f) {
     render();
     toast(`Applied fix to ${tp.sectionLabel}`);
   }
+}
+
+function insertAuditComment(f) {
+  const cs = state.caseState;
+  if (!cs || !f?.suggestedComment) return;
+  const snapCase = JSON.parse(JSON.stringify({ parts: cs.parts, meta: cs.meta, options: cs.options, snippets: cs.snippets, comment: cs.comment, patches: cs.patches, edits: cs.edits }));
+  const { changed } = appendIhcComment(cs, f.suggestedComment);
+  if (!changed) return toast('That correlation note is already in Comment');
+  state.audit.undo = { caseState: cs, kind: 'case', snapCase };
+  state.audit.dismissed.add(f.key);
+  if (cs.audit) cs.audit.dismissed = [...state.audit.dismissed];
+  state.audit.note = 'Inserted CPC correlation note into Comment (Undo last fix reverts it).';
+  recordAiEvent({ workflow: 'audit', action: 'applied', templateId: activeTemplateId(), tag: f.category || 'cpc' });
+  markDirty();
+  cacheCase(cs);
+  render();
+  toast('Inserted CPC comment');
 }
 
 function undoAuditFix() {
@@ -4006,6 +4034,7 @@ function initLis() {
       state.caseState.meta[key] = text;
       state.caseState.meta[toggle] = true;
       nodes.meta[key].value = text;
+      autoSizeMetaTextareas();
       renderReport(); cacheCase(state.caseState);
       nodes.meta[key].focus();
       toast(`Generated ${label} copied — edit it freely; it no longer follows the fields`);
@@ -4015,6 +4044,7 @@ function initLis() {
       state.caseState.meta[key] = '';
       state.caseState.meta[toggle] = false;
       nodes.meta[key].value = '';
+      autoSizeMetaTextareas();
       if (key === 'macro') { applyMacro(); render(); } else renderReport();
       cacheCase(state.caseState);
     });
@@ -4066,6 +4096,7 @@ function applyCapture(fields) {
     if (nodes.meta[key]) nodes.meta[key].value = val;
   }
   if (typeof fields.macro === 'string' && fields.macro.trim()) cs.meta.useLisMacro = true;
+  autoSizeMetaTextareas();
   // A captured macro refills the macro fields the same way a typed one does; a captured specimen
   // re-runs the intake strip. Everything else only changes the report.
   if (fields.macro !== undefined) { applyMacro(); render(); }
@@ -4369,12 +4400,28 @@ function initIntake() {
 }
 
 // ---------- case meta + Drive ----------
+function autoSizeTextarea(node, maxVh = 0.55) {
+  if (!node || node.offsetParent === null) return;
+  node.style.height = 'auto';
+  const maxPx = Math.max(140, Math.round(window.innerHeight * maxVh));
+  const h = Math.min(node.scrollHeight + 4, maxPx);
+  node.style.height = `${h}px`;
+  node.style.overflowY = node.scrollHeight + 4 > maxPx ? 'auto' : 'hidden';
+}
+
+function autoSizeMetaTextareas() {
+  autoSizeTextarea(nodes.meta.imaging, 0.35);
+  autoSizeTextarea(nodes.meta.macro, 0.55);
+  autoSizeTextarea(nodes.meta.blockKey, 0.32);
+}
+
 function renderMeta() {
   const meta = state.caseState.meta;
   for (const k of META_FIELDS) {
     const node = nodes.meta[k];
     if (node && node.value !== (meta[k] || '')) node.value = meta[k] || '';
   }
+  autoSizeMetaTextareas();
 }
 
 function relTime(iso) {
@@ -4538,7 +4585,7 @@ async function doSave({ action = 'save', quiet = false } = {}) {
 /** Possible patient identifiers in what a save sends to Drive. */
 function saveWarnings() {
   const meta = state.caseState.meta;
-  return phiWarnings({ Specimen: meta.specimen, 'Clinical history': meta.clinical, Macroscopic: meta.macro, 'Block key': meta.blockKey, Report: state.lastOut?.report });
+  return phiWarnings({ Specimen: meta.specimen, 'Clinical history': meta.clinical, 'Imaging & clinical notes': meta.imaging, Macroscopic: meta.macro, 'Block key': meta.blockKey, Report: state.lastOut?.report });
 }
 
 // ---------- natural breaks (docs/specs/speed.md, Phase 79) ----------
@@ -5071,11 +5118,25 @@ function initDrive() {
       }
       cacheCase(state.caseState);
       if (k === 'accession' || k === 'status') renderSaveStatus();
+      if (k === 'imaging' || k === 'macro' || k === 'blockKey') autoSizeMetaTextareas();
       if (k === 'macro') { applyMacro(); render(); }
-      else if (k === 'blockKey') renderReport();
+      else if (k === 'blockKey' || k === 'imaging') renderReport();
       if (k === 'specimen' || k === 'clinical') renderIntake();
     });
   }
+  $('#meta-details')?.addEventListener('toggle', () => { if ($('#meta-details')?.open) autoSizeMetaTextareas(); });
+  const dlgMacro = $('#dlg-macro-expand');
+  const txtMacro = $('#macro-expand-text');
+  $('#btn-macro-expand')?.addEventListener('click', () => {
+    if (!dlgMacro || !txtMacro) return;
+    txtMacro.value = state.caseState?.meta?.macro || '';
+    dlgMacro.showModal();
+    txtMacro.focus();
+  });
+  txtMacro?.addEventListener('input', () => {
+    nodes.meta.macro.value = txtMacro.value;
+    nodes.meta.macro.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   initLis();
   initIntake();
   nodes.meta.status.addEventListener('change', proofreadIfChanged); // after 'input' has stored it

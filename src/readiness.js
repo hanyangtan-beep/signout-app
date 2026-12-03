@@ -65,6 +65,7 @@ function auditBucketFor(category) {
     case 'staging':
     case 'grading': return 'staging';
     case 'biomarkers': return 'ancillary';
+    case 'cpc':
     case 'history':
     default: return 'dxBody';
   }
@@ -79,7 +80,8 @@ function auditDeduction(severity, category) {
     case 'grading': return 12;
     case 'laterality':
     case 'margins':
-    case 'cross-part': return 10;
+    case 'cross-part':
+    case 'cpc': return 10;
     case 'omission':
     case 'history': return 8;
     case 'biomarkers': return 5;
@@ -215,7 +217,7 @@ export function computeReadiness({
   else if (hasStyleIssue) score = Math.min(score, 89);
 
   // 7. Verification & staleness
-  const auditEligible = isAuditEligible(schemas);
+  const auditEligible = isAuditEligible(schemas, caseState);
   const hasAudit = !!activeAudit;
   const auditStale = hasAudit && caseState?.audit?.sections ? auditChangedSections(caseState.audit, sections).length > 0 : false;
   const hasProof = !!caseState?.proofread?.at;

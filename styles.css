@@ -501,7 +501,13 @@ textarea.input { min-height: 64px; resize: vertical; }
 .meta-details summary::before { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 120ms ease; }
 .meta-details[open] summary::before { transform: rotate(45deg); }
 .meta-details summary::-webkit-details-marker { display: none; }
-.meta-details .field { padding: var(--space-2) 0 var(--space-3); }
+.meta-details .field { grid-template-columns: 1fr; gap: var(--space-1); padding: var(--space-2) 0 var(--space-3); }
+.meta-details .field > label { padding-top: 0; }
+.meta-details .lis-row { grid-column: 1; }
+#meta-macro { min-height: 112px; line-height: 1.55; }
+.dialog.macro-expand { width: min(860px, calc(100vw - 2 * var(--space-4))); max-height: 92vh; }
+.dialog.macro-expand .dialog-body { max-height: 92vh; }
+.macro-expand-text { min-height: 60vh; max-height: 72vh; line-height: 1.65; font-size: var(--text-base); resize: vertical; }
 .input.mono { font-family: var(--font-mono); font-size: 13px; }
 /* Account is an avatar at the end of the bar, not a text button beside Save */
 .icon-btn.account { position: relative; }
