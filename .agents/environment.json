@@ -1,0 +1,3 @@
+{
+  "install": "npm ci --no-audit --no-fund && npm --prefix cloud-run-proxy ci --no-audit --no-fund && npx playwright install chromium"
+}
