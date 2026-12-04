@@ -188,12 +188,12 @@ for (const [name, description, values] of CASES) {
 // ---------- reference galleries ----------
 
 const GALLERIES = {
-  histType: ['Prostate carcinoma types (WHO 5th edition)', 4, 3],
+  histType: ['Prostate carcinoma types (WHO 5th edition)', 4, 4],
   primary: ['Gleason patterns 3, 4 and 5 (radical prostatectomy)', 4, 10],
   cribriform: ['Cribriform pattern 4 (ISUP / WHO 5th)', 3, 4],
   idcp: ['Intraductal carcinoma of the prostate (IDC-P)', 2, 4],
-  epe: ['Extraprostatic extension (pT3a) and seminal vesicle invasion (pT3b)', 3, 3],
-  marginStatus: ['Radical prostatectomy surgical margins (CAP 4.3.0.0)', 3, 0]
+  epe: ['Extraprostatic extension (pT3a) and seminal vesicle invasion (pT3b)', 3, 5],
+  marginStatus: ['Radical prostatectomy surgical margins (CAP 4.3.0.0)', 3, 6]
 };
 
 const jpegSize = (buf) => {
@@ -239,7 +239,7 @@ test('prostate_radical galleries: six panels on select fields with open-licence 
   }
   const folder = fs.readdirSync(path.join(root, 'assets/reference/prostate_radical')).map((n) => `assets/reference/prostate_radical/${n}`);
   assert.deepEqual(folder.filter((s) => !usedNew.has(s)), [], 'every new prostate_radical photograph is used');
-  assert.equal(folder.length, 3, '3 new prostate_radical photographs');
+  assert.equal(folder.length, 10, '10 new prostate_radical photographs');
   const r = run(one(EXAMPLE, OPTIONS));
   for (const id of Object.keys(GALLERIES)) {
     const ref = t.schema.fields.find((x) => x.id === id).reference;

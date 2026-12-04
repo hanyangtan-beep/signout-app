@@ -152,11 +152,11 @@ for (const [name, description, values] of CASES) {
 // ---------- reference galleries ----------
 
 const GALLERIES = {
-  histType: ['Urothelial carcinoma subtypes & divergent differentiation (WHO 5th)', 6, 6],
-  grade: ['WHO 5th grading of urothelial & non-urothelial bladder carcinomas', 2, 1],
+  histType: ['Urothelial carcinoma subtypes & divergent differentiation (WHO 5th)', 6, 7],
+  grade: ['WHO 5th grading of urothelial & non-urothelial bladder carcinomas', 2, 5],
   cisStatus: ['Urothelial carcinoma in situ (UCIS) vs benign / reactive urothelium', 2, 4],
-  extension: ['Urinary bladder staging landmarks (pT1–pT4b)', 4, 0],
-  marginStatus: ['Cystectomy surgical margins (ureteral, urethral, soft tissue)', 2, 0]
+  extension: ['Urinary bladder staging landmarks (pT1–pT4b)', 4, 5],
+  marginStatus: ['Cystectomy surgical margins (ureteral, urethral, soft tissue)', 2, 3]
 };
 
 const jpegSize = (buf) => {
@@ -202,7 +202,7 @@ test('bladder_carcinoma galleries: five panels on select fields with open-licenc
   }
   const folder = fs.readdirSync(path.join(root, 'assets/reference/bladder_carcinoma')).map((n) => `assets/reference/bladder_carcinoma/${n}`);
   assert.deepEqual(folder.filter((s) => !used.has(s)), [], 'every bladder_carcinoma photograph is used');
-  assert.equal(folder.length, 10, '10 bladder_carcinoma photographs');
+  assert.equal(folder.length, 20, '20 bladder_carcinoma photographs');
   const r = run(one(EXAMPLE, OPTIONS));
   for (const id of Object.keys(GALLERIES)) {
     const ref = t.schema.fields.find((x) => x.id === id).reference;

@@ -173,11 +173,11 @@ for (const [name, description, values] of CASES) {
 // ---------- reference galleries ----------
 
 const GALLERIES = {
-  histType: ['Renal cell tumour subtypes (WHO 5th edition)', 5, 6],
-  grade: ['WHO/ISUP nucleolar grading (Grades 1–4)', 4, 2],
-  sarcomatoid: ['Sarcomatoid and rhabdoid differentiation', 2, 0],
-  extension: ['pT3a–pT4 anatomic landmarks (renal sinus, fat, vein, adrenal)', 3, 0],
-  marginStatus: ['Nephrectomy surgical margins (partial vs radical)', 2, 0]
+  histType: ['Renal cell tumour subtypes (WHO 5th edition)', 5, 8],
+  grade: ['WHO/ISUP nucleolar grading (Grades 1–4)', 4, 7],
+  sarcomatoid: ['Sarcomatoid and rhabdoid differentiation', 2, 2],
+  extension: ['pT3a–pT4 anatomic landmarks (renal sinus, fat, vein, adrenal)', 3, 3],
+  marginStatus: ['Nephrectomy surgical margins (partial vs radical)', 2, 2]
 };
 
 const jpegSize = (buf) => {
@@ -223,7 +223,7 @@ test('kidney_carcinoma galleries: five panels on select/multiselect fields with 
   }
   const folder = fs.readdirSync(path.join(root, 'assets/reference/kidney_carcinoma')).map((n) => `assets/reference/kidney_carcinoma/${n}`);
   assert.deepEqual(folder.filter((s) => !used.has(s)), [], 'every kidney_carcinoma photograph is used');
-  assert.equal(folder.length, 7, '7 kidney_carcinoma photographs');
+  assert.equal(folder.length, 15, '15 kidney_carcinoma photographs');
   const r = run(one(EXAMPLE, OPTIONS));
   for (const id of Object.keys(GALLERIES)) {
     const ref = t.schema.fields.find((x) => x.id === id).reference;

@@ -2,7 +2,7 @@
  "id": "intrahepatic_cholangiocarcinoma",
  "version": "2026.11",
  "name": "Intrahepatic cholangiocarcinoma resection",
- "shortName": "Liver \u00b7 intrahepatic cholangiocarcinoma",
+ "shortName": "Liver · intrahepatic cholangiocarcinoma",
  "label": "iCCA",
  "organ": "INTRAHEPATIC BILE DUCTS",
  "system": "Hepatobiliary",
@@ -252,15 +252,15 @@
     "Other histologic type (specify)"
    ],
    "reference": {
-    "title": "Intrahepatic cholangiocarcinoma: small-duct vs large-duct subtypes (WHO 6th)",
-    "intro": "WHO separates intrahepatic cholangiocarcinoma into small-duct type (peripheral, non-mucinous, IDH1/2 & FGFR2 alterations) and large-duct type (central/perihilar-like, mucin-producing, KRAS/TP53/SMAD4, BilIN precursor). Confirm biliary phenotype with CK7/CK19 and exclude metastatic adenocarcinoma and HCC.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "title": "Intrahepatic cholangiocarcinoma: small-duct vs large-duct subtypes & precursors (WHO 6th)",
+    "intro": "WHO separates intrahepatic cholangiocarcinoma into small-duct type (peripheral, non-mucinous, IDH1/2 & FGFR2 alterations) and large-duct type (central/perihilar-like, mucin-producing, KRAS/TP53/SMAD4, BilIN/IPNB precursor, frequent PNI). Confirm biliary phenotype with CK7/CK19 and exclude metastatic adenocarcinoma and HCC.",
+    "note": "Photomicrographs are from Wikimedia Commons and PMC open-access articles under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Small-duct vs Large-duct iCCA (H&E)",
+      "heading": "Small-duct iCCA (peripheral, non-mucinous)",
       "points": [
-       "Small-duct iCCA: peripheral mass-forming tumour with small non-mucinous tubules/ductules, low cuboidal cells, hyalinised stroma, CRP/N-cadherin/CD56+; enriched for actionable IDH1/2 mutations and FGFR2 fusions.",
-       "Large-duct iCCA: central periductal-infiltrating or mass-forming mucinous columnar glands with frequent perineural invasion, S100P+, MUC5AC/MUC6+, and BilIN precursor."
+       "Peripheral mass-forming tumour composed of small non-mucinous anastomosing tubules and ductules lined by low cuboidal cells in hyalinised/fibrous stroma; frequently associated with chronic hepatitis, cirrhosis, or MASLD.",
+       "Immunoprofile: CK7+, CK19+, CRP+, N-cadherin+, CD56+, albumin ISH+, S100P-; enriched for actionable IDH1/2 mutations and FGFR2 fusions."
       ],
       "links": [
        {
@@ -270,15 +270,22 @@
       ],
       "images": [
        {
+        "src": "assets/reference/liver_lesion_biopsy/icca_small_duct.jpg",
+        "caption": "Small-duct type intrahepatic cholangiocarcinoma: narrow, non-mucinous anastomosing ductular structures lined by cuboidal cells embedded in dense fibrous stroma (H&E).",
+        "credit": "Wang, Front Oncol 2025, Fig 2",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12535893/"
+       },
+       {
         "src": "assets/reference/intrahepatic_cholangiocarcinoma/icca_he_low.jpg",
-        "caption": "Intrahepatic cholangiocarcinoma (low power): infiltrating biliary-type glands in abundant fibrous desmoplastic stroma.",
+        "caption": "Intrahepatic cholangiocarcinoma (low power): infiltrating biliary-type glands in abundant fibrous desmoplastic stroma encroaching on hepatic parenchyma (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_low_mag.jpg"
        },
        {
         "src": "assets/reference/intrahepatic_cholangiocarcinoma/icca_he_high.jpg",
-        "caption": "Intrahepatic cholangiocarcinoma (intermediate power): anastomosing malignant ductular/glandular structures invading hepatic parenchyma.",
+        "caption": "Intrahepatic cholangiocarcinoma (intermediate power): anastomosing malignant ductular and glandular structures invading hepatic parenchyma (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_intermed_mag.jpg"
@@ -286,9 +293,52 @@
       ]
      },
      {
+      "heading": "Large-duct iCCA, BilIN / IPNB precursor & perineural invasion",
+      "points": [
+       "Central/perihilar-like periductal-infiltrating or mass-forming mucin-producing columnar glands eliciting dense desmoplasia, frequent perineural and lymphatic invasion, and high nodal metastasis rate; associated with PSC, hepatolithiasis, and liver flukes.",
+       "Often arises from BilIN (low- to high-grade) or IPNB; immunoprofile: S100P+, MUC5AC+, MUC6+, TFF1+, KRAS/TP53/SMAD4 altered; inspect the bile duct transection margin for high-grade BilIN."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Large-Duct Intrahepatic Cholangiocarcinoma & BilIN",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bile_duct_carcinoma/ebdc_mucinous_glands.jpg",
+        "caption": "Large-duct / mucinous biliary adenocarcinoma (high power): pleomorphic mucin-producing columnar glands with hyperchromatic nuclei and loss of polarity (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bile_duct_carcinoma/ebdc_bilin_dysplasia.jpg",
+        "caption": "Biliary intraepithelial neoplasia (BilIN precursor): pseudostratified dysplastic biliary epithelium — examine large intrahepatic ducts and bile duct margins for low- vs high-grade BilIN (H&E).",
+        "credit": "Ed Uthman",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_Biliary_Intraepithelial_Neoplasia_of_the_Gallbladder_(51031106572).jpg"
+       },
+       {
+        "src": "assets/reference/gallbladder_carcinoma/biliary_ipn_papillary.jpg",
+        "caption": "Intraductal papillary neoplasm of the bile duct (IPNB precursor): complex intraductal papillary fronds lined by dysplastic biliary epithelium (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:BileDuct_IntraductalPapillaryNeoplasm_MP_CTR.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/pdac_perineural_invasion.jpg",
+        "caption": "Perineural invasion (pancreatobiliary reference): malignant glands encircling a nerve bundle — characteristic of large-duct iCCA and rarely seen in small-duct iCCA (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(1)_Case_01.jpg"
+       }
+      ]
+     },
+     {
       "heading": "Immunohistochemistry (CK7 / CK19) & combined HCC-CCA",
       "points": [
-       "Typical iCCA profile: CK7+, CK19+, albumin ISH+ (often in small-duct type), HepPar1-, Arginase-1-, Glypican-3-.",
+       "Typical iCCA profile: CK7+, CK19+, albumin ISH+ (often in small-duct type), HepPar-1-, arginase-1-, glypican-3-.",
        "Combined hepatocellular-cholangiocarcinoma requires unequivocal hepatocytic AND cholangiocytic differentiation on H&E (not just focal CK19 in an otherwise typical HCC)."
       ],
       "links": [
@@ -301,9 +351,16 @@
        {
         "src": "assets/reference/intrahepatic_cholangiocarcinoma/icca_ck19.jpg",
         "caption": "CK19 IHC in cholangiocarcinoma: strong diffuse cytoplasmic staining in infiltrating biliary tumour glands.",
-        "credit": "Mikael H\u00e4ggstr\u00f6m, M.D.",
+        "credit": "Mikael Häggström, M.D.",
         "license": "CC0",
         "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_CK19_in_metastatic_cholangiocarcinoma_to_the_liver.jpg"
+       },
+       {
+        "src": "assets/reference/liver_biopsy/ductular_reaction_ck7.jpg",
+        "caption": "CK7 IHC highlighting biliary ductules (benign ductular reaction reference): compare organised reactive periportal ductules with infiltrative, cytologically malignant CK7+ small-duct iCCA.",
+        "credit": "Choi, Int J Mol Sci 2025, Fig 17",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12387026/"
        }
       ]
      }
@@ -410,20 +467,43 @@
    "reference": {
     "title": "Intrahepatic cholangiocarcinoma staging landmarks (AJCC 8th Ch. 23)",
     "intro": "AJCC 8th edition splits solitary iCCA without vascular invasion at 5 cm (pT1a <= 5 cm, pT1b > 5 cm). Vascular invasion or multiple tumours (including satellite nodules) assign pT2.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons and PMC open-access articles under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "pT1a/b vs pT2 vs pT3 vs pT4",
       "points": [
        "pT1a (<= 5 cm) / pT1b (> 5 cm): solitary tumour without intrahepatic vascular invasion.",
        "pT2: solitary tumour WITH intrahepatic vascular invasion (micro- or macrovascular), OR multiple tumours (satellites/intrahepatic metastases).",
-       "pT3: perforation of the visceral peritoneum (Glisson's capsule breached onto mesothelial surface).",
+       "pT3: perforation of the visceral peritoneum (Glisson capsule breached onto mesothelial surface).",
        "pT4: direct invasion of local extrahepatic structures (gallbladder, diaphragm, colon, stomach, IVC)."
       ],
       "links": [
        {
         "label": "ExpertPath: Staging of Intrahepatic Cholangiocarcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gallbladder_carcinoma/gb_adeno_lvi.jpg",
+        "caption": "Lymphovascular invasion (biliary adenocarcinoma reference): malignant tumour embolus inside an endothelium-lined vessel — any definite vascular invasion upstages solitary iCCA to pT2 (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_adenocarcinoma_(3)_lymphatic_invasion_histopathology.jpg"
+       },
+       {
+        "src": "assets/reference/hcc/satellite_nodules_gross.jpg",
+        "caption": "Satellite nodules in hepatic parenchyma (gross hepatic tumour reference): separate satellite tumour nodules surrounding a dominant hepatic mass count as multiple tumours and assign pT2 in iCCA.",
+        "credit": "Ben-Slama, Arq Bras Cir Dig 2025, Fig 2",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11745479/"
+       },
+       {
+        "src": "assets/reference/bile_duct_carcinoma/ebdc_cholangioca_he.jpg",
+        "caption": "Infiltrative desmoplastic invasive front of cholangiocarcinoma: sample the closest Glisson capsule and adjacent extrahepatic tissue thoroughly to assess visceral peritoneal perforation (pT3) and direct extrahepatic invasion (pT4) (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_high_mag.jpg"
        }
       ]
      }

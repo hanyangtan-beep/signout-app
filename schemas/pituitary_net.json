@@ -414,7 +414,106 @@
       "Other (specify)"
      ]
     }
-   ]
+   ],
+   "reference": {
+    "title": "WHO 5th PitNET cell lineages & histological subtypes",
+    "intro": "Morphological and immunohistochemical hallmarks of PIT1-, TPIT- and SF1-lineage PitNETs (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "PIT1-lineage: somatotroph & lactotroph PitNETs",
+      "points": [
+       "Densely granulated somatotroph: strongly acidophilic/eosinophilic cytoplasm, diffuse GH and perinuclear CAM5.2.",
+       "Sparsely granulated somatotroph: chromophobic-to-weakly eosinophilic cells with pale paranuclear fibrous bodies (globular CAM5.2/CK8-18 in > 70% of cells).",
+       "Sparsely granulated lactotroph: chromophobic sheets/trabeculae with classic paranuclear Golgi-zone dot-like PRL reactivity."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_somatotroph_dense.jpg",
+        "caption": "Densely granulated somatotroph PitNET: sheets of monomorphic cells with abundant richly eosinophilic cytoplasm and round central nuclei (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Densely_granulated_HGH_producing_adenoma.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_somatotroph_sparse.jpg",
+        "caption": "Sparsely granulated somatotroph PitNET: chromophobic-to-amphophilic cells with pale round perinuclear fibrous bodies indenting the nuclei (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sparsely_granulated_HGH_adenoma.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_lactotroph_he.jpg",
+        "caption": "Lactotroph PitNET: solid-trabecular sheets of uniform chromophobic cells with delicate vasculature and stippled chromatin (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PRL_HE_histology.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "PIT1-lineage: thyrotroph PitNET",
+      "points": [
+       "Rare PIT1-lineage neoplasm often displaying stromal fibrosis, polygonal-to-angular cells and beta-TSH + GATA3 + alpha-subunit immunoreactivity."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_thyrotroph_tsh_ihc.jpg",
+        "caption": "Thyrotroph PitNET — beta-TSH IHC: cytoplasmic TSH immunoreactivity in angular neoplastic cells.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:TSHoma_IHC-TSH.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "TPIT-lineage: corticotroph & Crooke cell PitNETs",
+      "points": [
+       "Densely granulated corticotroph: basophilic, strongly PAS-positive cells with strong diffuse ACTH and TPIT nuclear positivity.",
+       "Crooke cell PitNET: > 50% of tumour cells exhibit dense glassy hyaline cytoplasmic rings (Crooke's hyaline change) highlighted by ring-like low-molecular-weight cytokeratin."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_corticotroph_pas.jpg",
+        "caption": "Corticotroph PitNET (PAS–Orange G): strong magenta PAS positivity in basophilic corticotroph tumour cells.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:ACTHoma-PAS-O-G.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_crooke_he.jpg",
+        "caption": "Crooke cell PitNET: large tumour cells with circumferential pale glassy eosinophilic hyaline rings displacing secretory granules to the periphery (H&E).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Crooke_HE_40x.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "SF1-lineage gonadotroph & null cell PitNETs",
+      "points": [
+       "Gonadotroph PitNET: most common clinically non-functioning PitNET; chromophobic trabecular/papillary/pseudorosette architecture with diffuse nuclear SF1 (+/- GATA3, variable focal beta-FSH/beta-LH).",
+       "Null cell PitNET: strictly a diagnosis of exclusion requiring negative PIT1, TPIT, SF1, GATA3 and pituitary hormones (while synaptophysin/chromogranin are positive)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_gonadotroph_he.jpg",
+        "caption": "Gonadotroph PitNET: lobular, trabecular and papillary architecture with chromophobic cells and prominent perivascular arrangement (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HE-GHoma.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_pseudorosettes_he.jpg",
+        "caption": "Non-functioning PitNET: prominent perivascular pseudorosettes with uniform neuroendocrine nuclei arranged radially around thin-walled sinusoids (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pituitary_adenoma-nonfunctioning.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "typeDetail",
@@ -446,7 +545,51 @@
     "Nests",
     "Papillae",
     "Perivascular pseudorosettes"
-   ]
+   ],
+   "reference": {
+    "title": "PitNET architectural patterns vs normal adenohypophysis",
+    "intro": "Sheet-like, sinusoidal, trabecular and pseudorosette PitNET growth compared with normal pituitary acini (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "PitNET effacement (sheets, trabeculae, perivascular pseudorosettes)",
+      "points": [
+       "PitNETs efface normal lobular heterogeneity, forming monotonous sheets, ribbons, trabeculae or perivascular pseudorosettes composed of a single uniform cell population."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_pseudorosettes_he.jpg",
+        "caption": "PitNET with perivascular pseudorosettes: uniform neuroendocrine cells radiating around delicate sinusoidal capillaries (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pituitary_adenoma-nonfunctioning.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_gonadotroph_he.jpg",
+        "caption": "PitNET trabecular and papillary architecture: monotonous cell population with loss of normal acinar organisation (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HE-GHoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Normal adenohypophysis (mixed cell acinar lobules)",
+      "points": [
+       "Normal anterior pituitary shows sharply defined lobular acini containing an admixture of eosinophilic (acidophil), basophilic and chromophobic cells."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pituitary_normal_acini.jpg",
+        "caption": "Normal adenohypophysis: heterogeneous admixture of acidophils, basophils and chromophobes organised into small well-defined acini.",
+        "credit": "Sylvia L. Asa (AFIP), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Figure_1-17_HISTOLOGY_OF_THE_NORMAL_PITUITARY_in_Tumors_of_the_pituitary_gland_(page_24_crop).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "cytoplasm",
@@ -519,7 +662,53 @@
     "Not performed",
     "Disrupted",
     "Expanded acini"
-   ]
+   ],
+   "reference": {
+    "title": "Reticulin framework: normal acini vs hyperplasia vs PitNET disruption",
+    "intro": "Criteria for interpreting reticulin histochemistry in pituitary resection specimens (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Intact acinar network (normal pituitary) vs expanded acini (hyperplasia)",
+      "points": [
+       "Normal adenohypophysis: crisp, uniform reticulin fibres enveloping small intact acini containing mixed pituitary cell types.",
+       "Pituitary hyperplasia: preserved reticulin framework enclosing markedly EXPANDED acini with a polymorphic cell population."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pituitary_normal_acini.jpg",
+        "caption": "Normal anterior pituitary acinar architecture: intact small nests containing mixed acidophil, basophil and chromophobe cell populations (reticulin stain outlines each individual acinus).",
+        "credit": "Sylvia L. Asa (AFIP), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Figure_1-17_HISTOLOGY_OF_THE_NORMAL_PITUITARY_in_Tumors_of_the_pituitary_gland_(page_24_crop).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Disrupted reticulin network (diagnostic of PitNET)",
+      "points": [
+       "PitNET shows complete disruption / breakdown of the reticulin fibre network across monotonous tumour sheets (reticulin remains only around blood vessels).",
+       "Always evaluate reticulin alongside H&E to exclude tangential sampling of normal adenohypophysis at the tumour edge."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_lactotroph_he.jpg",
+        "caption": "PitNET diffuse sheet effacement: confluent monomorphic tumour sheets lacking normal acinar septation (corresponds to complete reticulin disruption) (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PRL_HE_histology.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_somatotroph_dense.jpg",
+        "caption": "Densely granulated PitNET sheet-like growth: loss of mixed-cell acinar organisation diagnostic of neoplasm rather than hyperplasia (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Densely_granulated_HGH_producing_adenoma.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "pas",
@@ -626,6 +815,96 @@
       "Synaptophysin"
      ]
     }
+   },
+   "reference": {
+    "title": "WHO 5th PitNET transcription factor (PIT1, TPIT, SF1), hormone & Ki-67 IHC",
+    "intro": "Lineage-defining nuclear transcription factors, pituitary hormone reactivity and Ki-67 proliferation index (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "PIT1-lineage transcription factor & hormones (GH, PRL, TSH)",
+      "points": [
+       "Strong diffuse nuclear PIT1 defines somatotroph, lactotroph, mammosomatotroph, thyrotroph and mature/immature PIT1-lineage tumours.",
+       "Sparsely granulated lactotroph PitNET characteristically shows paranuclear Golgi-zone dot-like PRL positivity."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_pit1_ihc.jpg",
+        "caption": "PIT1 IHC: strong diffuse nuclear PIT1 positivity defining a PIT1-lineage PitNET.",
+        "credit": "Nishiyama et al. (2025), Cancers (PMC11853428)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853428/"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_lactotroph_prl_ihc.jpg",
+        "caption": "Sparsely granulated lactotroph PitNET — PRL IHC: characteristic crisp paranuclear Golgi-zone dot-like prolactin positivity.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PRL_IHC_pituitary_adenoma.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_thyrotroph_tsh_ihc.jpg",
+        "caption": "Thyrotroph PitNET — beta-TSH IHC: cytoplasmic beta-TSH staining.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:TSHoma_IHC-TSH.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "SF1-lineage transcription factor & gonadotroph hormones (FSH/LH)",
+      "points": [
+       "Diffuse nuclear SF1 (often with GATA3) confirms gonadotroph lineage even when beta-FSH and beta-LH staining are focal or absent."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_sf1_ihc.jpg",
+        "caption": "SF1 IHC: diffuse nuclear SF1 positivity confirming gonadotroph-lineage PitNET.",
+        "credit": "Nishiyama et al. (2025), Cancers (PMC11853428)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853428/"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_gonadotroph_fsh_ihc.jpg",
+        "caption": "Gonadotroph PitNET — beta-FSH IHC: patchy-to-regional cytoplasmic beta-FSH positivity around perivascular pseudorosettes.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:FSH-GHoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "TPIT-lineage corticotroph immunoreactivity (ACTH)",
+      "points": [
+       "Nuclear TPIT defines all corticotroph PitNETs (densely granulated, sparsely granulated and Crooke cell), including silent corticotroph tumours where ACTH may be weak or focal."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_corticotroph_acth_ihc.jpg",
+        "caption": "Corticotroph PitNET — ACTH IHC: strong diffuse cytoplasmic ACTH immunoreactivity (note negative endothelial internal control).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:ACTHoma-IHC.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Ki-67 proliferation index",
+      "points": [
+       "Count Ki-67 in the hotspot region (report exact %); most PitNETs show low Ki-67 (< 3%).",
+       "Elevated Ki-67 (>= 3%), elevated mitotic count and p53 overexpression do not alone define carcinoma (metastatic PitNET requires documented metastasis) but indicate higher recurrence risk, especially in invasive tumours."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_ki67_ihc.jpg",
+        "caption": "PitNET — Ki-67 IHC: low proliferation index (< 3%) with scattered crisp brown-stained tumour nuclei.",
+        "credit": "Dumitriu-Stan et al. (2024), Diagnostics (PMC10814282)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814282/"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -811,6 +1090,59 @@
     "is": [
      "Positive, diffuse",
      "Positive, focal"
+    ]
+   },
+   "reference": {
+    "title": "Low-molecular-weight cytokeratin (CAM5.2 / CK8–18) patterns",
+    "intro": "Diagnostic keratin immunostaining patterns distinguishing sparsely granulated somatotroph, densely granulated somatotroph and Crooke cell PitNETs (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Globular fibrous bodies (sparsely granulated somatotroph PitNET)",
+      "points": [
+       "Spherical, dense paranuclear CAM5.2 / CK8-18 dot-like globules ('fibrous bodies') in > 70% of tumour cells define sparsely granulated somatotroph PitNET.",
+       "Clinically important: sparsely granulated somatotroph PitNETs are more frequently invasive and less responsive to first-generation somatostatin analogues."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_fibrous_bodies_ck8.jpg",
+        "caption": "Sparsely granulated somatotroph PitNET — CK8 (CAM5.2) IHC: classic dense round paranuclear globular fibrous bodies in > 70% of tumour cells.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HGH_adenoma_CK8.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_somatotroph_sparse.jpg",
+        "caption": "Sparsely granulated somatotroph PitNET (H&E correlate): pale spherical paranuclear fibrous bodies indenting adjacent nuclei.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sparsely_granulated_HGH_adenoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Ring-like cytoplasmic keratin (Crooke cell PitNET)",
+      "points": [
+       "Intense concentric ring-like cytoplasmic CAM5.2 / CK8-18 deposition filling the cell periphery defines Crooke cell PitNET (and non-neoplastic Crooke's hyaline change in hypercortisolism).",
+       "Densely granulated somatotroph PitNET shows diffuse / perinuclear non-globular cytoplasmic keratin."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pituitary_net/pitnet_crooke_ck_ring.jpg",
+        "caption": "Crooke cell PitNET — cytokeratin IHC: intense concentric ring-like cytoplasmic cytokeratin rings sparing the central nucleus.",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Crooke_Cytokeratins.jpg"
+       },
+       {
+        "src": "assets/reference/pituitary_net/pitnet_crooke_he.jpg",
+        "caption": "Crooke cell PitNET (H&E correlate): glassy eosinophilic cytoplasmic hyaline rings.",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Crooke_HE_40x.jpg"
+       }
+      ]
+     }
     ]
    }
   },

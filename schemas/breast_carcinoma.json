@@ -413,7 +413,182 @@
         "Invasive carcinoma, type cannot be determined",
         "Other (specify)"
       ],
-      "default": "Invasive carcinoma of no special type (ductal)"
+      "default": "Invasive carcinoma of no special type (ductal)",
+      "reference": {
+        "title": "Invasive breast carcinoma — WHO 5th edition histological types",
+        "intro": "Diagnostic morphology and confirmatory immunohistochemistry for major special and no-special-type invasive breast carcinomas (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Invasive carcinoma of no special type (NST)",
+            "points": [
+              "Diagnosis of exclusion when special-type morphology accounts for <90% of the invasive tumour",
+              "Variable tubule formation, nests, cords or solid sheets infiltrating desmoplastic stroma without myoepithelial layers"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+                "caption": "Invasive carcinoma of no special type (NST): irregular infiltrative nests, cords and occasional tubules invading desmoplastic stroma without a myoepithelial rim (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst_grade3.jpg",
+                "caption": "High-grade invasive carcinoma of no special type (NST): solid sheets lacking tubule formation with marked nuclear pleomorphism, vesicular chromatin and prominent nucleoli (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_high_magnification.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Invasive lobular carcinoma (classic & pleomorphic)",
+            "points": [
+              "Discohesive tumour cells in single-file cords and concentric targetoid arrays around native ducts; confirm with loss of membranous E-cadherin (aberrant cytoplasmic p120)",
+              "Pleomorphic ILC retains lobular discohesion and E-cadherin loss but shows Grade 3 nuclear atypia (often ER-negative or HER2-positive / apocrine)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_lobular.jpg",
+                "caption": "Classic invasive lobular carcinoma: uniform discohesive tumour cells infiltrating fibrous stroma in single-file cords and targetoid rings around a native duct (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Classic_Invasive_Lobular_Carcinoma_of_the_Breast_(6959258451).jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_lobular_ecadherin.jpg",
+                "caption": "E-cadherin immunohistochemistry in invasive lobular carcinoma: complete loss of membranous staining in infiltrating lobular cells alongside strongly positive benign internal-control ducts.",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chromogenic_immunohistochemistry_for_E-cadherin_in_invasive_lobular_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/pleomorphic_ilc.jpg",
+                "caption": "Pleomorphic invasive lobular carcinoma: discohesive infiltrating tumour cells retaining lobular architecture but displaying marked nuclear pleomorphism, eccentric plasmacytoid nuclei and abundant eosinophilic cytoplasm (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pleomorphic_lobular_carcinoma_with_plasmacytoid_cells.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Tubular & invasive cribriform carcinoma",
+            "points": [
+              "Pure special-type designation requires >90% characteristic architecture; both carry a favourable prognosis and are typically Grade 1, strongly ER/PR-positive and HER2-negative",
+              "Tubular carcinoma shows open, angulated single-layered tubules with apical snouts; invasive cribriform carcinoma forms infiltrative fenestrated islands lacking myoepithelial rims"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/tubular_carcinoma.jpg",
+                "caption": "Tubular carcinoma: angulated, open single-layered tubules with apical snouts and bland Grade 1 nuclei infiltrating cellular fibroelastotic stroma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_tubular_carcinoma,_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/invasive_cribriform.jpg",
+                "caption": "Invasive cribriform carcinoma: infiltrating islands of low-grade carcinoma cells perforated by well-formed punched-out fenestrations in desmoplastic stroma without myoepithelial rims (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_CribriformCarcinoma_MP_SNP.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous & invasive apocrine carcinoma",
+            "points": [
+              "Pure mucinous carcinoma (>90% extracellular mucin pools containing floating low-to-intermediate-grade clusters) must be distinguished from mixed mucinous-NST carcinoma",
+              "Invasive apocrine carcinoma displays abundant granular eosinophilic cytoplasm, vesicular nuclei with prominent nucleoli and is typically ER/PR-negative, AR-positive and GCDFP-15-positive"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/mucinous_carcinoma.jpg",
+                "caption": "Mucinous carcinoma of the breast: cohesive clusters of low-to-intermediate-grade carcinoma cells suspended within abundant lakes of extracellular mucin (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_mucinous_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/apocrine_carcinoma.jpg",
+                "caption": "Invasive apocrine carcinoma: polygonal tumour cells with abundant granular eosinophilic cytoplasm, distinct cell borders, large round vesicular nuclei and prominent central nucleoli (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_ApocrineCarcinoma_HP_CTR.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Invasive micropapillary carcinoma",
+            "points": [
+              "Morular and pseudopapillary clusters lacking fibrovascular cores within empty stromal spaces; EMA highlights characteristic inside-out (apical surface outward) reverse polarity",
+              "Strong propensity for true peritumoural LVI and axillary nodal metastasis; do not confuse stromal retraction clefts with LVI without endothelial verification"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/invasive_micropapillary.jpg",
+                "caption": "Invasive micropapillary carcinoma: morular and pseudopapillary tumour cell clusters with reverse ('inside-out') polarity situated within clear empty stromal retraction spaces (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_MicropapillaryCarcinoma_Invasive_2_PA.JPG"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/retraction_artefact.jpg",
+                "caption": "Retraction artefact in invasive micropapillary carcinoma: clusters of carcinoma cells appear to float in clear stromal clefts conforming to nest contours without true endothelial lining (LVI mimic; H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Invasive_Micropapillary_Carcinoma_of_the_Breast_(5300722946).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Metaplastic carcinoma (squamous, spindle, matrix-producing)",
+            "points": [
+              "Heterogeneous triple-negative group showing squamous, spindle cell or heterologous mesenchymal (chondroid/osseous) differentiation; confirm epithelial lineage with broad-spectrum keratins (AE1/AE3, CK5/6, 34betaE12) and p63",
+              "Low-grade fibromatosis-like and low-grade adenosquamous metaplastic carcinomas have lower metastatic potential but high local recurrence risk"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/metaplastic_squamoid.jpg",
+                "caption": "Metaplastic breast carcinoma: infiltrative malignant squamoid nests transitioning into chondromyxoid matrix-producing stroma (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_metaplastic_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/metaplastic_spindle.jpg",
+                "caption": "Low-grade fibromatosis-like metaplastic carcinoma: bland-appearing intersecting fascicles of spindle cells infiltrating collagenous stroma and entrapping benign breast ducts (H&E).",
+                "credit": "Rakha EA, Brogi E, Castellano I, Quinn C, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibromatosis-like_metaplastic_carcinoma.png"
+              }
+            ]
+          },
+          {
+            "heading": "NST with medullary pattern & adenoid cystic carcinoma",
+            "points": [
+              "NST with medullary pattern (WHO 5th edition: TIL-rich NST) shows pushing borders, syncytial high-grade sheets and dense lymphoplasmacytic stroma (often triple-negative / BRCA1-associated)",
+              "Classic adenoid cystic carcinoma is a triple-negative salivary-type tumour with dual luminal (CD117/CK7+) and myoepithelial (p63/MYB+) populations and an indolent clinical course"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/medullary_pattern.jpg",
+                "caption": "Invasive carcinoma NST with medullary pattern: syncytial sheets of high-grade pleomorphic cells with vesicular nuclei and prominent nucleoli bordered by a dense lymphoplasmacytic infiltrate (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_medullary_breast_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/adenoid_cystic.jpg",
+                "caption": "Adenoid cystic carcinoma of the breast: dual epithelial and basaloid myoepithelial proliferation arranged in cribriform and solid nests enclosing basophilic mucoid pseudolumina and eosinophilic basement-membrane cylinders (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_AdenoidCysticCarcinoma_2_MP_CTR.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeDetail",
@@ -477,6 +652,74 @@
         "Score 1": "Score 1 (greater than 75% of tumor area forming glandular / tubular structures)",
         "Score 2": "Score 2 (10% to 75% of tumor area forming glandular/tubular structures)",
         "Score 3": "Score 3 (less than 10% of tumor area forming glandular / tubular structures)"
+      },
+      "reference": {
+        "title": "Nottingham grade — Tubule / gland formation (Scores 1–3)",
+        "intro": "Assess the proportion of invasive tumour composed of definite tubules or glandular lumina across the entire tumour (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Score 1 (>75% tubule formation)",
+            "points": [
+              "More than 75% of the invasive tumour area forms distinct open tubules or acini with visible central lumina",
+              "Cribriform invasive glands with clear punched-out lumina count towards tubule formation"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/tubular_carcinoma.jpg",
+                "caption": "Tubular carcinoma: angulated, open single-layered tubules with apical snouts and bland Grade 1 nuclei infiltrating cellular fibroelastotic stroma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_tubular_carcinoma,_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/tubule_score1_2.jpg",
+                "caption": "Well-formed infiltrating tubules in low-grade invasive carcinoma NST: open glandular lumina lined by single-layered cells with uniform small nuclei invading desmoplastic stroma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma_with_tubular_features.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Score 2 (10–75% tubule formation)",
+            "points": [
+              "Between 10% and 75% of the tumour shows unequivocal glandular lumina admixed with solid nests, trabeculae or cords"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+                "caption": "Invasive carcinoma of no special type (NST): irregular infiltrative nests, cords and occasional tubules invading desmoplastic stroma without a myoepithelial rim (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Score 3 (<10% tubule formation)",
+            "points": [
+              "Fewer than 10% definite tubules: solid sheets, single-file cords (as in classic ILC) or diffuse nests predominate",
+              "Intracellular mucin vacuoles and retraction spaces do not count as true glandular lumina"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst_grade3.jpg",
+                "caption": "High-grade invasive carcinoma of no special type (NST): solid sheets lacking tubule formation with marked nuclear pleomorphism, vesicular chromatin and prominent nucleoli (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_lobular.jpg",
+                "caption": "Classic invasive lobular carcinoma: uniform discohesive tumour cells infiltrating fibrous stroma in single-file cords and targetoid rings around a native duct (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Classic_Invasive_Lobular_Carcinoma_of_the_Breast_(6959258451).jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -496,6 +739,79 @@
         "Score 1": "Score 1 (similar / less than 1.5 times the size of benign epithelial cell nuclei, minimal pleomorphism)",
         "Score 2": "Score 2 (larger / 1.5-2 times the size of benign epithelial cell nuclei, mild to moderate pleomorphism)",
         "Score 3": "Score 3 (larger / greater than 2 times the size of benign epithelial cell nuclei, marked variation, often prominent nucleoli)"
+      },
+      "reference": {
+        "title": "Nottingham grade — Nuclear pleomorphism (Scores 1–3)",
+        "intro": "Compare invasive tumour nuclei against adjacent normal breast ductal epithelial nuclei, scoring the most pleomorphic representative area (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Score 1 (mild variation)",
+            "points": [
+              "Small, uniform nuclei (<1.5x normal ductal epithelial cell) with smooth regular contours, even chromatin and inconspicuous nucleoli"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/tubular_carcinoma.jpg",
+                "caption": "Tubular carcinoma: angulated, open single-layered tubules with apical snouts and bland Grade 1 nuclei infiltrating cellular fibroelastotic stroma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_tubular_carcinoma,_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/tubule_score1_2.jpg",
+                "caption": "Well-formed infiltrating tubules in low-grade invasive carcinoma NST: open glandular lumina lined by single-layered cells with uniform small nuclei invading desmoplastic stroma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma_with_tubular_features.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Score 2 (moderate variation)",
+            "points": [
+              "Moderately enlarged nuclei (1.5–2x normal) with mild-to-moderate variability in size/shape, open chromatin and small visible nucleoli"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/nuclear_score2.jpg",
+                "caption": "Nottingham nuclear pleomorphism Score 2: tumour cells forming cords and nests with moderately enlarged nuclei (1.5–2x normal ductal epithelial cells), moderate variation in contour and visible nucleoli (H&E).",
+                "credit": "Borges MF et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_invasive_ductal_carcinoma_of_non-tubular_type_with_moderate_nuclear_pleomorphism.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+                "caption": "Invasive carcinoma of no special type (NST): irregular infiltrative nests, cords and occasional tubules invading desmoplastic stroma without a myoepithelial rim (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Score 3 (marked variation)",
+            "points": [
+              "Markedly enlarged (>2x normal) and pleomorphic nuclei with vesicular or coarse chromatin, irregular membranes and prominent nucleoli"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/nuclear_score3.jpg",
+                "caption": "Nottingham nuclear pleomorphism Score 3: markedly enlarged (>2x normal), bizarre pleomorphic vesicular nuclei with irregular nuclear membranes and prominent macronucleoli (H&E).",
+                "credit": "Sami Shousha, Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_invasive_ductal_carcinoma_with_marked_nuclear_pleomorphism.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst_grade3.jpg",
+                "caption": "High-grade invasive carcinoma of no special type (NST): solid sheets lacking tubule formation with marked nuclear pleomorphism, vesicular chromatin and prominent nucleoli (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_high_magnification.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -515,6 +831,59 @@
         "Score 1": "Score 1 (< or = 8 mitoses per 10 hpf)",
         "Score 2": "Score 2 (9-17 mitoses per 10 hpf)",
         "Score 3": "Score 3 (> or = 18 mitoses per 10 hpf)"
+      },
+      "reference": {
+        "title": "Nottingham grade — Mitotic count (Scores 1–3)",
+        "intro": "Count unequivocal mitotic figures across 10 consecutive high-power fields (or per mm2 adjusted for objective field diameter) at the actively growing tumour periphery (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "True mitotic figures & scoring cut-offs",
+            "points": [
+              "Count only definite mitoses (absence of nuclear membrane with clear hairy/condensed chromosomes, including metaphase plates, anaphase and atypical multipolar figures)",
+              "For a standard 0.55 mm field diameter (22 mm eyepiece, 40x objective, 10 HPF = 2.38 mm2): Score 1 is <= 8, Score 2 is 9–17, Score 3 is >= 18 mitoses per 10 HPF"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/mitosis_nst.jpg",
+                "caption": "Invasive carcinoma NST with visible mitotic figure (upper right) among infiltrating irregular cords and nests in desmoplastic stroma; count mitoses at the most cellular periphery (H&E).",
+                "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Infiltrating_ductal_carcinoma_20X.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/mitosis_tripolar.jpg",
+                "caption": "Atypical tripolar mitotic figure in high-grade breast carcinoma: unmistakable condensed chromatin arms without a nuclear membrane, distinguishing a true mitosis from pyknotic or apoptotic debris (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tripolar_Mitosis_-_breast_carcinoma.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Avoiding apoptotic and pyknotic mimics",
+            "points": [
+              "Exclude hyperchromatic smudged nuclei, karyorrhectic/apoptotic debris, crushed lymphocytes and degenerating cells",
+              "Avoid necrotic zones and tumour centre; delay to fixation can markedly reduce observable mitotic figures"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/nuclear_score3.jpg",
+                "caption": "Nottingham nuclear pleomorphism Score 3: markedly enlarged (>2x normal), bizarre pleomorphic vesicular nuclei with irregular nuclear membranes and prominent macronucleoli (H&E).",
+                "credit": "Sami Shousha, Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_invasive_ductal_carcinoma_with_marked_nuclear_pleomorphism.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst_grade3.jpg",
+                "caption": "High-grade invasive carcinoma of no special type (NST): solid sheets lacking tubule formation with marked nuclear pleomorphism, vesicular chromatin and prominent nucleoli (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_high_magnification.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -668,7 +1037,60 @@
         "Other (specify)",
         "Cannot be determined"
       ],
-      "default": "Not identified"
+      "default": "Not identified",
+      "reference": {
+        "title": "Lymphovascular invasion (LVI) vs stromal retraction artefact",
+        "intro": "Evaluate LVI in the peritumoural breast parenchyma outside the main invasive tumour mass; confirm equivocal spaces with D2-40 / CD31 (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "True peritumoural lymphovascular invasion",
+            "points": [
+              "Tumour emboli within an endothelium-lined channel (flattened endothelial nuclei, often near an accompanying arteriole or venule) outside the main tumour border",
+              "Tumour cluster contour does not mirror the surrounding lumen wall; D2-40 (podoplanin) or CD31 confirms true lymphatic or vascular endothelial lining"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/lvi_he.jpg",
+                "caption": "Peritumoural lymphovascular invasion (LVI): cohesive cluster of malignant carcinoma cells with enlarged nuclei and prominent nucleoli lying within a thin-walled endothelium-lined lymphatic channel alongside lymphocytes (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lymphatic_invasion_by_invasive_ductal_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/lvi_d240.jpg",
+                "caption": "D2-40 (podoplanin) immunohistochemistry confirming lymphatic invasion: brown staining of true lymphatic endothelium tightly surrounding intraluminal breast carcinoma tumour emboli.",
+                "credit": "Fujisawa T, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:IBC-D2-40.png"
+              }
+            ]
+          },
+          {
+            "heading": "Stromal retraction artefact (mimic)",
+            "points": [
+              "Clear clefts tightly mirroring the shape of adjacent tumour nests within the main tumour mass, lacking endothelial lining and negative for D2-40/CD31",
+              "Particularly prominent in invasive micropapillary carcinoma; do not overcall retraction spaces as LVI"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/retraction_artefact.jpg",
+                "caption": "Retraction artefact in invasive micropapillary carcinoma: clusters of carcinoma cells appear to float in clear stromal clefts conforming to nest contours without true endothelial lining (LVI mimic; H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Invasive_Micropapillary_Carcinoma_of_the_Breast_(5300722946).jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/invasive_micropapillary.jpg",
+                "caption": "Invasive micropapillary carcinoma: morular and pseudopapillary tumour cell clusters with reverse ('inside-out') polarity situated within clear empty stromal retraction spaces (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_MicropapillaryCarcinoma_Invasive_2_PA.JPG"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "lviDetail",
@@ -719,7 +1141,53 @@
         "No residual invasive carcinoma is present in the breast after presurgical therapy"
       ],
       "default": "No known presurgical therapy",
-      "help": "Anything other than \"No known presurgical therapy\" adds the y descriptor."
+      "help": "Anything other than \"No known presurgical therapy\" adds the y descriptor.",
+      "reference": {
+        "title": "Neoadjuvant treatment effect & tumour bed assessment",
+        "intro": "Identify the clipped/fibrotic tumour bed, estimate residual invasive cellularity and percentage in situ disease for ypTNM, Miller–Payne and RCB scoring (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Tumour bed fibrosis & pathologic complete response (pCR / RCB-0)",
+            "points": [
+              "Regressed tumour bed shows loose oedematous-to-hyalinised fibroelastotic stroma, foamy or haemosiderin-laden macrophages, chronic inflammation, cholesterol clefts and biopsy clip reaction",
+              "Pathologic complete response in the breast (ypT0 or ypTis; Miller–Payne Grade 5) requires complete absence of residual invasive carcinoma; residual DCIS alone still qualifies as ypTis (breast invasive pCR)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/nact_tumour_bed.jpg",
+                "caption": "Post-neoadjuvant breast resection (low power): regressive fibroelastotic tumour bed devoid of invasive carcinoma (left) juxtaposed with reduced-cellularity residual invasive carcinoma (right; H&E).",
+                "credit": "Varga et al., Cancers 2022, Fig 1",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9688915/"
+              }
+            ]
+          },
+          {
+            "heading": "Partial response & residual invasive carcinoma (RCB-I–III)",
+            "points": [
+              "Scattered residual tumour clusters with treatment-related cytological atypia (enlarged hyperchromatic nuclei, cytoplasmic vacuolation) embedded in fibroelastotic bed",
+              "Measure the largest contiguous invasive focus for ypT (excluding intervening fibrosis) and the full tumour bed dimensions + overall invasive cellularity (%) for RCB"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/nact_partial.jpg",
+                "caption": "Partial response to neoadjuvant chemotherapy: broad zones of oedematous fibroelastotic stroma and histiocytic regression separating sparse residual invasive carcinoma nests (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma_with_partial_response_to_chemotherapy.jpg"
+              },
+              {
+                "src": "assets/reference/breast_carcinoma/nact_tumour_bed.jpg",
+                "caption": "Post-neoadjuvant breast resection (low power): regressive fibroelastotic tumour bed devoid of invasive carcinoma (left) juxtaposed with reduced-cellularity residual invasive carcinoma (right; H&E).",
+                "credit": "Varga et al., Cancers 2022, Fig 1",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9688915/"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "lnTreatmentEffect",
@@ -985,7 +1453,60 @@
         "Requested; to be reported separately",
         "Not performed"
       ],
-      "default": "Reported on the prior core biopsy"
+      "default": "Reported on the prior core biopsy",
+      "reference": {
+        "title": "Breast carcinoma biomarker scoring (ER, PR, HER2)",
+        "intro": "Reference scoring patterns for hormone receptors and HER2 IHC/ISH per ASCO/CAP guidelines (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Oestrogen & progesterone receptor (ER / PR) IHC",
+            "points": [
+              "Score nuclear staining in invasive carcinoma only (>= 1% positive; 1–10% is ER-low positive); always verify benign internal ductal epithelial controls",
+              "Record staining intensity (0–3) and percentage positive nuclei (Allred score >2 = positive)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gyn_biomarkers/er_ihc_positive.jpg",
+                "caption": "Oestrogen receptor (ER) immunohistochemistry: strong, diffuse nuclear positivity across invasive breast carcinoma cells (nuclear brown staining).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Stomach_Metastatic_Breast_Carcinoma,_IHC_for_Estrogen_Receptor_(5610737866).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "HER2 IHC & ISH scoring (ASCO/CAP)",
+            "points": [
+              "IHC 3+: complete, intense circumferential membranous staining in >10% of invasive tumour cells; IHC 2+ (equivocal) requires reflex ISH/DISH",
+              "Record HER2-low (IHC 1+, or IHC 2+ with non-amplified ISH) and HER2-ultra-low where applicable; verify signal clusters and CEP17 copy number on ISH"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biomarkers/her2_ihc_3plus.jpg",
+                "caption": "HER2 IHC Score 3+: circumferential, complete and intense ('chicken-wire') membranous staining in >10% of invasive breast carcinoma cells.",
+                "credit": "Sandi Shen, Gaofang Xiao, Richang Du, Ningdong Hu, Xu Xia, Haibo Zhou, Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Positive_immunohistochemistry_of_HER2_in_invasive_breast_cancer.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biomarkers/her2_fish_amp.jpg",
+                "caption": "HER2 ISH amplified (Group 1): clustered and numerous HER2 signals exceeding CEP17 centromeric control signals (HER2/CEP17 ratio >= 2.0 and >= 4.0 HER2 signals/cell).",
+                "credit": "Anistalista, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biomarkers/her2_fish_equivocal.jpg",
+                "caption": "HER2 ISH polysomy / Group 4 example: increased HER2 copy number (4.0 to <6.0 signals/cell) accompanied by elevated CEP17 signals keeping the HER2/CEP17 ratio < 2.0.",
+                "credit": "Manuel Medina Pérez, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_fluorescente_del_gen_Her2_(FISH_del_gen_Her2;_5_se%C3%B1ales).jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "priorBiomarkerAccession",

@@ -453,6 +453,22 @@
         "label": "ExpertPath: Molecularly Defined Renal Cell Carcinomas",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_tfe3_translocation.jpg",
+        "caption": "TFE3-rearranged (Xp11.2 translocation) RCC: papillary architecture with voluminous clear cells and prominent psammoma bodies (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Xp11.2_translocation_renal_cell_carcinoma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_medullary.jpg",
+        "caption": "SMARCB1-deficient renal medullary carcinoma: infiltrative high-grade sheets with vesicular nuclei, prominent nucleoli and neutrophil-rich stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Renal_medullary_carcinoma_--_high_mag.jpg"
+       }
       ]
      }
     ]
@@ -506,11 +522,18 @@
       ],
       "images": [
        {
-        "src": "assets/reference/kidney_carcinoma/rcc_clear_cell.jpg",
-        "caption": "Low-grade clear cell RCC (G1–G2): small uniform nuclei with absent or inconspicuous nucleoli at medium power.",
-        "credit": "Nephron",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Clear_cell_renal_cell_carcinoma_high_mag.jpg"
+        "src": "assets/reference/kidney_carcinoma/rcc_grade1.jpg",
+        "caption": "WHO/ISUP Grade 1 clear cell RCC: small round uniform nuclei with absent or inconspicuous basophilic nucleoli at 400x (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_clear_cell_renal_cell_carcinoma,_grade_1,_high_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_grade2.jpg",
+        "caption": "WHO/ISUP Grade 2 clear cell RCC: eosinophilic nucleoli clearly visible at 400x but inconspicuous at 100x (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Grade_2_clear_cell_renal_cell_carcinoma,_original.jpg"
        }
       ]
      },
@@ -547,6 +570,22 @@
         "label": "ExpertPath: Sarcomatoid and Rhabdoid Renal Cell Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_sarcomatoid.jpg",
+        "caption": "WHO/ISUP Grade 4 — sarcomatoid differentiation: malignant spindle cell fascicles replacing epithelial clear cell RCC (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcomatoid_differentiation_in_renal_cell_carcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_rhabdoid.jpg",
+        "caption": "WHO/ISUP Grade 4 — rhabdoid differentiation: discohesive large polygonal cells with eccentric Grade 4 nuclei and abundant eosinophilic cytoplasmic globules (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Renal_cell_carcinoma_with_rhabdoid_change_--_high_mag.jpg"
+       }
       ]
      },
      {
@@ -554,6 +593,22 @@
       "points": [
        "Select 'Not applicable' for chromophobe RCC (nuclear atypia is intrinsic and does not correlate with outcome).",
        "Select 'Not applicable' for clear cell papillary renal cell tumour and multilocular cystic renal neoplasm of low malignant potential."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_chromophobe_classic.jpg",
+        "caption": "Chromophobe RCC is NOT assigned a WHO/ISUP nucleolar grade because raisinoid nuclei and binucleation are intrinsic to the subtype (H&E).",
+        "credit": "Ohashi et al. (Cancers 2019)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_classic_chromophobe_renal_cell_carcinoma_with_pale_cells.jpg"
+       },
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_ccprct.jpg",
+        "caption": "Clear cell papillary renal cell tumour is indolent (low nuclear grade with reverse luminal polarity) and is NOT assigned a WHO/ISUP grade (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Clear_cell_papillary_renal_cell_carcinoma_-_high_mag.jpg"
+       }
       ]
      }
     ]
@@ -587,6 +642,15 @@
         "label": "ExpertPath: Sarcomatoid Renal Cell Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_sarcomatoid.jpg",
+        "caption": "Sarcomatoid RCC: intersecting fascicles of atypical spindle cells with brisk mitotic activity; any proportion automatically confers WHO/ISUP Grade 4 (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcomatoid_differentiation_in_renal_cell_carcinoma_--_high_mag.jpg"
+       }
       ]
      },
      {
@@ -599,6 +663,15 @@
        {
         "label": "ExpertPath: Rhabdoid Renal Cell Carcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_rhabdoid.jpg",
+        "caption": "Rhabdoid RCC: large eccentric vesicular nuclei with macronucleoli and dense intracytoplasmic eosinophilic inclusions; confers WHO/ISUP Grade 4 (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Renal_cell_carcinoma_with_rhabdoid_change_--_high_mag.jpg"
        }
       ]
      }
@@ -740,6 +813,15 @@
         "label": "ExpertPath: Staging of Renal Cell Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_gross_nephrectomy.jpg",
+        "caption": "Bisected radical nephrectomy specimen: golden-yellow clear cell RCC abutting the renal hilum and sinus fat (sample the sinus-tumour interface generously for pT3a).",
+        "credit": "Emmanuelm, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Kidney_cancer.jpg"
+       }
       ]
      },
      {
@@ -754,6 +836,15 @@
         "label": "ExpertPath: Staging of Renal Cell Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_perinephric_gross.jpg",
+        "caption": "Large variegated clear cell RCC extending towards the perinephric capsule and hilar vasculature; inspect renal vein branches and perinephric adipose tissue for pT3a.",
+        "credit": "Wikimedia Commons contributor",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Renal_cell_carcinoma,_gross_pathology_of_bisected_kidney_20G0029_lores.jpg"
+       }
       ]
      },
      {
@@ -766,6 +857,15 @@
        {
         "label": "ExpertPath: Staging of Renal Cell Carcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_gross_nephrectomy.jpg",
+        "caption": "Radical nephrectomy specimen with surrounding perinephric adipose tissue bounded externally by Gerota's fascia; direct breach beyond Gerota's fascia or into contiguous adrenal gland assigns pT4.",
+        "credit": "Emmanuelm, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Kidney_cancer.jpg"
        }
       ]
      }
@@ -799,6 +899,15 @@
         "label": "ExpertPath: Kidney Specimen Handling and Margins",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_clear_cell.jpg",
+        "caption": "Clear cell RCC parenchymal interface: in partial nephrectomy, assess whether tumour cells directly touch the inked parenchymal margin versus an intact fibrous pseudocapsule (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Clear_cell_renal_cell_carcinoma_high_mag.jpg"
+       }
       ]
      },
      {
@@ -810,6 +919,15 @@
        {
         "label": "ExpertPath: Kidney Specimen Handling and Margins",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_carcinoma/rcc_gross_nephrectomy.jpg",
+        "caption": "Radical nephrectomy margin landmarks: submit en-face renal vein, renal artery and ureteric margins, and ink Gerota's fascia overlying the tumour.",
+        "credit": "Emmanuelm, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Kidney_cancer.jpg"
        }
       ]
      }

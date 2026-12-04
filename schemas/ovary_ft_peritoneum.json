@@ -483,7 +483,196 @@
         "Desmoplastic small round cell tumour",
         "Other (specify)"
       ],
-      "default": "High-grade serous carcinoma"
+      "default": "High-grade serous carcinoma",
+      "reference": {
+        "title": "Ovarian, fallopian tube & peritoneal carcinoma — WHO 5th edition subtypes",
+        "intro": "Key morphological and immunohistochemical discriminators across the five main tubo-ovarian carcinoma histotypes and key mimics (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "High-grade serous carcinoma (HGSC)",
+            "points": [
+              "Papillary, glandular, slit-like or solid architecture with marked nuclear pleomorphism (>3x nuclear size variation), prominent nucleoli and brisk mitoses (>12/10 HPF)",
+              "Immunoprofile: WT1 diffuse nuclear+, PAX8+, p53 mutant (overexpression, null or cytoplasmic) and diffuse block-positive p16; examine fallopian tubes via SEE-FIM for STIC"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/hgsc_ovary.jpg",
+                "caption": "Ovarian high-grade serous carcinoma (HGSC): papillary and solid-fenestrated malignant epithelium with slit-like spaces, dirty necrosis and marked nuclear pleomorphism (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_(3061775966).jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/hgsc_papillary.jpg",
+                "caption": "High-grade serous carcinoma (high power): cohesive nests and slit-like papillary spaces lined by markedly pleomorphic, hyperchromatic nuclei with prominent macronucleoli (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_-_omentum_2_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/hgsc_omentum.jpg",
+                "caption": "Omental high-grade serous carcinoma: complex branching papillae and solid clusters infiltrating omental fat with severe nuclear atypia and brisk mitotic activity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_-_omentum_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Low-grade serous carcinoma (LGSC) & serous borderline tumour (SBT)",
+            "points": [
+              "SBT shows hierarchical branching papillae and detached tufts without destructive invasion; microinvasion is <5 mm in greatest linear extent",
+              "LGSC shows destructive stromal invasion (>= 5 mm) by small nests, inverted macropapillae or micropapillae with uniform mild-to-moderate atypia, abundant psammoma bodies, WT1+ and wild-type p53"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/sbt_branching.jpg",
+                "caption": "Serous borderline tumour (SBT): classic hierarchical branching from broad oedematous fibrous papillae down to delicate detached epithelial tufts without destructive stromal invasion (H&E).",
+                "credit": "Amarvinita, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low_maginification_of_borderline_serous_tumor_of_the_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/sbt_microinvasion.jpg",
+                "caption": "Serous borderline tumour with microinvasion (<5 mm): small cluster of eosinophilic serous cells lying within a clear retraction space in the stroma beneath stratified borderline epithelium (H&E).",
+                "credit": "Amarvinita, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Microinvasion_in_a_borderline_serous_tumor_of_the_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/lgsc_psammoma.jpg",
+                "caption": "Low-grade serous carcinoma (LGSC): invasive small nests and micropapillae within clear stromal spaces accompanied by abundant laminated psammoma bodies and uniform mild-to-moderate nuclear atypia (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_low-grade_serous_carcinoma_of_ovary_(original).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Clear cell carcinoma",
+            "points": [
+              "Tubulocystic, papillary (with hyalinised cores) and solid architectures lined by clear glycogen-rich and hobnail cells; commonly arises in endometriosis",
+              "Immunoprofile: Napsin A+ (granular cytoplasmic), HNF1B+, PAX8+, WT1-negative, ER/PR-negative and usually wild-type p53; not formally graded (high-grade by definition)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/clear_cell_hobnail.jpg",
+                "caption": "Ovarian clear cell carcinoma (tubulocystic pattern): dilated tubules and cysts lined by atypical hobnail cells with projecting hyperchromatic nuclei and clear glycogen-rich cytoplasm (H&E).",
+                "credit": "Amarvinita, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High_magnification_of_tubulocystic_clear_cell_carcinoma_of_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/clear_cell_high.jpg",
+                "caption": "Ovarian clear cell carcinoma (solid/nested pattern): polygonal tumour cells with voluminous clear cytoplasm, distinct cell membranes and markedly atypical nuclei separated by fibrous septa (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_clear_cell_carcinoma_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/clear_cell_napsina.jpg",
+                "caption": "Napsin A immunohistochemistry in Müllerian clear cell carcinoma: granular cytoplasmic positivity confirming clear cell differentiation alongside HNF1B+, WT1- and ER-negative profile.",
+                "credit": "Murali R, Davidson B et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_Immunohistochemistry_in_clear_cell_carcinoma_hepatocyte_nuclear_factor_1-beta_(HNF1B)_and_napsin_A_in_clear_cell_carcinoma_of_the_endometrium.png"
+              }
+            ]
+          },
+          {
+            "heading": "Endometrioid carcinoma",
+            "points": [
+              "Confluent back-to-back tubular glands with smooth luminal borders, frequently with squamous morules or endometriosis background; graded 1–3 by solid non-squamous growth (<= 5%, 6–50%, >50%)",
+              "Immunoprofile: ER/PR+, PAX8+, vimentin+, WT1-negative and usually wild-type p53 (consider MMR/POLE/p53 molecular stratification); distinguish Grade 3 endometrioid from SET-pattern HGSC using WT1 and p53"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/type_endometrioid_g1.jpg",
+                "caption": "Endometrioid carcinoma (Grade 1 reference): confluent back-to-back tubular glands lined by stratified columnar cells with smooth luminal borders and mild-to-moderate atypia (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 2B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              },
+              {
+                "src": "assets/reference/endometrium/grade2_100x.jpg",
+                "caption": "Endometrioid carcinoma, architectural Grade 2 (6–50% solid non-squamous growth): confluent neoplastic glands admixed with solid sheets of non-squamous tumour cells (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 3C (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous carcinoma & mucinous borderline tumour",
+            "points": [
+              "Gastrointestinal-type mucinous epithelium often showing a benign-to-borderline-to-carcinoma continuum in large unilateral cysts; classify invasive growth (>= 5 mm) as expansile (confluent) vs infiltrative (destructive)",
+              "Immunoprofile: CK7+, variable CK20/CDX2, PAX8 variably+, WT1/ER/PR-negative; bilateral, <10 cm, surface-involving or infiltrative mucinous tumours require exclusion of GI/appendiceal/pancreatobiliary metastasis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_borderline.jpg",
+                "caption": "Ovarian mucinous borderline tumour: complex tufted papillae lined by stratified gastrointestinal-type mucinous epithelium with mild-to-moderate nuclear atypia and goblet cells, lacking destructive invasion (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_borderline_tumor_of_ovary_(2)_histopatholgy.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_expansile.jpg",
+                "caption": "Ovarian mucinous carcinoma, expansile (confluent) invasion: labyrinthine back-to-back malignant mucinous glands (>= 5 mm extent) with minimal or absent intervening stroma and no destructive desmoplasia (H&E).",
+                "credit": "Huin et al., J Clin Med 2022, Fig 1A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605042/"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_infiltrative.jpg",
+                "caption": "Ovarian mucinous carcinoma, infiltrative (destructive) invasion: irregular angulated malignant glands and small clusters haphazardly infiltrating desmoplastic ovarian stroma (always exclude GI/pancreatobiliary metastasis; H&E).",
+                "credit": "Huin et al., J Clin Med 2022, Fig 1B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605042/"
+              }
+            ]
+          },
+          {
+            "heading": "Carcinosarcoma (MMMT) & mesonephric-like adenocarcinoma",
+            "points": [
+              "Carcinosarcoma displays intimately admixed high-grade carcinoma (typically serous) and malignant homologous or heterologous sarcoma",
+              "Mesonephric-like adenocarcinoma forms small colloid-filled tubules and papillary/retiform patterns; characteristically GATA3+, TTF-1+, CD10 (luminal)+ and ER/PR/WT1-negative"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/type_cs_glands_pleomorphic.jpg",
+                "caption": "Carcinosarcoma (malignant mixed Müllerian tumour): biphasic high-grade malignant epithelium (usually serous-type) juxtaposed with pleomorphic sarcomatous stroma (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 5D (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              },
+              {
+                "src": "assets/reference/endometrium/type_mla_glands.jpg",
+                "caption": "Mesonephric-like adenocarcinoma: tightly packed small tubules and papillary/retiform architecture with bright eosinophilic intraluminal colloid-like secretions (GATA3+/TTF-1+/ER-/PR-; H&E).",
+                "credit": "Ogunmuyiwa et al., Case Rep Obstet Gynecol 2026, Fig 3A",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.1155/crog/9935815"
+              }
+            ]
+          },
+          {
+            "heading": "Adult granulosa cell tumour (sex cord–stromal reference)",
+            "points": [
+              "Diffuse, insular, trabecular or microfollicular (Call–Exner bodies) proliferation of uniform cells with pale grooved ('coffee-bean') nuclei",
+              "Immunoprofile: inhibin+, calretinin+, SF1+, FOXL2+ (FOXL2 c.402C>G mutation) and EMA-negative"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/granulosa_callexner.jpg",
+                "caption": "Adult granulosa cell tumour: insular and microfollicular nests of uniform pale-nucleated sex cord cells with longitudinal grooves forming classic Call–Exner microfollicles (inhibin+/FOXL2+; H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Granulosa_Cell_Tumor_of_the_Ovary_(5622301898).jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -567,6 +756,58 @@
           "Endometrioid carcinoma",
           "Endometrioid carcinoma, seromucinous type"
         ]
+      },
+      "reference": {
+        "title": "Endometrioid carcinoma — Architectural grading (Grades 1–3)",
+        "intro": "Grade ovarian endometrioid carcinoma using the FIGO/WHO solid non-squamous growth thresholds; upgrade by 1 grade if marked Grade 3 nuclear atypia predominates (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Grade 1 (5% or less solid non-squamous growth)",
+            "points": [
+              "Predominantly well-formed confluent tubular glands; exclude squamous morules when calculating solid growth percentage"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/grade1_glands_100x.jpg",
+                "caption": "Endometrioid carcinoma, architectural Grade 1 (<= 5% solid non-squamous growth): crowded branching glands with minimal intervening stroma (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 2A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              }
+            ]
+          },
+          {
+            "heading": "Grade 2 (6–50% solid non-squamous growth)",
+            "points": [
+              "Confluent endometrioid glands admixed with 6–50% solid sheets of non-squamous glandular tumour cells"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/grade2_100x.jpg",
+                "caption": "Endometrioid carcinoma, architectural Grade 2 (6–50% solid non-squamous growth): confluent neoplastic glands admixed with solid sheets of non-squamous tumour cells (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 3C (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              }
+            ]
+          },
+          {
+            "heading": "Grade 3 (>50% solid non-squamous growth)",
+            "points": [
+              "Predominantly solid sheets; confirm WT1-negative to exclude solid/pseudo-endometrioid HGSC"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/grade3_solid_100x.jpg",
+                "caption": "Endometrioid carcinoma, architectural Grade 3 (>50% solid non-squamous growth): diffuse solid sheets with only focal residual glandular lumina; confirm WT1-negative and evaluate p53/MMR (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 4D (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -603,6 +844,50 @@
       "showIf": {
         "field": "histType",
         "is": "Mucinous adenocarcinoma"
+      },
+      "reference": {
+        "title": "Mucinous carcinoma — Expansile vs infiltrative growth-pattern grading",
+        "intro": "Growth-pattern-based grading (expansile vs infiltrative) is the primary prognostic classifier for ovarian mucinous carcinoma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Low-grade — Expansile (confluent) invasion",
+            "points": [
+              "Confluent, labyrinthine back-to-back malignant mucinous glands (>= 5 mm) with little or no intervening stroma and no destructive stromal response; excellent stage I prognosis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_expansile.jpg",
+                "caption": "Ovarian mucinous carcinoma, expansile (confluent) invasion: labyrinthine back-to-back malignant mucinous glands (>= 5 mm extent) with minimal or absent intervening stroma and no destructive desmoplasia (H&E).",
+                "credit": "Huin et al., J Clin Med 2022, Fig 1A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605042/"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_borderline.jpg",
+                "caption": "Ovarian mucinous borderline tumour: complex tufted papillae lined by stratified gastrointestinal-type mucinous epithelium with mild-to-moderate nuclear atypia and goblet cells, lacking destructive invasion (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_borderline_tumor_of_ovary_(2)_histopatholgy.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "High-grade — Infiltrative (destructive) invasion",
+            "points": [
+              "Destructive stromal invasion (>10% of tumour) by irregular malignant glands, clusters or single cells in desmoplastic stroma; higher risk of nodal/extraovarian spread and mimics metastatic GI/pancreatobiliary adenocarcinoma"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_infiltrative.jpg",
+                "caption": "Ovarian mucinous carcinoma, infiltrative (destructive) invasion: irregular angulated malignant glands and small clusters haphazardly infiltrating desmoplastic ovarian stroma (always exclude GI/pancreatobiliary metastasis; H&E).",
+                "credit": "Huin et al., J Clin Med 2022, Fig 1B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605042/"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -639,7 +924,67 @@
         "Involved by invasive carcinoma",
         "Cannot be determined"
       ],
-      "default": "Not involved (representative sections)"
+      "default": "Not involved (representative sections)",
+      "reference": {
+        "title": "Fallopian tube mucosa (SEE-FIM) — STIC & benign background",
+        "intro": "Complete fimbrial and tubal examination per the SEE-FIM protocol establishes primary site assignment in HGSC (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Serous tubal intraepithelial carcinoma (STIC)",
+            "points": [
+              "Abruptly demarcated fimbrial epithelium with loss of polarity, nuclear pleomorphism, hyperchromasia, loss of cilia and mitotic/apoptotic activity",
+              "Confirm with abnormal mutant p53 (strong diffuse overexpression or complete null) AND elevated Ki-67 (>10%); distinguishes STIC from p53 signature (bland morphology, low Ki-67)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_he.jpg",
+                "caption": "Serous tubal intraepithelial carcinoma (STIC): stratified fimbrial epithelium displaying loss of polarity, loss of cilia, high nuclear-to-cytoplasmic ratio, pleomorphic nuclei and epithelial tufting (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_high.jpg",
+                "caption": "STIC on p53 immunohistochemistry (high power): abrupt transition from wild-type/negative benign ciliated tubal epithelium (left) to intense diffuse nuclear p53 mutant overexpression (right).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_low.jpg",
+                "caption": "STIC on p53 immunohistochemistry (low power): sharply demarcated segment of diffusely p53-overexpressing fimbrial epithelium contrasting with unstained benign tubal plicae (SEE-FIM).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Benign Müllerian inclusions & endometriosis",
+            "points": [
+              "Endosalpingiosis shows single-layered bland ciliated tubal epithelium without stratification or atypia",
+              "Ovarian/peritoneal endometriosis provides the precursor substrate for clear cell and endometrioid carcinomas"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/endosalpingiosis_high.jpg",
+                "caption": "Endosalpingiosis (benign mimic): small cyst lined by single-layered bland ciliated tubal-type epithelium without stratification, atypia or destructive stromal reaction (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endosalpingiosis_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/endometriosis_glands.jpg",
+                "caption": "Endometriosis (precursor background for clear cell & endometrioid carcinoma): benign endometrial-type glands encircled by cellular endometrial stroma with haemosiderin-laden macrophages (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_ovary.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "lvi",
@@ -679,7 +1024,81 @@
         "Subclonal abnormal (specify)",
         "Cannot be determined (explain)"
       ],
-      "default": "Not performed"
+      "default": "Not performed",
+      "reference": {
+        "title": "p53 immunohistochemistry — Wild-type vs mutant patterns (Köbel criteria)",
+        "intro": "Interpret p53 strictly against an intact positive internal control (stromal cells/lymphocytes); mutant patterns are strong surrogates for TP53 mutation in HGSC and STIC (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Normal (wild-type) p53",
+            "points": [
+              "Admixture of negative, weakly positive and scattered strongly positive tumour nuclei (typically 1–80% with variable intensity); characteristic of LGSC, most endometrioid and clear cell carcinomas"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_wildtype.jpg",
+                "caption": "p53 wild-type (normal) pattern: variable staining intensity in a heterogeneous admixture of negative, weakly positive and scattered strongly positive tumour nuclei.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_endometrial_endometrioid_carcinoma_with_wild-type_pattern_of_p53_expression.png"
+              }
+            ]
+          },
+          {
+            "heading": "Abnormal: Overexpression (>80–90% strong diffuse nuclear)",
+            "points": [
+              "Uniform intense nuclear positivity across virtually all tumour nuclei (missense TP53 mutation); hallmark of HGSC and STIC"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_overexpression.jpg",
+                "caption": "p53 abnormal — overexpression (missense mutation): uniform, strong diffuse nuclear positivity in >80–90% of tumour cell nuclei.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_high.jpg",
+                "caption": "STIC on p53 immunohistochemistry (high power): abrupt transition from wild-type/negative benign ciliated tubal epithelium (left) to intense diffuse nuclear p53 mutant overexpression (right).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Abnormal: Complete absence (null pattern)",
+            "points": [
+              "0% nuclear staining throughout the tumour with definite weak-to-moderate positivity in internal stromal/lymphoid controls (truncating/frameshift TP53 mutation); never call null without a verified internal control"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_null.jpg",
+                "caption": "p53 abnormal — complete absence (null mutation): 0% nuclear staining in tumour glands alongside preserved weak-to-moderate internal control staining in adjacent stromal cells and lymphocytes.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              }
+            ]
+          },
+          {
+            "heading": "Abnormal: Cytoplasmic expression",
+            "points": [
+              "Unequivocal diffuse cytoplasmic positivity with absent or weak nuclear staining (rare nuclear-localisation-domain TP53 mutation)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_cytoplasmic.jpg",
+                "caption": "p53 abnormal — cytoplasmic pattern: unequivocal diffuse cytoplasmic staining (with or without weak nuclear reactivity) caused by nuclear-localisation-domain TP53 mutation.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "p53Detail",
@@ -894,6 +1313,65 @@
       "showIf": {
         "field": "neoadjuvant",
         "truthy": true
+      },
+      "reference": {
+        "title": "Chemotherapy Response Score (CRS 1–3) for omental HGSC",
+        "intro": "Böhm 3-tier histological regression score assessed on the single omental block showing the least chemotherapy response (most viable tumour) after NACT (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "CRS1 (no definite or minimal response)",
+            "points": [
+              "Mainly viable tumour sheets or nodules with no or only minimal focal regression-associated fibroinflammatory changes"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/crs1_no_response.jpg",
+                "caption": "Chemotherapy Response Score CRS1 (no or minimal response): confluent sheets of viable high-grade serous carcinoma with minimal or absent regression-associated fibroinflammatory stroma (H&E).",
+                "credit": "Inzani et al., Front Oncol 2022, Fig 1D (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866564/"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/hgsc_omentum.jpg",
+                "caption": "Omental high-grade serous carcinoma: complex branching papillae and solid clusters infiltrating omental fat with severe nuclear atypia and brisk mitotic activity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_-_omentum_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "CRS2 (moderate / partial response)",
+            "points": [
+              "Appreciable multifocal or diffuse regression-associated fibroinflammatory changes alongside easily identifiable residual viable tumour nodules (>2 mm)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/crs2_partial.jpg",
+                "caption": "Chemotherapy Response Score CRS2 (moderate / partial response): appreciable fibroinflammatory regression alongside easily identifiable multifocal viable tumour nodules >2 mm (H&E).",
+                "credit": "Inzani et al., Front Oncol 2022, Fig 1C (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866564/"
+              }
+            ]
+          },
+          {
+            "heading": "CRS3 (complete or near-complete response)",
+            "points": [
+              "Dense hyalinised fibrosis, foamy macrophages, cholesterol clefts and psammoma bodies with no residual tumour OR only scattered individual cells / microscopic foci all <= 2 mm"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/crs3_marked.jpg",
+                "caption": "Chemotherapy Response Score CRS3 (complete or near-complete response): extensive hyalinised fibrosis, foamy macrophages and calcification with absent tumour or only scattered microscopic foci <2 mm (H&E).",
+                "credit": "Inzani et al., Front Oncol 2022, Fig 1A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866564/"
+              }
+            ]
+          }
+        ]
       }
     },
     {

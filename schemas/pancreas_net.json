@@ -2,7 +2,7 @@
  "id": "pancreas_net",
  "version": "2026.11",
  "name": "Pancreatic neuroendocrine tumour resection",
- "shortName": "Pancreas \u00b7 neuroendocrine tumour (PanNET)",
+ "shortName": "Pancreas · neuroendocrine tumour (PanNET)",
  "label": "Pancreas NET",
  "organ": "PANCREAS",
  "system": "Hepatobiliary",
@@ -246,33 +246,72 @@
     "Not applicable"
    ],
    "reference": {
-    "title": "WHO 5th grading of pancreatic neuroendocrine tumours (PanNET G1\u2013G3 vs PanNEC)",
+    "title": "WHO 5th grading of pancreatic neuroendocrine tumours (PanNET G1–G3 vs PanNEC)",
     "intro": "Assign the higher grade whenever mitotic rate and Ki-67 labelling index fall into different tiers. Count mitoses in 10 mm2 (42 HPF with 22 mm eyepiece / x40 objective) and divide by 5 for mitoses per 2 mm2; count >= 500 tumour cells in the Ki-67 hot spot.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "WHO 5th Grade Cutoffs (PanNET)",
       "points": [
        "G1: < 2 mitoses / 2 mm2 AND Ki-67 < 3%.",
-       "G2: 2\u201320 mitoses / 2 mm2 OR Ki-67 3\u201320%.",
-       "G3: > 20 mitoses / 2 mm2 OR Ki-67 > 20% (retains well-differentiated organoid architecture, uniform chromatin, DAXX/ATRX loss, preserved Rb and wild-type p53)."
+       "G2: 2–20 mitoses / 2 mm2 OR Ki-67 3–20%.",
+       "G3: > 20 mitoses / 2 mm2 OR Ki-67 > 20% (retains well-differentiated organoid/trabecular architecture, uniform salt-and-pepper chromatin, DAXX/ATRX loss, preserved Rb, and wild-type p53)."
       ],
       "links": [
        {
         "label": "ExpertPath: Pancreatic Neuroendocrine Tumour",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_net/pannet_trabecular_intermed.jpg",
+        "caption": "Well-differentiated PanNET (intermediate power): classic nested, trabecular, and gyriform organoid architecture separated by delicate capillary-rich stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_neuroendocrine_tumour_-_2_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannet_salt_pepper_he.jpg",
+        "caption": "PanNET cytomorphology: uniform round-to-ovoid nuclei with classic coarsely stippled 'salt-and-pepper' chromatin and eccentric eosinophilic cytoplasm (H&E).",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatic_well-differentiated_neuroendocrine_tumor_with_vesicular_and_salt-and-pepper_chromatin.jpg"
+       },
+       {
+        "src": "assets/reference/gi_net/net_mitosis.jpg",
+        "caption": "Mitotic figure in a well-differentiated neuroendocrine tumour (centre): scan 10 mm2 in the most mitotically active region and report mitoses per 2 mm2 alongside the Ki-67 hot-spot index (H&E).",
+        "credit": "Mikael Häggström",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mitosis_in_a_neuroendocrine_tumor_(original).jpg"
+       }
       ]
      },
      {
       "heading": "PanNET G3 vs poorly differentiated PanNEC",
       "points": [
-       "PanNEC (small cell or large cell) shows marked pleomorphism, diffuse sheets, geographic necrosis, Ki-67 typically > 55%, abnormal p53, Rb loss, and retained DAXX/ATRX \u2014 report PanNEC using the exocrine pancreas carcinoma protocol rather than the PanNET protocol."
+       "PanNEC (small cell or large cell) shows marked pleomorphism, diffuse sheets, geographic necrosis, Ki-67 typically > 55%, abnormal p53, Rb loss, and retained DAXX/ATRX — report PanNEC using the exocrine pancreas carcinoma protocol rather than the PanNET protocol."
       ],
       "links": [
        {
         "label": "ExpertPath: Pancreatic Neuroendocrine Carcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_net/pannec_large_cell.jpg",
+        "caption": "Large cell neuroendocrine carcinoma pattern (reference): sheets and organoid nests of large pleomorphic cells with vesicular nuclei, prominent nucleoli, brisk mitoses, and geographic necrosis (H&E).",
+        "credit": "Yale Rosen, MD, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Large_cell_neuroendocrine_carcinoma_(5020526910).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannec_small_cell.jpg",
+        "caption": "Small cell neuroendocrine carcinoma pattern (reference): tightly packed sheets of high-N:C-ratio hyperchromatic cells with nuclear moulding, crush artefact, and extensive apoptosis/necrosis (H&E).",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_small_cell_carcinoma.jpg"
        }
       ]
      }
@@ -311,19 +350,71 @@
    ],
    "reference": {
     "title": "Functional vs non-functional PanNET & hereditary syndromes",
-    "intro": "Functional classification is a clinical diagnosis (hormone hypersecretion syndrome) \u2014 hormone IHC positivity alone without a clinical syndrome does NOT make a PanNET functional.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "Functional classification is a clinical diagnosis (hormone hypersecretion syndrome) — hormone IHC positivity alone without a clinical syndrome does NOT make a PanNET functional.",
+    "note": "Photomicrographs are from Wikimedia Commons under CC BY / CC BY-SA / Public domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Clinical syndromes & MEN1 / VHL clues",
+      "heading": "Insulinoma & gastrinoma histology",
+      "points": [
+       "Insulinoma: typically small (< 2 cm), solitary, well-circumscribed; classic trabecular/solid growth often accompanied by distinctive hyalinised eosinophilic stromal amyloid (islet amyloid polypeptide / amylin, Congo red positive); insulin IHC shows variable granular cytoplasmic staining.",
+       "Gastrinoma: frequently arises in the gastrinoma triangle (pancreatic head or duodenum); gyriform/trabecular or pseudoglandular nests; clinically associated with Zollinger–Ellison syndrome and MEN1."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Functional Pancreatic Neuroendocrine Tumours",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_net/pannet_insulinoma_he.jpg",
+        "caption": "Pancreatic insulinoma: uniform neuroendocrine cells arranged in ribbons, nests, and trabeculae with bland round nuclei (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_insulinoma_(1).JPG"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannet_insulinoma_amyloid_he.jpg",
+        "caption": "Insulinoma with stromal amyloid: acellular eosinophilic hyalinised amyloid deposits separating nests of monotonous tumour cells — a classic morphologic clue to insulinoma (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_insulinoma_(2).JPG"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannet_insulinoma_insulin_ihc.jpg",
+        "caption": "Insulin IHC in pancreatic insulinoma: diffuse cytoplasmic positivity confirming beta-cell hormone production (interpret as functional only with clinical hypoglycaemia).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_insulinoma_(4)_Insulin_immuostain.JPG"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannet_gastrinoma_he.jpg",
+        "caption": "Pancreatic gastrinoma: anastomosing trabeculae and nests of uniform neuroendocrine cells with finely stippled chromatin and delicate fibrovascular septa (H&E).",
+        "credit": "Armed Forces Institute of Pathology, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastrinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Clinical syndromes & MEN1 / VHL / NF1 clues",
       "points": [
        "Multifocal PanNETs or background microadenomatosis (< 5 mm microadenomas) strongly suggest MEN1, VHL, NF1, or TSC.",
-       "Clear-cell lipid-rich PanNET is associated with VHL; psammomatous somatostatinoma in the periampullary duodenum is associated with NF1."
+       "Clear-cell lipid-rich PanNET is associated with VHL; psammomatous somatostatinoma in the periampullary duodenum (glandular architecture with concentric calcified psammoma bodies) is classically associated with NF1."
       ],
       "links": [
        {
         "label": "ExpertPath: Pancreatic Neuroendocrine Tumour Syndromes",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_net/pannet_duodenal_gastrinoma.jpg",
+        "caption": "Periampullary / duodenal gastrinoma: cribriform and nested well-differentiated neuroendocrine tumour within the duodenal submucosa — correlate with serum gastrin and screen for MEN1 when multifocal (H&E).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Well-differentiated_neuroendocrine_tumor_of_the_duodenum_(3048456334).jpg"
        }
       ]
      }
@@ -402,20 +493,58 @@
     "Cannot be assessed"
    ],
    "reference": {
-    "title": "AJCC 9th staging of pancreatic neuroendocrine tumours (pT1\u2013pT4, pM1a\u2013c)",
-    "intro": "Unlike exocrine PDAC, peripancreatic soft tissue extension alone does NOT upstage a PanNET to pT3 \u2014 size cutoffs (<2 cm, 2\u20134 cm, >4 cm) govern pT1\u2013pT3 unless duodenum, ampulla, CBD (pT3), adjacent organs, or large vessel walls (pT4) are invaded.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "title": "AJCC 9th staging (pT1–pT4, pM1a–c) & neuroendocrine IHC",
+    "intro": "Unlike exocrine PDAC, peripancreatic soft tissue extension alone does NOT upstage a PanNET to pT3 — size cut-offs (<2 cm, 2–4 cm, >4 cm) govern pT1–pT3 unless duodenum, ampulla, CBD (pT3), adjacent organs, or large vessel walls (pT4) are invaded.",
+    "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "Key AJCC 9th pT and pM rules",
       "points": [
-       "pT1: < 2 cm, limited to pancreas; pT2: 2\u20134 cm, limited to pancreas; pT3: > 4 cm OR invades duodenum / ampulla / common bile duct; pT4: invades stomach, spleen, colon, adrenal gland, or wall of large vessels.",
+       "pT1: < 2 cm, limited to pancreas; pT2: 2–4 cm, limited to pancreas; pT3: > 4 cm OR invades duodenum / ampulla / common bile duct; pT4: invades stomach, spleen, colon, adrenal gland, or wall of large vessels.",
        "pM1a: liver only; pM1b: extrahepatic site(s) only; pM1c: both hepatic and extrahepatic sites."
       ],
       "links": [
        {
         "label": "ExpertPath: Staging of Pancreatic Neuroendocrine Tumours",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_net/pannet_high_mag.jpg",
+        "caption": "PanNET (high power): uniform neuroendocrine tumour cells with eosinophilic cytoplasm and stippled chromatin — assess capsular, lymphovascular, perineural, and adjacent-organ invasion carefully (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_neuroendocrine_tumour_-_2_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Neuroendocrine & prognostic IHC (Synaptophysin, Chromogranin A, DAXX / ATRX)",
+      "points": [
+       "Confirm neuroendocrine differentiation with synaptophysin, chromogranin A, and INSM1; SSTR2A strong membranous staining supports peptide receptor radionuclide therapy (PRRT) eligibility.",
+       "Loss of nuclear DAXX or ATRX expression correlates with alternative lengthening of telomeres (ALT), larger tumour size, and higher risk of metastasis, and helps separate PanNET G3 from PanNEC."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Pancreatic Neuroendocrine Tumour Immunohistochemistry",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_net/pannet_synaptophysin.jpg",
+        "caption": "Synaptophysin IHC in neuroendocrine tumour: strong diffuse cytoplasmic staining confirming neuroendocrine lineage.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Synaptophysin_immunohistochemistry_of_neuroendocrine_tumor.jpg"
+       },
+       {
+        "src": "assets/reference/gi_net/net_chromogranin.jpg",
+        "caption": "Chromogranin A IHC (GI NET reference): intense granular cytoplasmic positivity highlighting neurosecretory granules in well-differentiated NET cells.",
+        "credit": "CoRus13",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastric_neuroendocrine_tumor_(chromogranin),_intermed._mag.jpg"
        }
       ]
      }
@@ -435,20 +564,29 @@
    ],
    "reference": {
     "title": "PanNET resection margins by procedure",
-    "intro": "Report the procedure-specific pancreatic parenchymal, bile duct, uncinate/SMA, and enteric margins (CAP 5.0.1.0).",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "Report the procedure-specific pancreatic parenchymal, bile duct, uncinate/SMA, and enteric margins (CAP 5.0.1.0). Enucleated PanNETs frequently abut a thin fibrous pseudocapsule at the inked margin.",
+    "note": "Photomicrograph from Wikimedia Commons under a CC BY-SA licence. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Procedure-specific margins",
+      "heading": "Procedure-specific margins & capsule interface",
       "points": [
        "Distal pancreatectomy: proximal pancreatic parenchymal margin and posterior/anterior retroperitoneal soft tissue surfaces.",
        "Pancreaticoduodenectomy (Whipple): pancreatic neck, bile duct, uncinate (SMA/retroperitoneal), and proximal/distal GI margins.",
-       "Enucleation: inked circumferential pancreatic parenchymal rim."
+       "Enucleation: inked circumferential pancreatic parenchymal rim; inspect the pseudocapsule interface for microscopic transcapsular buds reaching ink."
       ],
       "links": [
        {
         "label": "ExpertPath: Pancreas Specimen Handling",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_net/pannet_organoid_low.jpg",
+        "caption": "PanNET parenchymal interface (low power): pushing circumscribed border separated from residual pancreatic parenchyma by fibrous stroma — trace inked transection and enucleation margins carefully for focal tumour extension (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_neuroendocrine_tumour_--_low_mag.jpg"
        }
       ]
      }

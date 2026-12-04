@@ -309,6 +309,15 @@
         "label": "ExpertPath: Bone Tumors, Staging",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/osteosarcoma_cortex_gross.jpg",
+        "caption": "Distal femur osteosarcoma (gross sagittal slab): destructive metaphyseal medullary tumour with full-thickness cortical destruction and extraosseous soft tissue extension.",
+        "credit": "Denis Desaulniers / Bernard Têtu, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Macro_F%C3%A9mur_-_Ost%C3%A9osarcome_55-o.apatho-1455i-femur.jpg"
+       }
       ]
      },
      {
@@ -318,6 +327,21 @@
        "pT2: 1 segment with extraosseous extension OR 2 segments without extraosseous extension (a <= 80 mm, b > 80 mm).",
        "pT3: 2 segments with extraosseous extension (a <= 80 mm, b > 80 mm).",
        "pT4a: involves sacroiliac joint and extends medial to sacral neuroforamen; pT4b: encasement of external iliac vessels or gross tumour thrombus in major pelvic vessels. No AJCC 8th stage groups."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/chondrosarcoma_permeation.jpg",
+        "caption": "Chondrosarcoma marrow permeation: neoplastic hyaline/myxoid cartilage infiltrating marrow spaces and entrapping pre-existing red lamellar host bone trabeculae (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_Grade2_MP_PA.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Chondrosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
       ]
      },
      {
@@ -325,6 +349,28 @@
       "points": [
        "pT1: confined to 1 or 2 adjacent vertebral segments; pT2: 3 adjacent segments; pT3: >= 4 adjacent or any nonadjacent segments.",
        "pT4a: extension into the spinal canal; pT4b: gross vascular invasion or tumour thrombus in the great vessels. No AJCC 8th stage groups."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/chordoma.jpg",
+        "caption": "Conventional chordoma: cords and nests of epithelioid cells with multivacuolated bubbly cytoplasm (physaliphorous cells) in abundant basophilic myxoid stroma; brachyury positive (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chordoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bone_tumour/chordoma_brachyury.jpg",
+        "caption": "Brachyury (TBXT) immunohistochemistry in chordoma: diffuse strong nuclear positivity confirming notochordal lineage and separating chordoma from chondrosarcoma (brachyury IHC).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chordoma_brachyury_immunohistochemistry.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Chordoma",
+        "url": "https://app.expertpath.com/"
+       }
       ]
      }
     ],
@@ -509,6 +555,15 @@
         "label": "ExpertPath: Chondrosarcoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/chondrosarcoma_permeation.jpg",
+        "caption": "Chondrosarcoma marrow permeation: neoplastic hyaline/myxoid cartilage infiltrating marrow spaces and entrapping pre-existing red lamellar host bone trabeculae (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_Grade2_MP_PA.jpg"
+       }
       ]
      },
      {
@@ -516,6 +571,28 @@
       "points": [
        "Deep endosteal scalloping (> 2/3 of cortical thickness) favours ACT/chondrosarcoma over enchondroma.",
        "Full-thickness cortical breakthrough with extraosseous soft tissue extension directly upstages pelvic bone sarcomas (pT1 -> pT2/pT3) and defines the closest soft tissue surgical margin."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/osteosarcoma_cortex_gross.jpg",
+        "caption": "Distal femur osteosarcoma (gross sagittal slab): destructive metaphyseal medullary tumour with full-thickness cortical destruction and extraosseous soft tissue extension.",
+        "credit": "Denis Desaulniers / Bernard Têtu, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Macro_F%C3%A9mur_-_Ost%C3%A9osarcome_55-o.apatho-1455i-femur.jpg"
+       },
+       {
+        "src": "assets/reference/bone_tumour/osteosarcoma_low.jpg",
+        "caption": "High-grade osteosarcoma (low power): destructive cellular sarcoma breaching cortical bone into adjacent extraosseous soft tissue (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_-_low_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Conventional Osteosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
       ]
      },
      {
@@ -523,6 +600,21 @@
       "points": [
        "Parosteal osteosarcoma, periosteal osteosarcoma, high-grade surface osteosarcoma and periosteal chondrosarcoma arise on the cortical surface.",
        "Document whether the underlying cortex is breached and whether medullary canal invasion is present (seen in ~25% of parosteal osteosarcomas; does not by itself signify dedifferentiation)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/osteosarcoma_parosteal.jpg",
+        "caption": "Parosteal osteosarcoma: parallel (\"streamer-like\") woven and lamellar bone trabeculae separated by a bland, low-grade fibroblastic spindle cell stroma (MDM2 amplified) (H&E).",
+        "credit": "藤澤孝志",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Parosteal_osteosarcoma.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Parosteal Osteosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
       ]
      }
     ],
@@ -816,6 +908,20 @@
         "credit": "Sarahkayb",
         "license": "CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_Mesenchymal_MP5_PA.JPG"
+       },
+       {
+        "src": "assets/reference/bone_tumour/chondrosarcoma_g2.jpg",
+        "caption": "Grade 2 conventional chondrosarcoma: increased cellularity with plump hyperchromatic chondrocyte nuclei, frequent binucleation and focal myxoid matrix change (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_Grade2_HP_PA_copy.jpg"
+       },
+       {
+        "src": "assets/reference/bone_tumour/chondrosarcoma_clear_cell.jpg",
+        "caption": "Clear cell chondrosarcoma: epiphyseal tumour composed of sheets of large round-to-oval cells with abundant clear cytoplasm, central vesicular nuclei and woven bone spicules (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_ClearCell_HP_PA.jpg"
        }
       ],
       "links": [
@@ -864,6 +970,13 @@
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Chordoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bone_tumour/chordoma_brachyury.jpg",
+        "caption": "Brachyury (TBXT) immunohistochemistry in chordoma: diffuse strong nuclear positivity confirming notochordal lineage and separating chordoma from chondrosarcoma (brachyury IHC).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chordoma_brachyury_immunohistochemistry.jpg"
        }
       ],
       "links": [
@@ -922,6 +1035,32 @@
       "points": [
        "Epithelioid haemangioma (not staged) vs epithelioid haemangioendothelioma (WWTR1::CAMTA1 or YAP1::TFE3) vs angiosarcoma of bone (CD31/ERG positive, marked atypia and vasoformative/solid sheets).",
        "Primary leiomyosarcoma, rhabdomyosarcoma and undifferentiated pleomorphic sarcoma (UPS) of bone are diagnoses of exclusion requiring sampling to rule out dedifferentiated chondrosarcoma or osteosarcoma."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/angiosarcoma_bone.jpg",
+        "caption": "Epithelioid angiosarcoma: irregular blood-filled vasoformative channels and solid sheets of markedly atypical epithelioid endothelial cells (CD31 / ERG positive) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Epithelioid_angiosarcoma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bone_tumour/ehe_bone.jpg",
+        "caption": "Epithelioid haemangioendothelioma: cords and single atypical epithelioid endothelial cells with intracytoplasmic lumina (\"blister cells\") in myxohyaline stroma (WWTR1::CAMTA1) (H&E).",
+        "credit": "JMGardner / Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Epithelioid_hemangioendothelioma.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Angiosarcoma of Bone",
+        "url": "https://app.expertpath.com/"
+       },
+       {
+        "label": "ExpertPath: Epithelioid Hemangioendothelioma of Bone",
+        "url": "https://app.expertpath.com/"
+       }
       ]
      }
     ],
@@ -1010,6 +1149,21 @@
       "points": [
        "Grade 2 chondrosarcoma: increased cellularity, larger plump vesicular/hyperchromatic nuclei with visible nucleoli, frequent binucleation, myxoid matrix change, rare mitoses (< 2 per 10 HPF), and focal necrosis.",
        "Periosteal osteosarcoma is classically intermediate grade (G2). Note: AJCC 8th edition groups G2 with G3 as high grade for appendicular stage grouping (IIA/IIB/III)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/chondrosarcoma_g2.jpg",
+        "caption": "Grade 2 conventional chondrosarcoma: increased cellularity with plump hyperchromatic chondrocyte nuclei, frequent binucleation and focal myxoid matrix change (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_Grade2_HP_PA_copy.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Chondrosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
       ]
      },
      {
@@ -1032,6 +1186,13 @@
         "credit": "Sarahkayb",
         "license": "CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_Dedifferentiated_HP_PA.jpg"
+       },
+       {
+        "src": "assets/reference/bone_tumour/chondrosarcoma_g3.jpg",
+        "caption": "Grade 3 conventional chondrosarcoma: marked hypercellularity, severe nuclear pleomorphism and spindle-cell morphology within myxoid chondroid matrix (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bone_Chondrosarcoma_Grade3_HP_PA.JPG"
        }
       ],
       "links": [
@@ -1323,6 +1484,15 @@
         "label": "ExpertPath: Conventional Osteosarcoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/necrotic_bone_low.jpg",
+        "caption": "Non-viable necrotic bone matrix (intermediate power): acellular eosinophilic bone trabeculae with empty osteocyte lacunae and necrotic acellular marrow — reference benchmark for recognising non-viable treated osteoid/bone (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Necrotic_bone_--_intermed_mag.jpg"
+       }
       ]
      },
      {
@@ -1330,6 +1500,21 @@
       "points": [
        "Sheets or confluent nests of viable pleomorphic tumour cells with intact nuclear detail and mitotic figures remaining across > 10% of the mapped tumour area.",
        "Record the estimated percentage across the entire mapped cross-section, not from a single block."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/osteosarcoma_viable_high.jpg",
+        "caption": "Viable high-grade osteosarcoma: sheets of intact markedly pleomorphic tumour cells with prominent nucleoli and mitotic figures adjacent to malignant osteoid (contrast with acellular treated matrix) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_-_very_high_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Conventional Osteosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
       ]
      },
      {
@@ -1337,10 +1522,26 @@
       "points": [
        "Non-viable tumour: coagulative/geographic necrosis, acellular/hyalinised osteoid or chondroid matrix with empty lacunae, loose fibrous replacement, haemorrhage, haemosiderin and foamy histiocytes.",
        "Residual acellular osteoid without viable malignant cells counts as non-viable (necrotic/treated) tumour."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bone_tumour/necrotic_bone_lacunae.jpg",
+        "caption": "Non-viable acellular bone matrix (high power): empty osteocyte lacunae lacking viable nuclei — residual acellular osteoid without viable malignant cells counts as non-viable treated tumour (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Necrotic_bone_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bone_tumour/osteosarcoma_conv.jpg",
+        "caption": "Conventional high-grade osteosarcoma: markedly pleomorphic malignant mesenchymal cells directly producing irregular lace-like eosinophilic neoplastic osteoid (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_-_high_mag.jpg"
+       }
       ]
      }
     ],
-    "note": "No openly licensed bone sarcoma post-chemotherapy histology photograph was included; criteria follow CAP Bone 4.2.0.0 and Huvos grading. ExpertPath pages open with your own ExpertPath login; the app holds none of their images."
+    "note": "Criteria follow CAP Bone 4.2.0.0 and Huvos grading. Necrotic bone micrographs serve as acellular-matrix visual benchmarks alongside viable osteosarcoma. ExpertPath pages open with your own ExpertPath login; the app holds none of their images."
    }
   },
   {

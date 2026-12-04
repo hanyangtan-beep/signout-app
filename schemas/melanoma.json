@@ -208,30 +208,167 @@
     "Other histologic subtype not listed (specify)"
    ],
    "reference": {
-    "title": "WHO 5th cutaneous melanoma & AJCC 8th microstaging",
-    "intro": "Report Breslow thickness to the nearest 0.1 mm (not 0.01 mm). In AJCC 8th, pT1 splits at 0.8 mm (pT1a < 0.8 mm non-ulcerated; pT1b < 0.8 mm ulcerated or 0.8–1.0 mm); mitotic rate is still required for prognosis but no longer governs pT1a/b.",
+    "title": "WHO 5th cutaneous melanoma subtypes",
+    "intro": "WHO 5th edition classifies cutaneous melanoma by cumulative sun damage (CSD) pathway and histological growth pattern (never printed).",
+    "columns": 2,
     "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Microstaging, microsatellites & molecular testing",
+      "heading": "Superficial spreading melanoma (low-CSD melanoma)",
       "points": [
-       "Breslow thickness is measured from the top of the granular layer (or base of ulcer) to the deepest invasive melanoma cell (excluding adventitial/adnexal extension and microsatellites).",
-       "Microsatellites (any discontinuous dermal/subcutaneous nest separated from main tumour by normal tissue), satellites, or in-transit metastases upstage N to pN1c (0 nodes), pN2c (1 node), or pN3c (>= 2 nodes).",
-       "IHC/molecular: SOX10, S100, Melan-A, HMB45, PRAME; test BRAF V600E/K (and NRAS/KIT for acral/high-CSD) on stage III/IV or high-risk resected disease."
-      ],
-      "links": [
-       {
-        "label": "ExpertPath: Cutaneous Melanoma",
-        "url": "https://app.expertpath.com/"
-       }
+       "Asymmetrical, poorly circumscribed junctional proliferation with prominent upward pagetoid (\"buckshot\") scatter of atypical epithelioid melanocytes across the epidermis.",
+       "Dermal invasive component shows confluent irregular nests lacking maturation with depth, nuclear pleomorphism and dermal mitoses; frequently BRAF V600E mutated."
       ],
       "images": [
        {
         "src": "assets/reference/melanoma/mel_ssm.jpg",
-        "caption": "Superficial spreading melanoma: dermoscopy, reflectance confocal microscopy and correlated histopathology showing atypical melanocytic proliferation.",
-        "credit": "Juliana Casagrande Tavoloni Braga et al.",
+        "caption": "Superficial spreading melanoma (low-CSD melanoma): irregular confluent junctional and pagetoid nests of atypical epithelioid melanocytes invading papillary dermis with lichenoid lymphocytes (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-451.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_ssm_pagetoid.jpg",
+        "caption": "Superficial spreading melanoma with pagetoid upward spread: atypical pigmented epithelioid melanocytes scattering singly and in irregular nests through all levels of the epidermis (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-478.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_mis_pagetoid.jpg",
+        "caption": "Melanoma in situ (superficial spreading type): prominent upward pagetoid nests of atypical melanocytes ascending beneath an intact stratum corneum without dermal invasion (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_in_situ_--_high_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Superficial Spreading Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Lentigo maligna melanoma (high-CSD melanoma)",
+      "points": [
+       "Chronically sun-damaged skin with pronounced dermal solar elastosis and epidermal atrophy.",
+       "Confluent lentiginous proliferation of hyperchromatic atypical melanocytes along the basal layer extending down hair follicles/adnexa, with invasive dermal nests or spindle cells (SOX10 highlights margin extent)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_lmm.jpg",
+        "caption": "Lentigo maligna melanoma (high-CSD melanoma): confluent lentiginous proliferation of atypical melanocytes along the basal layer of atrophic epidermis overlying severe solar elastosis with dermal invasion (left) (H&E).",
+        "credit": "Omar Bari & Philip R. Cohen, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lentigo_maligna_melanoma.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_lm_insitu.jpg",
+        "caption": "Lentigo maligna (in situ high-CSD component): contiguous atypical melanocytes extending along the dermal-epidermal junction and down follicular adnexal epithelium over solar elastosis (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lentigo_maligna_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_sox10_lm.jpg",
+        "caption": "SOX10 immunohistochemistry in lentigo maligna: crisp nuclear staining demonstrating confluent basal melanocytic hyperplasia along sun-damaged epidermis (SOX10 IHC).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:SOX10_immunohistochemistry_of_lentigo_maligna_(original).jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Lentigo Maligna Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Nodular melanoma",
+      "points": [
+       "Vertical growth phase expansile dermal tumour nodule with high cellularity, cytological atypia and mitotic figures.",
+       "By definition, any intraepidermal component does not extend more than three rete ridges beyond the dermal invasive nodule."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_nodular_vertical.jpg",
+        "caption": "Nodular melanoma (vertical growth phase): circumscribed expansile dermal tumour nodule with overlying epidermal attenuation/ulceration and no significant lateral in situ shoulder (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-P6251257.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_nodular_med.jpg",
+        "caption": "Nodular melanoma (medium power): confluent expansile dermal sheets and nests of atypical epithelioid melanoma cells lacking maturation with descent (H&E).",
+        "credit": "Ahmet Cemil Kaur / Zekayi Kutlubay et al., Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nodular_melanoma,_medium_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_nodular_high.jpg",
+        "caption": "Nodular melanoma (high power): pleomorphic epithelioid melanocytes with abundant eosinophilic cytoplasm, vesicular nuclei, macronucleoli and dermal mitotic figures (H&E).",
+        "credit": "Ahmet Cemil Kaur / Zekayi Kutlubay et al., Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nodular_melanoma,_high_magnification.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Nodular Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Acral lentiginous melanoma",
+      "points": [
+       "Glabrous skin (palms, soles, nail matrix) beneath thick compact stratum corneum; lentiginous atypical melanocytes with prominent dendritic processes along elongated rete ridges progressing to invasive dermal nodules.",
+       "Distinct molecular profile (KIT, CCND1/TERT amplifications, NRAS; lower BRAF frequency than low-CSD melanoma)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_acral.jpg",
+        "caption": "Invasive acral lentiginous melanoma: expanding vertical-growth dermal nodule beneath thick compact acral stratum corneum and lentiginous junctional shoulders (H&E; 500 µm scale bar).",
+        "credit": "José Xavier-Júnior et al., Wikimedia Commons",
         "license": "CC BY 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File%3ASuperficial_spreading_melanoma_on_dermoscopy%2C_reflectance_confocal_microscopy_and_histopathology_1.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_acral_lentiginous_melanoma.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Acral Lentiginous Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Desmoplastic & neurotropic melanoma",
+      "points": [
+       "Pure desmoplastic melanoma (>=90% paucicellular atypical spindle cells in fibrotic collagenous stroma) vs mixed desmoplastic melanoma (<90%, admixed with cellular conventional melanoma).",
+       "Closely examine dermal nerves for neurotropism; typically SOX10/S100 diffusely positive while Melan-A and HMB-45 are negative."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_desmoplastic.jpg",
+        "caption": "Desmoplastic melanoma: paucicellular infiltrative atypical spindle melanocytes dispersed within dense fibrotic/desmoplastic dermal collagen (typically S100+/SOX10+, Melan-A/HMB-45 negative) (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-P6231246.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_neurotropic.jpg",
+        "caption": "Neurotropic / desmoplastic melanoma: atypical hyperchromatic spindle melanoma cells infiltrating around and within a dermal nerve fascicle (neurotropism) (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-470.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Desmoplastic Melanoma",
+        "url": "https://app.expertpath.com/"
        }
       ]
      }
@@ -266,7 +403,66 @@
     "Not identified",
     "Present",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "AJCC 8th microstaging: Breslow thickness, ulceration & microsatellites",
+    "intro": "Report Breslow thickness to the nearest 0.1 mm (not 0.01 mm). In AJCC 8th, pT1 splits at 0.8 mm (pT1a <0.8 mm non-ulcerated; pT1b <0.8 mm ulcerated or 0.8–1.0 mm) (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "Breslow thickness measurement landmarks",
+      "points": [
+       "Measure vertically at right angles to the epidermis from the top of the granular layer (or base of the ulcer overlying the deepest invasive component) to the deepest invasive dermal/subcutaneous melanoma cell.",
+       "Exclude intraepidermal/adnexal adventitial extension, lymphovascular emboli and discontinuous microsatellites from Breslow thickness."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_acral.jpg",
+        "caption": "Invasive acral lentiginous melanoma: expanding vertical-growth dermal nodule beneath thick compact acral stratum corneum and lentiginous junctional shoulders (H&E; 500 µm scale bar).",
+        "credit": "José Xavier-Júnior et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_acral_lentiginous_melanoma.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_ssm.jpg",
+        "caption": "Superficial spreading melanoma (low-CSD melanoma): irregular confluent junctional and pagetoid nests of atypical epithelioid melanocytes invading papillary dermis with lichenoid lymphocytes (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-451.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Cutaneous Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Epidermal ulceration & microsatellites (pT a/b & pN1c–pN3c)",
+      "points": [
+       "True ulceration requires full-thickness absence of intact epidermis above the tumour with host reaction (fibrin, neutrophils or crust) and reactive thinning/effacement of adjacent epidermis — distinguish from traumatic/sectioning clefts.",
+       "Microsatellites (any discontinuous dermal or subcutaneous nest separated from the main invasive tumour by normal dermis/subcutis, regardless of distance) upstage N to pN1c (0 nodes), pN2c (1 node) or pN3c (>=2 nodes)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_nodular_vertical.jpg",
+        "caption": "Nodular melanoma (vertical growth phase): circumscribed expansile dermal tumour nodule with overlying epidermal attenuation/ulceration and no significant lateral in situ shoulder (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-P6251257.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Cutaneous Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "clarkLevel",
@@ -357,7 +553,96 @@
    "label": "Immunohistochemistry / molecular (SOX10 / PRAME / BRAF V600E)",
    "group": "Histology & Microstaging",
    "type": "text",
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "Melanocytic immunohistochemistry & molecular workup",
+    "intro": "Core melanocytic markers for confirming lineage, mapping junctional margins, assessing dermal maturation and identifying desmoplastic/amelanotic melanoma (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "SOX10 & S100 (nuclear / pan-melanocytic markers)",
+      "points": [
+       "SOX10: crisp nuclear stain unaffected by heavy cytoplasmic melanin; ideal for junctional margin assessment in lentigo maligna and essential for desmoplastic melanoma.",
+       "S100: highest overall sensitivity (>95%) across conventional, spindle-cell and desmoplastic melanoma (pair with SOX10 to exclude neural/histiocytic mimics)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_sox10_ihc.jpg",
+        "caption": "SOX10 immunohistochemistry in melanoma: crisp, intense nuclear staining without cytoplasmic melanin interference (highly sensitive for epithelioid and desmoplastic melanoma) (SOX10 IHC).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_SOX10_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_sox10_lm.jpg",
+        "caption": "SOX10 immunohistochemistry in lentigo maligna: crisp nuclear staining demonstrating confluent basal melanocytic hyperplasia along sun-damaged epidermis (SOX10 IHC).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:SOX10_immunohistochemistry_of_lentigo_maligna_(original).jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_s100_ihc.jpg",
+        "caption": "S100 immunohistochemistry in melanoma: strong diffuse nuclear and cytoplasmic reactivity (high sensitivity, particularly valuable in spindle-cell and desmoplastic variants) (S100 IHC).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_Melanoma,_Liver_FNA,_Clot_Section,_S-100_Protein_(8190186117).jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Cutaneous Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Melan-A (MART-1) & HMB-45 (cytoplasmic markers)",
+      "points": [
+       "Melan-A: sensitive cytoplasmic marker for conventional/epithelioid melanoma (caution: can over-highlight pseudomelanocytic nests in inflamed sun-damaged skin — confirm with nuclear SOX10/PRAME).",
+       "HMB-45: patchy-to-diffuse dermal positivity lacking the superficial-to-deep maturation gradient seen in benign naevi (note: both Melan-A and HMB-45 are typically negative in pure desmoplastic melanoma)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_melana_ihc.jpg",
+        "caption": "Melan-A (MART-1) immunohistochemistry in melanoma: strong granular cytoplasmic positivity in epithelioid melanoma nests (note: frequently negative in pure desmoplastic melanoma) (Melan-A IHC).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_Melan-A_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_hmb45_ihc.jpg",
+        "caption": "HMB-45 immunohistochemistry in melanoma (red chromogen): strong cytoplasmic staining; loss of the normal top-to-bottom maturation gradient favours dermal invasive melanoma over benign naevus (HMB-45 IHC).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_HMB45.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "PRAME, neurotropism & molecular profiling",
+      "points": [
+       "PRAME: diffuse 4+ (>75% of tumour nuclei) nuclear reactivity strongly supports melanoma (including in situ margin mapping) over benign naevus (focal/absent), though sensitivity is lower in desmoplastic melanoma (~35%).",
+       "Molecular testing: test BRAF V600E/K (IHC VE1 or PCR/NGS) — plus NRAS and KIT in acral/high-CSD tumours — in stage III/IV or high-risk resected disease."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_neurotropic.jpg",
+        "caption": "Neurotropic / desmoplastic melanoma: atypical hyperchromatic spindle melanoma cells infiltrating around and within a dermal nerve fascicle (neurotropism) (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-470.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Desmoplastic Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "histologyNotes",

@@ -944,7 +944,283 @@
      ]
     }
    ],
-   "help": "CAP Soft Tissue 4.2.0.0 list (WHO 5th edition, intermediate and malignant tumours), in British spelling."
+   "help": "CAP Soft Tissue 4.2.0.0 list (WHO 5th edition, intermediate and malignant tumours), in British spelling.",
+   "reference": {
+    "title": "WHO 5th soft tissue sarcoma types (liposarcomas & adult sarcomas)",
+    "intro": "Morphological and immunohistochemical hallmarks of major WHO 5th edition soft tissue sarcomas; integrate with MDM2, DDIT3 and SS18 molecular findings (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "ALT / Well-differentiated liposarcoma (MDM2 amplified)",
+      "points": [
+       "Variation in adipocyte size crossed by fibrous septa containing atypical hyperchromatic stromal cells and variable scalloped multivacuolated lipoblasts.",
+       "ALT is preferred for resectable superficial/extremity lesions and WDLPS for retroperitoneal, groin or mediastinal tumours; confirm 12q13–15 MDM2 amplification by FISH (or nuclear MDM2/CDK4 IHC)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/wdlps_he.jpg",
+        "caption": "Atypical lipomatous tumour / well-differentiated liposarcoma (ALT / WDLPS): enlarged hyperchromatic atypical stromal nuclei and multivacuolated lipoblasts admixed with variably sized adipocytes (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_liposarcoma.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/lipoblast_he.jpg",
+        "caption": "Lipoblast in liposarcoma: sharply defined clear intracytoplasmic lipid vacuoles indenting and scalloping an enlarged hyperchromatic nucleus (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lipoblast_features.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/mdm2_ihc.jpg",
+        "caption": "MDM2 immunohistochemistry in MDM2-amplified liposarcoma: strong nuclear positivity supporting ALT / WDLPS or dedifferentiated liposarcoma (confirm with MDM2 FISH in equivocal cases) (MDM2 IHC).",
+        "credit": "Nishio J, Nakayama S, Nabeshima K & Yamamoto T, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_dedifferentiated_liposarcoma.png"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Atypical Lipomatous Tumor / Well-Differentiated Liposarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Dedifferentiated liposarcoma (DDLPS)",
+      "points": [
+       "Progression of ALT/WDLPS (typically abrupt transition) into a non-lipogenic sarcoma — most often UPS- or myxofibrosarcoma-like, occasionally with heterologous myogenic or osteochondroid elements.",
+       "Always exclude DDLPS via MDM2 FISH on any retroperitoneal, deep abdominal or poorly differentiated pleomorphic sarcoma."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ddlps_transition.jpg",
+        "caption": "Dedifferentiated liposarcoma (low power): abrupt transition from well-differentiated liposarcoma (top) to a cellular non-lipogenic spindle-cell sarcoma (bottom) (H&E).",
+        "credit": "Nishio J, Nakayama S, Nabeshima K & Yamamoto T, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_dedifferentiated_liposarcoma.png"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ddlps_he.jpg",
+        "caption": "Dedifferentiated liposarcoma (intermediate power): cellular high-grade non-lipogenic sarcoma juxtaposed with mature-appearing adipocytic areas (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dedifferentiated_liposarcoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ddlps_high.jpg",
+        "caption": "Dedifferentiated liposarcoma (high power): sheets of atypical pleomorphic and spindled non-lipogenic sarcoma cells with hyperchromatic nuclei and mitoses (MDM2 amplified) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dedifferentiated_liposarcoma_-_high_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Dedifferentiated Liposarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Myxoid liposarcoma (FUS / EWSR1::DDIT3)",
+      "points": [
+       "Uniform bland oval mesenchymal cells in abundant myxoid matrix with a classic plexiform (\"chicken-wire\") capillary network and small univacuolated signet-ring lipoblasts.",
+       "Record the percentage of hypercellular (\"round cell\") areas: >5% defines high-grade myxoid liposarcoma (WHO 5th edition, FNCLCC differentiation score 3)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/myxoid_lps_vessels.jpg",
+        "caption": "Myxoid liposarcoma: abundant basophilic myxoid stroma containing a characteristic delicate branching (\"chicken-wire\") capillary network and univacuolated signet-ring lipoblasts (H&E).",
+        "credit": "Rajendra Singh, Kamran Mirza & Kurt Schaberg, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_myxoid_liposarcoma_-_Original.png"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/myxoid_lps_he.jpg",
+        "caption": "Myxoid liposarcoma (high power): uniform bland oval mesenchymal cells, fine plexiform capillaries and small signet-ring lipoblasts (FUS/EWSR1::DDIT3 rearranged) (H&E).",
+        "credit": "Jerad M Gardner, MD, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Myxoid_liposarcoma_(400x_magnification).jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Myxoid Liposarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Pleomorphic liposarcoma",
+      "points": [
+       "High-grade pleomorphic sarcoma defined by the presence of bizarre multivacuolated pleomorphic lipoblasts with deeply scalloped hyperchromatic nuclei.",
+       "Lacks MDM2 amplification and DDIT3 rearrangement; aggressive clinical course (FNCLCC differentiation score 3)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/pleomorphic_lps_he.jpg",
+        "caption": "Pleomorphic liposarcoma: markedly bizarre, hyperchromatic multivacuolated pleomorphic lipoblasts within a high-grade pleomorphic sarcoma background (lacks MDM2 amplification) (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_nuclei.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Pleomorphic Liposarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Undifferentiated pleomorphic sarcoma (UPS) & myxofibrosarcoma",
+      "points": [
+       "UPS: high-grade pleomorphic spindle/epithelioid sarcoma without any demonstrable line of differentiation after thorough sampling, IHC (CK, S100/SOX10, SMA/desmin, CD34) and MDM2 exclusion.",
+       "Myxofibrosarcoma: multinodular myxoid architecture with prominent curvilinear thin-walled capillaries, pleomorphic spindle/stellate cells and mucin-filled pseudolipoblasts; notorious for infiltrative subcutaneous tails and local recurrence."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ups_he.jpg",
+        "caption": "Undifferentiated pleomorphic sarcoma (UPS): patternless sheets of markedly pleomorphic spindle and epithelioid cells without specific line of differentiation (diagnosis of exclusion; MDM2-) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_undifferentiated_sarcoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ups_mitoses.jpg",
+        "caption": "High-grade pleomorphic sarcoma (very high power): marked nuclear anaplasia, prominent macronucleoli and brisk typical and atypical mitotic figures (FNCLCC mitotic score 3) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_undifferentiated_sarcoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/myxofibrosarcoma_he.jpg",
+        "caption": "Myxofibrosarcoma: multinodular myxoid stroma with curvilinear thin-walled blood vessels and pleomorphic stellate/spindle tumour cells (pseudolipoblasts) (H&E).",
+        "credit": "TexasPathologistMSW, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:3_199622174_sl_3.png"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Undifferentiated Pleomorphic Sarcoma",
+        "url": "https://app.expertpath.com/"
+       },
+       {
+        "label": "ExpertPath: Myxofibrosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Leiomyosarcoma",
+      "points": [
+       "Intersecting right-angle fascicles of eosinophilic spindle cells with blunt-ended (\"cigar-shaped\") hyperchromatic nuclei, nuclear pleomorphism, mitoses and variable necrosis.",
+       "Confirmed by smooth muscle differentiation on IHC (SMA, desmin and h-caldesmon; note patchy CK/EMA expression can occur)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/lms_fascicles.jpg",
+        "caption": "Leiomyosarcoma (intermediate power): intersecting perpendicular fascicles of brightly eosinophilic spindle cells with fibrillary cytoplasm (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cutaneous_leiomyosarcoma_-_a_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/lms_he.jpg",
+        "caption": "Leiomyosarcoma (high power): elongated blunt-ended (\"cigar-shaped\") hyperchromatic nuclei, perinuclear vacuoles and mitotic figures (SMA, desmin and h-caldesmon positive) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cutaneous_leiomyosarcoma_-_high_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Leiomyosarcoma of Soft Tissue",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Synovial sarcoma (monophasic & biphasic; SS18::SSX)",
+      "points": [
+       "Monophasic: uniform densely packed sheets/fascicles of monotonous spindle cells with scant cytoplasm, haemangiopericytoma-like vessels and focal mast cells/calcification.",
+       "Biphasic: admixed well-formed epithelial glands (strongly AE1/AE3 and EMA positive) and uniform spindle cells; confirmed by SS18::SSX / SS18-SSX IHC or SS18 break-apart FISH (TLE1 sensitive)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/synovial_monophasic.jpg",
+        "caption": "Monophasic synovial sarcoma: dense cellular sheets and fascicles of uniform monotonous ovoid-to-spindle cells with scant cytoplasm and overlapping nuclei (SS18::SSX) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Monophasic_synovial_sarcoma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/synovial_biphasic.jpg",
+        "caption": "Biphasic synovial sarcoma: distinct epithelioid/glandular nests embedded within a uniform cellular spindle-cell stroma (H&E).",
+        "credit": "Bjbedke, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Synovial_Sarcoma_Biphasic_High_Power.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/synovial_biphasic_ck.jpg",
+        "caption": "Pan-cytokeratin (AE1/AE3) immunohistochemistry in biphasic synovial sarcoma: intense diffuse staining of the branching glandular epithelial component contrasting with spindle-cell background (AE1/AE3 IHC).",
+        "credit": "藤澤孝志, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ssbiphasic2.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Synovial Sarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant peripheral nerve sheath tumour (MPNST) & angiosarcoma",
+      "points": [
+       "MPNST: alternating cellular and myxoid/hypocellular herringbone fascicles of buckled tapered spindle cells, often arising from a nerve or neurofibroma (NF1); focal/patchy S100/SOX10 and frequent loss of H3K27me3.",
+       "Angiosarcoma: irregular anastomosing blood-filled channels dissecting collagen and/or solid epithelioid sheets positive for CD31 and ERG (MYC amplified in radiation/lymphoedema-associated cases; not FNCLCC graded per CAP)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/mpnst_he.jpg",
+        "caption": "Malignant peripheral nerve sheath tumour (MPNST): alternating hypercellular and hypocellular (\"marbled\") herringbone fascicles of tapered hyperchromatic spindle cells; check H3K27me3 loss (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_peripheral_nerve_sheath_tumour_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/angiosarcoma_he.jpg",
+        "caption": "Angiosarcoma: irregular anastomosing vasoformative vascular channels dissecting collagen and lined by multilayered atypical hyperchromatic endothelial cells (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_Angiosarcoma_HP_PA.JPG"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/angiosarcoma_cd31.jpg",
+        "caption": "CD31 immunohistochemistry in epithelioid angiosarcoma: crisp diffuse membranous staining confirming endothelial differentiation (pair with ERG) (CD31 IHC).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Epithelioid_angiosarcoma_-_CD31_-_intermed_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Malignant Peripheral Nerve Sheath Tumor",
+        "url": "https://app.expertpath.com/"
+       },
+       {
+        "label": "ExpertPath: Angiosarcoma of Soft Tissue",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "histTypeOther",
@@ -1054,7 +1330,84 @@
     "Not graded",
     "Cannot be assessed (GX)"
    ],
-   "help": "Blank: FNCLCC, except the types CAP does not grade (alveolar soft part, clear cell and epithelioid sarcoma, extraskeletal myxoid chondrosarcoma, low-grade fibromyxoid sarcoma, sclerosing epithelioid fibrosarcoma, angiosarcoma, solitary fibrous tumour) and those high grade by definition (desmoplastic small round cell tumour, alveolar rhabdomyosarcoma, intimal sarcoma)."
+   "help": "Blank: FNCLCC, except the types CAP does not grade (alveolar soft part, clear cell and epithelioid sarcoma, extraskeletal myxoid chondrosarcoma, low-grade fibromyxoid sarcoma, sclerosing epithelioid fibrosarcoma, angiosarcoma, solitary fibrous tumour) and those high grade by definition (desmoplastic small round cell tumour, alveolar rhabdomyosarcoma, intimal sarcoma).",
+   "reference": {
+    "title": "FNCLCC three-tier soft tissue sarcoma grading",
+    "intro": "Sum tumour differentiation (1–3) + mitotic count (1–3) + tumour necrosis (0–2): Grade 1 = 2–3, Grade 2 = 4–5, Grade 3 = 6–8 (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "Tumour differentiation score (1, 2 or 3)",
+      "points": [
+       "Score 1: closely resembles normal adult mesenchymal tissue (e.g. well-differentiated liposarcoma, well-differentiated leiomyosarcoma).",
+       "Score 2: histological typing certain (e.g. conventional leiomyosarcoma, low-grade myxoid liposarcoma, myxofibrosarcoma, conventional MPNST).",
+       "Score 3: embryonal/undifferentiated sarcomas and sarcomas of uncertain differentiation (e.g. DDLPS, high-grade myxoid/round cell LPS >5%, pleomorphic LPS, UPS, synovial sarcoma, rhabdomyosarcoma)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/wdlps_he.jpg",
+        "caption": "Atypical lipomatous tumour / well-differentiated liposarcoma (ALT / WDLPS): enlarged hyperchromatic atypical stromal nuclei and multivacuolated lipoblasts admixed with variably sized adipocytes (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_liposarcoma.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/lms_fascicles.jpg",
+        "caption": "Leiomyosarcoma (intermediate power): intersecting perpendicular fascicles of brightly eosinophilic spindle cells with fibrillary cytoplasm (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cutaneous_leiomyosarcoma_-_a_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ups_he.jpg",
+        "caption": "Undifferentiated pleomorphic sarcoma (UPS): patternless sheets of markedly pleomorphic spindle and epithelioid cells without specific line of differentiation (diagnosis of exclusion; MDM2-) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_undifferentiated_sarcoma_-_intermed_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Soft Tissue Sarcoma Grading",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Mitotic count score (1, 2 or 3)",
+      "points": [
+       "Count in the most mitotically active area across 10 contiguous fields (QMH 22 mm eyepiece, 40x: score 1 <14, score 2 14–28, score 3 >28; CAP per mm²: 0–5, 6–11, >11).",
+       "Do not count pyknotic apoptotic nuclei; repeat the count when near a score boundary."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ups_mitoses.jpg",
+        "caption": "High-grade pleomorphic sarcoma (very high power): marked nuclear anaplasia, prominent macronucleoli and brisk typical and atypical mitotic figures (FNCLCC mitotic score 3) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_undifferentiated_sarcoma_-_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Tumour necrosis score (0, 1 or 2)",
+      "points": [
+       "Score 0: no spontaneous tumour necrosis; Score 1: <50% tumour necrosis; Score 2: >=50% tumour necrosis (combining gross and microscopic estimates across the tumour).",
+       "Caution after neoadjuvant radiotherapy or chemotherapy: treatment-induced necrosis should not be conflated with spontaneous FNCLCC necrosis (prefer pre-treatment biopsy grade when problematic)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/sarcoma_necrosis.jpg",
+        "caption": "Geographic coagulative tumour necrosis in soft tissue sarcoma: eosinophilic acellular karyorrhectic necrosis sharply demarcated from viable cellular sarcoma (FNCLCC necrosis score 1 if <50%, score 2 if >=50%) (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giant_Cell_Neoplasm_of_Subcutaneous_Tissue_(6169098501).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "diffScore",
@@ -1165,7 +1518,59 @@
      "Cannot be assessed (GX)"
     ]
    },
-   "help": "Leave blank and type the percentage to score from it."
+   "help": "Leave blank and type the percentage to score from it.",
+   "reference": {
+    "title": "FNCLCC tumour necrosis assessment (<50% vs >=50%)",
+    "intro": "Integrate macroscopic cut-surface estimation with microscopic sections; exclude biopsy-site or post-therapy necrosis when scoring untreated grade (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "Spontaneous coagulative tumour necrosis (score 1 <50% vs score 2 >=50%)",
+      "points": [
+       "Look for geographic zones of eosinophilic ghost cells and karyorrhectic debris sharply demarcated from viable tumour, not merely hyalinised fibrosis or myxoid stroma.",
+       "A tumour with >=50% spontaneous coagulative necrosis receives score 2 (often pushing a borderline sarcoma from Grade 2 to Grade 3)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/sarcoma_necrosis.jpg",
+        "caption": "Geographic coagulative tumour necrosis in soft tissue sarcoma: eosinophilic acellular karyorrhectic necrosis sharply demarcated from viable cellular sarcoma (FNCLCC necrosis score 1 if <50%, score 2 if >=50%) (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giant_Cell_Neoplasm_of_Subcutaneous_Tissue_(6169098501).jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Soft Tissue Sarcoma Grading",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Viable cellular sarcoma (score 0 when necrosis absent)",
+      "points": [
+       "Distinguish true coagulative necrosis from ischaemic/post-biopsy fibrin exudate, oedema or paucicellular myxoid change."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ups_he.jpg",
+        "caption": "Undifferentiated pleomorphic sarcoma (UPS): patternless sheets of markedly pleomorphic spindle and epithelioid cells without specific line of differentiation (diagnosis of exclusion; MDM2-) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_undifferentiated_sarcoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/ddlps_high.jpg",
+        "caption": "Dedifferentiated liposarcoma (high power): sheets of atypical pleomorphic and spindled non-lipogenic sarcoma cells with hyperchromatic nuclei and mitoses (MDM2 amplified) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dedifferentiated_liposarcoma_-_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "necrosisPct",

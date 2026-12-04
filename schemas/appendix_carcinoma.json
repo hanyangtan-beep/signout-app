@@ -258,7 +258,160 @@
         "Other histologic type not listed (specify)",
         "Carcinoma, type cannot be determined"
       ],
-      "default": "Adenocarcinoma"
+      "default": "Adenocarcinoma",
+      "reference": {
+        "title": "Appendiceal epithelial neoplasms & neuroendocrine differential (WHO 5th)",
+        "intro": "WHO 5th edition separates pushing-border LAMN/HAMN from destructive-invasion mucinous adenocarcinoma, goblet cell adenocarcinoma and well-differentiated NET.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Low-grade appendiceal mucinous neoplasm (LAMN)",
+            "points": [
+              "Villous, undulating or flattened mucinous epithelium with low-grade cytological atypia, accompanied by obliteration of the lamina propria and muscularis mucosae, mural fibrosis/hyalinisation and pushing-border (broad-front) extension.",
+              "AJCC 8th/9th staging for LAMN omits pT1/pT2: confined to muscularis propria = pTis(LAMN); acellular mucin or epithelium into subserosa/mesoappendix = pT3; on visceral peritoneal surface = pT4a. Submit entire appendix to exclude destructive invasion."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/appendix_carcinoma/lamn_low.jpg",
+                "caption": "Low-grade appendiceal mucinous neoplasm (LAMN, H&E, low power): dilated lumen lined by undulating mucinous epithelium with loss of lamina propria/muscularis mucosae and mural fibrosis.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_appendiceal_mucinous_neoplasm_(LAMN),_low_mag.1.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/mucinous_lamn.jpg",
+                "caption": "LAMN epithelium and pushing border (H&E, intermediate power): tall columnar mucinous cells with basal bland nuclei resting directly on hyalinised fibrous wall.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_appendiceal_mucinous_neoplasm_(LAMN),_intermed._mag.1.jpg"
+              },
+              {
+                "src": "assets/reference/appendix_carcinoma/lamn_high.jpg",
+                "caption": "LAMN cytomorphology (H&E, high power): abundant apical mucin and uniform elongated basal nuclei without high-grade pleomorphism or destructive stromal desmoplasia.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_appendiceal_mucinous_neoplasm_(LAMN),_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — LAMN & HAMN (PSOGI / WHO)",
+                "url": "https://www.pathologyoutlines.com/topic/appendixmucinousneoplasm.html"
+              }
+            ]
+          },
+          {
+            "heading": "HAMN, mucinous & signet-ring cell adenocarcinoma",
+            "points": [
+              "HAMN shares LAMN pushing-border architecture (loss of lamina propria/muscularis mucosae without destructive invasion) but shows unequivocal high-grade cytological atypia (loss of polarity, enlarged pleomorphic nuclei, cribriforming or brisk mitoses).",
+              "Mucinous adenocarcinoma exhibits infiltrative/destructive invasion (desmoplasia, irregular infiltrating glands, tumour budding or malignant clusters dissecting wall in >50% extracellular mucin); signet-ring cell carcinoma (>50% signet-ring cells) carries poor prognosis and is graded G3."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/mucinous_pools.jpg",
+                "caption": "Mucinous adenocarcinoma with destructive invasion (H&E, intermediate power): dissecting extracellular mucin pools containing irregular strips and clusters of malignant epithelium.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_mucinous_differentiation,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/mucinous_adeno.jpg",
+                "caption": "Invasive mucinous adenocarcinoma (H&E): abundant dissecting mucin lakes lined and infiltrated by atypical glandular epithelium.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_adenocarcinoma_of_the_colon,_HE_5.JPG"
+              },
+              {
+                "src": "assets/reference/appendix_carcinoma/appendiceal_signet_ring.jpg",
+                "caption": "Appendiceal signet-ring cell adenocarcinoma (H&E, high power): sheets of poorly cohesive signet-ring cells with marked nuclear atypia infiltrating the appendiceal wall.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Signet_ring_cell_adenocarcinoma_of_the_appendix,_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Appendiceal mucinous adenocarcinoma",
+                "url": "https://www.pathologyoutlines.com/topic/appendixadenocarcinoma.html"
+              }
+            ]
+          },
+          {
+            "heading": "Goblet cell adenocarcinoma (WHO 5th)",
+            "points": [
+              "Amphicrine neoplasm (renamed from \"goblet cell carcinoid\" in WHO 5th) infiltrating concentrically through the appendiceal wall beneath an intact mucosa as small tubules/clusters of goblet-like mucinous cells with scattered Paneth/endocrine cells.",
+              "Staged as appendiceal adenocarcinoma (NOT as NET); neuroendocrine markers (synaptophysin/chromogranin) are typically focal/patchy while CK20, CDX2 and mucin stains are diffusely positive."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/appendix_carcinoma/goblet_cell_intermed.jpg",
+                "caption": "Appendiceal goblet cell adenocarcinoma (H&E, intermediate power): small tightly cohesive clusters and tubules of goblet-like mucinous cells infiltrating the appendiceal wall concentrically.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Goblet_cell_carcinoid_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/appendix_carcinoma/goblet_cell_high.jpg",
+                "caption": "Appendiceal goblet cell adenocarcinoma (H&E, high power): low-grade tubular nests of distended mucin-filled goblet cells with basally compressed small bland nuclei (WHO/Tang Group 1).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Goblet_cell_carcinoid_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/goblet_cell.jpg",
+                "caption": "Goblet cell adenocarcinoma infiltrating muscularis propria (H&E): cohesive micro-clusters of goblet-like cells dissecting smooth muscle bundles without significant desmoplasia.",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Appendix_Carcinoid_GobletCell_MP_PA.JPG"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Goblet cell adenocarcinoma",
+                "url": "https://www.pathologyoutlines.com/topic/appendixgobletcell.html"
+              }
+            ]
+          },
+          {
+            "heading": "Appendiceal neuroendocrine tumour (NET — key differential)",
+            "points": [
+              "Well-differentiated NET (use the GI NET template when primary diagnosis): typically yellow tip nodule formed by insular/nested uniform cells with salt-and-pepper chromatin, strong diffuse synaptophysin and chromogranin positivity and low Ki-67.",
+              "Distinguish from goblet cell adenocarcinoma by absence of intracellular mucin goblets and diffuse (rather than focal) neuroendocrine marker expression."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/appendix_carcinoma/appendiceal_net_gross.jpg",
+                "caption": "Appendiceal well-differentiated neuroendocrine tumour (gross): characteristic circumscribed bright-yellow mural nodule at the appendiceal tip.",
+                "credit": "James Heilman, MD, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Appendiceal_carcinoid_1.JPG"
+              },
+              {
+                "src": "assets/reference/gi_net/ileal_net.jpg",
+                "caption": "Well-differentiated GI neuroendocrine tumour (H&E): classic insular nests of uniform cells with stippled salt-and-pepper chromatin and peripheral palisading.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Small_intestine_neuroendocrine_tumour_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/appendix_carcinoma/appendiceal_net_syn.jpg",
+                "caption": "Appendiceal neuroendocrine tumour (synaptophysin IHC): strong diffuse cytoplasmic neuroendocrine positivity across infiltrating insular nests.",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Appendix_Carcinoid_Synaptophysin_14BR***.jpg"
+              },
+              {
+                "src": "assets/reference/gi_net/net_chromogranin.jpg",
+                "caption": "GI neuroendocrine tumour (chromogranin IHC): strong diffuse granular cytoplasmic positivity distinguishing NET from goblet cell adenocarcinoma.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_neuroendocrine_tumor_(chromogranin),_intermed._mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -309,6 +462,58 @@
       "showIf": {
         "field": "histType",
         "is": "Goblet cell adenocarcinoma"
+      },
+      "reference": {
+        "title": "Goblet cell adenocarcinoma grading (WHO 5th / Tang)",
+        "intro": "WHO 5th-edition three-tier grading depends on the proportion of low-grade tubular/clustered goblet-cell pattern vs high-grade adenocarcinoma patterns.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Grade 1 / Group 1 (>75% low-grade) vs Grade 2 (50–75%) vs Grade 3 (<50%)",
+            "points": [
+              "Grade 1 (low-grade / Tang Group A): >75% tubular/clustered low-grade goblet-cell architecture (<25% high-grade component); small uniform clusters with minimal nuclear atypia.",
+              "Grade 2 (intermediate / Tang Group B): 50–75% low-grade pattern (25–50% high-grade component such as confluent cribriform glands, irregular large anastomosing tubules or discohesive single-file/signet-ring cells).",
+              "Grade 3 (high-grade / Tang Group C): <50% low-grade pattern (>50% high-grade poorly differentiated adenocarcinoma, confluent sheets of signet-ring cells or complex fused glands); behaves aggressively."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/appendix_carcinoma/goblet_cell_intermed.jpg",
+                "caption": "Appendiceal goblet cell adenocarcinoma (H&E, intermediate power): small tightly cohesive clusters and tubules of goblet-like mucinous cells infiltrating the appendiceal wall concentrically.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Goblet_cell_carcinoid_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/appendix_carcinoma/goblet_cell_high.jpg",
+                "caption": "Appendiceal goblet cell adenocarcinoma (H&E, high power): low-grade tubular nests of distended mucin-filled goblet cells with basally compressed small bland nuclei (WHO/Tang Group 1).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Goblet_cell_carcinoid_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/goblet_cell.jpg",
+                "caption": "Low-grade goblet cell component (H&E): small rounded cohesive clusters of mucinous goblet cells dissecting muscle (predominant in Grade 1).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Appendix_Carcinoid_GobletCell_MP_PA.JPG"
+              },
+              {
+                "src": "assets/reference/appendix_carcinoma/appendiceal_signet_ring.jpg",
+                "caption": "Appendiceal signet-ring cell adenocarcinoma (H&E, high power): sheets of poorly cohesive signet-ring cells with marked nuclear atypia infiltrating the appendiceal wall.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Signet_ring_cell_adenocarcinoma_of_the_appendix,_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Goblet cell adenocarcinoma grading",
+                "url": "https://www.pathologyoutlines.com/topic/appendixgobletcell.html"
+              }
+            ]
+          }
+        ]
       }
     },
     {
