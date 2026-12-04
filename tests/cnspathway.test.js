@@ -3,8 +3,26 @@
 // these functions return, and it renders them read-only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { loadAll } from '../src/registry.js';
-import { pathway, pathwaySupported, pathwayChart } from '../src/cnspathway.js';
+import cnspathwayDefault, {
+  pathway,
+  pathwaySupported,
+  pathwayChart,
+  NODE_FIELDS,
+  nodeFieldIds,
+  nodeFields,
+  nodeKind,
+  UPSTREAM_KEYS,
+  upstreamKeys,
+  nextOutstanding,
+  GLIOMA_DEFAULT_FIELDS,
+  GLIOMA_RESET_VALUES,
+  isAdultGliomaFamily,
+  valuesEqual,
+  clearUntouchedGliomaDefaults,
+  isDefaultOnlyNode,
+} from '../src/cnspathway.js';
 
 const registry = await loadAll();
 const tumour = registry.cns_tumour.schema;
@@ -679,3 +697,302 @@ test('results that carry no grade are named as such', () => {
   assert.match(n.detail, /hemizygous/);
   assert.equal(find(p, 'grade').label, 'CNS WHO grade 1');
 });
+
+// ---------- Phase 1: NODE_FIELDS, gate / upstream helpers, walkthrough ----------
+
+test('src/cnspathway.js stays zero-import and exposes all exports on default', () => {
+  const src = readFileSync(new URL('../src/cnspathway.js', import.meta.url), 'utf8');
+  assert.equal(/^\s*import\s/m.test(src), false, 'src/cnspathway.js must keep zero imports');
+  for (const name of [
+    'pathway', 'pathwaySupported', 'pathwayChart',
+    'NODE_FIELDS', 'nodeFieldIds', 'nodeFields', 'nodeKind',
+    'UPSTREAM_KEYS', 'upstreamKeys', 'nextOutstanding',
+    'GLIOMA_DEFAULT_FIELDS', 'GLIOMA_RESET_VALUES',
+    'isAdultGliomaFamily', 'valuesEqual',
+    'clearUntouchedGliomaDefaults', 'isDefaultOnlyNode',
+  ]) {
+    assert.ok(name in cnspathwayDefault, `default export missing ${name}`);
+  }
+});
+
+test('every field ID in NODE_FIELDS exists in cns_tumour or cns_biopsy', () => {
+  const known = new Set([
+    ...tumour.fields.map((f) => f.id),
+    ...biopsy.fields.map((f) => f.id),
+  ]);
+  const families = tumour.fields.find((f) => f.id === 'dxFamily').options;
+  const probes = [
+    {},
+    ...families.map((dxFamily) => ({ dxFamily })),
+    { dxFamily: 'Adult-type diffuse gliomas', dxAdult: 'Other entity in this family (specify)' },
+    { finding: 'Pilocytic astrocytoma' },
+    { finding: 'Meningioma' },
+  ];
+
+  for (const [key, spec] of Object.entries(NODE_FIELDS)) {
+    if (Array.isArray(spec)) {
+      assert.ok(spec.length > 0, `${key} has an empty field list`);
+      for (const id of spec) {
+        assert.ok(known.has(id), `${key} references unknown field ID "${id}"`);
+      }
+    } else if (typeof spec === 'function') {
+      for (const v of probes) {
+        const ids = spec(v);
+        assert.ok(Array.isArray(ids) && ids.length > 0, `${key}(${JSON.stringify(v)}) returned empty`);
+        for (const id of ids) {
+          assert.ok(known.has(id), `${key}(${JSON.stringify(v)}) references unknown field ID "${id}"`);
+        }
+      }
+    } else {
+      assert.fail(`${key} spec must be an array or function`);
+    }
+  }
+});
+
+test('every node emitted by pathway() is registered in NODE_FIELDS and carries fieldIds + step on pathwayChart()', () => {
+  const scenarios = [
+    {},
+    base({ ...GLIOMA, molStatus: 'Sent, result pending' }),
+    base({
+      ...GLIOMA, patientAge: 38, dxAdult: 'Astrocytoma, IDH-mutant',
+      idh1R132H: 'Positive', molStatus: 'Reported', idhBranch: 'IDH-mutant',
+      codel: '1p/19q codeletion detected', atrx: 'Loss of nuclear expression',
+    }),
+    base({
+      ...GLIOMA, patientAge: 45, dxAdult: 'Oligodendroglioma, IDH-mutant and 1p/19q-codeleted',
+      idh1R132H: 'Positive', molStatus: 'Reported', idhBranch: 'IDH-mutant',
+      codel: '1p/19q codeletion detected',
+    }),
+    base({ ...WT, patientAge: 32, site: 'Thalamus', h3k27me3: 'Loss of nuclear expression', methylation: 'Reported' }),
+    base({ dxFamily: 'Circumscribed astrocytic gliomas', dxCircumscribed: 'Pilocytic astrocytoma', site: 'Cerebellum' }),
+    base({ dxFamily: 'Ependymal tumours', dxEpendymal: 'Subependymoma', site: 'Fourth ventricle' }),
+    base({ dxFamily: 'Ependymal tumours', dxEpendymal: 'Supratentorial ependymoma', site: 'Frontal lobe' }),
+    base({ dxFamily: 'Ependymal tumours', dxEpendymal: 'Posterior fossa ependymoma', site: 'Fourth ventricle' }),
+    base({ dxFamily: 'Ependymal tumours', dxEpendymal: 'Spinal ependymoma', site: 'Spinal cord' }),
+    base({ ...MENING, mgSubtype: 'Meningothelial', ki67: 8 }),
+  ];
+
+  for (const v of scenarios) {
+    const p = pathway(v);
+    const c = pathwayChart(p);
+    const all = [...c.funnel.nodes, ...c.stages.flatMap((s) => s.nodes)];
+    assert.ok(all.length > 0);
+    all.forEach((entry, idx) => {
+      assert.ok(entry.key in NODE_FIELDS, `pathway node ${entry.key} missing from NODE_FIELDS`);
+      assert.equal(entry.step, idx + 1, `${entry.key} has 1-based sequential step`);
+      assert.ok(Array.isArray(entry.fieldIds) && entry.fieldIds.length > 0, `${entry.key} has fieldIds`);
+      assert.deepEqual(entry.fieldIds, nodeFieldIds(entry.key, v));
+    });
+  }
+});
+
+test('nodeFields() preserves NODE_FIELDS order, resolves families, and filters to the active schema', () => {
+  const morphTumour = nodeFields('funnel:morphology', { dxFamily: 'Ependymal tumours' }, tumour);
+  assert.deepEqual(morphTumour.map((f) => f.id), ['dxFamily', 'dxEpendymal']);
+
+  const morphGlio = nodeFields('funnel:morphology', { dxFamily: 'Glioneuronal and neuronal tumours' }, tumour);
+  assert.deepEqual(morphGlio.map((f) => f.id), ['dxFamily', 'dxGlioneuronal']);
+
+  const morphOther = nodeFields('funnel:morphology', { dxFamily: 'Other / not listed' }, tumour);
+  assert.deepEqual(morphOther.map((f) => f.id), ['dxFamily', 'dxOther']);
+
+  const morphBiopsy = nodeFields('funnel:morphology', { finding: 'Meningioma' }, biopsy);
+  assert.deepEqual(morphBiopsy.map((f) => f.id), ['finding']);
+
+  // Context omits patientAge on cns_biopsy (not in biopsy schema) while preserving order on cns_tumour.
+  assert.deepEqual(nodeFields('funnel:context', {}, tumour).map((f) => f.id), ['patientAge', 'site', 'siteOther', 'side']);
+  assert.deepEqual(nodeFields('funnel:context', {}, biopsy).map((f) => f.id), ['site', 'siteOther', 'side']);
+
+  // Circumscribed astrocytic gliomas use funnel:idh to record IDH1 R132H / sequencing as exclusion.
+  const idhCirc = nodeFields('funnel:idh', { dxFamily: 'Circumscribed astrocytic gliomas', dxCircumscribed: 'Pilocytic astrocytoma' }, tumour);
+  assert.deepEqual(idhCirc.map((f) => f.id), ['idh1R132H', 'idhSeq', 'idhSeqDetail', 'molStatus']);
+
+  // Non-glioma funnel:idh falls back to the entity/family fields that put it off the IDH funnel.
+  const idhEp = nodeFields('funnel:idh', { dxFamily: 'Ependymal tumours' }, tumour);
+  assert.deepEqual(idhEp.map((f) => f.id), ['dxFamily', 'dxEpendymal']);
+
+  // Unknown keys and missing schema return empty arrays without throwing.
+  assert.deepEqual(nodeFieldIds('nope:missing', {}), []);
+  assert.deepEqual(nodeFields('nope:missing', {}, tumour), []);
+  assert.deepEqual(nodeFields('funnel:r132h', {}, null), []);
+});
+
+test('nodeKind() returns input when schema carries matching fields and gate otherwise', () => {
+  assert.equal(nodeKind('funnel:r132h', {}, tumour), 'input');
+  assert.equal(nodeKind('mg:subtype', {}, biopsy), 'input');
+  assert.equal(nodeKind('nope:missing', {}, tumour), 'gate');
+  assert.equal(nodeKind('funnel:r132h', {}, { fields: [] }), 'gate');
+  assert.equal(nodeKind('funnel:r132h', {}, null), 'gate');
+});
+
+test('UPSTREAM_KEYS and upstreamKeys() map gate/consequence nodes cleanly to valid upstream keys', () => {
+  for (const [key, targets] of Object.entries(UPSTREAM_KEYS)) {
+    assert.ok(key in NODE_FIELDS, `UPSTREAM_KEYS key "${key}" is not in NODE_FIELDS`);
+    assert.ok(Array.isArray(targets) && targets.length > 0, `UPSTREAM_KEYS["${key}"] is empty`);
+    for (const target of targets) {
+      assert.ok(target in NODE_FIELDS, `UPSTREAM_KEYS["${key}"] target "${target}" is not in NODE_FIELDS`);
+      assert.notEqual(target, key, `UPSTREAM_KEYS["${key}"] must not self-reference`);
+    }
+  }
+
+  assert.deepEqual(upstreamKeys('funnel:branch'), ['funnel:r132h', 'funnel:seq']);
+  assert.deepEqual(upstreamKeys('a1:infiltrating'), ['funnel:morphology']);
+  assert.deepEqual(upstreamKeys('a1:idhmut'), ['funnel:r132h', 'funnel:seq', 'funnel:branch']);
+  assert.deepEqual(upstreamKeys('a1:dual'), ['a1:atrx', 'a1:p53', 'a1:codel']);
+  assert.deepEqual(upstreamKeys('b1:wildtype'), ['funnel:r132h', 'funnel:seq', 'funnel:branch']);
+  assert.deepEqual(upstreamKeys('ep:morph'), ['funnel:morphology', 'funnel:ihc']);
+  assert.ok(upstreamKeys('mg:grade').includes('mg:mitoses'));
+  assert.deepEqual(upstreamKeys('funnel:context'), []);
+
+  // Returned array is a defensive copy.
+  const copy = upstreamKeys('funnel:branch');
+  copy.push('mutated');
+  assert.deepEqual(upstreamKeys('funnel:branch'), ['funnel:r132h', 'funnel:seq']);
+});
+
+test('nextOutstanding() advances in chart order, wraps around, and returns null when none remain', () => {
+  const entries = [
+    { key: 'funnel:context', node: { state: 'satisfied' } },
+    { key: 'funnel:ihc', node: { state: 'outstanding' } },
+    { key: 'funnel:r132h', node: { state: 'na' } },
+    { key: 'funnel:branch', node: { state: 'outstanding' } },
+  ];
+
+  // Forward walk.
+  assert.equal(nextOutstanding(entries, 'funnel:context').key, 'funnel:ihc');
+  assert.equal(nextOutstanding(entries, 'funnel:ihc').key, 'funnel:branch');
+  // Wrap-around from last outstanding back to earlier outstanding.
+  assert.equal(nextOutstanding(entries, 'funnel:branch').key, 'funnel:ihc');
+  // Unknown / null currentKey returns first outstanding.
+  assert.equal(nextOutstanding(entries, null).key, 'funnel:ihc');
+  assert.equal(nextOutstanding(entries, 'missing:key').key, 'funnel:ihc');
+
+  // Single remaining outstanding node: no *other* outstanding node after itself.
+  const oneLeft = [
+    { key: 'funnel:context', node: { state: 'satisfied' } },
+    { key: 'funnel:ihc', node: { state: 'outstanding' } },
+  ];
+  assert.equal(nextOutstanding(oneLeft, 'funnel:ihc'), null);
+  assert.equal(nextOutstanding(oneLeft, 'funnel:context').key, 'funnel:ihc');
+
+  // All done -> null.
+  const allDone = [
+    { key: 'funnel:context', node: { state: 'satisfied' } },
+    { key: 'funnel:r132h', node: { state: 'na' } },
+  ];
+  assert.equal(nextOutstanding(allDone, 'funnel:context'), null);
+  assert.equal(nextOutstanding([], 'funnel:context'), null);
+
+  // Real pathwayChart() integration: complete GBM returns null.
+  const complete = pathwayChart(pathway(base({
+    ...GLIOMA, patientAge: 67, site: 'Temporal lobe',
+    dxAdult: 'Glioblastoma, IDH-wildtype',
+    ihc: ['GFAP positive', 'OLIG2 positive'],
+    features: ['Microvascular proliferation', 'Necrosis with pseudopalisading'],
+    mitoses: 12,
+    idh1R132H: 'Negative', idhSeq: 'No mutation detected',
+    molStatus: 'Reported', idhBranch: 'IDH-wildtype',
+    tert: 'Mutation detected (specify)', egfr: 'Amplified',
+    chr710: 'Combined gain of chromosome 7 and loss of chromosome 10',
+    h3k27me3: 'Retained nuclear expression',
+  })));
+  const completeEntries = [...complete.funnel.nodes, ...complete.stages.flatMap((s) => s.nodes)];
+  assert.equal(nextOutstanding(completeEntries, completeEntries[0].key), null);
+});
+
+// ---------- Phase 3: untouched GBM schema-default helpers ----------
+
+test('isAdultGliomaFamily() and valuesEqual() handle families, arrays, and primitives cleanly', () => {
+  assert.equal(isAdultGliomaFamily('Adult-type diffuse gliomas'), true);
+  assert.equal(isAdultGliomaFamily('adult-type diffuse gliomas'), true);
+  assert.equal(isAdultGliomaFamily('Ependymal tumours'), false);
+  assert.equal(isAdultGliomaFamily(''), false);
+  assert.equal(isAdultGliomaFamily(null), false);
+
+  assert.equal(valuesEqual(['a', 'b'], ['b', 'a']), true);
+  assert.equal(valuesEqual(['a', 'a'], ['a', 'b']), false);
+  assert.equal(valuesEqual(['a'], 'a'), false);
+  assert.equal(valuesEqual(5, '5'), true);
+  assert.equal(valuesEqual(0, ''), false);
+  assert.equal(valuesEqual(false, ''), false);
+  assert.equal(valuesEqual(null, undefined), false);
+  assert.equal(valuesEqual(null, null), true);
+  assert.equal(valuesEqual(NaN, NaN), false);
+});
+
+test('clearUntouchedGliomaDefaults() clears untouched GBM defaults, preserves touched/changed fields, and is idempotent', () => {
+  const defs = defaults(tumour);
+  const fresh = { ...defs, features: [...defs.features], ihc: [...defs.ihc] };
+  const snapshot = JSON.stringify(fresh);
+
+  // Untouched defaults: all 6 GBM default fields are cleared.
+  const res = clearUntouchedGliomaDefaults(fresh, defs);
+  assert.equal(JSON.stringify(fresh), snapshot, 'does not mutate input values');
+  assert.deepEqual(res.cleared, GLIOMA_DEFAULT_FIELDS);
+  assert.deepEqual(res.patch, GLIOMA_RESET_VALUES);
+
+  // Mutating the returned patch arrays cannot corrupt GLIOMA_RESET_VALUES.
+  res.patch.features.push('Mitoses');
+  assert.deepEqual(GLIOMA_RESET_VALUES.features, []);
+
+  // Touched fields are preserved.
+  const touchedRes = clearUntouchedGliomaDefaults(fresh, defs, new Set(['idh1R132H', 'ihc']));
+  assert.deepEqual(touchedRes.cleared, ['features', 'idhBranch', 'molStatus', 'histClass']);
+  assert.equal('idh1R132H' in touchedRes.patch, false);
+  assert.equal('ihc' in touchedRes.patch, false);
+
+  // User-modified values (even with an empty touchedSet, e.g. loaded saved case) are preserved.
+  const edited = { ...fresh, histClass: 'Diffuse astrocytoma', idhBranch: 'IDH-mutant' };
+  const editedRes = clearUntouchedGliomaDefaults(edited, defs, new Set());
+  assert.equal('histClass' in editedRes.patch, false);
+  assert.equal('idhBranch' in editedRes.patch, false);
+  assert.deepEqual(editedRes.cleared, ['features', 'ihc', 'idh1R132H', 'molStatus']);
+
+  // Once applied, calling clearUntouchedGliomaDefaults() again returns an empty patch.
+  const after = { ...fresh, ...clearUntouchedGliomaDefaults(fresh, defs).patch };
+  const second = clearUntouchedGliomaDefaults(after, defs);
+  assert.deepEqual(second, { patch: {}, cleared: [] });
+
+  // Biopsy defaults: only idhBranch differs from GLIOMA_RESET_VALUES.
+  const bxDefs = defaults(biopsy);
+  const bxRes = clearUntouchedGliomaDefaults({ ...bxDefs }, bxDefs);
+  assert.deepEqual(bxRes.cleared, ['idhBranch']);
+  assert.deepEqual(bxRes.patch, { idhBranch: '' });
+});
+
+test('isDefaultOnlyNode() detects pre-filled untouched GBM defaults and clears once touched or changed', () => {
+  const defs = defaults(tumour);
+  const fresh = { ...defs, features: [...defs.features], ihc: [...defs.ihc] };
+
+  // Pre-filled untouched GBM defaults on cns_tumour are flagged as default-only.
+  assert.equal(isDefaultOnlyNode('funnel:r132h', fresh, defs, new Set(), tumour), true);
+  assert.equal(isDefaultOnlyNode('funnel:branch', fresh, defs, new Set(), tumour), true);
+  assert.equal(isDefaultOnlyNode('funnel:ihc', fresh, defs, new Set(), tumour), true);
+  assert.equal(isDefaultOnlyNode('b1:oneof', fresh, defs, new Set(), tumour), true);
+  assert.equal(isDefaultOnlyNode('b1:wildtype', fresh, defs, new Set(), tumour), true);
+
+  // Benign defaults ('Not performed', 'From the findings', 'Not identified') and empty fields do NOT flag.
+  assert.equal(isDefaultOnlyNode('funnel:seq', fresh, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('a1:atrx', fresh, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('epm:grade', fresh, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('mg:anaplasia', fresh, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('nope:missing', fresh, defs, new Set(), tumour), false);
+
+  // Touching any field on the node flips it to false.
+  assert.equal(isDefaultOnlyNode('funnel:r132h', fresh, defs, new Set(['idh1R132H']), tumour), false);
+  assert.equal(isDefaultOnlyNode('funnel:branch', fresh, defs, new Set(['molStatus']), tumour), false);
+  assert.equal(isDefaultOnlyNode('funnel:branch', fresh, defs, new Set(['idhBranch']), tumour), false);
+  assert.equal(isDefaultOnlyNode('funnel:ihc', fresh, defs, new Set(['ihc']), tumour), false);
+
+  // Changing a value away from the schema default (even without touchedSet) flips it to false.
+  assert.equal(isDefaultOnlyNode('funnel:r132h', { ...fresh, idh1R132H: 'Positive' }, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('b1:oneof', { ...fresh, egfr: 'Amplified' }, defs, new Set(), tumour), false);
+
+  // After clearing untouched GBM defaults, none of those nodes read as default-only anymore.
+  const blank = { ...fresh, ...clearUntouchedGliomaDefaults(fresh, defs).patch };
+  assert.equal(isDefaultOnlyNode('funnel:r132h', blank, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('funnel:branch', blank, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('funnel:ihc', blank, defs, new Set(), tumour), false);
+  assert.equal(isDefaultOnlyNode('b1:oneof', blank, defs, new Set(), tumour), false);
+});
+

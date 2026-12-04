@@ -271,6 +271,9 @@ const PAED_LOW = {
     ['OLIG2', 'Diffuse in PLNTY. Negative in both MYB-driven entities.'],
     ['EMA', 'Dot-like or ring-like points to angiocentric glioma, and is the reason it is mistaken for ependymoma.'],
     ['Calcification', 'Confluent and radiologically obvious is the PLNTY hallmark.'],
+    ['BRAF / MAPK', 'BRAF p.V600E, FGFR1/2/3 or another MAPK pathway alteration is required for PLNTY and for diffuse low-grade glioma, MAPK pathway-altered.'],
+    ['MYB / MYBL1', 'MYB::QKI fusion occurs in nearly all angiocentric gliomas; a MYB or MYBL1 structural variant defines MYB/MYBL1-altered diffuse astrocytoma.'],
+    ['Methylation profiling', 'A characteristic DNA methylation profile may stand in for diffuse astrocytoma, MYB- or MYBL1-altered where no structural variant is detectable.'],
   ],
   /**
    * The genuine published figures, linked rather than reproduced. Both are CC BY, but the app links
@@ -402,6 +405,7 @@ const PAED_HIGH = {
   discriminators: [
     ['OLIG2', 'Negative in G34-mutant and in the EGFR-mutant subtype of midline glioma. An OLIG2-negative malignant glioma in a young patient is a trigger to look further.'],
     ['H3 K27me3', 'Lost in K27-altered, retained in the H3-wildtype entity. Loss is not a K27M mutation - EZHIP and EGFR-altered tumours lose it, and so does group A ependymoma.'],
+    ['H3 G34', 'H3-3A G34R or G34V defines diffuse hemispheric glioma, H3 G34-mutant, typically with OLIG2 negativity, ATRX loss and diffuse p53.'],
     ['ATRX and p53', 'ATRX loss with diffuse p53 points to G34-mutant. ATRX negativity also raises the H3-wildtype entity.'],
     ['Fusion panel', 'NTRK1/2/3, ROS1, ALK and MET in a hemispheric tumour under one year. Targetable, so worth doing early.'],
     ['Methylation profiling', 'The only definitive route to the H3-wildtype entity, and what separates it from an NOS diagnosis.'],
@@ -561,6 +565,7 @@ const EMBRYONAL = {
     ['LIN28A', 'High in ETMR but not specific - also positive in ATRT and in high-grade gliomas. Supportive only; C19MC amplification at 19q13.42 is the discriminator.'],
     ['OLIG2 with synaptophysin', 'Co-expression is the FOXR2-activated signature, with SOX10 positive, vimentin absent and LIN28A negative. Neither stain alone carries it.'],
     ['BCOR', 'Strong diffuse nuclear staining with ependymoma-like perivascular pseudorosettes. The pseudorosettes are the trap; GFAP, synaptophysin and EMA are negative or scattered.'],
+    ['Methylation profiling', 'Settles most molecularly defined embryonal entities; cribriform neuroepithelial tumour clusters with ATRT-TYR and still requires histology to separate.'],
   ],
   figures: [
     { label: 'Simplified WHO CNS5 diagnostic algorithm (Fig 1)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9427889/figure/Fig1/', cite: 'WHO 2021 CNS classification review, CC BY 4.0' },
@@ -693,6 +698,8 @@ const MED_MOL = {
     ['GAB1', 'Cytoplasmic staining is the SHH surrogate and is negative in the other two groups. Often weak or absent in nodular regions - the same regions that attenuate YAP1 - so the two stains that call SHH fail together, and they fail in the histology most likely to be SHH.'],
     ['Filamin A', 'Substituted for YAP1 by some centres, and originally proposed in the three-marker panel. It was dropped from that panel because its expression mirrored YAP1 across the three groups and lacked specificity for any individual subgroup, so it adds a stain rather than a discriminator.'],
     ['p53', 'A surrogate for the TP53-mutant SHH entity and not a substitute for sequencing: concordance with mutation status is incomplete, and in one series p53 immunopositivity was distributed almost equally across all the molecular subgroups. The entity is defined by the mutation, which also decides whether germline testing is raised.'],
+    ['MYC / MYCN', 'Amplification of MYC or MYCN is a molecular risk marker across medulloblastoma groups, particularly SHH and non-WNT/non-SHH.'],
+    ['Methylation profiling', 'Gene-expression or DNA methylation profiling is the reference standard and is required to separate group 3 from group 4 within non-WNT/non-SHH.'],
   ],
   figures: [
     { label: 'Simplified WHO CNS5 diagnostic algorithm (Fig 1)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9427889/figure/Fig1/', cite: 'WHO 2021 CNS classification review, CC BY 4.0' },
@@ -1095,4 +1102,425 @@ export function plateEntries(chart) {
   return [...chart.gate.nodes, ...chart.rails.flatMap((r) => r.nodes)];
 }
 
-export default { plateFor, plateSupported, plateSelection, plateChart, plateEntries, PLATE_FAMILIES };
+// ---------- interactive plate helpers (Phase 4) ----------
+
+const resolvePlate = (plate) => (typeof plate === 'string' ? plateFor(plate) : plate || null);
+
+/**
+ * Family-appropriate field IDs surfaced when inspecting or editing an entity on a plate.
+ * Filtered strictly against `schema.fields` by `plateEntityFields()` so templates lacking a field
+ * (such as `cns_biopsy`, which has no `dx*` picklists) degrade safely to the fields they do carry.
+ */
+const PLATE_FIELD_IDS = {
+  dxPaedLow: ['dxPaedLow', 'brafFusion', 'braf', 'mapkOther', 'methylation', 'methFamily', 'methClass', 'ihc', 'ihcOther', 'molOthers', 'grade'],
+  dxPaedHigh: ['dxPaedHigh', 'site', 'h3k27me3', 'h3g34w', 'h3seq', 'ezhip', 'methylation', 'methFamily', 'methClass', 'mmr', 'ihc', 'ihcOther', 'grade'],
+  dxMedMol: ['dxMedMol', 'ihc', 'ihcOther', 'p53', 'mycn', 'molOthers', 'methylation', 'methFamily', 'methClass', 'grade'],
+  dxMedHist: ['dxMedHist', 'ihc', 'ihcOther', 'p53', 'mycn', 'molOthers', 'methylation', 'methFamily', 'methClass', 'grade'],
+  dxEmbryonal: ['dxEmbryonal', 'ihc', 'ihcOther', 'molOthers', 'methylation', 'methFamily', 'methClass', 'grade'],
+  dxAdult: ['dxAdult', 'idh1R132H', 'idhSeq', 'atrx', 'p53', 'codel', 'cdkn2a', 'tert', 'egfr', 'chr710', 'grade'],
+};
+
+function entityExtraFieldIds(entityField, entityLabel) {
+  const label = String(entityLabel || '');
+  if (!label) return [];
+  if (entityField === 'dxPaedHigh') {
+    if (/g34/i.test(label)) return ['atrx', 'p53'];
+    if (/infant/i.test(label)) return ['mapkOther', 'molOthers'];
+    if (/h3-wildtype/i.test(label)) return ['atrx', 'egfr', 'mycn', 'pdgfra', 'molOthers'];
+  }
+  return [];
+}
+
+/**
+ * Return schema field objects relevant for inspecting/editing a clicked entity on `plate`.
+ * Always starts with `plate.entityField` when present in `schema`, includes family-appropriate
+ * molecular/IHC fields plus `grade`, filtered strictly to `schema.fields` and deduplicated.
+ */
+export function plateEntityFields(plate, entityLabel, schema) {
+  const p = resolvePlate(plate);
+  if (!p || !schema || !Array.isArray(schema.fields)) return [];
+  const byId = new Map(schema.fields.map((f) => [f.id, f]));
+  const base = PLATE_FIELD_IDS[p.entityField] || [];
+  const extras = entityExtraFieldIds(p.entityField, entityLabel);
+  const ordered = [
+    p.entityField,
+    ...base.filter((id) => id !== p.entityField && id !== 'grade'),
+    ...extras,
+    'grade',
+  ];
+  const seen = new Set();
+  const out = [];
+  for (const id of ordered) {
+    if (!id || seen.has(id)) continue;
+    const field = byId.get(id);
+    if (!field) continue;
+    seen.add(id);
+    out.push(field);
+  }
+  return out;
+}
+
+const UNRECORDED_RE = /^(?:not performed|cannot be determined|sent,\s*result pending|pending|not applicable|not stated)$/i;
+const TEXT_UNRECORDED_RE = /\b(?:not performed|not done|not tested|pending|cannot be determined|indeterminate|n\/a)\b/i;
+const RESULT_WORD_RE = /\b(?:positive|negative|lost|loss|retained|intact|absent|present|expressed|overexpressed|diffuse|focal|patchy|weak|strong|nuclear|cytoplasmic|amplified|mutated|mutant|wild[-\s]?type|detected|fusion|rearranged|itd|gain|deletion|monosomy|normal|abnormal|methylated|reported|perinodular|desmoplasia|rosettes|moulding|molding|anaplasia|calcification)\b|[+-](?:\s|$|\))/i;
+const TEXT_IHC = ['ihcOther', 'molOthers', 'molOther'];
+const TEXT_MOL = ['molOthers', 'molOther', 'mapkOther', 'ihcOther'];
+const TEXT_ALL = ['ihcOther', 'molOthers', 'molOther', 'mapkOther'];
+
+function recordedVal(v, id) {
+  const raw = v?.[id];
+  if (raw === undefined || raw === null || Array.isArray(raw)) return '';
+  const s = String(raw).trim();
+  return s && !UNRECORDED_RE.test(s) ? s : '';
+}
+
+function selectWithDetail(v, id, detailId) {
+  const base = recordedVal(v, id);
+  if (!base) return '';
+  const detail = detailId ? recordedVal(v, detailId) : '';
+  if (detail && /\(specify\)/i.test(base)) return detail;
+  return base.replace(/\s*\(specify\)\s*$/i, '').trim();
+}
+
+function arrItems(v, id) {
+  const raw = v?.[id];
+  if (!raw) return [];
+  const list = Array.isArray(raw) ? raw : [raw];
+  return list.map((x) => String(x || '').trim()).filter((x) => x && !UNRECORDED_RE.test(x));
+}
+
+function matchArray(v, ids, re) {
+  const out = [];
+  for (const id of ids) {
+    for (const item of arrItems(v, id)) {
+      if (re.test(item) && !TEXT_UNRECORDED_RE.test(item)) out.push(item);
+    }
+  }
+  return out;
+}
+
+function matchTextClauses(v, ids, re) {
+  const out = [];
+  for (const id of ids) {
+    const text = recordedVal(v, id);
+    if (!text) continue;
+    const segments = text.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
+    for (const seg of segments) {
+      if (!re.test(seg)) continue;
+      const parts = seg.split(/,\s+/).map((s) => s.trim()).filter(Boolean);
+      const sub = parts.length > 1
+        ? parts.filter((part) => re.test(part) && RESULT_WORD_RE.test(part))
+        : [];
+      const hits = sub.length ? sub : [seg];
+      for (const hit of hits) {
+        if (!TEXT_UNRECORDED_RE.test(hit)) out.push(hit);
+      }
+    }
+  }
+  return out;
+}
+
+function extractIhcFirst(v, re, textFields = TEXT_IHC) {
+  const fromIhc = matchArray(v, ['ihc'], re);
+  if (fromIhc.length) return fromIhc;
+  return matchTextClauses(v, textFields, re);
+}
+
+function extractIdh(v, withPrefix) {
+  const out = [];
+  const ihc = recordedVal(v, 'idh1R132H');
+  const seq = selectWithDetail(v, 'idhSeq', 'idhSeqDetail');
+  if (ihc) out.push(withPrefix || seq ? `R132H: ${ihc}` : ihc);
+  if (seq) out.push(ihc || withPrefix ? `Seq: ${seq}` : seq);
+  if (!out.length) out.push(...matchTextClauses(v, TEXT_IHC, /\bIDH[12]?\b|\bR132[HCSGL]?\b/i));
+  return out;
+}
+
+function extractAtrx(v, withPrefix) {
+  const val = recordedVal(v, 'atrx');
+  if (val) return [withPrefix ? `ATRX: ${val}` : val];
+  return matchTextClauses(v, TEXT_IHC, /\bATRX\b/i);
+}
+
+function extractP53(v, withPrefix) {
+  const out = [];
+  const val = recordedVal(v, 'p53');
+  if (val) out.push(withPrefix ? `p53: ${val}` : val);
+  out.push(...matchTextClauses(v, ['molOthers', 'molOther'], /\bTP53\b/i));
+  if (!val) out.push(...matchTextClauses(v, ['ihcOther'], /\b(?:p53|TP53)\b/i));
+  return out;
+}
+
+function extractCodel(v, withPrefix) {
+  const val = selectWithDetail(v, 'codel', 'codelDetail');
+  if (val) return [withPrefix ? `1p/19q: ${val}` : val];
+  return matchTextClauses(v, TEXT_MOL, /1p\s*\/?\s*19q/i);
+}
+
+function extractCdkn2a(v, withPrefix) {
+  const val = recordedVal(v, 'cdkn2a');
+  if (val) return [withPrefix ? `CDKN2A/B: ${val}` : val];
+  const fromArr = matchArray(v, ['molHigher', 'epCnv', 'mgMolecular'], /\bCDKN2A/i);
+  if (fromArr.length) return fromArr;
+  return matchTextClauses(v, TEXT_MOL, /\bCDKN2A(?:\/B)?\b/i);
+}
+
+function extractTert(v, withPrefix) {
+  const val = selectWithDetail(v, 'tert', 'tertDetail');
+  if (val) return [withPrefix ? `TERT: ${val}` : val];
+  const fromArr = matchArray(v, ['mgMolecular'], /\bTERT\b/i);
+  if (fromArr.length) return fromArr;
+  return matchTextClauses(v, TEXT_MOL, /\bTERT\b/i);
+}
+
+function extractEgfr(v, withPrefix) {
+  const val = recordedVal(v, 'egfr');
+  if (val) return [withPrefix ? `EGFR: ${val}` : val];
+  const fromArr = matchArray(v, ['molHigher'], /\bEGFR\b/i);
+  if (fromArr.length) return fromArr;
+  return matchTextClauses(v, TEXT_ALL, /\bEGFR\b/i);
+}
+
+function extractChr710(v, withPrefix) {
+  const val = recordedVal(v, 'chr710');
+  if (val) return [withPrefix ? `+7/-10: ${val}` : val];
+  return matchTextClauses(v, TEXT_MOL, /\+7\s*\/?\s*-10|chr(?:omosome)?\s*7.*10/i);
+}
+
+function extractH3K27(v, withPrefix) {
+  const out = [];
+  const ihc = recordedVal(v, 'h3k27me3');
+  if (ihc) out.push(withPrefix ? `H3 K27me3: ${ihc}` : ihc);
+  const seq = selectWithDetail(v, 'h3seq', 'h3seqDetail');
+  if (seq && (/K27/i.test(seq) || /^No mutation detected$/i.test(seq))) {
+    out.push(seq === 'No mutation detected' ? 'H3 seq: No mutation detected' : seq);
+  }
+  const ez = recordedVal(v, 'ezhip');
+  if (ez && /overexpressed/i.test(ez)) out.push(`EZHIP: ${ez}`);
+  if (!ihc) {
+    out.push(...matchArray(v, ['mgIhc'], /H3\s*K27/i));
+    out.push(...matchTextClauses(v, TEXT_IHC, /H3\s*K27|\bK27(?:M|me3)\b/i));
+  }
+  return out;
+}
+
+function extractH3G34(v) {
+  const out = [];
+  const ihc = recordedVal(v, 'h3g34w');
+  if (ihc) out.push(`H3 G34W: ${ihc}`);
+  const seq = selectWithDetail(v, 'h3seq', 'h3seqDetail');
+  if (seq && (/G34/i.test(seq) || /^No mutation detected$/i.test(seq))) {
+    out.push(seq === 'No mutation detected' ? 'H3 seq: No mutation detected' : seq);
+  }
+  if (!out.length) out.push(...matchTextClauses(v, TEXT_IHC, /H3\s*G34|\bG34[RVW]\b/i));
+  return out;
+}
+
+function extractEzhip(v, withPrefix) {
+  const val = recordedVal(v, 'ezhip');
+  if (val) return [withPrefix ? `EZHIP: ${val}` : val];
+  return matchTextClauses(v, TEXT_IHC, /\bEZHIP\b/i);
+}
+
+function extractBraf(v) {
+  const out = [];
+  const mut = recordedVal(v, 'braf');
+  if (mut) out.push(`BRAF V600E: ${mut}`);
+  const fus = selectWithDetail(v, 'brafFusion', 'brafFusionDetail');
+  if (fus) out.push(fus);
+  if (!out.length) out.push(...matchTextClauses(v, TEXT_ALL, /\bBRAF\b|\bVE1\b/i));
+  return out;
+}
+
+function extractMapk(v) {
+  const out = [...extractBraf(v)];
+  const other = recordedVal(v, 'mapkOther');
+  if (other) out.push(other);
+  out.push(...matchTextClauses(v, ['molOthers', 'molOther'], /\b(?:MAPK|FGFR[1-4]?|NF1|RAF1|NTRK[1-3]?|KRAS|PTPN11)\b/i));
+  return out;
+}
+
+function extractFusionPanel(v) {
+  const out = [];
+  const bf = selectWithDetail(v, 'brafFusion', 'brafFusionDetail');
+  if (bf) out.push(bf);
+  const mapk = recordedVal(v, 'mapkOther');
+  if (mapk) out.push(mapk);
+  out.push(...matchTextClauses(v, ['molOthers', 'molOther', 'ihcOther'], /\b(?:NTRK[1-3]?|pan-?TRK|ROS1|ALK|MET|FGFR[1-4]?|fusion)\b/i));
+  return out;
+}
+
+function extractMycn(v, includeMyc) {
+  const out = [];
+  const val = recordedVal(v, 'mycn');
+  if (val) out.push(`MYCN: ${val}`);
+  const re = includeMyc ? /\b(?:C-?MYC|N-?MYC|MYCN|MYC)\b/i : /\b(?:N-?MYC|MYCN)\b/i;
+  if (!val) out.push(...matchArray(v, ['molHigher', 'epIhc'], re));
+  const textRe = val && includeMyc ? /\b(?:C-?MYC|MYC)\b/i : (val ? null : re);
+  if (textRe) out.push(...matchTextClauses(v, TEXT_MOL, textRe));
+  return out;
+}
+
+function extractMethylation(v) {
+  const status = String(v?.methylation || '').trim();
+  if (/^(?:not performed|sent,\s*result pending|cannot be determined)$/i.test(status)) return [];
+  const cls = recordedVal(v, 'methClass');
+  const fam = recordedVal(v, 'methFamily');
+  const score = recordedVal(v, 'methScore');
+  if (status === 'Reported' || (!status && (cls || fam))) {
+    const label = cls || fam || 'Reported';
+    return [score && (cls || fam) ? `${label} (score ${score})` : label];
+  }
+  return matchTextClauses(v, ['molOthers', 'molOther'], /methylation/i);
+}
+
+function extractOlig2Synaptophysin(v) {
+  const olig2 = extractIhcFirst(v, /\bOLIG2\b/i);
+  const syn = extractIhcFirst(v, /\bsynaptophysin\b/i);
+  return olig2.length && syn.length ? [...olig2, ...syn] : [];
+}
+
+function extractWnt(v, broad) {
+  const re = broad
+    ? /(?:β|beta)[-\s]?catenin|\bCTNNB1\b|\bmonosomy\s*6\b|\bWNT\b/i
+    : /(?:β|beta)[-\s]?catenin|\bCTNNB1\b/i;
+  return [...matchArray(v, ['ihc'], re), ...matchTextClauses(v, TEXT_ALL, re)];
+}
+
+function extractCalcification(v) {
+  const fromFeat = matchArray(v, ['features'], /calcification/i);
+  if (fromFeat.length) return fromFeat;
+  return matchTextClauses(v, ['histologyNotes', 'additionalNotes'], /calcification/i);
+}
+
+const DISCRIMINATOR_RULES = [
+  { test: (l) => /\bOLIG2\b/i.test(l) && /synaptophysin/i.test(l), run: (v) => extractOlig2Synaptophysin(v) },
+  { test: (l) => /\bIDH[12]?\b|\bR132H\b/i.test(l), run: (v, multi) => extractIdh(v, multi) },
+  { test: (l) => /\bATRX\b/i.test(l), run: (v, multi) => extractAtrx(v, multi) },
+  { test: (l) => /\b(?:p53|TP53)\b/i.test(l), run: (v, multi) => extractP53(v, multi) },
+  { test: (l) => /\b1p\s*\/?\s*19q\b/i.test(l), run: (v, multi) => extractCodel(v, multi) },
+  { test: (l) => /\bCDKN2A(?:\/B)?\b/i.test(l), run: (v, multi) => extractCdkn2a(v, multi) },
+  { test: (l) => /\bTERT\b/i.test(l), run: (v, multi) => extractTert(v, multi) },
+  { test: (l) => /\bEGFR\b/i.test(l), run: (v, multi) => extractEgfr(v, multi) },
+  { test: (l) => /\+7\s*\/?\s*-10|\bchr(?:omosome)?\s*7\s*\/?\s*10\b/i.test(l), run: (v, multi) => extractChr710(v, multi) },
+  { test: (l) => /H3\s*K27|\bK27(?:M|me3)\b/i.test(l), run: (v, multi) => extractH3K27(v, multi) },
+  { test: (l) => /H3\s*G34|\bG34[RVW]?\b/i.test(l), run: (v) => extractH3G34(v) },
+  { test: (l) => /\bEZHIP\b/i.test(l), run: (v, multi) => extractEzhip(v, multi) },
+  { test: (l) => /\bMAPK\b/i.test(l), run: (v) => extractMapk(v) },
+  { test: (l) => /\bBRAF\b/i.test(l) && !/\bMAPK\b/i.test(l), run: (v) => extractBraf(v) },
+  { test: (l) => /\bMYBL?1?\b/i.test(l), run: (v) => matchTextClauses(v, TEXT_ALL, /\bMYBL?1?\b|\bMYB::/i) },
+  { test: (l) => /\bFGFR[1-4]?\b/i.test(l), run: (v) => matchTextClauses(v, TEXT_ALL, /\bFGFR[1-4]?\b/i) },
+  { test: (l) => /\bNTRK\b/i.test(l), run: (v) => matchTextClauses(v, TEXT_ALL, /\bNTRK[1-3]?\b|\bpan-?TRK\b/i) },
+  { test: (l) => /\bfusion\s*panel\b/i.test(l), run: (v) => extractFusionPanel(v) },
+  { test: (l) => /\bMYCN?\b/i.test(l), run: (v, _m, l) => extractMycn(v, /\bMYC\b/i.test(l)) },
+  { test: (l) => /\b(?:SMARCB1|INI1|BAF47)\b/i.test(l), run: (v) => extractIhcFirst(v, /\b(?:INI1|SMARCB1|BAF47)\b/i) },
+  { test: (l) => /\b(?:SMARCA4|BRG1)\b/i.test(l), run: (v) => extractIhcFirst(v, /\b(?:SMARCA4|BRG1)\b/i) },
+  { test: (l) => /\bLIN28A?\b/i.test(l), run: (v) => extractIhcFirst(v, /\bLIN28A?\b/i) },
+  { test: (l) => /\bC19MC\b/i.test(l), run: (v) => matchTextClauses(v, TEXT_MOL, /\bC19MC\b|19q13\.42/i) },
+  { test: (l) => /\bBCOR\b/i.test(l), run: (v) => extractIhcFirst(v, /\bBCOR\b/i, TEXT_ALL) },
+  { test: (l) => /\bFOXR2\b/i.test(l), run: (v) => matchTextClauses(v, TEXT_MOL, /\bFOXR2\b/i) },
+  { test: (l) => /(?:β|beta)[-\s]?catenin|\bWNT\b/i.test(l), run: (v, _m, l) => extractWnt(v, /\bWNT\b/i.test(l)) },
+  { test: (l) => /\bGAB1\b/i.test(l), run: (v) => extractIhcFirst(v, /\bGAB1\b/i) },
+  { test: (l) => /\bYAP1\b/i.test(l), run: (v) => extractIhcFirst(v, /\bYAP1\b/i) },
+  { test: (l) => /\bSHH\b/i.test(l), run: (v) => matchTextClauses(v, TEXT_ALL, /\b(?:SHH|GAB1|PTCH1|SMO|SUFU)\b/i) },
+  { test: (l) => /\bfilamin\b/i.test(l), run: (v) => extractIhcFirst(v, /\bfilamin\b/i) },
+  { test: (l) => /\bmethylation\b/i.test(l), run: (v) => extractMethylation(v) },
+  { test: (l) => /\bCD34\b/i.test(l), run: (v) => extractIhcFirst(v, /\bCD34\b/i) },
+  { test: (l) => /\bOLIG2\b/i.test(l) && !/synaptophysin/i.test(l), run: (v) => extractIhcFirst(v, /\bOLIG2\b/i) },
+  { test: (l) => /\bEMA\b/i.test(l), run: (v) => extractIhcFirst(v, /\bEMA\b/i) },
+  { test: (l) => /calcification/i.test(l), run: (v) => extractCalcification(v) },
+  { test: (l) => /\bMMR\b|mismatch repair/i.test(l), run: (v) => (recordedVal(v, 'mmr') ? [recordedVal(v, 'mmr')] : []) },
+  { test: (l) => /\breticulin\b/i.test(l), run: (v) => extractIhcFirst(v, /\breticulin\b/i, ['ihcOther', 'histologyNotes', 'additionalNotes']) },
+  { test: (l) => /nodularity/i.test(l), run: (v) => matchTextClauses(v, ['histologyNotes', 'additionalNotes'], /\bnodul(?:ar|arity|es)\b|\bMBEN\b/i) },
+  { test: (l) => /homer\s*wright/i.test(l), run: (v) => [...matchArray(v, ['features'], /homer\s*wright/i), ...matchTextClauses(v, ['histologyNotes', 'additionalNotes'], /homer\s*wright/i)] },
+  { test: (l) => /moulding|cell wrapping/i.test(l), run: (v) => matchTextClauses(v, ['histologyNotes', 'additionalNotes'], /moulding|molding|cell\s*wrapping|large\s*cell/i) },
+  { test: (l) => /anaplasia/i.test(l), run: (v) => matchTextClauses(v, ['histologyNotes', 'additionalNotes'], /\banaplas(?:ia|tic)\b/i) },
+];
+
+function shortenSnippet(parts) {
+  const seen = new Set();
+  const clean = [];
+  for (const part of parts) {
+    const s = String(part || '').trim();
+    if (!s) continue;
+    const key = s.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    clean.push(s);
+  }
+  if (!clean.length) return '';
+  const joined = clean.join('; ');
+  return joined.length > 110 ? `${joined.slice(0, 107).trimEnd()}...` : joined;
+}
+
+/**
+ * Evaluate each `[label, why]` discriminator on `plate` against recorded case `values`.
+ * Never over-claims: returns `state: 'recorded'` only when a real non-default value is present.
+ */
+export function plateDiscriminatorStates(plate, values) {
+  const p = resolvePlate(plate);
+  if (!p || !Array.isArray(p.discriminators)) return [];
+  const v = values || {};
+  return p.discriminators.map(([label, why]) => {
+    const matchedRules = DISCRIMINATOR_RULES.filter((r) => r.test(label));
+    const multi = matchedRules.length > 1;
+    const rawParts = [];
+    for (const rule of matchedRules) {
+      rawParts.push(...rule.run(v, multi, label));
+    }
+    const value = shortenSnippet(rawParts);
+    return {
+      label,
+      why,
+      state: value ? 'recorded' : 'pending',
+      value,
+    };
+  });
+}
+
+function normOption(s) {
+  return String(s || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\s*\/\s*/g, '/')
+    .replace(/\s+/g, ' ');
+}
+
+/**
+ * Resolve a clicked plate entity label to a values patch for `schema`, or `null` when
+ * `plate.entityField` is absent from `schema` or `entityLabel` is not a valid option (e.g. gate nodes).
+ */
+export function plateApplyEntity(plate, entityLabel, schema) {
+  const p = resolvePlate(plate);
+  if (!p || !p.entityField || typeof entityLabel !== 'string' || !entityLabel.trim()) return null;
+  if (!schema || !Array.isArray(schema.fields)) return null;
+  const field = schema.fields.find((f) => f.id === p.entityField);
+  if (!field || !Array.isArray(field.options)) return null;
+
+  let canonical = field.options.includes(entityLabel) ? entityLabel : null;
+  if (!canonical) {
+    const target = normOption(entityLabel);
+    canonical = field.options.find((opt) => normOption(opt) === target) || null;
+  }
+  if (!canonical) return null;
+
+  const patch = { [p.entityField]: canonical };
+  const famField = schema.fields.find((f) => f.id === 'dxFamily');
+  if (p.family && famField && Array.isArray(famField.options) && famField.options.includes(p.family)) {
+    patch.dxFamily = p.family;
+  }
+  return patch;
+}
+
+export default {
+  plateFor,
+  plateSupported,
+  plateSelection,
+  plateChart,
+  plateEntries,
+  plateEntityFields,
+  plateDiscriminatorStates,
+  plateApplyEntity,
+  PLATE_FAMILIES,
+};

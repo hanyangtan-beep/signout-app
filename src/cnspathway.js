@@ -919,6 +919,338 @@ function methylationStage(c) {
   return { id: 'meth', label: 'Methylation reporting', nodes };
 }
 
+// ---------- Node-to-field mapping and interactive walkthrough helpers ----------
+//
+// Each chart node key (`stageId:nodeId`) maps to the schema field ids that answer it, or to a
+// function of the case values for family-dependent nodes. Nothing here is printed; it names form
+// controls for the interactive algorithm surface and preserves zero imports in this module.
+
+const EXTRA_FAMILY_FIELD = [
+  [/^Glioneuronal and neuronal/i, 'dxGlioneuronal'],
+  [/^Choroid plexus/i, 'dxChoroid'],
+  [/^Medulloblastomas, molecularly/i, 'dxMedMol'],
+  [/^Medulloblastomas, histologically/i, 'dxMedHist'],
+  [/^Other CNS embryonal/i, 'dxEmbryonal'],
+  [/^Pineal tumours/i, 'dxPineal'],
+  [/^Cranial and paraspinal nerve/i, 'dxNerve'],
+  [/^Melanocytic tumours/i, 'dxMelanocytic'],
+  [/^Haematolymphoid tumours/i, 'dxHaem'],
+  [/^Germ cell tumours/i, 'dxGerm'],
+  [/^Tumours of the sellar/i, 'dxSellar'],
+  [/^Metastatic tumour/i, 'dxMetastatic'],
+  [/^Other \/ not listed/i, 'dxOther'],
+];
+
+const familyEntityField = (family) => {
+  const f = family || 'Adult-type diffuse gliomas';
+  const hit = FAMILY_FIELD.find(([re]) => re.test(f)) || EXTRA_FAMILY_FIELD.find(([re]) => re.test(f));
+  return hit ? hit[1] : null;
+};
+
+/** The entity field belonging to the family the case is actually in, plus the biopsy finding field. */
+const entityFields = (v) => {
+  const ef = familyEntityField(v?.dxFamily);
+  const ids = ['dxFamily', ef];
+  if (ef && ef !== 'dxOther' && /^Other entity/i.test(v?.[ef] || '')) ids.push('dxOther');
+  ids.push('finding');
+  return ids.filter(Boolean);
+};
+
+export const NODE_FIELDS = {
+  // ----- the funnel every case runs -----
+  'funnel:context': ['patientAge', 'site', 'siteOther', 'side'],
+  'funnel:morphology': entityFields,
+  // The biopsy form splits immunohistochemistry by what the lesion turned out to be, each panel
+  // gated on the recorded finding, so listing them all here shows only the one that applies.
+  'funnel:ihc': ['ihc', 'ihcOther', 'mgIhc', 'pitIhc', 'swIhc', 'metIhc', 'lyIhc', 'demyIhc'],
+  // Circumscribed astrocytic gliomas use IDH as an exclusion test; other non-gliomas leave the IDH
+  // funnel on morphology/family.
+  'funnel:idh': (v) => (read(v).circumscribed
+    ? ['idh1R132H', 'idhSeq', 'idhSeqDetail', 'molStatus']
+    : entityFields(v)),
+  'funnel:r132h': ['idh1R132H'],
+  'funnel:seq': ['idhSeq', 'idhSeqDetail'],
+  'funnel:branch': ['molStatus', 'idhBranch'],
+
+  // ----- branch A: IDH-mutant -----
+  'a1:infiltrating': entityFields,
+  'a1:idhmut': ['idh1R132H', 'idhSeq', 'idhSeqDetail'],
+  'a1:codel': ['codel', 'codelDetail'],
+  'a1:atrx': ['atrx'],
+  'a1:p53': ['p53'],
+  'a1:dual': ['codel', 'atrx', 'p53'],
+  'a2:oligograde': ['features', 'mitoses'],
+  'a2:oligocdkn': ['cdkn2a'],
+  'a2:g4': ['features', 'cdkn2a', 'pdgfra'],
+  'a2:g3': ['mitoses', 'molHigher'],
+  'a2:cdkn2a': ['cdkn2a'],
+  'a2:molhigher': ['molHigher'],
+  'a2:ki67': ['ki67'],
+
+  // ----- branch B: IDH-wildtype -----
+  'b1:wildtype': ['idhBranch', 'h3seq'],
+  'b1:oneof': ['features', 'tert', 'egfr', 'chr710'],
+  'b1:tertsole': ['tert', 'tertDetail', 'features', 'mitoses'],
+  'b1:egfrsole': ['egfr', 'patientAge'],
+  'b1:c710sole': ['chr710', 'patientAge'],
+  'b2:midline': ['site', 'h3k27me3'],
+  'b2:k27loss': ['h3k27me3', 'h3seq', 'h3seqDetail', 'ezhip'],
+  'b2:differential': ['h3g34w', 'h3seq', 'braf', 'methylation'],
+  'b2:mmr': ['mmr', 'mmrDetail'],
+
+  // ----- ependymal -----
+  'ep:morph': ['dxFamily', 'dxEpendymal', 'finding', 'ihc'],
+  'ep:pattern': ['dxEpendymal', 'finding'],
+  'ep:site': ['site', 'siteOther'],
+
+  // The morphologically defined pair: subependymoma and myxopapillary ependymoma.
+  'epm:morph': ['dxEpendymal', 'finding'],
+  'epm:gfap': ['ihc', 'ihcOther'],
+  'epm:hoxb13': ['epIhc'],
+  'epm:meth': ['methylation', 'methFamily', 'methClass', 'methScore', 'methThreshold'],
+  'epm:grade': ['grade'],
+
+  // Supratentorial: ZFTA, then YAP1.
+  'epst:surrogate': ['epIhc'],
+  'epst:zfta': ['zfta', 'zftaDetail'],
+  'epst:yap1': ['yap1', 'yap1Detail'],
+  'epst:nec': ['dxQualifier', 'dxQualifierDetail'],
+  'epst:grade': ['grade'],
+
+  // Posterior fossa: K27me3, EZHIP, methylation.
+  'eppf:k27me3': ['h3k27me3'],
+  'eppf:ezhip': ['ezhip'],
+  'eppf:meth': ['methylation', 'methFamily', 'methClass', 'methScore', 'methThreshold'],
+  'eppf:nos': ['dxQualifier', 'dxQualifierDetail'],
+  'eppf:grade': ['grade'],
+
+  // Spinal: the mimics, then MYCN, then copy number.
+  'epsp:mimic': ['h3k27me3', 'h3seq', 'epIhc'],
+  'epsp:mycn': ['mycn', 'epIhc'],
+  'epsp:cnv': ['epCnv'],
+  'epsp:grade': ['grade'],
+
+  // ----- circumscribed astrocytic gliomas: the MAPK pathway -----
+  'mapk:morph': entityFields,
+  // BRAF fusion first, so the node asks its own question rather than the molecular-status one it is
+  // gated behind; the status control stays on the node so it can be opened from here.
+  'mapk:mapk': ['brafFusion', 'brafFusionDetail', 'braf', 'mapkOther', 'molStatus'],
+  'mapk:v600': ['braf'],
+  'mapk:cdkn': ['cdkn2a'],
+  'mapk:meth': ['methylation', 'methClassifier', 'methFamily', 'methClass'],
+
+  // ----- meningioma -----
+  // One node, one criterion, so the chart asks the grading questions one at a time rather than
+  // putting the whole block behind the morphology node.
+  'mg:morph': ['mgIhc', 'mgSubtype', 'finding'],
+  'mg:subtype': ['mgSubtype'],
+  'mg:mitoses': ['mgMitoses'],
+  'mg:soft': ['mgAtypical'],
+  'mg:anaplasia': ['mgAnaplasia'],
+  'mg:brain': ['mgBrain', 'mgBone'],
+  'mg:g3': ['mgMolecular', 'molStatus'],
+  'mg:g2': ['mgMolecular'],
+  'mg:prognostic': ['mgIhc', 'ki67'],
+  'mg:grade': ['grade'],
+
+  // ----- methylation reporting -----
+  'meth:layered': ['methylation', 'methClassifier', 'methFamily', 'methClass'],
+  'meth:score': ['methScore', 'methThreshold'],
+  'meth:qc': ['methQc', 'methQcDetail'],
+};
+
+/**
+ * Upstream deciding nodes for consequence / gate nodes, so a node with no direct field on a given
+ * schema can jump straight to the input node(s) that settle it.
+ */
+export const UPSTREAM_KEYS = {
+  'funnel:idh': ['funnel:morphology'],
+  'funnel:branch': ['funnel:r132h', 'funnel:seq'],
+  'a1:infiltrating': ['funnel:morphology'],
+  'a1:idhmut': ['funnel:r132h', 'funnel:seq', 'funnel:branch'],
+  'a1:dual': ['a1:atrx', 'a1:p53', 'a1:codel'],
+  'a2:oligograde': ['a1:codel'],
+  'b1:wildtype': ['funnel:r132h', 'funnel:seq', 'funnel:branch'],
+  'b1:tertsole': ['b1:oneof'],
+  'b1:egfrsole': ['b1:oneof', 'funnel:context'],
+  'b1:c710sole': ['b1:oneof', 'funnel:context'],
+  'b2:k27loss': ['b2:midline'],
+  'b2:differential': ['funnel:context', 'b1:oneof'],
+  'ep:morph': ['funnel:morphology', 'funnel:ihc'],
+  'ep:pattern': ['ep:morph', 'funnel:morphology'],
+  'ep:site': ['funnel:context'],
+  'epm:morph': ['ep:pattern', 'funnel:morphology'],
+  'epm:grade': ['epm:morph'],
+  'epst:nec': ['epst:zfta', 'epst:yap1', 'epst:surrogate'],
+  'eppf:nos': ['eppf:k27me3', 'eppf:ezhip', 'eppf:meth'],
+  'epsp:grade': ['epsp:mycn'],
+  'mapk:morph': ['funnel:morphology'],
+  'mg:morph': ['funnel:morphology', 'funnel:ihc'],
+  'mg:prognostic': ['mg:morph', 'mg:g3', 'mg:g2'],
+  'mg:grade': ['mg:mitoses', 'mg:soft', 'mg:anaplasia', 'mg:brain', 'mg:g3', 'mg:g2'],
+};
+
+/** Deduplicated field ids belonging to a chart node key (`stageId:nodeId`). */
+export function nodeFieldIds(key, values) {
+  const spec = NODE_FIELDS[key];
+  const raw = typeof spec === 'function' ? spec(values || {}) : (spec || []);
+  const out = [];
+  for (const id of raw) {
+    if (id && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+/**
+ * The schema field definitions behind a node, preserving `NODE_FIELDS` order and filtering to the
+ * fields the active schema actually carries.
+ */
+export function nodeFields(key, values, schema) {
+  const ids = nodeFieldIds(key, values);
+  if (!ids.length) return [];
+  const byId = new Map((schema?.fields || []).map((f) => [f.id, f]));
+  const out = [];
+  for (const id of ids) {
+    const f = byId.get(id);
+    if (f && !out.includes(f)) out.push(f);
+  }
+  return out;
+}
+
+/** `'input'` when the node carries at least one field on `schema`, `'gate'` otherwise. */
+export function nodeKind(key, values, schema) {
+  return nodeFields(key, values, schema).length > 0 ? 'input' : 'gate';
+}
+
+/** Upstream deciding node keys for a consequence / gate node, or `[]` if none are registered. */
+export function upstreamKeys(key) {
+  return [...(UPSTREAM_KEYS[key] || [])];
+}
+
+/**
+ * The next entry after `currentKey` (wrapping around) whose `node.state === 'outstanding'`,
+ * or `null` when no other entry is outstanding.
+ */
+export function nextOutstanding(entries, currentKey) {
+  const list = Array.isArray(entries) ? entries : [];
+  if (!list.length) return null;
+  const i = currentKey ? list.findIndex((e) => e.key === currentKey) : -1;
+  const order = i < 0 ? list : [...list.slice(i + 1), ...list.slice(0, i)];
+  return order.find((e) => e?.node?.state === 'outstanding') || null;
+}
+
+// ---------- Phase 3: untouched GBM schema-default helpers ----------
+//
+// `schemas/cns_tumour.json` ships common glioblastoma values as schema defaults so the ordinary
+// resection form opens ready to sign out a GBM with minimal clicks. Those defaults must stay
+// untouched in the schema (zero fixture drift), while the interactive algorithm and family switches
+// need to tell an untouched schema default apart from a pathologist-recorded answer.
+
+export const GLIOMA_DEFAULT_FIELDS = ['features', 'ihc', 'idh1R132H', 'idhBranch', 'molStatus', 'histClass'];
+
+export const GLIOMA_RESET_VALUES = {
+  features: [],
+  ihc: [],
+  idh1R132H: 'Not performed',
+  idhBranch: '',
+  molStatus: 'Not performed',
+  histClass: '',
+};
+
+const BENIGN_DEFAULTS = new Set([
+  'Not performed',
+  'From the findings',
+  'Not applicable',
+  'No known presurgical therapy',
+  'Not identified',
+]);
+
+const isEmptyValue = (x) => (
+  x === undefined || x === null || x === '' || x === false || (Array.isArray(x) && x.length === 0)
+);
+
+const isSubstantiveValue = (x) => !isEmptyValue(x) && !(typeof x === 'string' && BENIGN_DEFAULTS.has(x));
+
+const toTouchedSet = (touchedSet) => (
+  touchedSet instanceof Set
+    ? touchedSet
+    : new Set(Array.isArray(touchedSet) ? touchedSet : [])
+);
+
+export function isAdultGliomaFamily(family) {
+  return /^Adult-type diffuse gliomas/i.test(family || '');
+}
+
+/** Value equality for schema defaults vs form state (arrays order-insensitively, primitives cleanly). */
+export function valuesEqual(a, b) {
+  if (a === b) return true;
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    const cmp = (x, y) => {
+      const sx = String(x);
+      const sy = String(y);
+      return sx < sy ? -1 : (sx > sy ? 1 : 0);
+    };
+    const sa = [...a].sort(cmp);
+    const sb = [...b].sort(cmp);
+    return sa.every((x, i) => x === sb[i]);
+  }
+  if (a == null || b == null) return false;
+  if (typeof a === 'boolean' || typeof b === 'boolean') return false;
+  if ((typeof a === 'number' || typeof b === 'number') && a !== '' && b !== ''
+    && !Number.isNaN(a) && !Number.isNaN(b)) {
+    return String(a) === String(b);
+  }
+  return false;
+}
+
+/**
+ * Compute a reset patch for untouched adult-glioma schema defaults.
+ *
+ * Only fields in `GLIOMA_DEFAULT_FIELDS` that are not in `touchedSet`, still match `defaults[id]`,
+ * and differ from `GLIOMA_RESET_VALUES[id]` are included. Pure: never mutates its inputs.
+ */
+export function clearUntouchedGliomaDefaults(values, defaults, touchedSet = new Set()) {
+  const v = values || {};
+  const d = defaults || {};
+  const touched = toTouchedSet(touchedSet);
+  const patch = {};
+  const cleared = [];
+  for (const id of GLIOMA_DEFAULT_FIELDS) {
+    if (touched.has(id)) continue;
+    if (!(id in d) || d[id] === undefined) continue;
+    if (!valuesEqual(v[id], d[id])) continue;
+    const reset = GLIOMA_RESET_VALUES[id];
+    if (valuesEqual(v[id], reset)) continue;
+    patch[id] = Array.isArray(reset) ? [...reset] : reset;
+    cleared.push(id);
+  }
+  return { patch, cleared };
+}
+
+/**
+ * True when a node's only populated values are untouched, substantive schema defaults (so the UI
+ * can mark pre-filled defaults as "Default - confirm" rather than pretending the user recorded them).
+ */
+export function isDefaultOnlyNode(key, values, defaults, touchedSet, schema) {
+  const fields = nodeFields(key, values, schema);
+  if (!fields.length) return false;
+  const v = values || {};
+  const d = defaults || {};
+  const touched = toTouchedSet(touchedSet);
+  if (fields.some((f) => touched.has(f.id))) return false;
+  let hasSubstantiveDefault = false;
+  for (const f of fields) {
+    const val = v[f.id];
+    const def = d[f.id];
+    if (isEmptyValue(val)) continue;
+    if (typeof val === 'string' && BENIGN_DEFAULTS.has(val) && valuesEqual(val, def)) continue;
+    if (!isSubstantiveValue(def) || !valuesEqual(val, def)) return false;
+    hasSubstantiveDefault = true;
+  }
+  return hasSubstantiveDefault;
+}
+
 /** Does this template carry enough of the layered fields for the pathway to mean anything? */
 export function pathwaySupported(schema) {
   const ids = new Set((schema?.fields || []).map((f) => f.id));
@@ -983,6 +1315,12 @@ export function pathway(values) {
   const meth = methylationStage(c);
   if (meth) stages.push(meth);
 
+  for (const st of stages) {
+    for (const nd of st.nodes) {
+      nd.fieldIds = nodeFieldIds(`${st.id}:${nd.id}`, c.v);
+    }
+  }
+
   const first = stages.flatMap((s) => s.nodes).find((n) => n.state === 'outstanding' && n.test);
   const sources = [...new Set(stages.flatMap((s) => s.nodes).map((n) => n.source).filter(Boolean))];
 
@@ -1001,7 +1339,7 @@ export function pathway(values) {
  *
  * Returns:
  *   width, height   the drawing box
- *   funnel          { id, label, nodes: [{ key, node, x, y, w, h }] }
+ *   funnel          { id, label, nodes: [{ key, node, x, y, w, h, fieldIds, step }] }
  *   fork            { x, y, w, h, label, state } or null when the case never branches
  *   stub            { x, y, w, h, label } for the branch not taken, or null
  *   stages          the branch stages, each { id, label, anyOf, state, counts, x, y, w, h, nodes }
@@ -1014,7 +1352,7 @@ const CHART = {
   RAIL: 26, HEAD: 34, ROW: 26, PAD: 12, FOOT: 14,
 };
 
-export function pathwayChart(result) {
+export function pathwayChart(result, values) {
   const p = result || { stages: [] };
   const stages = p.stages || [];
   if (!stages.length) return { width: CHART.W, height: 140, funnel: null, fork: null, stub: null, stages: [], links: [] };
@@ -1024,6 +1362,11 @@ export function pathwayChart(result) {
     nodes.forEach((n) => { if (counts[n.state] !== undefined) counts[n.state] += 1; });
     return { counts, state: counts.outstanding ? 'outstanding' : (counts.satisfied ? 'satisfied' : 'na') };
   };
+
+  let step = 0;
+  const entryFields = (key, nd) => (values
+    ? nodeFieldIds(key, values)
+    : (Array.isArray(nd?.fieldIds) ? [...nd.fieldIds] : nodeFieldIds(key, {})));
 
   const links = [];
   const cx = CHART.W / 2;
@@ -1037,7 +1380,9 @@ export function pathwayChart(result) {
   const funnelNodes = first.nodes.map((nd, k) => {
     const x = x0 + k * (w + CHART.GAP);
     if (k) links.push({ kind: 'flow', points: [[x - CHART.GAP, mid], [x, mid]] });
-    return { key: `${first.id}:${nd.id}`, node: nd, x, y: CHART.FY, w, h: CHART.FH };
+    const key = `${first.id}:${nd.id}`;
+    step += 1;
+    return { key, node: nd, x, y: CHART.FY, w, h: CHART.FH, fieldIds: entryFields(key, nd), step };
   });
   const funnel = { id: first.id, label: first.label, nodes: funnelNodes, ...rollUp(first.nodes) };
 
@@ -1075,10 +1420,15 @@ export function pathwayChart(result) {
     const sx0 = Math.round((CHART.W - (m * sw + (m - 1) * CHART.SGAP)) / 2);
     rest.forEach((st, k) => {
       const x = sx0 + k * (sw + CHART.SGAP);
-      const nodes = st.nodes.map((nd, j) => ({
-        key: `${st.id}:${nd.id}`, node: nd,
-        x: x + CHART.PAD, y: top + CHART.HEAD + j * CHART.ROW, w: sw - 2 * CHART.PAD, h: CHART.ROW - 5,
-      }));
+      const nodes = st.nodes.map((nd, j) => {
+        const key = `${st.id}:${nd.id}`;
+        step += 1;
+        return {
+          key, node: nd,
+          x: x + CHART.PAD, y: top + CHART.HEAD + j * CHART.ROW, w: sw - 2 * CHART.PAD, h: CHART.ROW - 5,
+          fieldIds: entryFields(key, nd), step,
+        };
+      });
       outStages.push({
         id: st.id, label: st.label,
         anyOf: st.nodes.some((nd) => nd.id === 'oneof' || nd.id === 'g4'),
@@ -1097,4 +1447,21 @@ export function pathwayChart(result) {
   return { width: CHART.W, height, funnel, fork, stub, stages: outStages, links };
 }
 
-export default { pathway, pathwaySupported, pathwayChart };
+export default {
+  pathway,
+  pathwaySupported,
+  pathwayChart,
+  NODE_FIELDS,
+  nodeFieldIds,
+  nodeFields,
+  nodeKind,
+  UPSTREAM_KEYS,
+  upstreamKeys,
+  nextOutstanding,
+  GLIOMA_DEFAULT_FIELDS,
+  GLIOMA_RESET_VALUES,
+  isAdultGliomaFamily,
+  valuesEqual,
+  clearUntouchedGliomaDefaults,
+  isDefaultOnlyNode,
+};
