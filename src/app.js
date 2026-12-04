@@ -20,7 +20,7 @@ import { applyMacroToCase } from './macroparse.js';
 import { britishise } from './style.js';
 import { spanFull, groupProgress as progressOf } from './formlayout.js';
 import { calculatorView, MIN_NUCLEI } from '../generators/dish_calculator.js';
-import { CORE_GRADES, prostateCalcView, normaliseCoreRow } from '../generators/prostate_calculator.js';
+import { CORE_GRADES, prostateCalcView, normaliseCoreRow, normaliseSingleCoreCalc, singleCoreCalcView, singleCoreToRow, parseMmExpr, fmtNum } from '../generators/prostate_calculator.js';
 import { organIcon, mountOrganSprite } from './organicons.js';
 import { openRoadmap, openSuggest } from './panels.js';
 import { choiceSummary } from './suggest.js';
@@ -1224,6 +1224,7 @@ function focusFieldNode(node) {
 function renderField(field, part, index, idPrefix = 'f') {
   if (field.type === 'dishCounter') return dishCounterField(field, part);
   if (field.type === 'prostateCoreCalc') return prostateCoreCalcField(field, part);
+  if (field.type === 'prostateSingleCoreCalc') return prostateSingleCoreCalcField(field, part);
   const visible = isVisible(field, part.values);
   const id = `${idPrefix}-${part.label}-${field.id}`;
   const value = part.values[field.id];
@@ -1248,6 +1249,7 @@ function renderField(field, part, index, idPrefix = 'f') {
         // forms, the benign thyroid nodule fields, and the pTNM override reason on the nine forms that show it
         // only once an override is typed. They now appear and go as the box is typed.
         if (changed.length || schemaOf(part).fields.some((f) => ruleReads(f.showIf, field.id))) syncVisibility(part);
+        if (field.id === 'totalCoreMm' || field.id === 'coresTotal' || field.id === 'coresPositive') refreshProstateSingleCalc(part);
         renderReport(); cacheCase(state.caseState);
         if (nodes.dlgPathway?.open && cns && pathwaySupported(schemaOf(part))) {
           renderAlgoModal({ keepInspector: true });
@@ -1443,14 +1445,50 @@ function prostateCoreCalcField(field, part) {
   const rowInputs = [];
   const focusOrder = [];
 
-  const blankRow = () => ({ lengthMm: '', tumourMm: '', grade: 'Benign', pct4: '', discontinuous: false });
+  const blankRow = () => ({ lengthMm: '', tumourMm: '', grade: 'Benign', pct4: '', gp3Mm: '', gp4Mm: '', gp5Mm: '', discontinuous: false });
   const read = () => rowInputs.map((r) => ({
     lengthMm: r.len.value.trim(),
     tumourMm: r.tum.value.trim(),
     grade: r.grade.value,
     pct4: r.pct4.value.trim(),
+    gp3Mm: r.gp3.value.trim(),
+    gp4Mm: r.gp4.value.trim(),
+    gp5Mm: r.gp5.value.trim(),
     discontinuous: r.disc.checked
   }));
+
+  const syncRowsVisuals = (v) => {
+    const rvs = v?.rowViews || [];
+    rowInputs.forEach((r, idx) => {
+      const rv = rvs[idx];
+      if (!rv) return;
+      const pctText = rv.pctCore !== null ? (rv.exceedsCore ? '>100%' : `${rv.pctCore}%`) : '–';
+      r.pctCell.textContent = pctText;
+      r.pctCell.classList.toggle('is-warn', !!rv.exceedsCore);
+      r.pctCell.classList.toggle('is-pos', rv.pctCore !== null && !rv.exceedsCore);
+      r.patBtn.classList.toggle('active', !!rv.hasPatternMm);
+      if (rv.hasPatternMm) {
+        r.tum.value = rv.tumLen !== null ? fmtNum(rv.tumLen) : '';
+        r.tum.readOnly = true;
+        r.tum.title = 'Calculated from GP3 / GP4 / GP5 lengths';
+        r.grade.value = rv.grade;
+        r.grade.disabled = true;
+        r.pct4.value = rv.pct4;
+        r.pct4.disabled = true;
+        r.pct4.placeholder = rv.grade === '3+4' || rv.grade === '4+3' ? (rv.pct4 || '–') : '–';
+        r.disc.checked = !!rv.discontinuous;
+      } else {
+        r.tum.readOnly = false;
+        r.tum.title = 'Tumour length in mm (supports summed foci, e.g. 1.5 + 2)';
+        r.grade.disabled = false;
+        const gs7 = r.grade.value === '3+4' || r.grade.value === '4+3';
+        r.pct4.disabled = !gs7;
+        r.pct4.placeholder = gs7 ? '20' : '–';
+        if (!gs7) r.pct4.value = '';
+      }
+      r.clearPatBtn.hidden = !rv.hasPatternMm;
+    });
+  };
 
   const commitInPlace = () => {
     markDirty();
@@ -1460,7 +1498,9 @@ function prostateCoreCalcField(field, part) {
       syncControls(part, changed);
       syncVisibility(part);
     }
-    paintProstateCalcSummary(summary, part.values);
+    const v = paintProstateCalcSummary(summary, part.values);
+    syncRowsVisuals(v);
+    refreshProstateSingleCalc(part);
     renderReport();
     cacheCase(state.caseState);
   };
@@ -1481,14 +1521,14 @@ function prostateCoreCalcField(field, part) {
   };
 
   const makePresetBtn = (n) => el('button', {
-    type: 'button', class: 'btn ghost small', text: `${n} cores`,
-    title: `Start with ${n} core rows in this container`,
+    type: 'button', class: 'btn ghost small', text: n === 1 ? '1 core' : `${n} cores`,
+    title: `Start with ${n} ${n === 1 ? 'core row' : 'core rows'} in this container`,
     onclick: () => setRows(Array.from({ length: n }, blankRow), 0)
   });
 
   const actions = el('div', { class: 'dish-actions' });
   if (!stored.length) {
-    actions.append(makePresetBtn(2), makePresetBtn(3), makePresetBtn(4), el('button', {
+    actions.append(makePresetBtn(1), makePresetBtn(2), makePresetBtn(3), makePresetBtn(4), el('button', {
       type: 'button', class: 'btn ghost small', text: '+ Core',
       onclick: () => setRows([blankRow()], 0)
     }));
@@ -1501,7 +1541,7 @@ function prostateCoreCalcField(field, part) {
       el('button', {
         type: 'button', class: 'btn ghost small', text: 'All benign',
         title: 'Mark every core in this container as Benign and clear tumour lengths',
-        onclick: () => setRows(read().map((r) => ({ ...r, tumourMm: '', grade: 'Benign', pct4: '', discontinuous: false })))
+        onclick: () => setRows(read().map((r) => ({ ...r, tumourMm: '', grade: 'Benign', pct4: '', gp3Mm: '', gp4Mm: '', gp5Mm: '', discontinuous: false })))
       }),
       el('button', {
         type: 'button', class: 'btn ghost small danger', text: 'Clear',
@@ -1518,38 +1558,47 @@ function prostateCoreCalcField(field, part) {
     const table = el('div', { class: 'pcalc-table', role: 'group', 'aria-labelledby': `${id}-label` },
       el('div', { class: 'pcalc-row pcalc-head' },
         el('span', { text: '#' }),
-        el('span', { text: 'Core mm' }),
-        el('span', { text: 'Tumour mm' }),
+        el('span', { text: 'Core' }),
+        el('span', { text: 'Tumour' }),
+        el('span', { text: '%' }),
         el('span', { text: 'Gleason' }),
-        el('span', { text: '% GP4' }),
-        el('span', { text: 'Disc.' }),
+        el('span', { text: '%GP4' }),
+        el('span', { text: 'Disc' }),
+        el('span', { text: 'P3/4/5' }),
         el('span', { text: '' })
       ));
 
     stored.forEach((r, idx) => {
       const len = el('input', {
-        class: 'input pcalc-in', type: 'number', id: `${id}-len-${idx}`, min: '0', step: '0.5', inputmode: 'decimal',
-        placeholder: '14', 'aria-label': `Core ${idx + 1} length in mm`, oninput: commitInPlace, onkeydown: onKey
+        class: 'input pcalc-in', type: 'text', id: `${id}-len-${idx}`, inputmode: 'decimal',
+        placeholder: '14', title: 'Core length in mm (supports fragmented sums, e.g. 8 + 6)',
+        'aria-label': `Core ${idx + 1} length in mm`, oninput: commitInPlace, onkeydown: onKey
       });
       len.value = r.lengthMm;
 
       const tum = el('input', {
-        class: 'input pcalc-in', type: 'number', id: `${id}-tum-${idx}`, min: '0', step: '0.5', inputmode: 'decimal',
-        placeholder: '0', 'aria-label': `Core ${idx + 1} summed tumour length in mm`,
+        class: 'input pcalc-in', type: 'text', id: `${id}-tum-${idx}`, inputmode: 'decimal',
+        placeholder: '0', title: 'Tumour length in mm (supports summed foci, e.g. 1.5 + 2)',
+        'aria-label': `Core ${idx + 1} summed tumour length in mm`,
         oninput: () => {
-          const tVal = parseFloat(tum.value);
-          if (Number.isFinite(tVal) && tVal > 0 && grade.value === 'Benign') grade.value = '3+3';
-          else if ((!tum.value.trim() || tVal === 0) && grade.value !== 'Benign' && !pct4.value.trim()) grade.value = 'Benign';
-          syncPct4Disabled();
+          const expr = parseMmExpr(tum.value);
+          if (expr.valid && expr.total !== null && expr.total > 0) {
+            if (grade.value === 'Benign') grade.value = '3+3';
+            if (expr.count >= 2) disc.checked = true;
+          } else if ((!tum.value.trim() || (expr.valid && expr.total === 0)) && grade.value !== 'Benign' && !pct4.value.trim()) {
+            grade.value = 'Benign';
+          }
           commitInPlace();
         },
         onkeydown: onKey
       });
       tum.value = r.tumourMm;
 
+      const pctCell = el('span', { class: 'pcalc-pct', id: `${id}-pct-${idx}`, text: '–', title: 'Percentage of this core involved by carcinoma' });
+
       const grade = el('select', {
         class: 'input pcalc-grade', id: `${id}-gr-${idx}`, 'aria-label': `Core ${idx + 1} Gleason grade`,
-        onchange: () => { syncPct4Disabled(); commitInPlace(); }
+        onchange: commitInPlace
       }, ...CORE_GRADES.map((g) => el('option', { value: g, text: g, selected: g === r.grade })));
 
       const pct4 = el('input', {
@@ -1558,14 +1607,6 @@ function prostateCoreCalcField(field, part) {
       });
       pct4.value = r.pct4;
 
-      const syncPct4Disabled = () => {
-        const gs7 = grade.value === '3+4' || grade.value === '4+3';
-        pct4.disabled = !gs7;
-        pct4.placeholder = gs7 ? '20' : '–';
-        if (!gs7) pct4.value = '';
-      };
-      syncPct4Disabled();
-
       const disc = el('input', {
         type: 'checkbox', class: 'pcalc-disc', id: `${id}-dc-${idx}`,
         title: 'Discontinuous tumour foci (individual foci summed, excluding intervening benign tissue)',
@@ -1573,6 +1614,56 @@ function prostateCoreCalcField(field, part) {
         onchange: commitInPlace
       });
       disc.checked = !!r.discontinuous;
+
+      const hasInitPat = !!(r.gp3Mm || r.gp4Mm || r.gp5Mm);
+      const gp3 = el('input', {
+        class: 'input pcalc-in', type: 'text', id: `${id}-gp3-${idx}`, inputmode: 'decimal',
+        placeholder: '0 or 1.5+2', 'aria-label': `Core ${idx + 1} Gleason pattern 3 length in mm`,
+        oninput: commitInPlace, onkeydown: onKey
+      });
+      gp3.value = r.gp3Mm;
+      const gp4 = el('input', {
+        class: 'input pcalc-in', type: 'text', id: `${id}-gp4-${idx}`, inputmode: 'decimal',
+        placeholder: '0', 'aria-label': `Core ${idx + 1} Gleason pattern 4 length in mm`,
+        oninput: commitInPlace, onkeydown: onKey
+      });
+      gp4.value = r.gp4Mm;
+      const gp5 = el('input', {
+        class: 'input pcalc-in', type: 'text', id: `${id}-gp5-${idx}`, inputmode: 'decimal',
+        placeholder: '0', 'aria-label': `Core ${idx + 1} Gleason pattern 5 length in mm`,
+        oninput: commitInPlace, onkeydown: onKey
+      });
+      gp5.value = r.gp5Mm;
+
+      const clearPatBtn = el('button', {
+        type: 'button', class: 'btn ghost small', text: 'Reset', hidden: !hasInitPat,
+        title: 'Clear GP3/GP4/GP5 lengths on this core and return to direct tumour/Gleason entry',
+        onclick: () => {
+          gp3.value = ''; gp4.value = ''; gp5.value = '';
+          tum.value = ''; grade.value = 'Benign'; pct4.value = ''; disc.checked = false;
+          commitInPlace();
+        }
+      });
+
+      const patRow = el('div', { class: 'pcalc-pat-row', id: `${id}-pat-${idx}`, hidden: !hasInitPat },
+        el('span', { class: 'pcalc-pat-tag', text: `Core ${idx + 1} patterns` }),
+        el('label', { class: 'pcalc-pat-cell' }, el('span', { text: 'GP3 mm' }), gp3),
+        el('label', { class: 'pcalc-pat-cell' }, el('span', { text: 'GP4 mm' }), gp4),
+        el('label', { class: 'pcalc-pat-cell' }, el('span', { text: 'GP5 mm' }), gp5),
+        clearPatBtn
+      );
+
+      const patBtn = el('button', {
+        type: 'button', class: `btn ghost small pcalc-pat-btn${hasInitPat ? ' active' : ''}`,
+        id: `${id}-patbtn-${idx}`, text: 'P3/4/5', 'aria-expanded': String(hasInitPat),
+        title: 'Calculate this core from Gleason pattern 3 / 4 / 5 lengths (mm)',
+        onclick: () => {
+          const open = patRow.hidden;
+          patRow.hidden = !open;
+          patBtn.setAttribute('aria-expanded', String(open));
+          if (open) gp3.focus();
+        }
+      });
 
       const rm = el('button', {
         type: 'button', class: 'btn ghost small pcalc-rm', text: '×', title: `Remove core ${idx + 1}`, 'aria-label': `Remove core ${idx + 1}`,
@@ -1583,16 +1674,21 @@ function prostateCoreCalcField(field, part) {
         }
       });
 
-      rowInputs.push({ len, tum, grade, pct4, disc });
-      focusOrder.push(len, tum, pct4);
-      table.append(el('div', { class: 'pcalc-row' },
-        el('span', { class: 'dish-n', text: String(idx + 1) }),
-        len, tum, grade, pct4,
-        el('label', { class: 'pcalc-disc-wrap' }, disc),
-        rm
-      ));
+      rowInputs.push({ len, tum, pctCell, grade, pct4, disc, gp3, gp4, gp5, patBtn, clearPatBtn });
+      focusOrder.push(len, tum, pct4, gp3, gp4, gp5);
+      table.append(
+        el('div', { class: 'pcalc-row' },
+          el('span', { class: 'dish-n', text: String(idx + 1) }),
+          len, tum, pctCell, grade, pct4,
+          el('label', { class: 'pcalc-disc-wrap' }, disc),
+          patBtn,
+          rm
+        ),
+        patRow
+      );
     });
-    paintProstateCalcSummary(summary, part.values);
+    const v = paintProstateCalcSummary(summary, part.values);
+    syncRowsVisuals(v);
     wrap.append(table, summary);
   }
   return wrap;
@@ -1603,9 +1699,10 @@ function paintProstateCalcSummary(node, values) {
   const stat = (label, value) => el('span', { class: 'dish-stat' }, `${label} `, el('b', { text: value || '–' }));
   const verdictNodes = [];
   if (v.state === 'empty') {
-    verdictNodes.push('Enter core lengths and tumour lengths (sum discontinuous foci); container fields below update automatically.');
+    verdictNodes.push('Enter core lengths and tumour lengths (or open P3/4/5 on any row); container fields below update automatically.');
   } else if (v.state === 'benign') {
-    verdictNodes.push(el('span', { class: 'dish-group', text: 'Benign' }), ` across ${v.coresText.split('/')[1]?.trim() || ''} cores.`);
+    const cLabel = v.coresTotal === 1 ? '1 core.' : `${v.coresTotal} cores.`;
+    verdictNodes.push(el('span', { class: 'dish-group', text: 'Benign' }), ` across ${cLabel}`);
   } else {
     verdictNodes.push(el('span', { class: 'dish-group', text: v.gradeText }));
     if (v.pct4Text !== '–') verdictNodes.push(` · Pattern 4: ${v.pct4Text}`);
@@ -1618,6 +1715,177 @@ function paintProstateCalcSummary(node, values) {
       stat('Max core', v.extentText),
       stat('% Tissue', v.pctText)),
     el('div', { class: `dish-verdict ${v.state}` }, ...verdictNodes));
+  return v;
+}
+
+// ---------- Prostate individual-core carcinoma calculator (field type `prostateSingleCoreCalc`) ----------
+function prostateSingleCoreCalcField(field, part) {
+  const visible = isVisible(field, part.values);
+  const stored = normaliseSingleCoreCalc(part.values[field.id]);
+  const id = `f-${part.label}-${field.id}`;
+  const summary = el('div', { class: 'dish-summary pcalc-summary pscalc-summary', 'aria-live': 'polite' });
+
+  const coreIn = el('input', {
+    class: 'input pcalc-in', type: 'text', id: `${id}-core`, inputmode: 'decimal',
+    placeholder: String(part.values.totalCoreMm || '').trim() || '14',
+    title: 'Core length in mm (leaves blank to inherit Total core length; supports sums like 8 + 6)',
+    'aria-label': 'Individual core length in mm'
+  });
+  coreIn.value = stored.coreMm;
+
+  const gp3In = el('input', {
+    class: 'input pcalc-in', type: 'text', id: `${id}-gp3`, inputmode: 'decimal',
+    placeholder: '0 or 1.5+2', title: 'Gleason pattern 3 linear extent in mm (use + for discontinuous foci)',
+    'aria-label': 'Gleason pattern 3 length in mm'
+  });
+  gp3In.value = stored.gp3Mm;
+
+  const gp4In = el('input', {
+    class: 'input pcalc-in', type: 'text', id: `${id}-gp4`, inputmode: 'decimal',
+    placeholder: '0', title: 'Gleason pattern 4 linear extent in mm (use + for discontinuous foci)',
+    'aria-label': 'Gleason pattern 4 length in mm'
+  });
+  gp4In.value = stored.gp4Mm;
+
+  const gp5In = el('input', {
+    class: 'input pcalc-in', type: 'text', id: `${id}-gp5`, inputmode: 'decimal',
+    placeholder: '0', title: 'Gleason pattern 5 linear extent in mm (use + for discontinuous foci)',
+    'aria-label': 'Gleason pattern 5 length in mm'
+  });
+  gp5In.value = stored.gp5Mm;
+
+  const discIn = el('input', {
+    type: 'checkbox', class: 'pcalc-disc', id: `${id}-disc`,
+    title: 'Discontinuous tumour foci (auto-ticked when + is used)',
+    'aria-label': 'Discontinuous tumour foci summed'
+  });
+  discIn.checked = !!stored.discontinuous;
+
+  const focusOrder = [coreIn, gp3In, gp4In, gp5In];
+  const onKey = (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const at = focusOrder.indexOf(e.target) + (e.shiftKey ? -1 : 1);
+    if (focusOrder[at]) { focusOrder[at].focus(); focusOrder[at].select?.(); }
+  };
+  for (const inp of focusOrder) inp.onkeydown = onKey;
+
+  const read = () => ({
+    coreMm: coreIn.value.trim(),
+    gp3Mm: gp3In.value.trim(),
+    gp4Mm: gp4In.value.trim(),
+    gp5Mm: gp5In.value.trim(),
+    discontinuous: discIn.checked
+  });
+
+  const hasAny = (r) => !!(r.coreMm || r.gp3Mm || r.gp4Mm || r.gp5Mm || r.discontinuous);
+
+  const pushBtn = el('button', {
+    type: 'button', class: 'btn ghost small', id: `${id}-push`, text: '+ Add to core table',
+    title: 'Copy this core into the Core-by-core calculator above to combine with additional cores',
+    onclick: () => {
+      const curRow = singleCoreToRow(read(), parseFloat(part.values.totalCoreMm) || null);
+      const existing = Array.isArray(part.values.coreEntries) ? part.values.coreEntries.map(normaliseCoreRow) : [];
+      markDirty();
+      part.values.coreEntries = [...existing, curRow];
+      part.values[field.id] = {};
+      applyDerived(templateOf(part).generator, part, 'coreEntries');
+      render();
+    }
+  });
+
+  const clearBtn = el('button', {
+    type: 'button', class: 'btn ghost small danger', id: `${id}-clear`, text: 'Clear',
+    title: 'Clear the individual core calculator inputs (keeps current report fields)',
+    onclick: () => {
+      markDirty();
+      coreIn.value = ''; gp3In.value = ''; gp4In.value = ''; gp5In.value = ''; discIn.checked = false;
+      part.values[field.id] = {};
+      const v = paintSingleCoreCalcSummary(summary, part.values);
+      pushBtn.hidden = !v.canPushRow;
+      clearBtn.hidden = true;
+      cacheCase(state.caseState);
+    }
+  });
+
+  const commitInPlace = () => {
+    markDirty();
+    const next = read();
+    part.values[field.id] = hasAny(next) ? next : {};
+    const changed = applyDerived(templateOf(part).generator, part, field.id);
+    if (changed.length) {
+      syncControls(part, changed);
+      syncVisibility(part);
+    }
+    const v = paintSingleCoreCalcSummary(summary, part.values);
+    if (v.discontinuous && !discIn.checked) discIn.checked = true;
+    pushBtn.hidden = !v.canPushRow;
+    clearBtn.hidden = !hasAny(next);
+    renderReport();
+    cacheCase(state.caseState);
+  };
+
+  coreIn.oninput = commitInPlace;
+  gp3In.oninput = commitInPlace;
+  gp4In.oninput = commitInPlace;
+  gp5In.oninput = commitInPlace;
+  discIn.onchange = commitInPlace;
+
+  const actions = el('div', { class: 'dish-actions' }, pushBtn, clearBtn);
+  const grid = el('div', { class: 'pscalc-grid', role: 'group', 'aria-labelledby': `${id}-label` },
+    el('label', { class: 'pscalc-cell' }, el('span', { text: 'Core mm' }), coreIn),
+    el('label', { class: 'pscalc-cell' }, el('span', { text: 'GP3 mm' }), gp3In),
+    el('label', { class: 'pscalc-cell' }, el('span', { text: 'GP4 mm' }), gp4In),
+    el('label', { class: 'pscalc-cell' }, el('span', { text: 'GP5 mm' }), gp5In),
+    el('label', { class: 'pscalc-cell pscalc-disc-cell' }, el('span', { text: 'Disc.' }), el('span', { class: 'pcalc-disc-wrap' }, discIn))
+  );
+
+  const v = paintSingleCoreCalcSummary(summary, part.values);
+  pushBtn.hidden = !v.canPushRow;
+  clearBtn.hidden = !hasAny(stored);
+
+  const wrap = el('div', { class: `field dish-calc prostate-single-calc${visible ? '' : ' hidden'}`, 'data-field': field.id },
+    el('div', { class: 'dish-head' }, el('div', { class: 'field-label', id: `${id}-label`, text: field.label }), actions),
+    ...(field.help ? [el('div', { class: 'field-help', text: field.help })] : []),
+    grid,
+    summary
+  );
+  return wrap;
+}
+
+function paintSingleCoreCalcSummary(node, values) {
+  const v = singleCoreCalcView(values);
+  const stat = (label, value) => el('span', { class: 'dish-stat' }, `${label} `, el('b', { text: value || '–' }));
+  const verdictNodes = [];
+  if (v.state === 'empty') {
+    verdictNodes.push('Enter core length and GP3 / GP4 / GP5 lengths (e.g. 1.5 + 2 for discontinuous foci); carcinoma fields below update live.');
+  } else if (v.state === 'error') {
+    verdictNodes.push(el('span', { class: 'dish-recount', text: v.warningText }));
+  } else {
+    verdictNodes.push(el('span', { class: 'dish-group', text: v.gradeText }));
+    if (v.breakdownText) verdictNodes.push(` · ${v.breakdownText}`);
+    if (v.discontinuous) verdictNodes.push(' · discontinuous foci summed');
+    if (v.warningText) verdictNodes.push(el('div', { class: 'pcalc-hetero', text: v.warningText }));
+    if (v.containerNote) verdictNodes.push(el('div', { class: 'pscalc-note', text: v.containerNote }));
+    if (v.multiPosNote) verdictNodes.push(el('div', { class: 'pcalc-hetero', text: v.multiPosNote }));
+  }
+  node.replaceChildren(
+    el('div', { class: 'dish-stats' },
+      stat('Tumour', v.tumourText),
+      stat('% Core', v.pctCoreText),
+      stat('Grade', v.gradeText),
+      stat('% GP4', v.pct4Text)),
+    el('div', { class: `dish-verdict ${v.state}` }, ...verdictNodes));
+  return v;
+}
+
+function refreshProstateSingleCalc(part) {
+  const fieldEl = nodes.panel.querySelector('.field[data-field="singleCoreCalc"]');
+  if (!fieldEl) return;
+  const coreIn = fieldEl.querySelector('input[id$="-core"]');
+  if (coreIn) coreIn.placeholder = String(part.values.totalCoreMm || '').trim() || '14';
+  const sum = fieldEl.querySelector('.pscalc-summary');
+  if (sum) paintSingleCoreCalcSummary(sum, part.values);
 }
 
 /** A field's node in the form: the histology column, or the macroscopy column of a three-column layout. */

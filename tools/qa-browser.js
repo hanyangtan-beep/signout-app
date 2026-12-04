@@ -3444,6 +3444,68 @@ await check('kidney benign: simple nephrectomy and cyst deroofing route, render 
   return 'simple nephrectomy and cyst deroofing route to kidney_benign; cyst deroofing hides weight/vessels/urothelium; incidental RCC upgrades in place to kidney_carcinoma';
 });
 
+// Prostate biopsy: individual-core carcinoma calculator, per-core % & P3/4/5 mode, live auto-%, and biopsy procedure wording.
+await check('prostate biopsy: individual-core calculator, per-core % and P3/4/5 table, live auto-%, and biopsy procedure', async () => {
+  const agree = (d) => d.accept();
+  page.on('dialog', agree);
+  try {
+    await newCase(page);
+    await page.locator('select.part-template').first().selectOption('prostate_biopsy');
+    await page.waitForTimeout(450);
+    // Benign diagnosis reads "biopsy" (not "needle core biopsy"), and coreEntries offers a "1 core" preset.
+    let report = await reportText();
+    assert(report.includes('PROSTATE, right base, biopsy - NO EVIDENCE OF MALIGNANCY'), `unexpected benign diagnosis: ${report.slice(-260)}`);
+    assert(!report.includes('needle core biopsy'), 'still printed needle core biopsy');
+    assert(await page.locator('.field[data-field="coreEntries"] button', { hasText: '1 core' }).count() === 1, 'missing 1 core preset button');
+    assert((await page.locator('.field[data-field="singleCoreCalc"]:visible').count()) === 0, 'singleCoreCalc should stay hidden on Benign');
+
+    // Switch Diagnosis to Acinar adenocarcinoma -> inline individual-core calculator reveals.
+    await page.selectOption('#f-A-category', 'Adenocarcinoma');
+    await page.waitForTimeout(250);
+    assert((await page.locator('.field[data-field="singleCoreCalc"]:visible').count()) === 1, 'singleCoreCalc did not appear on Adenocarcinoma');
+
+    // Enter Core mm = 15, GP3 = "1.5 + 2", GP4 = "1" -> 4.5 mm (30%), GS 3+4=7 (GG2), 20% GP4, discontinuous foci summed.
+    await page.fill('#f-A-singleCoreCalc-core', '15');
+    await page.fill('#f-A-singleCoreCalc-gp3', '1.5 + 2');
+    await page.fill('#f-A-singleCoreCalc-gp4', '1');
+    await page.waitForTimeout(300);
+    const sSummary = await page.locator('.pscalc-summary').innerText();
+    assert(sSummary.includes('3+4=7 (Grade Group 2)') && sSummary.includes('30%') && sSummary.includes('20%'), `unexpected single-core summary: ${sSummary}`);
+    assert((await page.locator('#f-A-pctTissue').inputValue()) === '30', 'singleCoreCalc did not fill pctTissue=30');
+    assert((await page.locator('#f-A-pct45').inputValue()) === '20', 'singleCoreCalc did not fill pct45=20');
+    report = await reportText();
+    assert(report.includes('PROSTATE, right base, biopsy - ACINAR ADENOCARCINOMA, Gleason score 3+4=7 (Grade Group 2), pattern 4/5 20%, involving 1 of 1 core, total tumour length 4.5 mm, maximum linear extent 4.5 mm, 30% of tissue; discontinuous foci summed'), `unexpected carcinoma report: ${report.slice(-300)}`);
+
+    // Push to Core-by-core table -> Core 1 shows 30% badge with P3/4/5 active; add Core 2 with summed foci "1 + 1.5" of 10 mm -> 25%.
+    await page.click('#f-A-singleCoreCalc-push');
+    await page.waitForTimeout(300);
+    assert((await page.locator('#f-A-coreEntries-pct-0').innerText()).trim() === '30%', 'Core 1 per-core % badge did not show 30%');
+    await page.locator('.field[data-field="coreEntries"] button', { hasText: '+ Core' }).click();
+    await page.waitForTimeout(250);
+    await page.fill('#f-A-coreEntries-len-1', '10');
+    await page.fill('#f-A-coreEntries-tum-1', '1 + 1.5');
+    await page.waitForTimeout(300);
+    assert((await page.locator('#f-A-coreEntries-pct-1').innerText()).trim() === '25%', 'Core 2 per-core % badge did not show 25%');
+    assert(await page.locator('#f-A-coreEntries-dc-1').isChecked(), 'summed foci expression did not auto-tick Disc.');
+    // Aggregate across Core 1 (4.5 mm of 15) + Core 2 (2.5 mm of 10) = 7 / 25 mm = 28%
+    assert((await page.locator('#f-A-pctTissue').inputValue()) === '28', 'aggregate container pctTissue did not update to 28');
+
+    // Direct field auto-% without calculator: 5 mm of 20 mm -> 25%
+    await newCase(page);
+    await page.locator('select.part-template').first().selectOption('prostate_biopsy');
+    await page.waitForTimeout(450);
+    await page.selectOption('#f-A-category', 'Adenocarcinoma');
+    await page.waitForTimeout(200);
+    await page.fill('#f-A-totalCoreMm', '20');
+    await page.fill('#f-A-totalTumourMm', '5');
+    await page.waitForTimeout(250);
+    assert((await page.locator('#f-A-pctTissue').inputValue()) === '25', 'direct totalCoreMm/totalTumourMm edit did not auto-calc pctTissue=25');
+    return 'single-core GP3/4/5 calc, + Add to core table, per-core % badges, summed foci, live auto-%, and biopsy procedure verified';
+  } finally {
+    page.off('dialog', agree);
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

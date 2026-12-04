@@ -1,8 +1,9 @@
-// Prostate needle core biopsy generator. Pure functions: (part, ctx) -> string.
+// Prostate biopsy generator. Pure functions: (part, ctx) -> string.
 // Supports single-core sextant, multisector transperineal, and MRI-targeted multi-core
-// containers, with an in-built core-by-core calculator (generators/prostate_calculator.js),
-// CAP IDC-P reporting, summed discontinuous foci, deterministic validation checks, and
-// separated systematic vs MRI-targeted case summaries.
+// containers, with an in-built core-by-core calculator and individual-core carcinoma
+// calculator (generators/prostate_calculator.js), CAP IDC-P reporting, summed
+// discontinuous foci, deterministic validation checks, and separated systematic vs
+// MRI-targeted case summaries.
 
 import {
   gradeGroup,
@@ -11,6 +12,7 @@ import {
   fmtNum,
   formatPct,
   tallyContainer,
+  tallySingleCore,
   deriveProstate,
   summariseProstateCase,
   isIdcpPresent
@@ -40,7 +42,7 @@ export function specimenName(part, ctx) {
 /**
  * The site as the diagnosis line says it. A pasted specimen with no laterality or zone
  * ("Prostate, transperineal biopsy") leaves Site empty; the line then reads
- * "(A) PROSTATE, needle core biopsy - …" rather than naming the part twice.
+ * "(A) PROSTATE, biopsy - …" rather than naming the part twice.
  */
 function siteClause(part) {
   const site = String(part.values.specimenName || '').trim();
@@ -151,7 +153,7 @@ function benignQualifier(s) {
 
 export function diagnosis(part, ctx) {
   const s = part.values;
-  const noun = s.samplingType === 'MRI-targeted' ? 'MRI-targeted needle core biopsy' : ctx.schema.specimenNoun;
+  const noun = s.samplingType === 'MRI-targeted' ? 'MRI-targeted biopsy' : ctx.schema.specimenNoun;
   let line = `(${part.label}) ${ctx.schema.organ}, ${siteClause(part)}${noun} - `;
   if (isInadequate(part)) {
     return line + 'INADEQUATE FOR DIAGNOSIS - fibromuscular tissue only, no prostatic glands sampled';
@@ -339,6 +341,7 @@ export function validate(part) {
   const tumMm = num(s.totalTumourMm);
   const maxMm = num(s.extentMm);
   const t = tallyContainer(s.coreEntries);
+  const sc = tallySingleCore(s.singleCoreCalc, coreMm);
 
   if (isCa(part)) {
     if (total !== null && pos !== null && pos > total) {
@@ -346,6 +349,19 @@ export function validate(part) {
     }
     if (coreMm !== null && tumMm !== null && tumMm > coreMm) {
       issues.push({ level: 'error', field: 'totalTumourMm', message: `Total linear tumour length (${fmt(tumMm)} mm) exceeds total core length (${fmt(coreMm)} mm).` });
+    }
+    if (sc.active && sc.invalidFields.length) {
+      issues.push({ level: 'warn', field: 'singleCoreCalc', message: `Individual core calculator has non-numeric input in ${sc.invalidFields.join(', ')}.` });
+    } else if (sc.active && sc.exceedsCore && !(coreMm !== null && tumMm !== null && tumMm > coreMm)) {
+      issues.push({ level: 'error', field: 'singleCoreCalc', message: `Individual core calculator: tumour length (${fmt(sc.totalTumourMm)} mm) exceeds core length (${fmt(sc.coreLen)} mm).` });
+    }
+    if (t.active) {
+      const overflowCores = t.rowViews
+        .map((rv, i) => (rv.exceedsCore ? i + 1 : null))
+        .filter((n) => n !== null);
+      if (overflowCores.length) {
+        issues.push({ level: 'error', field: 'coreEntries', message: `Core-by-core calculator: tumour length exceeds core length in Core ${overflowCores.join(', ')}.` });
+      }
     }
     if (tumMm !== null && maxMm !== null && maxMm > tumMm) {
       issues.push({ level: 'warn', field: 'extentMm', message: `Maximum single-core extent (${fmt(maxMm)} mm) exceeds total linear tumour length (${fmt(tumMm)} mm).` });

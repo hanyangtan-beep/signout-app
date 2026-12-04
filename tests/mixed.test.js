@@ -98,7 +98,7 @@ test('per-template summary only covers that template\'s parts and style is appli
   const out = generateCase(registry, c);
   assert.match(out.diagnosis, /SUMMARY: No evidence of malignancy in 2 cores\./);
   assert.match(out.diagnosis, /^\(A\) STOMACH/m);
-  assert.match(out.diagnosis, /^\(B\) PROSTATE, Right base, needle core biopsy - NO EVIDENCE OF MALIGNANCY/mi);
+  assert.match(out.diagnosis, /^\(B\) PROSTATE, Right base, biopsy - NO EVIDENCE OF MALIGNANCY/mi);
 });
 
 test('single-part rule still applies to a one-part case built through generateCase', () => {

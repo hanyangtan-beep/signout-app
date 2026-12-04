@@ -806,21 +806,49 @@ textarea.input { min-height: 64px; resize: vertical; }
 .dish-group { font-weight: 600; color: var(--color-primary); }
 .dish-verdict.needs-ihc .dish-group, .dish-recount { color: var(--color-warn); }
 
-/* Prostate core-by-core calculator (field type `prostateCoreCalc`) */
+/* Prostate core-by-core & individual-core carcinoma calculators (`prostateCoreCalc`, `prostateSingleCoreCalc`) */
 .pcalc-table { display: grid; gap: 4px; overflow-x: auto; }
 .pcalc-row {
   display: grid;
-  grid-template-columns: 1.8em minmax(62px, 0.85fr) minmax(70px, 0.95fr) minmax(88px, 1.1fr) minmax(56px, 0.75fr) 2.4em 28px;
-  gap: 6px;
+  grid-template-columns: 1.2em minmax(46px, 0.72fr) minmax(58px, 0.92fr) minmax(32px, auto) minmax(66px, 0.92fr) minmax(42px, 0.6fr) 2em auto 22px;
+  gap: 4px;
   align-items: center;
 }
-.pcalc-head { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500; padding-bottom: 2px; }
-.pcalc-head > span:first-child { text-align: right; }
-.pcalc-in, .pcalc-grade { min-height: 32px; padding: 2px 6px; font-family: var(--font-mono); font-size: 13px; }
-.pcalc-in:disabled { opacity: 0.45; background: var(--color-surface-2); }
+.pcalc-head { font-size: 11px; color: var(--color-text-muted); font-weight: 500; padding-bottom: 2px; white-space: nowrap; }
+.pcalc-head > span:first-child, .pcalc-head > span:nth-child(4) { text-align: right; }
+.pcalc-head > span:nth-child(7), .pcalc-head > span:nth-child(8) { text-align: center; }
+.pcalc-in, .pcalc-grade { min-width: 0; width: 100%; min-height: 32px; padding: 2px 5px; font-family: var(--font-mono); font-size: 12.5px; }
+.pcalc-in:disabled, .pcalc-in[readonly], .pcalc-grade:disabled { opacity: 0.65; background: var(--color-surface-2); }
+.pcalc-pct { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); text-align: right; white-space: nowrap; }
+.pcalc-pct.is-pos { color: var(--color-primary); font-weight: 600; }
+.pcalc-pct.is-warn { color: var(--color-warn); font-weight: 600; }
 .pcalc-disc-wrap { display: inline-flex; justify-content: center; align-items: center; min-height: 32px; cursor: pointer; }
 .pcalc-disc { width: 16px; height: 16px; margin: 0; accent-color: var(--color-primary); }
-.pcalc-rm { min-height: 28px; padding: 0; width: 28px; color: var(--color-text-faint); font-size: 16px; line-height: 1; }
+.pcalc-pat-btn { min-height: 28px; padding: 0 5px; font-size: 11px; font-family: var(--font-mono); white-space: nowrap; }
+.pcalc-pat-btn.active { border-color: var(--color-primary); background: var(--color-primary-highlight); color: var(--color-primary); font-weight: 600; }
+.pcalc-pat-row {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(64px, 1fr)) auto;
+  gap: 6px;
+  align-items: end;
+  padding: 6px 8px 6px 18px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  border: 1px dashed var(--color-border);
+}
+.pcalc-pat-row[hidden] { display: none; }
+.pcalc-pat-tag { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500; align-self: center; white-space: nowrap; }
+.pcalc-pat-cell, .pscalc-cell { display: flex; flex-direction: column; gap: 3px; font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500; }
+.pscalc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(74px, 1fr)) 3.2em;
+  gap: 8px;
+  align-items: end;
+}
+.pscalc-disc-cell { align-items: center; }
+.pscalc-note { margin-top: 3px; font-size: var(--text-xs); color: var(--color-text-muted); }
+.pcalc-rm { min-height: 28px; padding: 0; width: 26px; color: var(--color-text-faint); font-size: 16px; line-height: 1; }
 .pcalc-rm:hover { color: var(--color-alert); }
 .pcalc-hetero { margin-top: 4px; font-size: var(--text-xs); color: var(--color-warn); font-weight: 500; }
 
@@ -1894,6 +1922,11 @@ html[data-gate] body > *:not(#gate):not(#toast):not(#dlg-settings) { display: no
     overflow-y: auto;
   }
   .cns-algo-tab, .cns-algo-strip .btn { min-height: 44px; }
+  .pscalc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pscalc-disc-cell { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; gap: 8px; }
+  .pcalc-pat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 8px; }
+  .pcalc-pat-tag { grid-column: 1 / -1; }
+  .prostate-single-calc .pcalc-in, .pcalc-pat-row .pcalc-in { min-height: 44px; font-size: 16px; }
   .pwc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .palette-foot span:has(kbd) { display: none; }
   .palette-close { display: block; width: 100%; min-height: 44px; margin-top: var(--space-2); }

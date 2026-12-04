@@ -12,7 +12,7 @@ test('prostate biopsy: inadequate core microscopy, diagnosis and repeat sampling
   c.parts[0].values = { ...c.parts[0].values, specimenName: 'Right apex', coresTotal: '1', category: 'Inadequate' };
   const r = run(c);
   assert.ok(r.microscopy.includes('Sections show a core of fibromuscular tissue only. No prostatic glandular tissue is present for assessment.'));
-  assert.equal(r.diagnosis, 'PROSTATE, right apex, needle core biopsy - INADEQUATE FOR DIAGNOSIS - fibromuscular tissue only, no prostatic glands sampled');
+  assert.equal(r.diagnosis, 'PROSTATE, right apex, biopsy - INADEQUATE FOR DIAGNOSIS - fibromuscular tissue only, no prostatic glands sampled');
   assert.ok(r.comment.includes('repeat sampling is advised if clinically indicated'));
 
   c.parts[0].values.coresTotal = '2';

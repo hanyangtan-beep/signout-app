@@ -174,7 +174,7 @@ export const FORM_FILL_SYSTEM_PROMPT = [
 ].join('\n');
 
 function formFillFields(schema) {
-  return (schema?.fields || []).filter((f) => f?.id && f.type !== 'dishCounter' && f.type !== 'prostateCoreCalc').slice(0, MAX_FORM_FIELDS);
+  return (schema?.fields || []).filter((f) => f?.id && f.type !== 'dishCounter' && f.type !== 'prostateCoreCalc' && f.type !== 'prostateSingleCoreCalc').slice(0, MAX_FORM_FIELDS);
 }
 
 function describeStructuredField(field, values) {
