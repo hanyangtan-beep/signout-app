@@ -2,7 +2,12 @@
 // against a stubbed fetch: what is sent, what comes back and what each failure says.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BASE, PORT, HanSlideError, normaliseCode, loadSettings, saveSettings, status, proofread, describeStatus } from '../src/hanslide.js';
+import {
+  BASE, PORT, HanSlideError, normaliseCode, loadSettings, saveSettings, status, proofread, describeStatus,
+  parseCaseParam, stashPendingCase, clearPendingCase, takePendingCase, stripCaseParam
+} from '../src/hanslide.js';
+import { openCase } from '../src/drive.js';
+import { accessionsMatch } from '../src/docformat.js';
 
 const CODE = 'ab12-cd34-ef56-gh78';
 
@@ -18,7 +23,12 @@ function stub(statusCode = 200, body = {}) {
 
 function memoryStorage() {
   const m = new Map();
-  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), map: m };
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    map: m
+  };
 }
 
 test('Han Slide is asked on this computer only', () => {
@@ -108,4 +118,70 @@ test('Han Slide not answering, a time limit, and a stop', async () => {
   const pending = proofread({ system: 's', prompt: 'p', code: CODE, fetchImpl: hang, signal: controller.signal, timeout: 5000 });
   controller.abort();
   await assert.rejects(pending, (err) => err.kind === 'cancelled');
+});
+
+test('deep-link ?case= normalises accessions and survives OAuth redirect via sessionStorage', () => {
+  assert.equal(parseCaseParam('?case=26ZZ012345'), '26ZZ012345');
+  assert.equal(parseCaseParam('?case=s%2026-01185'), 'S2601185');
+  assert.equal(parseCaseParam('?accession=26-zz_012345'), '26ZZ012345');
+  assert.equal(parseCaseParam('?case=   '), '');
+  assert.equal(parseCaseParam(''), '');
+
+  const storage = memoryStorage();
+  // Step 1: initial hit on ?case= before Google sign-in stashes it.
+  assert.equal(stashPendingCase('?case=26ZZ012345', storage), '26ZZ012345');
+  // Step 2: after Google redirects back to the bare URL (no ?case=), takePendingCase returns it once and clears it.
+  assert.equal(takePendingCase('', storage), '26ZZ012345');
+  assert.equal(takePendingCase('', storage), '');
+
+  // Step 3: denied/cancelled sign-in clears any stashed accession.
+  stashPendingCase('?case=26ZZ099999', storage);
+  clearPendingCase(storage);
+  assert.equal(takePendingCase('', storage), '');
+
+  // Step 4: explicit URL parameter overrides stale storage and clears storage.
+  stashPendingCase('?case=26ZZ011111', storage);
+  assert.equal(takePendingCase('?case=26ZZ022222', storage), '26ZZ022222');
+  assert.equal(takePendingCase('', storage), '');
+});
+
+test('stripCaseParam removes only case/accession query params and preserves others', () => {
+  assert.equal(stripCaseParam('https://hanyangtan-beep.github.io/signout-app/?case=26ZZ012345'), '/signout-app/');
+  assert.equal(stripCaseParam('https://hanyangtan-beep.github.io/signout-app/?foo=1&case=26ZZ012345#top'), '/signout-app/?foo=1#top');
+  assert.equal(stripCaseParam('https://hanyangtan-beep.github.io/signout-app/?accession=S26-01185'), '/signout-app/');
+  assert.equal(stripCaseParam('https://hanyangtan-beep.github.io/signout-app/'), null);
+});
+
+test('openCase tags missing accession errors with notFound = true', async () => {
+  const api = async () => ({
+    ok: true,
+    json: async () => ({ valueRanges: [{ values: [['26ZZ012345']] }, { values: [['doc-1']] }] })
+  });
+  await assert.rejects(
+    openCase({ sheetId: 'sheet-1' }, '26ZZ999999', api),
+    (err) => err.notFound === true && /No saved case for 26ZZ999999/.test(err.message)
+  );
+});
+
+test('accessionsMatch and openCase match padded and unpadded accessions', async () => {
+  assert.equal(accessionsMatch('26ZZ012345', '26ZZ12345'), true);
+  assert.equal(accessionsMatch('26ZZ-12345', '26ZZ012345'), true);
+  assert.equal(accessionsMatch('S26-01185', 'S261185'), true);
+  assert.equal(accessionsMatch('26ZZ012345', '26ZZ012346'), false);
+
+  const savedCase = { meta: { accession: '26ZZ12345', status: 'draft' }, parts: [] };
+  const api = async (_cfg, url) => {
+    if (url.includes('values:batchGet')) {
+      return { ok: true, json: async () => ({ valueRanges: [{ values: [['26ZZ12345']] }, { values: [['doc-9']] }] }) };
+    }
+    return {
+      ok: true,
+      json: async () => ({
+        values: [['26ZZ12345', '2026-12-03', 'draft', 'prostate', '1', 'https://docs.google.com/d/doc-9', 'doc-9', JSON.stringify(savedCase)]]
+      })
+    };
+  };
+  const opened = await openCase({ sheetId: 'sheet-2' }, '26ZZ012345', api);
+  assert.equal(opened.meta.accession, '26ZZ12345');
+  assert.equal(opened.drive.docId, 'doc-9');
 });

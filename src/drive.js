@@ -3,7 +3,7 @@
 
 import { gfetch } from './gauth.js';
 import { rememberForAccount } from './config.js';
-import { SHEET_HEADER, normaliseAccession, buildDocText, toSheetRow, fromSheetRow, docUrlFor, statusOf, withDocStatus } from './docformat.js';
+import { SHEET_HEADER, normaliseAccession, accessionsMatch, buildDocText, toSheetRow, fromSheetRow, docUrlFor, statusOf, withDocStatus } from './docformat.js';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3';
@@ -113,7 +113,8 @@ async function lookupRow(config, sheetId, accession, api) {
   const { valueRanges = [] } = await res.json();
   const col = valueRanges[0]?.values?.[0] || [];
   const docs = valueRanges[1]?.values?.[0] || [];
-  const idx = col.findIndex((v) => normaliseAccession(v) === accession);
+  let idx = col.findIndex((v) => normaliseAccession(v) === accession);
+  if (idx === -1) idx = col.findIndex((v) => accessionsMatch(v, accession));
   if (idx === -1) { rowHints.delete(hintKey(sheetId, accession)); return { rowNumber: null, docId: '' }; }
   rowHints.set(hintKey(sheetId, accession), idx + 2);
   return { rowNumber: idx + 2, docId: docs[idx] || '' };
@@ -159,7 +160,7 @@ async function readCaseRow(config, sheetId, accession, api) {
     const res = await api(config, `${SHEETS}/${sheetId}/values/A${n}:${LAST_COL}${n}?majorDimension=ROWS`);
     const values = (await res.json())?.values?.[0];
     const row = values ? fromSheetRow(values) : null;
-    return row && normaliseAccession(row.accession) === accession ? { rowNumber: n, ...row } : null;
+    return row && accessionsMatch(row.accession, accession) ? { rowNumber: n, ...row } : null;
   };
   const hinted = rowHints.get(hintKey(sheetId, accession));
   const row = hinted ? await readRow(hinted) : null;
@@ -271,7 +272,11 @@ export async function saveCase(config, caseState, out, api = gfetch) {
 export async function openCase(config, accession, api = gfetch) {
   const sheetId = await ensureSheet(config, api);
   const row = await readCaseRow(config, sheetId, normaliseAccession(accession), api);
-  if (!row?.caseState) throw new Error(`No saved case for ${accession}`);
+  if (!row?.caseState) {
+    const err = new Error(`No saved case for ${accession}`);
+    err.notFound = true;
+    throw err;
+  }
   const status = statusOf(row.status);
   if (status) row.caseState.meta = { ...(row.caseState.meta || {}), status };
   row.caseState.drive = { docId: row.doc_id, docUrl: row.doc_url, savedAt: row.updated };
