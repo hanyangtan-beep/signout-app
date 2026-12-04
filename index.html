@@ -268,14 +268,16 @@
     </form>
   </dialog>
 
-  <dialog id="dlg-pathway" class="dialog chart" aria-label="CNS pathway flowchart">
-    <form method="dialog" class="dialog-body">
-      <div class="dialog-head">
-        <h2 id="pathway-title">CNS pathway</h2>
-        <button class="btn ghost small" value="cancel" type="submit">Close</button>
+  <dialog id="dlg-pathway" class="dialog chart cns-algo" aria-label="CNS algorithmic diagnosis">
+    <div class="dialog-body">
+      <div class="dialog-head cns-algo-head">
+        <h2 id="pathway-title">CNS algorithm</h2>
+        <span id="pathway-progress" class="cns-algo-progress" hidden></span>
+        <div id="pathway-head-tools" class="cns-algo-btns"></div>
+        <button class="btn ghost small" id="pathway-close" type="button">Close</button>
       </div>
       <div class="pwc-body"></div>
-    </form>
+    </div>
   </dialog>
 
   <dialog id="dlg-plate" class="dialog chart" aria-label="WHO family diagnostic algorithm">

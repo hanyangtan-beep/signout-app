@@ -576,8 +576,8 @@ await check('the sign-in gate closes on a non-local host', async () => {
   }
 });
 
-// Guided intake: opens from the part header on a CNS template, asks one question with its field,
-// leaves the ordinary form intact underneath, and closes without touching what it recorded.
+// Guided intake: opens from the CNS algorithm strip on a CNS template, asks one question with its
+// field, leaves the ordinary form intact underneath, and closes without touching what it recorded.
 await check('the guided intake opens, asks, and leaves the form intact', async () => {
   await newCase(page);
   await page.click('#btn-palette');
@@ -588,8 +588,8 @@ await check('the guided intake opens, asks, and leaves the form intact', async (
   await page.waitForTimeout(400);
   const before = await page.locator('#part-panel [data-field]').count();
   assert(before > 20, `only ${before} fields on the CNS form before the wizard`);
-  const btn = page.locator('#part-panel .part-actions button', { hasText: 'Guided intake' });
-  assert(await btn.count(), 'no guided intake button on the CNS template');
+  const btn = page.locator('#part-panel .cns-algo-strip button', { hasText: 'Guided intake' });
+  assert(await btn.count(), 'no guided intake button on the CNS algorithm strip');
   await btn.first().click();
   await page.waitForSelector('#part-panel .wiz', { timeout: 5000 });
   const question = (await page.locator('#part-panel .wiz .wiz-q').innerText()).trim();
@@ -598,15 +598,15 @@ await check('the guided intake opens, asks, and leaves the form intact', async (
   const during = await page.locator('#part-panel [data-field]').count();
   assert(during === before + 1, `the form lost fields while the wizard was open (${before} -> ${during})`);
   await shot('guided-intake');
-  await page.locator('#part-panel .part-actions button', { hasText: 'Close guided intake' }).first().click();
+  await page.locator('#part-panel .cns-algo-strip button', { hasText: 'Close guided intake' }).first().click();
   await page.waitForTimeout(200);
   assert(!(await page.locator('#part-panel .wiz').count()), 'the wizard stayed open after Close');
   assert((await page.locator('#part-panel [data-field]').count()) === before, 'the form did not come back whole');
   return question.slice(0, 48);
 });
 
-// CNS pathway drawer: opens read-only beside the form, shows the branch with lit nodes and a named
-// next test, sets nothing, and prints nothing.
+// CNS pathway drawer & flowchart: opens read-only until edited, shows the branch with lit nodes,
+// and closing without editing leaves the form and report untouched.
 await check('the CNS pathway drawer opens read-only and writes nothing', async () => {
   await newCase(page);
   await page.click('#btn-palette');
@@ -617,8 +617,8 @@ await check('the CNS pathway drawer opens read-only and writes nothing', async (
   await page.waitForTimeout(400);
   const fieldsBefore = await page.locator('#part-panel [data-field]').count();
   const reportBefore = await page.locator('#report-blocks').innerText();
-  const btn = page.locator('#part-panel .part-actions button', { hasText: 'Pathway' });
-  assert(await btn.count(), 'no pathway button on the CNS template');
+  const btn = page.locator('#part-panel .cns-algo-strip button', { hasText: 'Pathway' });
+  assert(await btn.count(), 'no pathway button on the CNS algorithm strip');
   await btn.first().click();
   await page.waitForSelector('#part-panel .pw', { timeout: 5000 });
   const title = (await page.locator('#part-panel .pw .pw-head strong').innerText()).trim();
@@ -634,8 +634,8 @@ await check('the CNS pathway drawer opens read-only and writes nothing', async (
   const drawerText = (await page.locator('#part-panel .pw').innerText()).trim();
   assert(!/undefined|NaN/.test(drawerText), 'the drawer printed undefined or NaN');
   await shot('cns-pathway');
-  // The Map button opens the full-width flowchart overlay: the funnel chain, a fork, connectors, and
-  // a detail panel that follows the box you click. It writes nothing either.
+  // The Map button opens the unified split-pane flowchart modal: the funnel chain, a fork, connectors,
+  // a docked inspector, and a sticky live result footer. Opening and closing without editing writes nothing.
   await page.locator('#part-panel .pw .pw-headbtns button', { hasText: 'Map' }).first().click();
   await page.waitForSelector('#dlg-pathway[open]', { timeout: 5000 });
   const funnelBoxes = await page.locator('#dlg-pathway .pwc-node').count();
@@ -647,6 +647,7 @@ await check('the CNS pathway drawer opens read-only and writes nothing', async (
   const chartText = (await page.locator('#dlg-pathway .pwc-body').innerText()).trim();
   assert(chartText.length > 40 && !/undefined|NaN/.test(chartText), `chart text reads "${chartText.slice(0, 60)}"`);
   assert(await page.locator('#dlg-pathway .pwc-panel').count() === 1, 'the overlay showed no detail panel');
+  assert(await page.locator('#dlg-pathway .cns-algo-foot').count() === 1, 'the overlay showed no live result footer');
   const panelFirst = (await page.locator('#dlg-pathway .pwc-panel').innerText()).trim();
   assert(panelFirst.length > 10, 'the overlay opened on an empty panel');
   // Nothing spills out of the drawing box.
@@ -662,15 +663,65 @@ await check('the CNS pathway drawer opens read-only and writes nothing', async (
   assert(await page.locator('#dlg-pathway .pwc-hit[aria-pressed="true"]').count() === 1, 'picking a box selected no single criterion');
   const panelAfter = (await page.locator('#dlg-pathway .pwc-panel').innerText()).trim();
   assert(panelAfter.length > 10 && panelAfter !== panelFirst, 'the panel did not follow the box that was clicked');
-  await page.locator('#dlg-pathway .dialog-head button').first().click();
+  await page.locator('#pathway-close').click();
   await page.waitForTimeout(250);
   assert(!(await page.locator('#dlg-pathway[open]').count()), 'the chart overlay stayed open after Close');
   assert((await page.locator('#part-panel [data-field]').count()) === fieldsBefore, 'the flowchart changed the form');
   assert((await page.locator('#report-blocks').innerText()) === reportBefore, 'the flowchart changed the report');
-  await page.locator('#part-panel .part-actions button', { hasText: 'Close pathway' }).first().click();
+  await page.locator('#part-panel .cns-algo-strip button', { hasText: 'Close pathway' }).first().click();
   await page.waitForTimeout(200);
   assert(!(await page.locator('#part-panel .pw').count()), 'the drawer stayed open after Close');
   return title.slice(0, 48);
+});
+
+// Unified CNS algorithmic diagnosis: live inspector edits update the flowchart & report, switching
+// dxFamily auto-clears untouched glioma defaults, and WHO family plates are interactive.
+await check('the unified CNS algorithm edits live, clears untouched defaults, and runs interactive WHO plates', async () => {
+  await newCase(page);
+  await page.locator('select.part-template').first().selectOption('cns_tumour');
+  await page.waitForTimeout(400);
+  const algoBtn = page.locator('#part-panel .part-actions button', { hasText: 'Algorithm' }).first();
+  assert(await algoBtn.count(), 'no primary Algorithm button in CNS part header');
+  await algoBtn.click();
+  await page.waitForSelector('#dlg-pathway[open] .cns-algo-split', { timeout: 5000 });
+  // Untouched GBM defaults are flagged and can be cleared cleanly.
+  assert(await page.locator('#pathway-head-tools button', { hasText: 'Clear glioma defaults' }).count() === 1, 'missing Clear glioma defaults button on untouched CNS tumour');
+  // Click Context node (step 1) and enter patient age directly in the docked inspector.
+  await page.locator('#dlg-pathway .pwc-hit[data-key="funnel:context"]').click();
+  await page.waitForTimeout(200);
+  const ageInput = page.locator('#dlg-pathway .cns-algo-inspector input[id$="-patientAge"]');
+  assert(await ageInput.count() === 1, 'context inspector did not render patientAge input');
+  await ageInput.fill('38');
+  await page.waitForTimeout(200);
+  const bgAge = await page.locator('#part-panel input[id$="-patientAge"]').inputValue();
+  assert(bgAge === '38', `inspector edit did not sync to background form (got "${bgAge}")`);
+  // Switch dxFamily to a non-glioma family (Paediatric-type diffuse high-grade gliomas) -> untouched GBM defaults auto-clear and WHO family plate tab opens.
+  await page.locator('#dlg-pathway .pwc-hit[data-key="funnel:morphology"]').click();
+  await page.waitForTimeout(200);
+  const famSel = page.locator('#dlg-pathway .cns-algo-inspector select[id$="-dxFamily"]');
+  assert(await famSel.count() === 1, 'morphology inspector did not render dxFamily select');
+  await famSel.selectOption('Paediatric-type diffuse high-grade gliomas');
+  await page.waitForTimeout(300);
+  // Untouched GBM features (e.g. Microvascular proliferation) should have auto-cleared from the report.
+  const repAfterSwitch = await page.locator('#report-blocks').innerText();
+  assert(!/Microvascular proliferation/i.test(repAfterSwitch), 'untouched GBM defaults leaked after switching dxFamily');
+  // Switch to WHO family plate tab and select an entity on the form.
+  const plateTab = page.locator('#dlg-pathway .cns-algo-tab', { hasText: 'WHO family plate' });
+  assert(await plateTab.count() === 1, 'WHO family plate tab missing for Paediatric HGG');
+  await plateTab.click();
+  await page.waitForSelector('#dlg-pathway .plc-entity', { timeout: 5000 });
+  await page.locator('#dlg-pathway .plc-entity .pwc-hit', { hasText: 'Diffuse hemispheric glioma, H3 G34-mutant' }).first().click();
+  await page.waitForTimeout(200);
+  const selectEntityBtn = page.locator('#dlg-pathway .cns-algo-inspector button', { hasText: 'Select this entity on form' });
+  assert(await selectEntityBtn.count() === 1, 'missing Select this entity on form button in plate inspector');
+  await selectEntityBtn.click();
+  await page.waitForTimeout(250);
+  const repAfterPlate = await page.locator('#report-blocks').innerText();
+  assert(/H3 G34-mutant/i.test(repAfterPlate), 'selecting entity from WHO family plate did not update report');
+  await shot('cns-algorithm-plate');
+  await page.locator('#pathway-close').click();
+  await page.waitForTimeout(200);
+  return 'live edit, default auto-clear, and interactive WHO plate verified';
 });
 
 await check('the gate stays out of the way on localhost', async () => {
