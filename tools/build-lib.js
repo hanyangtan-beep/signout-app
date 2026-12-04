@@ -147,9 +147,11 @@ export async function finalise(outDir, { root = ROOT } = {}) {
  * The inline start-up script: classic, and ahead of every style sheet so nothing holds it up.
  *   ?nosw  removes the offline copy and keeps it off in this browser; ?sw turns it back on
  *          (docs/specs/speed.md). Either way the page then reloads without the parameter.
- *   Otherwise, unless the offline copy answers this tab, it preloads the app, its chunks, the
+ *   Otherwise, unless the offline copy answers this tab, it preloads the app, its chunks, and —
+ *   when boot will open the workspace rather than stop at the sign-in gate (src/gate.js) — the
  *   template lists and the template this tab opens (its draft's, one per part, else the default).
- * In a sandboxed frame reading navigator.serviceWorker or caches throws; it then preloads as on a first open.
+ * In a sandboxed frame reading navigator.serviceWorker, caches or sessionStorage throws; it then
+ * preloads what boot will actually use without throwing.
  */
 export function preloadScript() {
   return [
@@ -165,7 +167,10 @@ export function preloadScript() {
     'var d;try{d=JSON.parse(document.getElementById("signout-files").textContent)}catch(e){return}',
     'var seen={},head=document.head;function add(rel,href,fetchAs){if(seen[href])return;seen[href]=1;var l=document.createElement("link");l.rel=rel;l.href=href;if(fetchAs){l.as="fetch";l.crossOrigin="anonymous"}head.appendChild(l)}',
     'function v(p){return d.files[p]?p+"?v="+d.files[p]:p}',
-    'd.boot.modules.forEach(function(m){add("modulepreload",m)});d.boot.fetches.forEach(function(f){add("preload",f,1)});',
+    'd.boot.modules.forEach(function(m){add("modulepreload",m)});',
+    'var h=String(location.hostname||"").toLowerCase(),gated=["localhost","127.0.0.1","[::1]","::1",""].indexOf(h)<0;',
+    'if(gated){var ok=/(?:^#|&)access_token=/.test(location.hash||"");if(!ok){try{var t=JSON.parse(sessionStorage.getItem("signout.token.v1"));ok=!!(t&&t.expires_at>Date.now()+30000)}catch(e){}}if(!ok)return}',
+    'd.boot.fetches.forEach(function(f){add("preload",f,1)});',
     'var ids=[];try{var c=JSON.parse(sessionStorage.getItem("signout.case.v1"));(c.parts||[]).forEach(function(p){var id=p.templateId||c.schemaId;if(ids.indexOf(id)<0)ids.push(id)})}catch(e){}',
     'if(!ids.length)ids=[d.open];',
     'ids.slice(0,4).forEach(function(id){var g=d.templates[id];if(!g)return;add("preload",v("schemas/"+id+".json"),1);add("modulepreload",v(g));(d.deps[g]||[]).forEach(function(i){add("modulepreload",d.chunks[i])})})',

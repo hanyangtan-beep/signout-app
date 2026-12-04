@@ -83,6 +83,11 @@ const el = (tag, attrs = {}, ...children) => {
   return node;
 };
 
+function syncSelectTitle(sel) {
+  if (!sel) return;
+  sel.title = sel.selectedOptions?.[0]?.textContent?.trim() || '';
+}
+
 const state = {
   manifest: [],           // templates/manifest.json entries (metadata for every installed template)
   planned: [],            // templates/planned.json — placeholders for templates still to build
@@ -277,6 +282,15 @@ function toggleColumn(col) {
   h[col] = nextHidden;
   try { localStorage.setItem('signout.cols', JSON.stringify(h)); } catch { /* ignore */ }
   applyColumnLayout({ rerender: true });
+}
+
+function expandColumn(col) {
+  if (!COL_KEYS.includes(col)) return;
+  if (state.hiddenCols[col]) { toggleColumn(col); return; }
+  if (nodes.cols[col]?.dataset.collapsed === 'true') {
+    state.hiddenCols[col] = false;
+    applyColumnLayout({ rerender: true });
+  }
 }
 
 function initColumnLayout() {
@@ -904,12 +918,13 @@ function renderCaseFields() {
     const id = `case-${f.id}`;
     const commit = (e) => { markDirty(); state.caseState[f.id] = e.target.value; renderReport(); cacheCase(state.caseState); };
     const input = f.type === 'select'
-      ? el('select', { class: 'input', id, onchange: commit },
+      ? el('select', { class: 'input', id, onchange: (e) => { syncSelectTitle(e.target); commit(e); } },
         ...(f.options || []).map((o) => el('option', { value: o, text: labelFor(f, o), selected: (state.caseState[f.id] || f.default || '') === o })))
       : el('input', {
         class: 'input', id, type: 'text', placeholder: f.placeholder || '', value: state.caseState[f.id] || '',
         oninput: commit
       });
+    if (f.type === 'select') syncSelectTitle(input);
     return el('div', { class: 'field' }, el('label', { for: id, text: f.label }), input,
       f.help ? el('div', { class: 'field-help', text: f.help }) : null);
   }));
@@ -1131,12 +1146,25 @@ function jumpToUnset(direction) {
 
 function focusFieldNode(node) {
   if (!node) return;
-  node.closest('details')?.setAttribute('open', '');
-  node.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const target = node.querySelector('input, textarea, select, .chips');
+  let fieldEl = node;
+  const fid = fieldEl.dataset?.field;
+  const wasConnected = fieldEl.isConnected;
+  const collapsedCol = fieldEl.closest('.case[data-collapsed="true"]') ? 'case'
+    : fieldEl.closest('.histo[data-collapsed="true"]') ? 'histo'
+    : null;
+  if (collapsedCol) {
+    expandColumn(collapsedCol);
+    if (wasConnected && !fieldEl.isConnected && fid) {
+      fieldEl = nodes.panel.querySelector(`.field[data-field="${CSS.escape(fid)}"]:not(.wiz-field)`) || fieldNode(fid);
+    }
+    if (!fieldEl) return;
+  }
+  fieldEl.closest('details')?.setAttribute('open', '');
+  fieldEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const target = fieldEl.querySelector('input, textarea, select, .chips');
   target?.focus?.();
-  node.classList.add('flash');
-  setTimeout(() => node.classList.remove('flash'), 900);
+  fieldEl.classList.add('flash');
+  setTimeout(() => fieldEl.classList.remove('flash'), 900);
 }
 
 function renderField(field, part, index) {
@@ -1236,9 +1264,10 @@ function renderField(field, part, index) {
       ...options.filter((o) => !field.optionGroups.some((g) => g.options.includes(o))).map(optionNode)
     ]
     : null;
-  const select = el('select', { class: 'input', id, onchange: (e) => setValue(field.id, e.target.value) },
+  const select = el('select', { class: 'input', id, onchange: (e) => { syncSelectTitle(e.target); setValue(field.id, e.target.value); } },
     ...blank,
     ...(grouped || options.map(optionNode)));
+  syncSelectTitle(select);
   wrap.append(el('label', { for: id, text: field.label }),
     field.reference ? el('div', { class: 'field-control' }, select, referenceToggle(field, part)) : select);
   // Help prints under a grouped list only: the boundary between the groups is what it explains, and the
@@ -1554,7 +1583,11 @@ function syncControls(part, ids) {
     if (!node) continue;
     const value = part.values[fid];
     const control = node.querySelector('input.input, textarea.input, select.input');
-    if (control) { control.value = value ?? ''; continue; }
+    if (control) {
+      control.value = value ?? '';
+      if (control.tagName === 'SELECT') syncSelectTitle(control);
+      continue;
+    }
     const box = node.querySelector('input[type="checkbox"]');
     if (box) { box.checked = !!value; continue; }
     node.querySelectorAll('.chips .chip').forEach((chip) => {
@@ -2233,12 +2266,13 @@ function renderPanel() {
   const s = schemaOf(part);
   const picker = el('select', {
     class: 'input part-template', 'aria-label': `Template for part ${part.label}`,
-    onchange: (e) => setPartTemplate(i, e.target.value).catch((err) => { toast(err.message); render(); })
+    onchange: (e) => { syncSelectTitle(e.target); setPartTemplate(i, e.target.value).catch((err) => { toast(err.message); render(); }); }
   }, ...selectorGroups(state.manifest).map((g) => el('optgroup', { label: g.label }, ...g.items.map((t) => {
     const o = el('option', { value: t.id, text: t.name });
     if (t.id === s.id) o.selected = true;
     return o;
   }))));
+  syncSelectTitle(picker);
   const wiz = wizardSupported(s) ? wizardCard(s, part, i) : null;
   const pw = pathwaySupported(s) ? pathwayCard(part, i) : null;
   const draft = shorthandCard(s, part, i);
@@ -4284,12 +4318,13 @@ function renderIntake() {
       const cur = entryOf(pickedId);
       if (cur) restPool.unshift(cur);
     }
-    const sel = el('select', { class: 'input', 'aria-label': `Template for part ${r.label}`, onchange: (e) => { intake.picks[r.label] = e.target.value; intake.userPicks.add(r.label); renderIntake(); } },
+    const sel = el('select', { class: 'input', 'aria-label': `Template for part ${r.label}`, onchange: (e) => { syncSelectTitle(e.target); intake.picks[r.label] = e.target.value; intake.userPicks.add(r.label); renderIntake(); } },
       el('option', { value: GENERIC_ID, text: 'Generic (free text)' }),
       ...(cands.length ? [el('optgroup', { label: 'Suggested' }, ...cands.map((t) => el('option', { value: t.id, text: t.name })))] : []),
       el('optgroup', { label: q ? `Matching (${restPool.length})` : 'All templates' }, ...restPool.map((t) => el('option', { value: t.id, text: t.name })))
     );
     sel.value = pickedId;
+    syncSelectTitle(sel);
     const pickBtn = el('button', {
       type: 'button',
       class: 'btn ghost small intake-pick-btn',
@@ -5128,6 +5163,8 @@ function openSettings() {
   syncAiSettingsUi();
   nodes.signout.hidden = !isSignedIn();
   nodes.dlgSettings.showModal();
+  const body = nodes.dlgSettings.querySelector('.dialog-body');
+  if (body) body.scrollTop = 0;
   if (isSignedIn() && !aiRulesSync.synced) syncAiRulesFromDrive();
 }
 

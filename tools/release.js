@@ -57,8 +57,8 @@ step('lint', 'eslint .', () => {
   return `${results.length} files, 0 errors, ${warnings} warnings`;
 });
 
-step('tests', 'node --test tests/', () => {
-  const out = run('node', ['--test', 'tests/']);
+step('tests', 'node --test "tests/*.test.js"', () => {
+  const out = run('node', ['--test', 'tests/*.test.js']);
   const pass = (out.match(/^# pass (\d+)/m) || [])[1];
   const fail = (out.match(/^# fail (\d+)/m) || [])[1];
   if (fail && fail !== '0') throw new Error(`${fail} failing tests`);

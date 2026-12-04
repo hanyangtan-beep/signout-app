@@ -71,16 +71,31 @@ function assert(cond, msg) {
   if (!cond) throw new Error(msg);
 }
 
-// Example / New / saved cases live behind the Case dropdown in the header
-// (the system-menus change), so they are 0x0 until the menu is open.
+// Secondary actions (Load example, Settings, Roadmap, Suggest a change, Toggle dark mode) live
+// behind the overflow menu (⋯) in the header; on narrow viewports (<= 860px) New case, Open and
+// Save & new join them as .narrow-only items.
 async function caseMenu(page, label) {
   if (await page.locator('#case-menu-list:not([hidden])').count()) await page.keyboard.press('Escape');
   await page.click('#btn-case-menu');
   await page.waitForSelector('#case-menu-list:not([hidden])', { timeout: 5000 });
-  const item = page.locator('#case-menu-list .menu-item', { hasText: label }).first();
+  const item = typeof label === 'string' && label.startsWith('#')
+    ? page.locator(`#case-menu-list ${label}`)
+    : page.locator('#case-menu-list .menu-item', { hasText: label }).first();
   await item.waitFor({ state: 'visible', timeout: 5000 });
   await item.click();
   await page.waitForTimeout(500);
+}
+
+// On desktop (> 860px) New lives inline in the top bar (#btn-new); on narrower screens it lives
+// inside the overflow menu.
+async function newCase(p) {
+  const btn = p.locator('#btn-new');
+  if (await btn.isVisible()) {
+    await btn.click();
+    await p.waitForTimeout(500);
+    return;
+  }
+  await caseMenu(p, 'New case');
 }
 
 // ---------------------------------------------------------------------------------
@@ -170,7 +185,7 @@ await check('house wording rules hold in the rendered report', async () => {
 });
 
 await check('LIS specimen text previews, matches and builds lettered parts', async () => {
-  await caseMenu(page, 'New case');
+  await newCase(page);
   const box = page.locator('#meta-specimen');
   await box.click();
   // typed, not filled — the intake preview listens for input events
@@ -275,7 +290,7 @@ await check('a frozen lymph node part holding three nodes reads plural throughou
 });
 
 await check('settings dialog opens and holds the Drive fields', async () => {
-  await page.click('#btn-settings');
+  await caseMenu(page, 'Settings');
   await page.waitForSelector('#dlg-settings[open]', { timeout: 5000 });
   for (const id of ['#cfg-clientId', '#cfg-folderId', '#cfg-sheetName', '#cfg-scopeMode']) {
     assert((await page.locator(id).count()) === 1, `missing ${id}`);
@@ -289,16 +304,15 @@ await check('settings dialog opens and holds the Drive fields', async () => {
   assert((await allow.inputValue()) === '', 'the built-in list leaked into the Settings field');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(200);
-  return 'four settings fields present; allow-list fixed (4 accounts)';
+  return `four settings fields present; allow-list fixed (${BUILT_IN_ALLOWED.length} accounts)`;
 });
 
 await check('theme toggle flips the document theme', async () => {
   const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme') || document.documentElement.className);
-  await page.click('#theme-toggle');
-  await page.waitForTimeout(250);
+  await caseMenu(page, '#theme-toggle');
   const after = await page.evaluate(() => document.documentElement.getAttribute('data-theme') || document.documentElement.className);
   assert(before !== after, `theme did not change (stayed "${before}")`);
-  await page.click('#theme-toggle');
+  await caseMenu(page, '#theme-toggle');
   return `${before} → ${after}`;
 });
 
@@ -496,7 +510,7 @@ await check('the sign-in gate closes on a non-local host', async () => {
 // Guided intake: opens from the part header on a CNS template, asks one question with its field,
 // leaves the ordinary form intact underneath, and closes without touching what it recorded.
 await check('the guided intake opens, asks, and leaves the form intact', async () => {
-  await caseMenu(page, 'New case');
+  await newCase(page);
   await page.click('#btn-palette');
   await page.waitForSelector('#dlg-palette[open]', { timeout: 5000 });
   await page.fill('#palette-search', 'glioma');
@@ -525,7 +539,7 @@ await check('the guided intake opens, asks, and leaves the form intact', async (
 // CNS pathway drawer: opens read-only beside the form, shows the branch with lit nodes and a named
 // next test, sets nothing, and prints nothing.
 await check('the CNS pathway drawer opens read-only and writes nothing', async () => {
-  await caseMenu(page, 'New case');
+  await newCase(page);
   await page.click('#btn-palette');
   await page.waitForSelector('#dlg-palette[open]', { timeout: 5000 });
   await page.fill('#palette-search', 'glioma');
@@ -688,7 +702,7 @@ await check('sign out on the signed-in site locks, and the draft follows its acc
     token: sessionStorage.getItem('signout.token.v1')
   }));
   const signOut = async (tab) => {
-    await tab.click('#btn-settings');
+    await caseMenu(tab, 'Settings');
     await tab.waitForSelector('#btn-signout', { state: 'visible' });
     await Promise.all([tab.waitForEvent('load'), tab.click('#btn-signout')]);
     await tab.waitForFunction(() => !document.querySelector('#gate').hidden, null, { timeout: 10000 });
@@ -2136,7 +2150,7 @@ await check('case options: a pasted hysterectomy ticks the macroscopy box it pri
 // Phase 46 (docs/specs/suggestions-and-roadmap.md). From a source checkout the panel parses
 // docs/roadmap.md itself; a build ships dist/roadmap.json instead.
 await check('roadmap panel opens with Now, Next, Later and Recently done', async () => {
-  await page.click('#btn-roadmap');
+  await caseMenu(page, 'Roadmap');
   await page.waitForSelector('#dlg-roadmap[open] .rm-sec', { timeout: 5000 });
   const heads = await page.$$eval('#dlg-roadmap .rm-sec > h3', (hs) => hs.map((h) => h.firstChild.textContent.trim()));
   assert(heads.join('|') === 'Now|Next|Later|Recently done', `sections were ${heads.join(', ')}`);
@@ -2176,7 +2190,7 @@ await check('suggest a change blocks patient details and opens a pre-filled form
   assert(answers.includes('Diagnosis'), 'where answer missing');
   assert(!answers.some((v) => v.includes('A123456')), 'the blocked text reached the URL');
   assert((await page.locator('#dlg-suggest[open]').count()) === 0, 'dialog stayed open');
-  await page.click('#btn-suggest');
+  await caseMenu(page, 'Suggest a change');
   await page.waitForSelector('#dlg-suggest[open]', { timeout: 5000 });
   const fromHeader = await page.$eval('#sg-about', (sel) => sel.value);
   assert(fromHeader === '', `the header button preselected "${fromHeader}" instead of the whole app`);
@@ -2185,7 +2199,7 @@ await check('suggest a change blocks patient details and opens a pre-filled form
   return `${about}: ${answers.length} answers pre-filled; HKID blocked`;
 });
 
-await check('phone header keeps Roadmap on one row and leaves Suggest to the part', async () => {
+await check('phone header stays on one row and reaches Roadmap via the overflow menu', async () => {
   const size = page.viewportSize();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(300);
@@ -2194,18 +2208,25 @@ await check('phone header keeps Roadmap on one row and leaves Suggest to the par
     const acts = document.querySelector('.topbar-actions');
     const shown = [...acts.children].filter(vis);
     return {
-      roadmap: vis(document.querySelector('#btn-roadmap')),
-      suggest: vis(document.querySelector('#btn-suggest')),
+      menuBtn: vis(document.querySelector('#btn-case-menu')),
+      account: vis(document.querySelector('#btn-google')),
       rows: new Set(shown.map((n) => Math.round(n.getBoundingClientRect().top))).size,
       overflow: acts.scrollWidth > acts.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1
     };
   });
+  await page.click('#btn-case-menu');
+  await page.waitForSelector('#case-menu-list:not([hidden])', { timeout: 5000 });
+  const roadmapInMenu = await page.locator('#btn-roadmap').isVisible();
+  const menuBox = await page.locator('#case-menu-list').boundingBox();
   await shot('phone-header');
+  await page.keyboard.press('Escape');
   await page.setViewportSize(size);
   await page.waitForTimeout(300);
-  assert(box.roadmap && !box.suggest, `roadmap shown ${box.roadmap}, suggest shown ${box.suggest}`);
+  assert(box.menuBtn && box.account, `menu button ${box.menuBtn}, account ${box.account}`);
   assert(box.rows === 1 && !box.overflow, `header actions on ${box.rows} rows, overflow ${box.overflow}`);
-  return 'one row at 390px';
+  assert(roadmapInMenu, 'Roadmap not visible in the phone overflow menu');
+  assert(menuBox && menuBox.x >= 0 && menuBox.x + menuBox.width <= 390, `overflow menu off screen at 390px: ${JSON.stringify(menuBox)}`);
+  return 'one row at 390px; Roadmap in overflow menu';
 });
 
 // Save & new (2026-10-10, user request): one button in the bar saves the case to Drive, then starts a
@@ -2324,11 +2345,13 @@ await check('top bar: Save & new saves the case to Drive, then starts a new case
     }
     await tab.setViewportSize({ width: 1440, height: 950 });
     await tab.waitForTimeout(250);
+    assert(await tab.locator('#btn-new').isVisible() && await tab.locator('#btn-open').isVisible() && await tab.locator('#btn-save-new').isVisible(), 'New, Open and Save & new are not all in the bar at 1440 px');
     await tab.click('#btn-case-menu');
     const listed = await tab.locator('#case-menu-list .menu-item', { hasText: 'Save & new' }).isVisible();
-    const opened = await tab.locator('#case-menu-list .menu-item', { hasText: 'New case' }).isVisible();
+    const newListed = await tab.locator('#case-menu-list .menu-item', { hasText: 'New case' }).isVisible();
+    const opened = await tab.locator('#case-menu-list .menu-item', { hasText: 'Settings' }).isVisible();
     await tab.keyboard.press('Escape');
-    assert(opened && !listed, `Case menu at 1440 px: opened ${opened}, Save & new listed beside the bar button ${listed}`);
+    assert(opened && !listed && !newListed, `Case menu at 1440 px: opened ${opened}, Save & new listed ${listed}, New case listed ${newListed}`);
     assert(errors.length === 0, `page errors: ${errors.join(' | ')}`);
     return `kept on a failed save; saved then new; unchanged not rewritten; resumed after sign-in; ${notes.join(', ')}`;
   } finally {
@@ -2346,7 +2369,8 @@ await check('Open list: a row\'s status menu writes the Sheet row and the Doc\'s
   const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, OPTIONS' };
   const STUB = { id: 'qa-sheet', trashed: false, mimeType: 'application/vnd.google-apps.folder', capabilities: { canAddChildren: true }, files: [{ id: 'qa-sheet', name: 'qa' }], user: { emailAddress: ACCOUNT }, email: ACCOUNT };
   // The Sheet below its header ([accession, updated, status, template, parts, doc_url, doc_id,
-  // case_json]) and the Docs, kept as Drive would: a save's writes land here and the list reads them.
+  // case_json, review_score, review_band, review_at]) and the Docs, kept as Drive would: a save's
+  // writes land here and the list reads them.
   const rows = [];
   const docs = {};
   const calls = [];
@@ -2356,26 +2380,31 @@ await check('Open list: a row\'s status menu writes the Sheet row and the Doc\'s
   const json = (status, data) => ({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(data) });
   const sheetCall = (req, path, u) => {
     const range = path.replace(/^\/v4\/spreadsheets\/[^/]+\/values/, '');
-    if (range === ':batchGet') return json(200, { valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] });
+    if (range === ':batchGet') {
+      if (u.searchParams.get('majorDimension') === 'ROWS') {
+        return json(200, { valueRanges: [{ values: rows.map((r) => r.slice(0, 7)) }, { values: rows.map((r) => r.slice(8, 11)) }] });
+      }
+      return json(200, { valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] });
+    }
     if (range === ':batchUpdate') {
       if (refuseRow) return json(500, { error: { message: 'QA outage' } });
       for (const { range: cell, values } of JSON.parse(req.postData()).data) {
-        const [, col, n] = /^([A-H])(\d+)$/.exec(cell);
-        rows[n - 2]['ABCDEFGH'.indexOf(col)] = values[0][0];
+        const [, col, n] = /^([A-K])(\d+)$/.exec(cell);
+        rows[n - 2]['ABCDEFGHIJK'.indexOf(col)] = values[0][0];
       }
       return json(200, {});
     }
-    if (range === '/A1:H1:append') {
+    if (range === '/A1:K1:append') {
       rows.push(JSON.parse(req.postData()).values[0]);
-      return json(200, { updates: { updatedRange: `Sheet1!A${rows.length + 1}:H${rows.length + 1}` } });
+      return json(200, { updates: { updatedRange: `Sheet1!A${rows.length + 1}:K${rows.length + 1}` } });
     }
-    let m = /^\/A(\d+):H(\d+)$/.exec(range);
+    let m = /^\/A(\d+):K(\d+)$/.exec(range);
     if (m && req.method() === 'PUT') { rows[m[1] - 2] = JSON.parse(req.postData()).values[0]; return json(200, {}); }
     if (m) return json(200, { values: rows[m[1] - 2] ? [rows[m[1] - 2]] : undefined });
     m = /^\/A(\d+)$/.exec(range);
     if (m) return json(200, { values: rows[m[1] - 2] ? [[rows[m[1] - 2][0]]] : undefined });
     if (range === '/A2:G') return json(200, { values: rows.map((r) => r.slice(0, 7)) });
-    if (range.startsWith('/A1:H1')) return json(200, {});
+    if (range.startsWith('/A1:K1')) return json(200, {});
     throw new Error(`unexpected Sheet call ${req.method()} ${path}${u.search}`);
   };
   const ctx = await browser.newContext({ viewport: { width: 1680, height: 950 }, serviceWorkers: 'block' });
@@ -2541,10 +2570,14 @@ await check('sign-in: New case renews a sign-in near its end, for the same accou
       return route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify({ user: { emailAddress: ACCOUNT }, email: ACCOUNT }) });
     });
     // Registered last, so it answers first: Google's sign-in sends the browser straight back.
+    // Fulfill with a client-side redirect rather than HTTP 302 so Chromium starts a fresh navigation
+    // that Playwright's http://localhost:3000/** route handler intercepts (Playwright 1.63 / Chromium
+    // follows synthetic 302s directly at the network layer without re-invoking page.route).
     await tab.route('https://accounts.google.com/**', (route) => {
       asked = new URL(route.request().url());
       const state = encodeURIComponent(asked.searchParams.get('state') || '');
-      return route.fulfill({ status: 302, headers: { location: `http://localhost:3000/#access_token=qa-renewed&token_type=Bearer&expires_in=3599&state=${state}` } });
+      const back = `http://localhost:3000/#access_token=qa-renewed&token_type=Bearer&expires_in=3599&state=${state}`;
+      return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: `<!doctype html><script>location.replace(${JSON.stringify(back)});</script>` });
     });
     await tab.addInitScript((email) => {
       if (sessionStorage.getItem('qa.planted')) return; // once, not again on the return
@@ -2559,8 +2592,7 @@ await check('sign-in: New case renews a sign-in near its end, for the same accou
     const template = await tab.locator('#status-template').textContent();
     const newCase = async () => {
       await tab.evaluate(() => { document.querySelector('#toast').textContent = ''; });
-      await tab.click('#btn-case-menu');
-      await tab.locator('#case-menu-list .menu-item', { hasText: 'New case' }).first().click();
+      await tab.click('#btn-new');
     };
     await newCase();
     await tab.waitForFunction(() => document.querySelector('#toast')?.textContent === 'New case'
@@ -3048,11 +3080,11 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     return json(200, { text: '```json\n' + JSON.stringify({ edits, flags }) + '\n```', seconds: 1.2, outputTokens: 80, model: 'PPLX 27B', version: '1.13.0' });
   });
   await new Promise((resolve) => standIn.listen(47321, '127.0.0.1', resolve));
-  const box = page.locator('#report-blocks details.proof');
+  const box = page.locator('#report-blocks details.proof', { has: page.locator('summary h3', { hasText: /^Proofreading/ }) });
   const row = (text) => box.locator('.proof-item', { hasText: text }).first();
   const toastText = async () => (await page.locator('#toast').textContent()) || '';
   const settings = async (on, code) => {
-    await page.click('#btn-settings');
+    await caseMenu(page, 'Settings');
     await page.waitForSelector('#dlg-settings[open]');
     await page.setChecked('#cfg-proofOn', on);
     if (code !== undefined) await page.fill('#cfg-proofCode', code);
@@ -3096,19 +3128,16 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     assert(sent.prompt.startsWith('TASK: proofread') && sent.prompt.includes('[MICRO]\nSections shows antral mucosa') && sent.maxTokens === 2000 && /British/.test(sent.system), 'the question is not in the expected shape');
     assert(!sent.prompt.includes('S26-01185'), 'the accession number was sent to Han Slide');
     let text = await box.innerText();
-    for (const want of ['tumor', 'Sections shows', 'recieved', 'QA flag one', 'QA flag two', '3 to accept', '2 to look at']) assert(text.includes(want), `box lacks "${want}": ${text}`);
-    assert((await box.locator('.proof-item', { hasText: 'Sections shows' }).count()) === 1, 'the rule and the model both list "Sections shows"');
-    // Accept one, dismiss one, accept the rest.
-    await row('recieved').locator('button', { hasText: 'Accept' }).click();
-    await page.waitForTimeout(200);
-    let report = await page.locator('#report-blocks .block pre').allInnerTexts().then((t) => t.join('\n'));
-    assert(report.includes('The fragments were received intact.'), 'Accept did not change the microscopy');
+    for (const want of ['tumor', 'shows', 'recieved', 'QA flag one', 'QA flag two', '1 rewrite', '2 to look at', '3 changes', 'Accept all (3)']) assert(text.includes(want), `box lacks "${want}": ${text}`);
+    assert((await box.locator('.proof-item.rewrite').count()) === 1, 'per-section edits were not consolidated into one rewrite preview');
+    assert((await box.locator('.proof-item.rewrite .chg').count()) === 3, 'the rule and model edits should yield 3 deduplicated tracked changes');
+    // Dismiss one flag, then accept all 3 consolidated microscopy edits in one step.
     await row('QA flag one').locator('button', { hasText: 'Dismiss' }).click();
     await page.waitForTimeout(200);
-    await box.locator('button', { hasText: 'Accept all 2' }).click();
+    await box.locator('.proof-item.rewrite button', { hasText: 'Accept all (3)' }).click();
     await page.waitForTimeout(300);
-    report = await page.locator('#report-blocks .block pre').allInnerTexts().then((t) => t.join('\n'));
-    assert(report.includes('Sections show antral mucosa with a tumour-free surface.'), `Accept all left: ${report.slice(0, 400)}`);
+    const report = await page.locator('#report-blocks .block pre').allInnerTexts().then((t) => t.join('\n'));
+    assert(report.includes('Sections show antral mucosa with a tumour-free surface. The fragments were received intact.'), `Accept all (3) left: ${report.slice(0, 400)}`);
     text = await box.innerText();
     assert(!text.includes('QA flag one') && text.includes('QA flag two') && /1 to look at/.test(text), `after Dismiss and Accept all: ${text}`);
     assert(/\(2 accepted, 1 dismissed\); unchanged since\./.test(text), `record line: ${text}`);
@@ -3131,7 +3160,10 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     text = await box.innerText();
     assert(/Proofread at \d\d:\d\d by PPLX 27B via Han Slide 1\.13\.0 \(2 accepted, 1 dismissed\); unchanged since\./.test(text) && text.includes('QA flag two'), `after a reload: ${text}`);
     await box.locator('button', { hasText: 'Proofread again' }).click();
-    await page.waitForFunction(() => /nothing open|to look at/.test(document.querySelector('#report-blocks details.proof summary')?.textContent || '') && !/is reading the report/.test(document.querySelector('#report-blocks details.proof summary')?.textContent || ''), null, { timeout: 8000 });
+    await page.waitForFunction(() => {
+      const s = [...document.querySelectorAll('#report-blocks details.proof')].find((d) => /^Proofreading/.test(d.querySelector('summary h3')?.textContent || ''))?.querySelector('summary')?.textContent || '';
+      return /nothing open|to look at/.test(s) && !/is reading the report/.test(s);
+    }, null, { timeout: 8000 });
     await page.waitForTimeout(300);
     text = await box.innerText();
     assert(seen.filter((s) => s.path === '/v1/proofread').length === 2, 'Proofread again did not ask');
@@ -3209,7 +3241,7 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     return json(200, { text: '```json\n' + JSON.stringify({ edits: [], flags, rewrites }) + '\n```', seconds: 2.4, outputTokens: 420, model: 'PPLX 27B', version: '1.13.0' });
   });
   await new Promise((resolve) => standIn.listen(47321, '127.0.0.1', resolve));
-  const box = page.locator('#report-blocks details.proof');
+  const box = page.locator('#report-blocks details.proof', { has: page.locator('summary h3', { hasText: /^Proofreading/ }) });
   const row = (text) => box.locator('.proof-item', { hasText: text }).first();
   const block = (name) => page.locator('#report-blocks .block', { has: page.locator('h3', { hasText: name }) }).first();
   const shown = (name) => block(name).locator('pre').innerText();
@@ -3218,14 +3250,14 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
   const agree = (d) => d.accept();
   page.on('dialog', agree);
   try {
-    await caseMenu(page, 'New case');
+    await newCase(page);
     await page.click('#btn-palette');
     await page.waitForSelector('#dlg-palette[open]');
     await page.locator('#palette-list [data-template="skin_excision"]').first().click();
     await page.waitForTimeout(300);
     await caseMenu(page, 'Example');
     await page.fill('#meta-accession', 'S26-01185');
-    await page.click('#btn-settings');
+    await caseMenu(page, 'Settings');
     await page.waitForSelector('#dlg-settings[open]');
     await page.setChecked('#cfg-proofOn', true);
     await page.fill('#cfg-proofCode', CODE);
@@ -3235,7 +3267,7 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     await row('QA micro rewrite').waitFor({ timeout: 8000 });
     assert(asks.length === 1, `${asks.length} proofread requests`);
     let text = await box.innerText();
-    for (const want of ['1 flagged', '2 rewrites', 'Flagged change', 'QA size flag', 'changes 0.8 to 0.9', 'Accept change', 'QA macro rewrite', 'Accept ticked (4 of 4)', '6 changes; 1 that changes a fact, left unticked.', 'Accept ticked (5 of 6)']) assert(text.includes(want), `box lacks "${want}": ${text}`);
+    for (const want of ['1 flagged', '2 rewrites', 'Flagged change', 'QA size flag', 'changes 0.8 to 0.9', 'Accept change', 'QA macro rewrite', 'Accept all (4)', '6 changes; 1 that changes a fact, left unticked.', 'Accept ticked (5 of 6)']) assert(text.includes(want), `box lacks "${want}": ${text}`);
     // The flagged change goes into the form: the field reads the new size and the block still follows the form.
     await row('QA size flag').locator('button', { hasText: 'Accept change' }).click();
     await page.waitForTimeout(300);
@@ -3257,7 +3289,7 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     assert(/Tick both changes that move .*12/.test(await warn.innerText()) && await macroRow.locator('button', { hasText: 'Accept ticked (3 of 4)' }).isDisabled(), `half the move: ${await warn.innerText()}`);
     await suture.click();
     assert(await warn.isHidden(), 'the message stayed with both halves ticked');
-    await macroRow.locator('button', { hasText: 'Accept ticked (4 of 4)' }).click();
+    await macroRow.locator('button', { hasText: 'Accept all (4)' }).click();
     await page.waitForTimeout(300);
     macro = await shown('Macroscopic');
     assert(macro.startsWith(`Received in formalin is a 2.5 x 1.2 x 0.6 cm ellipse of skin bearing a nodule measuring 0.9 cm. ${SUTURE_NEW}`), `macro after the rewrite: ${macro}`);
@@ -3272,7 +3304,7 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     const fact = microRow.locator('.chg.flagged');
     assert(await fact.count() === 1 && await fact.getAttribute('aria-pressed') === 'false', 'the change of a fact is not marked, or starts ticked');
     await fact.click();
-    assert(await microRow.locator('button', { hasText: 'Accept ticked (6 of 6)' }).count() === 1, 'ticking the change of a fact did not count it');
+    assert(await microRow.locator('button', { hasText: 'Accept all (6)' }).count() === 1, 'ticking the change of a fact did not count it');
     await fact.click();
     await microRow.locator('button', { hasText: 'Accept ticked (5 of 6)' }).click();
     await page.waitForTimeout(300);
@@ -3313,7 +3345,7 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     assert(micro.startsWith(MICRO_OLD) && !t.proof, `after Revert: ${micro.slice(0, 200)} ${JSON.stringify(t)}`);
     assert((await shown('Macroscopic')).includes('is a 2.6 x 1.2 x 0.6 cm ellipse of skin') && await page.inputValue('#f-A-lesionSize') === '0.9', 'Revert in the microscopy touched the macroscopic changes or the form');
     await shot('proofreading-into-form');
-    await page.click('#btn-settings');
+    await caseMenu(page, 'Settings');
     await page.waitForSelector('#dlg-settings[open]');
     await page.setChecked('#cfg-proofOn', false);
     await page.click('#settings-form button[value="save"]');
