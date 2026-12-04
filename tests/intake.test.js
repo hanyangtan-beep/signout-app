@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseIntake, matchParts, presetValues, deriveTitle, splitTriple, MAX_PARTS, GENERIC_ID, matchOption, matchOptions, sideOf, sideFor, clockSite, frozenScenario, readBreastMargin, breastMarginLine } from '../src/intake.js';
+import { parseIntake, matchParts, presetValues, deriveTitle, splitTriple, MAX_PARTS, GENERIC_ID, matchOption, matchOptions, sideOf, sideFor, clockSite, frozenScenario, readBreastMargin, breastMarginLine, nodeCriteria, sentinelCriteria, frozenSlnSite, frozenSlnLabel } from '../src/intake.js';
 import { loadManifest, loadTemplate } from '../src/registry.js';
 import { parseSitesFromTitle } from '../generators/gastric.js';
 
@@ -806,3 +806,214 @@ test('breast margins in the lab\'s form open the margin part with the side and m
   assert.deepEqual(readBreastMargin('Breast, left and right superior margins'), { margin: false, side: '', name: '', other: '' }, 'plural margins: not one margin specimen');
   assert.deepEqual(readBreastMargin('Breast, right superior margin, L 3H'), { margin: true, side: '', name: 'Superior', other: '' }, 'two sides named: none taken');
 });
+
+test('Win 4: non-sentinel axillary / breast / intramammary lymph nodes open on Breast criteria unless melanoma', async () => {
+  const ln = (await loadTemplate('lymph_node')).schema;
+  // Positive cases: non-sentinel axillary, breast, intramammary -> Breast; groin + vulva -> Vulva.
+  assert.equal(nodeCriteria('Left axillary lymph nodes, dissection'), 'Breast');
+  assert.equal(nodeCriteria('Lymph node, right axillary, excision'), 'Breast');
+  assert.equal(nodeCriteria('Left intramammary lymph node, excision'), 'Breast');
+  assert.equal(nodeCriteria('Right breast lymph node, excision'), 'Breast');
+  assert.equal(sentinelCriteria('Left intramammary SLN'), 'Breast');
+  assert.equal(nodeCriteria('Right inguinofemoral lymph node dissection', 'SCC vulva'), 'Vulva');
+
+  // Negative guards: melanoma anywhere suppresses Breast; maxillary never matches \baxill; other non-sentinel nodes stay undefined.
+  assert.equal(nodeCriteria('Left axillary lymph nodes, dissection', 'melanoma left forearm'), undefined);
+  assert.equal(nodeCriteria('Left axillary lymph node, excision', '', '(A) Skin, left arm melanoma\n(B) Left axillary lymph node, excision'), undefined);
+  assert.equal(nodeCriteria('Left intramammary lymph node', 'malignant melanoma'), undefined);
+  assert.equal(nodeCriteria('Left maxillary lymph node, excision'), undefined, 'maxillary must never match \\baxill');
+  assert.equal(nodeCriteria('Left neck lymph node, dissection'), undefined);
+  assert.equal(nodeCriteria('Left pelvic lymph node, resection', 'CA corpus'), undefined);
+  assert.equal(nodeCriteria('Lymph node, right paratracheal LN, resection', 'Lung Ca'), undefined);
+  assert.equal(nodeCriteria('Right inguinofemoral lymph node dissection'), undefined);
+
+  // End-to-end presetValues through matchParts.
+  const pre = (text, history = '') => {
+    const row = matchParts(parseIntake(text), history, manifest)[0];
+    assert.equal(row.templateId, 'lymph_node', text);
+    return presetValues(ln, row, row);
+  };
+  assert.equal(pre('Left axillary lymph nodes, dissection').criteria, 'Breast');
+  assert.equal(pre('Left axillary lymph nodes, dissection').procedure, 'Dissection');
+  assert.equal(pre('Left intramammary lymph node, excision').criteria, 'Breast');
+  assert.equal('criteria' in pre('Left axillary lymph nodes, dissection', 'melanoma left arm'), false);
+  assert.equal('criteria' in pre('Left maxillary lymph node, excision'), false);
+});
+
+test('Win 3a: frozen sentinel node site never stays on Breast for non-breast sites, and slnLabel keeps axillary / anatomical labels', async () => {
+  const t = await loadTemplate('frozen_section');
+  const { generateCase, createPart } = await import('../src/engine.js');
+  const { slnSummary } = await import('../generators/frozen.js');
+
+  // Unit checks for frozenSlnSite across every site option and negative guards.
+  assert.deepEqual(frozenSlnSite('Left axillary SLN 1', 'melanoma left forearm'), { site: 'Skin (melanoma)', other: '' });
+  assert.deepEqual(frozenSlnSite('Left groin SLN 1', 'melanoma of the vulva'), { site: 'Skin (melanoma)', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1', '', '(A) Skin, left thigh melanoma, WLE\n(B) Left SLN 1'), { site: 'Skin (melanoma)', other: '' });
+  assert.deepEqual(frozenSlnSite('Vulva, left SLN 1'), { site: 'Vulva', other: '' });
+  assert.deepEqual(frozenSlnSite('Left groin SLN 1', 'vulval SCC'), { site: 'Vulva', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1', '', '(A) Vulva, wide local excision\n(B) Left SLN 1'), { site: 'Vulva', other: '' });
+  assert.deepEqual(frozenSlnSite('Penile SLN 1'), { site: 'Penis', other: '' });
+  assert.deepEqual(frozenSlnSite('Right inguinal SLN 1', 'penile carcinoma'), { site: 'Penis', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1', 'SCC penis'), { site: 'Penis', other: '' });
+  assert.deepEqual(frozenSlnSite('Left pelvic SLN 1', 'CA cervix'), { site: 'Cervix', other: '' });
+  assert.deepEqual(frozenSlnSite('Right obturator SLN', 'cervical cancer'), { site: 'Cervix', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1', 'CA cervix', '(A) Uterus, radical hysterectomy\n(B) Left SLN 1'), { site: 'Cervix', other: '' });
+  assert.deepEqual(frozenSlnSite('Left pelvic SLN 1', 'CA corpus'), { site: 'Endometrium', other: '' });
+  assert.deepEqual(frozenSlnSite('Para-aortic SLN', 'endometrial carcinoma'), { site: 'Endometrium', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1', 'uterine cancer'), { site: 'Endometrium', other: '' });
+  // Cervical lymph node / neck / oral cavity -> Oral cavity / head and neck (NEVER Cervix).
+  for (const line of ['Left cervical SLN 1', 'Right cervical lymph node, sentinel', 'Left neck SLN 1',
+    'Right submandibular SLN', 'Left submental SLN', 'Right parotid SLN', 'Floor of mouth, left SLN']) {
+    assert.deepEqual(frozenSlnSite(line), { site: 'Oral cavity / head and neck', other: '' }, line);
+  }
+  for (const hist of ['SCC tongue', 'buccal SCC', 'oral cavity carcinoma', 'head and neck SCC']) {
+    assert.deepEqual(frozenSlnSite('Left SLN 1', hist), { site: 'Oral cavity / head and neck', other: '' }, hist);
+  }
+  // Unqualified groin / pelvic -> Other ('Groin' / 'Pelvic'), never Breast.
+  assert.deepEqual(frozenSlnSite('Left groin SLN 1'), { site: 'Other', other: 'Groin' });
+  assert.deepEqual(frozenSlnSite('Right inguinal SLN'), { site: 'Other', other: 'Groin' });
+  assert.deepEqual(frozenSlnSite('Left femoral SLN', 'CA breast'), { site: 'Other', other: 'Groin' });
+  assert.deepEqual(frozenSlnSite('Left pelvic SLN 1'), { site: 'Other', other: 'Pelvic' });
+  assert.deepEqual(frozenSlnSite('Right obturator SLN'), { site: 'Other', other: 'Pelvic' });
+  assert.deepEqual(frozenSlnSite('Left external iliac SLN'), { site: 'Other', other: 'Pelvic' });
+  assert.deepEqual(frozenSlnSite('Para-aortic SLN'), { site: 'Other', other: 'Pelvic' });
+  // Breast / axillary / unqualified SLN -> Breast (including negative guards).
+  assert.deepEqual(frozenSlnSite('Left axillary SLN 1'), { site: 'Breast', other: '' });
+  assert.deepEqual(frozenSlnSite('Left axillary SLN 1', 'previous hysterectomy'), { site: 'Breast', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1'), { site: 'Breast', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1', 'previous hysterectomy', '(A) Left breast, WLE\n(B) Left SLN 1'), { site: 'Breast', other: '' });
+  assert.deepEqual(frozenSlnSite('Left SLN 1', 'on oral tamoxifen'), { site: 'Breast', other: '' }, 'non-anatomical "oral" does not trigger head & neck');
+
+  // Unit checks for frozenSlnLabel.
+  assert.equal(frozenSlnLabel('Left axillary SLN 1', 'Left'), 'axillary SLN 1');
+  assert.equal(frozenSlnLabel('Right axillary sentinel lymph node', 'Right'), 'axillary sentinel lymph node');
+  assert.equal(frozenSlnLabel('Left groin SLN 1', 'Left'), 'groin SLN 1');
+  assert.equal(frozenSlnLabel('Left SLN 2', 'Left'), 'SLN 2');
+  assert.equal(frozenSlnLabel('Left SLN 1, frozen section', 'Left'), 'SLN 1');
+  assert.equal(frozenSlnLabel('Lymph node, left axillary SLN 1, excision', 'Left'), 'axillary SLN 1');
+  assert.equal(frozenSlnLabel('Sentinel lymph node', ''), '', 'bare phrase stays untouched');
+
+  // End-to-end presetValues + generated report on frozen_section.
+  const read = (text, history = '', caseText = '') => presetValues(t.schema, parseIntake(text).parts[0], { history, caseText });
+  const head = (values) => {
+    const part = { ...createPart(t.schema, 0), templateId: 'frozen_section' };
+    Object.assign(part.values, values);
+    return generateCase({ frozen_section: t }, { schemaId: 'frozen_section', caseTitle: '', options: { includeHeader: false }, meta: {}, parts: [part] }).diagnosis.split(' - ')[0];
+  };
+  let v = read('Left axillary SLN 1');
+  assert.equal(v.slnSide, 'Left');
+  assert.equal(v.slnSite, 'Breast');
+  assert.equal(v.slnLabel, 'axillary SLN 1');
+  assert.equal(head(v), 'LYMPH NODE, left axillary SLN 1, excision x frozen section');
+
+  v = read('Right axillary sentinel lymph node');
+  assert.equal(v.slnSide, 'Right');
+  assert.equal(v.slnSite, 'Breast');
+  assert.equal(v.slnLabel, 'axillary sentinel lymph node');
+  assert.equal(head(v), 'LYMPH NODE, right axillary sentinel lymph node, excision x frozen section');
+
+  v = read('Left groin SLN 1');
+  assert.equal(v.slnSide, 'Left');
+  assert.equal(v.slnSite, 'Other');
+  assert.equal(v.slnSiteOther, 'Groin');
+  assert.equal(v.slnLabel, 'groin SLN 1');
+  assert.equal(head(v), 'LYMPH NODE, left groin SLN 1, excision x frozen section');
+  assert.equal(slnSummary({ ...createPart(t.schema, 0).values, ...v }), null, 'groin SLN never links as a breast sentinel node');
+
+  v = read('Left SLN 2');
+  assert.equal(v.slnSide, 'Left');
+  assert.equal(v.slnLabel, 'SLN 2');
+  assert.equal(head(v), 'LYMPH NODE, left SLN 2, excision x frozen section');
+
+  v = read('Left SLN 1');
+  assert.equal(v.slnLabel, 'SLN 1');
+  v = read('Sentinel lymph node');
+  assert.equal(v.slnLabel, undefined);
+  assert.equal(v.slnSite, 'Breast');
+
+  v = read('Left axillary SLN 1', 'melanoma left arm');
+  assert.equal(v.slnSite, 'Skin (melanoma)');
+  assert.equal(v.slnLabel, 'axillary SLN 1');
+
+  v = read('Left cervical SLN 1');
+  assert.equal(v.slnSite, 'Oral cavity / head and neck');
+  assert.equal(v.slnLabel, 'cervical SLN 1');
+});
+
+test('Win 3b: unsided pasted breast Ca, DCIS and phyllodes preset Not specified and warn in Checks', async () => {
+  const { generateCase, createPart } = await import('../src/engine.js');
+  for (const id of ['breast_carcinoma', 'breast_dcis', 'phyllodes']) {
+    const t = await loadTemplate(id);
+    // Schema default stays Left for hand-added parts (zero golden-fixture drift).
+    assert.equal(t.schema.fields.find((f) => f.id === 'laterality').default, 'Left', `${id}: schema default kept`);
+    assert.equal(t.schema.match.sideFromText, true, `${id}: sideFromText enabled`);
+
+    // Unsided pasted line -> laterality: 'Not specified', no "not specified" in heads, Checks warns.
+    const unsidedPreset = presetValues(t.schema, parseIntake('Breast, mastectomy').parts[0], {});
+    assert.equal(unsidedPreset.laterality, 'Not specified', `${id}: unsided paste must not keep Left`);
+    const part = { ...createPart(t.schema, 0), templateId: id };
+    Object.assign(part.values, unsidedPreset);
+    const out = generateCase({ [id]: t }, { schemaId: id, caseTitle: '', options: { includeHeader: false }, meta: {}, parts: [part] });
+    assert.doesNotMatch(out.specimens, /not specified|left|right/i, `${id}: specimen head omits side`);
+    assert.doesNotMatch(out.diagnosis.split(' - ')[0], /not specified|left|right/i, `${id}: diagnosis head omits side`);
+    assert.match(out.synoptic, /- Specimen laterality: Not specified/, `${id}: synoptic prints Not specified`);
+    assert.ok(out.issues.some((i) => i.level === 'warn' && i.field === 'laterality' && /^Choose Right or Left/.test(i.message)), `${id}: Checks warns to choose side`);
+
+    // Sided pasted line -> takes stated side, no laterality warning.
+    const rightPreset = presetValues(t.schema, parseIntake('Right breast, wide local excision').parts[0], {});
+    assert.equal(rightPreset.laterality, 'Right', `${id}: stated Right`);
+    const rightPart = { ...createPart(t.schema, 0), templateId: id };
+    Object.assign(rightPart.values, rightPreset);
+    const rightOut = generateCase({ [id]: t }, { schemaId: id, caseTitle: '', options: { includeHeader: false }, meta: {}, parts: [rightPart] });
+    assert.ok(!rightOut.issues.some((i) => i.field === 'laterality' && /^Choose Right or Left/.test(i.message)), `${id}: no laterality prompt when side stated`);
+
+    // Hand-added part (no preset) keeps Left default with no laterality prompt.
+    const hand = { ...createPart(t.schema, 0), templateId: id };
+    const handOut = generateCase({ [id]: t }, { schemaId: id, caseTitle: '', options: { includeHeader: false }, meta: {}, parts: [hand] });
+    assert.equal(hand.values.laterality, 'Left', `${id}: hand-added default Left`);
+    assert.ok(!handOut.issues.some((i) => i.field === 'laterality' && /^Choose Right or Left/.test(i.message)), `${id}: hand-added has no laterality prompt`);
+  }
+});
+
+test('Win 3c: CNS LIS triples keep the organ in specimenName while 2-part lines leave specimenName blank', async () => {
+  const { generateCase, createPart } = await import('../src/engine.js');
+  const bx = await loadTemplate('cns_biopsy');
+  const tu = await loadTemplate('cns_tumour');
+
+  const run = (t, text) => {
+    const row = parseIntake(text).parts[0];
+    const preset = presetValues(t.schema, row, {});
+    const part = { ...createPart(t.schema, 0), templateId: t.schema.id };
+    Object.assign(part.values, preset);
+    const out = generateCase({ [t.schema.id]: t }, { schemaId: t.schema.id, caseTitle: '', options: { includeHeader: false }, meta: {}, parts: [part] });
+    return { preset, specimens: out.specimens, head: out.diagnosis.split('\n')[0].split(' - ')[0] };
+  };
+
+  // cns_biopsy LIS triple: from "siteDetail" keeps "Brain, left temporal tumour" -> generator appends procedure.
+  const bxTriple = run(bx, 'Brain, left temporal tumour, biopsy');
+  assert.equal(bxTriple.preset.specimenName, 'Brain, left temporal tumour');
+  assert.equal(bxTriple.preset.side, 'left');
+  assert.equal(bxTriple.preset.site, 'Temporal lobe');
+  assert.equal(bxTriple.specimens, 'Brain, left temporal tumour, stereotactic biopsy');
+  assert.equal(bxTriple.head, 'BRAIN, left temporal lobe, stereotactic biopsy');
+
+  // cns_biopsy 2-part lines (no triple detail): specimenName stays blank so generated line prints as before.
+  const bxTwo = run(bx, 'Brain, left temporal tumour');
+  assert.equal(bxTwo.preset.specimenName, undefined);
+  assert.equal(bxTwo.specimens, 'Brain, left temporal lobe, stereotactic biopsy');
+  assert.equal(run(bx, 'Brain, biopsy').preset.specimenName, undefined);
+
+  // cns_tumour LIS triple: from "triple" keeps full tidied triple verbatim.
+  const tuTriple = run(tu, 'Brain, right occipital lesion, excision');
+  assert.equal(tuTriple.preset.specimenName, 'Brain, right occipital lesion, excision');
+  assert.equal(tuTriple.preset.side, 'right');
+  assert.equal(tuTriple.preset.site, 'Occipital lobe');
+  assert.equal(tuTriple.specimens, 'Brain, right occipital lesion, excision');
+  assert.equal(tuTriple.head, 'BRAIN, right occipital lobe, craniotomy and excision');
+
+  // cns_tumour 2-part lines (no triple detail): specimenName stays blank.
+  assert.equal(run(tu, 'Brain, right occipital lesion').preset.specimenName, undefined);
+  assert.equal(run(tu, 'Brain tumour').preset.specimenName, undefined);
+  assert.equal(run(tu, 'Brain, excision').preset.specimenName, undefined);
+});
+

@@ -67,7 +67,7 @@
     "fill": [
       {
         "field": "specimenName",
-        "from": "detail"
+        "from": "siteDetail"
       },
       {
         "field": "site",

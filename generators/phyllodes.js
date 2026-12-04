@@ -212,6 +212,7 @@ export function validate(part, ctx) {
   const v = part.values;
   const { out, at, err, warn } = checks();
   const info = (m, field) => at('info', m, field);
+  if (!v.laterality || v.laterality === 'Not specified') warn('Choose Right or Left: the specimen laterality is not specified.', 'laterality');
   const size = num(v.sizeMm);
   const g = gradeOf(v);
   if (!noTumour(v)) {

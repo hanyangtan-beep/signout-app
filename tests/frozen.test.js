@@ -321,7 +321,7 @@ test('pancreatic / bile duct margin: result line, final diagnosis and the site t
   const line = (extra) => frozenResult({ label: 'A', values: v(extra) });
   assert.equal(PD, 'Pancreatic / bile duct margin');
   assert.deepEqual(Object.keys(PD_SITES), [
-    'Pancreatic neck (transection)', 'Bile duct', 'Common bile duct', 'Common hepatic duct',
+    'Pancreatic neck (transection)', 'Pancreatic transection (distal pancreatectomy)', 'Bile duct', 'Common bile duct', 'Common hepatic duct',
     'Proximal bile duct', 'Distal bile duct', 'Uncinate (superior mesenteric artery)',
     'Pancreatic duct', 'Proximal (gastric or duodenal)', 'Distal (duodenal or jejunal)'
   ]);

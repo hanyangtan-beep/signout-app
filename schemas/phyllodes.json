@@ -52,7 +52,8 @@
       "recurrent phyllodes",
       "cystosarcoma"
     ],
-    "bias": -1
+    "bias": -1,
+    "sideFromText": true
   },
   "macroExtract": {
     "weight": {

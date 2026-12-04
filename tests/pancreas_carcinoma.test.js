@@ -224,6 +224,152 @@ test('prefillFromFrozen: the frozen margin is carried into the paraffin synoptic
   assert.equal(prefillFromFrozen({ scenario: 'Lymph node' }).procedure, undefined, 'other scenarios are ignored');
 });
 
+test('prefillFromFrozen: distal pancreatectomy transection margin carries into proxPancMargin', () => {
+  const neg = prefillFromFrozen({
+    scenario: 'Pancreatic / bile duct margin',
+    pdSite: 'Pancreatic transection (distal pancreatectomy)',
+    pdOrigin: 'Pancreatic',
+    pdResult: 'Negative',
+    pdDistanceMm: '12',
+  });
+  assert.equal(neg.procedure, 'Distal pancreatectomy');
+  assert.equal(neg.proxPancMargin, UNINV);
+  assert.equal(neg.proxPancMarginMm, '12');
+  assert.equal(neg.neckMargin, undefined, 'Whipple neck margin is left untouched');
+  assert.equal(neg.origin, undefined, 'periampullary origin is omitted for distal pancreatectomy');
+
+  const inv = prefillFromFrozen({
+    scenario: 'Pancreatic / bile duct margin',
+    pdSite: 'Pancreatic transection (distal pancreatectomy)',
+    pdResult: 'Carcinoma present at margin',
+  });
+  assert.equal(inv.procedure, 'Distal pancreatectomy');
+  assert.equal(inv.proxPancMargin, 'Involved by invasive carcinoma');
+  assert.equal(inv.proxPancMarginMm, undefined);
+  assert.equal(inv.neckMargin, undefined);
+
+  const close = prefillFromFrozen({
+    scenario: 'Pancreatic / bile duct margin',
+    pdSite: 'Pancreatic transection (distal pancreatectomy)',
+    pdResult: 'Carcinoma close to margin',
+    pdDistanceMm: '0.8',
+  });
+  assert.equal(close.procedure, 'Distal pancreatectomy');
+  assert.equal(close.proxPancMargin, UNINV);
+  assert.equal(close.proxPancMarginMm, '0.8');
+  assert.equal(close.neckMargin, undefined);
+
+  const hgd = prefillFromFrozen({
+    scenario: 'Pancreatic / bile duct margin',
+    pdSite: 'Pancreatic transection (distal pancreatectomy)',
+    pdResult: 'High-grade dysplasia only',
+  });
+  assert.equal(hgd.procedure, 'Distal pancreatectomy');
+  assert.equal(hgd.proxPancMargin, UNINV);
+  assert.equal(hgd.hgDysplasia, 'Other (specify)');
+  assert.equal(hgd.hgDysplasiaDetail, 'present at the proximal pancreatic margin');
+  assert.equal(hgd.neckMargin, undefined);
+
+  // Distal pancreatectomy inferred from specimenName even when pdSite stayed on Pancreatic neck (transection).
+  const inferred = prefillFromFrozen({
+    scenario: 'Pancreatic / bile duct margin',
+    specimenName: 'Distal pancreatectomy, pancreatic transection margin',
+    pdSite: 'Pancreatic neck (transection)',
+    pdResult: 'Negative',
+    pdDistanceMm: '6',
+  });
+  assert.equal(inferred.procedure, 'Distal pancreatectomy');
+  assert.equal(inferred.proxPancMargin, UNINV);
+  assert.equal(inferred.proxPancMarginMm, '6');
+  assert.equal(inferred.neckMargin, undefined);
+
+  const inferredHgd = prefillFromFrozen({
+    scenario: 'Pancreatic / bile duct margin',
+    specimenName: 'Distal pancreatectomy, pancreatic neck margin',
+    pdSite: 'Pancreatic neck (transection)',
+    pdResult: 'High-grade dysplasia only',
+  });
+  assert.equal(inferredHgd.procedure, 'Distal pancreatectomy');
+  assert.equal(inferredHgd.proxPancMargin, UNINV);
+  assert.equal(inferredHgd.hgDysplasia, 'Other (specify)');
+  assert.equal(inferredHgd.hgDysplasiaDetail, 'present at the proximal pancreatic margin');
+  assert.equal(inferredHgd.neckMargin, undefined);
+
+  // Two-part distal pancreatectomy pair: frozen transection margin + distal synoptic.
+  const fs_ = registry.frozen_section;
+  const frozenValues = {
+    ...defaults(fs_.schema),
+    specimenName: 'Pancreatic transection margin',
+    scenario: 'Pancreatic / bile duct margin',
+    pdSite: 'Pancreatic transection (distal pancreatectomy)',
+    pdOrigin: 'Ampullary',
+    pdResult: 'Negative',
+    pdDistanceMm: '11',
+  };
+  assert.equal(fs_.generator.pairTemplate(frozenValues), 'pancreas_carcinoma', 'never routes distal transection to ampulla_carcinoma');
+  const patch = prefillFromFrozen(frozenValues);
+  const synValues = { ...defaults(schema), ...DISTAL, ...patch, specimenName: '' };
+  const cs = {
+    caseTitle: '',
+    options: { includeHeader: false, macro: true, printPTNM: true },
+    parts: relabel([
+      { templateId: 'frozen_section', values: frozenValues },
+      { templateId: 'pancreas_carcinoma', values: synValues },
+    ]),
+  };
+  const out = generateCase({ frozen_section: fs_, pancreas_carcinoma: registry.pancreas_carcinoma }, cs);
+  assert.match(out.report, /No carcinoma or dysplasia at the pancreatic transection margin\./);
+  assert.match(out.report, /- Procedure: Distal pancreatectomy with splenectomy/);
+  assert.match(out.report, /- Proximal pancreatic parenchymal margin: Uninvolved by invasive carcinoma,\s+11 mm/);
+  assert.doesNotMatch(out.report, /- Pancreatic neck \(transection\) margin:/);
+});
+
+test('prefillFromFrozen: biliary duct options map to bileDuctMargin and Whipple neck stays unchanged', () => {
+  for (const pdSite of ['Common bile duct', 'Common hepatic duct', 'Proximal bile duct', 'Distal bile duct']) {
+    const inv = prefillFromFrozen({
+      scenario: 'Pancreatic / bile duct margin',
+      pdSite,
+      pdOrigin: 'Pancreatic',
+      pdResult: 'Carcinoma present at margin',
+    });
+    assert.equal(inv.procedure, 'Pancreaticoduodenectomy (Whipple resection)', pdSite);
+    assert.equal(inv.bileDuctMargin, 'Involved by invasive carcinoma', pdSite);
+
+    const clear = prefillFromFrozen({
+      scenario: 'Pancreatic / bile duct margin',
+      pdSite,
+      pdOrigin: 'Pancreatic',
+      pdResult: 'Negative',
+      pdDistanceMm: '15',
+    });
+    assert.equal(clear.bileDuctMargin, UNINV, pdSite);
+    assert.equal(clear.bileDuctMarginMm, '15', pdSite);
+
+    const hgd = prefillFromFrozen({
+      scenario: 'Pancreatic / bile duct margin',
+      pdSite,
+      pdResult: 'High-grade dysplasia only',
+    });
+    assert.equal(hgd.hgDysplasia, 'Present at the bile duct margin', pdSite);
+  }
+
+  // Existing Whipple pancreatic neck behaviour stays 100% unchanged.
+  const whippleNeck = prefillFromFrozen({
+    scenario: 'Pancreatic / bile duct margin',
+    specimenName: 'Pancreatic neck margin',
+    pdSite: 'Pancreatic neck (transection)',
+    pdOrigin: 'Pancreatic',
+    pdResult: 'High-grade dysplasia only',
+    pdDistanceMm: '5',
+  });
+  assert.equal(whippleNeck.procedure, 'Pancreaticoduodenectomy (Whipple resection)');
+  assert.match(whippleNeck.origin, /^Pancreatic \(ductal adenocarcinoma/);
+  assert.equal(whippleNeck.neckMargin, UNINV);
+  assert.equal(whippleNeck.neckMarginMm, '5');
+  assert.equal(whippleNeck.hgDysplasia, 'Present at the pancreatic neck margin');
+  assert.equal(whippleNeck.proxPancMargin, undefined);
+});
+
 test('frozen neck margin and the paraffin synoptic as separate letters', () => {
   const fs_ = registry.frozen_section;
   const frozenValues = {

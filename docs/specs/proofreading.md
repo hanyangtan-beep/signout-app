@@ -20,7 +20,7 @@ From the app's own rules (`src/style.js`, `docs/specs/diagnosis-connectors.md`, 
 - British spelling; "fetal" as written.
 - Plain text for the LIS: no Markdown, bold or tables; "x" between dimensions, straight quotes, "-" for dashes.
 - The layout kept exactly: headings, line breaks, "- Label: value" lines, part letters and capitals.
-- Diagnosis: the organ in capitals, then side, site and procedure in lower case; terms in capitals; "with" (and an article after it) lower case between capitalised terms; "In keeping with / Consistent with / Compatible with" in sentence case opening a clause and lower case after a comma; WITHOUT and AND as written; a named benign diagnosis without a trailing negative.
+- Diagnosis: the organ in capitals, then side, site and procedure in lower case; terms in capitals; "with" (and an article after it) lower case between capitalised terms; "without" and the negated terms following it in lower case up to a clause boundary ("ENDOMETRIAL HYPERPLASIA without atypia", keeping uppercase clinical acronyms such as DCIS or LVI); "In keeping with / Consistent with / Compatible with" in sentence case opening a clause and lower case after a comma; AND as written; a named benign diagnosis without a trailing negative.
 - Microscopy opens "Sections show"; negatives read "There is no evidence of ..."; immunohistochemistry stays in the microscopy paragraph.
 - Concise: a repeated word or phrase goes; a correct sentence is left as it is.
 

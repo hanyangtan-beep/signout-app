@@ -208,7 +208,7 @@ export const HOUSE_STYLE = [
   'British spelling: tumour, oedema, haemorrhage, oesophagus, caecum, colour, grey, fibre, centre, leucocyte, oestrogen, ischaemia, paediatric, gynaecological; -ise and -isation (characterised, organised, localised). Leave "fetal" as written.',
   'Plain text for the LIS: no Markdown, bold or tables; "x" between dimensions, straight quotes, "-" for dashes, "micro" for the micro sign.',
   'Keep the layout exactly: headings, line breaks, "- Label: value" lines, part letters such as "(A)" and capital letters.',
-  'Diagnosis: the organ in capitals, then the side, site and procedure in lower case ("BREAST, right, wide local excision"); diagnostic terms in capitals; "with" and an article after it in lower case between capitalised terms ("TUBULAR ADENOMA with LOW GRADE DYSPLASIA"); "In keeping with", "Consistent with" and "Compatible with" in sentence case when they open a clause and in lower case after a comma; WITHOUT and AND as written. A named benign diagnosis stands alone, without a trailing "no evidence of malignancy".',
+  'Diagnosis: the organ in capitals, then the side, site and procedure in lower case ("BREAST, right, wide local excision"); diagnostic terms in capitals; "with" and an article after it in lower case between capitalised terms ("TUBULAR ADENOMA with LOW GRADE DYSPLASIA"); "without" and the negated terms following it in lower case up to a clause boundary ("ENDOMETRIAL HYPERPLASIA without atypia", keeping uppercase clinical acronyms such as DCIS or LVI); "In keeping with", "Consistent with" and "Compatible with" in sentence case when they open a clause and in lower case after a comma; AND as written. A named benign diagnosis stands alone, without a trailing "no evidence of malignancy".',
   'Surgical narrative microscopy opens with "Sections show"; a negative reads "There is no evidence of ..." ("no evidence of malignancy", not "no malignancy is seen" or "negative for malignancy"); immunohistochemistry stays in the microscopy paragraph. Leave structured synoptics, placenta checklists, intraoperative frozen sections and cytology reports in their own format.',
   'Concise: take out a repeated word or phrase; leave a correct sentence as it is.'
 ];
@@ -640,7 +640,7 @@ export function ruleChecks(sections) {
         const span = uniqueSpan(dx.text, from, to);
         if (!span) continue;
         const [a, b] = span;
-        push({ kind: 'house style', section: 'diagnosis', find: dx.text.slice(a, b), replace: fixed.slice(a, b), why: 'House connectors: lower-case "with" and qualifiers' });
+        push({ kind: 'house style', section: 'diagnosis', find: dx.text.slice(a, b), replace: fixed.slice(a, b), why: 'House connectors: lower-case "with", "without" clauses and qualifiers' });
       }
     }
   }

@@ -214,6 +214,7 @@ export function validate(part, ctx) {
   const v = part.values;
   const { out, at, err, warn } = checks();
   const info = (m, field) => at('info', m, field);
+  if (!v.laterality || v.laterality === 'Not specified') warn('Choose Right or Left: the specimen laterality is not specified.', 'laterality');
   const size = num(v.sizeMm);
   if (v.sizeMode !== 'Cannot be determined' && size === null) warn('Extent of DCIS not recorded: the size prints as "Cannot be determined".', 'sizeMm');
   if (/^(Other|Cannot)/.test(v.dcisGrade || '') && !stripDot(v.dcisGradeDetail)) warn('Nuclear grade "Other / Cannot be determined" needs the explanation.', 'dcisGradeDetail');

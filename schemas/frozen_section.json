@@ -105,6 +105,58 @@
         "field": "slnSide",
         "from": "side",
         "scenario": "Sentinel lymph node"
+      },
+      {
+        "field": "pdSite",
+        "from": "map",
+        "scenario": "Pancreatic / bile duct margin",
+        "history": true,
+        "map": [
+          [
+            "^[^\\n]*(?:\\bcommon\\s+hepatic\\s+duct\\b|\\bchd\\b)",
+            "Common hepatic duct"
+          ],
+          [
+            "^[^\\n]*(?:\\bproximal\\s+(?:common\\s+)?bile\\s+duct\\b|\\bbile\\s+duct\\b[^\\n]*\\bproximal\\b)",
+            "Proximal bile duct"
+          ],
+          [
+            "^[^\\n]*(?:\\bdistal\\s+(?:common\\s+)?bile\\s+duct\\b|\\bbile\\s+duct\\b[^\\n]*\\bdistal\\b)",
+            "Distal bile duct"
+          ],
+          [
+            "^[^\\n]*(?:\\bcommon\\s+bile\\s+duct\\b|\\bcbd\\b)",
+            "Common bile duct"
+          ],
+          [
+            "^[^\\n]*\\b(?:bile|hepatic|cystic)\\s+duct\\b",
+            "Bile duct"
+          ],
+          [
+            "^[^\\n]*(?:\\buncinate\\b|\\bsuperior\\s+mesenteric\\s+artery\\b|\\bsma\\b)",
+            "Uncinate (superior mesenteric artery)"
+          ],
+          [
+            "^[^\\n]*\\bpancreatic\\s+duct\\b",
+            "Pancreatic duct"
+          ],
+          [
+            "^[^\\n]*(?:\\bproximal\\s+(?:gastric|duodenal)\\b|\\b(?:gastric|stomach)\\s+(?:resection\\s+)?margin\\b)",
+            "Proximal (gastric or duodenal)"
+          ],
+          [
+            "^[^\\n]*(?:\\bdistal\\s+(?:duodenal|jejunal)\\b|\\bjejunal\\s+(?:resection\\s+)?margin\\b)",
+            "Distal (duodenal or jejunal)"
+          ],
+          [
+            "(?:^[^\\n]*\\bproximal\\s+pancreatic\\b|\\b(?:distal|left|subtotal)\\s+pancreatect\\w*\\b|\\bspleno-?pancreatect\\w*\\b|\\bpancreato-?splenect\\w*\\b|\\bramps\\b)",
+            "Pancreatic transection (distal pancreatectomy)"
+          ],
+          [
+            "^[^\\n]*\\bpancrea\\w*\\b",
+            "Pancreatic neck (transection)"
+          ]
+        ]
       }
     ]
   },
@@ -467,6 +519,7 @@
       "type": "select",
       "options": [
         "Pancreatic neck (transection)",
+        "Pancreatic transection (distal pancreatectomy)",
         "Bile duct",
         "Common bile duct",
         "Common hepatic duct",

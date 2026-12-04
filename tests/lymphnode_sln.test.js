@@ -200,7 +200,7 @@ test('intake: the criteria a sentinel line opens with', () => {
   assert.equal(sentinelCriteria('Left sentinel lymph node', 'previous hysterectomy', '(A) Left breast, wide local excision\n(B) Left sentinel lymph node'), 'Breast', 'the operation in the request outranks the history');
 });
 
-test('intake: presetValues carries the criteria on sentinel lines only', () => {
+test('intake: presetValues carries the criteria on sentinel, axillary/breast, and vulval groin lines', () => {
   const rows = (text, history = '') => matchParts(parseIntake(text), history, manifest);
   const pre = (r) => presetValues(schema, r, r);
   const breast = rows('Left breast, wide local excision\nLeft sentinel lymph node');
@@ -210,7 +210,10 @@ test('intake: presetValues carries the criteria on sentinel lines only', () => {
   assert.deepEqual(gyn.slice(1).map((r) => [r.templateId, pre(r).criteria]), [['lymph_node', ''], ['lymph_node', ''], ['lymph_node', '']]);
   const dissection = rows('Left axillary lymph nodes, dissection');
   assert.equal(dissection[0].templateId, 'lymph_node');
-  assert.equal('criteria' in pre(dissection[0]), false);
+  assert.equal(pre(dissection[0]).criteria, 'Breast', 'axillary dissections open on Breast criteria');
+  const neck = rows('Left neck lymph node, excision');
+  assert.equal(neck[0].templateId, 'lymph_node');
+  assert.equal('criteria' in pre(neck[0]), false, 'other non-sentinel lines keep no criteria');
 });
 
 // ---------- vulval carcinoma (Phase 77) ----------
@@ -269,7 +272,8 @@ test('intake: groin lines of a vulval case open with the Vulva criteria; pelvic 
   assert.equal(nodeCriteria('Right inguinofemoral lymph node dissection', 'SCC vulva'), 'Vulva');
   assert.equal(nodeCriteria('Right inguinofemoral lymph node dissection'), undefined, 'no vulval cue: the form keeps its default');
   assert.equal(nodeCriteria('Left inguinal lymph node dissection', 'melanoma left heel'), undefined);
-  assert.equal(nodeCriteria('Left axillary lymph nodes, dissection', 'vulval carcinoma'), undefined, 'not a groin line');
+  assert.equal(nodeCriteria('Left pelvic lymph nodes, dissection', 'vulval carcinoma'), undefined, 'not a groin line');
+  assert.equal(nodeCriteria('Left axillary lymph nodes, dissection'), 'Breast', 'axillary dissections open on Breast criteria');
   assert.equal(nodeCriteria('Left axillary sentinel lymph node'), 'Breast', 'sentinel lines keep their rules');
   const rows = matchParts(parseIntake('(A) Vulva, left, wide local excision\n(B) Left groin sentinel lymph node\n(C) Left pelvic sentinel lymph node\n(D) Right inguinofemoral lymph node dissection'), 'vulval carcinoma', manifest);
   assert.deepEqual(rows.slice(1).map((r) => [r.templateId, presetValues(schema, r, r).criteria]), [['lymph_node', 'Vulva'], ['lymph_node', ''], ['lymph_node', 'Vulva']]);

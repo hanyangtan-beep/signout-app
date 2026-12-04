@@ -58,6 +58,7 @@ export function specimenName(part) {
   const v = part.values;
   if (v.specimenName) return v.specimenName;
   if (v.scenario === 'Margin') { const m = marginName(v); if (m) return m; }
+  if (isPd(v)) return uc1(pdSite(v).noun);
   return `Part ${part.label}`;
 }
 
@@ -474,6 +475,7 @@ const isPd = (v) => v.scenario === PD;
 /** Margin name -> the noun the report prints, and the paraffin field it pre-fills. */
 export const PD_SITES = {
   'Pancreatic neck (transection)': { noun: 'pancreatic neck margin', field: 'neckMargin', mm: 'neckMarginMm' },
+  'Pancreatic transection (distal pancreatectomy)': { noun: 'pancreatic transection margin', field: 'proxPancMargin', mm: 'proxPancMarginMm', procedure: 'Distal pancreatectomy' },
   'Bile duct': { noun: 'bile duct margin', field: 'bileDuctMargin', mm: 'bileDuctMarginMm', biliary: true },
   'Common bile duct': { noun: 'common bile duct margin', field: 'bileDuctMargin', mm: 'bileDuctMarginMm', biliary: true },
   'Common hepatic duct': { noun: 'common hepatic duct margin', field: 'bileDuctMargin', mm: 'bileDuctMarginMm', biliary: true },
@@ -542,12 +544,12 @@ function pdTissue(v) {
 
 /**
  * Structured margin summary consumed by the pancreas and ampulla synoptics (prefillFromFrozen).
- * `{site, field, mmField, result, distanceMm, origin, involved}`.
+ * `{site, field, mmField, result, distanceMm, origin, involved, procedure?}`.
  */
 export function marginSummary(v) {
   if (!isPd(v)) return null;
   const site = pdSite(v);
-  return {
+  const out = {
     site: v.pdSite || 'Pancreatic neck (transection)',
     field: site.field,
     mmField: site.mm,
@@ -556,6 +558,8 @@ export function marginSummary(v) {
     origin: v.pdOrigin || 'Pancreatic',
     involved: pdResult(v) === 'Carcinoma present at margin',
   };
+  if (site.procedure) out.procedure = site.procedure;
+  return out;
 }
 
 // ---------- breast sentinel lymph node scenario (spec: docs/specs/breast-pair.md, Part (a); house wording docs/reference/frozen-section-examples.md §1–2) ----------
@@ -1399,7 +1403,12 @@ export function isSkinFrozen(v) {
  * shaving is sent for both operations. Cutaneous frozen specimens pair with `skin_excision`.
  */
 export function pairTemplate(values) {
-  if (values?.scenario === PD) return PD_ORIGIN_TEMPLATE[values.pdOrigin] || 'pancreas_carcinoma';
+  if (values?.scenario === PD) {
+    if (values.pdSite === 'Pancreatic transection (distal pancreatectomy)' || /distal\s+pancreatect/i.test(values.specimenName || '')) {
+      return 'pancreas_carcinoma';
+    }
+    return PD_ORIGIN_TEMPLATE[values.pdOrigin] || 'pancreas_carcinoma';
+  }
   // The sentinel scenario is no longer breast-only: only a breast sentinel node has a breast
   // synoptic to link to. A vulval or oral sentinel node pairs with nothing yet.
   if (isSln(values || {}) && !slnIsBreast(values || {})) return '';
@@ -1456,7 +1465,7 @@ export function validate(part, ctx) {
     const d = num(v.pdDistanceMm);
     if (pdResult(v) === 'Carcinoma close to margin' && d !== null && d <= 1) warn(`${uc1(pdSite(v).noun)} clearance of ${fmt(d)} mm: at 1 mm or less the paraffin report gives this as a positive margin (R1).`, 'pdDistanceMm');
     if (pdResult(v) === 'Carcinoma close to margin' && d === null) info('Record the clearance in mm: the distance is printed in the intraoperative line and carried into the paraffin synoptic.', 'pdDistanceMm');
-    if (pdResult(v) === 'No epithelium identified' && /neck|duct/i.test(v.pdSite || 'Pancreatic neck (transection)')) info('No ductal epithelium in the shaving: say so in the intraoperative line rather than reporting the margin as negative.', 'pdResult');
+    if (pdResult(v) === 'No epithelium identified' && /neck|transection|duct/i.test(v.pdSite || 'Pancreatic neck (transection)')) info('No ductal epithelium in the shaving: say so in the intraoperative line rather than reporting the margin as negative.', 'pdResult');
     if (pdResult(v) === 'High-grade dysplasia only') info('High-grade dysplasia at the margin is recorded separately in the paraffin synoptic; it does not make the margin positive for invasive carcinoma.', 'pdResult');
     if (v.pdEpithelium === 'Denuded' && pdResult(v) === 'Negative') warn('Ductal epithelium is marked denuded but the result is Negative: report as "Denuded epithelium (cannot assess)" rather than negative.', 'pdResult');
     if (v.pdEpithelium === 'Denuded' && /dysplasia only$/i.test(pdResult(v))) warn('Ductal epithelium is marked denuded: confirm dysplasia is present on intact epithelium or report as denuded.', 'pdResult');

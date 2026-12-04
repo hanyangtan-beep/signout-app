@@ -103,7 +103,7 @@ test('each finding prints its own diagnosis line under the specimen head', () =>
     [{ villi: 'Absent', decidua: 'Absent' }, 'HYPERSECRETORY ENDOMETRIUM only'],
     [{ villi: 'Absent', decidua: 'Absent', hypersecretory: 'Absent' }, 'NO PRODUCTS OF GESTATION IDENTIFIED'],
     [{ villi: 'Absent', foetalParts: 'Present' }, 'PRODUCTS OF GESTATION confirmed'],
-    [{ villi: IMPLANT }, 'IMPLANTATION-SITE TROPHOBLAST WITHOUT CHORIONIC VILLI'],
+    [{ villi: IMPLANT }, 'IMPLANTATION-SITE TROPHOBLAST without chorionic villi'],
     [{}, 'chorionic villi not recorded']
   ];
   for (const [values, want] of lines) assert.equal(run({ specimenType: MASS, ...values }).diagnosis, `TISSUE MASS - ${want}`, JSON.stringify(values));
@@ -149,7 +149,7 @@ test('endometrial curettings with villi now read PRODUCTS OF GESTATION confirmed
   assert.equal(r.diagnosis, 'ENDOMETRIUM, curettings - PRODUCTS OF GESTATION confirmed; no evidence of gestational trophoblastic disease');
   assert.doesNotMatch(r.report, /CONCEPTION/);
   assert.equal(run({ specimenType: 'Endometrial curettings', phase: GESTATIONAL, poc: 'Implantation-site trophoblast without villi' }).diagnosis,
-    'ENDOMETRIUM, curettings - IMPLANTATION-SITE TROPHOBLAST WITHOUT CHORIONIC VILLI; no evidence of gestational trophoblastic disease');
+    'ENDOMETRIUM, curettings - IMPLANTATION-SITE TROPHOBLAST without chorionic villi; no evidence of gestational trophoblastic disease');
 });
 
 test('a multi-part case letters the checklist', () => {

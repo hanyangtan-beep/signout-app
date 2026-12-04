@@ -63,7 +63,7 @@ test('Marsh 1 and blunting without IELs are flagged with a comment', () => {
   const m1 = run(one({ iel: 'Increased' }));
   assert.match(m1.microscopy, /Correlation with coeliac serology is recommended\./);
   const blunt = run(one({ villi: 'Mild blunting' }));
-  assert.equal(blunt.diagnosis, 'DUODENUM, D2, biopsy - VILLOUS BLUNTING WITHOUT INTRAEPITHELIAL LYMPHOCYTOSIS; see comment');
+  assert.equal(blunt.diagnosis, 'DUODENUM, D2, biopsy - VILLOUS BLUNTING without intraepithelial lymphocytosis; see comment');
   assert.match(blunt.microscopy, /not typical of coeliac disease/);
 });
 
