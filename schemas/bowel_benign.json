@@ -135,31 +135,88 @@
         "field": "bowelSegment",
         "from": "map",
         "map": [
-          ["ileoca?ec", "Ileocaecal / right colon"],
-          ["small\\s+bowel|small\\s+intestin|jejun|ile(?:um|al)|meckel", "Small bowel"],
-          ["sigmoid", "Sigmoid colon"],
-          ["rectosigmoid|rectum|rectal", "Rectosigmoid / rectum"],
-          ["descending|left\\s+hemicolectomy|left\\s+colon", "Left colon"],
-          ["transverse", "Transverse colon"],
-          ["caec|cec|ascending|right\\s+hemicolectomy|right\\s+colon", "Right colon"],
-          ["total\\s+colectomy|subtotal\\s+colectomy|proctocolectomy", "Total / subtotal colon"]
+          [
+            "ileoca?ec",
+            "Ileocaecal / right colon"
+          ],
+          [
+            "small\\s+bowel|small\\s+intestin|jejun|ile(?:um|al)|meckel",
+            "Small bowel"
+          ],
+          [
+            "sigmoid",
+            "Sigmoid colon"
+          ],
+          [
+            "rectosigmoid|rectum|rectal",
+            "Rectosigmoid / rectum"
+          ],
+          [
+            "descending|left\\s+hemicolectomy|left\\s+colon",
+            "Left colon"
+          ],
+          [
+            "transverse",
+            "Transverse colon"
+          ],
+          [
+            "caec|cec|ascending|right\\s+hemicolectomy|right\\s+colon",
+            "Right colon"
+          ],
+          [
+            "total\\s+colectomy|subtotal\\s+colectomy|proctocolectomy",
+            "Total / subtotal colon"
+          ]
         ]
       },
       {
         "field": "procedure",
         "from": "map",
         "map": [
-          ["donut|doughnut|anastomotic\\s+ring|stapler\\s+ring", "Resection margin / anastomotic ring"],
-          ["meckel", "Meckel diverticulectomy"],
-          ["total\\s+proctocolectomy", "Total proctocolectomy"],
-          ["subtotal\\s+colectomy", "Subtotal colectomy"],
-          ["total\\s+colectomy", "Total colectomy"],
-          ["hartmann", "Hartmann's procedure"],
-          ["right\\s+hemicolectomy", "Right hemicolectomy"],
-          ["left\\s+hemicolectomy", "Left hemicolectomy"],
-          ["sigmoid\\s+colectomy", "Sigmoid colectomy"],
-          ["anterior\\s+resection", "Anterior resection"],
-          ["small\\s+bowel|enterectomy|ileal|jejunal", "Small bowel resection"]
+          [
+            "donut|doughnut|anastomotic\\s+ring|stapler\\s+ring",
+            "Resection margin / anastomotic ring"
+          ],
+          [
+            "meckel",
+            "Meckel diverticulectomy"
+          ],
+          [
+            "total\\s+proctocolectomy",
+            "Total proctocolectomy"
+          ],
+          [
+            "subtotal\\s+colectomy",
+            "Subtotal colectomy"
+          ],
+          [
+            "total\\s+colectomy",
+            "Total colectomy"
+          ],
+          [
+            "hartmann",
+            "Hartmann's procedure"
+          ],
+          [
+            "right\\s+hemicolectomy",
+            "Right hemicolectomy"
+          ],
+          [
+            "left\\s+hemicolectomy",
+            "Left hemicolectomy"
+          ],
+          [
+            "sigmoid\\s+colectomy",
+            "Sigmoid colectomy"
+          ],
+          [
+            "anterior\\s+resection",
+            "Anterior resection"
+          ],
+          [
+            "small\\s+bowel|enterectomy|ileal|jejunal",
+            "Small bowel resection"
+          ]
         ]
       },
       {
@@ -167,19 +224,58 @@
         "from": "map",
         "history": true,
         "map": [
-          ["donut|doughnut|anastomotic\\s+ring|stapler\\s+ring", "Resection margin only (viable / clear)"],
-          ["diverticul", "Diverticular disease"],
-          ["ulcerative\\s+colitis|crohn|\\bibd\\b|inflammatory\\s+bowel|megacolon", "Inflammatory bowel disease (IBD)"],
-          ["ischa?emi|infarct|gangren|volvulus|strangulat|intussuscept", "Ischaemia / infarction"],
-          ["amyloid", "Amyloidosis"],
-          ["meckel", "Meckel diverticulum"],
-          ["radiation", "Radiation enterocolitis"],
-          ["\\bcmv\\b|cytomegalovirus|pseudomembran|c\\.?\\s*diff|infect", "Infectious / pseudomembranous / CMV"],
-          ["endometriosis", "Endometriosis"],
-          ["angiodysplasia", "Angiodysplasia / vascular malformation"],
-          ["pneumatosis", "Pneumatosis intestinalis"],
-          ["perforat", "Perforation (non-diverticular / stercoral / iatrogenic)"],
-          ["stricture|adhesion", "Benign stricture / adhesions"]
+          [
+            "donut|doughnut|anastomotic\\s+ring|stapler\\s+ring",
+            "Resection margin only (viable / clear)"
+          ],
+          [
+            "diverticul",
+            "Diverticular disease"
+          ],
+          [
+            "ulcerative\\s+colitis|crohn|\\bibd\\b|inflammatory\\s+bowel|megacolon",
+            "Inflammatory bowel disease (IBD)"
+          ],
+          [
+            "ischa?emi|infarct|gangren|volvulus|strangulat|intussuscept",
+            "Ischaemia / infarction"
+          ],
+          [
+            "amyloid",
+            "Amyloidosis"
+          ],
+          [
+            "meckel",
+            "Meckel diverticulum"
+          ],
+          [
+            "radiation",
+            "Radiation enterocolitis"
+          ],
+          [
+            "\\bcmv\\b|cytomegalovirus|pseudomembran|c\\.?\\s*diff|infect",
+            "Infectious / pseudomembranous / CMV"
+          ],
+          [
+            "endometriosis",
+            "Endometriosis"
+          ],
+          [
+            "angiodysplasia",
+            "Angiodysplasia / vascular malformation"
+          ],
+          [
+            "pneumatosis",
+            "Pneumatosis intestinalis"
+          ],
+          [
+            "perforat",
+            "Perforation (non-diverticular / stercoral / iatrogenic)"
+          ],
+          [
+            "stricture|adhesion",
+            "Benign stricture / adhesions"
+          ]
         ]
       }
     ]
@@ -391,6 +487,29 @@
               "Acute diverticulitis: active neutrophilic inflammation, ulceration, suppurative peridiverticulitis, pericolic abscess or fibrinous serositis",
               "Segmental colitis associated with diverticulosis (SCAD): chronic active colitis confined to the interdiverticular mucosa (sparing rectum and proximal colon)"
             ],
+            "images": [
+              {
+                "src": "assets/reference/bowel_benign/diverticulosis_he.jpg",
+                "caption": "Colonic diverticulosis (H&E, low power): flask-shaped pseudodiverticulum of mucosa and submucosa herniating through hypertrophied muscularis propria into pericolic fat.",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diverticulosis,_Ascending_Colon_(3776241546).jpg"
+              },
+              {
+                "src": "assets/reference/bowel_benign/diverticulitis_he.jpg",
+                "caption": "Acute diverticulitis (H&E, low power): ulcerated diverticular wall with dense neutrophilic exudate, granulation tissue and suppurative peridiverticulitis.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diverticulitis,_low_mag.1.jpg"
+              },
+              {
+                "src": "assets/reference/bowel_benign/diverticulitis_gross.jpg",
+                "caption": "Diverticulitis with pericolic abscesses (gross): thickened colonic wall with multiple diverticular outpouchings and suppurative pericolic abscess cavities.",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gross_pathology_of_diverticulitis_with_diverticular_abscesses.jpg"
+              }
+            ],
             "links": [
               {
                 "label": "PathologyOutlines — Colonic diverticulosis & diverticulitis",
@@ -409,6 +528,43 @@
               "Crohn disease: segmental skip lesions (any GI site, commonly terminal ileum/ileocaecal); transmural lymphoid aggregates (rosary-bead pattern), knife-like fissuring ulcers, sinus tracts/fistulae, creeping fat and non-necrotising epithelioid granulomas",
               "Always screen multiple blocks for IBD-associated dysplasia (conventional, hypermucinous, serrated, crypt cell) and invasive adenocarcinoma"
             ],
+            "images": [
+              {
+                "src": "assets/reference/bowel_benign/crohn_transmural_rosary.jpg",
+                "caption": "Crohn colitis — transmural lymphoid aggregates (H&E, low power): classic \"Crohn rosary\" of deep lymphoid aggregates aligned along the outer muscularis propria and subserosa.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Crohn%27s_colitis_-_Crohn%E2%80%99s_rosary,_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/bowel_benign/crohn_fissuring_ulcer.jpg",
+                "caption": "Crohn colitis — deep fissuring ulcer (H&E, intermediate power): narrow knife-like clefting ulcer burrowing deep into the submucosa with chronic transmural inflammation.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Crohn%27s_colitis,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/crohn_granuloma_nephron.jpg",
+                "caption": "Crohn disease — non-necrotising epithelioid granuloma (H&E, high power): discrete collection of epithelioid histiocytes and multinucleated giant cell remote from ruptured crypts.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Crohn%27s_disease_-_colon_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/uc_chronic_active_low.jpg",
+                "caption": "Chronic active ulcerative colitis (H&E, low power): diffuse superficial mucosal chronicity with marked crypt branching, crypt shortening and basal plasmacytosis.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_active_ulcerative_colitis,_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/uc_active_branching_abscess.jpg",
+                "caption": "Active ulcerative colitis (H&E, high power): branching distorted crypts filled with neutrophilic crypt abscesses and lamina propria plasmacytosis.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_active_ulcerative_colitis,_high_mag.1.jpg"
+              }
+            ],
             "links": [
               {
                 "label": "JPTM (2021) — Dysplastic Subtypes in Inflammatory Bowel Disease (Choi)",
@@ -422,6 +578,22 @@
               "Acute ischaemic enterocolitis: superficial mucosal coagulative necrosis with withered/atrophic ('ghost') crypts, lamina propria hyalinisation and haemorrhage, capillary fibrin thrombi and overlying pseudomembranes",
               "Transmural infarction / gangrene: full-thickness coagulative necrosis involving muscularis propria and serosa with acute serositis; inspect mesenteric vessels for thrombus, embolus, atherosclerosis or vasculitis",
               "Chronic ischaemia: submucosal fibrosis, haemosiderin-laden macrophages, mucosal atrophy and stricturing; assess both resection margins for viability"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/bowel_benign/ischaemic_infarction_he.jpg",
+                "caption": "Haemorrhagic bowel infarction (H&E): mucosal coagulative necrosis with intense lamina propria and submucosal haemorrhage typical of acute strangulation/infarction.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hemorrhagic_infarction_of_small_bowel_segment_after_hernial_incarceration,_HE_1.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/ischaemic_colitis.jpg",
+                "caption": "Acute ischaemic colitis (H&E, intermediate power): atrophic withered crypts embedded in hyalinised eosinophilic lamina propria with superficial epithelial sloughing.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ischemic_colitis_-_intermed_mag.jpg"
+              }
             ],
             "links": [
               {
@@ -460,11 +632,98 @@
             ]
           },
           {
-            "heading": "Radiation, CMV & other mimics",
+            "heading": "CMV, pseudomembranous & radiation enterocolitis",
             "points": [
-              "Radiation enterocolitis: hyalinised lamina propria and submucosa, bizarre atypical radiation fibroblasts, telangiectatic vessels and obliterative endarteritis",
-              "CMV enterocolitis: enlarged endothelial and stromal cells with basophilic intranuclear ('owl's eye') and cytoplasmic inclusions; confirm with CMV immunohistochemistry",
-              "Meckel diverticulum: true diverticulum containing all layers of bowel wall; document heterotopic gastric or pancreatic tissue and any adjacent peptic ulceration"
+              "CMV enterocolitis: enlarged endothelial and stromal cells with basophilic intranuclear ('owl's eye') and eosinophilic cytoplasmic inclusions; confirm with CMV immunohistochemistry, especially in steroid-refractory IBD ulcers",
+              "Pseudomembranous colitis: volcano-like laminated fibrinopurulent and mucinous exudates erupting from dilated necrotic crypts (exclude acute ischaemic mimic)",
+              "Radiation enterocolitis: hyalinised lamina propria and submucosa, bizarre atypical radiation fibroblasts, telangiectatic ectatic capillaries and obliterative endarteritis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_he_nephron.jpg",
+                "caption": "CMV colitis (H&E, high power): cytomegalic endothelial/stromal cells containing large basophilic intranuclear inclusions surrounded by a clear halo.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CMV_colitis_-_high_mag_-_cropped.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_ihc_numerous.jpg",
+                "caption": "CMV enterocolitis (CMV IHC): numerous crisp brown nuclear-positive viral inclusions in ulcer-base endothelial and stromal cells.",
+                "credit": "Onisor et al., Pathogens 2024, Fig 3",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/pseudomembranous_colitis.jpg",
+                "caption": "Pseudomembranous colitis (H&E): classic mushroom/volcano-like fibrinopurulent pseudomembrane erupting over dilated mucin-depleted crypts.",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pseudomembranous_Colitis_(H%26E)_(7414583144).jpg"
+              },
+              {
+                "src": "assets/reference/bowel_benign/radiation_proctitis.jpg",
+                "caption": "Radiation proctitis / enterocolitis (H&E, intermediate power): hyalinised fibrotic lamina propria, dilated ectatic vessels and atypical reactive stromal fibroblasts.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Radiation_proctitis_-_2_--_intermed_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — CMV colitis",
+                "url": "https://www.pathologyoutlines.com/topic/coloncmv.html"
+              }
+            ]
+          },
+          {
+            "heading": "Endometriosis, angiodysplasia, Meckel diverticulum & pneumatosis",
+            "points": [
+              "Bowel endometriosis: endometrial-type glands and CD10+/ER+ cytogenic stroma involving serosa or muscularis propria (may cause mural fibrosis, stricture or mucosal ulceration mimicking carcinoma)",
+              "Meckel diverticulum: true diverticulum containing all bowel wall layers; sample thoroughly for heterotopic oxyntic gastric mucosa (risk of adjacent peptic ulceration) or pancreatic acini",
+              "Angiodysplasia: tortuous dilated thin-walled submucosal and mucosal ectatic venules/capillaries; Pneumatosis intestinalis: submucosal/subserosal gas-filled cysts lined by multinucleated foreign-body giant cells"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/endometriosis_serosa.jpg",
+                "caption": "Intestinal endometriosis (H&E, low power): endometriotic glands and endometrial-type stroma infiltrating the bowel wall with smooth muscle hypertrophy.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Intestine_with_endometriosis_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/endometriosis_glands.jpg",
+                "caption": "Endometriosis (H&E, high power): benign endometrial-type columnar glands cuffed by densely cellular cytogenic stroma and haemosiderin-laden macrophages.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/bowel_benign/meckel_gastric_heterotopia.jpg",
+                "caption": "Meckel diverticulum with heterotopic gastric mucosa (H&E): oxyntic-type gastric glands containing eosinophilic parietal cells and basophilic chief cells beneath foveolar epithelium.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Meckel%27s_diverticulum_with_ectopic_gastric_mucosa_and_perforation,_HE_4.jpg"
+              },
+              {
+                "src": "assets/reference/bowel_benign/angiodysplasia_pas.jpg",
+                "caption": "Colonic angiodysplasia (intermediate power): markedly dilated, ectatic thin-walled mucosal and submucosal vascular channels predisposing to lower GI bleeding.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colon_mucosa_with_angiodysplasia,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/bowel_benign/pneumatosis_he.jpg",
+                "caption": "Pneumatosis cystoides intestinalis (H&E, intermediate power): empty submucosal gas-filled pseudocysts lined by histiocytes and multinucleated foreign-body giant cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pneumatosis_cystoides_intestinalis_-_intermed_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Meckel diverticulum",
+                "url": "https://www.pathologyoutlines.com/topic/smallbowelmeckel.html"
+              }
             ]
           }
         ],
@@ -597,15 +856,46 @@
       "group": "Microscopy",
       "reference": {
         "title": "IBD-associated dysplasia grading",
-        "intro": "Riddell / ECCO / BSG grading criteria for dysplasia in IBD.",
+        "intro": "Riddell / ECCO / BSG grading criteria for conventional and non-conventional dysplasia in IBD resections.",
         "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
         "groups": [
           {
-            "heading": "Low-grade vs High-grade dysplasia",
+            "heading": "Low-grade, high-grade & non-conventional IBD dysplasia",
             "points": [
               "Low-grade dysplasia: pencillate hyperchromatic nuclei confined to the basal half of cells, preserved polarity, extending to the surface epithelium without maturation",
               "High-grade dysplasia: marked nuclear pleomorphism, loss of polarity, full-thickness stratification, complex cribriform/back-to-back architecture and atypical mitoses",
-              "Always exclude regenerative atypia adjacent to active ulceration before diagnosing dysplasia; confirm invasive carcinoma using the Colorectal Ca synoptic"
+              "Non-conventional subtypes (e.g. hypermucinous dysplasia with villiform tall mucinous cells and basal atypia) and aberrant p53 IHC (strong diffuse overexpression or complete null loss) help confirm true dysplasia over ulcer-associated regenerative atypia"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/conventional_lgd_high.jpg",
+                "caption": "Conventional low-grade intestinal-type dysplasia (H&E, high power): elongated hyperchromatic stratified nuclei extending to the surface with preserved polarity.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tubular_adenoma_-_colon,_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/conventional_hgd_high.jpg",
+                "caption": "Conventional high-grade dysplasia (H&E, high power): loss of nuclear polarity, rounded pleomorphic nuclei with prominent nucleoli and crowded complex glands.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High-grade_tubular_adenoma,_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/ibd_p53_overexpression.jpg",
+                "caption": "IBD-associated dysplasia — aberrant p53 IHC: diffuse strong nuclear overexpression supporting true dysplasia over reactive epithelial regeneration.",
+                "credit": "Balajthy et al., Int J Mol Sci 2025, Fig 2B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12193410/"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/nonconv_hypermucinous.jpg",
+                "caption": "Non-conventional hypermucinous IBD dysplasia (H&E): villiform tall mucin-rich epithelium with basally located mildly atypical nuclei (frequently KRAS-mutant and associated with adjacent invasive carcinoma).",
+                "credit": "Almási et al., Pathol Oncol Res 2025, Fig 2A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738611/"
+              }
             ],
             "links": [
               {
@@ -849,8 +1139,14 @@
       "label": "Amyloidosis — recommend subtyping",
       "auto": {
         "all": [
-          { "field": "pattern", "is": "Amyloidosis" },
-          { "field": "amyloidSubtype", "is": "Pending typing (IHC / mass spectrometry)" }
+          {
+            "field": "pattern",
+            "is": "Amyloidosis"
+          },
+          {
+            "field": "amyloidSubtype",
+            "is": "Pending typing (IHC / mass spectrometry)"
+          }
         ]
       },
       "text": "Amyloid subtyping (AA, AL or ATTR) by immunohistochemistry and/or mass spectrometry, together with systemic clinical evaluation, is recommended."
@@ -860,8 +1156,14 @@
       "label": "Incidental carcinoma — use cancer synoptic",
       "auto": {
         "any": [
-          { "field": "neoplasia", "is": "Incidental invasive carcinoma (use Colorectal Ca synoptic)" },
-          { "field": "ibdDysplasia", "is": "Invasive adenocarcinoma (use Colorectal Ca synoptic)" }
+          {
+            "field": "neoplasia",
+            "is": "Incidental invasive carcinoma (use Colorectal Ca synoptic)"
+          },
+          {
+            "field": "ibdDysplasia",
+            "is": "Invasive adenocarcinoma (use Colorectal Ca synoptic)"
+          }
         ]
       },
       "text": "Invasive adenocarcinoma is identified. Please switch to or link the Colon and rectum carcinoma resection synoptic template for full CAP/AJCC staging."
@@ -871,9 +1173,18 @@
       "label": "Ischaemic resection margin — clinical correlation",
       "auto": {
         "any": [
-          { "field": "proximalMargin", "is": "Ischaemic / non-viable" },
-          { "field": "distalMargin", "is": "Ischaemic / non-viable" },
-          { "field": "otherMargin", "is": "Ischaemic / non-viable" }
+          {
+            "field": "proximalMargin",
+            "is": "Ischaemic / non-viable"
+          },
+          {
+            "field": "distalMargin",
+            "is": "Ischaemic / non-viable"
+          },
+          {
+            "field": "otherMargin",
+            "is": "Ischaemic / non-viable"
+          }
         ]
       },
       "text": "Ischaemic change involves a resection margin; close clinical correlation with anastomotic viability is advised."

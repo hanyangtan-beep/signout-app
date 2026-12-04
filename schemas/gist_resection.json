@@ -365,7 +365,88 @@
         "Gastrointestinal stromal tumour, mixed spindle and epithelioid type",
         "Other"
       ],
-      "default": "Gastrointestinal stromal tumour, spindle cell type"
+      "default": "Gastrointestinal stromal tumour, spindle cell type",
+      "reference": {
+        "title": "GIST histological subtypes (WHO 5th)",
+        "intro": "Spindle cell (~70%), epithelioid (~20%) and mixed (~10%) morphologies correlate with anatomical site and underlying molecular drivers (KIT, PDGFRA, SDH).",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Spindle cell GIST (palisading & paranuclear vacuoles)",
+            "points": [
+              "Short interlacing fascicles of uniform plump-to-slender spindle cells with pale eosinophilic fibrillary cytoplasm, syncytial borders and indistinct cell membranes.",
+              "Classic gastric clues: Verocay-like nuclear palisading (mimicking schwannoma) and perinuclear/paranuclear cytoplasmic vacuoles; small-bowel GISTs often show eosinophilic skeinoid fibres.",
+              "Count mitoses over 5 mm² in the most mitotically active area (not 50 HPF without checking field diameter) to determine Miettinen-Lasota risk category."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gist_resection/gist_spindle_low.jpg",
+                "caption": "Gastric spindle cell GIST (H&E, low power): circumscribed cellular mural mass composed of sweeping fascicles of bland spindle cells.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_gastrointestinal_stromal_tumor_(GIST),_low_mag.2.jpg"
+              },
+              {
+                "src": "assets/reference/gist_resection/gist_spindle_high.jpg",
+                "caption": "Spindle cell GIST with stromal myxoid change and hyalinised vessels (H&E, high power): uniform bland spindle cells arranged in short fascicles.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastrointestinal_stromal_tumor_(GIST),_high_mag.1.jpg"
+              },
+              {
+                "src": "assets/reference/gist_resection/gist_spindle_palisading.jpg",
+                "caption": "Spindle cell GIST showing nuclear palisading (H&E, high power): aligned elongated nuclei forming schwannoma-like palisades with fibrillary zones.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastrointestinal_stromal_tumour_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/gist_resection/gist_spindle_vacuoles.jpg",
+                "caption": "Gastric spindle cell GIST with paranuclear vacuoles (H&E, very high power): crisp clear perinuclear vacuoles indenting uniform oval nuclei.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_gastrointestinal_stromal_tumor_(GIST),_very_high_mag.1.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Gastrointestinal stromal tumour (GIST)",
+                "url": "https://www.pathologyoutlines.com/topic/stomachGIST.html"
+              }
+            ]
+          },
+          {
+            "heading": "Epithelioid & SDH-deficient multinodular GIST",
+            "points": [
+              "Epithelioid GIST: sheets and nests of polygonal/round cells with abundant eosinophilic-to-clear cytoplasm and round central nuclei; enriched in gastric PDGFRA-mutant (often weak/negative CD117, DOG1+) and SDH-deficient GISTs.",
+              "SDH-deficient GIST: almost exclusively gastric, often young/paediatric patients; distinctive plexiform/multinodular architecture, frequent lymphovascular invasion and nodal metastases, unpredictable indolent course despite high-risk features — always perform SDHB IHC on gastric epithelioid/mixed or multinodular GISTs."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gist_resection/gist_epithelioid.jpg",
+                "caption": "Epithelioid GIST (H&E, high power): nested sheets of rounded polygonal epithelioid cells with pale eosinophilic cytoplasm and uniform round nuclei.",
+                "credit": "Lv et al., Diagn Pathol 2021, Fig 2B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897371/"
+              },
+              {
+                "src": "assets/reference/gist_resection/gist_sdh_multinodular.jpg",
+                "caption": "SDH-deficient gastric GIST (H&E, low power): characteristic multinodular/plexiform growth pattern dissecting gastric muscularis propria.",
+                "credit": "Lv et al., Diagn Pathol 2021, Fig 2A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897371/"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — SDH-deficient GIST",
+                "url": "https://www.pathologyoutlines.com/topic/stomachsdhdeficientgist.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -541,7 +622,37 @@
         "Cannot be determined",
         "Not performed"
       ],
-      "default": "Positive"
+      "default": "Positive",
+      "reference": {
+        "title": "CD117 (c-KIT) immunohistochemistry in GIST",
+        "intro": "CD117 is positive in ~95% of GISTs (strong diffuse cytoplasmic, membranous or paranuclear Golgi-dot staining).",
+        "columns": 2,
+        "note": "Reference photomicrograph under open Creative Commons licence; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "CD117 (KIT) positivity & negative pitfalls",
+            "points": [
+              "Strong diffuse cytoplasmic and membranous positivity confirms GIST (mast cells provide an internal positive control); paranuclear dot-like staining is also diagnostic.",
+              "~5% of GISTs (especially gastric epithelioid PDGFRA exon 18 D842V-mutant tumours) are CD117-negative or weak — always pair with DOG1 and consider KIT/PDGFRA sequencing."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gist_resection/gist_cd117.jpg",
+                "caption": "GIST — CD117 (c-KIT) IHC (high power): strong diffuse cytoplasmic and membranous brown positivity throughout neoplastic spindle cells.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastrointestinal_stromal_tumor_(GIST)_-_CD117_(KIT),_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — CD117 (c-KIT) stain",
+                "url": "https://www.pathologyoutlines.com/topic/stainsckit.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dog1Ihc",
@@ -554,7 +665,37 @@
         "Cannot be determined",
         "Not performed"
       ],
-      "default": "Positive"
+      "default": "Positive",
+      "reference": {
+        "title": "DOG1 (ANO1) immunohistochemistry in GIST",
+        "intro": "DOG1 is the most sensitive and specific immunohistochemical marker for GIST (>95% overall, including the majority of CD117-negative PDGFRA-mutant cases).",
+        "columns": 2,
+        "note": "Reference photomicrograph under open Creative Commons licence; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "DOG1 membranous & cytoplasmic positivity",
+            "points": [
+              "Diffuse cytoplasmic and membranous positivity across spindle and epithelioid GISTs; negative in schwannoma, leiomyoma and desmoid fibromatosis.",
+              "Particularly valuable in KIT-negative gastric epithelioid GISTs and post-imatinib treated lesions showing reduced CD117 expression."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gist_resection/gist_dog1.jpg",
+                "caption": "GIST — DOG1 IHC (intermediate power): strong diffuse membranous and cytoplasmic immunoreactivity across fascicular GIST cells.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastrointestinal_stromal_tumor_(GIST)_-_DOG1,_intermed._mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — DOG1 stain",
+                "url": "https://www.pathologyoutlines.com/topic/stainsdog1.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cd34Ihc",
@@ -567,7 +708,31 @@
         "Cannot be determined",
         "Not performed"
       ],
-      "default": "Not performed"
+      "default": "Not performed",
+      "reference": {
+        "title": "CD34 immunohistochemistry in GIST",
+        "intro": "CD34 is positive in ~70–80% of gastric/oesophageal/rectal GISTs and ~50% of small-intestinal GISTs; useful adjunct alongside CD117 and DOG1.",
+        "columns": 2,
+        "note": "Reference photomicrograph under open Creative Commons licence; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "CD34 expression & differential diagnosis",
+            "points": [
+              "Strong diffuse cytoplasmic/membranous staining supports GIST (vascular endothelium acts as built-in positive control).",
+              "Non-specific alone: inflammatory fibroid polyp (CD34+, CD117-, DOG1-), solitary fibrous tumour (CD34+, STAT6+) and schwannoma (S100+, SOX10+) enter the differential."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gist_resection/gist_cd34.jpg",
+                "caption": "Gastric GIST — CD34 IHC: strong diffuse cytoplasmic positivity in tumour cells matching background capillary endothelial internal control.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_GIST_(5)_CD34.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sdhbIhc",
@@ -580,7 +745,45 @@
         "Cannot be determined",
         "Not performed"
       ],
-      "default": "Not performed"
+      "default": "Not performed",
+      "reference": {
+        "title": "SDHB immunohistochemistry (SDH-deficient GIST)",
+        "intro": "Loss of granular cytoplasmic SDHB expression identifies SDH-deficient GIST (germline/somatic SDHA/B/C/D mutation or SDHC promoter hypermethylation), which is typically resistant to imatinib.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "SDHB loss (deficient) vs intact internal control",
+            "points": [
+              "Deficient (loss): complete absence of granular mitochondrial cytoplasmic staining in tumour cells with crisp strong granular cytoplasmic positivity in internal control endothelial cells, smooth muscle and lymphocytes.",
+              "Intact (retained): strong granular cytoplasmic staining in tumour cells (rules out SDH deficiency). Do not mistake faint diffuse cytoplasmic blush for retained mitochondrial granularity.",
+              "SDHB loss warrants genetic counselling / germline SDHx testing (Carney-Stratakis syndrome) and surveillance for paraganglioma/pulmonary chondroma (Carney triad)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gist_resection/gist_sdhb_loss.jpg",
+                "caption": "SDH-deficient GIST — SDHB IHC: complete loss of granular cytoplasmic staining in tumour nests contrasting with crisp brown positivity in internal control endothelial and stromal cells.",
+                "credit": "Lv et al., Diagn Pathol 2021, Fig 2E (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897371/"
+              },
+              {
+                "src": "assets/reference/gist_resection/gist_sdh_multinodular.jpg",
+                "caption": "SDH-deficient gastric GIST (H&E, low power): characteristic multinodular/plexiform growth pattern dissecting gastric muscularis propria.",
+                "credit": "Lv et al., Diagn Pathol 2021, Fig 2A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897371/"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — SDHB stain & SDH-deficient GIST",
+                "url": "https://www.pathologyoutlines.com/topic/stomachsdhdeficientgist.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "otherIhc",

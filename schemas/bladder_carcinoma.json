@@ -310,10 +310,17 @@
       "images": [
        {
         "src": "assets/reference/bladder_carcinoma/uc_low_grade_papillary.jpg",
-        "caption": "Low-grade papillary urothelial carcinoma: ordered papillary fronds with mild nuclear variation and preserved polarity.",
+        "caption": "Low-grade papillary urothelial carcinoma: orderly polarity, mild nuclear atypia and minimal mitotic activity along delicate fibrovascular cores (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Low-grade_papillary_urothelial_carcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_high_grade.jpg",
+        "caption": "High-grade urothelial carcinoma: loss of polarity, marked nuclear pleomorphism, coarse chromatin and frequent mitoses including upper-layer figures (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high_grade_urothelial_carcinoma.jpg"
        }
       ]
      },
@@ -484,10 +491,17 @@
       "images": [
        {
         "src": "assets/reference/bladder_carcinoma/uc_low_grade_papillary.jpg",
-        "caption": "Low-grade papillary urothelial carcinoma: cohesive fronds with minimal pleomorphism and preserved polarity.",
+        "caption": "Low-grade papillary urothelial carcinoma: preserved architectural order with uniform nuclei (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Low-grade_papillary_urothelial_carcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_high_grade.jpg",
+        "caption": "High-grade urothelial carcinoma: disordered epithelium with hyperchromatic pleomorphic nuclei and prominent mitotic figures (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high_grade_urothelial_carcinoma.jpg"
        }
       ]
      },
@@ -501,6 +515,29 @@
        {
         "label": "ExpertPath: Non-Urothelial Carcinomas of the Bladder",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_scc.jpg",
+        "caption": "Pure squamous cell carcinoma of the urinary bladder: infiltrative keratinising squamous nests with keratin pearl formation and no urothelial component (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_urinary_bladder,_low_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_adeno.jpg",
+        "caption": "Primary enteric-type adenocarcinoma of the urinary bladder: malignant stratified columnar glands with goblet cells and luminal necrosis (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_the_urinary_bladder_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_small_cell.jpg",
+        "caption": "Small cell neuroendocrine carcinoma of the bladder: sheets of high-N:C hyperchromatic cells with nuclear moulding, salt-and-pepper chromatin and brisk apoptosis (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_carcinoma_of_the_urinary_bladder_--_high_mag.jpg"
        }
       ]
      }
@@ -659,6 +696,22 @@
         "label": "ExpertPath: Staging of Urinary Bladder Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt1_lamina_propria.jpg",
+        "caption": "Lamina propria invasion (pT1): irregular nests and single cells of high-grade urothelial carcinoma infiltrating fibrovascular subepithelial connective tissue (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_urothelial_carcinoma_with_early_invasion,_intermed._mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt2_detrusor.jpg",
+        "caption": "Muscularis propria invasion (pT2): malignant urothelial nests dissecting between thick, compact smooth muscle bundles of the detrusor muscle (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_urothelial_carcinoma_invading_the_detrusor_muscle.jpg"
+       }
       ]
      },
      {
@@ -671,6 +724,15 @@
        {
         "label": "ExpertPath: Staging of Urinary Bladder Carcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt4a_seminal_vesicle.jpg",
+        "caption": "Extravesical adipose tissue invasion (upper left): invasive urothelial carcinoma extending beyond the outer border of muscularis propria into perivesical fat (pT3) (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_with_invasion_into_the_seminal_vesicle,_low_mag.jpg"
        }
       ]
      },
@@ -685,6 +747,15 @@
         "label": "ExpertPath: Staging of Urinary Bladder Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt4a_prostate.jpg",
+        "caption": "Urothelial carcinoma within the prostate: distinguish non-invasive prostatic duct/acinar colonisation from direct transmural bladder-wall invasion into prostatic stroma (pT4a) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_prostate_--_intermed_mag.jpg"
+       }
       ]
      },
      {
@@ -697,6 +768,15 @@
        {
         "label": "ExpertPath: Staging of Urinary Bladder Carcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt4a_seminal_vesicle.jpg",
+        "caption": "Direct invasion of an adjacent pelvic organ (pT4a): invasive urothelial carcinoma extending through perivesical soft tissue into the muscular wall of the seminal vesicle (lower right) (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_with_invasion_into_the_seminal_vesicle,_low_mag.jpg"
        }
       ]
      }
@@ -744,6 +824,22 @@
         "label": "ExpertPath: Cystectomy Specimen Handling and Margins",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_positive_margin.jpg",
+        "caption": "Positive surgical margin in urothelial carcinoma: malignant urothelial nests directly contacting turquoise surgical ink (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_positive_margin_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_he.jpg",
+        "caption": "Flat urothelial carcinoma in situ (UCIS): evaluate en-face ureteric and urethral margins carefully for flat high-grade atypia separate from invasive carcinoma (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_--_high_mag.jpg"
+       }
       ]
      },
      {
@@ -756,6 +852,15 @@
        {
         "label": "ExpertPath: Cystectomy Specimen Handling and Margins",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_positive_margin_high.jpg",
+        "caption": "Positive inked radial soft tissue margin at high power: high-grade urothelial carcinoma cells directly coated by surgical ink (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_positive_margin_--_high_mag.jpg"
        }
       ]
      }

@@ -351,7 +351,106 @@
         "Encapsulated papillary carcinoma in situ",
         "Solid papillary carcinoma in situ"
       ],
-      "default": "Ductal carcinoma in situ (DCIS)"
+      "default": "Ductal carcinoma in situ (DCIS)",
+      "reference": {
+        "title": "In situ breast carcinoma — DCIS, Paget disease & papillary carcinoma in situ",
+        "intro": "Diagnostic morphology and E-cadherin distinction for in situ breast carcinoma subtypes staged as pTis (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Ductal carcinoma in situ (DCIS) & distinction from LCIS",
+            "points": [
+              "Neoplastic luminal epithelial proliferation confined within an intact ductal basement membrane and myoepithelial layer (p63, SMMHC, calponin positive)",
+              "Solid high-grade DCIS retains complete membranous E-cadherin positivity, whereas classic, florid and pleomorphic LCIS show complete loss of E-cadherin"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_low_cribriform.jpg",
+                "caption": "Low-grade cribriform DCIS: rigid punched-out secondary lumina lined by polarised, small monotonous uniform nuclei without necrosis (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Cribriform_MP_CTR.jpg"
+              },
+              {
+                "src": "assets/reference/breast_dcis/dcis_ecadherin.jpg",
+                "caption": "E-cadherin immunohistochemistry in solid DCIS: crisp, complete circumferential membranous positivity distinguishing solid DCIS from florid or pleomorphic LCIS.",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_E-cadherin_in_ductal_carcinoma_in_situ.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/lcis_ecadherin.jpg",
+                "caption": "E-cadherin immunohistochemistry in lobular carcinoma in situ (LCIS): complete loss of membranous E-cadherin in distended acinar cells, contrasting with intact positive residual luminal cells.",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_E-cadherin_in_lobular_carcinoma_in_situ.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Paget disease of the nipple",
+            "points": [
+              "Large atypical glandular cells with pale-to-clear cytoplasm and prominent nucleoli singly and in clusters within nipple epidermis; typically CK7+, GATA3+, HER2+ and p63/SOX10-negative",
+              "Carefully sample underlying lactiferous ducts and parenchyma — staged pTis (Paget) only when no underlying DCIS or invasive carcinoma is found"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_dcis/paget_nipple_lp.jpg",
+                "caption": "Mammary Paget disease of the nipple (medium power): single and nested pale Paget cells within the basal and suprabasal nipple epidermis accompanied by dermal lymphocytic infiltrate (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_PagetDisease_LP_SNP.jpg"
+              },
+              {
+                "src": "assets/reference/breast_dcis/paget_nipple_hp.jpg",
+                "caption": "Mammary Paget disease of the nipple (high power): large intraepidermal malignant cells with abundant pale cytoplasm and pleomorphic nuclei infiltrating through squamous keratinocytes (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_PagetDisease_HP_SNP.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Encapsulated papillary carcinoma in situ",
+            "points": [
+              "Well-circumscribed papillary carcinoma enclosed in a fibrous capsule; peripheral myoepithelial markers are usually absent even in non-invasive cases",
+              "Staged and managed as pTis (DCIS) unless unequivocal conventional invasive carcinoma extends beyond the fibrous capsule"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_dcis/epc_low.jpg",
+                "caption": "Encapsulated papillary carcinoma (low power): well-circumscribed papillary epithelial neoplasm enclosed within a fibrous capsule, behaving clinically as in situ disease when pure (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Encapsulated_Papillary_Carcinoma_of_the_Breast,_H%26E_(15332146394).jpg"
+              },
+              {
+                "src": "assets/reference/breast_dcis/epc_high.jpg",
+                "caption": "Encapsulated papillary carcinoma (higher power): complex branching fibrovascular papillae lined by uniform columnar neoplastic epithelium inside a thick fibrous wall lacking peripheral myoepithelial cells (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_PapillaryCarcinomaEncysted_PA.JPG"
+              }
+            ]
+          },
+          {
+            "heading": "Solid papillary carcinoma in situ",
+            "points": [
+              "Expansile rounded nodules of low-to-intermediate-grade cells supported by delicate fibrovascular cores, frequently showing neuroendocrine differentiation (synaptophysin/chromogranin+)",
+              "Classified as in situ (pTis) when contours remain smooth and circumscribed; jagged infiltrative nests in desmoplastic stroma indicate invasive solid papillary carcinoma"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy/spc.jpg",
+                "caption": "Solid papillary carcinoma in situ: expansile rounded nodules of low-to-intermediate-grade neoplastic cells with delicate fibrovascular cores filling dilated ducts (H&E).",
+                "credit": "Kulka et al., Virchows Arch 2022, Fig 7a (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8983543/"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dcisBlocks",
@@ -387,7 +486,89 @@
       ],
       "default": [
         "Cribriform"
-      ]
+      ],
+      "reference": {
+        "title": "DCIS architectural patterns",
+        "intro": "Recognise and record all architectural patterns present; mixed patterns are common and should all be listed (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Cribriform pattern",
+            "points": [
+              "Rigid, punched-out rounded secondary lumina framed by polarised neoplastic cells and Roman bridges; commonly low-to-intermediate nuclear grade"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_low_cribriform.jpg",
+                "caption": "Low-grade cribriform DCIS: rigid punched-out secondary lumina lined by polarised, small monotonous uniform nuclei without necrosis (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Cribriform_MP_CTR.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Solid pattern",
+            "points": [
+              "Expanded duct lumina completely filled by cohesive sheets of monotonous or pleomorphic neoplastic cells without secondary lumina"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_intermediate.jpg",
+                "caption": "Intermediate-grade solid DCIS: expanded duct completely filled by moderately pleomorphic cells with enlarged nuclei, variably prominent nucleoli and occasional punctate necrosis (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Solid_IntermediateGrade_SNP.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Micropapillary pattern",
+            "points": [
+              "Club-shaped, bulbous epithelial tufts lacking fibrovascular cores projecting into dilated duct spaces; frequently multifocal and extensive"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_low_micropapillary.jpg",
+                "caption": "Low-grade micropapillary DCIS: bulbous club-shaped epithelial tufts lacking fibrovascular cores projecting into the duct lumen, lined by uniform low-grade nuclei (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_micropapillary_DCIS.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Papillary pattern",
+            "points": [
+              "Arborising fibrovascular cores lined by monotonous neoplastic epithelium devoid of intervening myoepithelial cells along the fronds (distinct from benign intraductal papilloma)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_dcis/dcis_papillary.jpg",
+                "caption": "Papillary DCIS: arborising fibrovascular stalks lined by a monotonous stratified proliferation of neoplastic luminal cells lacking a basal myoepithelial layer along the fronds (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Papillary_PA.JPG"
+              }
+            ]
+          },
+          {
+            "heading": "Comedo pattern",
+            "points": [
+              "Central expansive coagulative karyorrhectic necrosis surrounded by markedly pleomorphic high-grade epithelium, frequently harbouring coarse dystrophic calcifications"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_high_comedo.jpg",
+                "caption": "High-grade comedo-type DCIS: expanded duct lined by markedly atypical tumour cells surrounding a broad central zone of eosinophilic karyorrhectic necrosis (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_ductal_carcinoma_in_situ_with_comedo_necrosis.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dcisPatternOther",
@@ -412,7 +593,96 @@
         "Other (specify)",
         "Cannot be determined (explain)"
       ],
-      "default": "Grade II (intermediate)"
+      "default": "Grade II (intermediate)",
+      "reference": {
+        "title": "DCIS nuclear grade (I–III) & excluding microinvasion",
+        "intro": "Grade DCIS by the highest nuclear grade present; carefully exclude microinvasion (<= 1 mm) whenever high-grade DCIS is accompanied by periductal inflammation or fibrosis (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Grade I (low nuclear grade)",
+            "points": [
+              "Small, monotonous uniform nuclei (1.5–2x erythrocyte diameter) with diffuse fine chromatin, inconspicuous nucleoli, rare mitoses and architectural polarisation"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_low_cribriform.jpg",
+                "caption": "Low-grade cribriform DCIS: rigid punched-out secondary lumina lined by polarised, small monotonous uniform nuclei without necrosis (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Cribriform_MP_CTR.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_low_micropapillary.jpg",
+                "caption": "Low-grade micropapillary DCIS: bulbous club-shaped epithelial tufts lacking fibrovascular cores projecting into the duct lumen, lined by uniform low-grade nuclei (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_micropapillary_DCIS.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Grade II (intermediate nuclear grade)",
+            "points": [
+              "Moderate nuclear enlargement and mild-to-moderate pleomorphism (2–2.5x erythrocyte diameter), variably visible nucleoli and occasional mitoses or focal necrosis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_intermediate.jpg",
+                "caption": "Intermediate-grade solid DCIS: expanded duct completely filled by moderately pleomorphic cells with enlarged nuclei, variably prominent nucleoli and occasional punctate necrosis (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Solid_IntermediateGrade_SNP.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Grade III (high nuclear grade)",
+            "points": [
+              "Markedly pleomorphic large nuclei (>2.5x erythrocyte diameter) with vesicular or coarse chromatin, prominent nucleoli, frequent mitoses and often central comedo necrosis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_high_nuclear.jpg",
+                "caption": "High-grade DCIS: markedly pleomorphic, large vesicular nuclei (>2.5x erythrocyte diameter) with coarse chromatin, prominent nucleoli and mitotic activity (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high-grade_DCIS,_original.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_high_comedo.jpg",
+                "caption": "High-grade comedo-type DCIS: expanded duct lined by markedly atypical tumour cells surrounding a broad central zone of eosinophilic karyorrhectic necrosis (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_ductal_carcinoma_in_situ_with_comedo_necrosis.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Excluding microinvasion (<= 1 mm) vs cancerisation of lobules",
+            "points": [
+              "Microinvasion (pT1mi): one or more foci of invasive carcinoma <= 1 mm breaching beyond the basement membrane into specialised/interlobular stroma with complete loss of myoepithelial cells (confirm with p63 + SMMHC/calponin); if present, switch to the invasive Breast carcinoma synoptic template",
+              "Cancerisation of lobules retains smooth lobulocentric outlines and an intact peripheral myoepithelial rim — do not overcall tangential lobular profiles as microinvasion"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_dcis/dcis_microinvasion.jpg",
+                "caption": "DCIS with microinvasion (pT1mi, <= 1 mm): tiny angulated nests of invasive carcinoma breaching into reactive myxoid stroma immediately adjacent to high-grade comedo DCIS (H&E).",
+                "credit": "Moatasim A, Mamoon N., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_microinvasive_ductal_carcinoma_in_situ,_original.png"
+              },
+              {
+                "src": "assets/reference/breast_dcis/dcis_cancerisation.jpg",
+                "caption": "Cancerisation of lobules by DCIS (mimic of microinvasion): expanded terminal duct-lobular units filled by DCIS with central calcification, retaining smooth rounded lobular contours and intact basement membranes (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_DCIS_with_lobular_cancerization.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dcisGradeDetail",
@@ -469,7 +739,51 @@
       ],
       "default": [
         "Present in DCIS"
-      ]
+      ],
+      "reference": {
+        "title": "Microcalcifications in DCIS vs benign tissue",
+        "intro": "Correlate histological microcalcifications with mammographic target localisation (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Microcalcifications in DCIS",
+            "points": [
+              "Coarse basophilic dystrophic calcifications within necrotic comedo debris or laminar secretions inside cribriform/solid DCIS"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/calcification_dcis.jpg",
+                "caption": "Dystrophic microcalcifications within necrotic debris of DCIS: coarse basophilic calcific deposits in the central comedo lumen (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_dystrophic_microcalcifications_in_ductal_carcinoma_in_situ.jpg"
+              },
+              {
+                "src": "assets/reference/breast_dcis/dcis_cancerisation.jpg",
+                "caption": "Cancerisation of lobules by DCIS (mimic of microinvasion): expanded terminal duct-lobular units filled by DCIS with central calcification, retaining smooth rounded lobular contours and intact basement membranes (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_DCIS_with_lobular_cancerization.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Microcalcifications in non-neoplastic breast tissue",
+            "points": [
+              "Luminal basophilic calcium phosphate deposits or birefringent calcium oxalate crystals (polarised light) within benign lobules, columnar cell change or cysts"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/calcification_benign.jpg",
+                "caption": "Microcalcifications in non-neoplastic breast tissue: basophilic luminal calcifications within benign lobular acini without epithelial atypia (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_microcalcifications_in_non-neoplastic_breast.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "microcalcsDetail",
@@ -493,7 +807,51 @@
         "Paget's disease present",
         "DCIS in major lactiferous ducts present"
       ],
-      "default": "Not present in specimen"
+      "default": "Not present in specimen",
+      "reference": {
+        "title": "Nipple involvement — Paget disease vs lactiferous duct DCIS",
+        "intro": "Inspect nipple epidermis and underlying major lactiferous ducts in mastectomy and central excision specimens (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Paget disease of the nipple",
+            "points": [
+              "Large pale intraepidermal adenocarcinoma cells infiltrating nipple epidermis; confirm with CK7, GATA3 and HER2 if mimics (melanoma in situ, Bowen disease, Toker cells) are considered"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_dcis/paget_nipple_hp.jpg",
+                "caption": "Mammary Paget disease of the nipple (high power): large intraepidermal malignant cells with abundant pale cytoplasm and pleomorphic nuclei infiltrating through squamous keratinocytes (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_PagetDisease_HP_SNP.jpg"
+              },
+              {
+                "src": "assets/reference/breast_dcis/paget_nipple_lp.jpg",
+                "caption": "Mammary Paget disease of the nipple (medium power): single and nested pale Paget cells within the basal and suprabasal nipple epidermis accompanied by dermal lymphocytic infiltrate (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_PagetDisease_LP_SNP.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "DCIS in major lactiferous ducts",
+            "points": [
+              "High-grade comedo or solid DCIS extending up into subareolar lactiferous ducts without epidermal invasion; note distance to nipple epidermis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_high_comedo.jpg",
+                "caption": "High-grade comedo-type DCIS: expanded duct lined by markedly atypical tumour cells surrounding a broad central zone of eosinophilic karyorrhectic necrosis (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_ductal_carcinoma_in_situ_with_comedo_necrosis.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "additionalLesions",

@@ -378,6 +378,15 @@
         "label": "ExpertPath: Neuroendocrine Carcinoma of Prostate",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/prostate_radical/prostate_nec.jpg",
+        "caption": "Prostatic carcinoma with high-grade neuroendocrine / small cell differentiation: sheets of hyperchromatic cells with scant cytoplasm, nuclear moulding and high mitotic activity; do not assign a Gleason score (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Prostate_carcinoma_with_NEC_--_high_mag.jpg"
+       }
       ]
      }
     ],
@@ -758,17 +767,17 @@
       "images": [
        {
         "src": "assets/reference/prostate_radical/epe_high.jpg",
-        "caption": "Extraprostatic extension (pT3a): infiltrating Gleason pattern 4 prostatic adenocarcinoma extending into periprostatic adipose tissue (H&E).",
-        "credit": "Nephron",
+        "caption": "Extraprostatic extension (pT3a): malignant prostatic acini infiltrating extraprostatic adipose tissue beyond the condensed fibromuscular stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons, full figure",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Prostate_carcinoma_with_extraprostatic_extension_--_high_mag.jpg"
        },
        {
-        "src": "assets/reference/prostate/crib_large_complex.jpg",
-        "caption": "Large, complex cribriform structure invading periprostatic adipose tissue (x100)",
-        "credit": "Destouni et al., Cancers 2022, Fig 4b (cropped)",
-        "license": "CC BY 4.0",
-        "url": "https://doi.org/10.3390/cancers14133041"
+        "src": "assets/reference/prostate_radical/epe_adipose.jpg",
+        "caption": "Carcinoma in periprostatic fat (pT3a): invasive prostatic adenocarcinoma glands in direct contact with mature extraprostatic adipocytes (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_prostate_adenocarcinoma_involving_adipose_tissue.jpg"
        }
       ],
       "links": [
@@ -783,6 +792,15 @@
       "points": [
        "Tumour infiltrating thick smooth muscle bundles of the bladder neck without residual benign prostatic glands.",
        "Under AJCC 8th edition, microscopic bladder neck invasion is pT3a (NOT pT4)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/prostate_radical/bladder_neck_invasion.jpg",
+        "caption": "Microscopic urinary bladder neck invasion (pT3a): prostatic adenocarcinoma infiltrating thick detrusor-type smooth muscle bundles at the inked bladder neck base without residual benign prostatic glands (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bladder_neck_invasion_in_prostate_cancer_--_very_low_mag.jpg"
+       }
       ]
      },
      {
@@ -793,9 +811,16 @@
       ],
       "images": [
        {
+        "src": "assets/reference/prostate_radical/sv_invasion.jpg",
+        "caption": "Seminal vesicle invasion (pT3b): prostatic adenocarcinoma infiltrating the muscular wall adjacent to lipofuscin-rich seminal vesicle epithelium (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Advanced_prostate_carcinoma_--_intermed_mag.jpg"
+       },
+       {
         "src": "assets/reference/prostate_radical/sv_normal.jpg",
-        "caption": "Benign seminal vesicle epithelium: golden-brown lipofuscin pigment and degenerative nuclear pleomorphism; seminal vesicle invasion (pT3b) requires tumour invading the muscular wall of the seminal vesicle (H&E).",
-        "credit": "Nephron",
+        "caption": "Normal seminal vesicle epithelium (mimic): golden-brown cytoplasmic lipofuscin pigment and degenerative nuclear pleomorphism — distinguish from invasive prostatic adenocarcinoma (H&E).",
+        "credit": "Nephron, Wikimedia Commons, full figure",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Seminal_vesicle_high_mag.jpg"
        }
@@ -996,12 +1021,44 @@
         "label": "ExpertPath: Radical Prostatectomy Margins",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/prostate_radical/margin_positive_ink_a.jpg",
+        "caption": "Positive surgical margin: invasive prostatic adenocarcinoma glands directly touching the blue-inked resection plane beneath benign prostatic glands; measure linear extent in mm (H&E).",
+        "credit": "Aksoy et al. (2025), J Clin Med (PMC12193871)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12193871/"
+       },
+       {
+        "src": "assets/reference/prostate_radical/margin_positive_ink_b.jpg",
+        "caption": "Broad positive surgical margin: confluent prostatic adenocarcinoma reaching the blue-inked margin surface; cumulative contact >= 3 mm is classified as non-limited (H&E).",
+        "credit": "Aksoy et al. (2025), J Clin Med (PMC12193871)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12193871/"
+       }
       ]
      },
      {
       "heading": "Gleason pattern at positive margin(s)",
       "points": [
        "Record the highest Gleason pattern touching ink (Pattern 3 vs Pattern 4 or 5) — pattern 4/5 at the margin carries higher recurrence risk than pattern 3 alone."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/prostate_radical/margin_positive_ink_b.jpg",
+        "caption": "Assess the highest Gleason pattern directly touching ink (Pattern 3 vs Pattern 4 or 5) as pattern 4/5 at the inked margin independently predicts biochemical recurrence (H&E).",
+        "credit": "Aksoy et al. (2025), J Clin Med (PMC12193871)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12193871/"
+       },
+       {
+        "src": "assets/reference/prostate/primary_p4_cribriform.jpg",
+        "caption": "Gleason pattern 4 cribriform glands: when pattern 4 (cribriform, fused or poorly formed) touches ink, report pattern 4 at the positive margin (H&E).",
+        "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 2c",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_8_(4%2B4)_with_irregular_cribriform_glands.jpg"
+       }
       ]
      },
      {
@@ -1009,6 +1066,22 @@
       "points": [
        "A positive margin inside an area of organ-confined tumour (intraprostatic incision) does NOT upstage pT2 to pT3a.",
        "Record whether margin positivity occurs within an area of extraprostatic extension (pT3a)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/prostate_radical/apical_skeletal_muscle.jpg",
+        "caption": "Prostatic apex landmark: malignant glands admixed with skeletal muscle fibres of the urogenital diaphragm do NOT by themselves signify EPE, but tumour on ink at the apex is a positive margin (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_prostate_adenocarcinoma_involving_skeletal_muscle.jpg"
+       },
+       {
+        "src": "assets/reference/prostate_radical/epe_adipose.jpg",
+        "caption": "Margin positivity in extraprostatic extension (pT3a): when tumour touches ink within extraprostatic fat or desmoplastic periprostatic tissue, record both pT3a EPE and margin involvement (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_prostate_adenocarcinoma_involving_adipose_tissue.jpg"
+       }
       ]
      }
     ],

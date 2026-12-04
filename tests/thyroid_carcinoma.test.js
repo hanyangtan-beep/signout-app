@@ -250,11 +250,11 @@ for (const [name, description, values] of CASES) {
 
 const GALLERIES = {
   histType: ['Thyroid carcinoma types (WHO 5th edition)', 10, 13],
-  capsule: ['Capsular invasion and post-FNA mimickers', 3, 2],
-  angioinvasion: ['Angioinvasion vs lymphatic invasion (CAP 4.4.0.0)', 3, 1],
+  capsule: ['Capsular invasion and post-FNA mimickers', 3, 5],
+  angioinvasion: ['Angioinvasion vs lymphatic invasion (CAP 4.4.0.0)', 3, 5],
   mitoticCount: ['High-grade features: DHGTC, PDTC and IMTCGS', 3, 4],
-  ete: ['Extrathyroidal extension (AJCC 8th edition)', 4, 0],
-  ene: ['Regional lymph node compartments and extranodal extension (AJCC 8th edition)', 3, 1]
+  ete: ['Extrathyroidal extension (AJCC 8th edition)', 4, 4],
+  ene: ['Regional lymph node compartments and extranodal extension (AJCC 8th edition)', 3, 3]
 };
 
 const jpegSize = (buf) => {
@@ -300,7 +300,7 @@ test('thyroid_carcinoma galleries: six panels on select fields with open-licence
   }
   const folder = fs.readdirSync(path.join(root, 'assets/reference/thyroid_carcinoma')).map((n) => `assets/reference/thyroid_carcinoma/${n}`);
   assert.deepEqual(folder.filter((s) => !used.has(s)), [], 'every file in assets/reference/thyroid_carcinoma is used');
-  assert.equal(folder.length, 19, '19 unique thyroid carcinoma reference photographs');
+  assert.equal(folder.length, 26, '26 unique thyroid carcinoma reference photographs');
   const r = run(one(EXAMPLE, OPTIONS));
   for (const id of Object.keys(GALLERIES)) {
     const ref = t.schema.fields.find((x) => x.id === id).reference;

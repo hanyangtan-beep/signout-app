@@ -226,11 +226,11 @@ for (const [name, description, values] of CASES) {
 // ---------- reference galleries ----------
 
 const GALLERIES = {
-  histType: ['Bone tumour types (WHO 5th edition)', 8, 10],
-  histGrade: ['Histologic grading of bone sarcomas (AJCC 8th / WHO 5th)', 3, 3],
-  treatmentEffect: ['Neoadjuvant treatment effect in bone sarcomas (CAP 4.2.0.0 / Huvos)', 3, 0],
-  siteGroup: ['AJCC 8th edition bone staging site tables', 3, 0],
-  cortexStatus: ['Cortical destruction, marrow permeation and soft tissue extension', 3, 0]
+  histType: ['Bone tumour types (WHO 5th edition)', 8, 15],
+  histGrade: ['Histologic grading of bone sarcomas (AJCC 8th / WHO 5th)', 3, 5],
+  treatmentEffect: ['Neoadjuvant treatment effect in bone sarcomas (CAP 4.2.0.0 / Huvos)', 3, 4],
+  siteGroup: ['AJCC 8th edition bone staging site tables', 3, 4],
+  cortexStatus: ['Cortical destruction, marrow permeation and soft tissue extension', 3, 4]
 };
 
 const jpegSize = (buf) => {
@@ -276,7 +276,7 @@ test('bone_tumour galleries: five panels on select fields with open-licence bone
   }
   const folder = fs.readdirSync(path.join(root, 'assets/reference/bone_tumour')).map((n) => `assets/reference/bone_tumour/${n}`);
   assert.deepEqual(folder.filter((s) => !used.has(s)), [], 'every file in assets/reference/bone_tumour is used');
-  assert.equal(folder.length, 10, '10 unique bone tumour reference photographs');
+  assert.equal(folder.length, 22, '22 unique bone tumour reference photographs');
   const r = run(one(EXAMPLE, OPTIONS));
   for (const id of Object.keys(GALLERIES)) {
     const ref = t.schema.fields.find((x) => x.id === id).reference;

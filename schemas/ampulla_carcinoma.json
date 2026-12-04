@@ -334,7 +334,102 @@
         "Carcinoma, NOS",
         "Other histologic type not listed (specify)"
       ],
-      "default": "Adenocarcinoma, pancreaticobiliary-type"
+      "default": "Adenocarcinoma, pancreaticobiliary-type",
+      "reference": {
+        "title": "Ampullary carcinoma subtypes: pancreatobiliary vs intestinal vs mixed",
+        "intro": "Subtyping ampullary adenocarcinoma into pancreatobiliary-type vs intestinal-type (supported by CK7, CK20, CDX2, MUC1, MUC2) carries strong prognostic and therapeutic relevance: intestinal-type generally has better survival than pancreatobiliary-type.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Pancreatobiliary-type ampullary adenocarcinoma",
+            "points": [
+              "Simple or branching small, widely spaced tubular glands lined by cuboidal-to-low columnar cells with round vesicular nuclei, prominent nucleoli, and abundant dense desmoplastic stroma.",
+              "Morphologically overlaps with PDAC and distal CBD carcinoma; typically CK7+, MUC1+, MUC5AC+, CDX2-, MUC2-."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Ampullary Carcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ampulla_carcinoma/ampulla_aca_3.jpg",
+                "caption": "Pancreatobiliary-type ampullary adenocarcinoma: irregular small-to-medium infiltrating glands with luminal necrotic debris embedded in dense fibrous desmoplasia (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ampulla_AmpullaryACA_PA.JPG"
+              },
+              {
+                "src": "assets/reference/ampulla_carcinoma/periampullary_intermed.jpg",
+                "caption": "Periampullary adenocarcinoma (intermediate power): haphazardly arranged malignant tubular glands infiltrating desmoplastic wall stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Periampullary_adenocarcinoma_--_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Intestinal-type ampullary adenocarcinoma",
+            "points": [
+              "Resembles colorectal adenocarcinoma: large complex cribriform or elongated glands lined by tall columnar cells with pseudostratified cigar-shaped hyperchromatic nuclei, apical brush border, goblet cells, and dirty luminal necrosis.",
+              "Frequently arises on the duodenal surface or from a periampullary/ampullary adenoma; typically CDX2+, CK20+, MUC2+, MUC1-."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Ampullary Carcinoma, Intestinal Type",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ampulla_carcinoma/ampulla_aca_2.jpg",
+                "caption": "Intestinal-type ampullary adenocarcinoma: complex tubular and cribriform glands lined by tall pseudostratified columnar cells with elongated hyperchromatic nuclei (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ampulla_Adenocarcinoma_2_PA.JPG"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/duodenal_adeno.jpg",
+                "caption": "Periampullary adenocarcinoma (high power): stratified hyperchromatic columnar epithelium with brisk mitotic activity and loss of polarity (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Periampullary_adenocarcinoma_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mixed-type, IAPN-associated & mucinous ampullary carcinoma",
+            "points": [
+              "Mixed ampullary carcinoma shows both intestinal and pancreatobiliary components (each >= 10%) or hybrid immunophenotype.",
+              "IAPN-associated carcinoma arises from a prominent exophytic intra-ampullary papillary-tubular mass (> 75% intra-ampullary); mucinous adenocarcinoma requires > 50% extracellular mucin pools."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Intra-ampullary Papillary-Tubular Neoplasm (IAPN)",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ampulla_carcinoma/ampulla_aca_4.jpg",
+                "caption": "Ampullary adenocarcinoma with papillary/dysplastic surface architecture: complex branching neoplastic fronds with marked cytologic atypia (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ampulla_AmpullaryACA-2_PA.JPG"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/mucinous_adeno.jpg",
+                "caption": "Mucinous adenocarcinoma pattern (GI reference example): abundant dissecting stromal mucin lakes containing floating strips of malignant epithelium (H&E).",
+                "credit": "Patho",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_adenocarcinoma_of_the_colon,_HE_5.JPG"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -395,7 +490,74 @@
       ],
       "default": [
         "Limited to the ampulla of Vater or sphincter of Oddi"
-      ]
+      ],
+      "reference": {
+        "title": "AJCC 8th invasion depth landmarks (pT1a–pT3b)",
+        "intro": "Tumour size never enters pT for ampullary carcinoma — stage strictly by anatomical compartment: sphincter of Oddi (pT1a), perisphincteric tissue/duodenal submucosa (pT1b), duodenal muscularis propria (pT2), pancreas <= 0.5 cm (pT3a), or pancreas > 0.5 cm / peripancreatic soft tissue / duodenal serosa (pT3b).",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Ampulla, sphincter of Oddi & duodenal wall landmarks (pT1a–pT2)",
+            "points": [
+              "pT1a: confined to the ampulla of Vater or sphincter of Oddi smooth muscle.",
+              "pT1b: invades beyond the sphincter of Oddi (perisphincteric connective tissue) and/or into the duodenal submucosa (level of Brunner glands).",
+              "pT2: invades into the muscularis propria of the duodenum (distinct from the thinner sphincter of Oddi muscle bundles)."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Staging of Ampullary Carcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ampulla_carcinoma/ampulla_aca_5.jpg",
+                "caption": "Duodenal–ampullary junction landmark: benign duodenal villi (left) abruptly transitioning to invasive ampullary adenocarcinoma (right) — trace infiltration past the muscularis mucosae into submucosa (pT1b) and muscularis propria (pT2) (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ampulla_AmpullaryACA-3_PA.JPG"
+              },
+              {
+                "src": "assets/reference/ampulla_carcinoma/periampullary_low.jpg",
+                "caption": "Periampullary adenocarcinoma at low power: evaluate transmural depth relative to duodenal submucosa, muscularis propria, and adjacent pancreatic head parenchyma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Periampullary_adenocarcinoma_--_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Pancreatic & peripancreatic soft tissue invasion (pT3a–pT3b)",
+            "points": [
+              "pT3a: direct invasion into the pancreas <= 0.5 cm (measured perpendicular from the interface with duodenal muscularis propria / ampulla).",
+              "pT3b: pancreatic invasion > 0.5 cm, OR extension into peripancreatic / periduodenal soft tissue or duodenal serosa without involvement of the coeliac axis or SMA (which is pT4)."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Staging of Ampullary Carcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_infiltrating_high.jpg",
+                "caption": "Pancreatic parenchymal infiltration pattern (PDAC reference): infiltrating angulated malignant glands within desmoplastic stroma — measure maximum depth into pancreatic parenchyma in cm to separate pT3a (<= 0.5 cm) from pT3b (> 0.5 cm) (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(4)_Case_01.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_perineural_invasion.jpg",
+                "caption": "Peripancreatic soft tissue and perineural invasion pattern (PDAC reference): malignant glands encasing peripancreatic nerves — extension into peripancreatic adipose tissue assigns pT3b (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(1)_Case_01.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pancreasDepthCm",
@@ -434,7 +596,59 @@
         "Chromogranin positive",
         "Synaptophysin positive"
       ],
-      "default": []
+      "default": [],
+      "reference": {
+        "title": "Subtype immunohistochemistry panel: CDX2 / CK20 / MUC2 vs CK7 / MUC1 / MUC5AC",
+        "intro": "Apply the Ang et al. immunohistochemical algorithm when morphology is ambiguous: intestinal phenotype = CK20+ OR CDX2+ OR MUC2+ (with MUC1-); pancreatobiliary phenotype = MUC1+ AND CDX2- AND MUC2-. Also consider MMR IHC / MSI testing in intestinal-type and medullary ampullary carcinomas.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY-SA licences illustrating representative staining patterns. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Intestinal immunophenotype (CDX2+ / CK20+ / MUC2+)",
+            "points": [
+              "Strong diffuse nuclear CDX2 staining together with cytoplasmic CK20 and goblet-cell MUC2 positivity supports intestinal-type differentiation.",
+              "MUC1 is typically negative; focal weak CDX2 can occur in pancreatobiliary tumours, so evaluate in conjunction with MUC1 and morphology."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Ampullary Carcinoma Immunophenotyping",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ampulla_carcinoma/cdx2_intestinal_ihc.jpg",
+                "caption": "CDX2 nuclear positivity (GI adenocarcinoma reference pattern): strong diffuse crisp nuclear staining typical of intestinal differentiation.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Signet_ring_cell_adenocarcinoma_of_the_appendix_(CDX2),_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Pancreatobiliary immunophenotype (CK7+ / MUC1+ / MUC5AC+)",
+            "points": [
+              "Diffuse strong cytoplasmic CK7 with apical/cytoplasmic MUC1 and MUC5AC positivity, and absence of CDX2 and MUC2, supports pancreatobiliary-type ampullary carcinoma.",
+              "Remember that CK7 alone can be positive in a subset of intestinal-type ampullary tumours — combine CK7 with MUC1, CDX2, and MUC2."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Ampullary Carcinoma Immunophenotyping",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ampulla_carcinoma/ck7_pancreatobiliary_ihc.jpg",
+                "caption": "CK7 cytoplasmic positivity (adenocarcinoma reference pattern): strong diffuse cytoplasmic staining characteristic of pancreatobiliary differentiation.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:CK7_of_metastatic_carcinoma_to_lymph_node.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ihcOther",
@@ -506,7 +720,66 @@
       ],
       "default": [
         "None identified"
-      ]
+      ],
+      "reference": {
+        "title": "Ampullary precursors (adenoma, IAPN) & benign adenomyoma mimic",
+        "intro": "Identify background ampullary/periampullary adenoma or intra-ampullary papillary-tubular neoplasm (IAPN) to establish true ampullary primary origin. Distinguish invasive well-differentiated carcinoma from benign ampullary adenomyoma.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Ampullary / periampullary intestinal-type adenoma",
+            "points": [
+              "Tubular, tubulovillous, or villous proliferation lined by pseudostratified dysplastic columnar epithelium overlying Brunner glands and duodenal muscularis mucosae.",
+              "Commonly sporadic or FAP-associated; high-grade dysplasia shows cribriforming, loss of polarity, and marked pleomorphism without stromal desmoplasia."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Ampullary Adenoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ampulla_carcinoma/duodenal_adenoma.jpg",
+                "caption": "Periampullary / duodenal tubulovillous adenoma: dysplastic adenomatous crypts overlying benign lobulated PAS-positive Brunner glands without stromal invasion (PAS stain).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Duodenal_adenoma,_intermed._mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "IAPN & benign ampullary adenomyoma mimic",
+            "points": [
+              "IAPN forms a mass-forming intraluminal papillary/tubular proliferation filling a dilated ampulla (> 75% intra-ampullary); frequently harbours high-grade dysplasia or focal invasive carcinoma.",
+              "Ampullary adenomyoma (benign mimic): lobules of cytologically bland mucinous glands and ducts surrounded by hypertrophic smooth muscle of the sphincter of Oddi without desmoplasia, nuclear pleomorphism, or perineural invasion."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Intra-ampullary Papillary-Tubular Neoplasm & Adenomyoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gallbladder_carcinoma/biliary_ipn_papillary.jpg",
+                "caption": "Intraductal papillary biliary neoplasm pattern (biliary IPN reference): branching fibrovascular papillae lined by dysplastic biliary epithelium within a dilated ductal lumen, analogous to IAPN (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:BileDuct_IntraductalPapillaryNeoplasm_MP_CTR.jpg"
+              },
+              {
+                "src": "assets/reference/ampulla_carcinoma/ampulla_adenomyoma.jpg",
+                "caption": "Benign ampullary adenomyoma (carcinoma mimic): lobular aggregates of cytologically bland ducts and glands nestled within smooth muscle bundles without stromal desmoplasia or atypia (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ampulla_Adenomyoma_PA.JPG"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "precursorOther",

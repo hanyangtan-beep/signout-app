@@ -422,7 +422,109 @@
         "Mixed neuroendocrine-non-neuroendocrine neoplasm (MiNEN)",
         "Other"
       ],
-      "default": "Adenocarcinoma"
+      "default": "Adenocarcinoma",
+      "reference": {
+        "title": "Colorectal carcinoma histological subtypes (WHO 5th)",
+        "intro": "Key WHO 5th-edition colorectal carcinoma subtypes affecting grading, MSI/MMR triage and prognostic risk.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Adenocarcinoma, NOS (low- vs high-grade)",
+            "points": [
+              "Infiltrating irregular and cribriform glands with classic luminal dirty necrosis, stratified hyperchromatic nuclei and desmoplastic stroma.",
+              "WHO 5th edition two-tier grading is based on percentage gland formation: low-grade (>=50% glands; G1/G2) vs high-grade (<50% glands; G3/G4), graded on the least differentiated non-budding component."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_adeno_low.jpg",
+                "caption": "Low-grade colorectal adenocarcinoma NOS (H&E, intermediate power): complex infiltrating glands with intraluminal dirty necrosis in desmoplastic stroma.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_colorectal_adenocarcinoma,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/colonic_polyp/invasive_adeno_colon.jpg",
+                "caption": "Invasive colorectal adenocarcinoma (H&E, high power): ragged angulated neoplastic glands evoking myofibroblastic desmoplasia.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_colorectal_adenocarcinoma,_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_adeno_high.jpg",
+                "caption": "Colorectal adenocarcinoma (H&E, high power): malignant glands lined by stratified pleomorphic columnar epithelium with prominent nucleoli and mitotic activity.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_--_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Colorectal adenocarcinoma NOS",
+                "url": "https://www.pathologyoutlines.com/topic/colontumoradenocarcinoma.html"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous & signet-ring cell (poorly cohesive) carcinoma",
+            "points": [
+              "Mucinous adenocarcinoma requires >50% of the tumour volume to consist of extracellular mucin pools containing floating malignant epithelium (10–50% is reported as adenocarcinoma with mucinous features).",
+              "Signet-ring cell carcinoma requires >50% signet-ring cells with intracytoplasmic mucin displacing crescentic nuclei; associated with dMMR/MSI-H or aggressive peritoneal spread."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_mucinous.jpg",
+                "caption": "Mucinous colorectal adenocarcinoma (H&E, low power): abundant lakes of pale basophilic extracellular mucin (>50% tumour area) dissecting the muscularis propria.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_colorectal_adenocarcinoma,_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/signet_ring.jpg",
+                "caption": "Signet-ring cell carcinoma (H&E, high power): poorly cohesive tumour cells distended by intracytoplasmic mucin vacuoles compressing nuclei eccentrically.",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Signet_Ring_Cells_(4435095173).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Mucinous colorectal adenocarcinoma",
+                "url": "https://www.pathologyoutlines.com/topic/colontumormucinous.html"
+              }
+            ]
+          },
+          {
+            "heading": "Medullary & serrated adenocarcinoma",
+            "points": [
+              "Medullary carcinoma: syncytial sheets of large eosinophilic cells with vesicular nuclei, prominent nucleoli, pushing border and dense tumour-infiltrating lymphocytes (TILs); almost uniformly dMMR/MSI-H (often MLH1/PMS2 loss, BRAF V600E) with favourable stage-for-stage prognosis.",
+              "Serrated adenocarcinoma: epithelial serrations with eosinophilic cytoplasm, vesicular nuclei, preserved polarity and minimal necrosis; arises via the serrated neoplasia pathway."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_medullary.jpg",
+                "caption": "Medullary carcinoma of the colon (H&E): syncytial sheets of poorly differentiated eosinophilic cells permeated by prominent intraepithelial and stromal lymphocytes.",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Medullary_Carcinoma_of_the_Colon,_H%26E_(8814073452).jpg"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_serrated.jpg",
+                "caption": "Serrated colorectal adenocarcinoma (H&E): infiltrating glands with prominent luminal epithelial serrations and abundant eosinophilic cytoplasm.",
+                "credit": "Remo et al., Wikimedia Commons (panel A cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_serrated_adenocarcinoma,_mucinous_carcinoma,_signet_ring_carcinoma_and_medullary_carcinoma.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Medullary carcinoma of the colon",
+                "url": "https://www.pathologyoutlines.com/topic/colontumormedullary.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -507,7 +609,37 @@
         "Directly invades or adheres to adjacent structure(s)",
         "Cannot be assessed"
       ],
-      "default": "Invades through muscularis propria into pericolorectal tissue"
+      "default": "Invades through muscularis propria into pericolorectal tissue",
+      "reference": {
+        "title": "Colorectal pT4a visceral peritoneal invasion vs pT3",
+        "intro": "Distinguishing true serosal (visceral peritoneal) involvement (pT4a) from deep subserosal extension (pT3) is critical for adjuvant therapy decisions.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "pT4a visceral peritoneal (serosal) involvement",
+            "points": [
+              "pT4a is assigned when tumour cells breach the serosal mesothelial surface, are exposed within a serosal ulcer/fibrinous exudate, or sit <1 mm from a reactive fibro-inflammatory serosal surface with mesothelial hyperplasia/erosion (Shepherd criteria).",
+              "Examine deeper levels and elastin stains around peritoneal reflections or serosal puckering when tumour approaches the peritoneal elastic lamina."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_pt4a_serosa.jpg",
+                "caption": "Colorectal adenocarcinoma with pT4a visceral peritoneal invasion (H&E, high power): malignant glands breaching the serosal surface with overlying mesothelial reaction and fibrinous exudate.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT4a,_high_mag.1.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Colorectal carcinoma staging (pT)",
+                "url": "https://www.pathologyoutlines.com/topic/colontumorstaging8ed.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "adjacentStructure",
@@ -575,7 +707,60 @@
         "Present (not otherwise specified)",
         "Cannot be determined"
       ],
-      "default": "Not identified"
+      "default": "Not identified",
+      "reference": {
+        "title": "Lymphovascular (LVI) & extramural venous invasion (EMVI)",
+        "intro": "Differentiate small-vessel (lymphatic/capillary) invasion from intramural and extramural venous invasion (EMVI); elastin stains substantially increase EMVI detection.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Small-vessel (lymphatic / capillary) invasion",
+            "points": [
+              "Cohesive tumour clusters within thin-walled, endothelial-lined channels lacking a smooth muscle coat or elastic lamina.",
+              "Distinguish from stromal retraction artefact by identifying true endothelial nuclei lining the space, intraluminal fibrin/lymphocytes, or confirmation with D2-40/CD31."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_lvi.jpg",
+                "caption": "Small-vessel lymphatic invasion in colorectal adenocarcinoma (H&E): cohesive malignant epithelial cluster within an endothelial-lined thin-walled lymphatic channel.",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_colorectal_adenocarcinoma_with_lymphatic_invasion.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Extramural venous invasion (EMVI) — H&E & elastin",
+            "points": [
+              "Look for the \"orphan artery\" sign (a muscular artery in pericolic fat without an accompanying vein) and \"protruding tongue\" sign of smooth-contoured tumour extending into fat.",
+              "Elastin stain (EVG / Movat) highlights the dark circumferential elastic lamina of an obliterated vein surrounding tumour emboli; EMVI is an independent predictor of liver metastasis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_emvi_he.jpg",
+                "caption": "Venous invasion in colorectal carcinoma (H&E, high power): rounded intravascular tumour plug filling a thick-walled vein adjacent to a muscular artery.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CRC_with_LVI_-_HE_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_emvi_elastin.jpg",
+                "caption": "Venous invasion confirmed on elastin stain (high power): black wavy vascular elastic fibres completely encircling the intravascular adenocarcinoma embolus.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CRC_with_LVI_-_elastin_--_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Venous & lymphatic invasion in CRC",
+                "url": "https://www.pathologyoutlines.com/topic/colontumorstaging8ed.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pni",
@@ -607,7 +792,45 @@
         "Not applicable"
       ],
       "default": "Cannot be determined",
-      "help": "Derived from the count when a count is entered."
+      "help": "Derived from the count when a count is entered.",
+      "reference": {
+        "title": "Tumour budding assessment (ITBCC 2016)",
+        "intro": "Count tumour buds on H&E at the invasive front in one 20x hotspot field normalised to 0.785 mm² (dividing by objective field-area factor when eyepiece field number >20 mm).",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "ITBCC 2016 tiers: Bd1 (0–4), Bd2 (5–9), Bd3 (>=10 buds)",
+            "points": [
+              "A tumour bud is a single tumour cell or a cluster of up to 4 tumour cells at the invasive front (clusters of >=5 cells are poorly differentiated clusters, not buds).",
+              "Bd1 (0–4 buds): low; Bd2 (5–9 buds): intermediate (high risk in pT1 polypectomy); Bd3 (>=10 buds): high (independent adverse factor in stage II CRC).",
+              "Avoid counting buds in areas of extensive necrosis, severe inflammation or post-neoadjuvant fragmentation (report as \"Cannot be determined\" after neoadjuvant therapy if confounded)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_budding_intermed.jpg",
+                "caption": "Tumour budding at the invasive front (H&E, intermediate power): numerous detached single cells and clusters (<5 cells) infiltrating desmoplastic stroma.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tumour_budding_in_colorectal_carcinoma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_budding_high.jpg",
+                "caption": "Tumour budding at high power (H&E): discrete single tumour cells and micro-clusters of up to 4 cells ahead of the main gland-forming tumour front.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tumour_budding_in_colorectal_carcinoma_-_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Tumour budding (ITBCC 2016)",
+                "url": "https://www.pathologyoutlines.com/topic/colontumorbudding.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "precursorPolyp",
@@ -643,7 +866,45 @@
         "Present",
         "Cannot be determined"
       ],
-      "default": "Not identified"
+      "default": "Not identified",
+      "reference": {
+        "title": "Tumour deposits (pN1c) vs lymph node metastasis",
+        "intro": "AJCC 8th/9th edition criteria distinguish discrete pericolic/perirectal tumour deposits from lymph node metastases and vascular/perineural invasion.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Tumour deposit (pN1c) vs nodal metastasis & EMVI",
+            "points": [
+              "Tumour deposit: discrete macroscopic or microscopic nodule of carcinoma in the pericolic/perirectal fat or non-peritonealised mesentery (lymphatic drainage area) discontinuous from the primary tumour, WITHOUT identifiable residual lymph node tissue, vascular wall (check elastin) or identifiable nerve structure.",
+              "Lymph node metastasis: any residual lymphoid tissue, subcapsular sinus or fibrous nodal capsule assigns the nodule to pN (even if largely replaced by tumour).",
+              "pN1c applies only when regional lymph nodes are negative (0 positive nodes) and >=1 tumour deposit is present; when nodes are positive, record the deposit count separately without adding them to the positive node count."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_ln_met.jpg",
+                "caption": "Lymph node metastasis from colorectal adenocarcinoma (H&E): malignant glands within residual lymphoid parenchyma beneath a fibrous nodal capsule (score as positive lymph node, not tumour deposit).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Crc_met_to_node1.jpg"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_emvi_elastin.jpg",
+                "caption": "Venous invasion on elastin stain (contrast with tumour deposit): identification of a residual elastic venous wall classifies the extramural focus as EMVI rather than a tumour deposit.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CRC_with_LVI_-_elastin_--_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PMC — Practical guide to colorectal tumour deposits (AJCC 8th)",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10043773/"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tumourDepositsCount",
@@ -669,7 +930,46 @@
         "Present (not otherwise specified)",
         "Cannot be determined"
       ],
-      "default": "No known presurgical therapy"
+      "default": "No known presurgical therapy",
+      "reference": {
+        "title": "Neoadjuvant tumour regression grading (Modified Ryan)",
+        "intro": "CAP / Modified Ryan 4-tier regression scoring (0–3) for rectal and colonic carcinomas following neoadjuvant chemoradiotherapy or systemic therapy.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Modified Ryan score 0–3 & acellular mucin rule",
+            "points": [
+              "Score 0 (complete response): no viable cancer cells remain in the primary tumour bed (submit the entire scar/ulcer bed before confirming ypT0).",
+              "Score 1 (near-complete): single cells or rare small groups of residual cancer cells within extensive fibrosis.",
+              "Score 2 (partial): residual cancer with evident regression, more than single cells or rare small groups; Score 3 (poor/no response): extensive residual cancer with minimal or no regression.",
+              "Acellular mucin pools alone (without viable tumour cells) represent treatment response and do NOT constitute residual tumour for ypT or ypN staging."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_trg_fibrosis.jpg",
+                "caption": "Neoadjuvant treatment effect with prominent mural fibrosis and residual rare neoplastic glands (H&E): dense eosinophilic scar tissue replacing prior tumour bed.",
+                "credit": "Thies et al., Front Oncol 2013, Fig 2A (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_trg_acellular_mucin.jpg",
+                "caption": "Post-therapy acellular mucin pools in the bowel wall (H&E): lakes of mucin devoid of viable tumour cells represent treatment response and do not upstage ypT or ypN.",
+                "credit": "Thies et al., Front Oncol 2013, Fig 2C (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Treatment effect / tumour regression grading",
+                "url": "https://www.pathologyoutlines.com/topic/colontumorneoadjuvant.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "proximalMargin",
@@ -939,7 +1239,52 @@
         "Isolated loss of MSH6",
         "Pending"
       ],
-      "default": "Not performed"
+      "default": "Not performed",
+      "reference": {
+        "title": "Mismatch repair (MMR) immunohistochemistry",
+        "intro": "Universal four-antibody MMR testing (MLH1, PMS2, MSH2, MSH6) screens for Lynch syndrome and guides immunotherapy and stage II adjuvant chemotherapy.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Intact (pMMR) vs Deficient (dMMR) & subclonal pitfalls",
+            "points": [
+              "Intact (pMMR): unequivocal nuclear staining in tumour cells (even focal or weaker than internal control) with positive internal control (stromal lymphocytes, fibroblasts or normal crypt bases).",
+              "Loss (dMMR): complete absence of nuclear staining in all tumour cells accompanied by crisp nuclear positivity in adjacent internal control cells (most commonly paired MLH1/PMS2 or MSH2/MSH6 loss).",
+              "Isolated MSH6 loss or patchy/subclonal MSH6 loss may occur after neoadjuvant chemoradiation or secondary somatic MSH6 frameshift — correlate with pre-treatment biopsy and MSI PCR/NGS."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_msh2_intact.jpg",
+                "caption": "Intact nuclear MSH2 expression in colorectal adenocarcinoma (IHC): uniform strong nuclear positivity across tumour nuclei matching stromal internal controls.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:MSI-H_colorectal_adenocarcinoma_-_MSH2.jpg"
+              },
+              {
+                "src": "assets/reference/mmr_msi/mlh1_loss.jpg",
+                "caption": "MLH1 loss in dMMR colorectal adenocarcinoma (IHC): complete loss of nuclear expression in tumour glands contrasting with crisp positive nuclear staining in background stromal lymphocytes.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_MMR_-_MLH1_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/mmr_msi/msh6_indeterminate.jpg",
+                "caption": "Equivocal / weak patchy MSH6 staining (IHC): focal weak tumour nuclear positivity illustrating a subclonal or technical pitfall requiring repeat IHC or MSI molecular testing.",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_indeterminate_expression_of_MSH-6.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — MMR / MSI testing in colorectal carcinoma",
+                "url": "https://www.pathologyoutlines.com/topic/colontumormsi.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ancillary",

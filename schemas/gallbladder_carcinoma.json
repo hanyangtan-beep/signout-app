@@ -267,7 +267,116 @@
         "Other (specify)",
         "Carcinoma, type cannot be determined"
       ],
-      "default": "Adenocarcinoma, biliary type"
+      "default": "Adenocarcinoma, biliary type",
+      "reference": {
+        "title": "Gallbladder carcinoma histologic types & variants (WHO 5th)",
+        "intro": "Conventional biliary-type adenocarcinoma accounts for > 85% of gallbladder carcinomas. Distinguish papillary / ICPN-associated carcinoma (generally better prognosis) from aggressive mucinous, signet-ring cell, and adenosquamous variants.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Conventional biliary-type adenocarcinoma",
+            "points": [
+              "Angulated infiltrating glands, tubules, and nests lined by cuboidal-to-columnar cells with pleomorphic hyperchromatic nuclei and dense desmoplastic stroma.",
+              "Actively screen the perimuscular connective tissue for lymphovascular and perineural invasion, both strong adverse prognostic indicators."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Gallbladder Adenocarcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_adeno_conventional.jpg",
+                "caption": "Conventional gallbladder adenocarcinoma (biliary type): irregular angulated infiltrating glands lined by atypical columnar cells within desmoplastic stroma (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_adenocarcinoma_(2)_histopathology.jpg"
+              },
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_adeno_pleomorphic.jpg",
+                "caption": "Moderately-to-poorly differentiated gallbladder adenocarcinoma: crowded irregular glandular and solid tumour nests with marked nuclear pleomorphism (H&E).",
+                "credit": "K C Geetika & Talwar OP, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_gallbladder_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_adeno_lvi.jpg",
+                "caption": "Lymphatic invasion in gallbladder adenocarcinoma: cohesive tumour cluster within an endothelium-lined lymphatic channel (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_adenocarcinoma_(3)_lymphatic_invasion_histopathology.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Papillary / ICPN-associated invasive carcinoma",
+            "points": [
+              "Exophytic mass-forming intracholecystic papillary neoplasm (>= 1 cm) with an associated invasive carcinoma component (usually pancreatobiliary-type tubular adenocarcinoma).",
+              "Measure and stage ONLY the invasive component (size and depth of wall invasion) — submit the entire base of an ICPN before excluding invasion."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Intracholecystic Papillary Neoplasm (ICPN)",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_icpn_invasive_lp.jpg",
+                "caption": "ICPN with associated invasive adenocarcinoma (low power): arborising intraluminal papillary neoplasm (top) with invasive malignant glands extending into the gallbladder wall below (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:GallBladder_IntracysticPapillaryNeoplasm_WA_InvasiveAdenocarcinoma_LP_CTR.jpg"
+              },
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_icpn_invasive_hp.jpg",
+                "caption": "ICPN-associated invasive adenocarcinoma (high power): irregular invasive biliary glands eliciting stromal desmoplasia beneath the papillary precursor (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:GallBladder_IntracysticPapillaryNeoplasm_WA_InvasiveAdenocarcinoma_HP_CTR.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous, signet-ring cell & adenosquamous variants",
+            "points": [
+              "Mucinous adenocarcinoma: > 50% extracellular stromal mucin lakes containing floating neoplastic strips; often presents at advanced stage.",
+              "Signet-ring cell carcinoma (> 50% signet-ring cells) and adenosquamous carcinoma (>= 25% squamous differentiation with keratinisation / p40+) carry poor prognosis."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Gallbladder Carcinoma Variants",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_signet_ring.jpg",
+                "caption": "Signet-ring cell adenocarcinoma in the gallbladder wall: infiltrating discohesive tumour cells with prominent intracytoplasmic mucin vacuoles displacing hyperchromatic nuclei eccentrically (H&E).",
+                "credit": "Ed Uthman, MD, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Signet_Ring_Cell_Adenocarcinoma_in_Gallbladder_Wall_(12174730663).jpg"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/mucinous_adeno.jpg",
+                "caption": "Mucinous adenocarcinoma pattern (GI reference example): dissecting extracellular mucin pools containing floating malignant glandular clusters (H&E).",
+                "credit": "Patho",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_adenocarcinoma_of_the_colon,_HE_5.JPG"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_adenosquamous.jpg",
+                "caption": "Adenosquamous carcinoma pattern (pancreatobiliary reference): sheets of malignant squamous epithelium juxtaposed with invasive adenocarcinoma glands (H&E).",
+                "credit": "Yeung et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_adenosquamous_carcinoma_of_the_pancreas.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -335,7 +444,89 @@
       ],
       "default": [
         "Invades muscular layer"
-      ]
+      ],
+      "reference": {
+        "title": "Gallbladder staging landmarks: RAS mimic vs pT1, pT2a vs pT2b, and pT3–pT4",
+        "intro": "AJCC 8th edition splits pT2 into peritoneal side (pT2a, covered by visceral serosa) vs hepatic side (pT2b, facing the liver bed with no serosa). Never overstage carcinoma in situ colonising deep Rokitansky–Aschoff sinuses (RAS) as pT2 invasive carcinoma.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Rokitansky–Aschoff sinus (RAS) mimic vs true invasive carcinoma (pT1a–pT1b)",
+            "points": [
+              "Rokitansky–Aschoff sinuses and adenomyomatous hyperplasia produce deep, smooth-contoured epithelial outpouchings perpendicular to the lumen surrounded by lamina propria-like cuffing and hypertrophic smooth muscle — NOT desmoplasia.",
+              "High-grade BilIN extending down an RAS remains pTis unless neoplastic glands breach the sinus basement membrane into desmoplastic stroma; true pT1a invades lamina propria and pT1b invades the muscularis."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Rokitansky-Aschoff Sinuses & Gallbladder pT1 Staging",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_rokitansky_aschoff.jpg",
+                "caption": "Rokitansky–Aschoff sinus (benign mimic): smooth-bordered outpouching of benign biliary mucosa herniating through the muscular layer into perimuscular tissue without desmoplasia or atypia (H&E).",
+                "credit": "Ed Uthman, MD, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Rokitansky-Aschoff_Sinus,_Gallbladder_(3704042503).jpg"
+              },
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_adenomyomatosis_ras.jpg",
+                "caption": "Adenomyomatous hyperplasia (deep RAS mimic): dilated smooth-contoured epithelial invaginations encircled by hyperplastic smooth muscle bundles — do not mistake for muscular invasion (H&E).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenomyomatous_hyperplasia_of_the_gallbladder,_HE_1.JPG"
+              }
+            ]
+          },
+          {
+            "heading": "Perimuscular connective tissue: peritoneal side (pT2a) vs hepatic side (pT2b)",
+            "points": [
+              "The gallbladder wall has NO muscularis mucosae and NO submucosa: mucosa (epithelium + lamina propria) sits directly on a single muscular layer, followed by perimuscular connective tissue.",
+              "pT2a: invades perimuscular connective tissue on the peritoneal side (free surface covered by serosal mesothelium) without serosal perforation.",
+              "pT2b: invades perimuscular connective tissue on the hepatic side (embedded in the liver bed, lacking serosa — rich venous/lymphatic drainage into liver) without direct hepatic parenchymal invasion. Ink hepatic vs peritoneal sides differently at grossing."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Gallbladder Carcinoma pT2a vs pT2b Staging",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_wall_normal.jpg",
+                "caption": "Normal gallbladder wall histology (anatomic landmarks): mucosal folds and lamina propria (top), irregular smooth muscle bundles (centre), and underlying perimuscular connective tissue (bottom) — distinguish pT1a (lamina propria), pT1b (muscle), and pT2a/pT2b (perimuscular) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_-_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Serosal perforation, direct hepatic & extrahepatic organ invasion (pT3–pT4)",
+            "points": [
+              "pT3: perforates the serosa (visceral peritoneum) and/or directly invades the liver and/or ONE adjacent extrahepatic organ (stomach, duodenum, colon, pancreas, omentum, or extrahepatic bile ducts).",
+              "pT4: invades the main portal vein or hepatic artery, OR invades TWO OR MORE extrahepatic organs or structures."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Gallbladder Carcinoma pT3 & pT4 Staging",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/bile_duct_carcinoma/ebdc_cholangioca_he.jpg",
+                "caption": "Desmoplastic invasive biliary adenocarcinoma (biliary reference): infiltrating irregular malignant glands eliciting dense fibrous stroma — direct penetration into hepatic parenchyma across the cystic plate assigns pT3 (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "extensionDetail",
@@ -469,7 +660,66 @@
         "Cannot be assessed",
         "Not applicable"
       ],
-      "default": "All margins negative for high-grade intraepithelial neoplasia"
+      "default": "All margins negative for high-grade intraepithelial neoplasia",
+      "reference": {
+        "title": "Precursors & cystic duct margin dysplasia: BilIN & ICPN",
+        "intro": "Evaluate the cystic duct resection margin separately for invasive carcinoma and high-grade biliary intraepithelial neoplasia (BilIN / CIS). Low-grade BilIN at the cystic duct margin is not reported as positive for high-grade IEN.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Low-grade vs high-grade BilIN (biliary intraepithelial neoplasia)",
+            "points": [
+              "Low-grade BilIN: pseudostratified columnar epithelium with mild-to-moderate nuclear atypia confined to the basal two-thirds and preserved polarity; distinguish from reactive cholecystitis (which shows surface maturation and prominent inflammation).",
+              "High-grade BilIN (CIS): full-thickness nuclear stratification, complete loss of polarity, marked pleomorphism, complex micropapillary/cribriform tufting, and aberrant p53 / loss of SMAD4."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Biliary Intraepithelial Neoplasia (BilIN)",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/bile_duct_carcinoma/ebdc_bilin_dysplasia.jpg",
+                "caption": "Low-grade BilIN of the gallbladder: pseudostratified hyperchromatic columnar epithelium with mild-to-moderate atypia and retained nuclear polarity (H&E).",
+                "credit": "Ed Uthman",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_Biliary_Intraepithelial_Neoplasia_of_the_Gallbladder_(51031106572).jpg"
+              },
+              {
+                "src": "assets/reference/gallbladder_carcinoma/biliary_ipn_papillary.jpg",
+                "caption": "Papillary biliary epithelial dysplasia (IPN reference): complex papillary fronds lined by stratified dysplastic biliary epithelium illustrating high-grade architectural atypia (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:BileDuct_IntraductalPapillaryNeoplasm_MP_CTR.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Intracholecystic papillary neoplasm (ICPN) with high-grade dysplasia",
+            "points": [
+              "Intraluminal mass-forming papillary/tubular pre-invasive neoplasm >= 1.0 cm in the gallbladder (gallbladder counterpart of IPMN/IPNB); lineages include biliary, gastric, intestinal, and oncocytic.",
+              "Report highest grade of dysplasia (low-grade vs high-grade) and sample thoroughly to rule out an associated invasive carcinoma."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Intracholecystic Papillary Neoplasm (ICPN)",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_icpn_hgd.jpg",
+                "caption": "Intracholecystic papillary neoplasm (ICPN) with high-grade dysplasia: crowded branching papillae lined by stratified severely atypical biliary cells with loss of polarity and hyperchromatic nuclei (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_IntracysticPapillaryNeoplasm_HighGradeDysplasia_MP_PA.JPG"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "hgIENDetail",

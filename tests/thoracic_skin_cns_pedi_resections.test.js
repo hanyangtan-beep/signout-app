@@ -193,7 +193,7 @@ test('Wave 2 reference galleries: JPEGs <= 900px/150kB, non-commercial open lice
   const EXPECTED = {
     mesothelioma: 1,
     thymic_tumour: 3,
-    melanoma: 1,
+    melanoma: 16,
     meningioma: 2,
     ewing_sarcoma: 1,
     rhabdomyosarcoma: 1,

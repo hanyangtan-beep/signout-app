@@ -348,7 +348,97 @@
         "Phyllodes tumor, malignant",
         "No tumor"
       ],
-      "default": "Phyllodes tumor, benign"
+      "default": "Phyllodes tumor, benign",
+      "reference": {
+        "title": "Phyllodes tumour grading — Benign, Borderline & Malignant (WHO 5th edition)",
+        "intro": "Integrated assessment of stromal cellularity, atypia, mitotic rate, stromal overgrowth, tumour border and heterologous elements (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Benign phyllodes tumour (vs cellular fibroadenoma)",
+            "points": [
+              "Exaggerated leaf-like architecture with mild stromal cellularity, mild/no atypia, <5 mitoses/10 HPF (<2.5/mm2), no stromal overgrowth and well-circumscribed pushing borders",
+              "Distinguished from fibroadenoma by more pronounced leaf-like clefts, increased stromal cellularity and subepithelial stromal condensation"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/phyllodes_benign.jpg",
+                "caption": "Benign phyllodes tumour: exaggerated intracanalicular leaf-like fronds projecting into slit-like clefts lined by benign bilayered epithelium, with mild stromal hypercellularity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_leaflike.jpg",
+                "caption": "Phyllodes tumour leaf-like architecture: broad club-shaped stromal projections covered by benign bilayered epithelium protruding into elongated branching clefts (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/fibroadenoma.jpg",
+                "caption": "Fibroadenoma (benign mimic): well-circumscribed biphasic fibroepithelial lesion with uniformly low stromal cellularity and compressed ducts lacking phyllodes leaf-like expansion (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_proliferating_stroma.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Borderline phyllodes tumour",
+            "points": [
+              "Intermediate features: moderate stromal cellularity, mild-to-moderate atypia, 5–9 mitoses/10 HPF (2.5 to <5/mm2), absent or focal stromal overgrowth and circumscribed or focally permeative borders",
+              "Carries elevated local recurrence risk (~15–25%); clear surgical margins are critical"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_borderline_cellularity.jpg",
+                "caption": "Borderline-to-malignant phyllodes stromal cellularity and atypia: moderately-to-markedly cellular fascicles of plump spindle stromal cells with overlapping enlarged nuclei (H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3F (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_permeative_border.jpg",
+                "caption": "Infiltrative (permeative) tumour border: cellular neoplastic stromal fascicles extending as irregular tongues into adjacent breast stroma and adipose tissue (H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3H (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              }
+            ]
+          },
+          {
+            "heading": "Malignant phyllodes tumour",
+            "points": [
+              "Marked stromal cellularity, marked nuclear atypia, >= 10 mitoses/10 HPF (>= 5/mm2), stromal overgrowth and diffuse permeative borders",
+              "Presence of malignant heterologous sarcomatous elements (liposarcoma excluding well-differentiated liposarcoma, osteosarcoma, chondrosarcoma, rhabdomyosarcoma) mandates a malignant diagnosis regardless of other parameters"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/phyllodes_malignant.jpg",
+                "caption": "Malignant phyllodes tumour: markedly hypercellular sarcomatous stroma with overlapping pleomorphic spindle-to-polygonal nuclei and brisk mitotic activity (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_malignant_low.jpg",
+                "caption": "Malignant phyllodes tumour (low power): leaf-like epithelial clefts on the left giving way to marked stromal hypercellularity and infiltrative permeative extension into surrounding adipose tissue on the right (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour.jpg"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_heterologous_chondro.jpg",
+                "caption": "Malignant heterologous chondrosarcomatous differentiation in phyllodes tumour: malignant chondrocytes with pleomorphic hyperchromatic nuclei within lacunae in cartilaginous matrix (automatically classifies as malignant; H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3G (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stromalCellularity",
@@ -360,7 +450,73 @@
         "Moderate (some overlapping stromal nuclei)",
         "Marked (many overlapping stromal nuclei)"
       ],
-      "default": "Mild (stromal nuclei are non-overlapping)"
+      "default": "Mild (stromal nuclei are non-overlapping)",
+      "reference": {
+        "title": "Phyllodes stromal cellularity (Mild / Moderate / Marked)",
+        "intro": "Evaluate stromal nuclear density in the most cellular areas, noting subepithelial condensation beneath benign clefts (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Mild stromal cellularity",
+            "points": [
+              "Modestly increased stromal cellularity compared with normal intralobular stroma; stromal nuclei remain evenly spaced and non-overlapping"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_mild_cellularity.jpg",
+                "caption": "Benign phyllodes tumour — mild stromal cellularity: evenly spaced non-overlapping spindle-cell nuclei with subtle subepithelial condensation beneath benign bilayered epithelium (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_benign_phyllodes_tumor_with_mildly_increased_stromal_cellularity.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/phyllodes_benign.jpg",
+                "caption": "Benign phyllodes tumour: exaggerated intracanalicular leaf-like fronds projecting into slit-like clefts lined by benign bilayered epithelium, with mild stromal hypercellularity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour_-_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Moderate stromal cellularity",
+            "points": [
+              "Intermediate density with some overlapping stromal nuclei and recognisable fascicular stromal expansion"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_borderline_cellularity.jpg",
+                "caption": "Borderline-to-malignant phyllodes stromal cellularity and atypia: moderately-to-markedly cellular fascicles of plump spindle stromal cells with overlapping enlarged nuclei (H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3F (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              }
+            ]
+          },
+          {
+            "heading": "Marked stromal cellularity",
+            "points": [
+              "Densely packed sarcomatous sheets with many overlapping hyperchromatic or pleomorphic nuclei"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/phyllodes_malignant.jpg",
+                "caption": "Malignant phyllodes tumour: markedly hypercellular sarcomatous stroma with overlapping pleomorphic spindle-to-polygonal nuclei and brisk mitotic activity (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_stromal_overgrowth.jpg",
+                "caption": "Stromal overgrowth in malignant phyllodes tumour: expansive sarcomatous stromal proliferation occupying a full low-power (40x total magnification) field devoid of epithelial elements (H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3I (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stromalAtypia",
@@ -373,7 +529,58 @@
         "Moderate (more variation in nuclear size and irregular nuclear membranes)",
         "Marked (marked nuclear pleomorphism, hyperchromasia, and irregular nuclear contours)"
       ],
-      "default": "Mild (minimal variation in nuclear size, even chromatin, and smooth nuclear contours)"
+      "default": "Mild (minimal variation in nuclear size, even chromatin, and smooth nuclear contours)",
+      "reference": {
+        "title": "Phyllodes stromal nuclear atypia",
+        "intro": "Grade nuclear size variation, chromatin quality, nuclear membrane irregularity and mitotic activity within the stromal component (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "None to mild stromal atypia",
+            "points": [
+              "Uniform bland spindle nuclei with minimal size variation, smooth nuclear contours, fine chromatin and rare or absent mitoses"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_mild_atypia.jpg",
+                "caption": "Mild stromal nuclear atypia in benign phyllodes tumour: spindle stromal cells show minimal nuclear size variation, smooth contours and even chromatin without mitoses (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumor_with_mild_stromal_atypia.jpg"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_mild_cellularity.jpg",
+                "caption": "Benign phyllodes tumour — mild stromal cellularity: evenly spaced non-overlapping spindle-cell nuclei with subtle subepithelial condensation beneath benign bilayered epithelium (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_benign_phyllodes_tumor_with_mildly_increased_stromal_cellularity.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Moderate to marked stromal atypia",
+            "points": [
+              "Moderate atypia: enlarged plump nuclei with moderate size/contour variation; marked atypia: overt nuclear pleomorphism, hyperchromasia, prominent nucleoli and brisk mitoses (>= 10/10 HPF)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_borderline_cellularity.jpg",
+                "caption": "Borderline-to-malignant phyllodes stromal cellularity and atypia: moderately-to-markedly cellular fascicles of plump spindle stromal cells with overlapping enlarged nuclei (H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3F (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/phyllodes_malignant.jpg",
+                "caption": "Malignant phyllodes tumour: markedly hypercellular sarcomatous stroma with overlapping pleomorphic spindle-to-polygonal nuclei and brisk mitotic activity (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour_high_magnification.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stromalOvergrowth",
@@ -385,7 +592,58 @@
         "Present",
         "Cannot be determined"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Stromal overgrowth (40x total magnification / 4x objective field)",
+        "intro": "Defined by at least one low-power (4x objective, 40x total magnification) microscopic field composed entirely of stroma without any epithelial elements (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Absent (preserved biphasic architecture)",
+            "points": [
+              "Benign bilayered epithelial clefts and leaf-like fronds remain distributed across every 4x objective field"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_leaflike.jpg",
+                "caption": "Phyllodes tumour leaf-like architecture: broad club-shaped stromal projections covered by benign bilayered epithelium protruding into elongated branching clefts (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/phyllodes_benign.jpg",
+                "caption": "Benign phyllodes tumour: exaggerated intracanalicular leaf-like fronds projecting into slit-like clefts lined by benign bilayered epithelium, with mild stromal hypercellularity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour_-_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Present (pure stromal field)",
+            "points": [
+              "Broad, uninterrupted expanse of sarcomatous stroma filling an entire 4x objective field (~22 mm2) with no epithelial ducts or clefts; strongly favours malignant phyllodes tumour"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_stromal_overgrowth.jpg",
+                "caption": "Stromal overgrowth in malignant phyllodes tumour: expansive sarcomatous stromal proliferation occupying a full low-power (40x total magnification) field devoid of epithelial elements (H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3I (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_malignant_low.jpg",
+                "caption": "Malignant phyllodes tumour (low power): leaf-like epithelial clefts on the left giving way to marked stromal hypercellularity and infiltrative permeative extension into surrounding adipose tissue on the right (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mitoticMode",
@@ -427,7 +685,51 @@
         "Infiltrative (permeative), extensive",
         "Cannot be determined"
       ],
-      "default": "Circumscribed (well-defined; pushing)"
+      "default": "Circumscribed (well-defined; pushing)",
+      "reference": {
+        "title": "Histologic tumour border (Circumscribed vs Permeative)",
+        "intro": "Assess the tumour-to-parenchyma interface at low power across multiple peripheral blocks (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Circumscribed (well-defined, pushing)",
+            "points": [
+              "Smooth rounded pushing contour separating tumour stroma from adjacent breast fat and parenchyma; typical of benign phyllodes tumour"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_circumscribed_border.jpg",
+                "caption": "Circumscribed (pushing) tumour border: well-defined smooth interface cleanly separating benign phyllodes tumour from surrounding breast adipose tissue (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_benign_phyllodes_tumor_with_well-defined_border.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Infiltrative (permeative), focal or extensive",
+            "points": [
+              "Irregular tongues of cellular tumour stroma insinuating between adipocytes and entrapping native breast lobules; focal in borderline and extensive in malignant phyllodes tumour"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_permeative_border.jpg",
+                "caption": "Infiltrative (permeative) tumour border: cellular neoplastic stromal fascicles extending as irregular tongues into adjacent breast stroma and adipose tissue (H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3H (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_malignant_low.jpg",
+                "caption": "Malignant phyllodes tumour (low power): leaf-like epithelial clefts on the left giving way to marked stromal hypercellularity and infiltrative permeative extension into surrounding adipose tissue on the right (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "heterologous",
@@ -443,7 +745,45 @@
       ],
       "default": [
         "Not identified"
-      ]
+      ],
+      "reference": {
+        "title": "Malignant heterologous sarcomatous elements",
+        "intro": "Any unequivocal malignant heterologous mesenchymal component (excluding well-differentiated liposarcoma) upgrades a phyllodes tumour directly to malignant (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Malignant heterologous differentiation",
+            "points": [
+              "Most commonly dedifferentiated/pleomorphic liposarcoma, chondrosarcoma, osteosarcoma or rhabdomyosarcoma; MDM2 amplification distinguishes well-differentiated/dedifferentiated liposarcoma",
+              "Exclude metaplastic (sarcomatoid) breast carcinoma with a keratin panel (AE1/AE3, CK5/6, 34betaE12) and p63 when epithelial clefts are sparse"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/phyllodes/phyllodes_heterologous_chondro.jpg",
+                "caption": "Malignant heterologous chondrosarcomatous differentiation in phyllodes tumour: malignant chondrocytes with pleomorphic hyperchromatic nuclei within lacunae in cartilaginous matrix (automatically classifies as malignant; H&E).",
+                "credit": "Chun et al., Front Oncol 2024, Fig 3G (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834766/"
+              }
+            ]
+          },
+          {
+            "heading": "High-grade homologous stromal sarcoma (no heterologous elements)",
+            "points": [
+              "Undifferentiated pleomorphic or fibrosarcomatous stromal overgrowth without specific mesenchymal lineage differentiation"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/phyllodes_malignant.jpg",
+                "caption": "Malignant phyllodes tumour: markedly hypercellular sarcomatous stroma with overlapping pleomorphic spindle-to-polygonal nuclei and brisk mitotic activity (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour_high_magnification.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "heterologousDetail",
