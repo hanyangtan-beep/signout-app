@@ -201,16 +201,21 @@ await check('the CNS code loads only when a CNS form opens, and the CNS tools th
   const early = asked.filter((p) => /^chunks\/cns/.test(p));
   assert(!early.length, `CNS chunks fetched at start-up: ${early.join(', ')}`);
   await page.locator('select.part-template').first().selectOption('cns_tumour');
-  const btn = page.locator('#part-panel .part-actions button', { hasText: 'Guided intake' }).first();
+  const algoBtn = page.locator('#part-panel .part-actions button', { hasText: 'Algorithm' }).first();
+  await algoBtn.waitFor({ state: 'visible', timeout: 10000 });
+  const btn = page.locator('#part-panel .cns-algo-strip button', { hasText: 'Guided intake' }).first();
   await btn.waitFor({ state: 'visible', timeout: 10000 });
   await btn.click();
   await page.waitForSelector('#part-panel .wiz .wiz-q', { timeout: 5000 });
+  await algoBtn.click();
+  await page.waitForSelector('#dlg-pathway[open] .cns-algo-split', { timeout: 5000 });
+  await page.locator('#pathway-close').click();
   const late = asked.filter((p) => /^chunks\/cns/.test(p));
   assert(late.length >= 3, `CNS chunks after opening the form: ${late.join(', ') || 'none'}`);
   const fatal = fatalErrors(errors);
   await ctx.close();
   assert(!fatal.length, `console errors:\n${fatal.slice(0, 5).join('\n')}`);
-  return `${late.length} CNS chunks, fetched with the form; the guided intake opens`;
+  return `${late.length} CNS chunks, fetched with the form; unified algorithm and guided intake open`;
 });
 
 await check('suggest a change opens its pre-filled form from the header and from a part, with the build id', async () => {

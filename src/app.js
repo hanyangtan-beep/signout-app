@@ -4,7 +4,7 @@ import { loadManifest, loadPlanned, loadTemplate } from './registry.js';
 import { startOffline, offlineRunning, releaseReady, handOver } from './offline.js';
 import { rowGroups, standalonePlanned, biopsyRow, groupBySystem, selectorGroups, rankTemplates, labelOf, isBiopsy, pushRecent, togglePin, rowOfKind, KIND_LABEL } from './picker.js';
 import {
-  createCase, createPart, relabel, isVisible, optionsFor, normalisePart, generateCase, caseOptions, templateIdOf, templatesInUse, snippetsFor, toggleOption, applyPreset,
+  createCase, createPart, defaultValues, relabel, isVisible, optionsFor, normalisePart, generateCase, caseOptions, templateIdOf, templatesInUse, snippetsFor, toggleOption, applyPreset,
   applyLinkedDefaults, applyDerived
 } from './engine.js';
 import { loadDraft, setDraftOwner, saveCase as cacheCase, clearCase, copyText } from './store.js';
@@ -40,17 +40,22 @@ import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vet
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
 import { EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields, CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields, INTAKE_RESPONSE_SCHEMA, isComplexIntake, buildIntakePrompt, parseIntakeReply, vetIntakeParts } from './aiextract.js';
 
-// The CNS-only code (guided intake, pathway drawer and family plates, about 180 kB) loads the
-// first time a CNS form opens rather than at start-up (docs/specs/speed.md, Phase 79). ensureTemplate
-// waits for it whenever a template asks the CNS questions, so a CNS part never renders without it;
-// until then the three support checks answer no, which is the right answer for every other form.
+// The CNS-only code (guided intake, pathway algorithm, family plates and live layered summary)
+// loads the first time a CNS form opens rather than at start-up (docs/specs/speed.md, Phase 79).
+// ensureTemplate waits for it whenever a template asks the CNS questions, so a CNS part never
+// renders without it; until then the support checks answer no, which is right for every other form.
 let cns = null;
 const CNS_FIELDS = new Set(['idhBranch', 'molStatus', 'dxFamily']);
 const needsCns = (s) => (s?.fields || []).some((f) => CNS_FIELDS.has(f.id));
 async function loadCns() {
   if (!cns) {
-    const [wizard, pathways, plates] = await Promise.all([import('./cnswizard.js'), import('./cnspathway.js'), import('./cnsplates.js')]);
-    cns = { ...wizard, ...pathways, ...plates };
+    const [wizard, pathways, plates, layers] = await Promise.all([
+      import('./cnswizard.js'),
+      import('./cnspathway.js'),
+      import('./cnsplates.js'),
+      import('../generators/cns_layers.js'),
+    ]);
+    cns = { ...wizard, ...pathways, ...plates, layers };
   }
   return cns;
 }
@@ -65,10 +70,42 @@ const atDefault = (...a) => cns.atDefault(...a);
 const cautions = (...a) => cns.cautions(...a);
 const pathway = (...a) => cns.pathway(...a);
 const pathwayChart = (...a) => cns.pathwayChart(...a);
+const nodeFields = (...a) => cns.nodeFields(...a);
+const upstreamKeys = (...a) => cns.upstreamKeys(...a);
+const nextOutstanding = (...a) => cns.nextOutstanding(...a);
+const isAdultGliomaFamily = (...a) => cns.isAdultGliomaFamily(...a);
+const clearUntouchedGliomaDefaults = (...a) => cns.clearUntouchedGliomaDefaults(...a);
+const isDefaultOnlyNode = (...a) => cns.isDefaultOnlyNode(...a);
 const plateFor = (...a) => cns.plateFor(...a);
 const plateSelection = (...a) => cns.plateSelection(...a);
 const plateChart = (...a) => cns.plateChart(...a);
 const plateEntries = (...a) => cns.plateEntries(...a);
+const plateEntityFields = (...a) => cns.plateEntityFields(...a);
+const plateDiscriminatorStates = (...a) => cns.plateDiscriminatorStates(...a);
+const plateApplyEntity = (...a) => cns.plateApplyEntity(...a);
+
+// Session-only field-touch tracker (WeakMap per part; never persisted in case_json or printed).
+// Lets the CNS algorithm tell untouched schema defaults apart from pathologist-recorded answers
+// without altering any schema defaults or golden fixtures.
+const touchedFieldsMap = new WeakMap();
+function touchedSetFor(part) {
+  if (!part) return new Set();
+  let set = touchedFieldsMap.get(part);
+  if (!set) { set = new Set(); touchedFieldsMap.set(part, set); }
+  return set;
+}
+function markFieldTouched(part, fieldId) {
+  if (part && fieldId) touchedSetFor(part).add(fieldId);
+}
+function markAllPopulatedTouched(caseState) {
+  for (const part of caseState?.parts || []) {
+    const set = touchedSetFor(part);
+    for (const [k, v] of Object.entries(part.values || {})) {
+      const empty = Array.isArray(v) ? !v.length : v === undefined || v === null || v === '' || v === false;
+      if (!empty) set.add(k);
+    }
+  }
+}
 
 const $ = (sel) => document.querySelector(sel);
 const el = (tag, attrs = {}, ...children) => {
@@ -418,7 +455,9 @@ function loadExample() {
   const meta = state.caseState?.meta;
   const caseFields = {};
   for (const f of s.caseFields || []) if (ex[f.id] !== undefined) caseFields[f.id] = ex[f.id];
-  setCase({ schemaId: s.id, schemaVersion: s.version, caseTitle: ex.caseTitle || '', ...caseFields, options: { ...ex.options }, parts: ex.parts, meta: { ...meta, accession: meta?.accession || '' } }, 0);
+  const cs = { schemaId: s.id, schemaVersion: s.version, caseTitle: ex.caseTitle || '', ...caseFields, options: { ...ex.options }, parts: ex.parts, meta: { ...meta, accession: meta?.accession || '' } };
+  markAllPopulatedTouched(cs);
+  setCase(cs, 0);
   toast('Example loaded');
 }
 
@@ -611,6 +650,7 @@ function copyFromPrevious(i) {
   const part = state.caseState.parts[i];
   part.templateId = templateIdOf(state.caseState, prev);
   part.values = JSON.parse(JSON.stringify(prev.values));
+  touchedFieldsMap.set(part, new Set(touchedSetFor(prev)));
   syncPrimary();
   render();
 }
@@ -621,11 +661,22 @@ function setValue(fieldId, value) {
   markDirty();
   const part = activePart();
   const before = part.values[fieldId];
+  markFieldTouched(part, fieldId);
   part.values[fieldId] = value;
+  let clearedCount = 0;
+  if (fieldId === 'dxFamily' && cns && !isAdultGliomaFamily(value) && (!before || isAdultGliomaFamily(before))) {
+    const s = schemaOf(part);
+    const { patch, cleared } = clearUntouchedGliomaDefaults(part.values, defaultValues(s, state.activePart), touchedSetFor(part));
+    if (cleared.length) {
+      Object.assign(part.values, patch);
+      clearedCount = cleared.length;
+    }
+  }
   applyLinkedDefaults(schema(), part, fieldId, before);
   applyDerived(templateOf(part).generator, part, fieldId);
   normalisePart(schema(), part);
   render();
+  if (clearedCount) toast(`Cleared ${clearedCount} untouched glioma default${clearedCount === 1 ? '' : 's'} for ${value}`);
 }
 
 // ---------- rendering ----------
@@ -643,6 +694,9 @@ function render() {
   renderMeta();
   renderIntake();
   renderSaveStatus();
+  if (nodes.dlgPathway?.open && cns && state.caseState?.parts?.[algo.partIndex] && pathwaySupported(schemaOf(state.caseState.parts[algo.partIndex]))) {
+    renderAlgoModal();
+  }
 }
 
 // ---------- header rows: system buttons opening a compact menu (docs/specs/navigation.md) ----------
@@ -1167,11 +1221,11 @@ function focusFieldNode(node) {
   setTimeout(() => fieldEl.classList.remove('flash'), 900);
 }
 
-function renderField(field, part, index) {
+function renderField(field, part, index, idPrefix = 'f') {
   if (field.type === 'dishCounter') return dishCounterField(field, part);
   if (field.type === 'prostateCoreCalc') return prostateCoreCalcField(field, part);
   const visible = isVisible(field, part.values);
-  const id = `f-${part.label}-${field.id}`;
+  const id = `${idPrefix}-${part.label}-${field.id}`;
   const value = part.values[field.id];
   const empty = field.type !== 'checkbox' && (Array.isArray(value) ? !value.length : value === undefined || value === null || value === '');
   const wrap = el('div', { class: `field${visible ? '' : ' hidden'}${field.reference ? ' has-ref' : ''}${empty ? ' is-empty' : ''}`, 'data-field': field.id });
@@ -1181,18 +1235,23 @@ function renderField(field, part, index) {
       class: 'input', id, placeholder: field.placeholder || '', rows: field.type === 'textarea' ? 2 : undefined,
       oninput: (e) => {
         markDirty();
+        markFieldTouched(part, field.id);
         part.values[field.id] = e.target.value;
         wrap.classList.toggle('is-empty', e.target.value === '');
         // A derive hook may fill other fields from this one (the breast excision form reads the side and
         // margin from the specimen as received); they change in place, so the cursor stays in the box.
         const changed = applyDerived(templateOf(part).generator, part, field.id);
-        if (changed.length) syncControls(part, changed);
+        const toSync = idPrefix === 'algo' ? [field.id, ...changed] : changed;
+        if (toSync.length) syncControls(part, toSync);
         // Until 2026-10-23 a typed box changed what showed only through a derive hook, so fields keyed to a
         // typed value waited for the next redraw: the node fields on the colon, oral, skin SCC, ovary and vulva
         // forms, the benign thyroid nodule fields, and the pTNM override reason on the nine forms that show it
         // only once an override is typed. They now appear and go as the box is typed.
         if (changed.length || schemaOf(part).fields.some((f) => ruleReads(f.showIf, field.id))) syncVisibility(part);
         renderReport(); cacheCase(state.caseState);
+        if (nodes.dlgPathway?.open && cns && pathwaySupported(schemaOf(part))) {
+          renderAlgoModal({ keepInspector: true });
+        }
       }
     });
     if (field.type === 'text') input.type = 'text';
@@ -1570,7 +1629,8 @@ const ruleReads = (rule, fid) => !!rule && (rule.field === fid || [...(rule.all 
 /** Fields shown or hidden in place after a derive hook, or a typed box, changed the values their `showIf` reads. */
 function syncVisibility(part) {
   const s = schemaOf(part);
-  for (const node of [...nodes.panel.querySelectorAll('.field[data-field]'), ...nodes.macroPanel.querySelectorAll('.field[data-field]')]) {
+  const modalFields = nodes.dlgPathway?.open ? [...nodes.dlgPathway.querySelectorAll('.field[data-field]')] : [];
+  for (const node of [...nodes.panel.querySelectorAll('.field[data-field]'), ...nodes.macroPanel.querySelectorAll('.field[data-field]'), ...modalFields]) {
     const f = s.fields.find((x) => x.id === node.dataset.field);
     if (f) node.classList.toggle('hidden', !isVisible(f, part.values));
   }
@@ -1578,27 +1638,34 @@ function syncVisibility(part) {
 
 /** Controls whose values a derive hook rewrote, updated in place (a full redraw would take focus from the grid). */
 function syncControls(part, ids) {
+  const roots = [nodes.panel, nodes.macroPanel, ...(nodes.dlgPathway?.open ? [nodes.dlgPathway] : [])];
   for (const fid of ids) {
-    const node = fieldNode(fid);
-    if (!node) continue;
     const value = part.values[fid];
-    const control = node.querySelector('input.input, textarea.input, select.input');
-    if (control) {
-      control.value = value ?? '';
-      if (control.tagName === 'SELECT') syncSelectTitle(control);
-      continue;
+    const sel = `.field[data-field="${CSS.escape(fid)}"]`;
+    for (const root of roots) {
+      for (const node of root.querySelectorAll(sel)) {
+        const control = node.querySelector('input.input, textarea.input, select.input');
+        if (control) {
+          if (control !== document.activeElement) {
+            control.value = value ?? '';
+            if (control.tagName === 'SELECT') syncSelectTitle(control);
+          }
+          continue;
+        }
+        const box = node.querySelector('input[type="checkbox"]');
+        if (box) { box.checked = !!value; continue; }
+        node.querySelectorAll('.chips .chip').forEach((chip) => {
+          chip.setAttribute('aria-pressed', String(chip.lastChild?.textContent === labelFor(schemaOf(part).fields.find((f) => f.id === fid) || {}, value)));
+        });
+      }
     }
-    const box = node.querySelector('input[type="checkbox"]');
-    if (box) { box.checked = !!value; continue; }
-    node.querySelectorAll('.chips .chip').forEach((chip) => {
-      chip.setAttribute('aria-pressed', String(chip.lastChild?.textContent === labelFor(schemaOf(part).fields.find((f) => f.id === fid) || {}, value)));
-    });
   }
 }
 
 function focusField(fieldId) {
   requestAnimationFrame(() => {
-    const g = nodes.panel.querySelector(`.chips[data-field="${fieldId}"]`);
+    const g = (nodes.dlgPathway?.open && nodes.dlgPathway.querySelector(`.chips[data-field="${fieldId}"]`))
+      || nodes.panel.querySelector(`.chips[data-field="${fieldId}"]`);
     if (g) g.focus();
   });
 }
@@ -1670,17 +1737,15 @@ function wizardCard(s, part, i) {
       el('span', { class: 'wiz-hint', text: 'The form below is live throughout; answer here or there.' })));
 }
 
-// ---------- CNS pathway drawer (src/cnspathway.js) ----------
+// ---------- CNS pathway drawer & unified interactive algorithm (src/cnspathway.js, src/cnsplates.js) ----------
 //
-// A read-only flowchart of the published order, lit by the values already on the form. It writes
-// nothing: no field is set, no line is printed, no grade is proposed. The grade proposal and the
-// warnings live in generators/cns_layers.js and appear beside the report as they always have.
-//
-// Criterion text and source links here are panel text, exempt from the printed register in the way
-// the reference-gallery criteria are. Open state is per part and per session; nothing about the
-// drawer is saved with the case.
+// Criterion text, teaching copy and source links here are panel text, exempt from the printed
+// report register in the way reference-gallery criteria are. The modal opens read-only (opening
+// and closing without changing a control sets nothing and leaves the report untouched), and every
+// live control inside the docked inspector writes directly to the active part's ordinary form fields.
 
 const pathways = { open: {}, sel: {} };
+const algo = { partIndex: 0, tab: 'flowchart', selKey: null, plateSelKey: null, rendering: false };
 
 function pathwayOpen(i) { return !!pathways.open[i]; }
 function togglePathway(i) { pathways.open[i] = !pathways.open[i]; }
@@ -1691,11 +1756,58 @@ const PW_STATE = {
   na: { icon: '\u2014', label: 'not applicable' },
 };
 
-// The drawer beside the form is a list: stage headings in the published order, each criterion with
-// its state, its caveat, the test that would settle it and its source. A 460px column cannot show a
-// branch, so nothing here pretends to be a flowchart.
-//
-// The picture lives behind the Map button, in a full-width overlay - see pathwayChartDialog below.
+/** Compact inline Algorithm status strip shown at the top of CNS part panels. */
+function cnsAlgoStrip(s, part, i) {
+  if (!pathwaySupported(s)) return null;
+  const p = pathway(part.values);
+  const allNodes = p.stages.flatMap((st) => st.nodes);
+  const sat = allNodes.filter((n) => n.state === 'satisfied').length;
+  const out = allNodes.filter((n) => n.state === 'outstanding').length;
+  const total = sat + out;
+  const hasPlate = plateSupported(part.values);
+  const plate = hasPlate ? plateFor(part.values.dxFamily) : null;
+  const branchText = p.branch === 'none' && plate ? plate.title : p.title;
+  const progressText = total ? `${sat}/${total} recorded${out ? ` \u00b7 ${out} open` : ''}` : 'Ready';
+  const nextText = p.nextTest
+    ? `Next: ${p.nextTest}`
+    : (p.branch === 'none' && plate ? 'WHO family diagnostic plate available' : 'Pathway criteria complete');
+
+  return el('section', {
+    class: `cns-algo-strip${out ? ' has-outstanding' : ''}`,
+    'aria-label': 'CNS algorithmic diagnosis summary',
+  },
+    el('div', { class: 'cns-algo-meta' },
+      el('span', { class: 'cns-algo-branch', text: branchText }),
+      el('span', { class: 'cns-algo-progress', text: progressText }),
+      el('span', { class: 'cns-algo-next', text: nextText })),
+    el('div', { class: 'cns-algo-btns' },
+      el('button', {
+        type: 'button', class: 'btn small primary', text: 'Open algorithm',
+        title: 'Open the interactive CNS diagnostic algorithm (Alt+A)',
+        onclick: () => openPathwayChart(i),
+      }),
+      hasPlate ? el('button', {
+        type: 'button', class: 'btn ghost small', text: 'Family plate',
+        title: 'Open the interactive WHO family plate for this CNS tumour family',
+        onclick: () => openPathwayChart(i, { tab: 'plate' }),
+      }) : null,
+      wizardSupported(s) ? el('button', {
+        type: 'button', class: `btn small${wizardOpen(i) ? '' : ' ghost'}`,
+        text: wizardOpen(i) ? 'Close guided intake' : 'Guided intake',
+        title: wizardOpen(i)
+          ? 'Close the guided intake. Everything it recorded stays on the form.'
+          : 'Walk the diagnostic funnel one question at a time inside the form column.',
+        onclick: () => { toggleWizard(i); render(); },
+      }) : null,
+      el('button', {
+        type: 'button', class: `btn small${pathwayOpen(i) ? '' : ' ghost'}`,
+        text: pathwayOpen(i) ? 'Close pathway' : 'Pathway',
+        title: pathwayOpen(i)
+          ? 'Close the inline pathway list drawer.'
+          : 'Show the criteria as an inline read-only list above the form.',
+        onclick: () => { togglePathway(i); render(); },
+      })));
+}
 
 function pathwayNode(n) {
   const mark = PW_STATE[n.state] || PW_STATE.na;
@@ -1720,7 +1832,7 @@ function pathwayCard(part, i) {
         el('strong', { text: p.title }),
         el('p', { class: 'pw-lede', text: p.lede })),
       el('div', { class: 'pw-headbtns' },
-        el('button', { type: 'button', class: 'btn ghost small', text: 'Map', title: 'Draw the pathway as a flowchart', onclick: () => openPathwayChart(i) }),
+        el('button', { type: 'button', class: 'btn ghost small', text: 'Map', title: 'Open the interactive pathway flowchart', onclick: () => openPathwayChart(i) }),
         el('button', { type: 'button', class: 'btn ghost small', text: 'Close', onclick: () => { togglePathway(i); render(); } }))),
     p.nextTest
       ? el('p', { class: 'pw-next', text: `Next test: ${p.nextTest}` })
@@ -1728,18 +1840,10 @@ function pathwayCard(part, i) {
     ...p.stages.map((st) => el('section', { class: 'pw-stage' },
       el('h4', { class: 'pw-stage-h', text: st.label }),
       el('ul', { class: 'pw-nodes' }, ...st.nodes.map(pathwayNode)))),
-    el('p', { class: 'pw-foot', text: 'Read-only. This panel sets no field and prints nothing.' }));
+    el('p', { class: 'pw-foot', text: 'Read-only list. Open Map / Algorithm to edit directly on the chart. Nothing here is printed.' }));
 }
 
-// ---------- the flowchart, in a full-width overlay ----------
-//
-// The geometry comes from pathwayChart() in src/cnspathway.js, which is pure and tested: a 1200-wide
-// drawing box with the funnel as a left-to-right chain, the fork where the case leaves it, a greyed
-// stub for the branch not taken, and the branch stages as boxes along a second rail. Here the boxes
-// are positioned HTML so labels wrap, and only the connectors are SVG. Clicking a box shows that
-// criterion in the panel at the foot, one at a time.
-//
-// Read-only like the drawer: no field is set, no line is printed.
+// ---------- Unified interactive split-pane CNS Algorithm modal (#dlg-pathway) ----------
 
 const PWC_LEGEND = [
   ['satisfied', 'recorded'],
@@ -1762,7 +1866,6 @@ function pwcLinks(chart) {
   svg.setAttribute('width', chart.width);
   svg.setAttribute('height', chart.height);
   svg.setAttribute('aria-hidden', 'true');
-  // One arrowhead, shared: a flowchart without direction is just boxes.
   svg.insertAdjacentHTML('afterbegin', '<defs><marker id="pwc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 2L8 5L2 8z" fill="currentColor"/></marker></defs>');
   for (const link of chart.links) {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -1774,58 +1877,99 @@ function pwcLinks(chart) {
   return svg;
 }
 
-function pwcNodeButton(cls, entry, onpick) {
+function algoNodeBadge(n, isDef, isNext) {
+  if (isDef && n.state === 'satisfied') return { cls: 'is-default', text: 'Confirm default' };
+  if (n.state === 'satisfied') return { cls: 'is-satisfied', text: 'Recorded' };
+  if (isNext && n.state === 'outstanding') return { cls: 'is-outstanding', text: 'Next' };
+  if (n.state === 'outstanding') return { cls: 'is-outstanding', text: 'Open' };
+  return { cls: 'is-na', text: 'N/A' };
+}
+
+function pwcNodeButton(cls, entry, opts) {
+  const { selectedKey, nextKey, isDef, onpick, onstep } = opts;
   const n = entry.node;
-  return pwcBox(`${cls} is-${n.state}`, entry,
+  const mark = PW_STATE[n.state] || PW_STATE.na;
+  const isNext = !!nextKey && entry.key === nextKey && n.state === 'outstanding';
+  const stateCls = `${cls} is-${n.state}${isNext ? ' is-next' : ''}${isDef && n.state === 'satisfied' ? ' is-default' : ''}`;
+  return pwcBox(stateCls, entry,
     el('button', {
       type: 'button', class: 'pwc-hit', 'data-key': entry.key,
-      'aria-pressed': String(pathways.sel.key === entry.key),
+      'aria-pressed': String(selectedKey === entry.key),
+      title: `${entry.step}. ${n.label} (${isDef && n.state === 'satisfied' ? 'schema default — confirm' : mark.label})`,
       onclick: () => onpick(entry),
+      onkeydown: (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); onstep(entry, 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); onstep(entry, -1); }
+      },
     },
-      el('span', { class: 'pwc-dot', 'aria-hidden': 'true', text: (PW_STATE[n.state] || PW_STATE.na).icon }),
+      el('span', { class: 'pwc-step', text: String(entry.step) }),
+      el('span', { class: 'pwc-dot', 'aria-hidden': 'true', text: mark.icon }),
       el('span', { class: 'pwc-label', text: n.label })));
 }
 
-function pwcPanel(n) {
-  if (!n) {
-    return el('div', { class: 'pwc-panel is-empty', 'aria-live': 'polite' },
-      el('p', { text: 'Click any box to read its criterion.' }));
-  }
-  const mark = PW_STATE[n.state] || PW_STATE.na;
-  return el('div', { class: `pwc-panel is-${n.state}`, 'aria-live': 'polite' },
-    el('div', { class: 'pwc-phead' },
-      el('strong', { text: n.label }),
-      el('span', { class: 'pw-state', text: mark.label })),
-    el('p', { class: 'pw-detail', text: n.detail }),
-    n.note ? el('p', { class: 'pw-note', text: n.note }) : null,
-    n.state === 'outstanding' && n.test ? el('p', { class: 'pw-test', text: `Next: ${n.test}` }) : null,
-    n.source ? el('a', { class: 'pw-src', href: n.source.url, target: '_blank', rel: 'noopener', text: n.source.label }) : null);
+function clearGliomaDefaultsNow(part, i) {
+  const s = schemaOf(part);
+  const { patch, cleared } = clearUntouchedGliomaDefaults(part.values, defaultValues(s, i), touchedSetFor(part));
+  if (!cleared.length) return;
+  markDirty();
+  Object.assign(part.values, patch);
+  normalisePart(s, part);
+  render();
+  toast(`Cleared ${cleared.length} untouched glioma default${cleared.length === 1 ? '' : 's'}`);
 }
 
-function pathwayChartView(p) {
-  const chart = pathwayChart(p);
-  const entries = [...(chart.funnel ? chart.funnel.nodes : []), ...chart.stages.flatMap((s) => s.nodes)];
-  // The panel opens on whatever the case is waiting on, so the overlay answers that with no click.
-  if (!entries.some((e) => e.key === pathways.sel.key)) {
-    const firstOut = entries.find((e) => e.node.state === 'outstanding') || entries[0];
-    pathways.sel.key = firstOut ? firstOut.key : null;
+function applyPlateEntityPatch(part, i, patch) {
+  const s = schemaOf(part);
+  const beforeFamily = part.values.dxFamily;
+  markDirty();
+  for (const [k, v] of Object.entries(patch)) {
+    const prev = part.values[k];
+    markFieldTouched(part, k);
+    part.values[k] = v;
+    applyLinkedDefaults(s, part, k, prev);
   }
-  const selected = entries.find((e) => e.key === pathways.sel.key);
+  if (patch.dxFamily && !isAdultGliomaFamily(patch.dxFamily) && (!beforeFamily || isAdultGliomaFamily(beforeFamily))) {
+    const { patch: clearPatch } = clearUntouchedGliomaDefaults(part.values, defaultValues(s, i), touchedSetFor(part));
+    Object.assign(part.values, clearPatch);
+  }
+  for (const k of Object.keys(patch)) applyDerived(templateOf(part).generator, part, k);
+  normalisePart(s, part);
+  render();
+  const picked = Object.entries(patch).find(([k]) => k !== 'dxFamily')?.[1] || patch.dxFamily || '';
+  if (picked) toast(`Selected ${picked}`);
+}
 
-  const pick = (entry) => {
+function algoFlowchartCanvas(chart, part, s, defaults, touched, entries, nextEntry) {
+  const onpick = (entry) => {
+    algo.selKey = entry.key;
     pathways.sel.key = entry.key;
-    const host = nodes.dlgPathway.querySelector('.pwc-body');
-    host.replaceChildren(pathwayChartView(p));
+    renderAlgoModal();
   };
+  const onstep = (entry, dir) => {
+    const idx = entries.findIndex((e) => e.key === entry.key);
+    const target = entries[(idx + dir + entries.length) % entries.length];
+    if (!target) return;
+    algo.selKey = target.key;
+    pathways.sel.key = target.key;
+    renderAlgoModal();
+    requestAnimationFrame(() => nodes.dlgPathway.querySelector(`.pwc-hit[data-key="${CSS.escape(target.key)}"]`)?.focus());
+  };
+  const nodeOpts = (entry) => ({
+    selectedKey: algo.selKey,
+    nextKey: nextEntry ? nextEntry.key : null,
+    isDef: isDefaultOnlyNode(entry.key, part.values, defaults, touched, s),
+    onpick,
+    onstep,
+  });
 
   const stage = chart.funnel;
   return el('div', { class: 'pwc-wrap' },
-    el('p', { class: 'pwc-lede', text: 'Follow the arrows. The top row is the funnel every CNS case runs; at the fork the case leaves it - the dashed branch is the one it did not take - and the boxes on the lower rail are the stages that follow.' }),
+    el('p', { class: 'pwc-lede', text: 'Click any box on the flowchart to inspect its criterion and answer directly in the panel on the right. Dashed boxes hold untouched schema defaults.' }),
     el('div', { class: 'pwc-scroll' },
       el('div', { class: 'pwc', style: `width:${chart.width}px;height:${chart.height}px` },
         pwcLinks(chart),
-        stage ? el('span', { class: 'pwc-rail-label', style: `left:${chart.stages.length ? 28 : 28}px;top:${Math.max(0, stage.nodes[0].y - 26)}px`, text: stage.label }) : null,
-        ...(stage ? stage.nodes.map((e) => pwcNodeButton('pwc-node', e, pick)) : []),
+        stage ? el('span', { class: 'pwc-rail-label', style: `left:28px;top:${Math.max(0, stage.nodes[0].y - 26)}px`, text: stage.label }) : null,
+        ...(stage ? stage.nodes.map((e) => pwcNodeButton('pwc-node', e, nodeOpts(e))) : []),
         chart.stub ? pwcBox('pwc-stub', chart.stub, el('span', { class: 'pwc-label', text: chart.stub.label })) : null,
         chart.fork ? pwcBox(`pwc-fork is-${chart.fork.state}`, chart.fork,
           el('span', { class: 'pwc-diamond', 'aria-hidden': 'true', text: '\u25c6' }),
@@ -1835,56 +1979,150 @@ function pathwayChartView(p) {
             el('div', { class: 'pwc-shead' },
               el('span', { class: 'pwc-stitle', text: st.label }),
               st.anyOf ? el('span', { class: 'pwc-any', text: 'any one' }) : null)),
-          ...st.nodes.map((e) => pwcNodeButton('pwc-srow', e, pick)),
+          ...st.nodes.map((e) => pwcNodeButton('pwc-srow', e, nodeOpts(e))),
         ]))),
     el('div', { class: 'pwc-legend' },
-      ...PWC_LEGEND.map(([s, label]) => el('span', { class: `pwc-key is-${s}` },
-        el('span', { class: 'pwc-dot', 'aria-hidden': 'true', text: PW_STATE[s].icon }),
+      ...PWC_LEGEND.map(([st, label]) => el('span', { class: `pwc-key is-${st}` },
+        el('span', { class: 'pwc-dot', 'aria-hidden': 'true', text: PW_STATE[st].icon }),
         el('span', { text: label }))),
-      el('span', { class: 'pwc-key' }, el('span', { text: 'a dashed line is the branch this case did not take' }))),
-    pwcPanel(selected ? selected.node : null),
-    el('p', { class: 'pw-foot', text: 'Read-only. This overlay sets no field and prints nothing.' }));
+      el('span', { class: 'pwc-key' }, el('span', { text: 'dashed border = untouched default or branch not taken' }))),
+    el('p', { class: 'pw-foot', text: 'Criterion text and caveats stay in this workspace and are never printed in the report.' }));
 }
 
-// ---------- family reference plate ----------
-//
-// The pathway covers four families of nineteen. For the rest this is the map: the diagnostic
-// algorithm for the family the case has been assigned to, drawn from the criteria the app already
-// encodes, with the real published figures linked rather than reproduced. See src/cnsplates.js for
-// why it is drawn here and not pasted in.
-//
-// Unlike the pathway, a plate is reference rather than case state: it reads dxFamily to choose which
-// plate to open and nothing else, so no box has a satisfied/outstanding state. The one case-aware
-// touch is that the entity the form currently holds is marked. It says "selected on the form" and
-// not "recorded", because these picklists carry a schema default that is present whether or not
-// anyone chose it - see plateSelection() in src/cnsplates.js.
-
-const plates = { selKey: null };
-
-function plateEntityMark(entry, chosen) {
-  return chosen && entry.node.label === chosen;
-}
-
-function plateChartView(plate, chosen) {
-  const chart = plateChart(plate);
-  const entries = plateEntries(chart);
-  if (!entries.some((e) => e.key === plates.selKey)) {
-    // Open on the entity the form holds, so the plate answers the case with no click.
-    const here = entries.find((e) => plateEntityMark(e, chosen));
-    plates.selKey = here ? here.key : entries[0].key;
+function algoFlowchartInspector(selected, entries, nextEntry, part, i, s, defaults, touched) {
+  if (!selected) {
+    return el('div', { class: 'pwc-panel is-empty', 'aria-live': 'polite' },
+      el('p', { text: 'Click any box on the flowchart to inspect and answer its fields.' }));
   }
-  const selected = entries.find((e) => e.key === plates.selKey);
+  const n = selected.node;
+  const isDef = isDefaultOnlyNode(selected.key, part.values, defaults, touched, s);
+  const isNext = !!nextEntry && selected.key === nextEntry.key;
+  const badge = algoNodeBadge(n, isDef, isNext);
+  const allNodeFields = nodeFields(selected.key, part.values, s);
+  const visibleNodeFields = allNodeFields.filter((f) => isVisible(f, part.values));
 
-  const pick = (entry) => {
-    plates.selKey = entry.key;
-    nodes.dlgPlate.querySelector('.plc-body').replaceChildren(plateChartView(plate, chosen));
+  const steps = wizardSupported(s) ? wizardSteps(s) : [];
+  const matchingSteps = steps.filter((st) => allNodeFields.some((f) => f.id === st.field));
+  const primaryStep = matchingSteps[0] || null;
+  const caveatTexts = [];
+  for (const st of matchingSteps) {
+    for (const c of cautions(st, part.values)) {
+      const txt = typeof c === 'string' ? c : (c?.text || c?.message || '');
+      if (txt && !caveatTexts.includes(txt)) caveatTexts.push(txt);
+    }
+  }
+
+  // If a molecular node's own fields are gated behind `molStatus !== 'Reported'`, offer `molStatus`
+  // inline so the pathologist can unlock the molecular fields right from the inspector.
+  let molGateField = null;
+  if (!visibleNodeFields.length && allNodeFields.length && part.values.molStatus !== 'Reported') {
+    const mf = (s.fields || []).find((f) => f.id === 'molStatus');
+    if (mf && isVisible(mf, part.values)) molGateField = mf;
+  }
+
+  const upstreamEntries = upstreamKeys(selected.key)
+    .map((k) => entries.find((e) => e.key === k))
+    .filter(Boolean);
+
+  const idx = entries.findIndex((e) => e.key === selected.key);
+  const prevEntry = idx > 0 ? entries[idx - 1] : null;
+  const afterNext = nextOutstanding(entries, selected.key);
+  const forwardEntry = afterNext || (idx >= 0 && idx < entries.length - 1 ? entries[idx + 1] : null);
+
+  const jumpTo = (target) => {
+    if (!target) return;
+    algo.selKey = target.key;
+    pathways.sel.key = target.key;
+    renderAlgoModal();
   };
 
+  const panel = el('div', {
+    class: `pwc-panel is-${n.state}${isDef && n.state === 'satisfied' ? ' is-default' : ''}`,
+    'data-node-key': selected.key,
+    'aria-live': 'polite',
+  },
+    el('div', { class: 'pwc-phead' },
+      el('span', { class: 'pwc-step', text: `Step ${selected.step}/${entries.length}` }),
+      el('strong', { text: primaryStep ? primaryStep.question : n.label }),
+      el('span', { class: `pwc-badge ${badge.cls}`, text: badge.text })),
+    el('p', { class: 'pw-detail', text: n.detail }),
+    n.note ? el('p', { class: 'pw-note', text: n.note }) : null,
+    primaryStep?.why && primaryStep.why !== n.detail ? el('p', { class: 'pw-note', text: primaryStep.why }) : null,
+    ...caveatTexts.map((txt) => el('p', { class: 'cns-insp-caution', text: txt })),
+    isDef && n.state === 'satisfied' ? el('div', { class: 'cns-insp-caution' },
+      el('span', { text: 'Pre-filled from schema defaults — not yet confirmed for this case. ' }),
+      el('button', {
+        type: 'button', class: 'btn small', text: 'Confirm default',
+        onclick: () => {
+          for (const f of allNodeFields) markFieldTouched(part, f.id);
+          renderAlgoModal();
+          toast('Confirmed schema default');
+        },
+      })) : null);
+
+  if (visibleNodeFields.length) {
+    for (const f of visibleNodeFields) panel.append(renderField(f, part, i, 'algo'));
+  } else if (molGateField) {
+    panel.append(
+      el('p', { class: 'pw-note', text: 'These molecular fields open once molecular studies are set to Reported.' }),
+      renderField(molGateField, part, i, 'algo'));
+  } else {
+    panel.append(el('p', { class: 'pw-note', text: 'Derived from upstream findings on this template rather than a separate input.' }));
+    if (upstreamEntries.length) {
+      panel.append(el('div', { class: 'cns-gate-jumps' },
+        ...upstreamEntries.map((u) => el('button', {
+          type: 'button', class: 'btn ghost small', text: `\u2190 ${u.step}. ${u.node.label}`,
+          onclick: () => jumpTo(u),
+        }))));
+    }
+  }
+
+  if (n.state === 'outstanding' && n.test) {
+    panel.append(el('p', { class: 'pw-test', text: `Next test: ${n.test}` }));
+  }
+
+  panel.append(el('div', { class: 'cns-insp-nav' },
+    el('div', { class: 'cns-algo-btns', style: 'margin-left:0' },
+      el('button', {
+        type: 'button', class: 'btn ghost small', text: '\u2190 Prev', disabled: !prevEntry,
+        onclick: () => jumpTo(prevEntry),
+      }),
+      forwardEntry ? el('button', {
+        type: 'button', class: `btn small${afterNext ? ' primary' : ' ghost'}`,
+        text: afterNext ? 'Next outstanding \u2192' : 'Next \u2192',
+        onclick: () => jumpTo(forwardEntry),
+      }) : el('span', { class: 'pwc-badge is-satisfied', text: 'All complete' })),
+    n.source ? el('a', { class: 'pw-src', href: n.source.url, target: '_blank', rel: 'noopener', text: n.source.label }) : null));
+
+  return panel;
+}
+
+function plateEntityMark(entry, chosen) {
+  return !!chosen && entry.node.label === chosen;
+}
+
+function algoPlateCanvas(plate, chart, entries, chosen, discStates) {
+  const onpick = (entry) => {
+    algo.plateSelKey = entry.key;
+    renderAlgoModal();
+  };
+  const onstep = (entry, dir) => {
+    const idx = entries.findIndex((e) => e.key === entry.key);
+    const target = entries[(idx + dir + entries.length) % entries.length];
+    if (!target) return;
+    algo.plateSelKey = target.key;
+    renderAlgoModal();
+    requestAnimationFrame(() => nodes.dlgPathway.querySelector(`.pwc-hit[data-key="${CSS.escape(target.key)}"]`)?.focus());
+  };
   const hit = (cls, entry, extra) => pwcBox(`${cls}${plateEntityMark(entry, chosen) ? ' is-here' : ''}`, entry,
     el('button', {
       type: 'button', class: 'pwc-hit', 'data-key': entry.key,
-      'aria-pressed': String(plates.selKey === entry.key),
-      onclick: () => pick(entry),
+      'aria-pressed': String(algo.plateSelKey === entry.key),
+      onclick: () => onpick(entry),
+      onkeydown: (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); onstep(entry, 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); onstep(entry, -1); }
+      },
     },
       el('span', { class: 'plc-label', text: entry.node.label }),
       extra ? extra(entry.node) : null));
@@ -1913,55 +2151,310 @@ function plateChartView(plate, chosen) {
         ]))),
     el('div', { class: 'plc-disc' },
       el('h4', { text: 'What decides it' }),
-      el('dl', {}, ...plate.discriminators.flatMap(([k, why]) => [
-        el('dt', { text: k }),
-        el('dd', { text: why }),
+      el('dl', {}, ...discStates.flatMap((d) => [
+        el('dt', { class: d.state === 'recorded' ? 'is-recorded' : '' },
+          document.createTextNode(d.label),
+          d.state === 'recorded' && d.value ? el('span', { class: 'plc-disc-val', text: d.value }) : null),
+        el('dd', { text: d.why }),
       ]))),
-    platePanel(selected ? selected.node : null, chosen),
     el('div', { class: 'plc-figs' },
       el('h4', { text: 'The published figures' }),
-      el('p', { class: 'plc-fignote', text: 'Drawn here from the criteria rather than copied, so it stays in step with the checks on the form. These open the real figures on the publisher\u2019s page.' }),
+      el('p', { class: 'plc-fignote', text: 'Drawn here from WHO CNS5 criteria so it stays in step with the form. These links open the publisher figures.' }),
       el('ul', {}, ...plate.figures.map((f) => el('li', {},
         el('a', { href: f.url, target: '_blank', rel: 'noopener', text: f.label }),
         el('span', { class: 'plc-cite', text: f.cite }))))),
     el('p', { class: 'pw-foot' },
-      el('span', { text: 'Read-only. This overlay sets no field and prints nothing. Sources: ' }),
-      ...plate.sources.flatMap((s, k) => [
+      el('span', { text: 'Criteria and links are panel-only and never print in the report. Sources: ' }),
+      ...plate.sources.flatMap((src, k) => [
         k ? el('span', { text: ' \u00b7 ' }) : null,
-        el('a', { class: 'pw-src', href: s.url, target: '_blank', rel: 'noopener', text: s.label }),
+        el('a', { class: 'pw-src', href: src.url, target: '_blank', rel: 'noopener', text: src.label }),
       ])));
 }
 
-function platePanel(n, chosen) {
-  if (!n) return el('div', { class: 'pwc-panel is-empty' }, el('p', { text: 'Click any box to read its criteria.' }));
-  const here = chosen && n.label === chosen;
-  return el('div', { class: `pwc-panel${here ? ' is-here' : ''}`, 'aria-live': 'polite' },
+function algoPlateInspector(plate, selected, entries, chosen, part, i, s) {
+  if (!selected) {
+    return el('div', { class: 'pwc-panel is-empty', 'aria-live': 'polite' },
+      el('p', { text: 'Click any gate or entity box on the plate to inspect criteria and record values.' }));
+  }
+  const n = selected.node;
+  const here = !!chosen && n.label === chosen;
+  const applyPatch = plateApplyEntity(plate, n.label, s);
+  const allFields = plateEntityFields(plate, n.label, s);
+  const visibleFields = allFields.filter((f) => isVisible(f, part.values));
+  let molGateField = null;
+  if (allFields.length > visibleFields.length && part.values.molStatus !== 'Reported') {
+    const mf = (s.fields || []).find((f) => f.id === 'molStatus');
+    if (mf && isVisible(mf, part.values) && !visibleFields.includes(mf)) molGateField = mf;
+  }
+
+  const idx = entries.findIndex((e) => e.key === selected.key);
+  const prevEntry = idx > 0 ? entries[idx - 1] : null;
+  const nextEntry = idx >= 0 && idx < entries.length - 1 ? entries[idx + 1] : null;
+
+  const panel = el('div', {
+    class: `pwc-panel${here ? ' is-here' : ''}`,
+    'data-node-key': selected.key,
+    'aria-live': 'polite',
+  },
     el('div', { class: 'pwc-phead' },
       el('strong', { text: n.label }),
       n.grade ? el('span', { class: 'plc-pgrade', text: n.grade }) : null,
       here ? el('span', { class: 'plc-phere', text: 'selected on the form' }) : null),
     el('p', { class: 'pw-detail', text: n.detail }),
     n.note ? el('p', { class: 'pw-note', text: n.note }) : null,
-    n.source ? el('a', { class: 'pw-src', href: n.source.url, target: '_blank', rel: 'noopener', text: n.source.label }) : null);
+    applyPatch && !here ? el('div', { class: 'cns-gate-jumps' },
+      el('button', {
+        type: 'button', class: 'btn small primary', text: 'Select this entity on form',
+        onclick: () => applyPlateEntityPatch(part, i, applyPatch),
+      })) : null);
+
+  for (const f of visibleFields) panel.append(renderField(f, part, i, 'algo'));
+  if (molGateField) {
+    panel.append(
+      el('p', { class: 'pw-note', text: 'Set molecular studies to Reported to open the molecular discriminator fields for this entity.' }),
+      renderField(molGateField, part, i, 'algo'));
+  }
+
+  panel.append(el('div', { class: 'cns-insp-nav' },
+    el('div', { class: 'cns-algo-btns', style: 'margin-left:0' },
+      el('button', {
+        type: 'button', class: 'btn ghost small', text: '\u2190 Prev', disabled: !prevEntry,
+        onclick: () => { algo.plateSelKey = prevEntry.key; renderAlgoModal(); },
+      }),
+      el('button', {
+        type: 'button', class: 'btn ghost small', text: 'Next \u2192', disabled: !nextEntry,
+        onclick: () => { algo.plateSelKey = nextEntry.key; renderAlgoModal(); },
+      })),
+    n.source ? el('a', { class: 'pw-src', href: n.source.url, target: '_blank', rel: 'noopener', text: n.source.label }) : null));
+
+  return panel;
 }
 
-function openPlate(i) {
-  const part = state.caseState.parts[i];
-  const plate = plateFor(part.values.dxFamily);
-  if (!plate) return;
-  const chosen = plateSelection(part.values);
-  plates.selKey = null;
-  nodes.dlgPlate.querySelector('#plate-title').textContent = plate.title;
-  nodes.dlgPlate.querySelector('.plc-body').replaceChildren(plateChartView(plate, chosen));
-  nodes.dlgPlate.showModal();
+function cnsAlgoFooter(part, s, p, entries, plate, untouchedCount) {
+  const v = part.values;
+  const layers = cns.layers;
+  const checks = [];
+  if (layers) {
+    try {
+      const ent = layers.entity(v);
+      const warn = (m, field) => checks.push({ level: 'warn', message: m, field });
+      const at = (level, message, field) => checks.push({ level, message, field });
+      layers.pathwayChecks(v, warn, at, ent);
+      if (ent === 'Meningioma' || /^Meningioma/.test(v.finding || '')) {
+        layers.meningiomaChecks(v, warn, (m, field) => at('info', m, field));
+      }
+    } catch { /* biopsy template uses finding rather than dxFamily */ }
+  }
+
+  const rawDx = layers
+    ? (s.id === 'cns_tumour'
+      ? layers.integratedDiagnosis(v)
+      : (/^Meningioma/.test(v.finding || '') ? layers.meningiomaName(v) : (v.finding || '')))
+    : '';
+  const allUntouched = touchedSetFor(part).size === 0 && untouchedCount > 0;
+  const dxText = rawDx ? (allUntouched ? `${rawDx} (schema defaults — confirm)` : rawDx) : '\u2014';
+  const grade = layers ? layers.proposedGrade(v) : null;
+  const gradeText = grade ? `CNS WHO grade ${grade}` : '\u2014';
+  const nextText = p.nextTest || (plate && p.branch === 'none' ? 'Check WHO family discriminators' : 'Nothing outstanding');
+
+  const checkNode = (c) => {
+    const owner = c.field ? entries.find((e) => nodeFields(e.key, v, s).some((f) => f.id === c.field)) : null;
+    if (!owner) return el('span', { class: `cns-foot-check is-${c.level}`, text: c.message });
+    return el('button', {
+      type: 'button',
+      class: `cns-foot-check is-${c.level}`,
+      title: `Jump to ${owner.step}. ${owner.node.label}`,
+      text: c.message,
+      onclick: () => {
+        algo.tab = 'flowchart';
+        algo.selKey = owner.key;
+        pathways.sel.key = owner.key;
+        renderAlgoModal();
+      },
+    });
+  };
+
+  return el('div', { class: 'cns-algo-foot' },
+    el('div', { class: 'cns-foot-cell' },
+      el('span', { class: 'cns-foot-k', text: 'Integrated diagnosis' }),
+      el('span', { class: 'cns-foot-v', text: dxText })),
+    el('div', { class: 'cns-foot-cell' },
+      el('span', { class: 'cns-foot-k', text: 'Grade from findings' }),
+      el('span', { class: 'cns-foot-v', text: gradeText })),
+    el('div', { class: 'cns-foot-cell' },
+      el('span', { class: 'cns-foot-k', text: 'Next test' }),
+      el('span', { class: 'cns-foot-v', text: nextText })),
+    el('div', { class: 'cns-foot-cell' },
+      el('span', { class: 'cns-foot-k', text: checks.length > 1 ? `Checks \u00b7 ${checks.length}` : 'Checks' }),
+      checks.length
+        ? el('div', { class: 'cns-foot-checks' }, ...checks.map(checkNode))
+        : el('span', { class: 'cns-foot-v', text: 'None raised' })));
 }
 
-function openPathwayChart(i) {
+function renderAlgoModal({ keepInspector = false } = {}) {
+  if (algo.rendering || !cns || !state.caseState?.parts?.[algo.partIndex]) return;
+  algo.rendering = true;
+  try {
+    const i = algo.partIndex;
+    const part = state.caseState.parts[i];
+    const s = schemaOf(part);
+    const defaults = defaultValues(s, i);
+    const touched = touchedSetFor(part);
+    const p = pathway(part.values);
+    const chart = pathwayChart(p, part.values);
+    const entries = [...(chart.funnel ? chart.funnel.nodes : []), ...chart.stages.flatMap((st) => st.nodes)];
+    const hasPlate = plateSupported(part.values);
+    const plate = hasPlate ? plateFor(part.values.dxFamily) : null;
+    if (algo.tab === 'plate' && !plate) algo.tab = 'flowchart';
+
+    if (!entries.some((e) => e.key === algo.selKey)) {
+      const firstOut = nextOutstanding(entries, null) || entries[0];
+      algo.selKey = firstOut ? firstOut.key : null;
+    }
+    pathways.sel.key = algo.selKey;
+    const selected = entries.find((e) => e.key === algo.selKey) || null;
+    const nextEntry = nextOutstanding(entries, null);
+
+    let pChart = null;
+    let pEntries = [];
+    let pSelected = null;
+    let chosen = null;
+    let discStates = [];
+    if (plate) {
+      pChart = plateChart(plate);
+      pEntries = plateEntries(pChart);
+      chosen = plateSelection(part.values);
+      discStates = plateDiscriminatorStates(plate, part.values);
+      if (!pEntries.some((e) => e.key === algo.plateSelKey)) {
+        const here = pEntries.find((e) => plateEntityMark(e, chosen));
+        algo.plateSelKey = here ? here.key : (pEntries[0]?.key || null);
+      }
+      pSelected = pEntries.find((e) => e.key === algo.plateSelKey) || null;
+    }
+
+    const { cleared: untouchedGlioma } = clearUntouchedGliomaDefaults(part.values, defaults, touched);
+    const done = entries.filter((e) => e.node.state === 'satisfied').length;
+    const out = entries.filter((e) => e.node.state === 'outstanding').length;
+
+    const titleEl = nodes.dlgPathway.querySelector('#pathway-title');
+    if (titleEl) titleEl.textContent = algo.tab === 'plate' && plate ? plate.title : p.title;
+    const progEl = nodes.dlgPathway.querySelector('#pathway-progress');
+    if (progEl) {
+      progEl.hidden = false;
+      if (algo.tab === 'plate' && plate) {
+        const rec = discStates.filter((d) => d.state === 'recorded').length;
+        progEl.textContent = `${rec}/${discStates.length} discriminators recorded`;
+      } else {
+        progEl.textContent = `${done}/${done + out} recorded${out ? ` \u00b7 ${out} open` : ''}`;
+      }
+    }
+
+    const headTools = nodes.dlgPathway.querySelector('#pathway-head-tools');
+    if (headTools) {
+      headTools.replaceChildren(...[
+        hasPlate ? el('div', { class: 'cns-algo-tabs', role: 'tablist', 'aria-label': 'CNS algorithm view' },
+          el('button', {
+            type: 'button', role: 'tab', class: 'cns-algo-tab',
+            'aria-selected': String(algo.tab === 'flowchart'), text: 'Algorithm flowchart',
+            onclick: () => { algo.tab = 'flowchart'; renderAlgoModal(); },
+          }),
+          el('button', {
+            type: 'button', role: 'tab', class: 'cns-algo-tab',
+            'aria-selected': String(algo.tab === 'plate'), text: 'WHO family plate',
+            onclick: () => { algo.tab = 'plate'; renderAlgoModal(); },
+          })) : null,
+        untouchedGlioma.length ? el('button', {
+          type: 'button', class: 'btn ghost small', text: 'Clear glioma defaults',
+          title: 'Clear untouched glioblastoma schema defaults for a blank walkthrough',
+          onclick: () => clearGliomaDefaultsNow(part, i),
+        }) : null,
+      ].filter(Boolean));
+    }
+
+    const host = nodes.dlgPathway.querySelector('.pwc-body');
+    const prevCanvas = host.querySelector('.cns-algo-canvas');
+    const prevInspector = host.querySelector('.cns-algo-inspector');
+    const prevCanvasScroll = prevCanvas ? { left: prevCanvas.scrollLeft, top: prevCanvas.scrollTop } : null;
+    const prevInspScroll = prevInspector ? prevInspector.scrollTop : 0;
+
+    const canvasContent = algo.tab === 'plate' && plate
+      ? algoPlateCanvas(plate, pChart, pEntries, chosen, discStates)
+      : algoFlowchartCanvas(chart, part, s, defaults, touched, entries, nextEntry);
+    const footEl = cnsAlgoFooter(part, s, p, entries, plate, untouchedGlioma.length);
+
+    if (keepInspector && prevCanvas && prevInspector) {
+      prevCanvas.replaceChildren(canvasContent);
+      fitAlgoChart(prevCanvas);
+      if (prevCanvasScroll) { prevCanvas.scrollLeft = prevCanvasScroll.left; prevCanvas.scrollTop = prevCanvasScroll.top; }
+      // Update inspector header badge & criterion text in place so the active input never loses focus.
+      const panelEl = prevInspector.querySelector('.pwc-panel');
+      if (panelEl && algo.tab === 'flowchart' && selected) {
+        const isDef = isDefaultOnlyNode(selected.key, part.values, defaults, touched, s);
+        const badge = algoNodeBadge(selected.node, isDef, !!nextEntry && selected.key === nextEntry.key);
+        panelEl.className = `pwc-panel is-${selected.node.state}${isDef && selected.node.state === 'satisfied' ? ' is-default' : ''}`;
+        const badgeEl = panelEl.querySelector('.pwc-phead .pwc-badge');
+        if (badgeEl) { badgeEl.className = `pwc-badge ${badge.cls}`; badgeEl.textContent = badge.text; }
+        const detEl = panelEl.querySelector(':scope > .pw-detail');
+        if (detEl) detEl.textContent = selected.node.detail;
+      }
+      const oldFoot = host.querySelector('.cns-algo-foot');
+      if (oldFoot) oldFoot.replaceWith(footEl); else host.append(footEl);
+    } else {
+      const inspectorContent = algo.tab === 'plate' && plate
+        ? algoPlateInspector(plate, pSelected, pEntries, chosen, part, i, s)
+        : algoFlowchartInspector(selected, entries, nextEntry, part, i, s, defaults, touched);
+      const canvasEl = el('div', { class: 'cns-algo-canvas' }, canvasContent);
+      const inspectorEl = el('div', { class: 'cns-algo-inspector' }, inspectorContent);
+      host.replaceChildren(el('div', { class: 'cns-algo-split' }, canvasEl, inspectorEl), footEl);
+      requestAnimationFrame(() => {
+        fitAlgoChart(canvasEl);
+        if (prevCanvasScroll) { canvasEl.scrollLeft = prevCanvasScroll.left; canvasEl.scrollTop = prevCanvasScroll.top; }
+        inspectorEl.scrollTop = prevInspScroll;
+      });
+    }
+  } finally {
+    algo.rendering = false;
+  }
+}
+
+/** Scale the 1200px flowchart / plate smoothly to fit desktop split-pane width without clipping; keep 1:1 pan on phones. */
+function fitAlgoChart(canvasEl) {
+  if (!canvasEl) return;
+  const scroll = canvasEl.querySelector('.pwc-scroll');
+  const pwc = scroll?.querySelector('.pwc');
+  if (!scroll || !pwc) return;
+  const natW = Number(pwc.dataset.natW || parseFloat(pwc.style.width) || 1200);
+  const natH = Number(pwc.dataset.natH || parseFloat(pwc.style.height) || 400);
+  pwc.dataset.natW = String(natW);
+  pwc.dataset.natH = String(natH);
+  let fit = scroll.querySelector('.pwc-fit');
+  if (!fit) {
+    fit = el('div', { class: 'pwc-fit' });
+    pwc.replaceWith(fit);
+    fit.append(pwc);
+  }
+  const desktop = window.innerWidth > 700;
+  const avail = Math.max(0, scroll.clientWidth - 4);
+  const scale = desktop && avail > 0 && avail < natW ? Math.max(0.68, Math.min(1, avail / natW)) : 1;
+  fit.style.width = `${Math.round(natW * scale)}px`;
+  fit.style.height = `${Math.round(natH * scale)}px`;
+  pwc.style.transformOrigin = 'top left';
+  pwc.style.transform = scale < 1 ? `scale(${scale})` : '';
+  pwc.style.margin = '0';
+}
+
+function openPathwayChart(i, opts = {}) {
   const part = state.caseState.parts[i];
+  if (!part || !cns) return;
   const p = pathway(part.values);
-  nodes.dlgPathway.querySelector('#pathway-title').textContent = p.title;
-  nodes.dlgPathway.querySelector('.pwc-body').replaceChildren(pathwayChartView(p));
-  nodes.dlgPathway.showModal();
+  algo.partIndex = i;
+  algo.selKey = null;
+  algo.plateSelKey = null;
+  if (opts.tab === 'plate' || opts.tab === 'flowchart') algo.tab = opts.tab;
+  else algo.tab = p.branch === 'none' && plateSupported(part.values) ? 'plate' : 'flowchart';
+  renderAlgoModal();
+  if (!nodes.dlgPathway.open) nodes.dlgPathway.showModal();
+  requestAnimationFrame(() => fitAlgoChart(nodes.dlgPathway.querySelector('.cns-algo-canvas')));
 }
 
 // ---------- Live AI preferences & PHI-free telemetry helpers (src/aifeedback.js) ----------
@@ -2273,6 +2766,7 @@ function renderPanel() {
     return o;
   }))));
   syncSelectTitle(picker);
+  const algoStrip = cnsAlgoStrip(s, part, i);
   const wiz = wizardSupported(s) ? wizardCard(s, part, i) : null;
   const pw = pathwaySupported(s) ? pathwayCard(part, i) : null;
   const draft = shorthandCard(s, part, i);
@@ -2289,28 +2783,19 @@ function renderPanel() {
         onclick: () => stageThisPart(i).catch((err) => { toast(err.message); render(); })
       }) : null,
       i > 0 && !part.linked ? el('button', { type: 'button', class: 'btn ghost small', text: 'Same as previous', onclick: () => copyFromPrevious(i) }) : null,
-      wizardSupported(s) ? el('button', {
+      pathwaySupported(s) ? el('button', {
+        type: 'button', class: 'btn small primary',
+        text: 'Algorithm',
+        title: 'Open the unified interactive CNS diagnostic algorithm and WHO family plates (Alt+A)',
+        onclick: () => openPathwayChart(i)
+      }) : (wizardSupported(s) ? el('button', {
         type: 'button', class: `btn small${wizardOpen(i) ? '' : ' ghost'}`,
         text: wizardOpen(i) ? 'Close guided intake' : 'Guided intake',
         title: wizardOpen(i)
           ? 'Close the guided intake. Everything it recorded stays on the form.'
           : 'Walk the diagnostic funnel one question at a time. It writes the ordinary fields, and the form below stays exactly where it is.',
         onclick: () => { toggleWizard(i); render(); }
-      }) : null,
-      plateSupported(part.values) ? el('button', {
-        type: 'button', class: 'btn ghost small',
-        text: 'Family plate',
-        title: 'Open the diagnostic algorithm for this WHO family: the entry criteria, where it forks, the entities under each branch and the stains that separate them. It reads the form and changes nothing.',
-        onclick: () => openPlate(i),
-      }) : null,
-      pathwaySupported(s) ? el('button', {
-        type: 'button', class: `btn small${pathwayOpen(i) ? '' : ' ghost'}`,
-        text: pathwayOpen(i) ? 'Close pathway' : 'Pathway',
-        title: pathwayOpen(i)
-          ? 'Close the pathway drawer.'
-          : 'See the integrated-diagnosis pathway for this case: which criteria are satisfied, which are outstanding, and what the next test would be. It reads the form and changes nothing.',
-        onclick: () => { togglePathway(i); render(); }
-      }) : null,
+      }) : null),
       el('button', { type: 'button', class: 'btn ghost small', text: 'Suggest a change', title: 'Suggest a change or report an error in this template (opens a Google Form)', onclick: () => suggest(i, true) }),
       el('button', { type: 'button', class: 'btn ghost small', text: 'Reset', onclick: () => resetPart(i) }),
       el('button', { type: 'button', class: 'btn ghost small danger', text: 'Remove', onclick: () => removePart(i) })
@@ -2328,11 +2813,11 @@ function renderPanel() {
     nodes.macroPanel.replaceChildren(
       el('div', { class: 'part-head' }, el('h3', {}, iconForPart(part), el('span', { text: `Part ${part.label} \u00b7 specimen and macroscopy` }))),
       ...groupFields(split.macro, part, i, pack));
-    nodes.panel.replaceChildren(head, ...[draft, wiz, pw, pack ? sectionRail(split.histo, part) : null].filter(Boolean), ...groupFields(split.histo, part, i, pack));
+    nodes.panel.replaceChildren(head, ...[algoStrip, draft, wiz, pw, pack ? sectionRail(split.histo, part) : null].filter(Boolean), ...groupFields(split.histo, part, i, pack));
   } else {
     nodes.macroPanel.hidden = true;
     nodes.macroPanel.replaceChildren();
-    nodes.panel.replaceChildren(head, ...[draft, wiz, pw, pack ? sectionRail(s.fields, part) : null].filter(Boolean), ...groupFields(s.fields, part, i, pack));
+    nodes.panel.replaceChildren(head, ...[algoStrip, draft, wiz, pw, pack ? sectionRail(s.fields, part) : null].filter(Boolean), ...groupFields(s.fields, part, i, pack));
   }
 }
 
@@ -4435,6 +4920,11 @@ function prefillFromLine(s, part, r, own) {
   }
   const before = { ...part.values };
   Object.assign(part.values, preset);
+  for (const k of Object.keys(preset)) markFieldTouched(part, k);
+  if (preset.dxFamily && cns && !isAdultGliomaFamily(preset.dxFamily) && (!before.dxFamily || isAdultGliomaFamily(before.dxFamily))) {
+    const { patch } = clearUntouchedGliomaDefaults(part.values, defaultValues(s, own), touchedSetFor(part));
+    Object.assign(part.values, patch);
+  }
   for (const k of Object.keys(preset)) applyLinkedDefaults(s, part, k, before[k], preset);
   normalisePart(s, part);
 }
@@ -4726,6 +5216,7 @@ async function openFromList(r) {
     const cs = await driveOpen(state.config, r.accession);
     await ensureTemplates(templatesInUse(cs));
     nodes.dlgOpen.close();
+    markAllPopulatedTouched(cs);
     setCase(cs, 0);
     toast(`Opened ${r.accession}`);
   } catch (err) { openNote(err.message, true); }
@@ -5279,6 +5770,14 @@ function initKeys() {
     else if (e.altKey && !mod && !e.shiftKey && (e.code === 'Digit1' || e.key === '1')) { e.preventDefault(); toggleColumn('case'); }
     else if (e.altKey && !mod && !e.shiftKey && (e.code === 'Digit2' || e.key === '2')) { e.preventDefault(); toggleColumn('histo'); }
     else if (e.altKey && !mod && !e.shiftKey && (e.code === 'Digit3' || e.key === '3')) { e.preventDefault(); toggleColumn('report'); }
+    else if (e.altKey && !mod && !e.shiftKey && (e.code === 'KeyA' || e.key === 'a' || e.key === 'A')) {
+      const part = state.caseState?.parts?.[state.activePart];
+      if (part && pathwaySupported(schemaOf(part))) {
+        e.preventDefault();
+        if (nodes.dlgPathway?.open) nodes.dlgPathway.close();
+        else openPathwayChart(state.activePart);
+      }
+    }
   });
 }
 
@@ -5339,10 +5838,16 @@ async function boot() {
   initModeSwitch();
   initCaseMenu();
   initHeaderElevation();
+  nodes.dlgPathway?.querySelector('#pathway-close')?.addEventListener('click', () => nodes.dlgPathway.close());
+  nodes.dlgPathway?.addEventListener('click', (e) => { if (e.target === nodes.dlgPathway) nodes.dlgPathway.close(); });
+  window.addEventListener('resize', () => {
+    if (nodes.dlgPathway?.open) fitAlgoChart(nodes.dlgPathway.querySelector('.cns-algo-canvas'));
+  });
   nodes.caseId.addEventListener('click', () => { nodes.meta.accession.focus(); nodes.meta.accession.select?.(); });
   const defaultId = biopsyRow(state.manifest)[0]?.id || state.manifest[0].id; // most-used small biopsy
   if (saved && templatesInUse(saved).every((id) => entryOf(id))) {
     await ensureTemplates(templatesInUse(saved));
+    markAllPopulatedTouched(saved);
     setCase(saved, 0);
   } else await newCase(defaultId);
   if (isSignedIn() && !currentUser()) fetchUserInfo(await getToken(state.config, { interactive: false })).then(() => { useAccount(); renderAccount(); syncAiRulesFromDrive(); }).catch(() => {});
