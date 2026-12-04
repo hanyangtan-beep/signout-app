@@ -206,6 +206,45 @@
       "showIf": {
         "field": "specimenType",
         "not": "EBUS lymph node core biopsy"
+      },
+      "reference": {
+        "title": "Benign & reactive lung biopsy patterns",
+        "intro": "Key non-neoplastic acute and subacute lung injury patterns encountered on transbronchial and core biopsies (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Organising pneumonia",
+            "points": [
+              "Patchy pale myxoid fibroblastic plugs (Masson bodies) occupying alveolar spaces, alveolar ducts and respiratory bronchioles.",
+              "Underlying alveolar architecture is preserved with mild chronic interstitial inflammation; correlate clinically to exclude secondary organising pneumonia adjacent to tumour or infection."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/organising_pneumonia.jpg",
+                "caption": "Organising pneumonia: pale blue-grey myxoid fibroblastic Masson plugs filling alveolar spaces and ducts with preserved background architecture (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Cryptogenic_organizing_pneumonia_(COP)_(4733382243).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Acute lung injury with hyaline membranes",
+            "points": [
+              "Exudative diffuse alveolar damage (DAD): dense eosinophilic glassy hyaline membranes plastered along alveolar septa and ducts.",
+              "Accompanied by alveolar oedema, fibrin exudates and reactive type II pneumocyte hyperplasia (avoid mistaking reactive pneumocytes for adenocarcinoma)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/dad_hyaline.jpg",
+                "caption": "Diffuse alveolar damage: densely eosinophilic linear hyaline membranes lining alveolar walls with intra-alveolar fibrin (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diffuse_alveolar_damage_(DAD)-hyaline_membranes_and_intraalveolar_%22fibrin_balls%22_Case_131_(4710071330).jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -232,7 +271,53 @@
         "Non-necrotising granulomas",
         "Necrotising granulomas"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Pulmonary granulomatous inflammation",
+        "intro": "Necrotising vs non-necrotising granulomas on lung and EBUS biopsies; always perform ZN and GMS/PASD stains and correlate with microbiology (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Necrotising granulomas",
+            "points": [
+              "Central acellular eosinophilic (caseous) or karyorrhectic necrosis rimmed by palisading epithelioid histiocytes, lymphocytes and Langhans multinucleated giant cells.",
+              "Strongly favours mycobacterial (tuberculosis / NTM) or fungal infection until excluded by stains and culture."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/granuloma_necrotising.jpg",
+                "caption": "Pulmonary necrotising granuloma: central eosinophilic caseous necrosis surrounded by epithelioid histiocytes and a Langhans giant cell (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pulmonary_tuberculosis_-_Necrotizing_granuloma_(6545185917).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Non-necrotising granulomas (sarcoidosis vs infection)",
+            "points": [
+              "Tight, well-formed ('naked') epithelioid granulomas with sparse lymphocytic cuffing along bronchovascular/lymphangitic routes favour sarcoidosis.",
+              "Infection (tuberculosis, NTM, fungi) and hypersensitivity pneumonitis can also produce non-necrotising granulomas; stains and clinical correlation remain essential."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/granuloma_sarcoid_cb.jpg",
+                "caption": "Sarcoid-like non-necrotising granulomas: tight, confluent aggregates of epithelioid histiocytes without necrosis in a lung cytology cell block (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_lung_FNA_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/granuloma_non_necrotising.jpg",
+                "caption": "Discrete non-necrotising epithelioid granuloma within alveolated lung parenchyma (H&E); infectious causes still require ZN/GMS exclusion.",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pulmonary_tuberculosis_-_Non-necrotizing_granuloma_(6545181037).jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "specialStains",
@@ -262,7 +347,83 @@
         "Mucorales-type hyphae",
         "Other (specify in notes)"
       ],
-      "default": "None"
+      "default": "None",
+      "reference": {
+        "title": "Pulmonary fungal organisms (GMS & H&E)",
+        "intro": "Diagnostic morphology of key opportunistic and invasive pulmonary fungi on biopsy and special stains (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Aspergillus-type septate hyphae",
+            "points": [
+              "Uniform narrow (3–6 µm) parallel-walled hyphae with regular septa and acute-angle (~45°) dichotomous branching.",
+              "GMS stain highlights angioinvasion and tissue necrosis; definitive species identification requires culture or PCR (Fusarium and Scedosporium are histological mimics)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/aspergillus_gms.jpg",
+                "caption": "Angioinvasive aspergillosis: uniform narrow septate hyphae with acute-angle branching invading a vessel wall (GMS stain).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Aspergillosis,_angioinvasive,_-_GMS_stain_(5390967417).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Pneumocystis",
+            "points": [
+              "H&E: classic acellular, eosinophilic foamy/frothy ('honeycomb') intra-alveolar exudate with variable chronic interstitial inflammation.",
+              "GMS stain: clustered dark-walled oval, collapsed cup- or helmet-shaped cysts (4–7 µm) with a characteristic central/eccentric intracystic dot (no budding)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/pneumocystis_he.jpg",
+                "caption": "Pneumocystis pneumonia: characteristic frothy eosinophilic acellular exudate filling alveolar spaces with interstitial chronic inflammation (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pneumocystis_jiroveci_infection_(3833203709).jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/pneumocystis_gms.jpg",
+                "caption": "Pneumocystis cysts on GMS stain: clustered round-to-cup-shaped dark-walled cysts with characteristic intracystic dots (GMS stain).",
+                "credit": "CDC / PHIL, Wikimedia Commons",
+                "license": "Public domain",
+                "url": "https://commons.wikimedia.org/wiki/File:Pneumocystis_carinii_in_smear_from_BAL_01ee046_lores.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Cryptococcus",
+            "points": [
+              "Variably sized (4–10 µm) round-to-oval yeast forms with narrow-based budding and a thick clear polysaccharide capsule (mucicarmine / Alcian blue positive)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/cryptococcus_gms.jpg",
+                "caption": "Pulmonary cryptococcosis: pleomorphic round-to-oval yeast forms demonstrating narrow-based budding (GMS stain).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Cryptococcosis,_lung,_GMS_stain_(5610883264).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucorales-type hyphae",
+            "points": [
+              "Broad (6–25 µm), irregular, ribbon-like folded pauciseptate hyphae branching at wide (~90°) angles; often pale on H&E and variable on GMS."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/mucorales_he.jpg",
+                "caption": "Pulmonary mucormycosis (zygomycosis): broad, ribbon-like, folded pauciseptate hyphae with irregular wide-angle branching (Papanicolaou microscopy).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Zygomycosis.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "neoplasia",
@@ -282,7 +443,134 @@
         "Atypical cells suspicious for carcinoma",
         "Atypical lymphoid infiltrate (lymphoma suspected)"
       ],
-      "default": "None"
+      "default": "None",
+      "reference": {
+        "title": "Primary lung carcinoma & neuroendocrine tumour subtypes",
+        "intro": "Core small-biopsy morphology and key immunohistochemical markers (TTF-1, p40/p63, synaptophysin) for lung neoplasia (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Adenocarcinoma (+ TTF-1)",
+            "points": [
+              "Gland formation (acinar, papillary, micropapillary), lepidic spread along alveolar septa, or intracytoplasmic/intraluminal mucin (invasive mucinous).",
+              "Diffuse nuclear TTF-1 (and granular cytoplasmic Napsin A) confirms pulmonary glandular lineage; note invasive mucinous adenocarcinoma is frequently TTF-1 negative."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_acinar.jpg",
+                "caption": "Lung adenocarcinoma, acinar pattern: irregular infiltrative neoplastic glands surrounded by fibroblastic stroma (H&E).",
+                "credit": "Chen CL et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lung_adenocarcinoma_with_acinar_pattern.png"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/adeno_lepidic.jpg",
+                "caption": "Lung adenocarcinoma, lepidic pattern on core biopsy: atypical cuboidal-to-columnar tumour cells lining intact alveolar septa (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_lepidic,_non-mucinous_-_core_biopsy_Case_238_(7589292496).jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/adeno_mucinous.jpg",
+                "caption": "Invasive mucinous lung adenocarcinoma: tall columnar goblet/mucinous cells with basally placed nuclei and abundant luminal mucin (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_lung_adenocarcinoma_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/adeno_ttf1.jpg",
+                "caption": "TTF-1 immunohistochemistry in primary lung adenocarcinoma: crisp, diffuse nuclear brown positivity (TTF-1 IHC).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_-_TTF-1_-_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Squamous cell carcinoma (+ p40 / p63)",
+            "points": [
+              "Cohesive sheets and nests of polygonal cells with keratin pearls, intracellular keratinisation or intercellular bridges; basaloid/non-keratinising variants require IHC.",
+              "Diffuse strong nuclear p40 is the most specific marker of squamous differentiation (p63 is sensitive but can focally stain adenocarcinoma); TTF-1 is negative."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/scc_he.jpg",
+                "caption": "Pulmonary squamous cell carcinoma: invasive polygonal tumour cells with dense eosinophilic cytoplasm and concentric keratin pearl (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_squamous_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/scc_p40.jpg",
+                "caption": "p40 immunohistochemistry on lung biopsy: diffuse, strong nuclear staining confirming squamous cell carcinoma (p40 IHC).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_p40_immunostain_Case_275_Biopsy_(9574446976).jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/scc_p63.jpg",
+                "caption": "p63 immunohistochemistry in pulmonary squamous cell carcinoma: strong diffuse nuclear reactivity (p63 IHC).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chromogenic_immunohistochemistry_of_p63_of_squamous-cell_carcinoma_of_the_lung.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Small cell carcinoma",
+            "points": [
+              "High nuclear-to-cytoplasmic ratio, scant cytoplasm, finely granular ('salt-and-pepper') chromatin, inconspicuous nucleoli, prominent nuclear moulding and crush artefact.",
+              "Brisk mitotic rate, abundant apoptosis/necrosis and very high Ki-67 proliferation index (typically >70–90%); confirmed with synaptophysin, chromogranin and/or INSM1 (TTF-1 often positive)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/sclc_he.jpg",
+                "caption": "Small cell carcinoma: scant cytoplasm, finely stippled chromatin, prominent nuclear moulding, mitotic figures and crush/smudging artefact (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_small_cell_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/sclc_core.jpg",
+                "caption": "Small cell lung carcinoma on CT-guided core biopsy: sheets of hyperchromatic small cells with nuclear moulding beneath respiratory epithelium (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_small_cell_carcinoma_(1)_by_core_needle_biopsy.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/sclc_synaptophysin.jpg",
+                "caption": "Synaptophysin immunohistochemistry in small cell lung carcinoma: diffuse cytoplasmic positivity confirming neuroendocrine differentiation (synaptophysin IHC).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Small_cell_lung_carcinoma,_synaptophysin_immunostain_(4387632409).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Typical & atypical carcinoid",
+            "points": [
+              "Organoid, insular or trabecular nests of uniform cells with round-to-oval nuclei, speckled chromatin, moderate cytoplasm and rich capillary stroma; low Ki-67 helps separate from crushed SCLC.",
+              "Typical carcinoid: <2 mitoses/2 mm² and no necrosis. Atypical carcinoid: 2–10 mitoses/2 mm² and/or punctate necrosis (small biopsies may require 'not further classifiable on biopsy')."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/carcinoid_typical.jpg",
+                "caption": "Typical pulmonary carcinoid: uniform nested neuroendocrine cells with finely stippled chromatin, absent necrosis and minimal atypia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_carcinoid_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/carcinoid_atypical.jpg",
+                "caption": "Atypical pulmonary carcinoid: organoid/insular neuroendocrine tumour nests containing focal central punctate necrosis (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Atypical_carcinoid_(4387540143).jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "adenoPattern",
@@ -304,6 +592,73 @@
       "showIf": {
         "field": "neoplasia",
         "is": "Adenocarcinoma"
+      },
+      "reference": {
+        "title": "Lung adenocarcinoma histological patterns",
+        "intro": "Pattern recognition for biopsy reporting; remember definitive predominant-pattern assignment and exclusion of invasion require the resection specimen (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Lepidic",
+            "points": [
+              "Atypical pneumocytes proliferating along pre-existing alveolar walls without architectural disruption or myofibroblastic stromal invasion in the sampled focus."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_lepidic.jpg",
+                "caption": "Lepidic pattern on lung core biopsy: non-mucinous atypical epithelial cells lining intact alveolar walls (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_lepidic,_non-mucinous_-_core_biopsy_Case_238_(7589292496).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Acinar",
+            "points": [
+              "Round-to-oval or angulated invasive glands infiltrating desmoplastic or myofibroblastic stroma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_acinar.jpg",
+                "caption": "Acinar pattern: invasive atypical glandular structures infiltrating fibrotic stroma (H&E).",
+                "credit": "Chen CL et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lung_adenocarcinoma_with_acinar_pattern.png"
+              }
+            ]
+          },
+          {
+            "heading": "Solid",
+            "points": [
+              "Polygonal tumour cells in solid sheets lacking definite acinar, papillary or lepidic architecture; requires TTF-1/Napsin A or intracytoplasmic mucin to confirm adenocarcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_solid.jpg",
+                "caption": "Solid-pattern poorly differentiated lung adenocarcinoma: sheets of pleomorphic cells with prominent nucleoli and atypical mitoses (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_poorly_differentiated_lung_adenocarcinoma.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Invasive mucinous",
+            "points": [
+              "Distinct WHO entity: tall columnar cells with abundant intracytoplasmic mucin and small basal nuclei, often showing lepidic/acinar growth and CK7+/CK20 variable/TTF-1 negative profile."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_mucinous.jpg",
+                "caption": "Invasive mucinous adenocarcinoma: tall goblet/columnar mucinous cells with basal nuclei and pools of alveolar mucin (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_lung_adenocarcinoma_--_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {

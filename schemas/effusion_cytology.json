@@ -1,7 +1,9 @@
 {
  "id": "effusion_cytology",
  "version": 1,
- "style": { "british": true },
+ "style": {
+  "british": true
+ },
  "name": "Effusion cytology (International System)",
  "shortName": "Serous fluid · cytology",
  "label": "Effusion",
@@ -161,7 +163,177 @@
     "Malignant"
    ],
    "default": "Negative for malignancy",
-   "group": "Category"
+   "group": "Category",
+   "reference": {
+    "title": "The International System (TIS) for serous fluid cytopathology",
+    "intro": "Diagnostic morphology distinguishing reactive mesothelial cells from adenocarcinoma, mesothelioma, lymphoma and small cell carcinoma. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Negative for malignancy — benign and reactive mesothelial cells",
+      "points": [
+       "Single cells, pairs and flat sheets with central round smooth nuclei, two-tone cytoplasm (dense perinuclear endoplasm, paler fuzzy microvillous ectoplasm) and slit-like intercellular 'windows'",
+       "Reactive hyperplasia can show bi-/multinucleation, mild nuclear enlargement, prominent nucleoli and mitotic figures, but forms a single continuum without a distinct second foreign population"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_windows_pleural.jpg",
+        "caption": "Benign reactive mesothelial cells in pleural fluid: paired and binucleated mesothelial cells separated by crisp slit-like intercellular 'windows', surrounded by mature lymphocytes (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_mesothelial_cells_-_pleural_fluid_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_reactive_wright.jpg",
+        "caption": "Reactive mesothelial cells: mild nuclear enlargement and distinct nucleoli while preserving smooth round central nuclei, two-tone cytoplasm and peripheral microvillous blebs (Wright stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_reactive_mesothelium,_original.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_normal_wright.jpg",
+        "caption": "Annotated benign mesothelial cells highlighting outer paler vs inner denser cytoplasm, intercellular windows/alleys, binucleation and peripheral blebs (Wright stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_normal_mesothelium.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_peritoneal_wash.jpg",
+        "caption": "Benign mesothelial monolayer sheet in peritoneal washing: uniform evenly spaced oval nuclei with smooth membranes and visible intercellular windows (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mesothelium_peritoneal_wash_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_pleural_pap.jpg",
+        "caption": "Negative pleural effusion: small reactive mesothelial cluster with smooth round nuclei amidst mature lymphocytes and macrophages (Pap stain, x400).",
+        "credit": "Alex_brollo, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleural_effusion_cytology.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant — metastatic adenocarcinoma",
+      "points": [
+       "Distinct second ('foreign') population of cohesive three-dimensional clusters, cannonball spheres or acinar rosettes with smooth outer community borders",
+       "Eccentric pleomorphic nuclei, prominent macronucleoli, cytoplasmic mucin vacuoles/signet-ring forms and occasional psammoma bodies",
+       "Confirm with dual-lineage cell-block IHC: positive epithelial/site markers (BerEP4, Claudin-4, MOC-31, TTF-1, GATA3, PAX8, CDX2) and negative mesothelial markers (calretinin, WT1, D2-40)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/adeno_lung_pleural_pap.jpg",
+        "caption": "Metastatic lung adenocarcinoma in pleural fluid: cohesive three-dimensional clusters with eccentric nuclei and prominent macronucleoli (left) contrasted against a benign binucleated mesothelial cell (right) (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_pleural_pap.jpg",
+        "caption": "Metastatic adenocarcinoma in pleural fluid: tight three-dimensional cluster showing smooth outer community border and cytoplasmic mucin vacuoles displacing nuclei eccentrically (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_breast_cannonball.jpg",
+        "caption": "Metastatic breast carcinoma in pleural fluid: classic tightly cohesive three-dimensional 'cannonball' proliferation spheres with smooth outer contours (H&E cell block).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Metastatic_Breast_Cancer_in_Pleural_Fluid_(2293304241).jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_mucin_vacuoles.jpg",
+        "caption": "Metastatic adenocarcinoma in serous effusion: numerous three-dimensional glandular acini/rosettes with central mucin-filled lumina (cytocentrifuge, Pap stain x400).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_cytocentrifuge_preparation_400x.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_peritoneal_pap.jpg",
+        "caption": "Metastatic adenocarcinoma in peritoneal fluid: malignant cluster with large pleomorphic nuclei, prominent macronucleoli and a large intracytoplasmic mucin vacuole (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pap_stain_of_adenocarcinoma_in_peritoneal_fluid.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_serous_peritoneal.jpg",
+        "caption": "Metastatic high-grade serous carcinoma in peritoneal fluid: three-dimensional clusters with marked nuclear pleomorphism, hyperchromasia and macronucleoli (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_effusion_dq.jpg",
+        "caption": "Metastatic adenocarcinoma in serous effusion: tight three-dimensional cluster of pleomorphic malignant cells with abundant vacuolated cytoplasm and eccentric nuclei (Diff-Quik stain).",
+        "credit": "22Kartika, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Metastatic_adenocarcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_pleural_ttf1_cb.jpg",
+        "caption": "Metastatic lung adenocarcinoma in pleural fluid cell block: strong nuclear TTF-1 immunopositivity highlighting the malignant glandular cluster against negative background mesothelial cells (TTF-1 IHC).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_-_pleural_fluid_3_-_TTF-1_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_psammoma_cb.jpg",
+        "caption": "Metastatic ovarian serous carcinoma in pleural fluid cell block: malignant papillary/glandular clusters enclosing a concentrically laminated calcified psammoma body (H&E cell block).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleural_fluid_cell_block-_Metastatic_ovarian_serous_adenocarcinoma_Case_211_(7165923372).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant — mesothelioma",
+      "points": [
+       "Cellular smears with numerous large three-dimensional morulae (>12 cells) displaying scalloped/knobby ('berry-like') peripheral borders rather than smooth community borders",
+       "Retains mesothelial cytology (intercellular windows, dense two-tone cytoplasm, binucleation/multinucleation, cell-in-cell engulfment) in a single-population continuum; confirm mesothelial lineage (calretinin, WT1, D2-40, HEG1) plus BAP1 loss / MTAP loss (or homozygous CDKN2A deletion) on cell block"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/mesothelioma_pleural_1.jpg",
+        "caption": "Malignant mesothelioma in pleural fluid: large three-dimensional morula with scalloped/knobby peripheral contours, intercellular windows, multinucleation and cell-in-cell engulfment (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mesothelioma_cytology_1.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant — lymphoma and small cell carcinoma in serous fluid",
+      "points": [
+       "Lymphoma: completely discohesive monotonous atypical lymphoid cells with coarse chromatin, prominent nucleoli and background lymphoglandular bodies; confirm with flow cytometry / cell-block lymphoid panel",
+       "Small cell carcinoma: small hyperchromatic cells in cohesive clusters or single-file chains with dramatic nuclear moulding, salt-and-pepper chromatin and scant cytoplasm; confirm synaptophysin, chromogranin and INSM1"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/lymphoma_pleural_pap.jpg",
+        "caption": "Lymphoma involving pleural fluid: completely discohesive monotonous population of atypical lymphoid cells with coarse chromatin, prominent nucleoli and scant cytoplasm (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lymphoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/lymphoma_pleural_dq.jpg",
+        "caption": "Lymphoma in pleural fluid: dispersed atypical lymphoid blasts with irregular nuclear outlines and abundant background lymphoglandular bodies (Diff-Quik stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lymphoma_-_pleural_fluid_-_DQ_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/sclc_pleural_fluid.jpg",
+        "caption": "Metastatic small cell neuroendocrine carcinoma in pleural fluid: tight cohesive cluster of small hyperchromatic cells exhibiting striking nuclear moulding and scant cytoplasm (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_Cell_Carcinoma,_Pleural_Fluid_Cytology.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "malignantType",
@@ -185,6 +357,129 @@
     "is": [
      "Suspicious for malignancy",
      "Malignant"
+    ]
+   },
+   "reference": {
+    "title": "Malignant effusion subtypes",
+    "intro": "Cytomorphological and cell-block IHC comparison of adenocarcinoma, mesothelioma, lymphoma and small cell carcinoma (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Metastatic adenocarcinoma",
+      "points": [
+       "Foreign second population: 3D cannonball clusters, smooth outer community borders, eccentric nuclei, macronucleoli, mucin vacuoles and psammoma bodies; BerEP4/Claudin-4 positive"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/adeno_lung_pleural_pap.jpg",
+        "caption": "Metastatic lung adenocarcinoma in pleural fluid: cohesive three-dimensional clusters with eccentric nuclei and prominent macronucleoli (left) contrasted against a benign binucleated mesothelial cell (right) (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_pleural_pap.jpg",
+        "caption": "Metastatic adenocarcinoma in pleural fluid: tight three-dimensional cluster showing smooth outer community border and cytoplasmic mucin vacuoles displacing nuclei eccentrically (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_breast_cannonball.jpg",
+        "caption": "Metastatic breast carcinoma in pleural fluid: classic tightly cohesive three-dimensional 'cannonball' proliferation spheres with smooth outer contours (H&E cell block).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Metastatic_Breast_Cancer_in_Pleural_Fluid_(2293304241).jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_mucin_vacuoles.jpg",
+        "caption": "Metastatic adenocarcinoma in serous effusion: numerous three-dimensional glandular acini/rosettes with central mucin-filled lumina (cytocentrifuge, Pap stain x400).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_cytocentrifuge_preparation_400x.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_serous_peritoneal.jpg",
+        "caption": "Metastatic high-grade serous carcinoma in peritoneal fluid: three-dimensional clusters with marked nuclear pleomorphism, hyperchromasia and macronucleoli (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_effusion_dq.jpg",
+        "caption": "Metastatic adenocarcinoma in serous effusion: tight three-dimensional cluster of pleomorphic malignant cells with abundant vacuolated cytoplasm and eccentric nuclei (Diff-Quik stain).",
+        "credit": "22Kartika, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Metastatic_adenocarcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_pleural_ttf1_cb.jpg",
+        "caption": "Metastatic lung adenocarcinoma in pleural fluid cell block: strong nuclear TTF-1 immunopositivity highlighting the malignant glandular cluster against negative background mesothelial cells (TTF-1 IHC).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_-_pleural_fluid_3_-_TTF-1_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_psammoma_cb.jpg",
+        "caption": "Metastatic ovarian serous carcinoma in pleural fluid cell block: malignant papillary/glandular clusters enclosing a concentrically laminated calcified psammoma body (H&E cell block).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleural_fluid_cell_block-_Metastatic_ovarian_serous_adenocarcinoma_Case_211_(7165923372).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mesothelioma",
+      "points": [
+       "Numerous large scalloped morulae with retained mesothelial windows, multinucleation and cell-in-cell engulfment; corroborate with BAP1/MTAP loss on cell block and tissue biopsy where indicated"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/mesothelioma_pleural_1.jpg",
+        "caption": "Malignant mesothelioma in pleural fluid: large three-dimensional morula with scalloped/knobby peripheral contours, intercellular windows, multinucleation and cell-in-cell engulfment (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mesothelioma_cytology_1.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lymphoma",
+      "points": [
+       "Discohesive monotonous lymphoid population without cell-to-cell cohesion, accompanied by background lymphoglandular bodies"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/lymphoma_pleural_pap.jpg",
+        "caption": "Lymphoma involving pleural fluid: completely discohesive monotonous population of atypical lymphoid cells with coarse chromatin, prominent nucleoli and scant cytoplasm (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lymphoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/lymphoma_pleural_dq.jpg",
+        "caption": "Lymphoma in pleural fluid: dispersed atypical lymphoid blasts with irregular nuclear outlines and abundant background lymphoglandular bodies (Diff-Quik stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lymphoma_-_pleural_fluid_-_DQ_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Metastatic small cell neuroendocrine carcinoma",
+      "points": [
+       "Small blue cells with marked nuclear moulding, salt-and-pepper chromatin, apoptosis and scant cytoplasm"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/sclc_pleural_fluid.jpg",
+        "caption": "Metastatic small cell neuroendocrine carcinoma in pleural fluid: tight cohesive cluster of small hyperchromatic cells exhibiting striking nuclear moulding and scant cytoplasm (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_Cell_Carcinoma,_Pleural_Fluid_Cytology.jpg"
+       }
+      ]
+     }
     ]
    }
   },
@@ -237,7 +532,101 @@
     "Lymphocyte-predominant",
     "Macrophages"
    ],
-   "group": "Microscopy"
+   "group": "Microscopy",
+   "reference": {
+    "title": "Serous fluid cytological features",
+    "intro": "Visual key to mesothelial windows, foreign adenocarcinoma clusters, mucin vacuoles, morulae and psammoma bodies (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Reactive mesothelial cells (windows and two-tone cytoplasm)",
+      "points": [
+       "Slit-like intercellular windows, central smooth round nuclei and pale peripheral microvillous rim define mesothelial cells"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_windows_pleural.jpg",
+        "caption": "Benign reactive mesothelial cells in pleural fluid: paired and binucleated mesothelial cells separated by crisp slit-like intercellular 'windows', surrounded by mature lymphocytes (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_mesothelial_cells_-_pleural_fluid_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_reactive_wright.jpg",
+        "caption": "Reactive mesothelial cells: mild nuclear enlargement and distinct nucleoli while preserving smooth round central nuclei, two-tone cytoplasm and peripheral microvillous blebs (Wright stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_reactive_mesothelium,_original.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/mesothelial_normal_wright.jpg",
+        "caption": "Annotated benign mesothelial cells highlighting outer paler vs inner denser cytoplasm, intercellular windows/alleys, binucleation and peripheral blebs (Wright stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_normal_mesothelium.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Foreign cell population, three-dimensional clusters and mucin vacuoles",
+      "points": [
+       "Compare cohesive 3D malignant clusters and mucin-vacuolated eccentric cells directly against background benign mesothelial cells"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/adeno_lung_pleural_pap.jpg",
+        "caption": "Metastatic lung adenocarcinoma in pleural fluid: cohesive three-dimensional clusters with eccentric nuclei and prominent macronucleoli (left) contrasted against a benign binucleated mesothelial cell (right) (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_pleural_pap.jpg",
+        "caption": "Metastatic adenocarcinoma in pleural fluid: tight three-dimensional cluster showing smooth outer community border and cytoplasmic mucin vacuoles displacing nuclei eccentrically (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_-_pleural_fluid_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_peritoneal_pap.jpg",
+        "caption": "Metastatic adenocarcinoma in peritoneal fluid: malignant cluster with large pleomorphic nuclei, prominent macronucleoli and a large intracytoplasmic mucin vacuole (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pap_stain_of_adenocarcinoma_in_peritoneal_fluid.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_breast_cannonball.jpg",
+        "caption": "Metastatic breast carcinoma in pleural fluid: classic tightly cohesive three-dimensional 'cannonball' proliferation spheres with smooth outer contours (H&E cell block).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Metastatic_Breast_Cancer_in_Pleural_Fluid_(2293304241).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mesothelial morulae vs psammoma bodies",
+      "points": [
+       "Scalloped mesothelial morulae point to mesothelioma; concentric laminated calcified psammoma bodies in serous fluid often signal serous carcinoma (or papillary thyroid/mesothelial lesions)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/effusion_cytology/mesothelioma_pleural_1.jpg",
+        "caption": "Malignant mesothelioma in pleural fluid: large three-dimensional morula with scalloped/knobby peripheral contours, intercellular windows, multinucleation and cell-in-cell engulfment (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mesothelioma_cytology_1.jpg"
+       },
+       {
+        "src": "assets/reference/effusion_cytology/adeno_psammoma_cb.jpg",
+        "caption": "Metastatic ovarian serous carcinoma in pleural fluid cell block: malignant papillary/glandular clusters enclosing a concentrically laminated calcified psammoma body (H&E cell block).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleural_fluid_cell_block-_Metastatic_ovarian_serous_adenocarcinoma_Case_211_(7165923372).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "additionalFindings",

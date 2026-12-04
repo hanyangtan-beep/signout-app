@@ -104,7 +104,117 @@
     "Marked blunting",
     "Flat (absent villi)"
    ],
-   "default": "Normal"
+   "default": "Normal",
+   "reference": {
+    "title": "Normal duodenal mucosa and coeliac disease (Marsh–Oberhuber)",
+    "intro": "Reference for villous architecture, intraepithelial lymphocytosis (Marsh 1) and villous atrophy with crypt hyperplasia (Marsh 3) in oriented D2 biopsies (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Normal duodenal mucosa (Marsh 0)",
+      "points": [
+       "Slender finger-like villi with a villous-to-crypt ratio of at least 3:1 in well-oriented D2 biopsies (bulb villi may be shorter over Brunner glands)",
+       "Intact enterocyte brush border with interspersed goblet cells and fewer than 25 intraepithelial lymphocytes (IELs) per 100 enterocytes",
+       "Normal decrescendo pattern: fewer IELs at villous tips than along crypt flanks"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/normal_duodenum_low.jpg",
+        "caption": "Normal duodenal mucosa (low power): tall, slender finger-like villi with preserved villous-to-crypt ratio (>3:1) and normal lamina propria cellularity (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Duodenal_biopsy,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/normal_duodenum_high.jpg",
+        "caption": "Normal duodenal villus (high power): uniform tall columnar absorptive enterocytes with a crisp brush border, scattered goblet cells and sparse IELs (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Duodenal_biopsy,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Marsh 1 — Intraepithelial lymphocytosis (normal villi)",
+      "points": [
+       "Normal villous architecture with ≥25 IELs per 100 enterocytes (or loss of the normal villous-tip decrescendo pattern)",
+       "CD3 IHC highlights intraepithelial T-lymphocytes when counts are borderline on H&E",
+       "Non-specific pattern: differential includes early/treated coeliac disease, H. pylori gastritis, NSAIDs, olmesartan, Giardia, tropical sprue and SIBO"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/marsh1_iel_he.jpg",
+        "caption": "Increased intraepithelial lymphocytes in duodenal mucosa: numerous small dark lymphocytes peppering the surface enterocyte layer at the villous tip (H&E).",
+        "credit": "Kamal Kumar Singhal et al., Wikimedia Commons",
+        "license": "CC BY 2.5",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_duodenal_intra-epithelial_lymphocytes.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/iel_annotated.jpg",
+        "caption": "Duodenal intraepithelial lymphocytes (annotated high power): arrows highlight rounded hyperchromatic IELs with perinuclear haloes between enterocyte nuclei (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intraepithelial_lymphocytes_of_the_duodenum,_annotated.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/coeliac_cd3_high.jpg",
+        "caption": "CD3 immunohistochemistry in coeliac disease: abundant brown-staining intraepithelial CD3+ T-lymphocytes diffusely infiltrating the surface epithelium.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gluten-sensitive_enteropathy_(CD3),_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Marsh 3b — Subtotal villous atrophy and crypt hyperplasia",
+      "points": [
+       "Markedly shortened, broadened, stunted villi (villous-to-crypt ratio <1:1) that remain separately recognisable",
+       "Prominent crypt hyperplasia with elongated, mitotically active crypts and expanded lymphoplasmacytic lamina propria",
+       "Surface enterocyte damage (cuboidal change, loss of brush border) with marked intraepithelial lymphocytosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/marsh3b_low.jpg",
+        "caption": "Coeliac disease, Marsh 3b (low power): marked subtotal villous blunting with elongated hyperplastic crypts and dense lamina propria chronic inflammation (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gluten-sensitive_enteropathy_(Marsh_3b),_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/marsh3b_high.jpg",
+        "caption": "Coeliac disease, Marsh 3b (high power): blunted surface epithelium packed with intraepithelial lymphocytes and damaged cuboidal enterocytes (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gluten-sensitive_enteropathy_(Marsh_3b),_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Marsh 3c — Total villous atrophy (flat mucosa)",
+      "points": [
+       "Complete absence of villi producing a flat, colon-like mucosal surface",
+       "Marked crypt hyperplasia with increased crypt mitoses and dense lamina propria plasmacytosis",
+       "Correlate with coeliac serology (anti-tTG / anti-EMA) and exclude non-coeliac enteropathies (drug-induced, CVID, autoimmune enteropathy)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/marsh3c_low.jpg",
+        "caption": "Coeliac disease, Marsh 3c (low power): completely flat duodenal mucosa with total villous effacement and marked crypt hyperplasia (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gluten-sensitive_enteropathy_(Marsh_3c),_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/marsh3c_high.jpg",
+        "caption": "Coeliac disease, Marsh 3c (high power): flattened surface epithelium with pronounced intraepithelial lymphocytosis and mucin-depleted enterocytes (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gluten-sensitive_enteropathy_(Marsh_3c),_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "iel",
@@ -188,7 +298,62 @@
     "Absent",
     "Present"
    ],
-   "default": "Absent"
+   "default": "Absent",
+   "reference": {
+    "title": "Peptic duodenitis and gastric foveolar metaplasia",
+    "intro": "Acid-peptic injury triad in the duodenal bulb and proximal duodenum: gastric surface foveolar metaplasia, Brunner gland hyperplasia and neutrophilic duodenitis (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Peptic duodenitis and Brunner gland hyperplasia",
+      "points": [
+       "Active neutrophilic infiltration of the surface epithelium and lamina propria, with or without erosion/ulceration",
+       "Brunner gland hyperplasia extending above the muscularis mucosae into the lamina propria with mild reactive villous blunting",
+       "Look for Helicobacter-like organisms on metaplastic gastric-type epithelium"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/peptic_duodenitis_active.jpg",
+        "caption": "Chronic active peptic duodenitis: intraepithelial and lamina propria neutrophils with reactive surface epithelium and mild villous shortening (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Duodenal_biopsy_with_chronic_active_peptic_duodenitis.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/peptic_duodenitis_brunner.jpg",
+        "caption": "Peptic duodenitis with Brunner gland hyperplasia: lobules of pale mucinous Brunner glands protruding above the muscularis mucosae into the lamina propria (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_peptic_duodenitis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Gastric foveolar (surface) metaplasia",
+      "points": [
+       "Patches of tall columnar cells with clear-to-pale apical mucin caps replacing intestinal enterocytes along villous tips",
+       "PAS highlights neutral gastric-type apical mucin caps in vivid magenta, contrasting with intestinal brush border and goblet cells",
+       "Distinguish from gastric heterotopia, which additionally contains deep oxyntic (parietal and chief cell) glands"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/foveolar_metaplasia_he.jpg",
+        "caption": "Acute duodenitis with gastric foveolar metaplasia (high power): surface enterocytes replaced by mucin-capped foveolar-type cells alongside neutrophils (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_duodenitis_with_gastric_foveolar_metaplasia,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/foveolar_metaplasia_pas.jpg",
+        "caption": "Gastric foveolar metaplasia in duodenum (PAS stain): vivid magenta neutral apical mucin caps lining villous tips above PAS-positive Brunner glands.",
+        "credit": "Patho, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastric_metaplasia_in_duodenum,_PAS_1.JPG"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "hpylori",
@@ -208,7 +373,38 @@
     "Not identified",
     "Present"
    ],
-   "default": "Not identified"
+   "default": "Not identified",
+   "reference": {
+    "title": "Giardia lamblia in duodenal biopsies",
+    "intro": "Search the intervillous spaces and mucosal surface mucus layer carefully on H&E — background duodenal architecture is often completely normal (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Giardia lamblia trophozoites",
+      "points": [
+       "Extracellular pear-shaped or crescentic ('falling leaves') trophozoites resting adjacent to the enterocyte brush border",
+       "Binucleate with a central axostyle on high power; paler and more structured than shed mucin or apoptotic debris",
+       "Villi are usually intact without significant inflammation (check for plasma-cell absence to exclude CVID)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/giardia_low.jpg",
+        "caption": "Duodenal giardiasis (intermediate power): clusters of small pale trophozoites hovering along the luminal brush border of architecturally preserved villi (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giardiasis_duodenum_low.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/giardia_high.jpg",
+        "caption": "Duodenal giardiasis (high power): characteristic pear-shaped binucleate Giardia lamblia trophozoites aligned along the microvillous border (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giardiasis_duodenum_high.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "granuloma",
@@ -231,7 +427,102 @@
     "Amyloid deposition",
     "Viral cytopathic change"
    ],
-   "default": "None"
+   "default": "None",
+   "reference": {
+    "title": "Whipple disease and special lamina propria findings",
+    "intro": "Diagnostic morphology and special stains for foamy lamina propria macrophages (Whipple disease vs MAI), lymphangiectasia, amyloidosis and CMV (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Whipple disease — foamy PAS-positive macrophages",
+      "points": [
+       "Expanded, blunted villi packed with sheets of pale, foamy-to-granular macrophages in the lamina propria, often with clear lipid vacuoles",
+       "PAS / PAS-D shows coarse, sickle-shaped magenta intracellular inclusions (Tropheryma whipplei bacilli)",
+       "Always perform Ziehl–Neelsen (AFB) stain: Whipple disease is ZN-negative, whereas Mycobacterium avium-intracellulare (MAI) is strongly ZN-positive"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/whipple_he.jpg",
+        "caption": "Whipple disease in duodenum (H&E): lamina propria distended by sheets of pale foamy macrophages expanding the villous cores alongside clear lipid droplets.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Whipple_disease_-a-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/whipple_pas.jpg",
+        "caption": "Whipple disease in duodenum (PAS stain): innumerable strongly PAS-positive magenta granular inclusions filling expanded lamina propria macrophages.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Whipples_Disease,_PAS_(6881958605).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Intestinal lymphangiectasia",
+      "points": [
+       "Markedly dilated, empty or proteinaceous-fluid-filled mucosal and submucosal lymphatic channels expanding villous tips",
+       "Lined by flattened bland endothelium (D2-40 positive) without inflammation or lipid-laden macrophages",
+       "May be incidental/secondary (lymphatic obstruction, portal hypertension) or primary (Waldmann disease)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/lymphangiectasia.jpg",
+        "caption": "Duodenal intestinal lymphangiectasia (intermediate power): dilated thin-walled lymphatic channels expanding the lamina propria of duodenal villi (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Intestinal_lymphangiectasia,_intermed._mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Amyloid deposition (Congo red)",
+      "points": [
+       "Acellular, waxy, eosinophilic extracellular deposits in submucosal vessel walls, muscularis mucosae or lamina propria",
+       "Congo red stains amyloid salmon-pink under brightfield light with apple-green birefringence under crossed polarised light",
+       "Sample submucosa where possible: superficial mucosal biopsies can miss vascular amyloid"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/duodenum_amyloid_cr.jpg",
+        "caption": "Duodenal amyloidosis (Congo red, brightfield): salmon-pink acellular amyloid thickening submucosal vessel walls adjacent to Brunner glands.",
+        "credit": "Tissuepathology, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Duodenum_Amyloid_20x1_CRlight.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/duodenum_amyloid_pol.jpg",
+        "caption": "Duodenal amyloidosis (Congo red, polarised light): characteristic apple-green birefringence confirming vascular amyloid deposition.",
+        "credit": "Tissuepathology, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Duodenum_Amyloid_20x1_CRpol.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Viral cytopathic change (CMV)",
+      "points": [
+       "Enlarged endothelial or stromal mesenchymal cells (especially in ulcer beds) with basophilic intranuclear 'owl's eye' and granular intracytoplasmic inclusions",
+       "Confirm suspicious inclusions with CMV immunohistochemistry (nuclear staining)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ibd_biopsy/cmv_he_nephron.jpg",
+        "caption": "CMV viral cytopathic effect (H&E, GI mucosa reference): cytomegalic endothelial/stromal cell containing a large eosinophilic-to-basophilic intranuclear 'owl's eye' inclusion.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CMV_colitis_-_high_mag_-_cropped.jpg"
+       },
+       {
+        "src": "assets/reference/ibd_biopsy/cmv_ihc_numerous.jpg",
+        "caption": "CMV immunohistochemistry (GI mucosa reference): crisp dark-brown nuclear staining highlighting virally infected endothelial and stromal cells.",
+        "credit": "Onisor et al., Pathogens 2024, Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "neoplasia",
@@ -245,7 +536,53 @@
     "Neuroendocrine tumour",
     "Atypical lymphoid infiltrate"
    ],
-   "default": "None"
+   "default": "None",
+   "reference": {
+    "title": "Duodenal neoplasia",
+    "intro": "Histological comparison of duodenal adenoma, adenocarcinoma and well-differentiated neuroendocrine tumour (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Duodenal adenoma",
+      "points": [
+       "Intestinal-type (commonest, often periampullary or FAP-associated) or gastric-type (foveolar / pyloric gland adenoma, typically in the bulb)",
+       "Crowded basophilic dysplastic tubules with stratified hyperchromatic nuclei overlying uninvolved Brunner glands"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/duodenal_adenoma.jpg",
+        "caption": "Duodenal adenomatous polyp (low power): crowded hyperchromatic dysplastic adenomatous tubules (right) overlying uninvolved Brunner glands (left) (H&E).",
+        "credit": "Tissuepathology, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Duodenum_Adenomatous_Polyp_4x1.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Duodenal adenocarcinoma and neuroendocrine tumour",
+      "points": [
+       "Adenocarcinoma: infiltrative irregular malignant glands in desmoplastic stroma; assess MMR IHC on all small-bowel carcinomas",
+       "Neuroendocrine tumour (NET): uniform nested/trabecular cells with 'salt-and-pepper' chromatin in the lamina propria/submucosa; confirm with synaptophysin, chromogranin and Ki-67"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/small_intestine_carcinoma/duodenal_adeno.jpg",
+        "caption": "Duodenal / periampullary adenocarcinoma (high power): crowded infiltrating malignant glandular profiles with nuclear stratification and atypia (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Periampullary_adenocarcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/gi_net/duodenal_net.jpg",
+        "caption": "Well-differentiated duodenal neuroendocrine tumour (H&E): uniform nests and trabeculae of bland cells with round speckled chromatin nuclei beneath duodenal mucosa.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Well-differentiated_neuroendocrine_tumor_of_the_duodenum_(3047617417).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "marshOverride",

@@ -1,7 +1,9 @@
 {
  "id": "gastric_biopsy",
  "version": "2026.10",
- "style": { "british": true },
+ "style": {
+  "british": true
+ },
  "name": "Gastric biopsy",
  "shortName": "Stomach · biopsy",
  "label": "Gastric",
@@ -343,7 +345,7 @@
    "reference": {
     "title": "Gastric polyps and adenomas",
     "intro": "Key features from Pathology Outlines, StatPearls and Gastric Adenomas and Mimickers (Diagnostics, 2026). Dysplasia, when present, is graded low or high. WHO 6th edition (2026) folds intestinal-type and foveolar-type adenomas into gastric dysplasia (MAPS III); pyloric and oxyntic gland adenomas stay separate.",
-    "columns": 3,
+    "columns": 2,
     "groups": [
      {
       "heading": "Hyperplastic polyp",
@@ -351,6 +353,22 @@
        "Elongated, tortuous, cystically dilated foveolar pits with apical mucin",
        "Oedematous, inflamed lamina propria with strands of smooth muscle",
        "Regenerative atypia matures toward the surface; dysplasia involves the surface and begins abruptly"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/polyp_hyperplastic_low.jpg",
+        "caption": "Gastric hyperplastic polyp (low power): elongated, tortuous, cystically dilated foveolar pits within oedematous inflamed lamina propria (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastric_hyperplastic_polyp,_low_mag.1.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/polyp_hyperplastic_high.jpg",
+        "caption": "Gastric hyperplastic polyp (high power): hyperplastic mucin-rich foveolar epithelium with reactive maturation toward the surface and inflamed stroma (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastric_hyperplastic_polyp,_high_mag.jpg"
+       }
       ]
      },
      {
@@ -359,6 +377,22 @@
        "Cystically dilated oxyntic glands lined by parietal, chief and mucous foveolar cells",
        "Parietal-cell hyperplasia with apocrine snouting on proton-pump inhibitors",
        "Dysplasia is rare in sporadic polyps and commoner in FAP"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/polyp_fundic_low.jpg",
+        "caption": "Gastric fundic gland polyp (low power): cystically dilated oxyntic glands beneath unremarkable foveolar surface epithelium in non-inflamed corpus mucosa (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fundic_gland_polyp,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/polyp_fundic_high.jpg",
+        "caption": "Gastric fundic gland polyp (high power): dilated oxyntic cysts lined by parietal cells, chief cells and mucous neck/foveolar cells without dysplasia (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fundic_gland_polyp,_high_mag.jpg"
+       }
       ]
      },
      {
@@ -367,6 +401,22 @@
        "Dysplastic columnar epithelium with goblet and Paneth cells; no apical mucin cap",
        "MUC2 and CDX2 positive, with apical CD10",
        "Background chronic gastritis with intestinal metaplasia may be present"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/polyp_intestinal_adenoma_low.jpg",
+        "caption": "Gastric intestinal-type tubular adenoma (low power): sharply demarcated crowded basophilic dysplastic tubules contrasting with benign foveolar mucosa (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_gastric_tubular_adenoma,_low_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/polyp_intestinal_adenoma_high.jpg",
+        "caption": "Gastric intestinal-type tubular adenoma (high power): pseudostratified hyperchromatic pencillate nuclei with goblet cells and abrupt transition from benign epithelium (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_gastric_tubular_adenoma,_high_magnification.jpg"
+       }
       ]
      },
      {
@@ -375,6 +425,12 @@
        "Dysplastic foveolar epithelium with an apical mucin cap",
        "Diffuse MUC5AC",
        "Background mucosa usually without inflammation, atrophy or metaplasia; hybrid intestinal and gastric phenotypes occur"
+      ],
+      "links": [
+       {
+        "label": "PMC: Gastric Adenomas and Mimickers — Foveolar-Type Adenoma Figs 3A–D (Diagnostics 2026)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13297954/"
+       }
       ]
      },
      {
@@ -383,6 +439,12 @@
        "Closely packed pyloric-type glands with eosinophilic, ground-glass cytoplasm and no apical mucin cap",
        "Diffuse MUC6; MUC5AC mostly confined to the surface",
        "Seen without dysplasia or with low or high grade dysplasia, and can be associated with adenocarcinoma"
+      ],
+      "links": [
+       {
+        "label": "PMC: Gastric Adenomas and Mimickers — Pyloric Gland Adenoma Figs 4A–D (Diagnostics 2026)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13297954/"
+       }
       ]
      },
      {
@@ -392,6 +454,12 @@
        "No more than mild atypia; the surface foveolae may be spared",
        "Pepsinogen I and MUC6 positive; diffuse strong cyclin D1 helps separate it from normal oxyntic glands in biopsies",
        "Submucosal invasion makes it an adenocarcinoma of fundic-gland type"
+      ],
+      "links": [
+       {
+        "label": "PMC: Gastric Adenomas and Mimickers — Oxyntic Gland Adenoma Figs 5A–D (Diagnostics 2026)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13297954/"
+       }
       ]
      },
      {
@@ -400,9 +468,26 @@
        "Submucosal spindle and stellate cells with onion-skin cuffing of thin-walled vessels",
        "Oedematous stroma rich in eosinophils; minimal mitotic activity",
        "CD34 positive, KIT negative"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/polyp_ifp_low.jpg",
+        "caption": "Gastric inflammatory fibroid polyp (low power): well-demarcated hypocellular submucosal spindle-cell lesion elevating the overlying gastric mucosa (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Inflammatory_fibroid_polyp_-_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/polyp_ifp_high.jpg",
+        "caption": "Gastric inflammatory fibroid polyp (high power): bland spindle cells with perivascular concentric 'onion-skin' cuffing and abundant eosinophils beneath pyloric glands (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Inflammatory_fibroid_polyp_-_high_mag.jpg"
+       }
       ]
      }
-    ]
+    ],
+    "note": "No open-licence Wikimedia Commons micrographs exist for foveolar-type, pyloric gland or oxyntic gland adenomas; click the open-access Diagnostics 2026 PMC links above for full H&E and mucin IHC panels."
    }
   },
   {
@@ -588,18 +673,30 @@
    "reference": {
     "title": "HER2 in gastric biopsies",
     "intro": "CAP gastric HER2 template (ToGA criteria). Biopsy: a cancer-cell cluster of at least 5 cells, whatever the percentage stained; resection: 10% of cancer cells. Membranous staining only.",
-    "columns": 3,
+    "columns": 2,
     "groups": [
      {
       "heading": "Score 0 (negative)",
       "points": [
        "No reactivity, or no membranous reactivity in any cancer cell"
+      ],
+      "links": [
+       {
+        "label": "PMC: Gastric HER2 Scoring and Heterogeneity — Score 0 vs 3+ Reference (PMC4948273)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948273/"
+       }
       ]
      },
      {
       "heading": "Score 1+ (negative)",
       "points": [
        "A cluster with faint or barely perceptible membranous reactivity"
+      ],
+      "links": [
+       {
+        "label": "PMC: Gastric HER2 IHC Scoring Criteria — ToGA / CAP Guide (PMC6272805)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6272805/"
+       }
       ]
      },
      {
@@ -607,12 +704,30 @@
       "points": [
        "A cluster with weak to moderate complete, basolateral or lateral membranous reactivity",
        "Reflex to ISH"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colon_her2/her2_ihc_2plus.jpg",
+        "caption": "HER2 IHC 2+ (equivocal) pattern: weak to moderate membranous staining requiring reflex Dual ISH / FISH to determine amplification status.",
+        "credit": "Nitta H et al., Wikimedia Commons",
+        "license": "CC BY 2.5",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_immunohistochemistry_with_2_plus_pattern.png"
+       }
       ]
      },
      {
       "heading": "Score 3+ (positive)",
       "points": [
        "A cluster with strong complete, basolateral or lateral membranous reactivity"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/stomach_biomarkers/her2_ihc_3plus.jpg",
+        "caption": "HER2 IHC 3+ (positive) pattern: strong, crisp membranous staining (complete, basolateral or lateral in a cluster of ≥5 gastric tumour cells on biopsy).",
+        "credit": "Sandi Shen et al., Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Positive_immunohistochemistry_of_HER2_in_invasive_breast_cancer.jpg"
+       }
       ]
      },
      {
@@ -620,9 +735,33 @@
       "points": [
        "Amplified at a HER2/CEP17 ratio of 2.0 or more",
        "Record the average HER2 signals per cell and the ratio"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/her2_sish_amp.jpg",
+        "caption": "HER2 brightfield silver ISH (amplified reference): numerous black HER2 gene clusters per tumour nucleus (analogous to brightfield Dual ISH amplification).",
+        "credit": "Siddhartha Deb et al., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_SISH_demonstrating_HER2_amplification_in_male_breast_cancer.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_amp.jpg",
+        "caption": "HER2 FISH amplified reference: markedly increased red HER2 signals relative to green CEP17 centromeric signals (HER2/CEP17 ratio ≥2.0).",
+        "credit": "Anistalista, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/her2_fish_nonamp.jpg",
+        "caption": "HER2 ISH non-amplified reference: balanced red HER2 and green CEP17 signals (~1–2 copies per nucleus; HER2/CEP17 ratio <2.0).",
+        "credit": "Manuel Medina Pérez, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_del_gen_Her2_(no_amplificado).jpg"
+       }
       ]
      }
-    ]
+    ],
+    "note": "High-resolution open-licence Wikimedia Commons micrographs for HER2 Score 0 and 1+ are not available; see the linked PMC gastric HER2 scoring guides above. Remember incomplete U-shaped basolateral staining counts as positive in gastric glands."
    }
   },
   {
@@ -754,15 +893,38 @@
       "points": [
        "Nuclear signal in the tumour cells",
        "Common in carcinoma with lymphoid stroma: syncytial growth, poorly formed glands and a dense lymphoid stroma without desmoplasia"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_carcinoma/npc_eber.jpg",
+        "caption": "EBER in situ hybridisation (positive reference, EBV-driven carcinoma): strong, diffuse dark-blue nuclear hybridisation in malignant epithelial nests sparing background lymphocytes.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_high_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "PMC: Pathology of EBV-Associated Gastric Carcinoma (PMC3140657)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3140657/"
+       }
       ]
      },
      {
       "heading": "Negative",
       "points": [
        "No signal in the tumour cells; positive background lymphoid cells alone do not make the carcinoma EBV-associated"
+      ],
+      "links": [
+       {
+        "label": "PMC: Epstein–Barr Virus in Gastric Carcinoma — EBER ISH Interpretation (PMC4276965)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4276965/"
+       }
       ]
      }
-    ]
+    ],
+    "columns": 2,
+    "note": "In EBV-associated gastric carcinoma, EBER ISH labels nearly all tumour nuclei uniformly; isolated positive background B-lymphocytes with negative tumour nuclei must be reported as negative for EBV-associated carcinoma."
    }
   },
   {
@@ -817,6 +979,22 @@
        "22C3 gastric manual: PD-L1 expression at CPS 1 or more",
        "A 2026 biomarker review: pembrolizumab CPS 10 or more, nivolumab CPS 5 or more, tislelizumab tumour area positivity 5% or more",
        "The QMH stomach biomarker page groups at CPS 10"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/pdl1_positive.jpg",
+        "caption": "PD-L1 IHC (strong membranous tumour staining reference): crisp partial-to-complete brown membranous staining across viable carcinoma cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/pdl1_negative.jpg",
+        "caption": "PD-L1 IHC (negative tumour cells with positive immune cells reference): tumour nests lack membranous staining while stromal immune cells stain — immune cells contribute to CPS.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PD-L1_negative_lung_adenocarcinoma_--_high_mag.jpg"
+       }
       ]
      },
      {
@@ -824,9 +1002,20 @@
       "points": [
        "The QMH page lists 22C3 (Dako) and E1L3N (Cell Signaling)",
        "28-8 and SP263 are offered for results from other laboratories"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/pdl1_positive_ln.jpg",
+        "caption": "PD-L1 IHC (heterogeneous tumour and immune-cell staining reference): focal membranous tumour cell positivity admixed with abundant lymphoid cells illustrating CPS evaluation.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_in_lymph_node_--_high_mag.jpg"
+       }
       ]
      }
-    ]
+    ],
+    "columns": 2,
+    "note": "Reference micrographs illustrate membranous tumour-cell and immune-cell PD-L1 staining patterns across carcinomas; for gastric CPS, count membranous tumour cells plus membranous/cytoplasmic mononuclear immune cells directly associated with tumour nests."
    }
   },
   {
@@ -932,12 +1121,24 @@
       "heading": "Positive",
       "points": [
        "75% or more of viable tumour cells with moderate to strong (2+ or 3+) membranous staining"
+      ],
+      "links": [
+       {
+        "label": "PMC: Concordance of CLDN18.2 Assays (43-14A ≥75% at 2+/3+ Cut-off, PMC12647276)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12647276/"
+       }
       ]
      },
      {
       "heading": "Negative",
       "points": [
        "Fewer than 75% of viable tumour cells with moderate to strong membranous staining"
+      ],
+      "links": [
+       {
+        "label": "PMC: CLDN18.2 Intratumoural Heterogeneity in Gastric Cancer (PMC11648117)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11648117/"
+       }
       ]
      },
      {
@@ -946,9 +1147,17 @@
        "At least 50 viable tumour cells",
        "Membranous staining only; cytoplasmic staining is not scored",
        "Normal gastric mucosa is the internal positive control"
+      ],
+      "links": [
+       {
+        "label": "PMC: Claudin 18.2 as a Biomarker in Gastric Cancer — Practical Scoring Review (PMC10854563)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854563/"
+       }
       ]
      }
-    ]
+    ],
+    "columns": 2,
+    "note": "No open-licence Wikimedia Commons photomicrograph of Claudin 18.2 (CLDN18, 43-14A) IHC is currently available; use the open-access PMC articles above for 0/1+/2+/3+ membranous intensity and heterogeneity references."
    }
   },
   {

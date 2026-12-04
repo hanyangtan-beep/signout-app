@@ -1853,7 +1853,7 @@ await check('medical liver: a pasted random biopsy opens Liver (medical); each p
   await page.waitForSelector('.field[data-field="pattern"] .ref-panel img', { timeout: 5000 });
   const imgs = page.locator('.field[data-field="pattern"] .ref-panel img');
   const photos = await imgs.count();
-  assert(photos === 4, `pattern gallery holds ${photos} photos`);
+  assert(photos === 6, `pattern gallery holds ${photos} photos`);
   for (let i = 0; i < photos; i++) await imgs.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
   await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="pattern"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
   await page.locator('.field[data-field="pattern"] .ref-panel').first().scrollIntoViewIfNeeded();
@@ -2889,7 +2889,7 @@ await check('vulval carcinoma galleries: eight panels open with their photograph
     const toggle = page.locator(`.field[data-field="${id}"] .ref-toggle`).first();
     assert(await toggle.count(), `no gallery toggle on ${id}`);
     const label = (await toggle.innerText()).trim();
-    assert(label.endsWith(expected ? 'Compare photos' : 'Show criteria'), `${id} toggle reads "${label}"`);
+    assert(label.endsWith(expected ? `Compare photos (${expected})` : 'Show criteria'), `${id} toggle reads "${label}"`);
     await toggle.click();
     await page.waitForSelector(`.field[data-field="${id}"] .ref-panel`, { timeout: 5000 });
     const pics = page.locator(`.field[data-field="${id}"] .ref-panel img`);
@@ -3501,6 +3501,61 @@ await check('prostate biopsy: individual-core calculator, per-core % and P3/4/5 
     await page.waitForTimeout(250);
     assert((await page.locator('#f-A-pctTissue').inputValue()) === '25', 'direct totalCoreMm/totalTumourMm edit did not auto-calc pctTissue=25');
     return 'single-core GP3/4/5 calc, + Add to core table, per-core % badges, summed foci, live auto-%, and biopsy procedure verified';
+  } finally {
+    page.off('dialog', agree);
+  }
+});
+
+// Wave 0 reference gallery rebuild: dishCounter fields (breast_biomarkers.dishCounts) render their photo toggle
+// with count, open the HER2 DISH reference panel, and open the lightbox with Prev/Next, counter, and Zoom toggle.
+await check('breast biomarkers HER2 DISH reference gallery renders and lightbox supports Prev/Next, counter and Zoom', async () => {
+  const agree = (d) => d.accept();
+  page.on('dialog', agree);
+  try {
+    await page.setViewportSize({ width: 1440, height: 950 });
+    await newCase(page);
+    await page.locator('select.part-template').first().selectOption('breast_biomarkers');
+    await page.waitForTimeout(450);
+
+    const toggle = page.locator('.field[data-field="dishCounts"] .ref-toggle').first();
+    assert(await toggle.isVisible(), 'dishCounts reference toggle is not visible on breast_biomarkers');
+    const closedLabel = (await toggle.innerText()).trim();
+    assert(closedLabel.endsWith('Compare photos (3)'), `dishCounts toggle reads "${closedLabel}"`);
+
+    await toggle.click();
+    await page.waitForSelector('.field[data-field="dishCounts"] .ref-panel img', { timeout: 5000 });
+    const openLabel = (await toggle.innerText()).trim();
+    assert(openLabel.endsWith('Hide photos (3)'), `dishCounts open toggle reads "${openLabel}"`);
+
+    const pics = page.locator('.field[data-field="dishCounts"] .ref-panel img');
+    assert((await pics.count()) === 3, `dishCounts panel holds ${await pics.count()} photos, expected 3`);
+    for (let i = 0; i < 3; i++) await pics.nth(i).scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="dishCounts"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+
+    await pics.first().click();
+    await page.waitForSelector('#ref-lightbox[open]', { timeout: 3000 });
+    const counter = page.locator('#ref-lightbox .ref-lightbox-counter');
+    assert((await counter.innerText()).trim() === '1 / 3', `initial counter reads "${await counter.innerText()}"`);
+
+    await page.click('#ref-lightbox .ref-lightbox-next');
+    assert((await counter.innerText()).trim() === '2 / 3', `counter after Next reads "${await counter.innerText()}"`);
+
+    await page.keyboard.press('ArrowLeft');
+    assert((await counter.innerText()).trim() === '1 / 3', `counter after ArrowLeft reads "${await counter.innerText()}"`);
+
+    const zoomBtn = page.locator('#ref-lightbox .ref-lightbox-zoom');
+    assert((await zoomBtn.innerText()).trim() === 'Zoom in', `initial zoom label reads "${await zoomBtn.innerText()}"`);
+    await zoomBtn.click();
+    assert((await zoomBtn.innerText()).trim() === 'Zoom out' && (await zoomBtn.getAttribute('aria-pressed')) === 'true', 'zoom toggle did not enter 2x zoomed state');
+    assert((await page.locator('#ref-lightbox .ref-lightbox-stage.is-zoomed').count()) === 1, 'lightbox stage missing .is-zoomed');
+    await page.click('#ref-lightbox .ref-lightbox-img');
+    assert((await zoomBtn.innerText()).trim() === 'Zoom in' && (await zoomBtn.getAttribute('aria-pressed')) === 'false', 'clicking zoomed image did not reset to 1x');
+
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    assert((await page.locator('#ref-lightbox[open]').count()) === 0, 'lightbox did not close on Escape');
+    await toggle.click();
+    return 'dishCounts shows Compare photos (3) -> Hide photos (3), loads 3 HER2 images, lightbox Next (1/3 -> 2/3), ArrowLeft (2/3 -> 1/3), and Zoom in/out verified';
   } finally {
     page.off('dialog', agree);
   }

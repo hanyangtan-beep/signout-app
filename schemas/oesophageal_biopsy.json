@@ -118,6 +118,53 @@
      "Squamous",
      "Squamous and columnar"
     ]
+   },
+   "reference": {
+    "title": "Reflux oesophagitis (GORD) and squamous injury",
+    "intro": "Diagnostic triad of reflux oesophagitis on well-oriented squamous biopsies compared with squamocolumnar junctional inflammation (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Reflux oesophagitis (GORD)",
+      "points": [
+       "Basal zone hyperplasia exceeding 15–20% of the total squamous epithelial thickness (normal basal layer is 1–3 cells)",
+       "Elongation of lamina propria vascular papillae into the upper third (>2/3) of the epithelium",
+       "Intercellular oedema (spongiosis / dilated intercellular spaces) and scattered intraepithelial eosinophils (typically <15/HPF and distal-predominant)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/reflux_low.jpg",
+        "caption": "Reflux oesophagitis (low power): basal cell hyperplasia and prominent elongation of lamina propria papillae extending high into the squamous epithelium (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastroesophageal_reflux_disease_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/reflux_high.jpg",
+        "caption": "Reflux oesophagitis (high power): expanded basal zone, elongated vascular papillae, intercellular oedema (spongiosis) and scattered intraepithelial inflammatory cells (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastroesophageal_reflux_disease_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Gastro-oesophageal junctional inflammation (carditis)",
+      "points": [
+       "Squamocolumnar junction (Z-line) frequently shows mild reactive basal hyperplasia and focal lamina propria inflammation even without severe reflux",
+       "Assess biopsies from at least 2–3 cm above the Z-line when grading reflux oesophagitis or eosinophilic oesophagitis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/goj_inflammation.jpg",
+        "caption": "Gastro-oesophageal junction inflammation (H&E): transition from stratified squamous epithelium (left) to cardiac-type columnar mucosa (right) with lamina propria chronic and acute inflammation.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_acute_and_chronic_inflammation_of_the_gastro-esophageal_junction.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -183,6 +230,61 @@
      "Squamous",
      "Squamous and columnar"
     ]
+   },
+   "reference": {
+    "title": "Eosinophilic oesophagitis (EoE)",
+    "intro": "Histological threshold (≥15 intraepithelial eosinophils per HPF) and supportive features distinguishing EoE from reflux oesophagitis (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Intraepithelial eosinophilia (≥15 eos/HPF) and surface layering",
+      "points": [
+       "Diagnostic peak count: ≥15 intraepithelial eosinophils in at least one high-power field (~0.24–0.30 mm²)",
+       "Superficial layering of eosinophils along the luminal third of the squamous epithelium favours EoE over GORD",
+       "Often involves mid and proximal oesophagus in addition to distal biopsies; accompanied by basal hyperplasia, spongiosis and lamina propria fibrosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/eoe_intermed.jpg",
+        "caption": "Eosinophilic oesophagitis (intermediate power): marked basal zone hyperplasia, papillary elongation and dense superficial band-like intraepithelial eosinophils (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Eosinophilic_esophagitis,_intermed._mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/eoe_high.jpg",
+        "caption": "Eosinophilic oesophagitis (high power): numerous bilobed bright-red eosinophils concentrated towards the superficial squamous layers with spongiosis (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Eosinophilic_esophagitis,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Eosinophil microabscesses and degranulation",
+      "points": [
+       "Eosinophil microabscesses: clusters of ≥4 contiguous intraepithelial eosinophils, classically near the surface",
+       "Extracellular eosinophil degranulation (free eosinophilic granules) and dilated intercellular spaces (spongiosis)",
+       "Always record the peak eosinophil count per HPF separately for each oesophageal level biopsied"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/eoe_vhigh.jpg",
+        "caption": "Eosinophilic oesophagitis (very high power): superficial eosinophil microabscesses, degranulation and intercellular oedema within squamous epithelium (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Eosinophilic_esophagitis,_very_high_mag.1.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/eoe_spongiosis.jpg",
+        "caption": "Eosinophilic oesophagitis (high power): intraepithelial eosinophils embedded within pronounced intercellular oedema (spongiosis) with visible intercellular bridges (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_eosinophilic_esophagitis.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -240,7 +342,86 @@
     "Absent",
     "Present"
    ],
-   "default": "Absent"
+   "default": "Absent",
+   "reference": {
+    "title": "Infectious oesophagitis (Candida, HSV and CMV)",
+    "intro": "Diagnostic morphology and target compartments for fungal and viral oesophagitis (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Candida oesophagitis",
+      "points": [
+       "Budding yeasts and non-branching/pseudo-septate pseudohyphae invading superficial parakeratotic squamous layers",
+       "Associated with superficial intraepithelial neutrophils and parakeratotic slough (distinguish invasive organisms from superficial oral contamination)",
+       "PAS or Grocott methenamine silver (GMS) highlights fungal elements clearly when sparse on H&E"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/candida_he.jpg",
+        "caption": "Candida oesophagitis (H&E): superficial squamous parakeratosis infiltrated by intraepithelial neutrophils and pale filamentous fungal pseudohyphae.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Candidiasis_esophagus_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/candida_pas.jpg",
+        "caption": "Candida oesophagitis (PAS stain): vivid magenta pseudohyphae and budding yeast forms threading through desquamating superficial squamous cells.",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Esophageal_candidiasis_(1)_PAS_stain.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Herpes simplex virus (HSV) oesophagitis",
+      "points": [
+       "Look at viable squamous epithelial cells at the ulcer edge (not the necrotic ulcer base)",
+       "Classic 3 Ms: Multinucleation, nuclear Moulding and chromatin Margination producing steel-grey ground-glass nuclei",
+       "Eosinophilic Cowdry type A intranuclear inclusions may also be seen; confirm with HSV-1/2 IHC when equivocal"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/hsv_high.jpg",
+        "caption": "Herpes simplex virus oesophagitis (high power): ulcer-edge squamous epithelium showing multinucleated virally infected cells alongside acute exudate (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Herpes_esophagitis_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/hsv_vhigh.jpg",
+        "caption": "Herpes simplex virus oesophagitis (very high power): diagnostic 3 Ms — multinucleation, nuclear moulding and peripheral chromatin margination with ground-glass nuclei (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Herpes_esophagitis_-_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Cytomegalovirus (CMV) oesophagitis",
+      "points": [
+       "Look at endothelial and stromal mesenchymal cells in the granulation tissue of the ulcer base (unlike HSV, which infects ulcer-edge squamous cells)",
+       "Cytomegalic enlargement with basophilic intranuclear 'owl's eye' inclusion and/or granular intracytoplasmic inclusions",
+       "Perform CMV IHC on deep oesophageal ulcers in immunocompromised hosts"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ibd_biopsy/cmv_he_nephron.jpg",
+        "caption": "CMV cytopathic effect (H&E, GI mucosa reference): enlarged endothelial/stromal cell with classic intranuclear 'owl's eye' viral inclusion.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CMV_colitis_-_high_mag_-_cropped.jpg"
+       },
+       {
+        "src": "assets/reference/ibd_biopsy/cmv_ihc_numerous.jpg",
+        "caption": "CMV immunohistochemistry (GI ulcer-bed reference): intense dark-brown nuclear staining in virally infected endothelial and stromal cells.",
+        "credit": "Onisor et al., Pathogens 2024, Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "squamousNeoplasia",
@@ -263,6 +444,61 @@
     "is": [
      "Squamous",
      "Squamous and columnar"
+    ]
+   },
+   "reference": {
+    "title": "Oesophageal squamous dysplasia and squamous cell carcinoma",
+    "intro": "Two-tier WHO grading of squamous intraepithelial neoplasia (LGD vs HGD) and features of invasive squamous cell carcinoma (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Squamous dysplasia (low-grade vs high-grade)",
+      "points": [
+       "Low-grade dysplasia (LGD): cytological atypia and loss of polarity confined to the lower half of the squamous epithelium with preserved surface maturation",
+       "High-grade dysplasia (HGD): atypia involving more than half the epithelial thickness, OR severe cytological atypia regardless of thickness, without stromal invasion",
+       "Distinguish reactive reflux atypia (gradual transition, prominent inflammation, preserved maturation) from true dysplasia (abrupt edge, pleomorphism, abnormal mitoses)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral/dysplasia_low_grade.jpg",
+        "caption": "Squamous low-grade dysplasia (mucosal squamous reference): basal and parabasal nuclear atypia confined to the lower half with preserved superficial maturation (H&E).",
+        "credit": "Lorini et al., Cancers 2021, Fig 2C (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+       },
+       {
+        "src": "assets/reference/oral/dysplasia_high_grade.jpg",
+        "caption": "Squamous high-grade dysplasia / carcinoma in situ (mucosal squamous reference): full-thickness nuclear pleomorphism, hyperchromasia and loss of maturation above an intact basement membrane (H&E).",
+        "credit": "Lorini et al., Cancers 2021, Fig 2D (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+       }
+      ]
+     },
+     {
+      "heading": "Invasive oesophageal squamous cell carcinoma (SCC)",
+      "points": [
+       "Irregular jagged nests, cords or single atypical squamous cells breaching the basement membrane into desmoplastic lamina propria or submucosa",
+       "Squamous differentiation: keratin pearls, individual cell dyskeratosis and intercellular bridges (p40 / p63 and CK5/6 positive when poorly differentiated)",
+       "On superficial biopsies without definite stromal invasion, report as squamous cell carcinoma (invasion not assessable) or HGD with correlation"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/oesophageal_scc_high.jpg",
+        "caption": "Oesophageal squamous cell carcinoma (high power): infiltrative nests of atypical squamous cells with abundant eosinophilic cytoplasm invading fibrotic stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Esophageal_squamous_cell_carcinoma_-_a1_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/oesophageal_scc_vhigh.jpg",
+        "caption": "Oesophageal squamous cell carcinoma (very high power): pleomorphic hyperchromatic nuclei, individual cell keratinisation, intercellular bridges and mitotic figures (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Esophageal_squamous_cell_carcinoma_-_a1_--_very_high_mag.jpg"
+       }
+      ]
+     }
     ]
    }
   },
@@ -303,6 +539,61 @@
     "is": [
      "Squamous and columnar",
      "Columnar"
+    ]
+   },
+   "reference": {
+    "title": "Barrett oesophagus: true goblet cells vs pseudogoblet cells",
+    "intro": "Histological confirmation of intestinal metaplasia requires unequivocal goblet cells on H&E; distinguish true goblet cells from mucin-distended foveolar pseudogoblet cells (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Barrett oesophagus — intestinal metaplasia (true goblet cells)",
+      "points": [
+       "True goblet cells have a rounded barrel-shaped vacuole filled with bluish-grey basophilic acid mucin on H&E",
+       "Scattered individually between columnar mucinous cells (usually incomplete-type intestinal metaplasia)",
+       "Alcian blue (pH 2.5) highlights acid sialomucin in bright turquoise-blue; diagnose Barrett oesophagus only with endoscopic correlation"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/barrett_he.jpg",
+        "caption": "Barrett oesophagus (H&E): columnar-lined oesophagus containing unequivocal barrel-shaped goblet cells filled with bluish-grey basophilic acid mucin.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Barrett_esophagus_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/barrett_ab.jpg",
+        "caption": "Barrett oesophagus (Alcian blue stain): vivid blue staining of acidic mucin within true intestinal-type goblet cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Barretts_esophagus_alcian_blue_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Cardiac mucosa and pseudogoblet cells (mimic)",
+      "points": [
+       "Pseudogoblet cells are distended gastric foveolar-type cells containing pale eosinophilic-to-pink neutral mucin (not basophilic blue-grey)",
+       "Typically appear in contiguous rows along the surface rather than isolated interspersed goblet cells",
+       "On PAS stain, pseudogoblet cells stain uniformly magenta (neutral mucin) rather than Alcian blue-positive acid mucin"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/pseudogoblet_he.jpg",
+        "caption": "Pseudogoblet cells at the gastro-oesophageal junction (H&E): contiguous foveolar cells distended by pale pink neutral mucin mimicking goblet cells.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pseudogoblet_cells,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/pseudogoblet_pas.jpg",
+        "caption": "Pseudogoblet cells (PAS stain): contiguous surface foveolar epithelium showing uniform deep-magenta neutral mucin without true goblet cells.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pseudogoblet_cells_(PAS-stain),_high_mag.jpg"
+       }
+      ]
+     }
     ]
    }
   },
@@ -349,6 +640,85 @@
     "is": [
      "Squamous and columnar",
      "Columnar"
+    ]
+   },
+   "reference": {
+    "title": "Barrett dysplasia and oesophageal adenocarcinoma",
+    "intro": "Key architectural and cytological criteria separating low-grade dysplasia, high-grade dysplasia and intramucosal/invasive adenocarcinoma in Barrett oesophagus (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Low-grade dysplasia (LGD)",
+      "points": [
+       "Lack of surface maturation: hyperchromatic, elongated pencillate nuclei extend continuously from crypt bases onto the surface epithelium",
+       "Preserved nuclear polarity (nuclei remain basally aligned in the lower half of the cell) with mild-to-moderate crowding",
+       "Distinct abrupt transition from adjacent non-dysplastic metaplastic glands; aberrant p53 IHC (overexpression or null) supports true dysplasia"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/barrett_lgd_low.jpg",
+        "caption": "Barrett oesophagus with low-grade dysplasia (low power): hyperchromatic, mucin-depleted crypts extending to the surface without complex cribriform architecture (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_columnar_dysplasia_of_the_esophagus_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/barrett_lgd_high.jpg",
+        "caption": "Barrett oesophagus with low-grade dysplasia (high power): elongated hyperchromatic stratified nuclei extending to the luminal surface with preserved basal polarity (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_columnar_dysplasia_of_the_esophagus_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "High-grade dysplasia (HGD)",
+      "points": [
+       "Marked architectural complexity: crowded back-to-back or cribriform glands, budding, branching and intraluminal necrotic debris",
+       "Severe cytological atypia: loss of nuclear polarity, rounded pleomorphic nuclei, irregular nuclear contours, prominent nucleoli and atypical mitoses",
+       "Basement membrane remains intact (no single-cell infiltration, angulated tubules or sheets in the lamina propria)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/barrett_hgd_low.jpg",
+        "caption": "Barrett oesophagus with high-grade dysplasia (low power): marked glandular crowding, branching and cribriform architectural distortion extending to the surface (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:High-grade_columnar_dysplasia_of_the_esophagus_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/barrett_hgd_high.jpg",
+        "caption": "Barrett oesophagus with high-grade dysplasia (high power): loss of polarity, rounded vesicular pleomorphic nuclei, prominent nucleoli and mitotic activity (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:High-grade_columnar_dysplasia_of_the_esophagus_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Intramucosal and invasive oesophageal adenocarcinoma",
+      "points": [
+       "Intramucosal adenocarcinoma (pT1a): single malignant cells, abortive angulated glands, anastomosing sheets or 'never-ending' back-to-back glands infiltrating the lamina propria",
+       "Unlike the colon, oesophageal lamina propria contains lymphatics — intramucosal adenocarcinoma carries a small nodal risk and must be separated from HGD",
+       "Submucosal invasion (pT1b) shows infiltrating glands with desmoplastic stroma beyond the duplicated muscularis mucosae"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oesophageal_biopsy/oesophageal_adeno_low.jpg",
+        "caption": "Oesophageal adenocarcinoma (low power): irregular crowded and fused malignant tubules infiltrating the lamina propria in a Barrett background (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_the_esophagus,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oesophageal_biopsy/oesophageal_adeno_high.jpg",
+        "caption": "Oesophageal adenocarcinoma (high power): angulated, abortive malignant glands and infiltrating cell cords within inflamed lamina propria (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_the_esophagus,_high_mag.jpg"
+       }
+      ]
+     }
     ]
    }
   },

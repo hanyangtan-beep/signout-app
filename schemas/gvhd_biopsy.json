@@ -1149,8 +1149,9 @@
         "Not GVHD"
       ],
       "reference": {
-        "title": "NIH 2014 categories and organ criteria",
-        "intro": "Final categories for a biopsy taken for GVHD; no single feature is pathognomonic.",
+        "title": "NIH 2014 categories, organ criteria & key mimics",
+        "intro": "Final categories for a biopsy taken for GVHD; no single feature is pathognomonic (never printed).",
+        "columns": 2,
         "groups": [
           {
             "heading": "Categories",
@@ -1160,7 +1161,22 @@
               "Likely GVHD: clear evidence of GVHD without a competing cause, or with mitigating factors (a limited sample, focal findings, recent chemotherapy or radiotherapy), or GVHD the most likely diagnosis on limited clinical information",
               "Likely GVHD includes the former \"consistent with\" and \"unequivocal\" categories"
             ],
-            "images": []
+            "images": [
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_colon_apoptosis.jpg",
+                "caption": "Colonic GVHD (H&E, high power): multiple crypt epithelial apoptotic bodies with karyorrhectic nuclear debris within vacuolated spaces.",
+                "credit": "Mark Ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colonic_graft-versus-host_disease_(high_magnification).jpg"
+              },
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_gastric_apoptosis.jpg",
+                "caption": "Gastric apoptotic gastropathy / upper GI GVHD (H&E, high power): prominent glandular epithelial apoptotic body with karyorrhectic debris (exclude drug effect such as mycophenolate).",
+                "credit": "Mark Ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Apoptotic_gastropathy_high_mag.jpg"
+              }
+            ]
           },
           {
             "heading": "Minimal criteria by site",
@@ -1170,7 +1186,52 @@
               "Minor salivary gland (chronic GVHD): periductal lymphocytic infiltrate with damaged intralobular ducts, periductal fibroplasia and acinar destruction",
               "In the gut the histology does not separate acute from chronic GVHD"
             ],
-            "images": []
+            "images": [
+              {
+                "src": "assets/reference/oral/lichen_planus.jpg",
+                "caption": "Lichenoid interface mucositis pattern (oral mucosa, H&E): band-like subepithelial lymphocytic infiltrate with basal vacuolar change and apoptotic keratinocytes (mimics and shares features with chronic oral GVHD).",
+                "credit": "Lorini et al., Cancers 2021, Fig 2A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+              },
+              {
+                "src": "assets/reference/gvhd_biopsy/salivary_periductal_lymphocytes.jpg",
+                "caption": "Minor salivary gland lymphocytic sialadenitis pattern (lip biopsy, H&E): periductal lymphocytic infiltration cuffing intralobular ducts, matching the minimal histological pattern seen in chronic salivary GVHD.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Sjogren%27s_syndrome_(2).jpg"
+              },
+              {
+                "src": "assets/reference/gvhd_biopsy/salivary_sialadenitis.jpg",
+                "caption": "Chronic sialadenitis pattern (H&E): patchy lymphocytic infiltrates with acinar destruction and periductal/interlobular fibrosis (seen in established chronic salivary GVHD).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_sialadenitis.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Key mimics (CMV & mycophenolate)",
+            "points": [
+              "Always exclude CMV infection (H&E viral inclusions and CMV IHC): CMV inclusions near apoptotic crypts indicate Possible GVHD with CMV in the differential.",
+              "Mycophenolate (MMF) toxicity produces crypt apoptosis, eosinophil-rich lamina propria and IBD-like crypt distortion; conditioning injury confounds biopsies within 20 days of transplant."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_he_nephron.jpg",
+                "caption": "CMV colitis mimic (H&E): cytomegalic endothelial cells lining a mucosal capillary with eosinophilic intranuclear 'owl's-eye' inclusions — always exclude CMV before diagnosing Likely GVHD.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CMV_colitis_-_high_mag_-_cropped.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_ihc_numerous.jpg",
+                "caption": "CMV immunohistochemistry: dark-brown nuclear positivity confirming CMV superinfection; inclusions near apoptotic crypts downgrade GVHD certainty to Possible GVHD.",
+                "credit": "Onisor et al., Pathogens 2024, Fig 3",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+              }
+            ]
           }
         ],
         "note": "Shulman et al., Biol Blood Marrow Transplant 2015 (NIH 2014 Pathology Working Group), Tables 1 and 2."
@@ -1206,7 +1267,7 @@
       ],
       "reference": {
         "title": "Gut grade (small bowel and colon)",
-        "intro": "Graded at the most severe point; grading correlates poorly with outcome and is optional.",
+        "intro": "Graded at the most severe point; grading correlates poorly with outcome and is optional (never printed).",
         "columns": 2,
         "groups": [
           {
@@ -1214,28 +1275,74 @@
             "points": [
               "Isolated apoptotic epithelial cells without crypt loss"
             ],
-            "images": []
+            "images": [
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_colon_apoptosis.jpg",
+                "caption": "Colonic GVHD (H&E, high power): multiple crypt epithelial apoptotic bodies with karyorrhectic nuclear debris within vacuolated spaces.",
+                "credit": "Mark Ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colonic_graft-versus-host_disease_(high_magnification).jpg"
+              },
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_grade1_apoptosis.jpg",
+                "caption": "Gut GVHD Grade 1 (H&E, x400): crypt epithelial apoptotic bodies (arrows, enlarged in inset) with karyorrhectic debris surrounded by a clear halo, without crypt loss.",
+                "credit": "Hippe et al., Virchows Arch 2023, Fig 1A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10326090/"
+              }
+            ]
           },
           {
             "heading": "2",
             "points": [
               "Crypt necrosis, withering and individual crypt loss"
             ],
-            "images": []
+            "images": [
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_grade2_crypt_destruction.jpg",
+                "caption": "Gut GVHD Grade 2 (H&E, x200): individual crypt destruction ('exploding crypt', arrow) with flattened epithelium and luminal apoptotic debris, plus adjacent crypt apoptosis (arrowheads).",
+                "credit": "Hippe et al., Virchows Arch 2023, Fig 1B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10326090/"
+              }
+            ]
           },
           {
             "heading": "3",
             "points": [
               "Contiguous areas of multiple crypt loss"
             ],
-            "images": []
+            "images": [
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_grade3_crypt_loss.jpg",
+                "caption": "Gut GVHD Grade 3 (H&E, x200): contiguous crypt loss with degenerated residual crypts (arrows) and crypt apoptotic bodies in neighbouring glands (arrowheads).",
+                "credit": "Hippe et al., Virchows Arch 2023, Fig 1C (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10326090/"
+              }
+            ]
           },
           {
             "heading": "4",
             "points": [
               "Extensive crypt dropout with denudation of the epithelium"
             ],
-            "images": []
+            "images": [
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_grade4_denudation.jpg",
+                "caption": "Gut GVHD Grade 4 (H&E, x100): extensive crypt dropout and mucosal epithelial denudation with surface fibrin deposition (arrow) and exposed granulation tissue (asterisks).",
+                "credit": "Hippe et al., Virchows Arch 2023, Fig 1D (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10326090/"
+              },
+              {
+                "src": "assets/reference/gvhd_biopsy/gvhd_grade4_colon_denuded.jpg",
+                "caption": "Severe colonic GVHD Grade 4 (H&E, x200): near-complete loss of surface epithelium and colonic crypts leaving denuded, inflamed lamina propria.",
+                "credit": "Steinbach et al., PLOS ONE 2017, Fig 2E (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5560707/"
+              }
+            ]
           }
         ],
         "note": "Nat Rev Gastroenterol Hepatol 2018 (PMC6240460), Table 2; Lerner grades on PathologyOutlines."

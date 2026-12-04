@@ -217,16 +217,225 @@
     "Other medical renal diagnosis (specify)"
    ],
    "reference": {
-    "title": "Medical renal biopsy scoring: Oxford MEST-C, ISN/RPS 2018 & Banff 2022",
-    "intro": "Report glomerular counts (total, globally sclerosed, segmentally sclerosed, crescents), IFTA %, immunofluorescence intensities (0–3+), electron microscopy ultrastructure, and disease-specific scores.",
+    "title": "Medical renal biopsy atlas: glomerulopathies, amyloidosis & Banff 2022 allograft pathology",
+    "intro": "Report glomerular counts (total, globally sclerosed, segmentally sclerosed, crescents), IFTA %, immunofluorescence intensities (0–3+), electron microscopy ultrastructure, and disease-specific scores (never printed).",
+    "columns": 2,
     "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Key scoring systems",
+      "heading": "IgA nephropathy (Oxford MEST-C)",
       "points": [
-       "IgA nephropathy (Oxford MEST-C): M0/M1 (mesangial hypercellularity > 50% gloms), E0/E1 (endocapillary), S0/S1 (segmental sclerosis), T0 (<=25%)/T1 (26–50%)/T2 (>50% IFTA), C0/C1 (<25%)/C2 (>=25% crescents).",
-       "Lupus nephritis (ISN/RPS 2018): Classes I–VI + modified NIH Activity Index (/24) and Chronicity Index (/12).",
-       "Transplant allograft (Banff 2022): Adequacy >= 10 glomeruli & >= 2 arteries; score i, t, v, g, ptc, ci, ct, cv, cg, ah, ti, i-IFTA, C4d (IF >= 2 or IHC >= 1 = positive), SV40/pvl."
+       "M0/M1 (mesangial hypercellularity > 50% of glomeruli, >= 4 mesangial cells/mesangial area), E0/E1 (endocapillary hypercellularity), S0/S1 (segmental sclerosis/adhesion).",
+       "T0 (<= 25%), T1 (26–50%), T2 (> 50% IFTA); C0 (none), C1 (< 25%), C2 (>= 25% cellular or fibrocellular crescents).",
+       "Immunofluorescence: dominant or co-dominant granular mesangial IgA (usually with C3 and lambda >= kappa)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/iga_mesangial_pas.jpg",
+        "caption": "IgA nephropathy (PAS, x400): segmental-to-diffuse mesangial matrix expansion and mesangial hypercellularity (arrows; Oxford M1).",
+        "credit": "Amatya et al., PLOS ONE 2022, Fig 9a (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9612495/"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/iga_mesangial_if.jpg",
+        "caption": "IgA nephropathy (direct immunofluorescence, x400): strong (4+) granular and clumpy mesangial IgA deposition.",
+        "credit": "Li et al., Front Med 2025, Fig 1A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12583212/"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/crescentic_gn_pas.jpg",
+        "caption": "Crescentic glomerulonephritis (PAS): cellular crescents filling Bowman's space and compressing the glomerular tufts.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Crescentic_glomerulonephritis_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Membranous nephropathy",
+      "points": [
+       "Diffusely thickened, rigid glomerular capillary walls without hypercellularity; Jones silver highlights subepithelial spikes and pinholes.",
+       "IF: diffuse global granular capillary-loop IgG (IgG4 predominant in primary PLA2R-associated disease) and C3.",
+       "Perform PLA2R (and THSD7A / NELL1 as indicated); evaluate for secondary causes (SLE, malignancy, hepatitis B, NSAIDs)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/membranous_he.jpg",
+        "caption": "Membranous nephropathy (H&E): diffusely thickened, rigid glomerular capillary walls without significant mesangial or endocapillary hypercellularity.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Membranous_nephropathy_-_he_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/membranous_jones_spikes.jpg",
+        "caption": "Membranous nephropathy (Jones methenamine silver): subepithelial basement membrane projections ('spikes') along thickened capillary loops.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Membranous_nephropathy_-_cropped_-_mpas_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/membranous_igg_if.jpg",
+        "caption": "Membranous nephropathy (IgG immunofluorescence): diffuse global granular capillary-loop IgG staining outlining the glomerular basement membranes.",
+        "credit": "Adel.stoyanova, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunofluorescence_staining_for_IgG_along_glomerular_capillary_loops.png"
+       }
+      ]
+     },
+     {
+      "heading": "FSGS & diabetic nephropathy",
+      "points": [
+       "FSGS: segmental capillary collapse/sclerosis with hyalinosis or adhesion; classify by Columbia variant (collapsing, tip, cellular, perihilar, NOS).",
+       "Diabetic nephropathy (RPS): Class I (GBM thickening on EM), Class IIa/IIb (mesangial expansion), Class III (Kimmelstiel-Wilson nodules), Class IV (> 50% global sclerosis).",
+       "Note afferent and efferent arteriolar hyalinosis and linear pseudo-IgG/albumin accentuation on IF."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/fsgs_pas.jpg",
+        "caption": "Focal segmental glomerulosclerosis (PAS): segmental tuft consolidation, hyalinosis and adhesion to Bowman's capsule at the vascular pole.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Focal_segmental_glomerulosclerosis_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/diabetic_kw_nodules.jpg",
+        "caption": "Diabetic nephropathy (H&E): acellular eosinophilic Kimmelstiel-Wilson mesangial nodules (RPS Class III) with arteriolar hyalinosis.",
+        "credit": "Doc.mari, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Diabetic_nephropathy.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lupus nephritis (ISN/RPS 2018)",
+      "points": [
+       "Classes I–VI: Class III (< 50% glomeruli) and Class IV (>= 50% glomeruli) show endocapillary proliferation, wire-loop subendothelial deposits, hyaline thrombi and crescents.",
+       "Score modified NIH Activity Index (/24) and Chronicity Index (/12) for Classes III and IV.",
+       "IF: 'full-house' granular IgG, IgA, IgM, C3 and C1q staining in mesangial and capillary-wall locations."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/lupus_class4_pas.jpg",
+        "caption": "Diffuse proliferative lupus nephritis, ISN/RPS Class IV (PAS): global endocapillary hypercellularity, thickened capillary walls and hyaline pseudothrombi.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Diffuse_proliferative_lupus_nephritis_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/lupus_wire_loop.jpg",
+        "caption": "Lupus nephritis wire-loop lesions (PAS/H&E): rigid, brightly eosinophilic thickened capillary loops caused by massive subendothelial immune deposits.",
+        "credit": "Kparavindan, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Wire-loop_lesion_in_SLE.png"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/crescentic_gn_he.jpg",
+        "caption": "Fibrocellular crescent (H&E): circumferential crescentic proliferation with mesangial hypercellularity and tuft compression.",
+        "credit": "Ramaswami et al., J Med Case Rep 2011, via Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Crescentic_glomerulonephritis_HE_stain.JPEG"
+       }
+      ]
+     },
+     {
+      "heading": "Renal amyloidosis (AL / AA)",
+      "points": [
+       "Acellular, PAS-weak, silver-negative eosinophilic material expanding mesangium, capillary walls, vessels and interstitium.",
+       "Congo red: salmon-pink on brightfield with diagnostic apple-green birefringence under crossed polarised light.",
+       "Type by kappa/lambda IF, AA IHC, and mass spectrometry (LMD-MS) where typing is equivocal."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/renal_amyloid_pas.jpg",
+        "caption": "Renal amyloidosis (PAS): pale, PAS-weak amorphous extracellular amyloid expanding the glomerular mesangium and arteriolar walls.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Renal_amyloidosis_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/endomyocardial_biopsy/cardiac_amyloid_congo.jpg",
+        "caption": "Congo red stain (brightfield reference): characteristic salmon-pink extracellular amyloid deposits prior to polarisation.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cardiac_amyloidosis_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/amyloid_congo_polarized.jpg",
+        "caption": "Congo red under crossed polarisers: diagnostic apple-green birefringence confirming beta-pleated amyloid fibrils.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Amyloidosis,_Node,_Congo_Red_(377559857).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Thrombotic microangiopathy (TMA)",
+      "points": [
+       "Acute TMA: fibrin microthrombi in glomerular capillaries and arterioles, endothelial swelling, mesangiolysis and fragmented erythrocytes.",
+       "Chronic TMA: glomerular basement membrane double contours (tram-tracking) and mucoid/onion-skin intimal thickening in arterioles."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/tma_acute_he.jpg",
+        "caption": "Acute thrombotic microangiopathy (H&E): intraluminal glomerular capillary fibrin thrombus with endothelial swelling and erythrocyte fragmentation.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_thrombotic_microangiopathy_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Renal allograft rejection (Banff 2022) & BK polyomavirus",
+      "points": [
+       "Banff adequacy requires >= 10 glomeruli and >= 2 arteries; score i, t, v, g, ptc, ci, ct, cv, cg, ah, ti, i-IFTA, C4d and pvl.",
+       "Acute TCMR: interstitial inflammation (i >= 2) + tubulitis (t >= 2) or intimal arteritis (v >= 1); AMR: microvascular inflammation (g + ptc >= 2), C4d (IF >= 2 or IHC >= 1), transplant glomerulopathy (cg).",
+       "BK polyomavirus: ground-glass basophilic intranuclear tubular inclusions confirmed by SV40 nuclear IHC (Banff pvl 1–3)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/renal_acr_tubulitis.jpg",
+        "caption": "Acute T-cell-mediated rejection (H&E, x400): interstitial mononuclear infiltrate and lymphocytes infiltrating tubular epithelium (Banff tubulitis).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_cellular_rejection,_renal_graft_biopsy.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_ptc_he.jpg",
+        "caption": "Active antibody-mediated rejection (H&E, x400): microvascular inflammation with peritubular capillaritis and interstitial neutrophilic infiltration.",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection,_renal_graft_biopsy.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_c4d.jpg",
+        "caption": "Antibody-mediated rejection (C4d IHC): diffuse linear circumferential brown C4d deposition along peritubular capillary endothelium.",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection_IHC_for_C4D.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_tg_pas.jpg",
+        "caption": "Transplant glomerulopathy / chronic active AMR (PAS): thickened glomerular capillary walls with prominent basement membrane double contours (Banff cg).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Transplant_glomerulopathy_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/kidney_explant/bk_polyoma.jpg",
+        "caption": "BK polyomavirus nephropathy (H&E): enlarged tubular epithelial nuclei containing homogeneous basophilic ground-glass intranuclear viral inclusions.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/bk_polyoma_sv40.jpg",
+        "caption": "BK polyomavirus nephropathy (SV40 IHC): crisp dark-brown nuclear positivity confirming polyomavirus replication within tubular epithelial cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus_nephropathy_-_sv40_-_high_mag.jpg"
+       }
       ],
       "links": [
        {
@@ -258,7 +467,53 @@
     "field": "primaryDx",
     "is": "IgA nephropathy"
    },
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "Oxford MEST-C scoring reference (IgA nephropathy)",
+    "intro": "Score every adequate biopsy (>= 8 glomeruli) using the revised Oxford MEST-C criteria (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Light microscopy (M, E, S, T, C)",
+      "points": [
+       "M1: > 50% of glomeruli show >= 4 mesangial cells in any mesangial area.",
+       "E1: any endocapillary hypercellularity narrowing capillary lumina; S1: any segmental sclerosis or tuft adhesion.",
+       "T0 <= 25%, T1 26–50%, T2 > 50% cortical IFTA; C1 < 25%, C2 >= 25% glomeruli with cellular/fibrocellular crescents."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/iga_mesangial_pas.jpg",
+        "caption": "IgA nephropathy (PAS, x400): segmental-to-diffuse mesangial matrix expansion and mesangial hypercellularity (arrows; Oxford M1).",
+        "credit": "Amatya et al., PLOS ONE 2022, Fig 9a (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9612495/"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/crescentic_gn_pas.jpg",
+        "caption": "Crescentic glomerulonephritis (PAS): cellular crescents filling Bowman's space and compressing the glomerular tufts.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Crescentic_glomerulonephritis_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Direct immunofluorescence (IgA)",
+      "points": [
+       "Dominant or co-dominant granular mesangial IgA staining (>= 2+); C3 is typically positive while C1q is absent or trace."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/iga_mesangial_if.jpg",
+        "caption": "IgA nephropathy (direct immunofluorescence, x400): strong (4+) granular and clumpy mesangial IgA deposition.",
+        "credit": "Li et al., Front Med 2025, Fig 1A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12583212/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "lupusClass",
@@ -269,7 +524,52 @@
     "field": "primaryDx",
     "is": "Lupus nephritis (ISN/RPS)"
    },
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "ISN/RPS 2018 Lupus Nephritis classification & NIH indices",
+    "intro": "Assign ISN/RPS Class (I–VI) alongside modified NIH Activity (/24) and Chronicity (/12) scores (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Class III & Class IV active lesions",
+      "points": [
+       "Class III (< 50% glomeruli) and Class IV (>= 50% glomeruli): endocapillary hypercellularity, neutrophils/karyorrhexis, wire-loop subendothelial deposits and hyaline thrombi.",
+       "Double-weight fibrinoid necrosis and cellular/fibrocellular crescents in the modified NIH Activity Index (max 24)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/lupus_class4_pas.jpg",
+        "caption": "Diffuse proliferative lupus nephritis, ISN/RPS Class IV (PAS): global endocapillary hypercellularity, thickened capillary walls and hyaline pseudothrombi.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Diffuse_proliferative_lupus_nephritis_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/lupus_wire_loop.jpg",
+        "caption": "Lupus nephritis wire-loop lesions (PAS/H&E): rigid, brightly eosinophilic thickened capillary loops caused by massive subendothelial immune deposits.",
+        "credit": "Kparavindan, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Wire-loop_lesion_in_SLE.png"
+       }
+      ]
+     },
+     {
+      "heading": "Crescents & chronicity",
+      "points": [
+       "Chronicity Index (max 12): total global/segmental glomerulosclerosis (0–3), fibrous crescents (0–3), tubular atrophy (0–3) and interstitial fibrosis (0–3)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/crescentic_gn_he.jpg",
+        "caption": "Fibrocellular crescent (H&E): circumferential crescentic proliferation with mesangial hypercellularity and tuft compression.",
+        "credit": "Ramaswami et al., J Med Case Rep 2011, via Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Crescentic_glomerulonephritis_HE_stain.JPEG"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "banffScores",
@@ -280,7 +580,82 @@
     "field": "biopsyContext",
     "is": "Transplant allograft kidney biopsy (Banff)"
    },
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "Banff 2022 renal allograft lesion atlas",
+    "intro": "Visual comparison of T-cell-mediated rejection, antibody-mediated rejection and BK polyomavirus nephropathy (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Acute T-cell-mediated rejection (i, t, v)",
+      "points": [
+       "Borderline (Banff Cat 3): foci of tubulitis (t1–t3) with mild interstitial inflammation (i1), or t1 with i2–i3, without intimal arteritis.",
+       "Acute TCMR IA (i2–3, t2), IB (i2–3, t3), IIA (v1 mild-moderate intimal arteritis), IIB (v2 severe intimal arteritis), III (v3 transmural arteritis)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/renal_acr_tubulitis.jpg",
+        "caption": "Acute T-cell-mediated rejection (H&E, x400): interstitial mononuclear infiltrate and lymphocytes infiltrating tubular epithelium (Banff tubulitis).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_cellular_rejection,_renal_graft_biopsy.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Antibody-mediated rejection (g, ptc, C4d, cg)",
+      "points": [
+       "Active AMR requires histological tissue injury (g + ptc >= 2, TMA, or acute tubular injury), evidence of antibody interaction (C4d positive or g + ptc >= 2), and DSA/molecular evidence.",
+       "Chronic active AMR adds glomerular basement membrane double contours (cg > 0) or severe peritubular capillary basement membrane multilayering."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_ptc_he.jpg",
+        "caption": "Active antibody-mediated rejection (H&E, x400): microvascular inflammation with peritubular capillaritis and interstitial neutrophilic infiltration.",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection,_renal_graft_biopsy.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_c4d.jpg",
+        "caption": "Antibody-mediated rejection (C4d IHC): diffuse linear circumferential brown C4d deposition along peritubular capillary endothelium.",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection_IHC_for_C4D.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_tg_pas.jpg",
+        "caption": "Transplant glomerulopathy / chronic active AMR (PAS): thickened glomerular capillary walls with prominent basement membrane double contours (Banff cg).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Transplant_glomerulopathy_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "BK polyomavirus nephropathy (pvl / SV40)",
+      "points": [
+       "Confirm basophilic ground-glass intranuclear viral inclusions with SV40 IHC; score Banff pvl 1 (<= 1%), pvl 2 (1–10%), or pvl 3 (> 10% positive tubules/ducts)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_explant/bk_polyoma.jpg",
+        "caption": "BK polyomavirus nephropathy (H&E): enlarged tubular epithelial nuclei containing homogeneous basophilic ground-glass intranuclear viral inclusions.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/bk_polyoma_sv40.jpg",
+        "caption": "BK polyomavirus nephropathy (SV40 IHC): crisp dark-brown nuclear positivity confirming polyomavirus replication within tubular epithelial cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus_nephropathy_-_sv40_-_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "iftaPct",

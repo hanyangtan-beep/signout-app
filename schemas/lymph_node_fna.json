@@ -1,7 +1,9 @@
 {
  "id": "lymph_node_fna",
  "version": 1,
- "style": { "british": true },
+ "style": {
+  "british": true
+ },
  "name": "Lymph node FNA / EBUS-TBNA (Sydney)",
  "shortName": "Lymph node · FNA",
  "label": "Lymph node FNA",
@@ -145,7 +147,196 @@
     "L5. Malignant"
    ],
    "default": "L2. Benign",
-   "group": "Category"
+   "group": "Category",
+   "reference": {
+    "title": "Sydney System for lymph node FNA / EBUS-TBNA",
+    "intro": "Cytomorphological benchmarks across benign lymphoid, granulomatous, lymphomatous and metastatic nodal aspirates. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "L2. Reactive lymphoid hyperplasia",
+      "points": [
+       "Polymorphous spectrum of lymphoid maturation dominated by small mature lymphocytes with admixed centrocytes, centroblasts, immunoblasts, plasma cells and lymphoglandular bodies",
+       "Tingible-body macrophages and lymphohistiocytic aggregates (germinal centre fragments with follicular dendritic cells) support a benign reactive process; advise clinical/imaging follow-up or excision if lymphadenopathy persists"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/reactive_polymorphous_a.jpg",
+        "caption": "Reactive lymphoid hyperplasia: polymorphous mixture of small mature lymphocytes, centrocytes, centroblasts, lymphoglandular bodies and binucleated follicular dendritic cells (arrow) (Diff-Quik stain).",
+        "credit": "Jiménez-Heffernan et al., Wikimedia Commons (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytological_features_of_follicular_dendritic_cells_(FDCs)_in_fine_needle_aspiration_samples_of_reactive_lymph_nodes.png"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/reactive_polymorphous_b.jpg",
+        "caption": "Reactive lymphoid hyperplasia: heterogeneous spectrum of lymphoid maturation with small dark lymphocytes, larger transformed lymphoid cells and dendritic cells (arrow) (Diff-Quik stain).",
+        "credit": "Jiménez-Heffernan et al., Wikimedia Commons (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytological_features_of_follicular_dendritic_cells_(FDCs)_in_fine_needle_aspiration_samples_of_reactive_lymph_nodes.png"
+       }
+      ]
+     },
+     {
+      "heading": "L2. Granulomatous lymphadenitis",
+      "points": [
+       "Cohesive syncytial aggregates of epithelioid histiocytes with elongated, curved slipper-shaped nuclei and abundant pale cytoplasm, with or without Langhans multinucleated giant cells",
+       "Note presence or absence of caseous necrosis; correlate with Ziehl–Neelsen / fungal stains and mycobacterial culture, and exclude granulomatous reaction to metastatic carcinoma or lymphoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_ln_fna.jpg",
+        "caption": "Granulomatous lymphadenitis: cohesive aggregate of epithelioid histiocytes with elongated, footprint-shaped nuclei admixed with lymphocytes (lymph node FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granuloma,_Lymph_Node_FNA_(3608004434).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_epithelioid_cytology.jpg",
+        "caption": "Epithelioid granuloma: syncytial cluster of epithelioid histiocytes showing characteristic curved, slipper-shaped nuclei and abundant pale wispy cytoplasm (Diff-Quik / Romanowsky stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granuloma_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_cell_block.jpg",
+        "caption": "Granulomatous inflammation on cell block: tightly formed, non-necrotising epithelioid granulomas with a multinucleated giant cell and peripheral lymphocytes (H&E cell block).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_lung_FNA_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "L5. Classic Hodgkin lymphoma",
+      "points": [
+       "Scattered large binucleated mirror-image Reed–Sternberg cells and mononuclear Hodgkin cells with prominent eosinophilic/cherry-red macronucleoli",
+       "Set in a characteristic polymorphous reactive background of small lymphocytes, eosinophils, histiocytes and plasma cells; confirm CD30+/CD15+/PAX5(dim)+ on cell block and recommend excisional biopsy"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/hodgkin_rs_fna.jpg",
+        "caption": "Classic Hodgkin lymphoma: classic binucleated mirror-image Reed–Sternberg cell with prominent macronucleoli amidst a polymorphous background of small lymphocytes (lymph node FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_Lymphoma_Reed-Sternberg_Cell_on_FNA_(45240026874).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/hodgkin_fna_field_high.jpg",
+        "caption": "Classic Hodgkin lymphoma: large bilobed Reed–Sternberg and mononuclear Hodgkin cells with prominent nucleoli in a characteristic polymorphous background rich in eosinophils and lymphocytes (lymph node FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_lymphoma_cytology_large.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "L5. Non-Hodgkin lymphoma",
+      "points": [
+       "Discohesive, monotonous population of small, intermediate or large atypical lymphoid cells replacing the normal polymorphous spectrum, accompanied by abundant lymphoglandular bodies",
+       "High-grade lymphomas (e.g. DLBCL, Burkitt) show large or medium uniform blasts, mitoses and tingible-body macrophages; triage rinse for flow cytometry and advise excision for definitive classification"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_dlbcl_fna_low.jpg",
+        "caption": "Non-Hodgkin lymphoma (diffuse large B-cell lymphoma): cellular, monotonous discohesive population of large atypical lymphoid cells with numerous background lymphoglandular bodies (lymph node FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Diffuse_large_B_cell_lymphoma_-_cytology_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_dlbcl_fna_high.jpg",
+        "caption": "Diffuse large B-cell lymphoma: discohesive large lymphoid cells with vesicular nuclei, prominent nucleoli, scant basophilic cytoplasm and abundant cytoplasmic fragments (lymphoglandular bodies) (lymph node FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Large_b_cell_lymphoma_-_cytology_small.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_burkitt_fna_giemsa.jpg",
+        "caption": "High-grade non-Hodgkin lymphoma (Burkitt lymphoma): monotonous medium-sized lymphoid cells with round nuclei, deeply basophilic rims and crisp cytoplasmic lipid vacuoles (FNA, Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Burkitt_Lymphoma_(FNA,_Giemsa_stain)_(4679964756).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_burkitt_fna_pap.jpg",
+        "caption": "High-grade non-Hodgkin lymphoma (Burkitt lymphoma): monotonous medium-sized lymphoid cells with prominent tingible-body macrophages containing phagocytosed nuclear debris (FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Burkitt_Lymphoma_(FNA,_Pap_stain)_(4679963702).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "L5. Metastatic adenocarcinoma",
+      "points": [
+       "Cohesive three-dimensional acinar, papillary or crowded clusters of foreign epithelial cells sharply distinct from background nodal lymphocytes",
+       "Eccentric vesicular nuclei, prominent nucleoli and vacuolated/mucinous cytoplasm; confirm site of origin with targeted cell-block IHC (e.g. TTF-1, CK7, CK20, CDX2, GATA3)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/met_adeno_hilar_ln_1.jpg",
+        "caption": "Metastatic adenocarcinoma in hilar lymph node (TBNA): cohesive three-dimensional cluster of large malignant epithelial cells with vesicular nuclei and macronucleoli beside small lymphocytes (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_in_Hilar_Lymph_Node,_FNA_(4706648708).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_adeno_hilar_ln_2.jpg",
+        "caption": "Metastatic adenocarcinoma in hilar lymph node (TBNA): loose epithelial aggregate of pleomorphic adenocarcinoma cells standing out sharply from the background nodal lymphocytes (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_in_Hilar_Lymph_Node,_FNA_(4706650000).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "L5. Metastatic squamous cell carcinoma",
+      "points": [
+       "Keratinising: dense orangeophilic (Pap) or robin's-egg blue (Diff-Quik) cytoplasm, bizarre tadpole/spindle forms and pyknotic ink-drop nuclei, often in a cystic/necrotic background",
+       "Non-keratinising: cohesive syncytial sheets with coarse chromatin and high N:C ratios; confirm p40/CK5/6 positivity (and p16/EBER where appropriate for head and neck primaries)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/met_scc_fna_pap_2.jpg",
+        "caption": "Metastatic keratinising squamous cell carcinoma: cohesive epithelial fragment with dense orangeophilic keratinised cytoplasm and hyperchromatic irregular nuclei (FNA, Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_carcinoma_lung_1_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_scc_fna_pap_1.jpg",
+        "caption": "Metastatic non-keratinising squamous cell carcinoma: cohesive cluster of pleomorphic malignant squamous cells with coarse chromatin in a necrotic inflammatory background (FNA, Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_carcinoma_-_lung_FNA_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "L5. Metastatic small cell neuroendocrine carcinoma",
+      "points": [
+       "Cohesive groups and dispersed small blue cells with scant cytoplasm, salt-and-pepper chromatin, prominent nuclear moulding and crush artefact",
+       "Distinguished from lymphoma by epithelial cohesion/moulding and absence of lymphoglandular bodies; confirm synaptophysin, chromogranin, INSM1 and high Ki-67 on cell block"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/met_sclc_fna_field.jpg",
+        "caption": "Metastatic small cell neuroendocrine carcinoma: tight cluster of hyperchromatic tumour cells with dramatic nuclear moulding and virtually absent cytoplasm (FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_lung_cancer_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_sclc_fna_dq.jpg",
+        "caption": "Small cell neuroendocrine carcinoma: finely granular chromatin, prominent nuclear moulding, high N:C ratio and fragile nuclear crush streaking without background lymphoglandular bodies (FNA, Diff-Quik stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lung_small_cell_carcinoma_-_Diff-Quik_--_very_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "benignDx",
@@ -164,6 +355,64 @@
    "showIf": {
     "field": "category",
     "is": "L2. Benign"
+   },
+   "reference": {
+    "title": "Sydney L2 benign nodal diagnoses",
+    "intro": "Reactive lymphoid hyperplasia versus granulomatous lymphadenitis (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Reactive lymphoid population",
+      "points": [
+       "Polymorphous lymphocytes across all maturation stages, tingible-body macrophages, follicular dendritic cells and background lymphoglandular bodies"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/reactive_polymorphous_a.jpg",
+        "caption": "Reactive lymphoid hyperplasia: polymorphous mixture of small mature lymphocytes, centrocytes, centroblasts, lymphoglandular bodies and binucleated follicular dendritic cells (arrow) (Diff-Quik stain).",
+        "credit": "Jiménez-Heffernan et al., Wikimedia Commons (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytological_features_of_follicular_dendritic_cells_(FDCs)_in_fine_needle_aspiration_samples_of_reactive_lymph_nodes.png"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/reactive_polymorphous_b.jpg",
+        "caption": "Reactive lymphoid hyperplasia: heterogeneous spectrum of lymphoid maturation with small dark lymphocytes, larger transformed lymphoid cells and dendritic cells (arrow) (Diff-Quik stain).",
+        "credit": "Jiménez-Heffernan et al., Wikimedia Commons (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytological_features_of_follicular_dendritic_cells_(FDCs)_in_fine_needle_aspiration_samples_of_reactive_lymph_nodes.png"
+       }
+      ]
+     },
+     {
+      "heading": "Granulomatous inflammation",
+      "points": [
+       "Tight epithelioid histiocyte aggregates with elongated footprint/slipper-shaped nuclei, with or without Langhans giant cells and caseous necrosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_ln_fna.jpg",
+        "caption": "Granulomatous lymphadenitis: cohesive aggregate of epithelioid histiocytes with elongated, footprint-shaped nuclei admixed with lymphocytes (lymph node FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granuloma,_Lymph_Node_FNA_(3608004434).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_epithelioid_cytology.jpg",
+        "caption": "Epithelioid granuloma: syncytial cluster of epithelioid histiocytes showing characteristic curved, slipper-shaped nuclei and abundant pale wispy cytoplasm (Diff-Quik / Romanowsky stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granuloma_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_cell_block.jpg",
+        "caption": "Granulomatous inflammation on cell block: tightly formed, non-necrotising epithelioid granulomas with a multinucleated giant cell and peripheral lymphocytes (H&E cell block).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_lung_FNA_--_intermed_mag.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -205,6 +454,137 @@
    "showIf": {
     "field": "category",
     "is": "L5. Malignant"
+   },
+   "reference": {
+    "title": "Sydney L5 malignant nodal diagnoses",
+    "intro": "Key cytomorphological distinctions between Hodgkin lymphoma, non-Hodgkin lymphoma and metastatic carcinomas (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Classic Hodgkin lymphoma",
+      "points": [
+       "Binucleated Reed–Sternberg and mononuclear Hodgkin cells with macronucleoli in a polymorphous background with eosinophils"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/hodgkin_rs_fna.jpg",
+        "caption": "Classic Hodgkin lymphoma: classic binucleated mirror-image Reed–Sternberg cell with prominent macronucleoli amidst a polymorphous background of small lymphocytes (lymph node FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_Lymphoma_Reed-Sternberg_Cell_on_FNA_(45240026874).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/hodgkin_fna_field_high.jpg",
+        "caption": "Classic Hodgkin lymphoma: large bilobed Reed–Sternberg and mononuclear Hodgkin cells with prominent nucleoli in a characteristic polymorphous background rich in eosinophils and lymphocytes (lymph node FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_lymphoma_cytology_large.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Non-Hodgkin lymphoma",
+      "points": [
+       "Monotonous discohesive lymphoid cells with background lymphoglandular bodies; confirm clonality with flow cytometry and excision"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_dlbcl_fna_low.jpg",
+        "caption": "Non-Hodgkin lymphoma (diffuse large B-cell lymphoma): cellular, monotonous discohesive population of large atypical lymphoid cells with numerous background lymphoglandular bodies (lymph node FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Diffuse_large_B_cell_lymphoma_-_cytology_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_dlbcl_fna_high.jpg",
+        "caption": "Diffuse large B-cell lymphoma: discohesive large lymphoid cells with vesicular nuclei, prominent nucleoli, scant basophilic cytoplasm and abundant cytoplasmic fragments (lymphoglandular bodies) (lymph node FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Large_b_cell_lymphoma_-_cytology_small.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_burkitt_fna_giemsa.jpg",
+        "caption": "High-grade non-Hodgkin lymphoma (Burkitt lymphoma): monotonous medium-sized lymphoid cells with round nuclei, deeply basophilic rims and crisp cytoplasmic lipid vacuoles (FNA, Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Burkitt_Lymphoma_(FNA,_Giemsa_stain)_(4679964756).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_burkitt_fna_pap.jpg",
+        "caption": "High-grade non-Hodgkin lymphoma (Burkitt lymphoma): monotonous medium-sized lymphoid cells with prominent tingible-body macrophages containing phagocytosed nuclear debris (FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Burkitt_Lymphoma_(FNA,_Pap_stain)_(4679963702).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Metastatic adenocarcinoma",
+      "points": [
+       "Foreign cohesive epithelial clusters with eccentric vesicular nuclei, macronucleoli and mucin/cytoplasmic vacuoles"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/met_adeno_hilar_ln_1.jpg",
+        "caption": "Metastatic adenocarcinoma in hilar lymph node (TBNA): cohesive three-dimensional cluster of large malignant epithelial cells with vesicular nuclei and macronucleoli beside small lymphocytes (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_in_Hilar_Lymph_Node,_FNA_(4706648708).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_adeno_hilar_ln_2.jpg",
+        "caption": "Metastatic adenocarcinoma in hilar lymph node (TBNA): loose epithelial aggregate of pleomorphic adenocarcinoma cells standing out sharply from the background nodal lymphocytes (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_in_Hilar_Lymph_Node,_FNA_(4706650000).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Metastatic squamous cell carcinoma",
+      "points": [
+       "Keratinised orangeophilic cells or cohesive non-keratinising sheets with coarse chromatin and necrotic/cystic background"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/met_scc_fna_pap_2.jpg",
+        "caption": "Metastatic keratinising squamous cell carcinoma: cohesive epithelial fragment with dense orangeophilic keratinised cytoplasm and hyperchromatic irregular nuclei (FNA, Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_carcinoma_lung_1_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_scc_fna_pap_1.jpg",
+        "caption": "Metastatic non-keratinising squamous cell carcinoma: cohesive cluster of pleomorphic malignant squamous cells with coarse chromatin in a necrotic inflammatory background (FNA, Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_carcinoma_-_lung_FNA_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Metastatic small cell neuroendocrine carcinoma",
+      "points": [
+       "Tight nuclear moulding, salt-and-pepper chromatin, scant cytoplasm and nuclear crush streaking without lymphoglandular bodies"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/met_sclc_fna_field.jpg",
+        "caption": "Metastatic small cell neuroendocrine carcinoma: tight cluster of hyperchromatic tumour cells with dramatic nuclear moulding and virtually absent cytoplasm (FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_lung_cancer_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_sclc_fna_dq.jpg",
+        "caption": "Small cell neuroendocrine carcinoma: finely granular chromatin, prominent nuclear moulding, high N:C ratio and fragile nuclear crush streaking without background lymphoglandular bodies (FNA, Diff-Quik stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lung_small_cell_carcinoma_-_Diff-Quik_--_very_high_mag.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -258,7 +638,94 @@
     "Lymphoglandular bodies",
     "Tingible-body macrophages"
    ],
-   "group": "Microscopy"
+   "group": "Microscopy",
+   "reference": {
+    "title": "Lymph node FNA cytological features",
+    "intro": "Pattern comparison of polymorphous vs monotonous lymphoid populations, granulomas and epithelial clusters (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Polymorphous vs monotonous lymphoid populations",
+      "points": [
+       "Heterogeneous maturation with dendritic cells favours reactive hyperplasia; uniform large or vacuolated medium blasts indicate non-Hodgkin lymphoma (tingible-body macrophages also occur in Burkitt lymphoma)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/reactive_polymorphous_a.jpg",
+        "caption": "Reactive lymphoid hyperplasia: polymorphous mixture of small mature lymphocytes, centrocytes, centroblasts, lymphoglandular bodies and binucleated follicular dendritic cells (arrow) (Diff-Quik stain).",
+        "credit": "Jiménez-Heffernan et al., Wikimedia Commons (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytological_features_of_follicular_dendritic_cells_(FDCs)_in_fine_needle_aspiration_samples_of_reactive_lymph_nodes.png"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_dlbcl_fna_high.jpg",
+        "caption": "Diffuse large B-cell lymphoma: discohesive large lymphoid cells with vesicular nuclei, prominent nucleoli, scant basophilic cytoplasm and abundant cytoplasmic fragments (lymphoglandular bodies) (lymph node FNA, Field stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Large_b_cell_lymphoma_-_cytology_small.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_burkitt_fna_giemsa.jpg",
+        "caption": "High-grade non-Hodgkin lymphoma (Burkitt lymphoma): monotonous medium-sized lymphoid cells with round nuclei, deeply basophilic rims and crisp cytoplasmic lipid vacuoles (FNA, Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Burkitt_Lymphoma_(FNA,_Giemsa_stain)_(4679964756).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_burkitt_fna_pap.jpg",
+        "caption": "High-grade non-Hodgkin lymphoma (Burkitt lymphoma): monotonous medium-sized lymphoid cells with prominent tingible-body macrophages containing phagocytosed nuclear debris (FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Burkitt_Lymphoma_(FNA,_Pap_stain)_(4679963702).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Epithelioid granulomas",
+      "points": [
+       "Curved slipper-shaped epithelioid histiocyte nuclei in syncytial aggregates"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_epithelioid_cytology.jpg",
+        "caption": "Epithelioid granuloma: syncytial cluster of epithelioid histiocytes showing characteristic curved, slipper-shaped nuclei and abundant pale wispy cytoplasm (Diff-Quik / Romanowsky stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granuloma_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_ln_fna.jpg",
+        "caption": "Granulomatous lymphadenitis: cohesive aggregate of epithelioid histiocytes with elongated, footprint-shaped nuclei admixed with lymphocytes (lymph node FNA, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granuloma,_Lymph_Node_FNA_(3608004434).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Cohesive epithelial clusters and keratinisation",
+      "points": [
+       "Tightly cohesive foreign epithelial nests with glandular or keratinising squamous differentiation indicate nodal metastasis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/met_adeno_hilar_ln_1.jpg",
+        "caption": "Metastatic adenocarcinoma in hilar lymph node (TBNA): cohesive three-dimensional cluster of large malignant epithelial cells with vesicular nuclei and macronucleoli beside small lymphocytes (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_in_Hilar_Lymph_Node,_FNA_(4706648708).jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_scc_fna_pap_2.jpg",
+        "caption": "Metastatic keratinising squamous cell carcinoma: cohesive epithelial fragment with dense orangeophilic keratinised cytoplasm and hyperchromatic irregular nuclei (FNA, Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_carcinoma_lung_1_cytology.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "additionalFindings",

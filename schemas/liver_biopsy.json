@@ -363,7 +363,15 @@
        "The portal-tract count cannot be predicted from the length",
        "Transjugular cores (19 G) are narrower and need several passes"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/portal_triad_normal.jpg",
+        "caption": "Normal liver lobular architecture (reticulin): portal triad (upper left) with Zone 1–3 hepatocyte plates draining towards the central vein (lower right) — count complete portal tracts when assessing biopsy adequacy.",
+        "credit": "Boyd, Cain, Chauhan & Webb, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_liver_zones.jpg"
+       }
+      ]
      }
     ]
    },
@@ -444,13 +452,30 @@
        "Banff global assessment with the rejection activity index (RAI, 0-9)",
        "Portal inflammation, bile duct damage and venous endothelial inflammation, each 0-3"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/tcmr_portal.jpg",
+        "caption": "Acute T-cell-mediated rejection 6 days after transplant: lymphocyte (square), neutrophil (triangle), eosinophil (circle) and macrophages (hexagon) around a bile duct (B); inset, portal vein (PV) endothelial damage (H&E, x600).",
+        "credit": "Ronca, Wootton, Milani, Cain, Front Immunol 2020, Fig 1A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2020.02155/full"
+       }
+      ]
      },
      {
       "heading": "Donor (time zero)",
       "points": [
        "A donor liver before or soon after implantation, or a living-donor work-up",
        "Large- and small-droplet fat by the Banff three-step method, necrosis, ischaemia-reperfusion injury and fibrosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/preservation_injury_time_zero.jpg",
+        "caption": "Time-zero biopsy: moderate ischaemia-reperfusion injury with clusters of more than 5 neutrophils and hepatocyte dropout (x200).",
+        "credit": "Sabry et al., Int J Hepatol 2025, Fig 4",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991779/"
+       }
       ]
      },
      {
@@ -1371,7 +1396,22 @@
        "C focal lytic necrosis, apoptosis and focal inflammation per 10x objective: 0 absent, 1 one focus or fewer, 2 two to four, 3 five to ten, 4 more than ten",
        "D portal inflammation: 0 none, 1 mild (some or all), 2 moderate (some or all), 3 moderate/marked (all), 4 marked (all)"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/spotty_necrosis.jpg",
+        "caption": "Spotty (focal) necrosis: focal hepatocyte dropout accompanied by lymphocytes (H&E, x200).",
+        "credit": "Choi, Int J Mol Sci 2025, Fig 9",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12387026/"
+       },
+       {
+        "src": "assets/reference/liver_biopsy/portal_inflammation_aih.jpg",
+        "caption": "Portal inflammation: a portal tract expanded by a dense lymphoplasmacytic infiltrate in autoimmune hepatitis (H&E, low power).",
+        "credit": "Nephron, Wikimedia Commons (cropped)",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Autoimmune_hepatitis_-_intermed_mag.jpg"
+       }
+      ]
      }
     ],
     "columns": 3
@@ -1761,7 +1801,15 @@
        "Hepatocellular pattern: intra-acinar eosinophils, canalicular cholestasis",
        "Cholestatic pattern: portal neutrophils, hepatocellular cholestasis (Suzuki 2011)"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/hepatocellular_cholestasis.jpg",
+        "caption": "Cholestasis: bile pigment in hepatocytes and dilated canaliculi (H&E, high power).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholestasis_high_mag.jpg"
+       }
+      ]
      }
     ]
    },
@@ -2267,7 +2315,15 @@
        "A = ballooning (0-2) + lobular inflammation per 20x field (0 none; 1 up to 2 foci; 2 over 2)",
        "Steatohepatitis when steatosis, ballooning and lobular inflammation are each at least 1 (Bedossa 2012)"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/mash_lobular_foci.jpg",
+        "caption": "Two lobular inflammatory foci (arrows) in metabolic dysfunction-associated steatohepatitis (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0 1.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_2_inflammatory_foci_in_metabolic_dysfunction–associated_steatohepatitis_(MASH).png"
+       }
+      ]
      }
     ],
     "columns": 3
@@ -2538,7 +2594,15 @@
        "2 mixed infiltrate expanding most or all triads",
        "3 marked expansion with blasts and eosinophils and periportal spillover"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/tcmr_portal.jpg",
+        "caption": "Banff RAI portal inflammation (H&E, x600): expanded portal tract with a mixed lymphocytic (box), eosinophilic (circle), neutrophilic (triangle) and macrophage (hexagon) infiltrate.",
+        "credit": "Ronca, Wootton, Milani, Cain, Front Immunol 2020, Fig 1A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2020.02155/full"
+       }
+      ]
      },
      {
       "heading": "Bile duct inflammation damage",
@@ -2547,7 +2611,15 @@
        "2 most or all ducts infiltrated, more than an occasional duct degenerate",
        "3 most or all ducts degenerate or with focal luminal disruption"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/tcmr_portal.jpg",
+        "caption": "Banff RAI bile duct inflammation damage (H&E, x600): interlobular bile duct (B) cuffed and infiltrated by inflammatory cells with reactive epithelial nuclear disarray.",
+        "credit": "Ronca, Wootton, Milani, Cain, Front Immunol 2020, Fig 1A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2020.02155/full"
+       }
+      ]
      },
      {
       "heading": "Venous endothelial inflammation",
@@ -2556,7 +2628,22 @@
        "2 most or all venules, with or without perivenular necrosis in a minority",
        "3 as 2 with perivenular inflammation and necrosis in the majority"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/central_perivenulitis.jpg",
+        "caption": "Banff RAI venous endothelial / perivenular inflammation (H&E, x400): subendothelial and perivenular lymphocytic infiltration with adjacent hepatocyte dropout.",
+        "credit": "Jiang, Guo, Yang et al., J Pers Med 2023, Fig 2d (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.mdpi.com/2075-4426/13/1/41"
+       },
+       {
+        "src": "assets/reference/liver_biopsy/amr_portal_microvasculature.jpg",
+        "caption": "Portal microvascular endothelial inflammation (H&E): swollen endothelial cells and dilated portal capillaries within a mixed portal infiltrate.",
+        "credit": "Cicalese et al., Transpl Int 2024, Fig 2B (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11391112/"
+       }
+      ]
      }
     ],
     "columns": 3
@@ -2659,7 +2746,15 @@
        "Necrotising: mycobacteria, fungi; negative stains do not exclude infection",
        "Fibrin-ring: Q fever and others; lipogranulomas: steatosis"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/dili_granuloma.jpg",
+        "caption": "Drug-induced hepatitis: a small non-caseating epithelioid granuloma in the lobule (H&E).",
+        "credit": "Nephron, Wikimedia Commons (cropped)",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Drug-induced_hepatitis_intermed_mag.jpg"
+       }
+      ]
      },
      {
       "heading": "Iron",
@@ -3125,7 +3220,22 @@
        "Mesenchymal: Kupffer cells and portal macrophages, no lobular gradient",
        "Mixed: complex conditions or massive loading"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_biopsy/iron_hemochromatosis_gradient.jpg",
+        "caption": "Hereditary haemochromatosis (Perls Prussian blue, x100): Grade 3 parenchymal hepatocyte iron showing the characteristic periportal-to-centrilobular acinar gradient.",
+        "credit": "Mathew, Leong, Morley & Burt, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hemochromatosis_liver_iron_prussian_blue.jpg"
+       },
+       {
+        "src": "assets/reference/liver_biopsy/iron_perls_high_mag.jpg",
+        "caption": "Hepatic siderosis, high power (Perls Prussian blue): blue pericanalicular (biliary-pole) hepatocellular iron granules alongside adjacent portal tract landmarks.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hemosiderosis_high_mag.jpg"
+       }
+      ]
      }
     ]
    },

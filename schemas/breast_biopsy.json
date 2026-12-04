@@ -125,7 +125,106 @@
     "Papillary": "Papillary lesion",
     "LN": "Axillary lymph node"
    },
-   "default": "B2"
+   "default": "B2",
+   "reference": {
+    "title": "Breast core biopsy B1–B5 diagnostic categories",
+    "intro": "Visual overview of the NHSBSP / RCPath B-coding framework for breast core needle biopsies (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "B2 Benign lesions",
+      "points": [
+       "Specific benign diagnosis explaining the clinical or imaging finding (e.g. fibroadenoma, fibrocystic change, sclerosing adenosis, fat necrosis)",
+       "Preserved dual epithelial and myoepithelial layers without cytological atypia; correlate with imaging target"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/fibroadenoma.jpg",
+        "caption": "Fibroadenoma: biphasic fibroepithelial lesion with compressed, cleft-like benign ducts in a proliferating myxoid-to-fibrous intralobular stroma (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_proliferating_stroma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/sclerosing_adenosis.jpg",
+        "caption": "Sclerosing adenosis: lobulocentric proliferation of compressed, distorted acini in sclerotic stroma, mimicking invasive carcinoma at low power (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_sclerosing_adenosis_of_the_breast.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "B3 Lesions of uncertain malignant potential",
+      "points": [
+       "Heterogeneous group with variable upgrade risk on excision: ADH, FEA, classical lobular neoplasia (ALH/LCIS), radial scar, intraductal papilloma, cellular fibroepithelial lesion",
+       "Discuss at multidisciplinary meeting for vacuum-assisted excision (VAE) or surgical excision per RCPath G150"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/adh.jpg",
+        "caption": "Atypical ductal hyperplasia (ADH) on breast core biopsy: monotonous population of uniform round cells forming rigid secondary lumina in a focus limited in extent (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Atypical_ductal_hyperplasia_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/radial_scar.jpg",
+        "caption": "Radial scar / complex sclerosing lesion: central fibroelastotic nidus with entrapped benign two-layered tubules and radiating peripheral ducts (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_radial_scar_of_the_breast.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "B5a In situ carcinoma (DCIS / pleomorphic LCIS)",
+      "points": [
+       "Unequivocal in situ carcinoma confined within an intact basement membrane and myoepithelial layer (p63/SMMHC/calponin positive)",
+       "Record nuclear grade (low, intermediate, high), architectural pattern, comedo-type necrosis and associated calcification"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/dcis_low_cribriform.jpg",
+        "caption": "Low-grade cribriform DCIS: rigid punched-out secondary lumina lined by polarised, small uniform monotonous nuclei without necrosis (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Cribriform_MP_CTR.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/dcis_high_comedo.jpg",
+        "caption": "High-grade DCIS with comedo-type necrosis: expanded duct lined by markedly atypical cells surrounding a broad central zone of eosinophilic karyorrhectic debris (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_ductal_carcinoma_in_situ_with_comedo_necrosis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "B5b Invasive carcinoma",
+      "points": [
+       "Unequivocal stromal invasion with loss of myoepithelial layer: record histological type, provisional Nottingham grade, maximum extent in cores and LVI",
+       "Perform ER, PR and HER2 biomarkers on core biopsy when invasive carcinoma is confirmed"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+        "caption": "Invasive carcinoma of no special type (NST): irregular infiltrative nests and cords of malignant cells invading desmoplastic stroma and adipose tissue without a myoepithelial rim (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_lobular.jpg",
+        "caption": "Classic invasive lobular carcinoma: uniform discohesive tumour cells infiltrating fibrous stroma in single-file cords and concentric targetoid rings around a native duct (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Classic_Invasive_Lobular_Carcinoma_of_the_Breast_(6959258451).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "b1Tissue",
@@ -164,6 +263,98 @@
    "showIf": {
     "field": "category",
     "is": "B2"
+   },
+   "reference": {
+    "title": "B2 Benign breast core biopsy lesions",
+    "intro": "Morphological and myoepithelial IHC references for common B2 benign entities on core biopsy (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Fibroadenoma",
+      "points": [
+       "Well-circumscribed biphasic fibroepithelial lesion with intracanalicular (compressed slit-like) or pericanalicular (open round) benign ducts",
+       "Low stromal cellularity, uniform bland spindle cells, absent or rare mitoses and no leaf-like fronding (distinguishing from phyllodes tumour)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/fibroadenoma.jpg",
+        "caption": "Fibroadenoma: biphasic fibroepithelial lesion with compressed, cleft-like benign ducts in a proliferating myxoid-to-fibrous intralobular stroma (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_proliferating_stroma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Fibrocystic change & apocrine metaplasia",
+      "points": [
+       "Dilated cysts, stromal fibrosis, benign usual ductal hyperplasia (slit-like fenestrations, streaming heterogeneous cells) and apocrine metaplasia",
+       "Apocrine cells show abundant granular pink cytoplasm, apical snouts and round uniform nuclei with prominent nucleoli (normal in benign apocrine change)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/fibrocystic_apocrine.jpg",
+        "caption": "Fibrocystic change: variably dilated cysts, stromal fibrosis and focal apocrine metaplasia without cytological atypia (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_change_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/apocrine_metaplasia.jpg",
+        "caption": "Apocrine metaplasia in fibrocystic change: abundant eosinophilic granular cytoplasm, round uniform nuclei with prominent nucleoli and apical decapitation snouts (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_change_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Sclerosing adenosis (invasive carcinoma mimic)",
+      "points": [
+       "Lobulocentric architecture at low power with compressed, elongated acini swirled in sclerotic stroma; may mimic tubular or invasive lobular carcinoma on a core",
+       "Myoepithelial stains (p63, calponin, SMMHC) demonstrate a preserved peripheral myoepithelial layer around every compressed acinus"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/sclerosing_adenosis.jpg",
+        "caption": "Sclerosing adenosis: lobulocentric proliferation of compressed, distorted acini in sclerotic stroma, mimicking invasive carcinoma at low power (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_sclerosing_adenosis_of_the_breast.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/sclerosing_adenosis_calponin.jpg",
+        "caption": "Calponin immunohistochemistry in sclerosing adenosis: intact peripheral myoepithelial layer surrounds every compressed acinus, excluding invasive carcinoma.",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chromogenic_immunohistochemistry_for_calponin_in_sclerosing_adenosis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Fat necrosis & mastitis",
+      "points": [
+       "Fat necrosis: lipid vacuoles, foamy lipophages, cholesterol clefts, multinucleated giant cells and fibrosis; can closely mimic carcinoma clinically and radiologically",
+       "Granulomatous / cystic neutrophilic mastitis: lobulocentric granulomas with microabscesses and lipid vacuoles rimmed by neutrophils (exclude mycobacteria and fungi with ZN/GMS)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/fat_necrosis.jpg",
+        "caption": "Fat necrosis: degenerate anucleate adipocytes and lipid vacuoles surrounded by foamy histiocytes, chronic inflammation and fibrosis (H&E).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_tissue_showing_fat_necrosis.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/mastitis_granulomatous.jpg",
+        "caption": "Cystic neutrophilic granulomatous mastitis: lobulocentric granulomatous inflammation with central lipid vacuoles rimmed by neutrophils (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_cystic_neutrophilic_granulomatous_mastitis,_low_magnification.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -197,6 +388,107 @@
    "showIf": {
     "field": "category",
     "is": "B3"
+   },
+   "reference": {
+    "title": "B3 Lesions of uncertain malignant potential",
+    "intro": "Histological and immunohistochemical criteria separating B3 lesions from benign B2 mimics and B5 carcinoma on core biopsy (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Atypical ductal hyperplasia (ADH)",
+      "points": [
+       "Monotonous population of uniform low-grade atypical cells forming rigid cribriform spaces, Roman bridges or micropapillae, qualitatively identical to low-grade DCIS",
+       "Limited quantitatively (<=2 mm in aggregate or <2 completely involved duct spaces); ER diffusely strong and CK5/6 negative (unlike mosaic CK5/6 in UDH)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/adh.jpg",
+        "caption": "Atypical ductal hyperplasia (ADH) on breast core biopsy: monotonous population of uniform round cells forming rigid secondary lumina in a focus limited in extent (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Atypical_ductal_hyperplasia_-_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Flat epithelial atypia (FEA)",
+      "points": [
+       "Dilated terminal duct lobular units lined by 1–several layers of monotonous cuboidal-to-columnar cells with rounded low-grade atypical nuclei and apical snouts",
+       "No complex architectural bridging, cribriforming or micropapillae; frequently harbours luminal secretions and microcalcifications"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/fea.jpg",
+        "caption": "Flat epithelial atypia (top acinus) contrasted with benign columnar cell change (bottom): dilated acinus lined by monotonous cuboidal-to-columnar cells with low-grade rounded nuclei and no architectural complexity (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_flat_epithelial_atypia_and_columnar_cell_change.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lobular neoplasia (ALH / LCIS)",
+      "points": [
+       "Uniform, discohesive small round cells with pale cytoplasm and occasional intracytoplasmic lumina filling <50% (ALH) or >=50% with distension (LCIS) of acini in a lobular unit",
+       "Loss of membranous E-cadherin with cytoplasmic p120 confirms lobular lineage; pleomorphic or florid LCIS with comedonecrosis is coded B5a rather than B3"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/lcis.jpg",
+        "caption": "Classic lobular carcinoma in situ (LCIS): acini filled and distended by a uniform, discohesive population of small round cells with pale cytoplasm (H&E).",
+        "credit": "Difu Wu, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_in_situ.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/lcis_ecadherin.jpg",
+        "caption": "E-cadherin immunohistochemistry in LCIS: complete loss of membranous staining in the distended lobular neoplastic cells, with retained staining in residual native ductal epithelium at the periphery.",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_E-cadherin_in_lobular_carcinoma_in_situ.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Radial scar / complex sclerosing lesion",
+      "points": [
+       "Central fibroelastotic nidus containing distorted, compressed tubules with radiating peripheral ducts showing variable benign hyperplasia or cyst formation",
+       "Myoepithelial layer (p63/SMMHC/calponin) is preserved around the entrapped central tubules, distinguishing from tubular carcinoma; assess carefully for associated ADH/DCIS"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/radial_scar.jpg",
+        "caption": "Radial scar / complex sclerosing lesion: central fibroelastotic nidus with entrapped benign two-layered tubules and radiating peripheral ducts (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_radial_scar_of_the_breast.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Cellular fibroepithelial lesion / phyllodes tumour",
+      "points": [
+       "On core biopsy, overlapping stromal hypercellularity between cellular fibroadenoma and benign phyllodes tumour is coded B3 (cellular fibroepithelial lesion)",
+       "Leaf-like stromal fronds, stromal condensation beneath epithelium, nuclear atypia, stromal overgrowth and elevated mitoses favour phyllodes tumour (definitive grading requires excision)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/phyllodes_benign.jpg",
+        "caption": "Phyllodes tumour: leaf-like stromal fronds lined by benign epithelium with increased stromal cellularity compared with conventional fibroadenoma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour_-_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/phyllodes_malignant.jpg",
+        "caption": "Cellular / malignant phyllodes tumour: marked stromal hypercellularity, nuclear pleomorphism and mitotic activity beneath benign cleft-lining epithelium (H&E).",
+        "credit": "Mark ong, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_phyllodes_tumour_high_magnification.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -275,6 +567,75 @@
    "showIf": {
     "field": "category",
     "is": "B5a"
+   },
+   "reference": {
+    "title": "B5a Ductal carcinoma in situ (DCIS) — nuclear grade & patterns",
+    "intro": "Cytonuclear grading and architectural patterns of DCIS on breast core biopsy (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Low-grade DCIS (cribriform / micropapillary)",
+      "points": [
+       "Small, monotonous, uniform nuclei (1.5–2× red blood cell diameter) with even chromatin, inconspicuous nucleoli and rare mitoses",
+       "Classic rigid punched-out cribriform lumina or club-shaped micropapillae; necrosis is typically absent or focal punctate; myoepithelial rim preserved around ducts"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/dcis_low_cribriform.jpg",
+        "caption": "Low-grade cribriform DCIS: rigid punched-out secondary lumina lined by polarised, small uniform monotonous nuclei without necrosis (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Cribriform_MP_CTR.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/dcis_low_micropapillary.jpg",
+        "caption": "Low-grade micropapillary DCIS: bulbous, club-shaped epithelial tufts lacking fibrovascular cores projecting into a distended duct lumen (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_micropapillary_DCIS.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Intermediate-grade DCIS",
+      "points": [
+       "Moderately enlarged nuclei (2–2.5× red blood cell diameter) with mild-to-moderate pleomorphism, coarser chromatin and occasional small nucleoli",
+       "Solid, cribriform or micropapillary patterns with variable focal necrosis; lacks the extreme pleomorphism of high-grade DCIS"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/dcis_intermediate.jpg",
+        "caption": "Intermediate-grade solid DCIS: moderately enlarged ovoid nuclei with mild-to-moderate pleomorphism, vesicular chromatin and small nucleoli (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Solid_IntermediateGrade_SNP.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "High-grade DCIS with comedonecrosis",
+      "points": [
+       "Marked nuclear pleomorphism (>2.5× red blood cell diameter), vesicular chromatin, prominent nucleoli and frequent mitoses",
+       "Central expansive comedo-type necrosis with karyorrhectic debris and coarse dystrophic microcalcifications; confirm preserved peripheral myoepithelial layer (p63/SMMHC) to exclude microinvasion"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/dcis_high_comedo.jpg",
+        "caption": "High-grade DCIS with comedo-type necrosis: expanded duct lined by markedly atypical cells surrounding a broad central zone of eosinophilic karyorrhectic debris (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_ductal_carcinoma_in_situ_with_comedo_necrosis.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/dcis_high_nuclear.jpg",
+        "caption": "High-grade DCIS at high power: large pleomorphic vesicular nuclei (>2.5× red blood cell diameter) with prominent cherry-red nucleoli, mitoses and luminal necrosis (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high-grade_DCIS,_original.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -340,6 +701,91 @@
    "showIf": {
     "field": "category",
     "is": "B5b"
+   },
+   "reference": {
+    "title": "B5b Invasive breast carcinoma — subtypes & grading",
+    "intro": "Histological subtypes and key immunohistochemical distinctions for B5b invasive breast carcinoma on core biopsy (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Invasive carcinoma of no special type (NST)",
+      "points": [
+       "Irregular infiltrative cords, nests, trabeculae or solid sheets within desmoplastic stroma and adipose tissue, lacking a peripheral myoepithelial layer",
+       "Assign provisional Nottingham grade from tubule formation (1: >75%, 2: 10–75%, 3: <10%), nuclear pleomorphism (1–3) and mitotic score (1–3)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+        "caption": "Invasive carcinoma of no special type (NST): irregular infiltrative nests and cords of malignant cells invading desmoplastic stroma and adipose tissue without a myoepithelial rim (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_nst_grade3.jpg",
+        "caption": "Invasive carcinoma NST at high power: solid nests infiltrating fat with vesicular chromatin, prominent nucleoli and lack of tubule formation (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_high_magnification.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Invasive lobular carcinoma (ILC)",
+      "points": [
+       "Discohesive uniform small-to-medium cells infiltrating in linear single-file cords and concentric targetoid arrays around benign ducts with minimal desmoplasia",
+       "Loss of membranous E-cadherin (with cytoplasmic p120) supports lobular differentiation; subtle infiltration can be highlighted on cytokeratin (AE1/AE3)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_lobular.jpg",
+        "caption": "Classic invasive lobular carcinoma: uniform discohesive tumour cells infiltrating fibrous stroma in single-file cords and concentric targetoid rings around a native duct (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Classic_Invasive_Lobular_Carcinoma_of_the_Breast_(6959258451).jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_lobular_ecadherin.jpg",
+        "caption": "E-cadherin immunohistochemistry in invasive lobular carcinoma: complete membranous loss in infiltrating single-file tumour cells, contrasting with strong brown membranous staining in an adjacent benign duct.",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chromogenic_immunohistochemistry_for_E-cadherin_in_invasive_lobular_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mucinous carcinoma",
+      "points": [
+       "Clusters and small nests of uniform low-to-intermediate grade tumour cells floating within abundant pools of pale extracellular mucin",
+       "Pure mucinous carcinoma (>90% mucinous) typically has low Nottingham grade, ER/PR positivity and HER2 negativity; note mixed NST areas if present"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/mucinous_carcinoma.jpg",
+        "caption": "Invasive mucinous carcinoma: cohesive clusters of low-to-intermediate grade tumour cells floating within abundant lakes of pale basophilic extracellular mucin (H&E).",
+        "credit": "Mark ong, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_mucinous_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Tubular carcinoma",
+      "points": [
+       "Well-differentiated (>90% tubules) angulated, open, tear-drop-shaped glands lined by a single epithelial layer with apical snouts in fibroblastic stroma",
+       "Absent myoepithelial layer on p63/SMMHC/calponin distinguishes tubular carcinoma from sclerosing adenosis and radial scar"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/tubular_carcinoma.jpg",
+        "caption": "Tubular carcinoma: angulated, open, tear-drop-shaped glands lined by a single layer of bland cuboidal cells with apical snouts and no myoepithelial layer (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_tubular_carcinoma,_high_magnification.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -1526,6 +1972,45 @@
    "showIf": {
     "field": "category",
     "not": "LN"
+   },
+   "reference": {
+    "title": "Microcalcifications on breast core biopsy",
+    "intro": "Morphological correlation of histological microcalcifications with mammographic calcification targets (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Benign breast microcalcifications",
+      "points": [
+       "Basophilic laminated calcium phosphate deposits in benign lobules, cysts, columnar cell change or sclerosing adenosis",
+       "Calcium oxalate (Weddellite) crystals are pale translucent amber rhomboids best seen under polarised light — inspect polarised sections if a calcification target appears absent on H&E"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/calcification_benign.jpg",
+        "caption": "Benign breast microcalcifications: basophilic, concentrically laminated calcium phosphate deposits within non-neoplastic lobular structures (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_microcalcifications_in_non-neoplastic_breast.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant / DCIS-associated microcalcifications",
+      "points": [
+       "Coarse, dark purple, fragmented dystrophic calcium phosphate deposits within central comedonecrosis of DCIS or necrotic invasive carcinoma",
+       "When imaging targeted calcification and none is seen on initial levels, examine deeper levels and polarised light before concluding radiological-pathological discordance"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/calcification_dcis.jpg",
+        "caption": "Dystrophic microcalcifications in DCIS: coarse, fragmented dark purple calcium phosphate deposits within luminal necrotic debris of an involved duct (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_dystrophic_microcalcifications_in_ductal_carcinoma_in_situ.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -1572,7 +2057,45 @@
     "Performed"
    ],
    "default": "Not performed",
-   "help": "Fields and wording follow the Breast biomarkers template (CancerReportingTemplate) exactly."
+   "help": "Fields and wording follow the Breast biomarkers template (CancerReportingTemplate) exactly.",
+   "reference": {
+    "title": "Breast carcinoma biomarkers — HER2 IHC & ISH reference",
+    "intro": "Visual reference for ASCO/CAP HER2 immunohistochemical scoring and dual ISH interpretation (never printed).",
+    "columns": 3,
+    "groups": [
+     {
+      "heading": "HER2 IHC 3+ and dual ISH groups",
+      "points": [
+       "IHC 3+ (Positive): complete, intense, circumferential membranous staining in >10% of invasive tumour cells",
+       "IHC 2+ (Equivocal): weak-to-moderate complete membranous staining in >10% of tumour cells — requires reflex ISH testing; IHC 1+ or IHC 2+/ISH-non-amplified defines HER2-low",
+       "ISH Group 1 (HER2/CEP17 >=2.0 and mean HER2 >=4.0) is amplified; Groups 2–4 require concurrent IHC integration per ASCO/CAP guidelines"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biomarkers/her2_ihc_3plus.jpg",
+        "caption": "HER2 IHC 3+ in invasive breast carcinoma: strong, complete, circumferential membranous staining in >10% of invasive tumour cells.",
+        "credit": "Sandi Shen, Gaofang Xiao, Richang Du, Ningdong Hu, Xu Xia, Haibo Zhou, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Positive_immunohistochemistry_of_HER2_in_invasive_breast_cancer.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_amp.jpg",
+        "caption": "Dual-colour HER2/CEP17 ISH amplification: clusters of HER2 signals relative to CEP17 centromeric controls (Group 1 amplified).",
+        "credit": "Anistalista, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_equivocal.jpg",
+        "caption": "HER2 ISH Group 4 pattern (mean HER2 4.0–5.9, HER2/CEP17 ratio <2.0): requires correlation with concurrent HER2 IHC score.",
+        "credit": "Manuel Medina Pérez, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_fluorescente_del_gen_Her2_(FISH_del_gen_Her2;_5_se%C3%B1ales).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "er",
