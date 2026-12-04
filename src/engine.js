@@ -36,6 +36,7 @@ export function defaultValues(schema, index = 0) {
   for (const f of schema.fields) {
     let v = f.default ?? (f.type === 'checkbox' ? false : f.type === 'multiselect' ? [] : '');
     if (Array.isArray(v)) v = [...v];
+    else if (v && typeof v === 'object') v = { ...v };
     if (index === 0 && f.defaultForFirstPart !== undefined) v = f.defaultForFirstPart;
     values[f.id] = v;
   }

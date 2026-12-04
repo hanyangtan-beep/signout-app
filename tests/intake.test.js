@@ -440,8 +440,8 @@ test('pasted prostate specimen copies into Site and flows into the diagnosis lin
     parts: [{ label: 'A', templateId: 'prostate_biopsy', values: { specimenName, coresTotal: 2, category: 'Benign' } },
       { label: 'B', templateId: 'prostate_biopsy', values: { specimenName: 'Right base', coresTotal: 2, category: 'Benign' } }]
   }).diagnosis.split('\n')[0];
-  assert.equal(build('Left apex'), '(A) PROSTATE, left apex, needle core biopsy - NO EVIDENCE OF MALIGNANCY');
-  assert.equal(build(''), '(A) PROSTATE, needle core biopsy - NO EVIDENCE OF MALIGNANCY', 'no site, no "part a"');
+  assert.equal(build('Left apex'), '(A) PROSTATE, left apex, biopsy - NO EVIDENCE OF MALIGNANCY');
+  assert.equal(build(''), '(A) PROSTATE, biopsy - NO EVIDENCE OF MALIGNANCY', 'no site, no "part a"');
 
   // The microscopy heading drops the site the same way, so a part with none reads "2 cores".
   const micro = (specimenName) => generateCase({ prostate_biopsy: t }, {

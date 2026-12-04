@@ -98,7 +98,7 @@
       }
     ]
   },
-  "specimenNoun": "needle core biopsy",
+  "specimenNoun": "biopsy",
   "maxParts": 24,
   "defaultParts": 1,
   "generator": "prostate",
@@ -278,7 +278,7 @@
       "label": "Core-by-core calculator (optional)",
       "type": "prostateCoreCalc",
       "default": [],
-      "help": "Enter individual cores in this container to auto-calculate cores involved, total/max tumour length (mm), % tissue, length-weighted aggregate Gleason score, and % pattern 4 (5% increments). Sum discontinuous foci (excluding intervening benign tissue)."
+      "help": "Enter 1 or more cores to auto-calculate per-core %, cores involved, total/max tumour length (mm), % tissue, length-weighted aggregate Gleason score, and % pattern 4 (5% increments). Supports summed foci (e.g. 1.5 + 2) and optional per-core GP3/GP4/GP5 lengths."
     },
     {
       "id": "coresTotal",
@@ -675,6 +675,17 @@
           }
         ]
       }
+    },
+    {
+      "id": "singleCoreCalc",
+      "label": "Individual core carcinoma calculator (optional)",
+      "type": "prostateSingleCoreCalc",
+      "default": {},
+      "showIf": {
+        "field": "category",
+        "is": "Adenocarcinoma"
+      },
+      "help": "Enter this core's length (mm) and Gleason pattern 3 / 4 / 5 lengths (supports summed discontinuous foci, e.g. 1.5 + 2) to auto-calculate Gleason score, Grade Group, % pattern 4 (5% increments), total tumour mm, and % of core involved."
     },
     {
       "id": "primary",

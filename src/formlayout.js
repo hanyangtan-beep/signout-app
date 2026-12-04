@@ -18,7 +18,8 @@ export function spanFull(field, optionCount = 0) {
   if (!field) return false;
   if (field.span === 'full') return true;
   if (field.span === 'half') return false;
-  if (field.type === 'textarea' || field.type === 'multiselect') return true;
+  if (field.type === 'textarea' || field.type === 'multiselect'
+    || field.type === 'dishCounter' || field.type === 'prostateCoreCalc' || field.type === 'prostateSingleCoreCalc') return true;
   if (field.type === 'select' && optionCount > 12) return true;
   return false;
 }
