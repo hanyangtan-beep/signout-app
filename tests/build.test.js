@@ -96,6 +96,7 @@ test('the start-up script preloads the app and the templates of the tab\'s draft
   const data = pageData(html);
   const run = (draft) => {
     const dom = new JSDOM(html.replace(/<script\b[^>]*src=[^>]*><\/script>/g, ''), { url: 'https://han-signout.pplx.app/', runScripts: 'outside-only' });
+    dom.window.sessionStorage.setItem('signout.token.v1', JSON.stringify({ access_token: 'tok', expires_at: Date.now() + 600_000, email: 'doc@example.com' }));
     if (draft) dom.window.sessionStorage.setItem('signout.case.v1', JSON.stringify(draft));
     dom.window.eval(startScript(html));
     return [...dom.window.document.querySelectorAll('link[rel="modulepreload"], link[rel="preload"]')].map((l) => l.getAttribute('href'));
@@ -112,15 +113,60 @@ test('the start-up script preloads the app and the templates of the tab\'s draft
   assert.equal(new Set(draft).size, draft.length, 'a file preloaded twice');
 });
 
-test('the start-up script still preloads where reading navigator.serviceWorker throws (a sandboxed frame)', () => {
+test('on a gated host while signed out, the start-up script preloads only boot modules', () => {
   const data = pageData(html);
-  const dom = new JSDOM(html.replace(/<script\b[^>]*src=[^>]*><\/script>/g, ''), { url: 'https://han-signout.pplx.app/', runScripts: 'outside-only' });
-  Object.defineProperty(dom.window.navigator, 'serviceWorker', {
-    get() { throw new dom.window.DOMException('Service worker is disabled because the context is sandboxed', 'SecurityError'); }
-  });
-  dom.window.eval(startScript(html));
-  const hrefs = [...dom.window.document.querySelectorAll('link[rel="modulepreload"], link[rel="preload"]')].map((l) => l.getAttribute('href'));
-  for (const href of [...data.boot.modules, ...data.boot.fetches]) assert.ok(hrefs.includes(href), href);
+  const v = (rel) => `${rel}?v=${data.files[rel]}`;
+  const runAt = (url, token = null) => {
+    const dom = new JSDOM(html.replace(/<script\b[^>]*src=[^>]*><\/script>/g, ''), { url, runScripts: 'outside-only' });
+    if (token !== null) dom.window.sessionStorage.setItem('signout.token.v1', typeof token === 'string' ? token : JSON.stringify(token));
+    dom.window.eval(startScript(html));
+    return [...dom.window.document.querySelectorAll('link[rel="modulepreload"], link[rel="preload"]')].map((l) => l.getAttribute('href'));
+  };
+
+  for (const [label, url, token] of [
+    ['published host, empty sessionStorage', 'https://han-signout.pplx.app/', null],
+    ['gated localhost subdomain', 'http://signout.localhost:8742/', null],
+    ['expired token', 'https://han-signout.pplx.app/', { access_token: 'tok', expires_at: Date.now() - 1000 }],
+    ['token inside 30s expiry buffer', 'https://han-signout.pplx.app/', { access_token: 'tok', expires_at: Date.now() + 10_000 }],
+    ['OAuth error hash', 'https://han-signout.pplx.app/#error=access_denied&state=signin:1', null]
+  ]) {
+    const hrefs = runAt(url, token);
+    assert.deepEqual(hrefs, data.boot.modules, label);
+    assert.ok(!hrefs.some((h) => /^templates\/(manifest|planned)\.json|^schemas\/|^generators\//.test(h)), `${label}: leaked workspace preload`);
+  }
+
+  for (const [label, url] of [
+    ['OAuth return hash', 'https://han-signout.pplx.app/#state=signin:1&access_token=tok&expires_in=3600'],
+    ['localhost without token', 'http://localhost/'],
+    ['127.0.0.1 without token', 'http://127.0.0.1:8742/']
+  ]) {
+    const hrefs = runAt(url);
+    for (const href of [...data.boot.modules, ...data.boot.fetches, v(`schemas/${data.open}.json`), v(data.templates[data.open])]) {
+      assert.ok(hrefs.includes(href), `${label}: missing ${href}`);
+    }
+  }
+});
+
+test('the start-up script still preloads where reading navigator.serviceWorker or sessionStorage throws (a sandboxed frame)', () => {
+  const data = pageData(html);
+  const runSandboxed = (url) => {
+    const dom = new JSDOM(html.replace(/<script\b[^>]*src=[^>]*><\/script>/g, ''), { url, runScripts: 'outside-only' });
+    Object.defineProperty(dom.window.navigator, 'serviceWorker', {
+      get() { throw new dom.window.DOMException('Service worker is disabled because the context is sandboxed', 'SecurityError'); }
+    });
+    Object.defineProperty(dom.window, 'sessionStorage', {
+      configurable: true,
+      get() { throw new dom.window.DOMException('Failed to read the \'sessionStorage\' property: the context is sandboxed', 'SecurityError'); }
+    });
+    dom.window.eval(startScript(html));
+    return [...dom.window.document.querySelectorAll('link[rel="modulepreload"], link[rel="preload"]')].map((l) => l.getAttribute('href'));
+  };
+
+  const localHrefs = runSandboxed('http://localhost/');
+  for (const href of [...data.boot.modules, ...data.boot.fetches]) assert.ok(localHrefs.includes(href), href);
+
+  const gatedHrefs = runSandboxed('https://han-signout.pplx.app/');
+  assert.deepEqual(gatedHrefs, data.boot.modules);
 });
 
 test('chunk imports are read from the bundled code, and followed to the end', () => {

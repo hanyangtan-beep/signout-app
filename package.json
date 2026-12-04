@@ -6,7 +6,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.js\"",
     "lint": "eslint .",
     "fixtures": "node tools/capture-fixtures.cjs",
     "fixtures:force": "node tools/capture-fixtures.cjs --force",

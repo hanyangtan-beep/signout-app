@@ -106,10 +106,18 @@ async function caseMenu(page, label) {
   await item.click();
 }
 
+/** Start a new case via the inline top-bar button on desktop, or the overflow menu on narrow screens. */
+async function newCase(page) {
+  const btn = page.locator('#btn-new');
+  if (await btn.isVisible()) return btn.click();
+  return caseMenu(page, 'New case');
+}
+
 /** Open template `entry` on a fresh case and read the report, blank and with the template's example. */
 async function reportsOf(page, entry) {
-  await caseMenu(page, 'New case');
-  await page.waitForFunction(() => !document.querySelector('#case-menu-list:not([hidden])'), null, { timeout: 5000 }).catch(() => {});
+  await page.evaluate(() => { document.querySelector('#toast').textContent = ''; });
+  await newCase(page);
+  await page.waitForFunction(() => /New case/.test(document.querySelector('#toast')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
   const sel = page.locator('select.part-template').first();
   if (await sel.inputValue() !== entry.id) await sel.selectOption(entry.id);
   await page.waitForFunction((name) => (document.querySelector('#status-template')?.textContent || '').startsWith(name), entry.name, { timeout: 10000 });
@@ -220,7 +228,7 @@ await check('suggest a change opens its pre-filled form from the header and from
     // The form is never really opened: window.open is replaced so the URL can be read instead.
     await page.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
     for (const from of ['header', 'part']) {
-      if (from === 'header') await page.click('#btn-suggest');
+      if (from === 'header') await caseMenu(page, 'Suggest a change');
       else await page.locator('#part-panel .part-actions button', { hasText: 'Suggest a change' }).first().click();
       await page.waitForSelector('#dlg-suggest[open] #sg-text', { timeout: 5000 });
       await page.fill('#sg-text', 'The diagnosis line should read differently.');
@@ -320,7 +328,7 @@ await check('offline copy: a release downloads only what changed, and waits for 
 
 await check('offline copy: New case hands over to the new release, on the same template', async () => {
   assert(newBuild, 'no staged release');
-  await caseMenu(sp, 'New case');
+  await newCase(sp);
   await sp.waitForFunction((b) => document.documentElement.dataset.build === b, newBuild, { timeout: 15000 });
   await ready(sp);
   const status = await sp.locator('#status-template').innerText();
