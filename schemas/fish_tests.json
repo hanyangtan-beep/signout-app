@@ -112,36 +112,89 @@
     "Other FISH probe (specify in notes)"
    ],
    "reference": {
-    "title": "Interphase FISH scoring criteria (break-apart rearrangements & gene amplification)",
-    "intro": "Score non-overlapping tumour nuclei mapped against the matching H&E section. Confirm hybridisation efficiency on internal non-neoplastic cells before scoring.",
+    "title": "Interphase FISH scoring criteria (break-apart rearrangements, amplification & signal rules)",
+    "intro": "Score non-overlapping tumour nuclei mapped against the matching H&E section. Confirm hybridisation efficiency on internal non-neoplastic cells before calling a negative or failed result.",
     "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Break-apart rearrangement vs dual-colour amplification patterns",
+      "heading": "Break-apart rearrangement FISH (positive split / 3' isolated vs negative fused)",
       "points": [
-       "Break-apart FISH (e.g. ALK, ROS1, EWSR1, SS18, MYC): positive nucleus shows split 5'/3' signals separated by >= 2 signal diameters, or an isolated 3' (typically red) signal with loss of the 5' partner. Standard ALK threshold: >= 15% of >= 50 (or 100) scored tumour nuclei.",
-       "Amplification FISH (e.g. MDM2/CEP12, HER2/CEP17): report mean target signals/cell, mean centromere signals/cell, and target/centromere ratio (typically >= 2.0 or tight signal clusters = amplified)."
+       "Break-apart FISH (ALK, ROS1, RET, EWSR1, SS18, DDIT3, FOXO1, MYC): a positive nucleus displays split 5'/3' red and green signals separated by >= 2 signal diameters, OR an isolated 3' (typically red) signal with loss of the 5' partner.",
+       "Standard ALK positivity threshold: >= 15% of >= 50 (or 100) scored non-overlapping tumour nuclei.",
+       "Negative nucleus: intact juxtaposed/fused yellow (or closely apposed red/green) signals only."
       ],
       "links": [
        {
-        "label": "ExpertPath: Fluorescence In Situ Hybridization (FISH)",
+        "label": "ExpertPath: Fluorescence In Situ Hybridisation (FISH)",
         "url": "https://app.expertpath.com/"
        }
       ],
       "images": [
        {
         "src": "assets/reference/fish_tests/alk_breakapart.jpg",
-        "caption": "ALK break-apart FISH in lung adenocarcinoma showing intact fused yellow signals alongside an isolated 3' red signal indicating ALK gene rearrangement.",
-        "credit": "Manuel Medina Pérez",
+        "caption": "Positive ALK (2p23) break-apart FISH in lung adenocarcinoma showing fused yellow signals alongside an isolated 3' red signal indicating ALK rearrangement.",
+        "credit": "Manuel Medina Pérez, Wikimedia Commons",
         "license": "CC0",
         "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_fluorescente_con_reordenamiento_para_ALK_(FISH_del_gen_ALK).jpg"
        },
        {
+        "src": "assets/reference/fish_tests/alk_negative_fused.jpg",
+        "caption": "Negative ALK (2p23) break-apart FISH: interphase tumour nuclei contain only intact fused red/green (yellow) signals without split or isolated 3' signals.",
+        "credit": "Manuel Medina Pérez, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_fluorescente_(Gen_ALK).jpg"
+       },
+       {
+        "src": "assets/reference/fish_tests/her2_fish_yellow_signal.jpg",
+        "caption": "Overlapping red and green probes appear yellow (arrow): count as one red plus one green signal in dual-colour amplification FISH, or as an intact fused signal in break-apart FISH.",
+        "credit": "Jiang H, Bai X, Zhang C, Zhang X; annotated by Mikael Häggström, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH_with_a_yellow_signal.png"
+       }
+      ]
+     },
+     {
+      "heading": "Gene amplification & deletion FISH (HER2, MDM2, 1p/19q, CDKN2A)",
+      "points": [
+       "Amplification FISH (MDM2/CEP12, HER2/CEP17): report mean target signals/cell, mean centromere signals/cell, and target/centromere ratio (>= 2.0 or tight signal clusters = amplified).",
+       "Non-amplified lipomatous lesion (MDM2/CEP12 < 2.0 without clusters) argues against well-differentiated/dedifferentiated liposarcoma.",
+       "Deletion FISH (1p/19q, CDKN2A): confirm nuclear truncation artefacts do not mimic hemizygous/homozygous loss by applying validated laboratory cut-offs."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: FISH Gene Amplification & Deletion Assays",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
         "src": "assets/reference/fish_tests/her2_fish_amp.jpg",
         "caption": "Dual-colour HER2/CEP17 FISH demonstrating high-level gene amplification with clusters of red target signals relative to green centromere controls.",
-        "credit": "Anistalista",
+        "credit": "Anistalista, Wikimedia Commons",
         "license": "CC BY 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/her2_fish_nonamp.jpg",
+        "caption": "Non-amplified HER2/CEP17 FISH (Group 5): roughly two red HER2 signals and two green CEP17 signals per nucleus (ratio < 2.0, mean HER2 < 4.0).",
+        "credit": "Manuel Medina Pérez, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_del_gen_Her2_(no_amplificado).jpg"
+       },
+       {
+        "src": "assets/reference/fish_tests/mdm2_nonamp.jpg",
+        "caption": "MDM2 FISH overview showing DAPI-stained interphase nuclei with scattered non-clustered signals excluding MDM2 amplification (argues against well-differentiated liposarcoma).",
+        "credit": "Adel.stoyanova, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:FISH_for_MDM2_excludes_well-differentiated_liposarcoma.png"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_counting.jpg",
+        "caption": "HER2 ISH cluster estimation guide: calibrate against an isolated single signal and estimate overlapping cluster copy number across non-overlapping tumour nuclei.",
+        "credit": "Halilovic A et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Counting_HER2_versus_CEP17_probes_in_FISH_of_HER2_amplified_cell.png"
        }
       ]
      }

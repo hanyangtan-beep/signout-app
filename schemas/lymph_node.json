@@ -144,6 +144,43 @@
               "Isolated tumour cells: single cells or clusters 0.2 mm or less, or fewer than 200 cells in a single cross-section, on H&E or immunohistochemistry; pN0(i+), counted as examined but not as positive.",
               "Measure the largest group of touching tumour cells, including any part outside the node or in an adjacent lymphatic; the distance between clusters is not added.",
               "More than 200 dispersed or nearly confluent cells in one section of a node is a micrometastasis (about 1000 cells fill a 0.2 mm cluster). The 200 cells must lie in a single node profile; cells in different sections or levels are not added. The threshold is a guide: judge whether the cluster is a true micrometastasis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/thyroid_carcinoma/ln_ene_reference.jpg",
+                "caption": "Macrometastasis (> 2 mm) of breast carcinoma replacing subcapsular and cortical lymph node parenchyma with focal capsular breach into perinodal fat.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_carcinoma_in_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_micromet_ae1ae3.jpg",
+                "caption": "Pancytokeratin AE1/AE3 IHC highlighting nodal micrometastasis (> 0.2 mm to 2.0 mm, or > 200 tumour cells in a single cross-section) dispersed within subcapsular and medullary sinuses.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_endometrial_adenocarcinoma_metastasis_to_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_micromet_he.jpg",
+                "caption": "High-power H&E of subtle nodal micrometastasis: cohesive atypical epithelial tumour cells with enlarged pleomorphic nuclei and prominent nucleoli nestled within a sinusoidal background.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_endometrial_adenocarcinoma_metastasis_to_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_itc_ae1ae3.jpg",
+                "caption": "Isolated tumour cells (ITCs, <= 0.2 mm and <= 200 cells) highlighted in the subcapsular sinus by pancytokeratin AE1/AE3 IHC — staged pN0(i+), counted as examined but not positive.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_isolated_tumor_cells_(ITCs)_of_endometrial_adenocarcinoma_in_a_lymph_node_(original).jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_itc_he.jpg",
+                "caption": "High-power H&E of subcapsular isolated tumour cells (<= 0.2 mm): small clusters of atypical epithelial cells tucked immediately beneath the lymph node capsule.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_isolated_tumor_cells_(ITCs)_of_endometrial_adenocarcinoma_in_a_lymph_node_(original).jpg"
+              }
             ]
           },
           {
@@ -152,6 +189,22 @@
               "Tumour extending through the lymph node capsule into the adjacent tissue.",
               "Extent beyond the capsule: 2 mm or less, or more than 2 mm; measured perpendicular to the capsule or in another dimension, the larger measurement preferred.",
               "The part outside the node is included in the size of the deposit."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymph_node/breast_ene_arrows.jpg",
+                "caption": "Extranodal extension (arrows): metastatic invasive ductal carcinoma extending directly through the lymph node capsule into perinodal adipose tissue; measure extent beyond capsule (<= 2 mm vs > 2 mm).",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_lymph_node_with_metastatic_invasive_ductal_carcinoma_from_the_breast.jpg"
+              },
+              {
+                "src": "assets/reference/thyroid_carcinoma/ln_ene_reference.jpg",
+                "caption": "Macrometastasis (> 2 mm) of breast carcinoma replacing subcapsular and cortical lymph node parenchyma with focal capsular breach into perinodal fat.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_carcinoma_in_a_lymph_node.jpg"
+              }
             ]
           },
           {
@@ -159,6 +212,22 @@
             "points": [
               "ypN uses the largest contiguous focus of residual tumour; treatment-related fibrosis beside it is not measured.",
               "Treatment effect in the nodes: no definite response in metastatic carcinoma; metastatic carcinoma with response (for example small deposits within fibrosis); no metastasis but fibrous scarring or histiocytic aggregates, possibly a prior metastasis with complete response; no metastasis and no scarring or aggregates."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/nact_partial.jpg",
+                "caption": "Residual small clusters of breast carcinoma embedded within dense post-presurgical therapy fibrous stroma — for ypN measure only the largest contiguous focus of viable tumour cells, excluding intervening fibrosis.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma_with_partial_response_to_chemotherapy.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_hyalinisation_scar.jpg",
+                "caption": "Nodal fibrous scarring and hyalinisation without residual tumour: in post-neoadjuvant breast cases, document treatment-related scarring separately from residual viable tumour.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hyalinized_lymph_node_--_intermed_mag.jpg"
+              }
             ]
           },
           {
@@ -168,6 +237,50 @@
               "Record the largest discrete deposit (cells in direct continuity) to the nearest 0.1 mm: the largest single deposit, not the area the deposits are scattered over.",
               "Location: subcapsular sinus, nodal parenchyma, or both.",
               "Nodal naevus: bland cells in the capsule and trabeculae, no mitoses, minimal HMB45 and Ki-67 below 2%; isolated Melan-A-positive cells are not overinterpreted."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymph_node/melanoma_ln_met_he.jpg",
+                "caption": "Metastatic malignant melanoma replacing lymph node architecture with patchy dark-brown intracytoplasmic melanin pigment.",
+                "credit": "Gabriel Caponetti, MD, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lymph_node_with_metastatic_melanoma_-_by_Gabriel_Caponetti,_MD.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_sox10_ihc.jpg",
+                "caption": "SOX10 nuclear IHC highlighting metastatic melanoma cells in a lymph node — in melanoma, any metastatic tumour cells make the node positive (no ITC category).",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_SOX10_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_melana_ihc.jpg",
+                "caption": "Melan-A cytoplasmic IHC in metastatic melanoma to a lymph node; correlate with H&E and SOX10/HMB45 to avoid overcalling isolated Melan-A-positive macrophages or capsular naevus cells.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_Melan-A_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_hmb45_ihc.jpg",
+                "caption": "HMB45 strong cytoplasmic positivity in malignant melanoma — aids distinction from benign capsular nodal naevus (typically HMB45-negative or minimal and Ki-67 < 2%).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_HMB45.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/nodal_naevus_low.jpg",
+                "caption": "Benign nodal (capsular) naevus mimic: cohesive bland melanocytic nest confined strictly to the fibrous lymph node capsule without parenchymal invasion.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodal_nevus_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/nodal_naevus_high.jpg",
+                "caption": "High-power nodal naevus: uniform small oval nuclei with even chromatin, inconspicuous nucleoli, and zero mitotic activity (HMB45-negative, PRAME-negative, Ki-67 < 2%).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodal_nevus_--_very_high_mag.jpg"
+              }
             ]
           },
           {
@@ -178,6 +291,29 @@
               "Micrometastasis: more than 0.2 mm to 2.0 mm, pN1mi. More than 2.0 mm to 5.0 mm: pN1a. More than 5.0 mm: pN1b. The number of involved nodes no longer changes the category.",
               "Extranodal extension: pN1c. Fixed or ulcerated nodes: pN2.",
               "The case pN is set on the Vulval carcinoma resection form from all the regional nodes; (sn) when only sentinel nodes were examined."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymph_node/scc_ln_met.jpg",
+                "caption": "Gross cut surface of a lymph node replaced by centrally necrotic keratinising squamous cell carcinoma (> 5 mm deposit; millimetre scale at bottom — pN1b if confined, pN1c if extranodal extension in vulval SCC).",
+                "credit": "Ed Uthman, MD, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma,_Metastatic_to_Lymph_Node_(2282575318).jpg"
+              },
+              {
+                "src": "assets/reference/vulval_carcinoma/hpvi_scc_keratinising.jpg",
+                "caption": "Keratinising squamous cell carcinoma morphology (keratin pearls and eosinophilic squamous nests) characteristic of vulval SCC nodal metastases.",
+                "credit": "Peng et al., Front Oncol 2025, Fig 3B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12667435/"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_micromet_ae1ae3.jpg",
+                "caption": "Pancytokeratin AE1/AE3 IHC highlighting nodal micrometastasis (> 0.2 mm to 2.0 mm, or > 200 tumour cells in a single cross-section) dispersed within subcapsular and medullary sinuses.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_endometrial_adenocarcinoma_metastasis_to_lymph_node.jpg"
+              }
             ]
           }
         ],
@@ -263,7 +399,106 @@
         "Other metastatic tumour",
         "Lymphoma - see comment"
       ],
-      "default": "Negative - reactive"
+      "default": "Negative - reactive",
+      "reference": {
+        "title": "Nodal metastases, benign mimics & granulomatous lymphadenitis",
+        "intro": "Visual comparison of metastatic carcinoma across primary sites, classic benign nodal inclusions/mimics (capsular naevus and endosalpingiosis), and reactive versus granulomatous patterns (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Metastatic carcinoma across sites (GI, thyroid, squamous)",
+            "points": [
+              "Colorectal adenocarcinoma metastases show tall columnar glands with luminal 'dirty' necrosis.",
+              "Papillary thyroid carcinoma metastases show papillae or follicles with optically clear, grooved nuclei (distinguish benign thyroid inclusions lacking nuclear features).",
+              "Squamous cell carcinoma metastases frequently undergo central keratinisation and cystic necrosis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_ln_met.jpg",
+                "caption": "Metastatic colorectal adenocarcinoma in a regional lymph node showing tall columnar malignant glands with luminal dirty necrosis infiltrating nodal cortex.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Crc_met_to_node1.jpg"
+              },
+              {
+                "src": "assets/reference/thyroid_carcinoma/ln_ptc_met.jpg",
+                "caption": "Metastatic papillary thyroid carcinoma in a cervical lymph node showing papillae lined by optically clear grooved nuclei.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lymph_node_with_papillary_thyroid_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/scc_ln_met.jpg",
+                "caption": "Gross cut surface of a lymph node replaced by centrally necrotic keratinising squamous cell carcinoma (> 5 mm deposit; millimetre scale at bottom — pN1b if confined, pN1c if extranodal extension in vulval SCC).",
+                "credit": "Ed Uthman, MD, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma,_Metastatic_to_Lymph_Node_(2282575318).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Benign nodal mimics (capsular naevus & endosalpingiosis)",
+            "points": [
+              "Capsular/trabecular nodal naevus: small bland melanocytes restricted to the fibrous capsule or trabeculae (no mitoses, HMB45-negative, Ki-67 < 2%).",
+              "Endosalpingiosis (pelvic/para-aortic nodes): single-layered benign ciliated tubal-type epithelium without cytological atypia, stratification, or desmoplasia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymph_node/nodal_naevus_low.jpg",
+                "caption": "Benign nodal (capsular) naevus mimic: cohesive bland melanocytic nest confined strictly to the fibrous lymph node capsule without parenchymal invasion.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodal_nevus_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/nodal_naevus_high.jpg",
+                "caption": "High-power nodal naevus: uniform small oval nuclei with even chromatin, inconspicuous nucleoli, and zero mitotic activity (HMB45-negative, PRAME-negative, Ki-67 < 2%).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodal_nevus_--_very_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/endosalpingiosis_ln.jpg",
+                "caption": "Benign endosalpingiosis in a pelvic/para-aortic lymph node: bland simple ciliated tubal-type epithelium without cytological atypia or desmoplasia — key mimic of metastatic adenocarcinoma.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endosalpingiosis_in_lymph_node_-_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Reactive hyperplasia & granulomatous lymphadenitis",
+            "points": [
+              "Reactive follicular hyperplasia preserves polarised germinal centres with tingible-body macrophages and sharp mantle zones.",
+              "Distinguish tight non-necrotising epithelioid granulomas (sarcoidosis, tumour-draining reaction) from necrotising/caseating granulomas (mycobacterial/fungal infection — perform ZN and GMS)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/reactive_follicular_he.jpg",
+                "caption": "Reactive follicular hyperplasia: polarised germinal centres with tingible-body macrophages and intact mantle zones (negative for malignancy).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_HE.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/granuloma_nonnecrotising_ln.jpg",
+                "caption": "Non-necrotising epithelioid granulomatous lymphadenitis: discrete tight aggregates of epithelioid histiocytes and multinucleated giant cells without central necrosis.",
+                "credit": "Yale Rosen, MD, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_Lymph_node_-_non-necrotizing_granulomas_(6201134703).jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/granuloma_necrotising_ln.jpg",
+                "caption": "Necrotising (caseating) granulomatous lymphadenitis with amorphous eosinophilic central necrosis bordered by epithelioid histiocytes and Langhans giant cells — perform ZN and GMS.",
+                "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tuberculous_lymph_node_with_caseating_granuloma_40X.jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences."
+      }
     },
     {
       "id": "positiveNodes",

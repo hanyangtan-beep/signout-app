@@ -257,14 +257,42 @@
    "reference": {
     "title": "WHO 5th penile squamous cell carcinoma & AJCC 8th pT1a/pT1b staging",
     "intro": "WHO 5th classifies penile SCC and PeIN into HPV-associated (p16 block-positive) and HPV-independent (p16 negative, often lichen sclerosus / differentiated PeIN / TP53-mutated). In AJCC 8th, lamina propria/dartos invasion is pT1a without high-risk features and auto-upgrades to pT1b if LVI, PNI, or Grade 3 is present.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "HPV stratification & staging pitfalls",
+      "heading": "HPV-associated SCC (basaloid / warty) & block-positive p16 IHC",
       "points": [
-       "HPV-associated SCC (basaloid, warty, warty-basaloid, clear cell, lymphoepithelial): block-type diffuse nuclear and cytoplasmic p16 positivity; arises from basaloid/warty PeIN.",
-       "HPV-independent SCC (usual keratinising, verrucous, papillary, pseudohyperplastic, sarcomatoid): p16 negative; frequently associated with lichen sclerosus and differentiated PeIN.",
-       "pT1a vs pT1b: presence of LVI, PNI, or any Grade 3 component upgrades lamina propria/dartos invasion from pT1a to pT1b. Corpus spongiosum = pT2; corpus cavernosum = pT3; scrotum/prostate/pubis = pT4."
+       "HPV-associated SCC subtypes (basaloid, warty, warty-basaloid, clear cell, lymphoepithelial) show diffuse, continuous nuclear and cytoplasmic ('block-type') p16 positivity and typically arise from basaloid or warty PeIN.",
+       "Basaloid SCC forms solid nests of uniform high-N:C basaloid cells with peripheral palisading and frequent central comedonecrosis."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Squamous Cell Carcinoma of the Penis",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/penile_carcinoma/penis_basaloid_scc.jpg",
+        "caption": "Basaloid squamous cell carcinoma (HPV-associated prototype): solid nests of hyperchromatic basaloid cells with high nuclear-to-cytoplasmic ratio and peripheral palisading (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_Case_247_(8204425344).jpg"
+       },
+       {
+        "src": "assets/reference/penile_carcinoma/penis_p16_block.jpg",
+        "caption": "Block-positive p16 immunohistochemistry in HPV-associated squamous cell carcinoma: diffuse, strong continuous nuclear and cytoplasmic positivity across invasive nests.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Anal_squamous_cell_carcinoma_(p16),_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "HPV-independent SCC (usual keratinising, verrucous) & lichen sclerosus",
+      "points": [
+       "HPV-independent SCC (usual keratinising, verrucous, papillary, pseudohyperplastic, sarcomatoid) is p16 negative/patchy and frequently arises in a background of lichen sclerosus and differentiated PeIN.",
+       "Verrucous carcinoma shows extremely well-differentiated exophytic hyperkeratotic squamous nests advancing on a broad pushing front with minimal cytological atypia."
       ],
       "links": [
        {
@@ -281,11 +309,54 @@
         "url": "https://commons.wikimedia.org/wiki/File%3ASquamous_carcinoma_of_the_penis_--_low_mag.jpg"
        },
        {
+        "src": "assets/reference/penile_carcinoma/penis_scc_high.jpg",
+        "caption": "Penile squamous cell carcinoma (high magnification): invasive irregular nests of keratinising atypical squamous cells with abundant eosinophilic cytoplasm and stromal inflammation (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_carcinoma_of_the_penis_-_2_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/penile_carcinoma/penis_verrucous.jpg",
+        "caption": "Penile verrucous carcinoma: broad, bulbous pushing pegs of well-differentiated squamous epithelium with minimal nuclear atypia (H&E).",
+        "credit": "Prodromos Philippou, Christos Kitsios, Maria Miliatou, Christiana P..., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_penile_verrucous_carcinoma_-_200x.jpg"
+       },
+       {
+        "src": "assets/reference/penile_carcinoma/penis_lichen_sclerosus.jpg",
+        "caption": "Lichen sclerosus (HPV-independent precursor background): epidermal atrophy, basal vacuolar change and broad band of papillary dermal hyalinisation overlying a lichenoid infiltrate (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lichen_sclerosus_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Penile intraepithelial neoplasia (PeIN) & AJCC 8th pT1a / pT1b staging",
+      "points": [
+       "Separate HPV-associated basaloid/warty PeIN (full-thickness atypia, block-type p16+) from HPV-independent differentiated PeIN (basal atypia, premature keratinisation, p16 negative, often mutant p53).",
+       "AJCC 8th pT: lamina propria/dartos invasion without high-risk features = pT1a; presence of LVI, PNI, or Grade 3 upgrades to pT1b; corpus spongiosum = pT2; corpus cavernosum = pT3; scrotum/prostate/pubis = pT4."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Squamous Cell Carcinoma of the Penis",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
         "src": "assets/reference/penile_carcinoma/penis_pein.jpg",
         "caption": "Penile intraepithelial neoplasia (PeIN): full-thickness epithelial atypia confined above an intact basement membrane (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3APenile_intraepithelial_neoplasia_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/penile_carcinoma/penis_pein_high.jpg",
+        "caption": "Penile intraepithelial neoplasia (PeIN, high magnification): full-thickness crowding and basaloid atypia with suprabasal mitoses confined above an intact basement membrane (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Penile_intraepithelial_neoplasia_--_high_mag.jpg"
        }
       ]
      }

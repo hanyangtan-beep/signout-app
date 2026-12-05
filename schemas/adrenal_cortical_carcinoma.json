@@ -223,15 +223,13 @@
    "reference": {
     "title": "WHO 5th adrenal cortical carcinoma & multiparameter scoring",
     "intro": "Apply the appropriate diagnostic algorithm by subtype and age: Weiss / Modified Weiss / Helsinki / Reticulin for conventional adult ACC, Lin-Weiss-Bisceglia for oncocytic (> 90%), and Wieneke for paediatric neoplasms. Report mitotic count per 10 mm2 (50 HPF) and Ki-67 labelling index.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Scoring systems & grading thresholds",
+      "heading": "Weiss nuclear grade, lipid-poor cytoplasm & mitotic activity",
       "points": [
-       "Weiss system (conventional adult): >= 3 of 9 criteria supports malignancy (high nuclear grade, > 5 mitoses/10 mm2, atypical mitoses, <= 25% clear cells, > 1/3 diffuse architecture, confluent necrosis, venous invasion, sinusoidal invasion, capsular invasion).",
-       "Lin-Weiss-Bisceglia (oncocytic): any 1 major criterion (> 5 mitoses/10 mm2, atypical mitoses, or venous invasion) = carcinoma; minor criteria alone = uncertain malignant potential.",
-       "Reticulin algorithm: disrupted reticulin framework plus any 1 of > 5 mitoses/10 mm2, tumour necrosis, or vascular invasion.",
-       "Grade: Low-grade <= 20 mitoses/10 mm2 vs High-grade > 20 mitoses/10 mm2. Specify Ki-67 % (carcinomas typically > 5%; > 10–20% adverse). SF1 confirms adrenocortical lineage; IGF2 paranuclear granular staining in ~80%; nuclear beta-catenin and mutant p53 are adverse."
+       "Weiss system (conventional adult ACC): >= 3 of 9 criteria supports malignancy — high nuclear grade (Fuhrman 3–4), > 5 mitoses/10 mm2, atypical mitoses, <= 25% clear cells, > 1/3 diffuse architecture, confluent necrosis, venous invasion, sinusoidal invasion, capsular invasion.",
+       "Grade: Low-grade <= 20 mitoses/10 mm2 vs High-grade > 20 mitoses/10 mm2. Specify Ki-67 % (carcinomas typically > 5%; > 10–20% adverse). SF1 confirms adrenocortical lineage; IGF2 paranuclear staining in ~80%; nuclear beta-catenin and mutant p53 are adverse."
       ],
       "links": [
        {
@@ -248,11 +246,69 @@
         "url": "https://commons.wikimedia.org/wiki/File%3AAdrenal_cortical_carcinoma_-_high_mag.jpg"
        },
        {
+        "src": "assets/reference/adrenal_cortical_carcinoma/acc_rbwh_high.jpg",
+        "caption": "Adrenal cortical carcinoma (high magnification): bizarre high-grade nuclear pleomorphism, multinucleation, macronucleoli and lipid-poor eosinophilic cytoplasm (Weiss high nuclear grade) (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adrenal_CorticalCarcinoma_HP2_RBWH.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Diffuse architecture, confluent necrosis & capsular / vascular invasion",
+      "points": [
+       "Reticulin algorithm: disrupted reticulin framework plus any 1 of > 5 mitoses/10 mm2, confluent tumour necrosis, or vascular invasion diagnoses conventional ACC.",
+       "Lin-Weiss-Bisceglia (oncocytic > 90%): any 1 major criterion (> 5 mitoses/10 mm2, atypical mitoses, or venous invasion) = carcinoma; minor criteria alone = uncertain malignant potential."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Adrenal Cortical Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
         "src": "assets/reference/adrenal_cortical_carcinoma/acc_intermed.jpg",
         "caption": "Adrenal cortical carcinoma (intermediate magnification): diffuse sheet-like architecture with lipid-poor eosinophilic cytoplasm (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AAdrenal_cortical_carcinoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/adrenal_cortical_carcinoma/acc_low.jpg",
+        "caption": "Adrenal cortical carcinoma (low magnification): diffuse sheet-like growth subdivided by broad fibrous bands abutting the inked adrenal capsule — inspect capsule and thick-walled veins closely for invasion (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adrenal_cortical_carcinoma_-_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/adrenal_cortical_carcinoma/acc_necrosis.jpg",
+        "caption": "Confluent adrenal cortical necrosis: homogeneous eosinophilic coagulative necrosis with karyorrhectic debris (a key Weiss and reticulin algorithm criterion) (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_adrenal_cortical_necrosis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Adrenocortical adenoma differential & staging",
+      "points": [
+       "Benign adrenocortical adenoma displays circumscribed borders, lipid-rich clear zona fasciculata-like cells (> 25% clear cells), preserved reticulin framework, low nuclear grade, low Ki-67 (< 3%) and absence of necrosis or vascular invasion.",
+       "AJCC 8th / ENSAT staging: pT1 <= 5 cm confined; pT2 > 5 cm confined; pT3 infiltration of surrounding adipose tissue; pT4 invasion of adjacent organs or venous tumour thrombus in vena cava / renal vein."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Adrenal Cortical Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/adrenal_cortical_carcinoma/acc_adenoma.jpg",
+        "caption": "Adrenocortical adenoma (benign comparator): well-circumscribed lipid-rich clear cells with uniform small nuclei and thin intact fibrous capsule compressing adjacent cortex (Weiss score 0) (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adrenal_CorticalAdenoma_DSCN5004_PA.JPG"
        }
       ]
      }

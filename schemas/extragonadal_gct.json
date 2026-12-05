@@ -226,13 +226,13 @@
    "reference": {
     "title": "WHO 5th paediatric extragonadal germ cell tumours & COG staging",
     "intro": "Thorough sampling (at least 1 block/cm of solid/fleshy areas) is critical in sacrococcygeal and mediastinal teratomas to exclude microscopic foci of yolk sac tumour. Coccygectomy is mandatory for Stage I sacrococcygeal primaries.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Component identification, immature grading & COG staging",
+      "heading": "Mature & immature teratoma (three germ layers & immature neuroectoderm)",
       "points": [
-       "Immature teratoma grade (Gonzalez-Crussi / Norris): Grade 1 <= 1 LPF immature neuroectoderm per slide; Grade 2 = 2–3 LPF; Grade 3 >= 4 LPF. Always exclude microscopic yolk sac tumour (SALL4+, glypican-3+, AFP+).",
-       "COG Stage I = complete resection with negative margins (and coccygectomy for sacrococcygeal) and normalising markers; Stage II = microscopic residual; Stage III = gross residual or regional nodal metastasis; Stage IV = distant metastasis."
+       "Mature teratoma comprises benign differentiated tissues from ectoderm, mesoderm and endoderm (squamous skin, cartilage, respiratory/enteric glands, mature glia).",
+       "Immature teratoma grade (Gonzalez-Crussi / Norris): Grade 1 <= 1 LPF immature neuroectoderm per slide; Grade 2 = 2–3 LPF; Grade 3 >= 4 LPF. Always exclude microscopic yolk sac tumour."
       ],
       "links": [
        {
@@ -243,10 +243,75 @@
       "images": [
        {
         "src": "assets/reference/extragonadal_gct/gct_teratoma.jpg",
-        "caption": "Mature teratoma: benign differentiated tissues representing multiple germ cell layers without immature neuroectoderm (H&E).",
+        "caption": "Mature cystic teratoma (gross specimen): opened unilocular cyst containing hair and sebaceous keratinaceous material; thoroughly sample any solid or fleshy areas to exclude immature neuroectoderm or yolk sac tumour.",
         "credit": "Ed Uthman, MD",
         "license": "Public domain",
         "url": "https://commons.wikimedia.org/wiki/File%3AMature_cystic_teratoma_of_ovary.jpg"
+       },
+       {
+        "src": "assets/reference/extragonadal_gct/gct_mature_he.jpg",
+        "caption": "Mature teratoma (H&E): differentiated tissues representing multiple germ cell layers including mature hyaline cartilage, glandular spaces and keratinising squamous epithelium.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Teratoma_2_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/extragonadal_gct/gct_immature_neuro.jpg",
+        "caption": "Immature teratoma: primitive immature neuroectodermal tubules and rosettes composed of stratified hyperchromatic neuroepithelial cells with mitotic activity (H&E).",
+        "credit": "Wetherell, David, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_immature_neuroepithelium_in_immature_teratoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Yolk sac tumour (Schiller-Duval bodies & hyaline globules)",
+      "points": [
+       "Yolk sac tumour is the most common malignant component in paediatric sacrococcygeal and mediastinal GCTs; patterns include reticular/microcystic, endodermal sinus (Schiller-Duval bodies), hepatoid, glandular and solid.",
+       "Positive for SALL4, glypican-3 and AFP; negative for OCT3/4, CD30 and D2-40."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Extragonadal Germ Cell Tumors",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/extragonadal_gct/gct_yolk_sac_sd.jpg",
+        "caption": "Yolk sac tumour with Schiller-Duval body: central fibrovascular capillary core cuffed by atypical cuboidal yolk sac epithelium within a clear endodermal sinus space (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Yolk_sac_tumor_schiller_duval_body.jpg"
+       },
+       {
+        "src": "assets/reference/extragonadal_gct/gct_yolk_sac_hyaline.jpg",
+        "caption": "Yolk sac tumour (high magnification): reticular-microcystic architecture with prominent intracytoplasmic and extracellular eosinophilic PAS-positive hyaline globules (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Yolk_sac_tumour_with_hyaline_bodies_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Germinoma / dysgerminoma / seminoma & COG staging",
+      "points": [
+       "Extragonadal germinoma/seminoma/dysgerminoma displays nests of uniform clear polygonal cells with squared-off nuclei, prominent nucleoli and fibrovascular septa infiltrated by T lymphocytes (OCT3/4+, SALL4+, CD117+, D2-40+).",
+       "COG Stage I = complete resection with negative margins (and coccygectomy for sacrococcygeal) and normalising markers; Stage II = microscopic residual; Stage III = gross residual or regional nodal metastasis; Stage IV = distant metastasis."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Extragonadal Germ Cell Tumors",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/extragonadal_gct/gct_dysgerminoma.jpg",
+        "caption": "Dysgerminoma / germinoma (high magnification): sheets of uniform clear polygonal germ cells with distinct cell membranes and central nucleoli divided by lymphocytic fibrous septa (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dysgerminoma,_high_mag.jpg"
        }
       ]
      }

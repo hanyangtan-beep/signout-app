@@ -98,14 +98,16 @@
    ],
    "reference": {
     "title": "Colorectal HER2 scoring (HERACLES & CAP criteria)",
-    "intro": "Evaluate complete, basolateral, or lateral membranous staining in invasive colorectal adenocarcinoma. Score 2+ requires reflex ISH confirmation (HER2/CEP17 >= 2.0).",
+    "intro": "Evaluate complete, basolateral, or lateral membranous staining in invasive colorectal adenocarcinoma. Score 2+ requires reflex ISH/DISH confirmation (HER2/CEP17 >= 2.0).",
     "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "HERACLES vs CAP thresholds & IHC patterns",
+      "heading": "HERACLES vs CAP IHC thresholds (0 / 1+ / 2+ / 3+)",
       "points": [
        "HERACLES positive: IHC 3+ in > 50% of tumour cells, OR IHC 2+ in > 50% with HER2/CEP17 >= 2.0 in > 50% of cells.",
-       "CAP / NCCN: IHC 3+ in >= 10% (or IHC 2+ with ISH amplification HER2/CEP17 >= 2.0) supports anti-HER2 therapy eligibility in RAS/BRAF wild-type metastatic CRC."
+       "CAP / NCCN: IHC 3+ in >= 10% (or IHC 2+ in >= 10% with ISH amplification HER2/CEP17 >= 2.0) supports anti-HER2 therapy eligibility in RAS/BRAF wild-type metastatic CRC.",
+       "Score 0 (no staining or faint/incomplete in < 10%) and Score 1+ (faint incomplete in >= 10%) are negative and do not require reflex ISH."
       ],
       "links": [
        {
@@ -116,17 +118,60 @@
       "images": [
        {
         "src": "assets/reference/colon_her2/her2_ihc_3plus.jpg",
-        "caption": "HER2 IHC 3+ reference: intense, continuous membranous staining.",
+        "caption": "HER2 IHC 3+ reference: intense continuous membranous staining.",
         "credit": "Sandi Shen, Gaofang Xiao, Richang Du, Ningdong Hu, Xu Xia, Haibo Zhou",
         "license": "CC BY 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Positive_immunohistochemistry_of_HER2_in_invasive_breast_cancer.jpg"
        },
        {
+        "src": "assets/reference/colon_her2/her2_ihc_3plus_high.jpg",
+        "caption": "Intense continuous membranous HER2 3+ staining sharply demarcating positive tumour cords from unstained desmoplastic stroma.",
+        "credit": "GenomeMe Lab Inc., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Her_2_staining_on_patient_breast_cancer_tissue_identified_as_stage_3.jpg"
+       },
+       {
         "src": "assets/reference/colon_her2/her2_ihc_2plus.jpg",
-        "caption": "HER2 IHC 2+ equivocal reference: weak-to-moderate membranous staining requiring reflex ISH confirmation.",
-        "credit": "Nitta H, Kelly BD, Padilla M, Wick N, Brunhoeber P, Bai I",
+        "caption": "HER2 IHC 2+ (equivocal): weak-to-moderate complete or basolateral membranous staining requiring reflex ISH/DISH confirmation.",
+        "credit": "Nitta H, Kelly BD, Padilla M, Wick N, Brunhoeber P, Bai I, Wikimedia Commons",
         "license": "CC BY 2.5",
         "url": "https://commons.wikimedia.org/wiki/File:HER2_immunohistochemistry_with_2_plus_pattern.png"
+       }
+      ]
+     },
+     {
+      "heading": "Reflex HER2 ISH / DISH confirmation for Score 2+",
+      "points": [
+       "Amplified: HER2/CEP17 ratio >= 2.0 (or prominent tight black SISH / red FISH clusters).",
+       "Not amplified: HER2/CEP17 ratio < 2.0 without high-level clusters (typically ~2 HER2 and ~2 CEP17 signals per nucleus)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Colorectal HER2 ISH Confirmation",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/her2_sish_amp.jpg",
+        "caption": "Brightfield HER2 silver ISH (SISH/DISH) showing gene amplification with dense black HER2 signal clusters across tumour nuclei.",
+        "credit": "Siddhartha Deb et al., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_SISH_demonstrating_HER2_amplification_in_male_breast_cancer.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_amp.jpg",
+        "caption": "Dual-colour HER2/CEP17 FISH showing HER2 gene amplification (clusters of red HER2 signals relative to green CEP17 controls).",
+        "credit": "Anistalista",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/her2_fish_nonamp.jpg",
+        "caption": "Non-amplified HER2/CEP17 FISH (Group 5): roughly two red HER2 signals and two green CEP17 signals per nucleus (ratio < 2.0, mean HER2 < 4.0).",
+        "credit": "Manuel Medina Pérez, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_del_gen_Her2_(no_amplificado).jpg"
        }
       ]
      }

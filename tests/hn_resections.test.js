@@ -205,12 +205,12 @@ test('Head & Neck templates: intake routes each resection accurately without col
 
 test('Head & Neck galleries: open-licence JPEGs <= 900px/150kB, ExpertPath links, zero unused images', () => {
   const EXPECTED = {
-    nasopharyngeal_carcinoma: { folder: 'assets/reference/nasopharyngeal_carcinoma', files: 2 },
-    hypopharynx_oropharynx_carcinoma: { folder: 'assets/reference/hypopharynx_oropharynx_carcinoma', files: 2 },
-    larynx_carcinoma: { folder: 'assets/reference/larynx_carcinoma', files: 2 },
-    sinonasal_carcinoma: { folder: 'assets/reference/sinonasal_carcinoma', files: 1 },
-    salivary_carcinoma: { folder: 'assets/reference/salivary_carcinoma', files: 1 },
-    mucosal_melanoma: { folder: 'assets/reference/mucosal_melanoma', files: 1 }
+    nasopharyngeal_carcinoma: { folder: 'assets/reference/nasopharyngeal_carcinoma', files: 3 },
+    hypopharynx_oropharynx_carcinoma: { folder: 'assets/reference/hypopharynx_oropharynx_carcinoma', files: 5 },
+    larynx_carcinoma: { folder: 'assets/reference/larynx_carcinoma', files: 5 },
+    sinonasal_carcinoma: { folder: 'assets/reference/sinonasal_carcinoma', files: 9 },
+    salivary_carcinoma: { folder: 'assets/reference/salivary_carcinoma', files: 16 },
+    mucosal_melanoma: { folder: 'assets/reference/mucosal_melanoma', files: 5 }
   };
 
   for (const [id, spec] of Object.entries(EXPECTED)) {

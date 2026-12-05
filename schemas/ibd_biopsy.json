@@ -1,1548 +1,1654 @@
 {
- "id": "ibd_biopsy",
- "version": "2026.12",
- "name": "IBD biopsy series",
- "shortName": "Colon · IBD biopsy",
- "label": "IBD",
- "organ": "COLON",
- "system": "GI",
- "kind": "biopsy",
- "rank": 5,
- "aliases": [
-  "ulcerative colitis",
-  "Crohn",
-  "colitis",
-  "chronic colitis",
-  "terminal ileum",
-  "ileum",
-  "surveillance",
-  "mapping",
-  "inflammatory bowel disease",
-  "microscopic colitis",
-  "collagenous colitis",
-  "lymphocytic colitis",
-  "pouchitis",
-  "ileal pouch",
-  "CMV colitis",
-  "ischaemic colitis",
-  "pancolitis",
-  "proctitis",
-  "ileitis",
-  "Nancy index"
- ],
- "match": {
-  "site": [
-   "colon",
-   "rectum",
-   "rectal",
-   "colonic",
-   "caecum",
-   "cecum",
-   "sigmoid",
-   "ileum",
-   "ileal",
-   "terminal ileum",
-   "transverse",
-   "ascending",
-   "descending",
-   "mapping",
-   "series",
-   "hepatic flexure",
-   "splenic flexure",
-   "flexure",
-   "rectosigmoid",
-   "ileocaecal",
-   "TI",
-   "random colon",
-   "ileal pouch",
-   "rectal cuff"
+  "id": "ibd_biopsy",
+  "version": "2026.12",
+  "name": "IBD biopsy series",
+  "shortName": "Colon · IBD biopsy",
+  "label": "IBD",
+  "organ": "COLON",
+  "system": "GI",
+  "kind": "biopsy",
+  "rank": 5,
+  "aliases": [
+    "ulcerative colitis",
+    "Crohn",
+    "colitis",
+    "chronic colitis",
+    "terminal ileum",
+    "ileum",
+    "surveillance",
+    "mapping",
+    "inflammatory bowel disease",
+    "microscopic colitis",
+    "collagenous colitis",
+    "lymphocytic colitis",
+    "pouchitis",
+    "ileal pouch",
+    "CMV colitis",
+    "ischaemic colitis",
+    "pancolitis",
+    "proctitis",
+    "ileitis",
+    "Nancy index"
   ],
-  "siteAbbrev": [
-   "AC",
-   "DC",
-   "TC",
-   "HF",
-   "ICV"
+  "match": {
+    "site": [
+      "colon",
+      "rectum",
+      "rectal",
+      "colonic",
+      "caecum",
+      "cecum",
+      "sigmoid",
+      "ileum",
+      "ileal",
+      "terminal ileum",
+      "transverse",
+      "ascending",
+      "descending",
+      "mapping",
+      "series",
+      "hepatic flexure",
+      "splenic flexure",
+      "flexure",
+      "rectosigmoid",
+      "ileocaecal",
+      "TI",
+      "random colon",
+      "ileal pouch",
+      "rectal cuff"
+    ],
+    "siteAbbrev": [
+      "AC",
+      "DC",
+      "TC",
+      "HF",
+      "ICV"
+    ],
+    "procedure": [
+      "biopsy",
+      "biopsies",
+      "mapping",
+      "series",
+      "colonoscopy"
+    ],
+    "clinical": [
+      "ulcerative colitis",
+      "UC",
+      "Crohn",
+      "colitis",
+      "IBD",
+      "inflammatory bowel",
+      "surveillance",
+      "mapping",
+      "dysplasia surveillance",
+      "microscopic colitis",
+      "collagenous colitis",
+      "lymphocytic colitis",
+      "pouchitis",
+      "chronic diarrhoea",
+      "chronic diarrhea"
+    ],
+    "not": [
+      "polyp",
+      "polypectomy"
+    ],
+    "fill": [
+      {
+        "field": "site",
+        "from": "options"
+      }
+    ]
+  },
+  "specimenNoun": "biopsy",
+  "maxParts": 12,
+  "defaultParts": 1,
+  "generator": "ibd",
+  "style": {
+    "british": true
+  },
+  "source": {
+    "template": "n.a. (no QMH page)",
+    "name": "ECCO / ESP Histopathology Consensus (Magro et al., JCC 2020), Nancy Histological Index (Marchal-Bressenot et al., Gut 2017), SCENIC Consensus (2015), BSG IBD Surveillance (2025), European Microscopic Colitis Guidelines (2021)",
+    "staging": "None. Optional per-site Nancy histological index (0–4)."
+  },
+  "caseFields": [
+    {
+      "id": "clinicalContext",
+      "label": "Clinical context",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Suspected IBD (initial work-up)",
+        "Known ulcerative colitis",
+        "Known Crohn's disease",
+        "Known IBD-unclassified",
+        "Dysplasia surveillance",
+        "Chronic diarrhoea (rule out microscopic colitis)",
+        "Pouch surveillance / pouchitis"
+      ],
+      "default": "Not stated",
+      "help": "Optional; guides the Checks panel and case summary interpretation."
+    },
+    {
+      "id": "treatment",
+      "label": "Medical / topical therapy",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Treatment-naive",
+        "Treated (systemic / biologic)",
+        "Topical rectal therapy (enema / suppository)"
+      ],
+      "default": "Not stated",
+      "help": "Optional; also read from clinical history when blank. Treated UC may show patchy healing or rectal sparing."
+    }
   ],
-  "procedure": [
-   "biopsy",
-   "biopsies",
-   "mapping",
-   "series",
-   "colonoscopy"
+  "options": [
+    {
+      "$use": "includeHeader"
+    },
+    {
+      "id": "summary",
+      "label": "Distribution summary and IBD pattern interpretation after the diagnosis",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "nancy",
+      "label": "Nancy histological index per site",
+      "type": "checkbox",
+      "default": false
+    }
   ],
-  "clinical": [
-   "ulcerative colitis",
-   "UC",
-   "Crohn",
-   "colitis",
-   "IBD",
-   "inflammatory bowel",
-   "surveillance",
-   "mapping",
-   "dysplasia surveillance",
-   "microscopic colitis",
-   "collagenous colitis",
-   "lymphocytic colitis",
-   "pouchitis",
-   "chronic diarrhoea",
-   "chronic diarrhea"
+  "partDefaults": [
+    {
+      "site": "Terminal ileum"
+    },
+    {
+      "site": "Caecum"
+    },
+    {
+      "site": "Ascending colon"
+    },
+    {
+      "site": "Transverse colon"
+    },
+    {
+      "site": "Descending colon"
+    },
+    {
+      "site": "Sigmoid colon"
+    },
+    {
+      "site": "Rectum"
+    }
   ],
-  "not": [
-   "polyp",
-   "polypectomy"
+  "presets": [
+    {
+      "id": "ileocolonoscopy7",
+      "label": "Full ileocolonoscopy (7 sites)",
+      "help": "Terminal ileum through rectum — standard initial IBD diagnostic mapping",
+      "parts": [
+        {
+          "values": {
+            "site": "Terminal ileum"
+          }
+        },
+        {
+          "values": {
+            "site": "Caecum"
+          }
+        },
+        {
+          "values": {
+            "site": "Ascending colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Transverse colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Descending colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Sigmoid colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Rectum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "colon6",
+      "label": "Colonic mapping (6 sites)",
+      "help": "Caecum to rectum without terminal ileum — UC extent or surveillance mapping",
+      "parts": [
+        {
+          "values": {
+            "site": "Caecum"
+          }
+        },
+        {
+          "values": {
+            "site": "Ascending colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Transverse colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Descending colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Sigmoid colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Rectum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "left3",
+      "label": "Left-sided / flexi-sig (3 sites)",
+      "help": "Descending colon, sigmoid colon and rectum",
+      "parts": [
+        {
+          "values": {
+            "site": "Descending colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Sigmoid colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Rectum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "microscopic2",
+      "label": "Microscopic colitis (R + L colon)",
+      "help": "Ascending colon and descending colon biopsies for chronic watery diarrhoea",
+      "parts": [
+        {
+          "values": {
+            "site": "Ascending colon"
+          }
+        },
+        {
+          "values": {
+            "site": "Descending colon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pouch3",
+      "label": "Ileal pouch series (3 sites)",
+      "help": "Pre-pouch ileum, ileal pouch and rectal cuff",
+      "parts": [
+        {
+          "values": {
+            "site": "Terminal ileum",
+            "specimenDetail": "pre-pouch ileum"
+          }
+        },
+        {
+          "values": {
+            "site": "Ileal pouch"
+          }
+        },
+        {
+          "values": {
+            "site": "Rectal cuff"
+          }
+        }
+      ]
+    }
   ],
-  "fill": [
-   {
-    "field": "site",
-    "from": "options"
-   }
-  ]
- },
- "specimenNoun": "biopsy",
- "maxParts": 12,
- "defaultParts": 1,
- "generator": "ibd",
- "style": {
-  "british": true
- },
- "source": {
-  "template": "n.a. (no QMH page)",
-  "name": "ECCO / ESP Histopathology Consensus (Magro et al., JCC 2020), Nancy Histological Index (Marchal-Bressenot et al., Gut 2017), SCENIC Consensus (2015), BSG IBD Surveillance (2025), European Microscopic Colitis Guidelines (2021)",
-  "staging": "None. Optional per-site Nancy histological index (0–4)."
- },
- "caseFields": [
-  {
-   "id": "clinicalContext",
-   "label": "Clinical context",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Suspected IBD (initial work-up)",
-    "Known ulcerative colitis",
-    "Known Crohn's disease",
-    "Known IBD-unclassified",
-    "Dysplasia surveillance",
-    "Chronic diarrhoea (rule out microscopic colitis)",
-    "Pouch surveillance / pouchitis"
-   ],
-   "default": "Not stated",
-   "help": "Optional; guides the Checks panel and case summary interpretation."
-  },
-  {
-   "id": "treatment",
-   "label": "Medical / topical therapy",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Treatment-naive",
-    "Treated (systemic / biologic)",
-    "Topical rectal therapy (enema / suppository)"
-   ],
-   "default": "Not stated",
-   "help": "Optional; also read from clinical history when blank. Treated UC may show patchy healing or rectal sparing."
+  "fields": [
+    {
+      "id": "site",
+      "label": "Site",
+      "group": "Specimen & architecture",
+      "type": "select",
+      "options": [
+        "Terminal ileum",
+        "Ileocaecal valve",
+        "Caecum",
+        "Ascending colon",
+        "Hepatic flexure",
+        "Transverse colon",
+        "Splenic flexure",
+        "Descending colon",
+        "Sigmoid colon",
+        "Rectosigmoid",
+        "Rectum",
+        "Random colon",
+        "Ileal pouch",
+        "Rectal cuff",
+        "Anastomosis"
+      ],
+      "default": "Rectum"
+    },
+    {
+      "id": "specimenDetail",
+      "label": "Targeted lesion / detail",
+      "group": "Specimen & architecture",
+      "type": "text",
+      "default": "",
+      "placeholder": "e.g. targeted raised lesion, ulcer edge, 25 cm (optional)"
+    },
+    {
+      "id": "pieces",
+      "label": "Pieces examined",
+      "group": "Specimen & architecture",
+      "type": "number",
+      "min": 1,
+      "step": 1,
+      "default": "",
+      "placeholder": "2"
+    },
+    {
+      "id": "villi",
+      "label": "Villous architecture",
+      "group": "Specimen & architecture",
+      "type": "select",
+      "options": [
+        "Preserved",
+        "Blunted",
+        "Markedly blunted / flat"
+      ],
+      "default": "Preserved",
+      "showIf": {
+        "field": "site",
+        "is": [
+          "Terminal ileum",
+          "Ileocaecal valve",
+          "Ileal pouch"
+        ]
+      }
+    },
+    {
+      "id": "distortion",
+      "label": "Crypt architectural distortion",
+      "group": "Specimen & architecture",
+      "type": "grade",
+      "options": [
+        "Absent",
+        "Mild",
+        "Moderate",
+        "Marked"
+      ],
+      "default": "Absent",
+      "reference": {
+        "title": "Chronicity: crypt architectural distortion",
+        "intro": "Assess well-oriented crypts away from lymphoid follicles and areas of active ulceration. Crypt branching, shortening, irregular spacing and dropout are hallmark features of chronic mucosal remodelling in IBD.",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Absent (normal architecture)",
+            "points": [
+              "Straight, parallel, evenly spaced 'test-tube' crypts",
+              "Crypt bases sit directly on the muscularis mucosae",
+              "Flat mucosal surface with abundant goblet cells"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/normal_colon.jpg",
+                "caption": "Normal colonic mucosa: straight parallel crypts reaching the muscularis mucosae with preserved goblet cells and sparse basal lamina propria (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mild to moderate distortion",
+            "points": [
+              "Bifurcated / branching crypts (note: occasional single branching crypts occur in normal rectum)",
+              "Variable crypt diameter, spacing and mild shortening above the muscularis mucosae",
+              "May persist in quiescent / inactive chronic colitis after goblet cell restoration"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_low.jpg",
+                "caption": "Chronic inactive ulcerative colitis (low power): crypt shortening, irregular spacing, branching and a basal lymphoid aggregate (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_med.jpg",
+                "caption": "Chronic inactive ulcerative colitis (intermediate power): irregular bifurcating crypts with restored goblet cell mucin and no neutrophils (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_intermed._mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Marked distortion & dropout",
+            "points": [
+              "Diffuse branching, irregular shapes and marked crypt shortening / atrophy",
+              "Crypt loss / dropout with wide intercryptal spacing",
+              "Villiform or undulating surface irregularity"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/uc_chronic_active_low.jpg",
+                "caption": "Chronic active ulcerative colitis: marked crypt branching, irregular orientation, crypt shortening and dense basal inflammation (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_active_ulcerative_colitis,_low_mag.jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences; click a credit to open the source page."
+      }
+    },
+    {
+      "id": "basalPlasma",
+      "label": "Basal plasmacytosis",
+      "group": "Specimen & architecture",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Focal",
+        "Diffuse"
+      ],
+      "default": "Absent",
+      "reference": {
+        "title": "Basal plasmacytosis (earliest chronicity marker)",
+        "intro": "Presence of plasma cells (eccentric clock-face nuclei with perinuclear Hof) infiltrating between the base of the crypts and the muscularis mucosae. Basal plasmacytosis is the strongest early independent predictor of IBD, often preceding overt crypt distortion.",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Absent",
+            "points": [
+              "Crypt bases rest directly on the muscularis mucosae",
+              "Physiological lamina propria plasma cells decrease from superficial to deep (top-heavy gradient)",
+              "Right colon physiologically contains more lamina propria mononuclear cells than left colon"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/normal_colon.jpg",
+                "caption": "Normal colonic mucosa: crypt bases sit flush on the muscularis mucosae without an intervening band of basal plasma cells (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Focal basal plasmacytosis",
+            "points": [
+              "Patchy collections of plasma cells beneath shortened crypt bases",
+              "Seen in early IBD, Crohn's colitis or partially healed UC",
+              "Avoid scoring plasma cells immediately adjacent to a lymphoid follicle"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_low.jpg",
+                "caption": "Focal basal lymphoplasmacytosis separating shortened crypt bases from the muscularis mucosae in chronic colitis (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Diffuse basal plasmacytosis",
+            "points": [
+              "Continuous dense band of plasma cells separating crypt bases from the muscularis mucosae across the biopsy",
+              "Strongly associated with established IBD (particularly UC) and predicts clinical relapse when persistent in remission"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/basal_plasmacytosis_uc.jpg",
+                "caption": "Diffuse basal plasmacytosis with shortened, distorted crypts and surface ulceration in ulcerative colitis (H&E).",
+                "credit": "Onisor et al., Pathogens 2024, Fig 2",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/basal_plasmacytosis_deroche.jpg",
+                "caption": "Diffuse basal lymphoplasmacytosis in active ulcerative colitis: dense plasma cell-rich band lifting shortened, irregular crypts off the muscularis mucosae alongside preserved surface maturation (H&E).",
+                "credit": "Vickers et al., Cancers 2026 (PMC13072091), Fig 1a",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13072091/"
+              }
+            ]
+          }
+        ],
+        "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
+      }
+    },
+    {
+      "id": "metaplasia",
+      "label": "Metaplasia",
+      "group": "Specimen & architecture",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Paneth cell metaplasia",
+        "Pyloric gland metaplasia",
+        "Both"
+      ],
+      "default": "Absent",
+      "help": "Paneth cells distal to the hepatic/splenic flexure and pyloric glands in the ileum or colon are chronicity markers.",
+      "reference": {
+        "title": "Chronicity markers: Paneth & pyloric gland metaplasia",
+        "intro": "Metaplastic epithelial changes reflect prior chronic mucosal injury and repair. Confirm biopsy site before calling Paneth cell metaplasia.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Paneth cell metaplasia (distal colon)",
+            "points": [
+              "Pyramidal crypt-base cells packed with bright eosinophilic apical granules",
+              "Normal in the terminal ileum, caecum and ascending colon (and occasionally proximal transverse colon)",
+              "Abnormal (metaplastic) distal to the hepatic/splenic flexure — a reliable chronicity marker in left-sided colitis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/paneth_metaplasia_mh.jpg",
+                "caption": "Paneth cell metaplasia in ulcerative colitis: crypt-base cells containing coarse bright red supranuclear granules (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_Paneth_cell_metaplasia.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/paneth_metaplasia_nephron.jpg",
+                "caption": "Paneth cell metaplasia in a left colon biopsy: bright eosinophilic apical granules at the crypt base (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Paneth_cell_metaplasia_in_the_left_colon_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Pyloric (pseudopyloric) gland metaplasia",
+            "points": [
+              "Deep lobular clusters of pale, bubbly mucin-rich glands resembling gastric antral/pyloric glands (MUC6+)",
+              "Most common in the terminal ileum in Crohn's disease (ulcer-associated cell lineage); also occurs in chronic pouchitis and chronic UC",
+              "Indicates prior chronic mucosal ulceration and repair; avoid mistaking for normal Brunner glands (duodenum only)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/pyloric_metaplasia_ileum.jpg",
+                "caption": "Pyloric gland metaplasia in terminal ileal Crohn's disease: deep clusters of pale mucinous glands above the muscularis mucosae (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ileum_-_pyloric_gland_metaplasia,_high_mag.jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY-SA licences."
+      }
+    },
+    {
+      "id": "mucinDepletion",
+      "label": "Goblet cell mucin depletion",
+      "group": "Specimen & architecture",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Mild",
+        "Marked"
+      ],
+      "default": "Not stated"
+    },
+    {
+      "id": "chronic",
+      "label": "Lamina propria chronic inflammation",
+      "group": "Inflammation & activity",
+      "type": "grade",
+      "options": [
+        "Normal",
+        "Mild",
+        "Moderate",
+        "Marked"
+      ],
+      "default": "Normal"
+    },
+    {
+      "id": "activity",
+      "label": "Activity (neutrophils)",
+      "group": "Inflammation & activity",
+      "type": "grade",
+      "options": [
+        "Absent",
+        "Mild",
+        "Moderate",
+        "Severe"
+      ],
+      "optionLabels": {
+        "Mild": "Mild (cryptitis)",
+        "Moderate": "Moderate (crypt abscesses)",
+        "Severe": "Severe (erosion / ulceration)"
+      },
+      "default": "Absent",
+      "reference": {
+        "title": "Activity grading & Nancy histological index (Grades 0–4)",
+        "intro": "Nancy histological index (Marchal-Bressenot et al., Gut 2017; ECCO recommended) is a stepwise worst-feature score from 0 to 4 based on ulceration, acute neutrophilic infiltrate and chronic inflammatory infiltrate.",
+        "noteTop": "Quick key: Grade 4 = frank ulceration (granulation tissue/fibrinopurulent exudate); Grade 3 = moderate–severe neutrophils / crypt abscesses; Grade 2 = mild neutrophils / focal cryptitis; Grade 1 = moderate–marked chronic infiltrate without neutrophils; Grade 0 = no/mild chronic infiltrate without neutrophils (histological remission).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Absent — Nancy Grade 0–1 (inactive / remission)",
+            "points": [
+              "No intraepithelial or lamina propria neutrophils",
+              "Grade 0 (remission): normal or mild chronic inflammation only",
+              "Grade 1: moderate to marked chronic inflammation (lymphocytes/plasma cells) without neutrophils"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/normal_colon.jpg",
+                "caption": "Nancy Grade 0: normal colonic mucosa with no neutrophils and normal lamina propria cellularity (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_med.jpg",
+                "caption": "Nancy Grade 1 (chronic inactive colitis): architectural distortion and increased chronic inflammation without neutrophilic activity (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_intermed._mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mild — cryptitis (Nancy Grade 2)",
+            "points": [
+              "Few neutrophils infiltrating the lamina propria and/or crypt epithelium (cryptitis)",
+              "No crypt abscesses, crypt destruction or ulceration",
+              "Focal cryptitis with normal architecture raises infectious/acute self-limited colitis or Crohn's"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/cryptitis_annot.jpg",
+                "caption": "Neutrophilic cryptitis (Nancy Grade 2): intraepithelial neutrophils (arrows) infiltrating crypt epithelium without luminal abscess formation (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_neutrophilic_cryptitis_in_active_colitis,_annotated.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Moderate — crypt abscesses (Nancy Grade 3)",
+            "points": [
+              "Moderate to severe acute inflammatory infiltrate: numerous neutrophils in lamina propria and epithelium",
+              "Crypt abscesses (neutrophils within crypt lumina) without frank ulceration",
+              "Often accompanied by mucin depletion and crypt epithelial injury"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/crypt_abscess_mh.jpg",
+                "caption": "Crypt abscess (Nancy Grade 3): crypt lumen distended by neutrophils with adjacent cryptitis (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_crypt_abscess.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/uc_active_branching_abscess.jpg",
+                "caption": "Chronic active ulcerative colitis (Nancy Grade 3): branching crypt with intraluminal neutrophilic abscess, cryptitis and goblet cell mucin depletion (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_active_ulcerative_colitis,_high_mag.1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Severe — erosion / ulceration (Nancy Grade 4)",
+            "points": [
+              "Nancy Grade 4 is defined by ulceration: loss of colonic crypts replaced by granulation tissue and/or fibrinopurulent exudate",
+              "Distinguish superficial erosion (epithelial denudation alone) from frank ulceration with granulation tissue",
+              "Always inspect ulcer bed endothelial/stromal cells for CMV inclusions"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/ulceration_granulation.jpg",
+                "caption": "Colonic ulceration (Nancy Grade 4): loss of surface epithelium with replacement by inflamed granulation tissue (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_colonic_ulceration.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/severe_uc_ulcer.jpg",
+                "caption": "Severe ulcerative colitis (Nancy Grade 4): complete crypt loss replaced by dense inflammatory infiltrate and granulation tissue down to the muscularis mucosae (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_severe_ulcerative_colitis.jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY-SA 4.0 licences."
+      }
+    },
+    {
+      "id": "ulcerType",
+      "label": "Erosion vs frank ulceration",
+      "group": "Inflammation & activity",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Erosion only",
+        "Frank ulceration (granulation tissue)"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "activity",
+        "is": "Severe"
+      }
+    },
+    {
+      "id": "distribution",
+      "label": "Within-biopsy distribution",
+      "group": "Inflammation & activity",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Diffuse (uniform)",
+        "Focal / patchy"
+      ],
+      "default": "Not stated"
+    },
+    {
+      "id": "granulomas",
+      "label": "Granulomas",
+      "group": "Inflammation & activity",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Crypt-rupture associated",
+        "Present, not crypt-associated",
+        "Necrotising / caseating"
+      ],
+      "default": "Absent",
+      "reference": {
+        "title": "Granulomas in colitis: Crohn's disease vs mimics",
+        "intro": "Only discrete, non-necrotising epithelioid granulomas independent of crypt rupture support Crohn's disease. Always examine deeper levels to exclude crypt-rupture mucin granulomas, and exclude tuberculosis whenever necrosis, confluence or submucosal clustering is seen.",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Non-crypt-associated epithelioid (favours Crohn's)",
+            "points": [
+              "Small, discrete, loosely or tightly formed clusters of epithelioid histiocytes with eosinophilic cytoplasm ± multinucleated giant cells",
+              "Located in lamina propria, muscularis mucosae or submucosa away from damaged crypts",
+              "Typically non-necrotising, non-confluent and sparse"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/crohn_granuloma_nephron.jpg",
+                "caption": "Crohn's colitis: well-formed non-necrotising epithelioid granuloma in the colonic lamina propria independent of crypt injury (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Crohn%27s_disease_-_colon_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/crohn_granuloma_deroche.jpg",
+                "caption": "Crohn's disease: discrete epithelioid granuloma away from crypt epithelium (H&E).",
+                "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 4A (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
+              }
+            ]
+          },
+          {
+            "heading": "Crypt-rupture associated (non-specific)",
+            "points": [
+              "Loose aggregate of pale, foamy macrophages ± foreign-body giant cells hugging an injured or ruptured crypt",
+              "Often contains extravasated basophilic mucin (PAS/alcian blue positive) and neutrophils",
+              "Seen in ulcerative colitis, infection and diverticular colitis — does NOT favour Crohn's disease"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/crypt_rupture_granuloma.jpg",
+                "caption": "Crypt-rupture granuloma in ulcerative colitis: pale foamy histiocytes clustered around a damaged crypt with extravasated mucin (H&E).",
+                "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 3B (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
+              }
+            ]
+          },
+          {
+            "heading": "Necrotising / caseating (exclude tuberculosis)",
+            "points": [
+              "Large (>200–400 µm), multiple, confluent granulomas with central caseous necrosis and peripheral lymphoid cuffing",
+              "Frequently submucosal and ulcer-lined by epithelioid histiocytes",
+              "Strongly favours intestinal tuberculosis over Crohn's — perform Ziehl–Neelsen stain and correlate with AFB culture / TB PCR"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/tb_caseating_granuloma.jpg",
+                "caption": "Intestinal tuberculosis (colon): large confluent granulomas with central caseous necrosis and lymphoid cuffing beneath colonic crypts (H&E).",
+                "credit": "Lee et al., Medicine 2020, Fig 4A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7593056/"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/tb_zn_afb.jpg",
+                "caption": "Intestinal tuberculosis (colon): Ziehl–Neelsen stain highlighting an acid-fast bacillus (arrow and inset).",
+                "credit": "Lee et al., Medicine 2020, Fig 4B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7593056/"
+              }
+            ]
+          }
+        ],
+        "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
+      }
+    },
+    {
+      "id": "znStain",
+      "label": "Ziehl–Neelsen (AFB) stain",
+      "group": "Inflammation & activity",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Negative",
+        "Positive (acid-fast bacilli seen)"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "field": "granulomas",
+        "is": [
+          "Present, not crypt-associated",
+          "Necrotising / caseating"
+        ]
+      }
+    },
+    {
+      "id": "eosinophils",
+      "label": "Lamina propria eosinophils",
+      "group": "Inflammation & activity",
+      "type": "select",
+      "options": [
+        "Not increased",
+        "Mildly increased",
+        "Markedly increased"
+      ],
+      "default": "Not increased"
+    },
+    {
+      "id": "specialPattern",
+      "label": "Microscopic colitis / mimic pattern",
+      "group": "Special patterns & infection",
+      "type": "select",
+      "options": [
+        "None",
+        "Collagenous colitis",
+        "Lymphocytic colitis",
+        "Incomplete microscopic colitis",
+        "Ischaemic-type injury",
+        "Pseudomembranous colitis",
+        "Diversion colitis",
+        "Mucosal prolapse / solitary rectal ulcer",
+        "Apoptotic / drug-related colopathy",
+        "Melanosis coli",
+        "Intestinal spirochaetosis"
+      ],
+      "default": "None",
+      "reference": {
+        "title": "Microscopic colitis & common colitis mimics",
+        "intro": "Biopsy mapping series submitted for chronic diarrhoea or suspected IBD frequently reveal microscopic colitis or non-IBD injury patterns. Crypt architecture is typically preserved in microscopic and acute infectious colitis.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Collagenous colitis",
+            "points": [
+              "Thickened irregular subepithelial collagen band >10 µm with entrapped capillaries and inflammatory cells",
+              "Surface epithelial flattening, mucin loss or focal detachment; preserved crypt architecture",
+              "Confirm collagen table thickness on Masson trichrome; 5–10 µm = incomplete collagenous colitis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/collagenous_colitis_he.jpg",
+                "caption": "Collagenous colitis (H&E): broad pink irregular subepithelial collagen band beneath damaged surface epithelium with preserved crypts.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Collagenous_colitis_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/collagenous_colitis_trichrome.jpg",
+                "caption": "Collagenous colitis (Masson trichrome): thickened irregular blue subepithelial collagen table (>10 µm).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Collagenous_Colitis,_Trichrome_Stain_(3884931660).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Lymphocytic colitis",
+            "points": [
+              "Increased surface intraepithelial lymphocytes (>20 IELs per 100 surface enterocytes) away from lymphoid follicles",
+              "Surface epithelial injury and increased lamina propria chronic inflammation; subepithelial collagen <10 µm",
+              "10–20 IELs/100 enterocytes = incomplete lymphocytic colitis; correlate with drugs (NSAIDs, PPIs, SSRIs, checkpoint inhibitors)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/lymphocytic_colitis_nephron.jpg",
+                "caption": "Lymphocytic colitis: numerous intraepithelial lymphocytes crowding the surface epithelium with preserved crypt architecture (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lymphocytic_colitis_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/lymphocytic_colitis_annot.jpg",
+                "caption": "Lymphocytic colitis (high power): small round intraepithelial lymphocytes with perinuclear halos (arrows) (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lymphocytic_colitis,_annotated.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Acute infectious / self-limited colitis",
+            "points": [
+              "Active neutrophilic inflammation (cryptitis / focal crypt abscesses) with preserved straight crypt architecture",
+              "Absence of basal plasmacytosis and absence of metaplastic chronicity markers",
+              "Oedematous superficial lamina propria; early IBD can overlap, so avoid overcalling established IBD"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/infectious_colitis_deroche.jpg",
+                "caption": "Acute infectious colitis: active inflammation with preserved straight crypts reaching the muscularis mucosae and no basal plasmacytosis (H&E).",
+                "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 6B (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
+              }
+            ]
+          },
+          {
+            "heading": "Ischaemic-type injury & pseudomembranous colitis",
+            "points": [
+              "Ischaemia: withered, shrunken, atrophic crypts lined by eosinophilic epithelium within hyalinised, paucicellular lamina propria ± microthrombi",
+              "Pseudomembranous colitis: eruptive 'volcano / mushroom' fibrinopurulent exudate streaming from dilated superficial crypts (C. difficile or severe ischaemia)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/ischaemic_colitis.jpg",
+                "caption": "Ischaemic colitis: withered atrophic crypts set in hyalinised, paucicellular lamina propria with surface epithelial sloughing (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ischemic_colitis_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/pseudomembranous_colitis.jpg",
+                "caption": "Pseudomembranous colitis: classic 'volcano' fibrinopurulent pseudomembrane erupting from the superficial colonic mucosa (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pseudomembranous_Colitis_(H%26E)_(7414583144).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Diversion colitis & mucosal prolapse",
+            "points": [
+              "Diversion colitis: prominent follicular lymphoid hyperplasia with large germinal centres in a surgically defunctioned segment; mimics IBD",
+              "Mucosal prolapse / solitary rectal ulcer: fibromuscular obliteration of lamina propria with splaying smooth muscle fibres, diamond-shaped crypts and surface erosion"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/diversion_colitis.jpg",
+                "caption": "Diversion proctitis: exuberant reactive lymphoid follicles with prominent germinal centres and mild crypt distortion (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diversion_proctitis_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/mucosal_prolapse.jpg",
+                "caption": "Mucosal prolapse (rectum): fibromuscular obliteration of the lamina propria displacing crypts, with superficial erosion (H&E).",
+                "credit": "Lsobin, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Prolapsed_eroded_rectal_mucosa_CCP_5586_x.5.4.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Drug/apoptotic colopathy, melanosis & spirochaetosis",
+            "points": [
+              "Apoptotic / drug colopathy (MMF, checkpoint inhibitors, NSAIDs): prominent crypt apoptosis, dilated damaged crypts ± eosinophils, mimicking IBD or GVHD",
+              "Melanosis coli: brown lipofuscin-laden macrophages in lamina propria (incidental; anthraquinone laxatives)",
+              "Intestinal spirochaetosis: basophilic 'fuzzy' luminal brush-border fringe (typically incidental)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/drug_apoptotic_colopathy.jpg",
+                "caption": "Apoptotic colopathy pattern (classic in mycophenolate/drug injury and colonic GVHD): prominent crypt epithelial apoptotic nuclear debris with crypt injury and minimal active cryptitis (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colonic_graft-versus-host_disease_(high_magnification).jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/melanosis_coli.jpg",
+                "caption": "Melanosis coli: abundant coarse brown lipofuscin-laden macrophages in the lamina propria (HPS).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Melanosis_coli_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/intestinal_spirochaetosis.jpg",
+                "caption": "Intestinal spirochaetosis: dense basophilic fringe of filamentous organisms adherent to the luminal brush border (H&E with inset).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intestinal_spirochetosis.jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
+      }
+    },
+    {
+      "id": "collagenBand",
+      "label": "Subepithelial collagen band",
+      "group": "Special patterns & infection",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Normal (<5 microns)",
+        "Borderline (5-10 microns)",
+        "Thickened (>10 microns)"
+      ],
+      "optionLabels": {
+        "Normal (<5 microns)": "Normal (<5 µm)",
+        "Borderline (5-10 microns)": "Borderline (5–10 µm)",
+        "Thickened (>10 microns)": "Thickened (>10 µm)"
+      },
+      "default": "Not stated",
+      "showIf": {
+        "field": "specialPattern",
+        "is": [
+          "Collagenous colitis",
+          "Lymphocytic colitis",
+          "Incomplete microscopic colitis"
+        ]
+      }
+    },
+    {
+      "id": "ielCount",
+      "label": "Surface intraepithelial lymphocytes",
+      "group": "Special patterns & infection",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Normal (<10 per 100)",
+        "Borderline (10-20 per 100)",
+        "Increased (>20 per 100)"
+      ],
+      "optionLabels": {
+        "Borderline (10-20 per 100)": "Borderline (10–20 per 100)"
+      },
+      "default": "Not stated",
+      "showIf": {
+        "field": "specialPattern",
+        "is": [
+          "Collagenous colitis",
+          "Lymphocytic colitis",
+          "Incomplete microscopic colitis"
+        ]
+      }
+    },
+    {
+      "id": "cmv",
+      "label": "Cytomegalovirus (CMV)",
+      "group": "Special patterns & infection",
+      "type": "select",
+      "options": [
+        "Not seen / not performed",
+        "No viral inclusions (H&E)",
+        "CMV IHC negative",
+        "CMV positive (rare inclusions)",
+        "CMV positive (numerous inclusions)"
+      ],
+      "default": "Not seen / not performed",
+      "reference": {
+        "title": "Cytomegalovirus (CMV) superinfection in colitis",
+        "intro": "Always evaluate ulcer beds and granulation tissue carefully in severe or steroid-refractory colitis. CMV targets capillary endothelial and stromal cells (more rarely crypt epithelium); immunohistochemistry markedly increases sensitivity over H&E alone.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Viral cytopathic inclusions on H&E",
+            "points": [
+              "Markedly enlarged cytomegalic endothelial or stromal cells within inflamed lamina propria or ulcer granulation tissue",
+              "Large amphophilic to eosinophilic 'owl's-eye' intranuclear inclusion surrounded by a clear halo",
+              "Often accompanied by coarse basophilic intracytoplasmic inclusions"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_he_nephron.jpg",
+                "caption": "CMV colitis (H&E): cytomegalic endothelial cells lining a mucosal capillary with prominent eosinophilic intranuclear 'owl's-eye' inclusions.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CMV_colitis_-_high_mag_-_cropped.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_he_onisor.jpg",
+                "caption": "CMV in ulcerative colitis (H&E): enlarged endothelial cell with viral intranuclear inclusion within ulcer granulation tissue.",
+                "credit": "Onisor et al., Pathogens 2024, Fig 8",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+              }
+            ]
+          },
+          {
+            "heading": "CMV immunohistochemistry (IHC)",
+            "points": [
+              "Crisp dark-brown nuclear (± cytoplasmic) positivity in infected endothelial and stromal cells",
+              "Quantifying density (rare vs numerous / >5 per fragment) aids clinical decisions on antiviral therapy in steroid-refractory UC"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_ihc_rare.jpg",
+                "caption": "CMV IHC (rare): isolated dark-brown nuclear positive endothelial cell within inflamed lamina propria in ulcerative colitis.",
+                "credit": "Onisor et al., Pathogens 2024, Fig 9",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/cmv_ihc_numerous.jpg",
+                "caption": "CMV IHC (numerous): abundant nuclear-positive infected cells concentrated along the ulcer bed in severe ulcerative colitis.",
+                "credit": "Onisor et al., Pathogens 2024, Fig 3",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
+              }
+            ]
+          }
+        ],
+        "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
+      }
+    },
+    {
+      "id": "otherStains",
+      "label": "Other stains / ancillary tests",
+      "group": "Special patterns & infection",
+      "type": "text",
+      "default": "",
+      "placeholder": "e.g. Masson trichrome, PAS, Warthin–Starry, Congo red (optional)"
+    },
+    {
+      "id": "dysplasia",
+      "label": "Dysplasia",
+      "group": "Dysplasia & neoplasia",
+      "type": "select",
+      "options": [
+        "No dysplasia",
+        "Indefinite for dysplasia",
+        "Low grade dysplasia",
+        "High grade dysplasia",
+        "Invasive adenocarcinoma"
+      ],
+      "default": "No dysplasia",
+      "reference": {
+        "title": "IBD-associated dysplasia vs reactive atypia",
+        "intro": "Evaluate nuclear stratification, polarity, pleomorphism and especially surface maturation. Confirm all IBD dysplasia (and indefinite for dysplasia) with a second GI pathologist (ECCO / BSG), and recognise high-risk non-conventional subtypes (Choi et al., JPTM 2021).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Reactive atypia & Indefinite for dysplasia",
+            "points": [
+              "Reactive / regenerative (negative): crypt-base hyperchromasia and mitoses with progressive maturation toward the surface (smaller, paler, basally oriented nuclei and restored goblet cells)",
+              "Indefinite for dysplasia: significant cytological atypia in the presence of marked active inflammation/ulceration, or when surface epithelium is denuded/missing so maturation cannot be assessed"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/reactive_maturation_uc.jpg",
+                "caption": "Chronic quiescent/resolving ulcerative colitis (negative for dysplasia): distorted and branched crypts lined by epithelium showing intact surface maturation and preserved goblet cells (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/indefinite_dysplasia_uc.jpg",
+                "caption": "Active ulcerative colitis with reactive crypt atypia (indefinite-for-dysplasia pitfall): nuclear enlargement, hyperchromasia and mucin depletion in the setting of neutrophilic cryptitis and surface injury (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Moderate_chronic_active_ulcerative_colitis,_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Conventional low grade dysplasia (LGD)",
+            "points": [
+              "Elongated, pencillate, hyperchromatic nuclei with pseudostratification confined to the basal half of the cell",
+              "Preserved nuclear polarity and simple tubular/villous architecture; NO surface maturation (abrupt transition from adjacent mucosa)",
+              "Distinguish visible/targeted lesion vs invisible/random biopsy (SCENIC)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/uc_flat_lgd.jpg",
+                "caption": "Conventional intestinal-type low-grade dysplasia: elongated, hyperchromatic pseudostratified nuclei extending to the luminal surface without surface maturation, contrasting with adjacent benign goblet-rich crypts (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tubular_adenoma_2_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/conventional_lgd_high.jpg",
+                "caption": "Conventional intestinal-type LGD (colonic adenoma): elongated pencillate hyperchromatic nuclei extending to the surface with preserved polarity (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tubular_adenoma_-_colon,_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Conventional high grade dysplasia (HGD)",
+            "points": [
+              "Loss of nuclear polarity with full-thickness stratification reaching the luminal surface",
+              "Marked nuclear pleomorphism, rounding, vesicular/open chromatin, prominent nucleoli and atypical/apical mitoses",
+              "Architectural complexity: back-to-back crowding, cribriforming or budding glands (without stromal desmoplasia)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/uc_hgd.jpg",
+                "caption": "Conventional high-grade colonic dysplasia: rounded pleomorphic nuclei with loss of polarity, prominent nucleoli and complex cribriform/back-to-back glandular architecture (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colon_adenoma_with_high-grade_dysplasia,_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/conventional_hgd_high.jpg",
+                "caption": "Conventional colonic HGD (tubular adenoma): architectural complexity with cribriforming, full-thickness stratification and loss of polarity (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High-grade_tubular_adenoma,_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Non-conventional IBD dysplasia",
+            "points": [
+              "Hypermucinous: tall villiform/papillary fronds lined by abundant mucin-rich cells with subtle basal atypia (high KRAS / advanced neoplasia risk)",
+              "Goblet cell-deficient (GCD): complete/near-complete loss of goblet cells with deeply eosinophilic cytoplasm and hyperchromatic nuclei",
+              "Serrated (SSL-like, TSA-like or serrated NOS) & crypt cell dysplasia (basal atypia with aberrant p53)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/nonconv_hypermucinous.jpg",
+                "caption": "Hypermucinous dysplasia in IBD: villiform projections lined by tall mucin-rich columnar cells with subtle basally oriented nuclear atypia (H&E).",
+                "credit": "Almási et al., Pathol Oncol Res 2025, Fig 2A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738611/"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/nonconv_gcd.jpg",
+                "caption": "Goblet cell-deficient (GCD) dysplasia in IBD: marked loss of goblet cells with deeply eosinophilic cytoplasm and hyperchromatic crowded nuclei (H&E).",
+                "credit": "Almási et al., Pathol Oncol Res 2025, Fig 2B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738611/"
+              },
+              {
+                "src": "assets/reference/ibd_biopsy/nonconv_serrated_nos.jpg",
+                "caption": "Serrated dysplasia NOS in IBD: complex serrated glandular architecture lined by dysplastic epithelium (H&E).",
+                "credit": "Almási et al., Pathol Oncol Res 2025, Fig 2C (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738611/"
+              }
+            ]
+          }
+        ],
+        "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
+      }
+    },
+    {
+      "id": "dysplasiaContext",
+      "label": "Endoscopic lesion context (SCENIC)",
+      "group": "Dysplasia & neoplasia",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Visible / targeted lesion",
+        "Invisible / random biopsy",
+        "Surrounding flat mucosa"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "dysplasia",
+        "not": "No dysplasia"
+      }
+    },
+    {
+      "id": "dysplasiaSubtype",
+      "label": "Dysplasia subtype",
+      "group": "Dysplasia & neoplasia",
+      "type": "select",
+      "options": [
+        "Conventional (intestinal)",
+        "Hypermucinous",
+        "Goblet cell deficient",
+        "Crypt cell",
+        "Serrated (SSL-like / TSA-like / NOS)",
+        "Serrated epithelial change"
+      ],
+      "default": "Conventional (intestinal)",
+      "showIf": {
+        "field": "dysplasia",
+        "is": [
+          "Indefinite for dysplasia",
+          "Low grade dysplasia",
+          "High grade dysplasia"
+        ]
+      }
+    },
+    {
+      "id": "p53Ihc",
+      "label": "p53 IHC",
+      "group": "Dysplasia & neoplasia",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Wild-type",
+        "Overexpression (diffuse strong)",
+        "Null (complete loss)",
+        "Cytoplasmic"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "field": "dysplasia",
+        "not": "No dysplasia"
+      },
+      "reference": {
+        "title": "p53 immunohistochemistry patterns in IBD dysplasia",
+        "intro": "Aberrant (mutant-type) p53 staining supports true IBD-associated dysplasia over reactive atypia, though wild-type staining does not exclude dysplasia.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Aberrant p53 overexpression in IBD dysplasia",
+            "points": [
+              "Strong, diffuse confluent nuclear positivity involving crypt bases and extending to the surface epithelium",
+              "Frequent in colitis-associated dysplasia (including crypt cell and non-conventional subtypes)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ibd_biopsy/ibd_p53_overexpression.jpg",
+                "caption": "p53 IHC overexpression in IBD-associated serrated dysplasia: diffuse strong nuclear positivity throughout dysplastic glands.",
+                "credit": "Balajthy et al., Int J Mol Sci 2025, Fig 2B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12193410/"
+              }
+            ]
+          },
+          {
+            "heading": "Four-pattern interpretation guide",
+            "points": [
+              "Wild-type: scattered weak-to-moderate patchy nuclear staining (including reactive basal crypt staining)",
+              "Abnormal overexpression: diffuse strong nuclear staining (>80% of lesional cells)",
+              "Abnormal null: complete absence of nuclear staining in lesional epithelium with intact positive internal control",
+              "Abnormal cytoplasmic: unequivocal diffuse cytoplasmic staining"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_wildtype.jpg",
+                "caption": "p53 wild-type (normal) pattern: heterogeneous scattered weak-to-moderate nuclear staining with admixed negative cells (endometrial reference; same criteria apply in IBD).",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_endometrial_endometrioid_carcinoma_with_wild-type_pattern_of_p53_expression.png"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_overexpression.jpg",
+                "caption": "p53 abnormal — overexpression (missense mutation): uniform strong diffuse nuclear staining in >80% of lesional cells.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_null.jpg",
+                "caption": "p53 abnormal — complete absence (null mutation): 0% nuclear staining in lesional epithelium alongside intact positive internal control staining in stromal cells and lymphocytes.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_cytoplasmic.jpg",
+                "caption": "p53 abnormal — cytoplasmic pattern: unequivocal diffuse cytoplasmic staining caused by nuclear-localisation-domain TP53 mutation.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              }
+            ]
+          }
+        ],
+        "note": "Images reproduced under CC BY 4.0; click a credit to open the source article or file."
+      }
+    },
+    {
+      "id": "secondOpinion",
+      "label": "Second GI pathologist review",
+      "group": "Dysplasia & neoplasia",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Confirmed by second GI pathologist",
+        "Pending second GI pathologist review"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "dysplasia",
+        "is": [
+          "Indefinite for dysplasia",
+          "Low grade dysplasia",
+          "High grade dysplasia"
+        ]
+      }
+    },
+    {
+      "id": "additionalNotes",
+      "label": "Additional notes",
+      "group": "Additional notes",
+      "type": "textarea",
+      "default": "",
+      "placeholder": "Appended to the microscopy for this part"
+    }
+  ],
+  "snippets": [
+    {
+      "id": "ibd_dysplasia_confirm",
+      "label": "IBD dysplasia — endoscopic correlation & review",
+      "auto": {
+        "flag": "hasDysplasia",
+        "field": "dysplasia",
+        "is": [
+          "Low grade dysplasia",
+          "High grade dysplasia"
+        ]
+      },
+      "text": "Dysplasia in the setting of inflammatory bowel disease ({parts}) requires correlation with the endoscopic appearances (visible versus invisible lesion, resectability and status of surrounding flat mucosa) and multidisciplinary review for further management."
+    },
+    {
+      "id": "ibd_indefinite",
+      "label": "Indefinite for dysplasia — repeat sampling",
+      "auto": {
+        "flag": "indefiniteOnly",
+        "field": "dysplasia",
+        "is": "Indefinite for dysplasia"
+      },
+      "text": "The epithelial changes ({parts}) are indefinite for dysplasia in the setting of active inflammation / regeneration; repeat targeted sampling after optimisation of anti-inflammatory therapy is suggested."
+    },
+    {
+      "id": "ibd_cmv_positive",
+      "label": "CMV superinfection — clinical correlation",
+      "auto": {
+        "flag": "cmvPositive",
+        "field": "cmv",
+        "is": [
+          "CMV positive (rare inclusions)",
+          "CMV positive (numerous inclusions)"
+        ]
+      },
+      "text": "Cytomegalovirus inclusions / positive immunohistochemistry are identified ({parts}); prompt clinical correlation for superimposed CMV colitis is recommended."
+    },
+    {
+      "id": "ibd_necrotising_granuloma",
+      "label": "Necrotising granulomas — exclude tuberculosis",
+      "auto": {
+        "flag": "necrotisingGranuloma",
+        "field": "granulomas",
+        "is": "Necrotising / caseating"
+      },
+      "text": "Necrotising granulomatous inflammation is present ({parts}); microbiological correlation including acid-fast bacilli culture and mycobacterial PCR is recommended to exclude intestinal tuberculosis."
+    },
+    {
+      "id": "ibd_treated_distribution",
+      "label": "Treated IBD — distribution caveat",
+      "auto": {
+        "flag": "treatedDistributionCaveat"
+      },
+      "text": "Medical or topical therapy in ulcerative colitis may induce patchy histological healing or rectal sparing; correlation with the initial untreated endoscopic and histological distribution is recommended."
+    },
+    {
+      "id": "ibd_microscopic_colitis",
+      "label": "Microscopic colitis — clinical & drug correlation",
+      "auto": {
+        "flag": "microscopicColitis",
+        "field": "specialPattern",
+        "is": [
+          "Collagenous colitis",
+          "Lymphocytic colitis",
+          "Incomplete microscopic colitis"
+        ]
+      },
+      "text": "Correlation with clinical history (chronic watery diarrhoea, endoscopic appearances) and medication exposure (including NSAIDs, proton pump inhibitors, SSRIs and immune checkpoint inhibitors) is recommended."
+    }
+  ],
+  "example": {
+    "caseTitle": "",
+    "options": {
+      "includeHeader": false,
+      "summary": true,
+      "nancy": true
+    },
+    "parts": [
+      {
+        "label": "A",
+        "values": {
+          "site": "Terminal ileum",
+          "villi": "Preserved",
+          "distortion": "Absent",
+          "basalPlasma": "Absent",
+          "chronic": "Normal",
+          "activity": "Absent",
+          "granulomas": "Absent",
+          "metaplasia": "Absent",
+          "dysplasia": "No dysplasia",
+          "additionalNotes": ""
+        }
+      },
+      {
+        "label": "B",
+        "values": {
+          "site": "Caecum",
+          "villi": "Preserved",
+          "distortion": "Absent",
+          "basalPlasma": "Absent",
+          "chronic": "Normal",
+          "activity": "Absent",
+          "granulomas": "Absent",
+          "metaplasia": "Absent",
+          "dysplasia": "No dysplasia",
+          "additionalNotes": ""
+        }
+      },
+      {
+        "label": "C",
+        "values": {
+          "site": "Ascending colon",
+          "villi": "Preserved",
+          "distortion": "Absent",
+          "basalPlasma": "Absent",
+          "chronic": "Normal",
+          "activity": "Absent",
+          "granulomas": "Absent",
+          "metaplasia": "Absent",
+          "dysplasia": "No dysplasia",
+          "additionalNotes": ""
+        }
+      },
+      {
+        "label": "D",
+        "values": {
+          "site": "Transverse colon",
+          "villi": "Preserved",
+          "distortion": "Mild",
+          "basalPlasma": "Focal",
+          "chronic": "Mild",
+          "activity": "Absent",
+          "granulomas": "Absent",
+          "metaplasia": "Absent",
+          "dysplasia": "No dysplasia",
+          "additionalNotes": ""
+        }
+      },
+      {
+        "label": "E",
+        "values": {
+          "site": "Descending colon",
+          "villi": "Preserved",
+          "distortion": "Moderate",
+          "basalPlasma": "Diffuse",
+          "chronic": "Moderate",
+          "activity": "Mild",
+          "granulomas": "Absent",
+          "metaplasia": "Paneth cell metaplasia",
+          "dysplasia": "No dysplasia",
+          "additionalNotes": ""
+        }
+      },
+      {
+        "label": "F",
+        "values": {
+          "site": "Sigmoid colon",
+          "villi": "Preserved",
+          "distortion": "Marked",
+          "basalPlasma": "Diffuse",
+          "chronic": "Marked",
+          "activity": "Moderate",
+          "granulomas": "Absent",
+          "metaplasia": "Paneth cell metaplasia",
+          "dysplasia": "No dysplasia",
+          "additionalNotes": ""
+        }
+      },
+      {
+        "label": "G",
+        "values": {
+          "site": "Rectum",
+          "villi": "Preserved",
+          "distortion": "Marked",
+          "basalPlasma": "Diffuse",
+          "chronic": "Marked",
+          "activity": "Severe",
+          "granulomas": "Absent",
+          "metaplasia": "Paneth cell metaplasia",
+          "dysplasia": "No dysplasia",
+          "additionalNotes": ""
+        }
+      }
+    ]
   }
- ],
- "options": [
-  {
-   "$use": "includeHeader"
-  },
-  {
-   "id": "summary",
-   "label": "Distribution summary and IBD pattern interpretation after the diagnosis",
-   "type": "checkbox",
-   "default": true
-  },
-  {
-   "id": "nancy",
-   "label": "Nancy histological index per site",
-   "type": "checkbox",
-   "default": false
-  }
- ],
- "partDefaults": [
-  {
-   "site": "Terminal ileum"
-  },
-  {
-   "site": "Caecum"
-  },
-  {
-   "site": "Ascending colon"
-  },
-  {
-   "site": "Transverse colon"
-  },
-  {
-   "site": "Descending colon"
-  },
-  {
-   "site": "Sigmoid colon"
-  },
-  {
-   "site": "Rectum"
-  }
- ],
- "presets": [
-  {
-   "id": "ileocolonoscopy7",
-   "label": "Full ileocolonoscopy (7 sites)",
-   "help": "Terminal ileum through rectum — standard initial IBD diagnostic mapping",
-   "parts": [
-    { "values": { "site": "Terminal ileum" } },
-    { "values": { "site": "Caecum" } },
-    { "values": { "site": "Ascending colon" } },
-    { "values": { "site": "Transverse colon" } },
-    { "values": { "site": "Descending colon" } },
-    { "values": { "site": "Sigmoid colon" } },
-    { "values": { "site": "Rectum" } }
-   ]
-  },
-  {
-   "id": "colon6",
-   "label": "Colonic mapping (6 sites)",
-   "help": "Caecum to rectum without terminal ileum — UC extent or surveillance mapping",
-   "parts": [
-    { "values": { "site": "Caecum" } },
-    { "values": { "site": "Ascending colon" } },
-    { "values": { "site": "Transverse colon" } },
-    { "values": { "site": "Descending colon" } },
-    { "values": { "site": "Sigmoid colon" } },
-    { "values": { "site": "Rectum" } }
-   ]
-  },
-  {
-   "id": "left3",
-   "label": "Left-sided / flexi-sig (3 sites)",
-   "help": "Descending colon, sigmoid colon and rectum",
-   "parts": [
-    { "values": { "site": "Descending colon" } },
-    { "values": { "site": "Sigmoid colon" } },
-    { "values": { "site": "Rectum" } }
-   ]
-  },
-  {
-   "id": "microscopic2",
-   "label": "Microscopic colitis (R + L colon)",
-   "help": "Ascending colon and descending colon biopsies for chronic watery diarrhoea",
-   "parts": [
-    { "values": { "site": "Ascending colon" } },
-    { "values": { "site": "Descending colon" } }
-   ]
-  },
-  {
-   "id": "pouch3",
-   "label": "Ileal pouch series (3 sites)",
-   "help": "Pre-pouch ileum, ileal pouch and rectal cuff",
-   "parts": [
-    { "values": { "site": "Terminal ileum", "specimenDetail": "pre-pouch ileum" } },
-    { "values": { "site": "Ileal pouch" } },
-    { "values": { "site": "Rectal cuff" } }
-   ]
-  }
- ],
- "fields": [
-  {
-   "id": "site",
-   "label": "Site",
-   "group": "Specimen & architecture",
-   "type": "select",
-   "options": [
-    "Terminal ileum",
-    "Ileocaecal valve",
-    "Caecum",
-    "Ascending colon",
-    "Hepatic flexure",
-    "Transverse colon",
-    "Splenic flexure",
-    "Descending colon",
-    "Sigmoid colon",
-    "Rectosigmoid",
-    "Rectum",
-    "Random colon",
-    "Ileal pouch",
-    "Rectal cuff",
-    "Anastomosis"
-   ],
-   "default": "Rectum"
-  },
-  {
-   "id": "specimenDetail",
-   "label": "Targeted lesion / detail",
-   "group": "Specimen & architecture",
-   "type": "text",
-   "default": "",
-   "placeholder": "e.g. targeted raised lesion, ulcer edge, 25 cm (optional)"
-  },
-  {
-   "id": "pieces",
-   "label": "Pieces examined",
-   "group": "Specimen & architecture",
-   "type": "number",
-   "min": 1,
-   "step": 1,
-   "default": "",
-   "placeholder": "2"
-  },
-  {
-   "id": "villi",
-   "label": "Villous architecture",
-   "group": "Specimen & architecture",
-   "type": "select",
-   "options": [
-    "Preserved",
-    "Blunted",
-    "Markedly blunted / flat"
-   ],
-   "default": "Preserved",
-   "showIf": {
-    "field": "site",
-    "is": [
-     "Terminal ileum",
-     "Ileocaecal valve",
-     "Ileal pouch"
-    ]
-   }
-  },
-  {
-   "id": "distortion",
-   "label": "Crypt architectural distortion",
-   "group": "Specimen & architecture",
-   "type": "grade",
-   "options": [
-    "Absent",
-    "Mild",
-    "Moderate",
-    "Marked"
-   ],
-   "default": "Absent",
-   "reference": {
-    "title": "Chronicity: crypt architectural distortion",
-    "intro": "Assess well-oriented crypts away from lymphoid follicles and areas of active ulceration. Crypt branching, shortening, irregular spacing and dropout are hallmark features of chronic mucosal remodelling in IBD.",
-    "columns": 3,
-    "groups": [
-     {
-      "heading": "Absent (normal architecture)",
-      "points": [
-       "Straight, parallel, evenly spaced 'test-tube' crypts",
-       "Crypt bases sit directly on the muscularis mucosae",
-       "Flat mucosal surface with abundant goblet cells"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/normal_colon.jpg",
-        "caption": "Normal colonic mucosa: straight parallel crypts reaching the muscularis mucosae with preserved goblet cells and sparse basal lamina propria (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Mild to moderate distortion",
-      "points": [
-       "Bifurcated / branching crypts (note: occasional single branching crypts occur in normal rectum)",
-       "Variable crypt diameter, spacing and mild shortening above the muscularis mucosae",
-       "May persist in quiescent / inactive chronic colitis after goblet cell restoration"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_low.jpg",
-        "caption": "Chronic inactive ulcerative colitis (low power): crypt shortening, irregular spacing, branching and a basal lymphoid aggregate (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_low_mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_med.jpg",
-        "caption": "Chronic inactive ulcerative colitis (intermediate power): irregular bifurcating crypts with restored goblet cell mucin and no neutrophils (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_intermed._mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Marked distortion & dropout",
-      "points": [
-       "Diffuse branching, irregular shapes and marked crypt shortening / atrophy",
-       "Crypt loss / dropout with wide intercryptal spacing",
-       "Villiform or undulating surface irregularity"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/uc_chronic_active_low.jpg",
-        "caption": "Chronic active ulcerative colitis: marked crypt branching, irregular orientation, crypt shortening and dense basal inflammation (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Chronic_active_ulcerative_colitis,_low_mag.jpg"
-       }
-      ]
-     }
-    ],
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences; click a credit to open the source page."
-   }
-  },
-  {
-   "id": "basalPlasma",
-   "label": "Basal plasmacytosis",
-   "group": "Specimen & architecture",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Focal",
-    "Diffuse"
-   ],
-   "default": "Absent",
-   "reference": {
-    "title": "Basal plasmacytosis (earliest chronicity marker)",
-    "intro": "Presence of plasma cells (eccentric clock-face nuclei with perinuclear Hof) infiltrating between the base of the crypts and the muscularis mucosae. Basal plasmacytosis is the strongest early independent predictor of IBD, often preceding overt crypt distortion.",
-    "columns": 3,
-    "groups": [
-     {
-      "heading": "Absent",
-      "points": [
-       "Crypt bases rest directly on the muscularis mucosae",
-       "Physiological lamina propria plasma cells decrease from superficial to deep (top-heavy gradient)",
-       "Right colon physiologically contains more lamina propria mononuclear cells than left colon"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/normal_colon.jpg",
-        "caption": "Normal colonic mucosa: crypt bases sit flush on the muscularis mucosae without an intervening band of basal plasma cells (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Focal basal plasmacytosis",
-      "points": [
-       "Patchy collections of plasma cells beneath shortened crypt bases",
-       "Seen in early IBD, Crohn's colitis or partially healed UC",
-       "Avoid scoring plasma cells immediately adjacent to a lymphoid follicle"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_low.jpg",
-        "caption": "Focal basal lymphoplasmacytosis separating shortened crypt bases from the muscularis mucosae in chronic colitis (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_low_mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Diffuse basal plasmacytosis",
-      "points": [
-       "Continuous dense band of plasma cells separating crypt bases from the muscularis mucosae across the biopsy",
-       "Strongly associated with established IBD (particularly UC) and predicts clinical relapse when persistent in remission"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/basal_plasmacytosis_uc.jpg",
-        "caption": "Diffuse basal plasmacytosis with shortened, distorted crypts and surface ulceration in ulcerative colitis (H&E).",
-        "credit": "Onisor et al., Pathogens 2024, Fig 2",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/basal_plasmacytosis_deroche.jpg",
-        "caption": "Continuous band of basal lymphoplasmacytosis lifting shortened, irregular crypts off the muscularis mucosae in UC (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 2B (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       }
-      ]
-     }
-    ],
-    "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
-   }
-  },
-  {
-   "id": "metaplasia",
-   "label": "Metaplasia",
-   "group": "Specimen & architecture",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Paneth cell metaplasia",
-    "Pyloric gland metaplasia",
-    "Both"
-   ],
-   "default": "Absent",
-   "help": "Paneth cells distal to the hepatic/splenic flexure and pyloric glands in the ileum or colon are chronicity markers.",
-   "reference": {
-    "title": "Chronicity markers: Paneth & pyloric gland metaplasia",
-    "intro": "Metaplastic epithelial changes reflect prior chronic mucosal injury and repair. Confirm biopsy site before calling Paneth cell metaplasia.",
-    "columns": 2,
-    "groups": [
-     {
-      "heading": "Paneth cell metaplasia (distal colon)",
-      "points": [
-       "Pyramidal crypt-base cells packed with bright eosinophilic apical granules",
-       "Normal in the terminal ileum, caecum and ascending colon (and occasionally proximal transverse colon)",
-       "Abnormal (metaplastic) distal to the hepatic/splenic flexure — a reliable chronicity marker in left-sided colitis"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/paneth_metaplasia_mh.jpg",
-        "caption": "Paneth cell metaplasia in ulcerative colitis: crypt-base cells containing coarse bright red supranuclear granules (H&E).",
-        "credit": "Mikael Häggström, Wikimedia Commons",
-        "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_Paneth_cell_metaplasia.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/paneth_metaplasia_nephron.jpg",
-        "caption": "Paneth cell metaplasia in a left colon biopsy: bright eosinophilic apical granules at the crypt base (H&E).",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Paneth_cell_metaplasia_in_the_left_colon_--_high_mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Pyloric (pseudopyloric) gland metaplasia",
-      "points": [
-       "Deep lobular clusters of pale, bubbly mucin-rich glands resembling gastric antral/pyloric glands (MUC6+)",
-       "Most common in the terminal ileum in Crohn's disease (ulcer-associated cell lineage); also occurs in chronic pouchitis and chronic UC",
-       "Indicates prior chronic mucosal ulceration and repair; avoid mistaking for normal Brunner glands (duodenum only)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/pyloric_metaplasia_ileum.jpg",
-        "caption": "Pyloric gland metaplasia in terminal ileal Crohn's disease: deep clusters of pale mucinous glands above the muscularis mucosae (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Ileum_-_pyloric_gland_metaplasia,_high_mag.jpg"
-       }
-      ]
-     }
-    ],
-    "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY-SA licences."
-   }
-  },
-  {
-   "id": "mucinDepletion",
-   "label": "Goblet cell mucin depletion",
-   "group": "Specimen & architecture",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Absent",
-    "Mild",
-    "Marked"
-   ],
-   "default": "Not stated"
-  },
-  {
-   "id": "chronic",
-   "label": "Lamina propria chronic inflammation",
-   "group": "Inflammation & activity",
-   "type": "grade",
-   "options": [
-    "Normal",
-    "Mild",
-    "Moderate",
-    "Marked"
-   ],
-   "default": "Normal"
-  },
-  {
-   "id": "activity",
-   "label": "Activity (neutrophils)",
-   "group": "Inflammation & activity",
-   "type": "grade",
-   "options": [
-    "Absent",
-    "Mild",
-    "Moderate",
-    "Severe"
-   ],
-   "optionLabels": {
-    "Mild": "Mild (cryptitis)",
-    "Moderate": "Moderate (crypt abscesses)",
-    "Severe": "Severe (erosion / ulceration)"
-   },
-   "default": "Absent",
-   "reference": {
-    "title": "Activity grading & Nancy histological index (Grades 0–4)",
-    "intro": "Nancy histological index (Marchal-Bressenot et al., Gut 2017; ECCO recommended) is a stepwise worst-feature score from 0 to 4 based on ulceration, acute neutrophilic infiltrate and chronic inflammatory infiltrate.",
-    "noteTop": "Quick key: Grade 4 = frank ulceration (granulation tissue/fibrinopurulent exudate); Grade 3 = moderate–severe neutrophils / crypt abscesses; Grade 2 = mild neutrophils / focal cryptitis; Grade 1 = moderate–marked chronic infiltrate without neutrophils; Grade 0 = no/mild chronic infiltrate without neutrophils (histological remission).",
-    "columns": 2,
-    "groups": [
-     {
-      "heading": "Absent — Nancy Grade 0–1 (inactive / remission)",
-      "points": [
-       "No intraepithelial or lamina propria neutrophils",
-       "Grade 0 (remission): normal or mild chronic inflammation only",
-       "Grade 1: moderate to marked chronic inflammation (lymphocytes/plasma cells) without neutrophils"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/normal_colon.jpg",
-        "caption": "Nancy Grade 0: normal colonic mucosa with no neutrophils and normal lamina propria cellularity (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/uc_chronic_inactive_med.jpg",
-        "caption": "Nancy Grade 1 (chronic inactive colitis): architectural distortion and increased chronic inflammation without neutrophilic activity (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Chronic_inactive_ulcerative_colitis,_intermed._mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Mild — cryptitis (Nancy Grade 2)",
-      "points": [
-       "Few neutrophils infiltrating the lamina propria and/or crypt epithelium (cryptitis)",
-       "No crypt abscesses, crypt destruction or ulceration",
-       "Focal cryptitis with normal architecture raises infectious/acute self-limited colitis or Crohn's"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/cryptitis_annot.jpg",
-        "caption": "Neutrophilic cryptitis (Nancy Grade 2): intraepithelial neutrophils (arrows) infiltrating crypt epithelium without luminal abscess formation (H&E).",
-        "credit": "Mikael Häggström, Wikimedia Commons",
-        "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_neutrophilic_cryptitis_in_active_colitis,_annotated.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Moderate — crypt abscesses (Nancy Grade 3)",
-      "points": [
-       "Moderate to severe acute inflammatory infiltrate: numerous neutrophils in lamina propria and epithelium",
-       "Crypt abscesses (neutrophils within crypt lumina) without frank ulceration",
-       "Often accompanied by mucin depletion and crypt epithelial injury"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/crypt_abscess_mh.jpg",
-        "caption": "Crypt abscess (Nancy Grade 3): crypt lumen distended by neutrophils with adjacent cryptitis (H&E).",
-        "credit": "Mikael Häggström, Wikimedia Commons",
-        "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_crypt_abscess.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/uc_active_branching_abscess.jpg",
-        "caption": "Chronic active ulcerative colitis (Nancy Grade 3): branching crypt with intraluminal neutrophilic abscess, cryptitis and goblet cell mucin depletion (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Chronic_active_ulcerative_colitis,_high_mag.1.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Severe — erosion / ulceration (Nancy Grade 4)",
-      "points": [
-       "Nancy Grade 4 is defined by ulceration: loss of colonic crypts replaced by granulation tissue and/or fibrinopurulent exudate",
-       "Distinguish superficial erosion (epithelial denudation alone) from frank ulceration with granulation tissue",
-       "Always inspect ulcer bed endothelial/stromal cells for CMV inclusions"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/ulceration_granulation.jpg",
-        "caption": "Colonic ulceration (Nancy Grade 4): loss of surface epithelium with replacement by inflamed granulation tissue (H&E).",
-        "credit": "Mikael Häggström, Wikimedia Commons",
-        "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_colonic_ulceration.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/severe_uc_ulcer.jpg",
-        "caption": "Severe ulcerative colitis (Nancy Grade 4): complete crypt loss replaced by dense inflammatory infiltrate and granulation tissue down to the muscularis mucosae (H&E).",
-        "credit": "Mikael Häggström, Wikimedia Commons",
-        "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_severe_ulcerative_colitis.jpg"
-       }
-      ]
-     }
-    ],
-    "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY-SA 4.0 licences."
-   }
-  },
-  {
-   "id": "ulcerType",
-   "label": "Erosion vs frank ulceration",
-   "group": "Inflammation & activity",
-   "type": "select",
-   "options": [
-    "Not specified",
-    "Erosion only",
-    "Frank ulceration (granulation tissue)"
-   ],
-   "default": "Not specified",
-   "showIf": {
-    "field": "activity",
-    "is": "Severe"
-   }
-  },
-  {
-   "id": "distribution",
-   "label": "Within-biopsy distribution",
-   "group": "Inflammation & activity",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Diffuse (uniform)",
-    "Focal / patchy"
-   ],
-   "default": "Not stated"
-  },
-  {
-   "id": "granulomas",
-   "label": "Granulomas",
-   "group": "Inflammation & activity",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Crypt-rupture associated",
-    "Present, not crypt-associated",
-    "Necrotising / caseating"
-   ],
-   "default": "Absent",
-   "reference": {
-    "title": "Granulomas in colitis: Crohn's disease vs mimics",
-    "intro": "Only discrete, non-necrotising epithelioid granulomas independent of crypt rupture support Crohn's disease. Always examine deeper levels to exclude crypt-rupture mucin granulomas, and exclude tuberculosis whenever necrosis, confluence or submucosal clustering is seen.",
-    "columns": 3,
-    "groups": [
-     {
-      "heading": "Non-crypt-associated epithelioid (favours Crohn's)",
-      "points": [
-       "Small, discrete, loosely or tightly formed clusters of epithelioid histiocytes with eosinophilic cytoplasm ± multinucleated giant cells",
-       "Located in lamina propria, muscularis mucosae or submucosa away from damaged crypts",
-       "Typically non-necrotising, non-confluent and sparse"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/crohn_granuloma_nephron.jpg",
-        "caption": "Crohn's colitis: well-formed non-necrotising epithelioid granuloma in the colonic lamina propria independent of crypt injury (H&E).",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Crohn%27s_disease_-_colon_-_high_mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/crohn_granuloma_deroche.jpg",
-        "caption": "Crohn's disease: discrete epithelioid granuloma away from crypt epithelium (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 4A (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       }
-      ]
-     },
-     {
-      "heading": "Crypt-rupture associated (non-specific)",
-      "points": [
-       "Loose aggregate of pale, foamy macrophages ± foreign-body giant cells hugging an injured or ruptured crypt",
-       "Often contains extravasated basophilic mucin (PAS/alcian blue positive) and neutrophils",
-       "Seen in ulcerative colitis, infection and diverticular colitis — does NOT favour Crohn's disease"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/crypt_rupture_granuloma.jpg",
-        "caption": "Crypt-rupture granuloma in ulcerative colitis: pale foamy histiocytes clustered around a damaged crypt with extravasated mucin (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 3B (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       }
-      ]
-     },
-     {
-      "heading": "Necrotising / caseating (exclude tuberculosis)",
-      "points": [
-       "Large (>200–400 µm), multiple, confluent granulomas with central caseous necrosis and peripheral lymphoid cuffing",
-       "Frequently submucosal and ulcer-lined by epithelioid histiocytes",
-       "Strongly favours intestinal tuberculosis over Crohn's — perform Ziehl–Neelsen stain and correlate with AFB culture / TB PCR"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/tb_caseating_granuloma.jpg",
-        "caption": "Intestinal tuberculosis (colon): large confluent granulomas with central caseous necrosis and lymphoid cuffing beneath colonic crypts (H&E).",
-        "credit": "Lee et al., Medicine 2020, Fig 4A (cropped)",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7593056/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/tb_zn_afb.jpg",
-        "caption": "Intestinal tuberculosis (colon): Ziehl–Neelsen stain highlighting an acid-fast bacillus (arrow and inset).",
-        "credit": "Lee et al., Medicine 2020, Fig 4B (cropped)",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7593056/"
-       }
-      ]
-     }
-    ],
-    "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
-   }
-  },
-  {
-   "id": "znStain",
-   "label": "Ziehl–Neelsen (AFB) stain",
-   "group": "Inflammation & activity",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Negative",
-    "Positive (acid-fast bacilli seen)"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "field": "granulomas",
-    "is": [
-     "Present, not crypt-associated",
-     "Necrotising / caseating"
-    ]
-   }
-  },
-  {
-   "id": "eosinophils",
-   "label": "Lamina propria eosinophils",
-   "group": "Inflammation & activity",
-   "type": "select",
-   "options": [
-    "Not increased",
-    "Mildly increased",
-    "Markedly increased"
-   ],
-   "default": "Not increased"
-  },
-  {
-   "id": "specialPattern",
-   "label": "Microscopic colitis / mimic pattern",
-   "group": "Special patterns & infection",
-   "type": "select",
-   "options": [
-    "None",
-    "Collagenous colitis",
-    "Lymphocytic colitis",
-    "Incomplete microscopic colitis",
-    "Ischaemic-type injury",
-    "Pseudomembranous colitis",
-    "Diversion colitis",
-    "Mucosal prolapse / solitary rectal ulcer",
-    "Apoptotic / drug-related colopathy",
-    "Melanosis coli",
-    "Intestinal spirochaetosis"
-   ],
-   "default": "None",
-   "reference": {
-    "title": "Microscopic colitis & common colitis mimics",
-    "intro": "Biopsy mapping series submitted for chronic diarrhoea or suspected IBD frequently reveal microscopic colitis or non-IBD injury patterns. Crypt architecture is typically preserved in microscopic and acute infectious colitis.",
-    "columns": 2,
-    "groups": [
-     {
-      "heading": "Collagenous colitis",
-      "points": [
-       "Thickened irregular subepithelial collagen band >10 µm with entrapped capillaries and inflammatory cells",
-       "Surface epithelial flattening, mucin loss or focal detachment; preserved crypt architecture",
-       "Confirm collagen table thickness on Masson trichrome; 5–10 µm = incomplete collagenous colitis"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/collagenous_colitis_he.jpg",
-        "caption": "Collagenous colitis (H&E): broad pink irregular subepithelial collagen band beneath damaged surface epithelium with preserved crypts.",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Collagenous_colitis_-_high_mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/collagenous_colitis_trichrome.jpg",
-        "caption": "Collagenous colitis (Masson trichrome): thickened irregular blue subepithelial collagen table (>10 µm).",
-        "credit": "Ed Uthman, Wikimedia Commons",
-        "license": "CC BY 2.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Collagenous_Colitis,_Trichrome_Stain_(3884931660).jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Lymphocytic colitis",
-      "points": [
-       "Increased surface intraepithelial lymphocytes (>20 IELs per 100 surface enterocytes) away from lymphoid follicles",
-       "Surface epithelial injury and increased lamina propria chronic inflammation; subepithelial collagen <10 µm",
-       "10–20 IELs/100 enterocytes = incomplete lymphocytic colitis; correlate with drugs (NSAIDs, PPIs, SSRIs, checkpoint inhibitors)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/lymphocytic_colitis_nephron.jpg",
-        "caption": "Lymphocytic colitis: numerous intraepithelial lymphocytes crowding the surface epithelium with preserved crypt architecture (H&E).",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Lymphocytic_colitis_-_high_mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/lymphocytic_colitis_annot.jpg",
-        "caption": "Lymphocytic colitis (high power): small round intraepithelial lymphocytes with perinuclear halos (arrows) (H&E).",
-        "credit": "Mikael Häggström, Wikimedia Commons",
-        "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lymphocytic_colitis,_annotated.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Acute infectious / self-limited colitis",
-      "points": [
-       "Active neutrophilic inflammation (cryptitis / focal crypt abscesses) with preserved straight crypt architecture",
-       "Absence of basal plasmacytosis and absence of metaplastic chronicity markers",
-       "Oedematous superficial lamina propria; early IBD can overlap, so avoid overcalling established IBD"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/infectious_colitis_deroche.jpg",
-        "caption": "Acute infectious colitis: active inflammation with preserved straight crypts reaching the muscularis mucosae and no basal plasmacytosis (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 6B (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       }
-      ]
-     },
-     {
-      "heading": "Ischaemic-type injury & pseudomembranous colitis",
-      "points": [
-       "Ischaemia: withered, shrunken, atrophic crypts lined by eosinophilic epithelium within hyalinised, paucicellular lamina propria ± microthrombi",
-       "Pseudomembranous colitis: eruptive 'volcano / mushroom' fibrinopurulent exudate streaming from dilated superficial crypts (C. difficile or severe ischaemia)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/ischaemic_colitis.jpg",
-        "caption": "Ischaemic colitis: withered atrophic crypts set in hyalinised, paucicellular lamina propria with surface epithelial sloughing (H&E).",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Ischemic_colitis_-_intermed_mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/pseudomembranous_colitis.jpg",
-        "caption": "Pseudomembranous colitis: classic 'volcano' fibrinopurulent pseudomembrane erupting from the superficial colonic mucosa (H&E).",
-        "credit": "Ed Uthman, Wikimedia Commons",
-        "license": "CC BY 2.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Pseudomembranous_Colitis_(H%26E)_(7414583144).jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Diversion colitis & mucosal prolapse",
-      "points": [
-       "Diversion colitis: prominent follicular lymphoid hyperplasia with large germinal centres in a surgically defunctioned segment; mimics IBD",
-       "Mucosal prolapse / solitary rectal ulcer: fibromuscular obliteration of lamina propria with splaying smooth muscle fibres, diamond-shaped crypts and surface erosion"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/diversion_colitis.jpg",
-        "caption": "Diversion proctitis: exuberant reactive lymphoid follicles with prominent germinal centres and mild crypt distortion (H&E).",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Diversion_proctitis_-_intermed_mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/mucosal_prolapse.jpg",
-        "caption": "Mucosal prolapse (rectum): fibromuscular obliteration of the lamina propria displacing crypts, with superficial erosion (H&E).",
-        "credit": "Lsobin, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Prolapsed_eroded_rectal_mucosa_CCP_5586_x.5.4.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Drug/apoptotic colopathy, melanosis & spirochaetosis",
-      "points": [
-       "Apoptotic / drug colopathy (MMF, checkpoint inhibitors, NSAIDs): prominent crypt apoptosis, dilated damaged crypts ± eosinophils, mimicking IBD or GVHD",
-       "Melanosis coli: brown lipofuscin-laden macrophages in lamina propria (incidental; anthraquinone laxatives)",
-       "Intestinal spirochaetosis: basophilic 'fuzzy' luminal brush-border fringe (typically incidental)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/drug_apoptotic_colopathy.jpg",
-        "caption": "Mycophenolate-related colopathy: dilated injured crypt containing apoptotic debris with eosinophil-rich lamina propria (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 9B (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/melanosis_coli.jpg",
-        "caption": "Melanosis coli: abundant coarse brown lipofuscin-laden macrophages in the lamina propria (HPS).",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Melanosis_coli_high_mag.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/intestinal_spirochaetosis.jpg",
-        "caption": "Intestinal spirochaetosis: dense basophilic fringe of filamentous organisms adherent to the luminal brush border (H&E with inset).",
-        "credit": "Mikael Häggström, Wikimedia Commons",
-        "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intestinal_spirochetosis.jpg"
-       }
-      ]
-     }
-    ],
-    "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
-   }
-  },
-  {
-   "id": "collagenBand",
-   "label": "Subepithelial collagen band",
-   "group": "Special patterns & infection",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Normal (<5 microns)",
-    "Borderline (5-10 microns)",
-    "Thickened (>10 microns)"
-   ],
-   "optionLabels": {
-    "Normal (<5 microns)": "Normal (<5 µm)",
-    "Borderline (5-10 microns)": "Borderline (5–10 µm)",
-    "Thickened (>10 microns)": "Thickened (>10 µm)"
-   },
-   "default": "Not stated",
-   "showIf": {
-    "field": "specialPattern",
-    "is": [
-     "Collagenous colitis",
-     "Lymphocytic colitis",
-     "Incomplete microscopic colitis"
-    ]
-   }
-  },
-  {
-   "id": "ielCount",
-   "label": "Surface intraepithelial lymphocytes",
-   "group": "Special patterns & infection",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Normal (<10 per 100)",
-    "Borderline (10-20 per 100)",
-    "Increased (>20 per 100)"
-   ],
-   "optionLabels": {
-    "Borderline (10-20 per 100)": "Borderline (10–20 per 100)"
-   },
-   "default": "Not stated",
-   "showIf": {
-    "field": "specialPattern",
-    "is": [
-     "Collagenous colitis",
-     "Lymphocytic colitis",
-     "Incomplete microscopic colitis"
-    ]
-   }
-  },
-  {
-   "id": "cmv",
-   "label": "Cytomegalovirus (CMV)",
-   "group": "Special patterns & infection",
-   "type": "select",
-   "options": [
-    "Not seen / not performed",
-    "No viral inclusions (H&E)",
-    "CMV IHC negative",
-    "CMV positive (rare inclusions)",
-    "CMV positive (numerous inclusions)"
-   ],
-   "default": "Not seen / not performed",
-   "reference": {
-    "title": "Cytomegalovirus (CMV) superinfection in colitis",
-    "intro": "Always evaluate ulcer beds and granulation tissue carefully in severe or steroid-refractory colitis. CMV targets capillary endothelial and stromal cells (more rarely crypt epithelium); immunohistochemistry markedly increases sensitivity over H&E alone.",
-    "columns": 2,
-    "groups": [
-     {
-      "heading": "Viral cytopathic inclusions on H&E",
-      "points": [
-       "Markedly enlarged cytomegalic endothelial or stromal cells within inflamed lamina propria or ulcer granulation tissue",
-       "Large amphophilic to eosinophilic 'owl's-eye' intranuclear inclusion surrounded by a clear halo",
-       "Often accompanied by coarse basophilic intracytoplasmic inclusions"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/cmv_he_nephron.jpg",
-        "caption": "CMV colitis (H&E): cytomegalic endothelial cells lining a mucosal capillary with prominent eosinophilic intranuclear 'owl's-eye' inclusions.",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:CMV_colitis_-_high_mag_-_cropped.jpg"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/cmv_he_onisor.jpg",
-        "caption": "CMV in ulcerative colitis (H&E): enlarged endothelial cell with viral intranuclear inclusion within ulcer granulation tissue.",
-        "credit": "Onisor et al., Pathogens 2024, Fig 8",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
-       }
-      ]
-     },
-     {
-      "heading": "CMV immunohistochemistry (IHC)",
-      "points": [
-       "Crisp dark-brown nuclear (± cytoplasmic) positivity in infected endothelial and stromal cells",
-       "Quantifying density (rare vs numerous / >5 per fragment) aids clinical decisions on antiviral therapy in steroid-refractory UC"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/cmv_ihc_rare.jpg",
-        "caption": "CMV IHC (rare): isolated dark-brown nuclear positive endothelial cell within inflamed lamina propria in ulcerative colitis.",
-        "credit": "Onisor et al., Pathogens 2024, Fig 9",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/cmv_ihc_numerous.jpg",
-        "caption": "CMV IHC (numerous): abundant nuclear-positive infected cells concentrated along the ulcer bed in severe ulcerative colitis.",
-        "credit": "Onisor et al., Pathogens 2024, Fig 3",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356953/"
-       }
-      ]
-     }
-    ],
-    "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
-   }
-  },
-  {
-   "id": "otherStains",
-   "label": "Other stains / ancillary tests",
-   "group": "Special patterns & infection",
-   "type": "text",
-   "default": "",
-   "placeholder": "e.g. Masson trichrome, PAS, Warthin–Starry, Congo red (optional)"
-  },
-  {
-   "id": "dysplasia",
-   "label": "Dysplasia",
-   "group": "Dysplasia & neoplasia",
-   "type": "select",
-   "options": [
-    "No dysplasia",
-    "Indefinite for dysplasia",
-    "Low grade dysplasia",
-    "High grade dysplasia",
-    "Invasive adenocarcinoma"
-   ],
-   "default": "No dysplasia",
-   "reference": {
-    "title": "IBD-associated dysplasia vs reactive atypia",
-    "intro": "Evaluate nuclear stratification, polarity, pleomorphism and especially surface maturation. Confirm all IBD dysplasia (and indefinite for dysplasia) with a second GI pathologist (ECCO / BSG), and recognise high-risk non-conventional subtypes (Choi et al., JPTM 2021).",
-    "columns": 2,
-    "groups": [
-     {
-      "heading": "Reactive atypia & Indefinite for dysplasia",
-      "points": [
-       "Reactive / regenerative (negative): crypt-base hyperchromasia and mitoses with progressive maturation toward the surface (smaller, paler, basally oriented nuclei and restored goblet cells)",
-       "Indefinite for dysplasia: significant cytological atypia in the presence of marked active inflammation/ulceration, or when surface epithelium is denuded/missing so maturation cannot be assessed"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/reactive_maturation_uc.jpg",
-        "caption": "Resolving UC (negative for dysplasia): basophilic regenerative crypt bases maturing smoothly to goblet-rich surface epithelium (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 11F (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/indefinite_dysplasia_uc.jpg",
-        "caption": "Indefinite for dysplasia in active UC: nuclear enlargement and hyperchromasia in the setting of intense active inflammation and surface injury (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 12B (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       }
-      ]
-     },
-     {
-      "heading": "Conventional low grade dysplasia (LGD)",
-      "points": [
-       "Elongated, pencillate, hyperchromatic nuclei with pseudostratification confined to the basal half of the cell",
-       "Preserved nuclear polarity and simple tubular/villous architecture; NO surface maturation (abrupt transition from adjacent mucosa)",
-       "Distinguish visible/targeted lesion vs invisible/random biopsy (SCENIC)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/uc_flat_lgd.jpg",
-        "caption": "Flat low grade dysplasia in ulcerative colitis: hyperchromatic stratified nuclei extending to the surface without surface maturation (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 13A (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/conventional_lgd_high.jpg",
-        "caption": "Conventional intestinal-type LGD (colonic adenoma): elongated pencillate hyperchromatic nuclei extending to the surface with preserved polarity (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Tubular_adenoma_-_colon,_high_mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Conventional high grade dysplasia (HGD)",
-      "points": [
-       "Loss of nuclear polarity with full-thickness stratification reaching the luminal surface",
-       "Marked nuclear pleomorphism, rounding, vesicular/open chromatin, prominent nucleoli and atypical/apical mitoses",
-       "Architectural complexity: back-to-back crowding, cribriforming or budding glands (without stromal desmoplasia)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/uc_hgd.jpg",
-        "caption": "High grade dysplasia in ulcerative colitis: rounded pleomorphic nuclei with loss of polarity and prominent nucleoli (H&E).",
-        "credit": "DeRoche et al., Gastroenterol Rep 2014, Fig 14B (cropped)",
-        "license": "CC BY 3.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124271/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/conventional_hgd_high.jpg",
-        "caption": "Conventional colonic HGD (tubular adenoma): architectural complexity with cribriforming, full-thickness stratification and loss of polarity (H&E).",
-        "credit": "CoRus13, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:High-grade_tubular_adenoma,_high_mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Non-conventional IBD dysplasia",
-      "points": [
-       "Hypermucinous: tall villiform/papillary fronds lined by abundant mucin-rich cells with subtle basal atypia (high KRAS / advanced neoplasia risk)",
-       "Goblet cell-deficient (GCD): complete/near-complete loss of goblet cells with deeply eosinophilic cytoplasm and hyperchromatic nuclei",
-       "Serrated (SSL-like, TSA-like or serrated NOS) & crypt cell dysplasia (basal atypia with aberrant p53)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/nonconv_hypermucinous.jpg",
-        "caption": "Hypermucinous dysplasia in IBD: villiform projections lined by tall mucin-rich columnar cells with subtle basally oriented nuclear atypia (H&E).",
-        "credit": "Almási et al., Pathol Oncol Res 2025, Fig 2A (cropped)",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738611/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/nonconv_gcd.jpg",
-        "caption": "Goblet cell-deficient (GCD) dysplasia in IBD: marked loss of goblet cells with deeply eosinophilic cytoplasm and hyperchromatic crowded nuclei (H&E).",
-        "credit": "Almási et al., Pathol Oncol Res 2025, Fig 2B (cropped)",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738611/"
-       },
-       {
-        "src": "assets/reference/ibd_biopsy/nonconv_serrated_nos.jpg",
-        "caption": "Serrated dysplasia NOS in IBD: complex serrated glandular architecture lined by dysplastic epithelium (H&E).",
-        "credit": "Almási et al., Pathol Oncol Res 2025, Fig 2C (cropped)",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11738611/"
-       }
-      ]
-     }
-    ],
-    "note": "Images reproduced under open Creative Commons licences; click a credit to open the source article or file."
-   }
-  },
-  {
-   "id": "dysplasiaContext",
-   "label": "Endoscopic lesion context (SCENIC)",
-   "group": "Dysplasia & neoplasia",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Visible / targeted lesion",
-    "Invisible / random biopsy",
-    "Surrounding flat mucosa"
-   ],
-   "default": "Not stated",
-   "showIf": {
-    "field": "dysplasia",
-    "not": "No dysplasia"
-   }
-  },
-  {
-   "id": "dysplasiaSubtype",
-   "label": "Dysplasia subtype",
-   "group": "Dysplasia & neoplasia",
-   "type": "select",
-   "options": [
-    "Conventional (intestinal)",
-    "Hypermucinous",
-    "Goblet cell deficient",
-    "Crypt cell",
-    "Serrated (SSL-like / TSA-like / NOS)",
-    "Serrated epithelial change"
-   ],
-   "default": "Conventional (intestinal)",
-   "showIf": {
-    "field": "dysplasia",
-    "is": [
-     "Indefinite for dysplasia",
-     "Low grade dysplasia",
-     "High grade dysplasia"
-    ]
-   }
-  },
-  {
-   "id": "p53Ihc",
-   "label": "p53 IHC",
-   "group": "Dysplasia & neoplasia",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Wild-type",
-    "Overexpression (diffuse strong)",
-    "Null (complete loss)",
-    "Cytoplasmic"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "field": "dysplasia",
-    "not": "No dysplasia"
-   },
-   "reference": {
-    "title": "p53 immunohistochemistry patterns in IBD dysplasia",
-    "intro": "Aberrant (mutant-type) p53 staining supports true IBD-associated dysplasia over reactive atypia, though wild-type staining does not exclude dysplasia.",
-    "columns": 2,
-    "groups": [
-     {
-      "heading": "Aberrant p53 overexpression in IBD dysplasia",
-      "points": [
-       "Strong, diffuse confluent nuclear positivity involving crypt bases and extending to the surface epithelium",
-       "Frequent in colitis-associated dysplasia (including crypt cell and non-conventional subtypes)"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/ibd_biopsy/ibd_p53_overexpression.jpg",
-        "caption": "p53 IHC overexpression in IBD-associated serrated dysplasia: diffuse strong nuclear positivity throughout dysplastic glands.",
-        "credit": "Balajthy et al., Int J Mol Sci 2025, Fig 2B (cropped)",
-        "license": "CC BY 4.0",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12193410/"
-       }
-      ]
-     },
-     {
-      "heading": "Four-pattern interpretation guide",
-      "points": [
-       "Wild-type: scattered weak-to-moderate patchy nuclear staining (including reactive basal crypt staining)",
-       "Abnormal overexpression: diffuse strong nuclear staining (>80% of lesional cells)",
-       "Abnormal null: complete absence of nuclear staining in lesional epithelium with intact positive internal control",
-       "Abnormal cytoplasmic: unequivocal diffuse cytoplasmic staining"
-      ],
-      "images": [
-       {
-        "src": "assets/reference/gyn_biomarkers/p53_patterns.jpg",
-        "caption": "Four-pattern p53 IHC reference (endometrial carcinoma): (A) wild-type heterogeneous, (B) diffuse overexpression, (C) null with intact internal control, (D) cytoplasmic.",
-        "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG",
-        "license": "CC BY 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
-       }
-      ]
-     }
-    ],
-    "note": "Images reproduced under CC BY 4.0; click a credit to open the source article or file."
-   }
-  },
-  {
-   "id": "secondOpinion",
-   "label": "Second GI pathologist review",
-   "group": "Dysplasia & neoplasia",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Confirmed by second GI pathologist",
-    "Pending second GI pathologist review"
-   ],
-   "default": "Not stated",
-   "showIf": {
-    "field": "dysplasia",
-    "is": [
-     "Indefinite for dysplasia",
-     "Low grade dysplasia",
-     "High grade dysplasia"
-    ]
-   }
-  },
-  {
-   "id": "additionalNotes",
-   "label": "Additional notes",
-   "group": "Additional notes",
-   "type": "textarea",
-   "default": "",
-   "placeholder": "Appended to the microscopy for this part"
-  }
- ],
- "snippets": [
-  {
-   "id": "ibd_dysplasia_confirm",
-   "label": "IBD dysplasia — endoscopic correlation & review",
-   "auto": {
-    "flag": "hasDysplasia",
-    "field": "dysplasia",
-    "is": [
-     "Low grade dysplasia",
-     "High grade dysplasia"
-    ]
-   },
-   "text": "Dysplasia in the setting of inflammatory bowel disease ({parts}) requires correlation with the endoscopic appearances (visible versus invisible lesion, resectability and status of surrounding flat mucosa) and multidisciplinary review for further management."
-  },
-  {
-   "id": "ibd_indefinite",
-   "label": "Indefinite for dysplasia — repeat sampling",
-   "auto": {
-    "flag": "indefiniteOnly",
-    "field": "dysplasia",
-    "is": "Indefinite for dysplasia"
-   },
-   "text": "The epithelial changes ({parts}) are indefinite for dysplasia in the setting of active inflammation / regeneration; repeat targeted sampling after optimisation of anti-inflammatory therapy is suggested."
-  },
-  {
-   "id": "ibd_cmv_positive",
-   "label": "CMV superinfection — clinical correlation",
-   "auto": {
-    "flag": "cmvPositive",
-    "field": "cmv",
-    "is": [
-     "CMV positive (rare inclusions)",
-     "CMV positive (numerous inclusions)"
-    ]
-   },
-   "text": "Cytomegalovirus inclusions / positive immunohistochemistry are identified ({parts}); prompt clinical correlation for superimposed CMV colitis is recommended."
-  },
-  {
-   "id": "ibd_necrotising_granuloma",
-   "label": "Necrotising granulomas — exclude tuberculosis",
-   "auto": {
-    "flag": "necrotisingGranuloma",
-    "field": "granulomas",
-    "is": "Necrotising / caseating"
-   },
-   "text": "Necrotising granulomatous inflammation is present ({parts}); microbiological correlation including acid-fast bacilli culture and mycobacterial PCR is recommended to exclude intestinal tuberculosis."
-  },
-  {
-   "id": "ibd_treated_distribution",
-   "label": "Treated IBD — distribution caveat",
-   "auto": {
-    "flag": "treatedDistributionCaveat"
-   },
-   "text": "Medical or topical therapy in ulcerative colitis may induce patchy histological healing or rectal sparing; correlation with the initial untreated endoscopic and histological distribution is recommended."
-  },
-  {
-   "id": "ibd_microscopic_colitis",
-   "label": "Microscopic colitis — clinical & drug correlation",
-   "auto": {
-    "flag": "microscopicColitis",
-    "field": "specialPattern",
-    "is": [
-     "Collagenous colitis",
-     "Lymphocytic colitis",
-     "Incomplete microscopic colitis"
-    ]
-   },
-   "text": "Correlation with clinical history (chronic watery diarrhoea, endoscopic appearances) and medication exposure (including NSAIDs, proton pump inhibitors, SSRIs and immune checkpoint inhibitors) is recommended."
-  }
- ],
- "example": {
-  "caseTitle": "",
-  "options": {
-   "includeHeader": false,
-   "summary": true,
-   "nancy": true
-  },
-  "parts": [
-   {
-    "label": "A",
-    "values": {
-     "site": "Terminal ileum",
-     "villi": "Preserved",
-     "distortion": "Absent",
-     "basalPlasma": "Absent",
-     "chronic": "Normal",
-     "activity": "Absent",
-     "granulomas": "Absent",
-     "metaplasia": "Absent",
-     "dysplasia": "No dysplasia",
-     "additionalNotes": ""
-    }
-   },
-   {
-    "label": "B",
-    "values": {
-     "site": "Caecum",
-     "villi": "Preserved",
-     "distortion": "Absent",
-     "basalPlasma": "Absent",
-     "chronic": "Normal",
-     "activity": "Absent",
-     "granulomas": "Absent",
-     "metaplasia": "Absent",
-     "dysplasia": "No dysplasia",
-     "additionalNotes": ""
-    }
-   },
-   {
-    "label": "C",
-    "values": {
-     "site": "Ascending colon",
-     "villi": "Preserved",
-     "distortion": "Absent",
-     "basalPlasma": "Absent",
-     "chronic": "Normal",
-     "activity": "Absent",
-     "granulomas": "Absent",
-     "metaplasia": "Absent",
-     "dysplasia": "No dysplasia",
-     "additionalNotes": ""
-    }
-   },
-   {
-    "label": "D",
-    "values": {
-     "site": "Transverse colon",
-     "villi": "Preserved",
-     "distortion": "Mild",
-     "basalPlasma": "Focal",
-     "chronic": "Mild",
-     "activity": "Absent",
-     "granulomas": "Absent",
-     "metaplasia": "Absent",
-     "dysplasia": "No dysplasia",
-     "additionalNotes": ""
-    }
-   },
-   {
-    "label": "E",
-    "values": {
-     "site": "Descending colon",
-     "villi": "Preserved",
-     "distortion": "Moderate",
-     "basalPlasma": "Diffuse",
-     "chronic": "Moderate",
-     "activity": "Mild",
-     "granulomas": "Absent",
-     "metaplasia": "Paneth cell metaplasia",
-     "dysplasia": "No dysplasia",
-     "additionalNotes": ""
-    }
-   },
-   {
-    "label": "F",
-    "values": {
-     "site": "Sigmoid colon",
-     "villi": "Preserved",
-     "distortion": "Marked",
-     "basalPlasma": "Diffuse",
-     "chronic": "Marked",
-     "activity": "Moderate",
-     "granulomas": "Absent",
-     "metaplasia": "Paneth cell metaplasia",
-     "dysplasia": "No dysplasia",
-     "additionalNotes": ""
-    }
-   },
-   {
-    "label": "G",
-    "values": {
-     "site": "Rectum",
-     "villi": "Preserved",
-     "distortion": "Marked",
-     "basalPlasma": "Diffuse",
-     "chronic": "Marked",
-     "activity": "Severe",
-     "granulomas": "Absent",
-     "metaplasia": "Paneth cell metaplasia",
-     "dysplasia": "No dysplasia",
-     "additionalNotes": ""
-    }
-   }
-  ]
- }
 }

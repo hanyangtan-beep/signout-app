@@ -256,14 +256,13 @@
    "reference": {
     "title": "WHO 5th testicular tumours & AJCC 8th pT1a/pT1b staging",
     "intro": "WHO 5th separates germ cell tumours into GCNIS-derived vs non-GCNIS-derived, replaces PNET with embryonic-type neuroectodermal tumour (ENET), defines somatic-type malignancy using a >= 5 mm pure nodule threshold, and replaces 'carcinoid' with prepubertal-type testicular NET.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Key staging & immunohistochemistry landmarks",
+      "heading": "GCNIS & seminoma (including syncytiotrophoblastic giant cells)",
       "points": [
-       "Pure seminoma confined to testis without LVI: < 30 mm = pT1a; >= 30 mm = pT1b (note: non-seminomas do not split pT1a/b).",
-       "Hilar soft tissue invasion, epididymal invasion, visceral tunica vaginalis perforation, or LVI = pT2; direct spermatic cord soft tissue invasion = pT3 (LVI alone in cord is pT2, not pT3); scrotum = pT4.",
-       "IHC panel: Seminoma (OCT3/4+, SALL4+, CD117+, D2-40+, CD30-); Embryonal (OCT3/4+, SALL4+, CD30+, AE1/AE3+); Yolk sac (SALL4+, glypican-3+, AFP+, OCT3/4-); Choriocarcinoma (beta-hCG+, GATA3+, SALL4 variable)."
+       "Pure seminoma confined to testis without LVI: < 30 mm = pT1a; >= 30 mm = pT1b (non-seminomas do not split pT1a/b); OCT3/4+, SALL4+, CD117+, D2-40+, CD30-.",
+       "Syncytiotrophoblastic giant cells occur in ~10–20% of pure seminomas (mild serum beta-hCG elevation) and do NOT make the tumour a choriocarcinoma."
       ],
       "links": [
        {
@@ -273,12 +272,41 @@
       ],
       "images": [
        {
+        "src": "assets/reference/testis_tumour/testis_gcnis.jpg",
+        "caption": "Germ cell neoplasia in situ (GCNIS): basally aligned large atypical clear germ cells within seminiferous tubules (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File%3AIntratubular_germ_cell_neoplasia_-_high_mag.jpg"
+       },
+       {
         "src": "assets/reference/testis_tumour/testis_seminoma.jpg",
         "caption": "Testicular seminoma: sheets of uniform clear polygonal cells with squared-off nuclei, prominent nucleoli and lymphocytic fibrous septa (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3ASeminoma_high_mag.jpg"
        },
+       {
+        "src": "assets/reference/testis_tumour/testis_sem_syncytio.jpg",
+        "caption": "Seminoma with syncytiotrophoblastic giant cells: classic clear-cell seminoma containing scattered large multinucleated beta-hCG-positive syncytiotrophoblastic cells (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Seminoma_with_syncytiotrophoblasts_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Embryonal carcinoma & yolk sac tumour (postpubertal-type)",
+      "points": [
+       "Embryonal carcinoma: solid, glandular or papillary sheets of pleomorphic primitive cells with overlapping vesicular nuclei, macronucleoli and brisk mitoses (OCT3/4+, SALL4+, CD30+, AE1/AE3+).",
+       "Yolk sac tumour (postpubertal-type): reticular/microcystic, Schiller-Duval, glandular or solid patterns with hyaline globules (SALL4+, glypican-3+, AFP+, OCT3/4-)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Testicular Germ Cell Tumors",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
        {
         "src": "assets/reference/testis_tumour/testis_embryonal.jpg",
         "caption": "Embryonal carcinoma: pleomorphic primitive epithelial cells with overlapping vesicular nuclei, macronucleoli and brisk mitoses (H&E).",
@@ -292,13 +320,56 @@
         "credit": "Nephron",
         "license": "CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AYolk_sac_tumour_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Choriocarcinoma, teratoma & staging landmarks",
+      "points": [
+       "Choriocarcinoma requires intimate admixture of cytotrophoblast/intermediate trophoblast and multinucleated syncytiotrophoblast with extensive haemorrhage and necrosis (beta-hCG+, GATA3+).",
+       "Hilar soft tissue invasion, epididymal invasion, visceral tunica vaginalis perforation, or LVI = pT2; direct spermatic cord soft tissue invasion = pT3 (LVI alone in cord is pT2, not pT3); scrotum = pT4."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Testicular Germ Cell Tumors",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/testis_tumour/testis_choriocarcinoma.jpg",
+        "caption": "Choriocarcinoma (high magnification): biphasic malignant mononuclear cytotrophoblast and multinucleated syncytiotrophoblast amidst extensive haemorrhage (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Choriocarcinoma_-_high_mag.jpg"
        },
        {
-        "src": "assets/reference/testis_tumour/testis_gcnis.jpg",
-        "caption": "Germ cell neoplasia in situ (GCNIS): basally aligned large atypical clear germ cells within seminiferous tubules (H&E).",
-        "credit": "Nephron",
+        "src": "assets/reference/testis_tumour/testis_teratoma.jpg",
+        "caption": "Teratoma (low magnification): postpubertal-type teratomatous cartilage, glandular cysts and keratinising squamous epithelium (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
         "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File%3AIntratubular_germ_cell_neoplasia_-_high_mag.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Teratoma_2_low_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Non-GCNIS-derived germ cell tumours (spermatocytic tumour)",
+      "points": [
+       "Spermatocytic tumour arises in older men, lacks GCNIS and lymphocytic infiltrates, displays a classic tripartite population (small lymphocyte-like, intermediate spireme-chromatin, and giant cells), and is OCT3/4-negative / SALL4+ / DMRT1+."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Testicular Germ Cell Tumors",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/testis_tumour/testis_spermatocytic.jpg",
+        "caption": "Spermatocytic tumour (high magnification): characteristic tripartite population of small dark, intermediate and giant cells lacking fibrous septa or lymphoid infiltrates (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Spermatocytic_seminoma_high_mag.jpg"
        }
       ]
      }

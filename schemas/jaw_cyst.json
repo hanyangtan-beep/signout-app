@@ -241,7 +241,92 @@
         "Periapical granuloma (no lining)",
         "Odontogenic tumour – see comment"
       ],
-      "default": "Radicular (periapical) cyst"
+      "default": "Radicular (periapical) cyst",
+      "reference": {
+        "title": "Odontogenic cysts of the jaw",
+        "intro": "Histological distinction of radicular, dentigerous, odontogenic keratocyst and calcifying odontogenic cyst linings (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Radicular (periapical) cyst",
+            "points": [
+              "Inflammatory cyst at the apex of a non-vital tooth lined by variably thick, arcading non-keratinising stratified squamous epithelium with exocytosis and dense lymphoplasmacytic wall inflammation",
+              "Frequent cholesterol clefts with foreign-body giant cells, foamy macrophages, haemosiderin and linear/curved hyaline Rushton bodies within the epithelium"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/jaw_cyst/radicular_cyst_lining.jpg",
+                "caption": "Radicular (periapical) cyst wall: non-keratinising stratified squamous epithelial lining with focal mucous/ciliated metaplasia over an inflamed fibrous wall (H&E).",
+                "credit": "Tsesis et al., Wikimedia Commons",
+                "license": "CC BY 2.5",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_periapical_cyst,_with_metaplastic_changes_of_mucous_secreting_cells,_and_ciliated_cells.jpg"
+              },
+              {
+                "src": "assets/reference/jaw_cyst/radicular_cyst_cholesterol.jpg",
+                "caption": "Cholesterol clefts in a radicular cyst: numerous needle-shaped clefts surrounded by foreign-body multinucleated giant cells and chronic inflammation (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_cholesterol_clefts_of_a_periapical_cyst_of_the_jaw.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Dentigerous cyst",
+            "points": [
+              "Developmental cyst enclosing the crown of an unerupted tooth, lined by a thin (2–4 cell layers), flat, non-keratinised stratified squamous or cuboidal epithelium over a loose fibrous wall without rete pegs",
+              "When secondarily inflamed, the lining becomes hyperplastic and indistinguishable histologically from a radicular cyst — correlate with radiology/tooth attachment"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/jaw_cyst/dentigerous_cyst.jpg",
+                "caption": "Dentigerous cyst: fibrous connective tissue wall lined by thin, flat non-keratinising stratified squamous epithelium lacking rete ridges or parakeratosis (H&E).",
+                "credit": "Hayatimotlagh et al., Radiology Case Reports 2026 (PMC12767806), Fig 4 (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12767806/"
+              }
+            ]
+          },
+          {
+            "heading": "Odontogenic keratocyst (OKC)",
+            "points": [
+              "Uniform thin (6–8 cell layers) parakeratinised stratified squamous epithelium with a corrugated (wavy) luminal surface, flat epithelial–connective tissue interface without rete ridges, and a crisp hyperchromatic palisaded basal cell layer",
+              "Note any daughter/satellite cysts or basal budding (higher recurrence and Gorlin syndrome association); heavy inflammation can mask diagnostic OKC features focally"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/jaw_cyst/okc_low.jpg",
+                "caption": "Odontogenic keratocyst (intermediate power): ribbon-like uniform stratified squamous lining showing corrugated surface parakeratin and clean detachment artefact from the thin fibrous wall (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Keratocystic_odontogenic_tumour_-_2_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/jaw_cyst/okc_high.jpg",
+                "caption": "Odontogenic keratocyst (high power): corrugated luminal parakeratin layer and sharply palisaded, hyperchromatic cuboidal-to-columnar basal cell layer with a flat basement membrane (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Keratocystic_odontogenic_tumour_-_2_-_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Calcifying odontogenic cyst (Gorlin cyst)",
+            "points": [
+              "Ameloblastoma-like epithelial lining featuring a palisaded columnar basal layer, loosely arranged stellate reticulum-like suprabasal cells and prominent clusters of pale eosinophilic anucleate ghost cells",
+              "Ghost cells frequently undergo dystrophic calcification and may induce adjacent dentinoid deposition in the fibrous cyst wall"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/jaw_cyst/calcifying_odontogenic_cyst.jpg",
+                "caption": "Calcifying odontogenic cyst: odontogenic epithelial lining containing prominent masses of pale eosinophilic anucleate ghost cells with dystrophic calcification and dentinoid (H&E).",
+                "credit": "Baldanders, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Calcifying_cystic_odontogenic_tumour.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tumourSubtype",
@@ -257,6 +342,36 @@
       "showIf": {
         "field": "cystType",
         "is": "Odontogenic tumour – see comment"
+      },
+      "reference": {
+        "title": "Odontogenic tumours — ameloblastoma",
+        "intro": "Diagnostic Vickers-Gorlin criteria for conventional and unicystic ameloblastoma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Ameloblastoma (conventional & unicystic)",
+            "points": [
+              "Islands (follicular) or anastomosing cords (plexiform) of odontogenic epithelium showing peripheral tall columnar ameloblast-like cells with nuclear palisading, reverse nuclear polarity (nuclei displaced away from basement membrane) and subnuclear vacuolation",
+              "Central loosely textured stellate reticulum-like zones with microcystic degeneration; assess unicystic specimens for luminal, intraluminal or mural invasion"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/jaw_cyst/ameloblastoma_low.jpg",
+                "caption": "Follicular ameloblastoma (intermediate power): anastomosing odontogenic epithelial islands in fibrous stroma with central stellate reticulum and microcyst formation (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ameloblastoma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/jaw_cyst/ameloblastoma_high.jpg",
+                "caption": "Ameloblastoma (high power): classic Vickers-Gorlin features — tall peripheral columnar cells exhibiting crisp nuclear palisading and reverse polarity away from the basement membrane, enclosing loose stellate reticulum (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ameloblastoma_-_high_mag.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {

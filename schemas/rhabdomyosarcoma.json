@@ -204,14 +204,13 @@
    "reference": {
     "title": "WHO 5th rhabdomyosarcoma, FOXO1 fusion & COG/IRS staging",
     "intro": "Molecular FOXO1 fusion status (PAX3::FOXO1 or PAX7::FOXO1) is essential for risk stratification: FOXO1-negative alveolar RMS behaves clinically like embryonal RMS, whereas MYOD1 L122R-mutant spindle cell/sclerosing RMS carries high risk.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "IHC, fusion status & COG/IRS risk rules",
+      "heading": "Alveolar rhabdomyosarcoma (FOXO1-rearranged prototype)",
       "points": [
-       "Skeletal muscle confirmation: desmin, nuclear myogenin (diffuse strong in alveolar RMS; patchy/heterogeneous in embryonal RMS), and MYOD1 (strong diffuse in spindle cell/sclerosing RMS).",
-       "COG pretreatment TNM: Favourable site without M1 = Stage 1; Unfavourable site <= 5 cm & N0 = Stage 2; Unfavourable site > 5 cm or N1 = Stage 3; M1 = Stage 4.",
-       "IRS Clinical Group: I = localised completely excised; II = microscopic residual or regional nodes completely excised; III = gross residual or biopsy only; IV = distant metastasis."
+       "Fibrovascular septa outline alveolar spaces lined by a 'picket-fence' rim of primitive small round blue rhabdomyoblasts with central discohesion and scattered multinucleated wreath-like giant cells.",
+       "Solid-variant alveolar RMS lacks prominent septa — always verify FOXO1 rearrangement by FISH or RNA sequencing."
       ],
       "links": [
        {
@@ -226,6 +225,71 @@
         "credit": "Humpath",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AAlveolar_rhabdomyosarcoma_4.jpg"
+       },
+       {
+        "src": "assets/reference/rhabdomyosarcoma/rms_alveolar_high.jpg",
+        "caption": "Alveolar rhabdomyosarcoma (high magnification): fibrous septa lined by hyperchromatic primitive rhabdomyoblasts with central dyscohesive alveolar spaces (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Alveolar_rhabdomyosarcoma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/rhabdomyosarcoma/rms_alveolar_vhigh.jpg",
+        "caption": "Alveolar rhabdomyosarcoma (very high magnification): primitive round-to-oval rhabdomyoblasts with coarse chromatin, scant eosinophilic cytoplasm and frequent mitotic figures (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Alveolar_rhabdomyosarcoma_-_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Spindle cell / sclerosing, embryonal & pleomorphic subtypes",
+      "points": [
+       "Spindle cell / sclerosing RMS shows fascicles of atypical spindle cells or cords/microalveoli of round cells embedded in abundant hyalinised collagenous stroma (test MYOD1 L122R in older children/adults; VGLL2/NCOA2 in infants).",
+       "Embryonal RMS exhibits alternating hypocellular myxoid and hypercellular zones with cambium layer in botryoid lesions and differentiating strap/tadpole rhabdomyoblasts; pleomorphic RMS occurs in adults with bizarre anaplastic rhabdomyoblasts."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Rhabdomyosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/rhabdomyosarcoma/rms_sclerosing.jpg",
+        "caption": "Sclerosing rhabdomyosarcoma: primitive round and spindled rhabdomyoblasts arranged in cords and microalveolar nests embedded within dense hyalinised eosinophilic matrix (H&E).",
+        "credit": "Jerad M Gardner, MD, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sclerosing_rhabdomyosarcoma.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Skeletal muscle IHC (desmin, myogenin, MYOD1) & COG/IRS staging",
+      "points": [
+       "Skeletal muscle confirmation: cytoplasmic desmin plus nuclear myogenin (diffuse strong in FOXO1-positive alveolar RMS; patchy/heterogeneous in embryonal RMS) and MYOD1 (diffuse strong in MYOD1-mutant spindle cell/sclerosing RMS).",
+       "COG pretreatment TNM: Favourable site without M1 = Stage 1; Unfavourable site <= 5 cm & N0 = Stage 2; Unfavourable site > 5 cm or N1 = Stage 3; M1 = Stage 4. IRS Clinical Group: I = completely excised; II = microscopic residual/excised nodes; III = gross residual; IV = distant metastasis."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Rhabdomyosarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/rhabdomyosarcoma/rms_desmin.jpg",
+        "caption": "Desmin immunohistochemistry in small round cell sarcoma: strong cytoplasmic positivity confirming myogenic differentiation (pair with nuclear myogenin and MYOD1).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Desmin_(%2B)_(2163477293).jpg"
+       },
+       {
+        "src": "assets/reference/rhabdomyosarcoma/rms_desmin_muscle.jpg",
+        "caption": "Desmin immunohistochemistry (skeletal muscle differentiation reference): intense diffuse cytoplasmic staining highlighting rhabdomyoblastic cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Rhabdomyoma_-_desmin_--_high_mag.jpg"
        }
       ]
      }

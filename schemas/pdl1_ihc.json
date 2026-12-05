@@ -110,15 +110,16 @@
    ],
    "reference": {
     "title": "PD-L1 IHC scoring algorithms (TPS, CPS & IC)",
-    "intro": "Require at least 100 viable invasive tumour cells for adequacy. Score partial or complete linear membranous staining on tumour cells (exclude cytoplasmic-only staining and necrosis).",
+    "intro": "Require at least 100 viable invasive tumour cells for adequacy. Score partial or complete linear membranous staining on tumour cells (exclude cytoplasmic-only staining, necrosis, and non-neoplastic alveolar macrophages).",
     "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Algorithm definitions & membranous expression spectrum",
+      "heading": "Tumour Proportion Score (TPS — NSCLC: < 1%, 1–49%, >= 50%)",
       "points": [
-       "TPS (NSCLC): % of viable tumour cells showing partial or complete membrane staining (< 1%, 1–49%, >= 50%).",
-       "CPS (HNSCC, gastric, oesophageal, cervical, TNBC, urothelial): ([PD-L1+ tumour cells + mononuclear immune cells] / total viable tumour cells) x 100, capped at 100.",
-       "IC (SP142): % of tumour area occupied by PD-L1+ tumour-infiltrating immune cells."
+       "TPS = (% of viable invasive tumour cells showing partial or complete linear membrane staining at any intensity).",
+       "Exclude tumour-associated immune cells, alveolar macrophages, necrotic debris, and purely cytoplasmic staining from the TPS numerator.",
+       "In lymph node metastases, carefully separate membranous tumour staining from background lymphoid cells."
       ],
       "links": [
        {
@@ -128,11 +129,69 @@
       ],
       "images": [
        {
-        "src": "assets/reference/pdl1_ihc/pdl1_levels.jpg",
-        "caption": "Representative PD-L1 immunohistochemistry demonstrating negative (A), low (B), and high (C) membranous staining.",
-        "credit": "Müller T, Braun M, Dietrich D, Aktekin S, Höft S, Kristiansen G",
-        "license": "CC BY 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Negative,_low_and_high_PD-L1_expression_by_immunohistochemistry.png"
+        "src": "assets/reference/gastric/pdl1_negative.jpg",
+        "caption": "PD-L1 IHC negative tumour cells (TPS < 1%) with focal brown staining limited to stromal immune cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PD-L1_negative_lung_adenocarcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/pdl1_ihc/pdl1_nsclc_tc.jpg",
+        "caption": "NSCLC PD-L1 (SP142) tumour-cell membranous staining showing patchy-to-confluent positive tumour nests (low/moderate to high TPS).",
+        "credit": "Ventana Medical Systems Inc., Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Figure_4b_PD-L1_staining_in_NSCLC.tif"
+       },
+       {
+        "src": "assets/reference/gastric/pdl1_positive.jpg",
+        "caption": "High PD-L1 expression (TPS >= 50%): strong, complete linear membranous staining across confluent tumour nests.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/pdl1_positive_ln.jpg",
+        "caption": "PD-L1 membranous staining in metastatic adenocarcinoma within a lymph node; exclude benign lymphoid background when scoring TPS.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_in_lymph_node_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Combined Positive Score (CPS) & Immune Cell (IC) staining",
+      "points": [
+       "CPS (HNSCC, gastric/GEJ, oesophageal, cervical, TNBC, urothelial) = ([PD-L1+ tumour cells + mononuclear immune cells (lymphocytes and macrophages)] / total viable tumour cells) x 100, capped at 100.",
+       "Include membrane-stained tumour cells and membrane or cytoplasmic staining in mononuclear immune cells directly associated with tumour nests/stroma; exclude neutrophils, eosinophils, plasma cells, and distant benign lymphoid aggregates.",
+       "IC score (Ventana SP142): percentage of tumour area occupied by PD-L1+ tumour-infiltrating immune cells."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: PD-L1 Combined Positive Score (CPS)",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pdl1_ihc/pdl1_uc_tc_ic.jpg",
+        "caption": "Strong tumour-cell and peritumoural immune-cell PD-L1 staining (high CPS) in urothelial carcinoma (SP142).",
+        "credit": "Ventana Medical Systems Inc., Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Figure_1b_PD-L1_staining_in_UC.tif"
+       },
+       {
+        "src": "assets/reference/pdl1_ihc/pdl1_nsclc_ic.jpg",
+        "caption": "NSCLC PD-L1 (SP142) tumour-infiltrating immune-cell (IC) staining with unstained tumour nests (TPS 0%, IC positive; contributes to CPS).",
+        "credit": "Ventana Medical Systems Inc., Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Figure_3b_PD-L1_staining_in_NSCLC.tif"
+       },
+       {
+        "src": "assets/reference/pdl1_ihc/pdl1_uc_ic.jpg",
+        "caption": "Stromal and intraepithelial immune-cell PD-L1 staining (lymphocytes and macrophages) without tumour-cell membrane positivity; scored in CPS and IC algorithms.",
+        "credit": "Ventana Medical Systems Inc., Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Figure_2b_PD-L1_staining_in_UC.tif"
        }
       ]
      }

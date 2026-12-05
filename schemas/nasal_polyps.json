@@ -205,7 +205,106 @@
         "Granulomatous inflammation",
         "Malignant - see comment (QMH head and neck template)"
       ],
-      "default": "Inflammatory polyp, oedematous"
+      "default": "Inflammatory polyp, oedematous",
+      "reference": {
+        "title": "Sinonasal polyps & Schneiderian papillomas",
+        "intro": "Histological distinction between inflammatory sinonasal polyps and inverted, oncocytic and exophytic sinonasal papillomas (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Inflammatory sinonasal polyp",
+            "points": [
+              "Polypoid mucosa lined by ciliated pseudostratified respiratory epithelium (with variable squamous metaplasia) over a thickened hyalinised basement membrane",
+              "Markedly oedematous, loose myxoid stroma containing a mixed inflammatory infiltrate rich in eosinophils, plasma cells and lymphocytes, with reduced seromucinous glands"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/nasal_polyps/inflammatory_polyp_low.jpg",
+                "caption": "Inflammatory sinonasal polyp: ciliated respiratory epithelium overlying a thickened eosinophilic basement membrane and oedematous inflamed stroma (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_sinonasal_inflammatory_polyp.jpg"
+              },
+              {
+                "src": "assets/reference/nasal_polyps/inflammatory_polyp_eosinophils.jpg",
+                "caption": "Inflammatory sinonasal polyp (high power): loose oedematous lamina propria infiltrated by eosinophils, plasma cells and lymphocytes (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_sinonasal_inflammatory_polyp_with_mixed_inflammation.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Inverted sinonasal papilloma",
+            "points": [
+              "Endophytic (downward-invaginating) ribbons and lobules of thickened non-keratinising squamous/transitional epithelium pushing smoothly into stroma with an intact basement membrane",
+              "Classic intraepithelial neutrophilic microabscesses and scattered mucocytes; examine all tissue carefully to exclude dysplasia or synchronous squamous cell carcinoma"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/nasal_polyps/inverted_papilloma_low.jpg",
+                "caption": "Inverted sinonasal papilloma (low power): broad downward-invaginating lobules of thickened transitional/squamous epithelium with smooth pushing borders into oedematous stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Sinonasal_papilloma_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/nasal_polyps/inverted_papilloma_microabscess.jpg",
+                "caption": "Inverted sinonasal papilloma (high power): thickened non-keratinising epithelium riddled with characteristic intraepithelial neutrophilic microabscesses (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Inverted_Schneiderian_Papilloma_of_the_Nasal_Cavity_(8116184172).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Oncocytic sinonasal papilloma",
+            "points": [
+              "Exophytic and endophytic architecture lined by multilayered tall columnar oncocytic cells with abundant bright eosinophilic granular cytoplasm and uniform dark nuclei",
+              "Contains numerous characteristic intraepithelial mucin-filled microcysts with neutrophils; least common sinonasal papilloma but carries malignancy risk similar to inverted papilloma"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/nasal_polyps/oncocytic_papilloma_low.jpg",
+                "caption": "Oncocytic (cylindrical cell) sinonasal papilloma (low power): endophytic and papillary ribbons of stratified eosinophilic oncocytic epithelium (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Oncocytic_(Cylindrical_Cell)_Schneiderian_Nasal_Papilloma_(5467971509).jpg"
+              },
+              {
+                "src": "assets/reference/nasal_polyps/oncocytic_papilloma_high.jpg",
+                "caption": "Oncocytic sinonasal papilloma (high power): multilayered tall columnar granular eosinophilic cells containing multiple small mucin- and neutrophil-filled intraepithelial microcysts (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Oncocytic_(Cylindrical_Cell)_Schneiderian_Nasal_Papilloma_(5467971543).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Exophytic (fungiform) sinonasal papilloma",
+            "points": [
+              "Predominantly arising from the anterior nasal septum; branching exophytic fibrovascular cores covered by thickened non-keratinising squamous, transitional or respiratory epithelium with scattered goblet cells",
+              "Lacks significant endophytic inversion; associated with low-risk HPV (6/11) and rarely undergoes malignant transformation"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/nasal_polyps/exophytic_papilloma_low.jpg",
+                "caption": "Exophytic (fungiform) sinonasal papilloma (low power): outward-projecting branching papillae with delicate fibrovascular cores covered by stratified squamous/transitional epithelium (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Exophytic_(Fungiform)_Papilloma_of_the_Nasal_Septum_(8613998440).jpg"
+              },
+              {
+                "src": "assets/reference/nasal_polyps/exophytic_papilloma_high.jpg",
+                "caption": "Exophytic sinonasal papilloma (intermediate power): arborising fibrovascular stalks lined by thickened bland non-keratinising epithelium with surface mucocytes (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Exophytic_Papilloma_of_Nasal_Septum_(5203932855).jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "infiltrate",
@@ -235,7 +334,60 @@
         "Fungal ball",
         "Invasive, angioinvasion"
       ],
-      "default": "None"
+      "default": "None",
+      "reference": {
+        "title": "Allergic fungal rhinosinusitis & fungal ball (mycetoma)",
+        "intro": "Histological recognition of allergic mucin, Charcot-Leyden crystals and non-invasive Aspergillus hyphae (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Allergic mucin & Charcot-Leyden crystals",
+            "points": [
+              "Inspissated 'tide-mark' laminated basophilic-eosinophilic mucin packed with degenerating eosinophils, eosinophil debris and bipyramidal eosinophilic Charcot-Leyden crystals",
+              "Perform GMS to detect sparse non-invasive fungal hyphae embedded within the mucin; confirm absence of mucosal or vascular tissue invasion"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/nasal_polyps/allergic_mucin_charcot_leyden.jpg",
+                "caption": "Allergic mucin in allergic fungal rhinosinusitis: pale mucin lake packed with degenerating eosinophils and elongated bipyramidal eosinophilic Charcot-Leyden crystals (H&E).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Charcot-Leyden_crystals,_HE_1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Fungal ball / mycetoma (Aspergillus)",
+            "points": [
+              "Dense tangled mat of uniform, narrow (3–6 µm), septate hyphae branching at acute (45°) angles, sometimes with conidial fruiting heads in aerated sinus cavities",
+              "Must examine accompanying sinonasal mucosa carefully to exclude invasive fungal rhinosinusitis (tissue necrosis and angioinvasion)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/nasal_polyps/aspergillus_fungal_ball.jpg",
+                "caption": "Sinonasal fungal ball (mycetoma, intermediate power): dense concentrically layered mass of intertwined Aspergillus hyphae without tissue invasion (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Aspergillus_micrograph_intermediary_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/nasal_polyps/aspergillus_hyphae_high.jpg",
+                "caption": "Aspergillus hyphae with fruiting bodies (high power): uniform septate hyphae and conidiophore fruiting heads along the aerated surface of a fungal ball (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Aspergillus_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/nasal_polyps/aspergillus_gms.jpg",
+                "caption": "Aspergillus on Grocott methenamine silver (GMS): crisp black-stained uniform septate hyphae showing classic acute-angle (45°) dichotomous branching.",
+                "credit": "CDC / Dr. Lucille Georg, Wikimedia Commons",
+                "license": "Public domain",
+                "url": "https://commons.wikimedia.org/wiki/File:10523_Aspergillus_fumigatus.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "epithelium",

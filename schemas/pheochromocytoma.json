@@ -243,13 +243,12 @@
    "reference": {
     "title": "WHO 5th phaeochromocytoma / paraganglioma & SDHB screening",
     "intro": "All phaeochromocytomas and paragangliomas are regarded as having metastatic potential (the terms 'benign' and 'malignant' are no longer used). SDHB immunohistochemistry is strongly recommended on all PPGLs to screen for hereditary SDHx mutations.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Diagnostic phenotype, SDHB & risk scores",
+      "heading": "Phaeochromocytoma (Zellballen architecture & chief cell cytomorphology)",
       "points": [
-       "Classic Zellballen (nested) architecture of polygonal basophilic/amphophilic chief cells surrounded by S100/SOX10-positive sustentacular cells; positive for chromogranin A, synaptophysin, INSM1, GATA3 and tyrosine hydroxylase; negative for keratins.",
-       "Loss of granular cytoplasmic SDHB staining indicates an underlying SDHx (SDHA/B/C/D) mutation and high metastatic risk — recommend clinical genetics referral.",
+       "Classic Zellballen (nested) architecture of polygonal basophilic-to-amphophilic chief cells with granular cytoplasm and delicate capillary-rich fibrovascular septa.",
        "PASS (>= 4) and GAPP (0–2 well, 3–6 moderately, 7–10 poorly differentiated) may be recorded as ancillary risk tools alongside Ki-67 % and mitotic count per 2 mm2."
       ],
       "links": [
@@ -267,11 +266,69 @@
         "url": "https://commons.wikimedia.org/wiki/File%3APheochromocytoma_high_mag.jpg"
        },
        {
+        "src": "assets/reference/pheochromocytoma/phaeo_orig.jpg",
+        "caption": "Phaeochromocytoma (high magnification): Zellballen nests of chief cells with fine granular amphophilic cytoplasm, round vesicular nuclei, occasional vacuoles and delicate peripheral sustentacular cells (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pheochromocytoma_(original).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Extra-adrenal sympathetic & parasympathetic paraganglioma",
+      "points": [
+       "AJCC 8th Ch. 77: intra-adrenal phaeochromocytoma < 50 mm confined to adrenal = pT1; >= 50 mm or ANY extra-adrenal sympathetic paraganglioma without invasion = pT2; invasion into surrounding tissues = pT3 (note: parasympathetic head/neck PGLs are not TNM-staged).",
+       "Extra-adrenal sympathetic paragangliomas carry a higher association with SDHB mutations and metastatic spread."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Pheochromocytoma and Paraganglioma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
         "src": "assets/reference/pheochromocytoma/pgl_carotid.jpg",
         "caption": "Paraganglioma (high magnification): classic Zellballen nests separated by fibrovascular septa and sustentacular cells (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AParaganglioma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/pheochromocytoma/phaeo_retroperitoneal.jpg",
+        "caption": "Retroperitoneal sympathetic paraganglioma (high magnification): organoid nests of polygonal chief cells traversed by delicate thin-walled sinusoidal capillaries (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Retroperitoneum_Paraganglioma_HP_CTR.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Diagnostic IHC (S100 sustentacular network, chromogranin A & SDHB)",
+      "points": [
+       "Chief cells are positive for chromogranin A, synaptophysin, INSM1, GATA3 and tyrosine hydroxylase, and negative for cytokeratins; S100 and SOX10 highlight the rim of elongated sustentacular cells surrounding Zellballen nests.",
+       "Loss of granular cytoplasmic SDHB staining indicates an underlying SDHx (SDHA/B/C/D) mutation and high metastatic risk — recommend clinical genetics referral."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Pheochromocytoma and Paraganglioma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pheochromocytoma/phaeo_s100.jpg",
+        "caption": "S100 immunohistochemistry in paraganglioma: crisp brown staining highlighting the delicate network of elongated sustentacular cells enveloping Zellballen chief cell nests.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Paraganglioma_S100.jpg"
+       },
+       {
+        "src": "assets/reference/pheochromocytoma/phaeo_chromogranin.jpg",
+        "caption": "Chromogranin A immunohistochemistry in paraganglioma: strong diffuse granular cytoplasmic positivity confirming neuroendocrine chief cell lineage.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Paraganglioma_-_chromo_-_high_mag.jpg"
        }
       ]
      }

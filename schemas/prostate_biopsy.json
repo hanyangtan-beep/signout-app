@@ -112,18 +112,90 @@
       "label": "12-core systematic",
       "help": "12 systematic sextant + lateral sites (1 core per pot)",
       "parts": [
-        { "values": { "specimenName": "Right base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Right mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Right apex", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Left base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Left mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Left apex", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Right lateral base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Right lateral mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Right lateral apex", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Left lateral base", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Left lateral mid", "samplingType": "Systematic / sector", "coresTotal": "1" } },
-        { "values": { "specimenName": "Left lateral apex", "samplingType": "Systematic / sector", "coresTotal": "1" } }
+        {
+          "values": {
+            "specimenName": "Right base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right lateral base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right lateral mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right lateral apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left lateral base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left lateral mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left lateral apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "1"
+          }
+        }
       ]
     },
     {
@@ -131,16 +203,76 @@
       "label": "Ginsburg 10-sector (TP)",
       "help": "10 transperineal sectors (2 cores per pot)",
       "parts": [
-        { "values": { "specimenName": "Right anterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right mid sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right posterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right basal sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right apical sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left anterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left mid sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left posterior sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left basal sector", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left apical sector", "samplingType": "Systematic / sector", "coresTotal": "2" } }
+        {
+          "values": {
+            "specimenName": "Right anterior sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right mid sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right posterior sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right basal sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right apical sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left anterior sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left mid sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left posterior sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left basal sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left apical sector",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        }
       ]
     },
     {
@@ -148,20 +280,106 @@
       "label": "12-sector TP + 2 MRI targets",
       "help": "12 systematic transperineal sectors (2 cores each) plus 2 MRI-targeted lesions (3 cores each)",
       "parts": [
-        { "values": { "specimenName": "Right anterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right anterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right anterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right posterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right posterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Right posterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left anterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left anterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left anterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left posterior apex", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left posterior mid", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Left posterior base", "samplingType": "Systematic / sector", "coresTotal": "2" } },
-        { "values": { "specimenName": "Target 1", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } },
-        { "values": { "specimenName": "Target 2", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } }
+        {
+          "values": {
+            "specimenName": "Right anterior apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right anterior mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right anterior base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right posterior apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right posterior mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Right posterior base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left anterior apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left anterior mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left anterior base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left posterior apex",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left posterior mid",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Left posterior base",
+            "samplingType": "Systematic / sector",
+            "coresTotal": "2"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Target 1",
+            "samplingType": "MRI-targeted",
+            "pirads": "PI-RADS 4",
+            "coresTotal": "3"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Target 2",
+            "samplingType": "MRI-targeted",
+            "pirads": "PI-RADS 4",
+            "coresTotal": "3"
+          }
+        }
       ]
     },
     {
@@ -169,8 +387,22 @@
       "label": "MRI-targeted (2 targets)",
       "help": "2 MRI-targeted ROI containers (3 cores each)",
       "parts": [
-        { "values": { "specimenName": "Target 1", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } },
-        { "values": { "specimenName": "Target 2", "samplingType": "MRI-targeted", "pirads": "PI-RADS 4", "coresTotal": "3" } }
+        {
+          "values": {
+            "specimenName": "Target 1",
+            "samplingType": "MRI-targeted",
+            "pirads": "PI-RADS 4",
+            "coresTotal": "3"
+          }
+        },
+        {
+          "values": {
+            "specimenName": "Target 2",
+            "samplingType": "MRI-targeted",
+            "pirads": "PI-RADS 4",
+            "coresTotal": "3"
+          }
+        }
       ]
     }
   ],
@@ -1291,10 +1523,10 @@
             "images": [
               {
                 "src": "assets/reference/prostate/crib_large_complex.jpg",
-                "caption": "Large, complex cribriform structure invading periprostatic adipose tissue (x100)",
-                "credit": "Destouni et al., Cancers 2022, Fig 4b (cropped)",
+                "caption": "Large, complex invasive cribriform prostate adenocarcinoma (Gleason pattern 4): expansive confluent cribriform tumour mass with irregular contours and punched-out lumina (H&E).",
+                "credit": "Hollemans et al., Wikimedia Commons",
                 "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers14133041"
+                "url": "https://commons.wikimedia.org/wiki/File:Invasive_cribriform_prostate_carcinoma.jpg"
               },
               {
                 "src": "assets/reference/prostate/crib_small_focus.jpg",
@@ -1475,17 +1707,17 @@
               },
               {
                 "src": "assets/reference/prostate/idcp_vs_inv_merging.jpg",
-                "caption": "Invasive cribriform carcinoma: the cribriform structure merges with clearly invasive carcinoma (x100)",
-                "credit": "Destouni et al., Cancers 2022, Fig 4a (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers14133041"
+                "caption": "Intraductal carcinoma of the prostate (IDC-P) juxtaposed with invasive adenocarcinoma: dense cribriform lumen-spanning tumour within an expanded native duct adjacent to invasive acini (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Intraductal_carcinoma_of_prostate_-_2_--_high_mag.jpg"
               },
               {
                 "src": "assets/reference/prostate/idcp_vs_inv_34be12.jpg",
-                "caption": "Absent 34betaE12 staining confirms the invasive nature of these cribriform structures (x100)",
-                "credit": "Destouni et al., Cancers 2022, Fig 4c (cropped)",
+                "caption": "Basal cell immunohistochemistry (p63): complete absence of basal staining confirms invasive prostate adenocarcinoma (left), contrasting with retained continuous brown basal nuclei in benign glands (upper right).",
+                "credit": "GenomeMe Lab Inc., Wikimedia Commons",
                 "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers14133041"
+                "url": "https://commons.wikimedia.org/wiki/File:P63_staining_on_prostate_cancer_tissue_using_antibody_clone_IHC063.jpg"
               },
               {
                 "src": "assets/reference/prostate/idcp_patchy_basal_he.jpg",
@@ -1521,31 +1753,31 @@
             "images": [
               {
                 "src": "assets/reference/prostate/idcp_vs_pin_florid.jpg",
-                "caption": "Three tangentially sectioned acini of florid HGPIN: dense and complex enough to raise an atypical intraductal proliferation (40x)",
-                "credit": "Smith & Wobker, Cancers 2024, Fig 3A (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers16061097"
+                "caption": "High-grade prostatic intraepithelial neoplasia (HGPIN): tufted and micropapillary epithelial proliferation with enlarged nucleolated nuclei confined within an intact duct without dense cribriform bridging (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High-grade_prostatic_intraepithelial_neoplasia_intermed_mag.jpg"
               },
               {
                 "src": "assets/reference/prostate/idcp_vs_pin_p63.jpg",
-                "caption": "p63/HMWCK (brown) with AMACR (red) confirms the intraductal nature of the same three acini (40x)",
-                "credit": "Smith & Wobker, Cancers 2024, Fig 3B (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers16061097"
+                "caption": "PIN-4 triple stain (HMWCK/p63 brown basal cells with AMACR red luminal cytoplasm): demonstrates retained basal cells around a native gland (left) versus basal-absent AMACR-positive invasive adenocarcinoma (right).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:PIN-4_staining_of_benign_prostate_gland_and_adenocarcinoma.jpg"
               },
               {
                 "src": "assets/reference/prostate/idcp_vs_pin_pten.jpg",
-                "caption": "Retained PTEN favours florid HGPIN over an atypical intraductal proliferation (40x)",
-                "credit": "Smith & Wobker, Cancers 2024, Fig 3C (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers16061097"
+                "caption": "High-grade PIN (high power): preserved peripheral basal layer and non-bridging tufted atypia (PTEN is typically retained in HGPIN when immunohistochemistry is used to resolve equivocal foci; H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High-grade_prostatic_intraepithelial_neoplasia_high_mag.jpg"
               },
               {
                 "src": "assets/reference/prostate/idcp_vs_pin_pten_loss.jpg",
-                "caption": "A dense lumen-spanning focus with PTEN loss, benign ducts retaining expression (200x)",
-                "credit": "Smith & Wobker, Cancers 2024, Fig 3D (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers16061097"
+                "caption": "Intraductal carcinoma of the prostate (IDC-P, high power): dense cribriform lumen-spanning proliferation with marked nuclear atypia within a native duct (PTEN loss strongly supports IDC-P over HGPIN when performed; H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Intraductal_carcinoma_of_prostate_--_high_mag.jpg"
               },
               {
                 "src": "assets/reference/prostate/idcp_vs_bch.jpg",
@@ -1717,10 +1949,10 @@
               },
               {
                 "src": "assets/reference/prostate/crib_large_complex.jpg",
-                "caption": "Large cribriform adenocarcinoma directly invading periprostatic adipose tissue (x100)",
-                "credit": "Destouni et al., Cancers 2022, Fig 4b (cropped)",
+                "caption": "Large complex invasive cribriform prostate adenocarcinoma (Gleason pattern 4): expansive tumour mass with irregular invasive contours; assess for direct tumour-adipocyte contact or perineural spread in extraprostatic fat when scoring EPE (H&E).",
+                "credit": "Hollemans et al., Wikimedia Commons",
                 "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3390/cancers14133041"
+                "url": "https://commons.wikimedia.org/wiki/File:Invasive_cribriform_prostate_carcinoma.jpg"
               }
             ],
             "links": [

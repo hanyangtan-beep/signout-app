@@ -113,16 +113,17 @@
    ],
    "reference": {
     "title": "AMP / ASCO / CAP somatic NGS variant tiers & sequencing QC",
-    "intro": "Classify somatic alterations into AMP/ASCO/CAP Tiers I–IV based on clinical actionability, and verify minimum tumour cellularity (>= 20% for CNV/TMB), read depth (>= 500x for somatic hotspots), and RNA fusion QC.",
+    "intro": "Classify somatic alterations into AMP/ASCO/CAP Tiers I–IV based on clinical actionability, and verify minimum tumour cellularity (>= 20% for CNV/TMB), read depth (>= 500x for somatic hotspots), base quality (Q >= 30), and RNA fusion QC.",
     "note": "Reference figures are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "AMP/ASCO/CAP Tiers & sequencing workflow",
+      "heading": "AMP/ASCO/CAP Tiers, read depth & copy-number QC",
       "points": [
        "Tier I (Strong clinical significance): FDA/guideline-approved therapy, diagnostic or prognostic marker in this tumour type (e.g. EGFR exon 19 del in NSCLC).",
        "Tier II (Potential clinical significance): approved therapy in another tumour type, investigational clinical-trial target, or emerging biomarker.",
        "Tier III (Uncertain clinical significance — VUS): insufficient evidence; do not use for clinical decision-making. Tier IV (Benign / likely benign): generally not reported.",
-       "Verify variant allele frequency (VAF) against estimated tumour cellularity; VAF near 50% or 100% in cancer-predisposition genes (BRCA1/2, MLH1, MSH2, TP53) warrants germline confirmation."
+       "Inspect exon-level coverage depth (especially GC-rich exons such as TERT promoter and exon 1 hotspots) and confirm >= 20% tumour purity before calling copy-number alterations."
       ],
       "links": [
        {
@@ -132,18 +133,47 @@
       ],
       "images": [
        {
-        "src": "assets/reference/ngs_tests/sbs_sequencing.jpg",
-        "caption": "Sequencing-by-synthesis principle: fluorescently labelled reversible-terminator nucleotides are incorporated cyclically to generate base calls.",
-        "credit": "DMLapato",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Sequence_By_Synthesis.png"
+        "src": "assets/reference/ngs_tests/ngs_coverage_depth.jpg",
+        "caption": "Sequencing read-depth coverage profile illustrating uniform high flanking coverage alongside local coverage dropout across a GC-rich first exon — always inspect target exon depth before calling wild-type.",
+        "credit": "Ross et al., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Coverage_graph.jpg"
        },
        {
-        "src": "assets/reference/ngs_tests/ngs_workflow.jpg",
-        "caption": "Hybridisation-capture and short-read NGS library preparation and alignment workflow schematic.",
-        "credit": "Nkrobin",
+        "src": "assets/reference/ngs_tests/ngs_cnv_profile.jpg",
+        "caption": "Read-depth copy-number alteration (CNV) calling: focal read-depth spike denotes gene amplification/copy-number gain whereas a depth gap indicates deletion (requires >= 20% tumour cellularity).",
+        "credit": "Junhaoubc, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Copy_number_alteration_modified_ESP.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Base-call quality (Phred Q score), VAF & sequencing hardware",
+      "points": [
+       "Verify variant allele frequency (VAF) against estimated tumour cellularity; VAF near 50% or 100% in cancer-predisposition genes (BRCA1/2, MLH1, MSH2, TP53) warrants germline confirmation.",
+       "Review Phred quality scores (Q20 = 99% accuracy, Q30 = 99.9%) and strand balance to filter FFPE cytosine-deamination (C>T / G>A) artefacts at low VAF (< 5%)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Somatic Variant Interpretation & QC",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ngs_tests/ngs_phred_trace.jpg",
+        "caption": "Base-call quality scoring (Phred Q score): Q >= 20 (>= 99% base-call accuracy) and Q >= 30 (>= 99.9%) distinguish reliable variant calls from low-quality or ambiguous ('N') positions.",
+        "credit": "Ewing B & Green P / NHGRI, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Phred_Figure_1.jpg"
+       },
+       {
+        "src": "assets/reference/ngs_tests/ngs_flowcell_nextseq.jpg",
+        "caption": "Illumina NextSeq multi-lane sequencing flow cell used in clinical targeted DNA/RNA somatic oncology panels.",
+        "credit": "Cirosantilli2, Wikimedia Commons",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:RAGE-Seq_Workflow.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Illumina_NextSeq_flow_cell.jpg"
        }
       ]
      }

@@ -1,495 +1,749 @@
 {
- "id": "adnexa_benign",
- "version": "2026.10",
- "name": "Fallopian tube and ovary (benign)",
- "shortName": "Tube and ovary · salpingo-oophorectomy",
- "label": "Tube and ovary",
- "organ": "FALLOPIAN TUBE AND OVARY",
- "system": "Gynae",
- "kind": "benign resection",
- "rank": 29,
- "aliases": [
-  "salpingo-oophorectomy",
-  "RRSO",
-  "risk-reducing",
-  "SEE-FIM",
-  "p53 signature",
-  "STIL",
-  "STIC",
-  "Walthard"
- ],
- "match": {
-  "site": [
-   "fallopian tube and ovary",
-   "ovary and fallopian tube",
-   "tube and ovary",
-   "ovary and tube",
-   "fallopian tubes and ovaries",
-   "ovaries and fallopian tubes",
-   "tubes and ovaries",
-   "ovaries and tubes",
-   "salpingo-oophorectomy",
-   "salpingo-oophorectomies",
-   "adnexa",
-   "adnexae",
-   "bso",
-   "rrso",
-   "rrbso",
-   "ovary & tube",
-   "ovary + tube",
-   "tube & ovary",
-   "tube + ovary",
-   "ovaries & tubes",
-   "ovaries + tubes",
-   "tubes & ovaries",
-   "tubes + ovaries"
-  ],
-  "procedure": [
-   "salpingo-oophorectomy",
-   "oophorectomy"
-  ],
-  "clinical": [
-   "risk-reducing",
-   "risk reducing",
-   "prophylactic",
-   "BRCA",
-   "BRCA1",
-   "BRCA2",
-   "Lynch"
-  ],
-  "exclude": [
-   "uterus",
-   "uterine",
-   "hysterectomy",
-   "cervix",
-   "tah",
-   "tlh",
-   "lavh",
-   "tahbso",
-   "tlhbso",
-   "myomectomy",
-   "endometrium",
-   "endometrial",
-   "cyst",
-   "cysts",
-   "cystic",
-   "cystectomy",
-   "mass",
-   "masses",
-   "tumour",
-   "tumor",
-   "carcinoma",
-   "cancer",
-   "malignancy",
-   "malignant",
-   "borderline",
-   "metastasis",
-   "metastatic",
-   "ectopic",
-   "pregnancy",
-   "gestation",
-   "frozen",
-   "fs",
-   "torsion",
-   "torted",
-   "abscess",
-   "endometrioma",
-   "dermoid",
-   "teratoma",
-   "cystadenoma",
-   "fibroma",
-   "omentum",
-   "peritoneum",
-   "peritoneal"
-  ],
-  "gate": "^(?:(?=[\\s\\S]*(?:risk[- ]?reduc|prophyl|brca|lynch|\\brr(?:b)?so\\b))|(?![\\s\\S]*(?:carcinoma|cancer|malignan|borderline|metasta|sarcoma|lymphoma|tumou?r|\\bmass|neoplas|\\bcyst)))",
-  "bias": 2,
-  "fill": [
-   {
-    "field": "side",
-    "from": "map",
-    "map": [
-     [
-      "\\bbilat|\\bboth\\b|\\bbso\\b|rrbso|(?:tubes|ovaries) and (?:fallopian )?(?:tubes|ovaries)|salpingo-oophorectomies|\\b(?:left|lt)\\b[\\s\\S]*\\b(?:right|rt)\\b|\\b(?:right|rt)\\b[\\s\\S]*\\b(?:left|lt)\\b",
-      "Bilateral"
-     ],
-     [
-      "\\b(?:left|lt)\\b",
-      "Left"
-     ],
-     [
-      "\\b(?:right|rt)\\b",
-      "Right"
-     ],
-     [
-      "^\\s*l\\.?\\s+(?=ovar|tube|fallop|adnex)",
-      "Left"
-     ],
-     [
-      "^\\s*r\\.?\\s+(?=ovar|tube|fallop|adnex)",
-      "Right"
-     ],
-     [
-      "\\brr(?:b)?so\\b",
-      "Bilateral"
-     ]
-    ]
-   },
-   {
-    "field": "indication",
-    "from": "map",
-    "history": true,
-    "map": [
-     [
-      "risk[- ]?reduc|prophyl|\\brr(?:b)?so\\b|\\bbrca|lynch",
-      "Risk-reducing"
-     ],
-     [
-      "opportunis",
-      "Opportunistic"
-     ]
-    ]
-   },
-   {
-    "field": "sampling",
-    "from": "map",
-    "map": [
-     [
-      "see-?fim",
-      "Entirely submitted (SEE-FIM)"
-     ]
-    ]
-   }
-  ]
- },
- "specimenNoun": "specimen",
- "maxParts": 6,
- "defaultParts": 1,
- "generator": "adnexa_benign",
- "style": {
-  "british": true
- },
- "caseFields": [],
- "options": [
-  {
-   "$use": "includeHeader"
-  },
-  {
-   "id": "macro",
-   "label": "Generate the macroscopic description and block key",
-   "type": "checkbox",
-   "default": true
-  }
- ],
- "partDefaults": [
-  {
-   "side": "Right"
-  },
-  {
-   "side": "Left"
-  }
- ],
- "layout": {
-  "pack": true,
-  "macroGroups": [
-   "Macroscopy"
-  ],
-  "macroFields": [
-   "side",
-   "procedure",
-   "indication"
-  ]
- },
- "fields": [
-  {
-   "id": "side",
-   "label": "Side",
-   "type": "select",
-   "options": [
-    "Right",
-    "Left",
-    "Bilateral"
-   ],
-   "default": "Right"
-  },
-  {
-   "id": "procedure",
-   "label": "Procedure",
-   "type": "select",
-   "options": [
-    "Salpingo-oophorectomy",
-    "Salpingectomy"
-   ],
-   "default": "Salpingo-oophorectomy"
-  },
-  {
-   "id": "indication",
-   "label": "Indication",
-   "type": "select",
-   "options": [
-    "Not stated",
-    "Risk-reducing",
-    "Opportunistic"
-   ],
-   "default": "Not stated"
-  },
-  {
-   "id": "sampling",
-   "label": "Sampling",
-   "type": "select",
-   "group": "Macroscopy",
-   "options": [
-    "Representative",
-    "Fimbria entirely submitted",
-    "Entirely submitted (SEE-FIM)"
-   ],
-   "default": "Representative",
-   "defaultByField": {
-    "field": "indication",
-    "map": {
-     "Risk-reducing": "Entirely submitted (SEE-FIM)"
-    }
-   }
-  },
-  {
-   "id": "tubeSize",
-   "label": "Fallopian tube (cm)",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "5 x 0.6; right 5 x 0.6, left 4.5 x 0.5",
-   "default": ""
-  },
-  {
-   "id": "fimbria",
-   "label": "Fimbriated end",
-   "type": "select",
-   "group": "Macroscopy",
-   "options": [
-    "Present",
-    "Not identified"
-   ],
-   "default": "Present"
-  },
-  {
-   "id": "ovarySize",
-   "label": "Ovary (cm)",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "3 x 2 x 1.5",
-   "default": "",
-   "showIf": {
-    "field": "procedure",
-    "is": "Salpingo-oophorectomy"
-   }
-  },
-  {
-   "id": "ovaryCut",
-   "label": "Ovary cut surface",
-   "type": "select",
-   "group": "Macroscopy",
-   "options": [
-    "Unremarkable",
-    "Small cysts",
-    "Corpus luteum"
-   ],
-   "default": "Unremarkable",
-   "showIf": {
-    "field": "procedure",
-    "is": "Salpingo-oophorectomy"
-   }
-  },
-  {
-   "id": "cystSize",
-   "label": "Paratubal cyst (cm)",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "1.5",
-   "default": ""
-  },
-  {
-   "id": "blocks",
-   "label": "Blocks",
-   "type": "number",
-   "group": "Macroscopy",
-   "min": 0,
-   "step": 1,
-   "default": "",
-   "placeholder": "auto"
-  },
-  {
-   "id": "blockKeyText",
-   "label": "Block key",
-   "type": "textarea",
-   "group": "Macroscopy",
-   "placeholder": "Leave blank for the automatic key",
-   "default": ""
-  },
-  {
-   "id": "tubeFindings",
-   "label": "Tube findings",
-   "type": "multiselect",
-   "options": [
-    "Unremarkable",
-    "Paratubal cyst",
-    "Hydrosalpinx",
-    "Chronic salpingitis",
-    "Salpingitis isthmica nodosa",
-    "Endometriosis",
-    "Walthard rests",
+  "id": "adnexa_benign",
+  "version": "2026.10",
+  "name": "Fallopian tube and ovary (benign)",
+  "shortName": "Tube and ovary · salpingo-oophorectomy",
+  "label": "Tube and ovary",
+  "organ": "FALLOPIAN TUBE AND OVARY",
+  "system": "Gynae",
+  "kind": "benign resection",
+  "rank": 29,
+  "aliases": [
+    "salpingo-oophorectomy",
+    "RRSO",
+    "risk-reducing",
+    "SEE-FIM",
     "p53 signature",
     "STIL",
-    "STIC – see comment"
-   ],
-   "exclusive": [
-    "Unremarkable"
-   ],
-   "default": [
-    "Unremarkable"
-   ]
-  },
-  {
-   "id": "ovaryFindings",
-   "label": "Ovary findings",
-   "type": "multiselect",
-   "options": [
-    "Unremarkable",
-    "Cystic follicles",
-    "Corpus luteum",
-    "Corpora albicantia",
-    "Surface inclusion cysts",
-    "Stromal hyperplasia",
-    "Endometriosis"
-   ],
-   "exclusive": [
-    "Unremarkable"
-   ],
-   "default": [
-    "Unremarkable"
-   ],
-   "showIf": {
-    "field": "procedure",
-    "is": "Salpingo-oophorectomy"
-   }
-  },
-  {
-   "id": "p53Pattern",
-   "label": "p53 immunohistochemistry",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Wild-type",
-    "Aberrant – overexpression",
-    "Aberrant – null"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "any": [
-     {
-      "field": "tubeFindings",
-      "is": [
-       "p53 signature",
-       "STIL",
-       "STIC – see comment"
-      ]
-     },
-     {
-      "field": "indication",
-      "is": "Risk-reducing"
-     },
-     {
-      "field": "sampling",
-      "is": "Entirely submitted (SEE-FIM)"
-     }
+    "STIC",
+    "Walthard"
+  ],
+  "match": {
+    "site": [
+      "fallopian tube and ovary",
+      "ovary and fallopian tube",
+      "tube and ovary",
+      "ovary and tube",
+      "fallopian tubes and ovaries",
+      "ovaries and fallopian tubes",
+      "tubes and ovaries",
+      "ovaries and tubes",
+      "salpingo-oophorectomy",
+      "salpingo-oophorectomies",
+      "adnexa",
+      "adnexae",
+      "bso",
+      "rrso",
+      "rrbso",
+      "ovary & tube",
+      "ovary + tube",
+      "tube & ovary",
+      "tube + ovary",
+      "ovaries & tubes",
+      "ovaries + tubes",
+      "tubes & ovaries",
+      "tubes + ovaries"
+    ],
+    "procedure": [
+      "salpingo-oophorectomy",
+      "oophorectomy"
+    ],
+    "clinical": [
+      "risk-reducing",
+      "risk reducing",
+      "prophylactic",
+      "BRCA",
+      "BRCA1",
+      "BRCA2",
+      "Lynch"
+    ],
+    "exclude": [
+      "uterus",
+      "uterine",
+      "hysterectomy",
+      "cervix",
+      "tah",
+      "tlh",
+      "lavh",
+      "tahbso",
+      "tlhbso",
+      "myomectomy",
+      "endometrium",
+      "endometrial",
+      "cyst",
+      "cysts",
+      "cystic",
+      "cystectomy",
+      "mass",
+      "masses",
+      "tumour",
+      "tumor",
+      "carcinoma",
+      "cancer",
+      "malignancy",
+      "malignant",
+      "borderline",
+      "metastasis",
+      "metastatic",
+      "ectopic",
+      "pregnancy",
+      "gestation",
+      "frozen",
+      "fs",
+      "torsion",
+      "torted",
+      "abscess",
+      "endometrioma",
+      "dermoid",
+      "teratoma",
+      "cystadenoma",
+      "fibroma",
+      "omentum",
+      "peritoneum",
+      "peritoneal"
+    ],
+    "gate": "^(?:(?=[\\s\\S]*(?:risk[- ]?reduc|prophyl|brca|lynch|\\brr(?:b)?so\\b))|(?![\\s\\S]*(?:carcinoma|cancer|malignan|borderline|metasta|sarcoma|lymphoma|tumou?r|\\bmass|neoplas|\\bcyst)))",
+    "bias": 2,
+    "fill": [
+      {
+        "field": "side",
+        "from": "map",
+        "map": [
+          [
+            "\\bbilat|\\bboth\\b|\\bbso\\b|rrbso|(?:tubes|ovaries) and (?:fallopian )?(?:tubes|ovaries)|salpingo-oophorectomies|\\b(?:left|lt)\\b[\\s\\S]*\\b(?:right|rt)\\b|\\b(?:right|rt)\\b[\\s\\S]*\\b(?:left|lt)\\b",
+            "Bilateral"
+          ],
+          [
+            "\\b(?:left|lt)\\b",
+            "Left"
+          ],
+          [
+            "\\b(?:right|rt)\\b",
+            "Right"
+          ],
+          [
+            "^\\s*l\\.?\\s+(?=ovar|tube|fallop|adnex)",
+            "Left"
+          ],
+          [
+            "^\\s*r\\.?\\s+(?=ovar|tube|fallop|adnex)",
+            "Right"
+          ],
+          [
+            "\\brr(?:b)?so\\b",
+            "Bilateral"
+          ]
+        ]
+      },
+      {
+        "field": "indication",
+        "from": "map",
+        "history": true,
+        "map": [
+          [
+            "risk[- ]?reduc|prophyl|\\brr(?:b)?so\\b|\\bbrca|lynch",
+            "Risk-reducing"
+          ],
+          [
+            "opportunis",
+            "Opportunistic"
+          ]
+        ]
+      },
+      {
+        "field": "sampling",
+        "from": "map",
+        "map": [
+          [
+            "see-?fim",
+            "Entirely submitted (SEE-FIM)"
+          ]
+        ]
+      }
     ]
-   }
   },
-  {
-   "id": "ki67",
-   "label": "Ki-67",
-   "type": "select",
-   "options": [
-    "Not performed",
-    "Low",
-    "Increased"
-   ],
-   "default": "Not performed",
-   "showIf": {
-    "any": [
-     {
-      "field": "tubeFindings",
-      "is": [
-       "p53 signature",
-       "STIL",
-       "STIC – see comment"
-      ]
-     },
-     {
-      "field": "indication",
-      "is": "Risk-reducing"
-     },
-     {
-      "field": "sampling",
-      "is": "Entirely submitted (SEE-FIM)"
-     }
-    ]
-   }
+  "specimenNoun": "specimen",
+  "maxParts": 6,
+  "defaultParts": 1,
+  "generator": "adnexa_benign",
+  "style": {
+    "british": true
   },
-  {
-   "id": "additionalNotes",
-   "label": "Additional microscopy",
-   "type": "textarea",
-   "placeholder": "Free text appended to the microscopy for this part",
-   "default": ""
-  }
- ],
- "snippets": [
-  {
-   "id": "adnexa_stic_mdt",
-   "label": "STIC — multidisciplinary meeting",
-   "auto": {
-    "field": "tubeFindings",
-    "is": "STIC – see comment"
-   },
-   "text": "Serous tubal intraepithelial carcinoma (STIC) is identified ({parts}). Discussion at the gynaecological oncology multidisciplinary team meeting is suggested."
-  }
- ],
- "macroExtract": {
-  "blocks": {
-   "concept": "blocks",
-   "unit": "count"
-  }
- },
- "example": {
-  "caseTitle": "",
-  "options": {
-   "includeHeader": false
-  },
-  "parts": [
-   {
-    "label": "A",
-    "values": {
-     "side": "Right",
-     "procedure": "Salpingo-oophorectomy",
-     "indication": "Not stated",
-     "sampling": "Fimbria entirely submitted",
-     "tubeSize": "5.5 x 0.6",
-     "fimbria": "Present",
-     "ovarySize": "3 x 2 x 1.2",
-     "ovaryCut": "Unremarkable",
-     "cystSize": "",
-     "blocks": "",
-     "blockKeyText": "",
-     "tubeFindings": [
-      "p53 signature"
-     ],
-     "ovaryFindings": [
-      "Corpora albicantia"
-     ],
-     "p53Pattern": "Aberrant – overexpression",
-     "ki67": "Low",
-     "additionalNotes": ""
+  "caseFields": [],
+  "options": [
+    {
+      "$use": "includeHeader"
+    },
+    {
+      "id": "macro",
+      "label": "Generate the macroscopic description and block key",
+      "type": "checkbox",
+      "default": true
     }
-   }
-  ]
- }
+  ],
+  "partDefaults": [
+    {
+      "side": "Right"
+    },
+    {
+      "side": "Left"
+    }
+  ],
+  "layout": {
+    "pack": true,
+    "macroGroups": [
+      "Macroscopy"
+    ],
+    "macroFields": [
+      "side",
+      "procedure",
+      "indication"
+    ]
+  },
+  "fields": [
+    {
+      "id": "side",
+      "label": "Side",
+      "type": "select",
+      "options": [
+        "Right",
+        "Left",
+        "Bilateral"
+      ],
+      "default": "Right"
+    },
+    {
+      "id": "procedure",
+      "label": "Procedure",
+      "type": "select",
+      "options": [
+        "Salpingo-oophorectomy",
+        "Salpingectomy"
+      ],
+      "default": "Salpingo-oophorectomy"
+    },
+    {
+      "id": "indication",
+      "label": "Indication",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Risk-reducing",
+        "Opportunistic"
+      ],
+      "default": "Not stated"
+    },
+    {
+      "id": "sampling",
+      "label": "Sampling",
+      "type": "select",
+      "group": "Macroscopy",
+      "options": [
+        "Representative",
+        "Fimbria entirely submitted",
+        "Entirely submitted (SEE-FIM)"
+      ],
+      "default": "Representative",
+      "defaultByField": {
+        "field": "indication",
+        "map": {
+          "Risk-reducing": "Entirely submitted (SEE-FIM)"
+        }
+      }
+    },
+    {
+      "id": "tubeSize",
+      "label": "Fallopian tube (cm)",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "5 x 0.6; right 5 x 0.6, left 4.5 x 0.5",
+      "default": ""
+    },
+    {
+      "id": "fimbria",
+      "label": "Fimbriated end",
+      "type": "select",
+      "group": "Macroscopy",
+      "options": [
+        "Present",
+        "Not identified"
+      ],
+      "default": "Present"
+    },
+    {
+      "id": "ovarySize",
+      "label": "Ovary (cm)",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "3 x 2 x 1.5",
+      "default": "",
+      "showIf": {
+        "field": "procedure",
+        "is": "Salpingo-oophorectomy"
+      }
+    },
+    {
+      "id": "ovaryCut",
+      "label": "Ovary cut surface",
+      "type": "select",
+      "group": "Macroscopy",
+      "options": [
+        "Unremarkable",
+        "Small cysts",
+        "Corpus luteum"
+      ],
+      "default": "Unremarkable",
+      "showIf": {
+        "field": "procedure",
+        "is": "Salpingo-oophorectomy"
+      }
+    },
+    {
+      "id": "cystSize",
+      "label": "Paratubal cyst (cm)",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "1.5",
+      "default": ""
+    },
+    {
+      "id": "blocks",
+      "label": "Blocks",
+      "type": "number",
+      "group": "Macroscopy",
+      "min": 0,
+      "step": 1,
+      "default": "",
+      "placeholder": "auto"
+    },
+    {
+      "id": "blockKeyText",
+      "label": "Block key",
+      "type": "textarea",
+      "group": "Macroscopy",
+      "placeholder": "Leave blank for the automatic key",
+      "default": ""
+    },
+    {
+      "id": "tubeFindings",
+      "label": "Tube findings",
+      "type": "multiselect",
+      "options": [
+        "Unremarkable",
+        "Paratubal cyst",
+        "Hydrosalpinx",
+        "Chronic salpingitis",
+        "Salpingitis isthmica nodosa",
+        "Endometriosis",
+        "Walthard rests",
+        "p53 signature",
+        "STIL",
+        "STIC – see comment"
+      ],
+      "exclusive": [
+        "Unremarkable"
+      ],
+      "default": [
+        "Unremarkable"
+      ],
+      "reference": {
+        "title": "Fallopian tube histology & SEE-FIM lesions",
+        "intro": "Histological reference for normal tubal mucosa, benign tubal findings and serous tubal intraepithelial carcinoma (STIC) on SEE-FIM sections (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Normal fallopian tube & fimbriae",
+            "points": [
+              "Delicate branching mucosal plicae lined by a single layer of alternating ciliated columnar cells and intercalated secretory (peg) cells without nuclear stratification",
+              "Confirm fimbriated end is represented on risk-reducing or opportunistic salpingectomies"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/adnexa_benign/normal_tube_plicae.jpg",
+                "caption": "Normal fallopian tube (cross section): intricate, delicate branching mucosal plicae within a well-defined muscular wall (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Normal_Fallopian_Tube,_Human.jpg"
+              },
+              {
+                "src": "assets/reference/adnexa_benign/normal_tube_ciliated.jpg",
+                "caption": "Normal tubal epithelium (high power): single layer of uniform ciliated columnar cells with prominent apical cilia and bland oval basal nuclei (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histology_of_ciliated_columnar_epithelium_of_the_fallopian_tube.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Paratubal cyst & Walthard cell rests",
+            "points": [
+              "Paratubal cysts are lined by bland simple cuboidal or ciliated columnar epithelium over a thin fibrous wall",
+              "Walthard cell rests are benign subserosal nests (solid or cystic) of transitional/urothelial-type cells featuring characteristic longitudinal nuclear grooves ('coffee-bean' nuclei)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/adnexa_benign/paratubal_cyst.jpg",
+                "caption": "Paratubal cyst: thin fibrous wall lined by simple cuboidal epithelium without atypia or papillary proliferation (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_paratubal_cyst.jpg"
+              },
+              {
+                "src": "assets/reference/adnexa_benign/walthard_rest.jpg",
+                "caption": "Cystic Walthard cell rest: benign subserosal nest of urothelial-like cells with oval grooved nuclei surrounding eosinophilic luminal secretions (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histology_of_a_Walthard_cell_rest.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Hydrosalpinx, chronic salpingitis & salpingitis isthmica nodosa",
+            "points": [
+              "Chronic salpingitis shows widened, blunted, adherent plicae infiltrated by lymphocytes and plasma cells; progression with distal obstruction produces hydrosalpinx",
+              "Salpingitis isthmica nodosa (SIN) displays benign tubal epithelial diverticula extending deep into a hypertrophied isthmic muscularis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/adnexa_benign/hydrosalpinx.jpg",
+                "caption": "Salpingitis with luminal dilatation (low power): distended fallopian tube lumen containing blunted, thickened and focally adherent plicae (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Salpingitis_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/adnexa_benign/salpingitis_chronic.jpg",
+                "caption": "Chronic salpingitis: marked lymphoplasmacytic expansion of blunted mucosal folds (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Salpingitis_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/adnexa_benign/salpingitis_isthmica_nodosa.jpg",
+                "caption": "Salpingitis isthmica nodosa (low power): multiple benign gland-like tubal epithelial diverticula within a thickened muscular wall (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Salpingitis_isthmica_nodosa_-_very_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Tubal endometriosis",
+            "points": [
+              "Endometrial-type glands and stroma on the tubal serosa or replacing the native folded mucosa (luminal endometriosis / post-salpingectomy endosalpingiosis mimic)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/adnexa_benign/tubal_endometriosis.jpg",
+                "caption": "Tubal endometriosis (luminal pattern): replacement of normal plicae by endometrial-type lining enclosing luminal haemorrhage (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_Fallopian_Tube_(Luminal_Pattern)_(7116632365).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "p53 signature, STIL & STIC (SEE-FIM)",
+            "points": [
+              "p53 signature: >=12 consecutive morphologically bland secretory cells with mutant p53 staining and low Ki-67 (<10%)",
+              "STIC: stratified pleomorphic secretory epithelium with loss of polarity/cilia, high N:C ratio, aberrant p53 (overexpression or null) and elevated Ki-67 (>10%)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_he.jpg",
+                "caption": "Serous tubal intraepithelial carcinoma (STIC): stratified fimbrial epithelium displaying loss of polarity, loss of cilia, high nuclear-to-cytoplasmic ratio, pleomorphic nuclei and epithelial tufting (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_low.jpg",
+                "caption": "STIC on p53 immunohistochemistry (low power): sharply demarcated segment of diffusely p53-overexpressing fimbrial epithelium contrasting with unstained benign tubal plicae (SEE-FIM).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_high.jpg",
+                "caption": "STIC on p53 immunohistochemistry (high power): abrupt transition from wild-type/negative benign ciliated tubal epithelium (left) to intense diffuse nuclear p53 mutant overexpression (right).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ovaryFindings",
+      "label": "Ovary findings",
+      "type": "multiselect",
+      "options": [
+        "Unremarkable",
+        "Cystic follicles",
+        "Corpus luteum",
+        "Corpora albicantia",
+        "Surface inclusion cysts",
+        "Stromal hyperplasia",
+        "Endometriosis"
+      ],
+      "exclusive": [
+        "Unremarkable"
+      ],
+      "default": [
+        "Unremarkable"
+      ],
+      "showIf": {
+        "field": "procedure",
+        "is": "Salpingo-oophorectomy"
+      },
+      "reference": {
+        "title": "Benign ovarian findings",
+        "intro": "Common physiological and benign ovarian findings on risk-reducing or benign salpingo-oophorectomy (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Follicular & corpus luteum cysts",
+            "points": [
+              "Physiological cystic follicles are lined by uniform granulosa and theca layers; corpora lutea show folded eosinophilic luteinised walls involuting to hyalinised corpora albicantia"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/follicular_cyst.jpg",
+                "caption": "Luteinised follicular cyst: benign ovarian cyst lined by uniform granulosa and outer theca interna layers (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Luteinized_follicular_cyst.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/corpus_luteum_low.jpg",
+                "caption": "Corpus luteum cyst: convoluted festooned wall of luteinised granulosa cells around a central fibrin-haemorrhagic cavity (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_corpus_luteum_cyst,_low_magnification.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Surface inclusion / serous cyst & ovarian endometriosis",
+            "points": [
+              "Cortical surface inclusion cysts (<1 cm) are lined by single-layered bland cuboidal or ciliated tubal-type epithelium without atypia",
+              "Endometriosis shows endometrial-type glands and stroma with haemorrhage and haemosiderin-laden macrophages"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/serous_cystadenoma_low.jpg",
+                "caption": "Benign serous-lined ovarian cyst: single flat layer of bland epithelium overlying fibrous ovarian cortex (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_serous_cystadenoma_-_alt_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/endometrioma_wall.jpg",
+                "caption": "Ovarian endometriosis: benign endometrial-type glands within cellular endometrial stroma embedded in ovarian parenchyma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_ovary.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p53Pattern",
+      "label": "p53 immunohistochemistry",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Wild-type",
+        "Aberrant – overexpression",
+        "Aberrant – null"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "any": [
+          {
+            "field": "tubeFindings",
+            "is": [
+              "p53 signature",
+              "STIL",
+              "STIC – see comment"
+            ]
+          },
+          {
+            "field": "indication",
+            "is": "Risk-reducing"
+          },
+          {
+            "field": "sampling",
+            "is": "Entirely submitted (SEE-FIM)"
+          }
+        ]
+      },
+      "reference": {
+        "title": "p53 immunohistochemistry in SEE-FIM fallopian tubes",
+        "intro": "Standard four-pattern p53 IHC scoring for distinguishing p53 signature, STIL and STIC from benign wild-type tubal epithelium (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Wild-type (normal)",
+            "points": [
+              "Variable weak-to-moderate heterogeneous nuclear staining across scattered epithelial cells with admixed negative cells; excludes p53 signature and supports reactive atypia"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_wildtype.jpg",
+                "caption": "p53 wild-type (normal) pattern: variable staining intensity in a heterogeneous admixture of negative, weakly positive and scattered strongly positive tumour nuclei.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_endometrial_endometrioid_carcinoma_with_wild-type_pattern_of_p53_expression.png"
+              }
+            ]
+          },
+          {
+            "heading": "Aberrant — overexpression",
+            "points": [
+              "Strong, diffuse confluent nuclear positivity in >=12 contiguous secretory cells with abrupt demarcation from adjacent unstained benign ciliated epithelium"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_overexpression.jpg",
+                "caption": "p53 abnormal — overexpression (missense mutation): uniform, strong diffuse nuclear positivity in >80–90% of tumour cell nuclei.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_high.jpg",
+                "caption": "STIC on p53 immunohistochemistry (high power): abrupt transition from wild-type/negative benign ciliated tubal epithelium (left) to intense diffuse nuclear p53 mutant overexpression (right).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Aberrant — null (complete absence)",
+            "points": [
+              "Complete absence (0%) of nuclear staining across a contiguous segment of atypical epithelium with preserved wild-type internal control in adjacent benign tubal cells or stroma"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_null.jpg",
+                "caption": "p53 abnormal — complete absence (null mutation): 0% nuclear staining in tumour glands alongside preserved weak-to-moderate internal control staining in adjacent stromal cells and lymphocytes.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              }
+            ]
+          },
+          {
+            "heading": "Aberrant — cytoplasmic",
+            "points": [
+              "Uncommon TP53 nuclear-localisation-domain mutant pattern showing unequivocal diffuse cytoplasmic staining with or without weak nuclear staining"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_cytoplasmic.jpg",
+                "caption": "p53 abnormal — cytoplasmic pattern: unequivocal diffuse cytoplasmic staining (with or without weak nuclear reactivity) caused by nuclear-localisation-domain TP53 mutation.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Patterns_of_p53_expression,_original.png"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ki67",
+      "label": "Ki-67",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Low",
+        "Increased"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "any": [
+          {
+            "field": "tubeFindings",
+            "is": [
+              "p53 signature",
+              "STIL",
+              "STIC – see comment"
+            ]
+          },
+          {
+            "field": "indication",
+            "is": "Risk-reducing"
+          },
+          {
+            "field": "sampling",
+            "is": "Entirely submitted (SEE-FIM)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "additionalNotes",
+      "label": "Additional microscopy",
+      "type": "textarea",
+      "placeholder": "Free text appended to the microscopy for this part",
+      "default": ""
+    }
+  ],
+  "snippets": [
+    {
+      "id": "adnexa_stic_mdt",
+      "label": "STIC — multidisciplinary meeting",
+      "auto": {
+        "field": "tubeFindings",
+        "is": "STIC – see comment"
+      },
+      "text": "Serous tubal intraepithelial carcinoma (STIC) is identified ({parts}). Discussion at the gynaecological oncology multidisciplinary team meeting is suggested."
+    }
+  ],
+  "macroExtract": {
+    "blocks": {
+      "concept": "blocks",
+      "unit": "count"
+    }
+  },
+  "example": {
+    "caseTitle": "",
+    "options": {
+      "includeHeader": false
+    },
+    "parts": [
+      {
+        "label": "A",
+        "values": {
+          "side": "Right",
+          "procedure": "Salpingo-oophorectomy",
+          "indication": "Not stated",
+          "sampling": "Fimbria entirely submitted",
+          "tubeSize": "5.5 x 0.6",
+          "fimbria": "Present",
+          "ovarySize": "3 x 2 x 1.2",
+          "ovaryCut": "Unremarkable",
+          "cystSize": "",
+          "blocks": "",
+          "blockKeyText": "",
+          "tubeFindings": [
+            "p53 signature"
+          ],
+          "ovaryFindings": [
+            "Corpora albicantia"
+          ],
+          "p53Pattern": "Aberrant – overexpression",
+          "ki67": "Low",
+          "additionalNotes": ""
+        }
+      }
+    ]
+  }
 }

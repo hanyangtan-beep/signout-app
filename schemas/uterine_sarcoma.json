@@ -2,7 +2,7 @@
  "id": "uterine_sarcoma",
  "version": "2026.11",
  "name": "Uterine sarcoma resection",
- "shortName": "Uterus \u00b7 sarcoma resection",
+ "shortName": "Uterus · sarcoma resection",
  "label": "Uterine sarcoma",
  "organ": "UTERUS",
  "system": "Gynae",
@@ -246,13 +246,13 @@
    "reference": {
     "title": "WHO 5th classification of uterine sarcomas & diagnostic criteria",
     "intro": "Apply Stanford criteria for spindle leiomyosarcoma (>= 2 of: diffuse moderate-to-severe atypia, tumour cell necrosis, >= 10 mitoses/10 HPF) and distinct myxoid/epithelioid thresholds.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Leiomyosarcoma (spindle, epithelioid, myxoid)",
+      "heading": "Leiomyosarcoma (spindle, epithelioid, myxoid) & Stanford criteria",
       "points": [
-       "Spindle LMS: >= 2 of diffuse moderate-to-severe cytologic atypia, coagulative tumour cell necrosis, and >= 10 mitoses / 10 HPF (4 mitoses/mm2).",
-       "Myxoid LMS: lower thresholds (>= 1 of: moderate-to-severe atypia, tumour cell necrosis, > 1 mitosis/10 HPF, or infiltrative borders); Epithelioid LMS: >= 4 mitoses/10 HPF or tumour cell necrosis with atypia."
+       "Spindle LMS: >= 2 of diffuse moderate-to-severe cytological atypia, coagulative tumour cell necrosis, and >= 10 mitoses / 10 HPF (4 mitoses/mm2).",
+       "Myxoid LMS uses lower thresholds (>= 1 of: moderate-to-severe atypia, tumour cell necrosis, > 1 mitosis/10 HPF, or infiltrative borders); Epithelioid LMS requires >= 4 mitoses/10 HPF or tumour cell necrosis with atypia."
       ],
       "links": [
        {
@@ -274,14 +274,35 @@
         "credit": "Luke King et al.",
         "license": "CC BY 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_epithelioid_leiomyosarcoma.jpg"
+       },
+       {
+        "src": "assets/reference/uterine_sarcoma/uterine_lms_mitosis.jpg",
+        "caption": "Uterine leiomyosarcoma (very high magnification): markedly pleomorphic hyperchromatic spindle cell nuclei with a prominent atypical mitotic figure (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Uterine_leiomyosarcoma_(4).jpg"
+       },
+       {
+        "src": "assets/reference/uterine_sarcoma/uterine_lms_mib1.jpg",
+        "caption": "Ki-67 (MIB-1) immunohistochemistry in uterine leiomyosarcoma: elevated nuclear proliferation index supporting malignant smooth muscle neoplasm alongside Stanford criteria.",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Uterine_leiomyosarcoma_(6)_MIB-1.JPG"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/sarcoma_necrosis.jpg",
+        "caption": "Geographic coagulative tumour cell necrosis (reference): acellular eosinophilic karyorrhectic necrosis sharply demarcated from viable tumour cells (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giant_Cell_Neoplasm_of_Subcutaneous_Tissue_(6169098501).jpg"
        }
       ]
      },
      {
       "heading": "Low-grade vs High-grade Endometrial Stromal Sarcoma",
       "points": [
-       "LG-ESS: tongue-like myometrial/LVI infiltration of uniform small stromal cells with spiral-arteriole network; CD10+, ER+, PR+; JAZF1-SUZ12 or PHF1 fusions.",
-       "HG-ESS: YWHAE-NUTM2A/B (round cell component, cyclin D1+, BCOR+, CD10/ER/PR-) or ZC3H7B-BCOR / BCOR ITD (myxoid spindle/round cells)."
+       "LG-ESS: tongue-like myometrial and lymphovascular infiltration of uniform small oval stromal cells resembling proliferative endometrial stroma with a spiral-arteriole network; CD10+, ER+, PR+; JAZF1::SUZ12 or PHF1 fusions.",
+       "HG-ESS: YWHAE::NUTM2A/B (high-grade round cells, cyclin D1+, BCOR+, CD10/ER/PR-) or ZC3H7B::BCOR / BCOR ITD (myxoid spindle/round cells)."
       ],
       "links": [
        {
@@ -296,14 +317,28 @@
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Endometrial_stromal_sarcoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/uterine_sarcoma/lg_ess_infiltration.jpg",
+        "caption": "Low-grade endometrial stromal sarcoma (low magnification): classic tongue-like ('finger-like') myometrial infiltration by deeply basophilic endometrial stromal nodules (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Endometrial_stromal_sarcoma_-_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/uterine_sarcoma/ess_cd10.jpg",
+        "caption": "CD10 immunohistochemistry (endometrial stroma reference): diffuse strong membranous and cytoplasmic CD10 positivity characteristic of low-grade endometrial stromal sarcoma.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:CD10_immunohistochemistry_in_endometrium.jpg"
        }
       ]
      },
      {
-      "heading": "Mullerian adenosarcoma & sarcomatous overgrowth",
+      "heading": "Müllerian adenosarcoma & sarcomatous overgrowth",
       "points": [
-       "Benign/atypical Mullerian epithelium with leaf-like/phyllodes architecture and condensed periglandular stromal cuffing.",
-       "Sarcomatous overgrowth (>= 25% of tumour composed of pure high-grade sarcoma without epithelial component) carries a worse prognosis; note adenosarcoma uses a separate pT1a/b/c myometrial invasion staging track."
+       "Benign or mildly atypical Müllerian epithelium forming cleft-like and leaf-like (phyllodes-like) architecture surrounded by condensed cellular periglandular stromal cuffs with mitotic activity.",
+       "Sarcomatous overgrowth (>= 25% of tumour composed of pure high-grade sarcoma without an epithelial component) confers a markedly worse prognosis; adenosarcoma uses a separate pT1a/b/c myometrial invasion staging track."
       ],
       "links": [
        {
@@ -318,6 +353,13 @@
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Uterine_adenosarcoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/uterine_sarcoma/adenosarcoma_cuffing.jpg",
+        "caption": "Uterine Müllerian adenosarcoma (high magnification): benign-appearing cleft-like glands collared by hypercellular atypical periglandular stromal cuffs (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Uterine_adenosarcoma_-_high_mag.jpg"
        }
       ]
      }
@@ -376,7 +418,7 @@
   },
   {
    "id": "myometrialInvasion",
-   "label": "Myometrial invasion (governs adenosarcoma pT1a\u2013c)",
+   "label": "Myometrial invasion (governs adenosarcoma pT1a–c)",
    "group": "Histology & Grade",
    "type": "select",
    "default": "Not applicable",
@@ -443,7 +485,7 @@
   },
   {
    "id": "extension",
-   "label": "Extrauterine extension (AJCC 8th pT2\u2013pT4)",
+   "label": "Extrauterine extension (AJCC 8th pT2–pT4)",
    "group": "Extension & Margins",
    "type": "multiselect",
    "default": [

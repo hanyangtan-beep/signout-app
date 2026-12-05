@@ -315,13 +315,14 @@
    "reference": {
     "title": "WHO 5th sinonasal carcinoma classification & ancillary panel",
     "intro": "Poorly differentiated sinonasal carcinomas require systematic exclusion of molecularly defined entities (NUT, SWI/SNF complex-deficient, HPV-associated multiphenotypic, DEK::AFF2, EBV-positive lymphoepithelial carcinoma) before diagnosing SNUC.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Squamous cell carcinoma & DEK::AFF2 carcinoma",
+      "heading": "Squamous cell carcinoma, inverted papilloma & DEK::AFF2 carcinoma",
       "points": [
-       "Keratinising SCC resembles conventional mucosal SCC and frequently arises in the maxillary sinus or in association with inverted sinonasal papilloma (EGFR exon 20).",
-       "Non-keratinising SCC forms smooth-contoured ribbons and lobules of basaloid cells with minimal keratinisation; test p16 / high-risk HPV ISH (approx. 20–30% HPV-associated).",
+       "Keratinising SCC resembles conventional mucosal SCC and frequently arises in the maxillary sinus or in association with inverted sinonasal papilloma (EGFR exon 20 mutated).",
+       "Non-keratinising SCC forms smooth-contoured ribbons and lobules of basaloid cells with minimal keratinisation; test p16 and high-risk HPV ISH (approx. 20–30% HPV-associated).",
        "DEK::AFF2 non-keratinising SCC shows deceptively bland exophytic/endophytic papillary ribbons with prominent neutrophilic infiltrate and strong nuclear AFF2 positivity (or DEK::AFF2 fusion)."
       ],
       "links": [
@@ -329,13 +330,43 @@
         "label": "ExpertPath: Sinonasal Squamous Cell Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral_carcinoma/oral_scc_well_diff.jpg",
+        "caption": "Keratinising mucosal squamous cell carcinoma reference: infiltrating squamous nests with keratin pearls and desmoplastic stroma (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Oral_cancer_(1)_squamous_cell_carcinoma_histopathology.jpg"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/sinonasal_nkscc_he.jpg",
+        "caption": "Non-keratinising sinonasal squamous cell carcinoma: smooth-contoured pushing lobules and ribbons of hyperchromatic basaloid cells with brisk mitoses and absent keratinisation (H&E).",
+        "credit": "Silva et al., Cureus 2024 (PMC11392562), Fig 2",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11392562/"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/sinonasal_nkscc_p16.jpg",
+        "caption": "HPV-associated non-keratinising sinonasal SCC (p16 IHC): strong diffuse nuclear and cytoplasmic block-positivity across tumour lobules.",
+        "credit": "Silva et al., Cureus 2024 (PMC11392562), Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11392562/"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/inverted_papilloma.jpg",
+        "caption": "Sinonasal inverted papilloma (precursor): endophytic ribbons of thickened transitional/squamous epithelium with intraepithelial neutrophilic microabscesses (examine thoroughly to exclude invasive SCC; H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sinonasal_papilloma_-_intermed_mag.jpg"
+       }
       ]
      },
      {
       "heading": "Molecularly defined poorly differentiated entities & SNUC",
       "points": [
        "NUT carcinoma: monotonous poorly differentiated round cells with abrupt squamous differentiation; diffuse speckled nuclear NUT immunoreactivity (BRD4/BRD3/NSD3::NUTM1).",
-       "SWI/SNF complex-deficient sinonasal carcinoma: basaloid or plasmacytoid/rhabdoid nests with complete nuclear loss of SMARCB1 (INI1) or SMARCA4 (BRG1).",
+       "SWI/SNF complex-deficient sinonasal carcinoma: basaloid or plasmacytoid/rhabdoid nests with complete nuclear loss of SMARCB1 (INI1) or SMARCA4 (BRG1) against positive internal endothelial/lymphoid nuclei.",
        "HPV-associated multiphenotypic sinonasal carcinoma (HMSC): adenoid cystic-like cribriform/solid basaloid growth with surface squamous dysplasia, diffuse p16, and high-risk HPV (most often type 33).",
        "SNUC is a diagnosis of exclusion: undifferentiated sheets with necrosis, keratin-positive, negative for p40/squamous differentiation, EBER, NUT, SMARCB1/SMARCA4 loss, and neuroendocrine markers (IDH2 R172 mutations common)."
       ],
@@ -347,24 +378,84 @@
       ],
       "images": [
        {
+        "src": "assets/reference/sinonasal_carcinoma/snuc_intermed.jpg",
+        "caption": "Sinonasal undifferentiated carcinoma (SNUC, intermediate magnification): lobules and sheets of high-grade undifferentiated cells with confluent necrosis and absent squamous or glandular differentiation (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sinonasal_undifferentiated_carcinoma_-_intermed_mag.jpg"
+       },
+       {
         "src": "assets/reference/sinonasal_carcinoma/snuc.jpg",
         "caption": "Sinonasal undifferentiated carcinoma (SNUC, very high magnification): sheets of pleomorphic undifferentiated epithelial cells with prominent nucleoli and brisk mitotic activity (H&E).",
-        "credit": "Nephron",
+        "credit": "Nephron, Wikimedia Commons",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3ASinonasal_undifferentiated_carcinoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/nut_carcinoma.jpg",
+        "caption": "NUT carcinoma (very high magnification): sheets of monotonous undifferentiated round cells punctuated by abrupt islands of benign-appearing keratinising squamous differentiation (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:NUT_midline_carcinoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/smarcb1_ini1_loss.jpg",
+        "caption": "SMARCB1 (INI1) nuclear loss pattern reference (epithelioid sarcoma shown): complete absence of nuclear staining in tumour cells with crisp brown retention in background endothelial and inflammatory nuclei (INI1 IHC).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Epithelioid_sarcoma_-_smarcb1_-_high_mag.jpg"
        }
       ]
      },
      {
-      "heading": "Sinonasal adenocarcinomas",
+      "heading": "Sinonasal adenocarcinomas & minor salivary-type carcinomas",
       "points": [
-       "Intestinal-type adenocarcinoma (ITAC): papillary, colonic, solid, mucinous or mixed patterns expressing CDX2, CK20, SATB2 and MUC2; associated with hardwood/leather dust exposure.",
-       "Non-intestinal-type adenocarcinoma: low-grade (tubulopapillary, bland, seromucinous phenotype, S100/SOX10/DOG1 variable) vs high-grade (solid/glandular, pleomorphic, necrosis)."
+       "Intestinal-type adenocarcinoma (ITAC): papillary, colonic, solid, mucinous or mixed patterns histologically indistinguishable from colorectal adenocarcinoma (CDX2+, CK20+, SATB2+, MUC2+); associated with hardwood/leather dust exposure — correlate with imaging/endoscopy to exclude metastasis.",
+       "Non-intestinal-type adenocarcinoma: low-grade (tubulopapillary, bland, seromucinous phenotype, S100/SOX10/DOG1 variable) vs high-grade (solid/glandular, pleomorphic, necrosis).",
+       "Minor salivary-type carcinomas (most commonly adenoid cystic carcinoma) arise in submucosal seromucinous glands beneath intact ciliated respiratory mucosa and require exclusion of HPV-associated multiphenotypic carcinoma (p16/HPV)."
       ],
       "links": [
        {
         "label": "ExpertPath: Sinonasal Intestinal-Type Adenocarcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colon_resection/crc_adeno_high.jpg",
+        "caption": "Colonic-type intestinal morphology reference (colorectal adenocarcinoma shown): sinonasal ITAC replicates identical stratified columnar glands with hyperchromatic nuclei and dirty necrosis (CDX2+/CK20+/SATB2+; always exclude GI primary; H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/sinonasal_adcc.jpg",
+        "caption": "Sinonasal minor salivary-type adenoid cystic carcinoma (sphenoid sinus): classic cribriform lobules containing basophilic matrix immediately beneath intact ciliated respiratory epithelium (H&E).",
+        "credit": "Ed Uthman, M.D., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_Cystic_Carcinoma_of_Sphenoid_Sinus_(8120063839).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Olfactory neuroblastoma & neuroendocrine mimics",
+      "points": [
+       "Olfactory neuroblastoma (esthesioneuroblastoma): lobular nests of uniform round neuroblastic cells with salt-and-pepper chromatin, fibrillary neuropil background, Homer Wright pseudorosettes and peripheral S100+ sustentacular cells (keratin negative or only focal).",
+       "Grade with Hyams (I–IV) and distinguish from SNUC, neuroendocrine carcinoma (strong keratin + synaptophysin/INSM1, brisk mitoses, necrosis) and mucosal melanoma (SOX10+/S100+/Melan-A+)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Olfactory Neuroblastoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/sinonasal_carcinoma/olfactory_neuroblastoma.jpg",
+        "caption": "Olfactory neuroblastoma (esthesioneuroblastoma): well-defined lobules of uniform round blue cells with salt-and-pepper chromatin and central pink fibrillary neuropil rosettes (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Esthesioneuroblastoma_HE.jpg"
        }
       ]
      }
@@ -418,7 +509,73 @@
     "AFF2 positive / DEK::AFF2 fusion",
     "IDH2 R172 mutated (SNUC)",
     "Other (specify in immunohistochemistry)"
-   ]
+   ],
+   "reference": {
+    "title": "Mandatory ancillary biomarker panel for sinonasal carcinomas",
+    "intro": "Poorly differentiated and non-keratinising sinonasal carcinomas require targeted IHC/ISH (p16/HPV, NUT, SMARCB1/SMARCA4, EBER, neuroendocrine and melanocytic markers) to assign the exact WHO 5th molecular entity.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "HPV / p16 & EBV (EBER ISH) biomarkers",
+      "points": [
+       "Strong diffuse p16 (> 70% nuclear and cytoplasmic) triggers high-risk HPV ISH/PCR to separate HPV-associated non-keratinising SCC and HMSC from HPV-independent SCC or true AdCC.",
+       "EBER ISH identifies EBV-driven sinonasal lymphoepithelial carcinoma (syncytial poorly differentiated nests with dense lymphoid stroma)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/sinonasal_carcinoma/sinonasal_nkscc_p16.jpg",
+        "caption": "Block-positive p16 in non-keratinising sinonasal SCC: diffuse strong nuclear and cytoplasmic staining warranting high-risk HPV confirmation (p16 IHC).",
+        "credit": "Silva et al., Cureus 2024 (PMC11392562), Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11392562/"
+       },
+       {
+        "src": "assets/reference/nasopharyngeal_carcinoma/npc_eber.jpg",
+        "caption": "EBER ISH nuclear positivity reference: strong diffuse dark nuclear signal identifying EBV-associated lymphoepithelial carcinoma or nasopharyngeal involvement (EBER ISH).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "SWI/SNF (SMARCB1/INI1) loss & NUT carcinoma clues",
+      "points": [
+       "Complete nuclear loss of SMARCB1 (INI1) or SMARCA4 (BRG1) with retained internal endothelial/lymphocyte nuclei defines SWI/SNF complex-deficient sinonasal carcinoma.",
+       "Abrupt foci of benign-appearing keratinising squamous pearls amidst monomorphic undifferentiated sheets are the classic morphological trigger for NUT IHC."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal Undifferentiated Carcinoma & NUT Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/sinonasal_carcinoma/smarcb1_ini1_loss.jpg",
+        "caption": "SMARCB1 (INI1) loss pattern reference (epithelioid sarcoma shown): complete tumour nuclear loss contrasted against brown positive stromal and endothelial internal controls (INI1 IHC).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Epithelioid_sarcoma_-_smarcb1_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/nut_carcinoma.jpg",
+        "caption": "NUT carcinoma morphological cue: abrupt squamous keratinisation directly adjacent to sheets of poorly differentiated round cells (confirm with diffuse speckled nuclear NUT IHC; H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:NUT_midline_carcinoma_-_very_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "lvi",
@@ -442,7 +599,44 @@
     "Not identified",
     "Present",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "Perineural invasion & skull-base nerve tracking",
+    "intro": "Perineural invasion along branches of the trigeminal nerve (V2/V3) is particularly prevalent in sinonasal adenoid cystic carcinoma and high-grade SCC and drives orbital/skull-base recurrence.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Perineural spread & cranial nerve margins",
+      "points": [
+       "Document perineural invasion whenever tumour cells lie within the perineural space or surround >= 33% of a nerve circumference; record named nerve involvement (e.g. infraorbital nerve) separately.",
+       "Perineural tracking in adenoid cystic carcinoma may skip along nerve sheaths well beyond macroscopic tumour borders."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_pni.jpg",
+        "caption": "Squamous cell carcinoma with perineural invasion: malignant epithelial nests circumferentially tracking a peripheral nerve (H&E).",
+        "credit": "Valerie R. Yanofsky et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+       },
+       {
+        "src": "assets/reference/sinonasal_carcinoma/sinonasal_adcc.jpg",
+        "caption": "Sinonasal adenoid cystic carcinoma: highly neurotropic minor salivary-type tumour requiring careful search for perineural invasion across all blocks (H&E).",
+        "credit": "Ed Uthman, M.D., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_Cystic_Carcinoma_of_Sphenoid_Sinus_(8120063839).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ihcText",

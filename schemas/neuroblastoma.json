@@ -220,15 +220,13 @@
    "reference": {
     "title": "INPC (Shimada) classification, MKI & INRGSS risk stratification",
     "intro": "INPC assigns Favourable vs Unfavourable histology by integrating Schwannian stroma content, neuroblastic differentiation, Mitosis-Karyorrhexis Index (MKI), and patient age (< 18 months, 18–60 months, >= 60 months). Evaluate pre-therapy tissue whenever available.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "INPC age × differentiation × MKI rules & molecular markers",
+      "heading": "Undifferentiated & poorly differentiated neuroblastoma (neuropil & Homer Wright rosettes)",
       "points": [
-       "Neuroblastoma < 18 months: Poorly differentiated or differentiating with Low (< 2%) or Intermediate (2–4%) MKI = Favourable; Undifferentiated or High MKI (> 4%) = Unfavourable.",
-       "Neuroblastoma 18–60 months: Only Differentiating with Low MKI (< 2%) = Favourable; all others = Unfavourable. Age >= 60 months (5 years): always Unfavourable.",
-       "Ganglioneuroma (maturing/mature) and Ganglioneuroblastoma intermixed = Favourable. Ganglioneuroblastoma nodular is stratified by applying INPC to the neuroblastic nodule.",
-       "Key biomarkers: PHOX2B / synaptophysin / chromogranin / NB84 confirm lineage; MYCN amplification, 1p/11q segmental chromosomal aberrations (SCAs), ALK and ATRX drive risk stratification."
+       "Schwannian stroma-poor (< 50% Schwannian stroma): undifferentiated neuroblastoma lacks visible neuropil on H&E (always Unfavourable); poorly differentiated contains pink fibrillary neuropil and Homer Wright pseudorosettes with < 5% differentiating neuroblasts.",
+       "Age < 18 months: poorly differentiated with Low (< 2%) or Intermediate (2–4%) MKI = Favourable; High MKI (> 4%) or age >= 18 months = Unfavourable."
       ],
       "links": [
        {
@@ -243,6 +241,78 @@
         "credit": "Ed Uthman from Houston, TX, USA",
         "license": "CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File%3ANeuroblastoma_of_the_Adrenal_Gland_%282%29_%282274260465%29.jpg"
+       },
+       {
+        "src": "assets/reference/neuroblastoma/nbl_rosettes.jpg",
+        "caption": "Poorly differentiated neuroblastoma: lobules of small round blue neuroblasts arranged around pink fibrillary neuropil cores forming classic Homer Wright pseudorosettes (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neuroblastoma_Homer_Wright_rosettes_HE.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Differentiating neuroblastoma & maturation toward ganglion cells",
+      "points": [
+       "Differentiating neuroblastoma shows >= 5% of tumour cells demonstrating ganglionic differentiation (enlarged eccentric vesicular nucleus, prominent nucleolus, and abundant eosinophilic-to-amphophilic cytoplasm >= 2x nuclear diameter).",
+       "Age 18–60 months: only Differentiating neuroblastoma with Low MKI (< 2% / < 100 per 5,000 cells) is Favourable; age >= 60 months (5 years) is always Unfavourable."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Neuroblastoma and Peripheral Neuroblastic Tumors",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/neuroblastoma/nbl_differentiating.jpg",
+        "caption": "Differentiating neuroblastoma: enlarged maturing neuroblasts with eccentric vesicular nuclei, single prominent nucleoli and expanding eosinophilic cytoplasm set in neuropil (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neuroblastoma_cell_matruration.jpg"
+       },
+       {
+        "src": "assets/reference/neuroblastoma/nbl_diff_ganglion.jpg",
+        "caption": "Neuroblastoma with ganglionic differentiation: numerous enlarged eosinophilic differentiating neuroblasts transitioning toward mature ganglion cells (H&E).",
+        "credit": "Monika Kujdowicz, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HE_Neuroblastoma_beginning_of_differentiation_toward_ganglion_cells.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Ganglioneuroblastoma, ganglioneuroma & neuroblastic IHC",
+      "points": [
+       "Ganglioneuroblastoma intermixed (Schwannian stroma-rich, > 50% stroma with microscopic neuroblastic nests) and ganglioneuroma (Schwannian stroma-dominant) are Favourable; ganglioneuroblastoma nodular is stratified by applying INPC to the gross neuroblastic nodule.",
+       "Key biomarkers: PHOX2B, synaptophysin, chromogranin and NB84 confirm peripheral neuroblastic lineage; MYCN amplification, 1p/11q segmental chromosomal aberrations, ALK and ATRX drive risk stratification."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Neuroblastoma and Peripheral Neuroblastic Tumors",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/neuroblastoma/nbl_ganglioneuroblastoma.jpg",
+        "caption": "Adrenal ganglioneuroblastoma: mature and maturing ganglion cells with abundant Nissl-rich cytoplasm nestled alongside neuroblastic elements within Schwannian stroma (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adrenal_Ganglioneuroblastoma_HP_CTR.jpg"
+       },
+       {
+        "src": "assets/reference/neuroblastoma/nbl_ganglioneuroma.jpg",
+        "caption": "Adrenal ganglioneuroma (Schwannian stroma-dominant): broad fascicles of bland Schwannian spindle cells containing scattered mature ganglion cells without immature neuroblasts (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adrenal_Ganglioneuroma_MP_CTR.jpg"
+       },
+       {
+        "src": "assets/reference/neuroblastoma/nbl_synaptophysin.jpg",
+        "caption": "Synaptophysin immunohistochemistry in peripheral neuroblastic tumour: strong cytoplasmic staining highlighting ganglion and neuroblastic cells within the Schwannian background.",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adrenal_Ganglioneuroma_Syn_14BR***.jpg"
        }
       ]
      }

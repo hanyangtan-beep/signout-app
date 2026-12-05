@@ -301,13 +301,14 @@
    "reference": {
     "title": "WHO 5th laryngeal carcinoma subtypes & staging landmarks",
     "intro": "Assess thyroid cartilage inner cortex (pT3) vs outer cortex penetration (pT4a), paraglottic/pre-epiglottic space invasion (pT3), and subglottic/transglottic spread.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Conventional laryngeal squamous cell carcinoma",
+      "heading": "Conventional keratinising laryngeal squamous cell carcinoma",
       "points": [
-       "Irregular infiltrating nests of keratinising squamous cells with intercellular bridges, keratin pearls and desmoplastic stroma.",
-       "Glottic tumours confined to one cord = pT1a; both cords = pT1b; paraglottic space or inner thyroid cartilage cortex = pT3; through outer cortex = pT4a."
+       "Irregular infiltrating nests of keratinising squamous cells with intercellular bridges, concentric keratin pearls and desmoplastic stroma.",
+       "Glottic tumours confined to one vocal fold = pT1a; both cords = pT1b; paraglottic space or inner thyroid cartilage cortex = pT3; penetration through outer thyroid cartilage cortex = pT4a."
       ],
       "links": [
        {
@@ -317,19 +318,33 @@
       ],
       "images": [
        {
+        "src": "assets/reference/oral_carcinoma/scc_keratin_pearls.jpg",
+        "caption": "Well-differentiated laryngeal squamous cell carcinoma: concentric laminated keratin pearls and abundant eosinophilic cytoplasm (H&E).",
+        "credit": "Ed Uthman, M.D., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Keratin_Pearls_in_Squamous_Cell_Carcinoma_of_the_Larynx_(35398275972).jpg"
+       },
+       {
+        "src": "assets/reference/larynx_carcinoma/larynx_scc_intermed.jpg",
+        "caption": "Laryngeal squamous cell carcinoma (intermediate magnification): irregular infiltrating squamous cords and nests eliciting a desmoplastic stromal reaction (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Laryngeal_squamous_carcinoma_--_intermed_mag.jpg"
+       },
+       {
         "src": "assets/reference/larynx_carcinoma/larynx_scc.jpg",
-        "caption": "Laryngeal squamous cell carcinoma: moderately differentiated infiltrating nests with lymphovascular invasion (H&E).",
-        "credit": "Nephron",
+        "caption": "Laryngeal squamous cell carcinoma (high magnification): moderately differentiated infiltrating squamous nests with nuclear atypia and intercellular bridges (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Laryngeal_squamous_carcinoma_--_high_mag.jpg"
        }
       ]
      },
      {
-      "heading": "Spindle cell (sarcomatoid) squamous carcinoma & variants",
+      "heading": "Spindle cell (sarcomatoid) squamous carcinoma",
       "points": [
-       "Polypoid glottic mass composed of pleomorphic spindle cells with surface squamous dysplasia/CIS; p63/p40 and broad-spectrum keratins help confirm epithelial lineage.",
-       "Verrucous carcinoma invades on a broad pushing front with minimal atypia (do not overdiagnose as conventional SCC)."
+       "Typically presents as a polypoid glottic mass composed of pleomorphic fascicular or storiform spindle cells with surface ulceration and adjacent squamous dysplasia or CIS.",
+       "Use a panel of broad-spectrum keratins (AE1/AE3, CK5/6, 34betaE12) plus p63/p40 — epithelial markers may be focal or lost in up to 30%, so sample the surface/stalk carefully for conventional SCC or CIS."
       ],
       "links": [
        {
@@ -339,11 +354,55 @@
       ],
       "images": [
        {
+        "src": "assets/reference/oral_carcinoma/spindle_cell_scc_he.jpg",
+        "caption": "Spindle cell (sarcomatoid) squamous cell carcinoma (H&E): intersecting fascicles of atypical spindled cells mimicking a sarcoma beneath mucosa.",
+        "credit": "Yanofsky et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma.jpg"
+       },
+       {
         "src": "assets/reference/larynx_carcinoma/larynx_spindle.jpg",
-        "caption": "Spindle cell (sarcomatoid) squamous cell carcinoma with p63 immunohistochemistry confirming squamous lineage.",
-        "credit": "Valerie R. Yanofsky et al.",
+        "caption": "Spindle cell (sarcomatoid) squamous cell carcinoma (p63 IHC): nuclear p63 positivity within atypical spindle cells confirming squamous differentiation.",
+        "credit": "Valerie R. Yanofsky et al., Wikimedia Commons",
         "license": "CC BY 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma_with_immunohistochemistry_for_p63.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Verrucous & basaloid SCC vs benign vocal cord papilloma",
+      "points": [
+       "Verrucous carcinoma: heavily parakeratotic church-spire surface with broad, bulbous, pushing (\"elephant-foot\") rete ridges and minimal cytological atypia — requires deep sampling of the tumour-stroma interface to exclude hybrid conventional SCC.",
+       "Basaloid SCC: aggressive supraglottic/piriform variant with solid lobules of hyperchromatic basaloid cells, peripheral palisading, comedonecrosis and stromal hyalinisation.",
+       "Benign vocal cord squamous papilloma shows delicate fibrovascular cores lined by orderly maturing stratified squamous epithelium without invasion or full-thickness atypia."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Verrucous Carcinoma of the Larynx",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral_carcinoma/verrucous_carcinoma.jpg",
+        "caption": "Verrucous squamous cell carcinoma reference: thick hyperkeratotic papillary fronds and broad pushing bulbous rete pegs with bland cytology (H&E).",
+        "credit": "Philippou et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_penile_verrucous_carcinoma_-_20x.jpg"
+       },
+       {
+        "src": "assets/reference/oral_carcinoma/basaloid_scc.jpg",
+        "caption": "Basaloid squamous cell carcinoma: lobules of high-N:C basaloid cells with peripheral palisading and central comedonecrosis (H&E).",
+        "credit": "Yale Rosen, M.D., Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_Case_247_(8204425344).jpg"
+       },
+       {
+        "src": "assets/reference/larynx_carcinoma/vocal_cord_papilloma.jpg",
+        "caption": "Benign vocal cord squamous papilloma (differential): delicate vascularised papillae lined by orderly maturing squamous epithelium without stromal invasion (H&E).",
+        "credit": "Ed Uthman, M.D., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_Papilloma_of_the_Vocal_Cord_(52184794954).jpg"
        }
       ]
      }
@@ -376,7 +435,65 @@
     "G3: Poorly differentiated",
     "GX: Cannot be assessed",
     "Not applicable"
-   ]
+   ],
+   "reference": {
+    "title": "Laryngeal SCC histological grading (G1–G3)",
+    "intro": "Conventional laryngeal SCC is graded on the worst area of differentiation (G1 well, G2 moderately, G3 poorly differentiated); HPV/p16 testing is not routinely required for conventional keratinising glottic SCC.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Well to moderately differentiated (G1–G2)",
+      "points": [
+       "G1: closely resembles normal stratified squamous epithelium with abundant keratin pearls, conspicuous intercellular bridges and mild-to-moderate nuclear pleomorphism.",
+       "G2: discernible squamous differentiation with focal keratinisation, moderate nuclear pleomorphism and more frequent mitotic figures."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Laryngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral_carcinoma/scc_keratin_pearls.jpg",
+        "caption": "G1 well-differentiated laryngeal SCC: abundant concentric keratin pearls and eosinophilic polygonal cells (H&E).",
+        "credit": "Ed Uthman, M.D., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Keratin_Pearls_in_Squamous_Cell_Carcinoma_of_the_Larynx_(35398275972).jpg"
+       },
+       {
+        "src": "assets/reference/larynx_carcinoma/larynx_scc.jpg",
+        "caption": "G2 moderately differentiated laryngeal SCC: infiltrating cohesive squamous nests with moderate nuclear atypia and focal keratinisation (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Laryngeal_squamous_carcinoma_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Poorly differentiated (G3)",
+      "points": [
+       "G3: immature basaloid or pleomorphic sheets with minimal or absent keratinisation, high mitotic index and prominent necrosis; confirm squamous lineage with p40/p63/CK5/6 where poorly differentiated."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Laryngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral_carcinoma/scc_poorly_diff.jpg",
+        "caption": "G3 poorly differentiated squamous cell carcinoma: irregular sheets of markedly pleomorphic cells with scant keratinisation and high nuclear-to-cytoplasmic ratio (H&E).",
+        "credit": "Cantley et al., Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_poorly_differentiated_squamous_cell_carcinoma.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "lvi",
@@ -432,7 +549,73 @@
     "Invades through outer cortex of thyroid cartilage and/or tissues beyond larynx (trachea, cricoid, strap muscles, thyroid, oesophagus, deep tongue) (pT4a)",
     "Invades prevertebral space, encases carotid artery, or invades mediastinal structures (pT4b)",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "Laryngeal staging landmarks: cartilage, deep muscle & LVI",
+    "intro": "Carefully section the thyroid and cricoid cartilages, anterior commissure, paraglottic space and pre-epiglottic fat pad to separate pT3 (inner cortex erosion, paraglottic/pre-epiglottic space) from pT4a (through outer thyroid cartilage cortex or extralaryngeal tissue).",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Deep laryngeal muscle & cartilage invasion landmarks",
+      "points": [
+       "Inner cortex erosion of the thyroid cartilage (typically entering at ossified marrow spaces near the anterior commissure) = pT3; full-thickness penetration through the outer perichondrium/cortex into strap muscles, thyroid gland or soft tissues of the neck = pT4a.",
+       "Invasion of intrinsic vocalis muscle with preserved vocal fold mobility remains pT1/pT2; invasion of paraglottic space, pre-epiglottic space or vocal cord fixation upstages to pT3."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Laryngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_deep_muscle.jpg",
+        "caption": "Deep skeletal muscle invasion by squamous cell carcinoma reference: infiltrating carcinoma nests dissecting between striated skeletal muscle fibres (document intrinsic vs extralaryngeal strap muscle; H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_in_muscle_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/larynx_carcinoma/larynx_scc_intermed.jpg",
+        "caption": "Invasive laryngeal SCC at intermediate power: destructive stromal invasion requiring mapping of paraglottic fat and thyroid cartilage interfaces (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Laryngeal_squamous_carcinoma_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lymphovascular & perineural invasion in laryngectomy specimens",
+      "points": [
+       "LVI requires cohesive tumour emboli inside an endothelium-lined vascular/lymphatic channel (distinguish from stromal retraction artefact with D2-40 or CD31/ERG if equivocal).",
+       "Both LVI and PNI predict cervical nodal metastasis and inform adjuvant radiotherapy decisions."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Laryngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/larynx_carcinoma/larynx_scc_lvi.jpg",
+        "caption": "Laryngeal squamous cell carcinoma with lymphovascular invasion: malignant squamous embolus filling an endothelium-lined vascular lumen (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Laryngeal_squamous_carcinoma_-_LVI_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_pni.jpg",
+        "caption": "Perineural invasion by squamous cell carcinoma: tumour nests encircling a peripheral nerve bundle (H&E).",
+        "credit": "Valerie R. Yanofsky et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "marginStatus",
@@ -456,7 +639,51 @@
     "Uninvolved by high-grade dysplasia / in situ disease",
     "Involved by high-grade dysplasia / in situ disease",
     "Cannot be assessed"
-   ]
+   ],
+   "reference": {
+    "title": "WHO 5th two-tier laryngeal dysplasia & CIS at mucosal margins",
+    "intro": "WHO 5th recommends a two-tier grading system (low-grade dysplasia vs high-grade dysplasia, with carcinoma in situ retained as a subset of high-grade dysplasia where clinically actionable at laryngeal margins).",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Low-grade vs high-grade dysplasia / CIS at margins",
+      "points": [
+       "Low-grade dysplasia: architectural/cytological atypia confined to the lower half of the epithelium with preserved upper-half maturation and spinous stratification — generally does not mandate re-excision alone.",
+       "High-grade dysplasia / CIS: atypia extending into the upper half to full thickness with loss of polarity, nuclear pleomorphism and suprabasal/high-level mitoses — positive high-grade dysplasia/CIS at a mucosal margin must be clearly flagged."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Laryngeal Squamous Dysplasia",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral/dysplasia_low_grade.jpg",
+        "caption": "Low-grade mucosal squamous dysplasia reference: basal/parabasal crowding and mild nuclear atypia restricted to the lower epithelial half with intact surface maturation (H&E).",
+        "credit": "Lorini et al., Cancers 2021, Fig 2C (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+       },
+       {
+        "src": "assets/reference/oral/dysplasia_high_grade.jpg",
+        "caption": "High-grade mucosal squamous dysplasia reference: disordered maturation, marked nuclear pleomorphism and atypical mitoses extending into the upper epithelial layers (H&E).",
+        "credit": "Lorini et al., Cancers 2021, Fig 2D (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+       },
+       {
+        "src": "assets/reference/skin_scc/bowen_insitu_low.jpg",
+        "caption": "Squamous cell carcinoma in situ reference: full-thickness nuclear pleomorphism, dyskeratosis and suprabasal mitoses with an intact basement membrane (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_-_100x.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "closestMarginMm",

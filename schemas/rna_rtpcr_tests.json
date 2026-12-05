@@ -109,14 +109,16 @@
     "Other RNA RT-PCR fusion assay (specify in notes)"
    ],
    "reference": {
-    "title": "RNA RT-PCR fusion detection & housekeeping control QC",
+    "title": "RNA RT-PCR fusion detection, standard curve & FFPE RNA QC",
     "intro": "FFPE RNA is prone to fragmentation; a negative RT-PCR fusion result is valid ONLY when the endogenous housekeeping transcript (e.g. PGK, ABL1, B2M, or ACTB) amplifies within the validated Ct threshold.",
     "note": "Reference figures are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Housekeeping control & breakpoint caveats",
+      "heading": "Housekeeping control, standard curve linearity & breakpoint caveats",
       "points": [
-       "Always verify housekeeping gene amplification (Ct within QC limits) before reporting 'Fusion transcript not detected'.",
+       "Always verify endogenous housekeeping gene amplification (early Ct within QC limits) before reporting 'No target fusion transcript detected'.",
+       "For quantitative assays (e.g. BCR-ABL1), inspect standard-curve linearity (R^2 > 0.99) and slope/efficiency alongside amplification and derivative melting curves.",
        "Targeted RT-PCR only detects the specific primer-covered exon-exon junctions; atypical breakpoints or alternative fusion partners (e.g. EWSR1-FEV, SS18-SSX4) may require FISH or anchored multiplex RNA NGS."
       ],
       "links": [
@@ -128,10 +130,31 @@
       "images": [
        {
         "src": "assets/reference/rna_rtpcr_tests/rtpcr_curves.jpg",
-        "caption": "Quantitative RT-PCR amplification plot (A) comparing earlier housekeeping gene threshold cycle against target transcripts, with derivative and normalised melting curves (B, C) confirming amplicon specificity.",
-        "credit": "Wikimedia Commons contributor",
+        "caption": "Quantitative RT-PCR amplification plot (A) comparing earlier housekeeping gene (beta-actin, red) threshold cycle against target transcripts, with derivative and normalised melting curves (B, C).",
+        "credit": "Helixitta, Wikimedia Commons",
         "license": "CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:QPCR_results_-_amplification_plot_and_melting_curves.png"
+       },
+       {
+        "src": "assets/reference/rna_rtpcr_tests/abi_standard_curve.jpg",
+        "caption": "Quantitative RT-PCR standard curve plotting Ct against log transcript copy number to verify assay linearity (R^2 > 0.99) and amplification efficiency before reporting quantitative BCR-ABL1 or fusion load.",
+        "credit": "Ca.garcia.s, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:ABI7500-10.jpg"
+       },
+       {
+        "src": "assets/reference/rna_rtpcr_tests/rna_ish_ffpe.jpg",
+        "caption": "Multiplex RNA detection in FFPE tissue demonstrating preservation of endogenous housekeeping transcripts alongside target RNA across formalin-fixed cells.",
+        "credit": "Ryan Jeffs, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:RNA_in_situ_hybridization_in_FFPE_samples.jpg"
+       },
+       {
+        "src": "assets/reference/dna_pcr_tests/pcr_agarose_gel.jpg",
+        "caption": "UV-transilluminated agarose gel electrophoresis showing a molecular weight DNA ladder (left lane) alongside discrete PCR amplicon bands for fragment-size verification.",
+        "credit": "Mnolf, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gel_electrophoresis_2.jpg"
        }
       ]
      }

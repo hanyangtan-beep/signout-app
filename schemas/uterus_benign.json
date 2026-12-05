@@ -750,6 +750,111 @@
           "Uterus, cervix and bilateral adnexa",
           "Uterus, subtotal"
         ]
+      },
+      "reference": {
+        "title": "Endometrium in benign hysterectomy — cycling, polyp & hyperplasia atlas",
+        "intro": "Histological reference for cycling and atrophic endometrium, endometrial polyps, hyperplasia without atypia, and atypical hyperplasia / EIN (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Benign cycling & inactive-atrophic endometrium",
+            "points": [
+              "Proliferative endometrium shows evenly spaced tubular glands lined by pseudostratified columnar cells with mitoses in dense cellular stroma.",
+              "Secretory endometrium progresses from subnuclear vacuoles (early) to tortuous sawtooth glands with luminal secretions and predecidualised stroma (mid/late).",
+              "Inactive / atrophic endometrium shows sparse small tubular or cystically dilated glands lined by flattened cuboidal epithelium without mitoses in fibrous stroma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/proliferative.jpg",
+                "caption": "Proliferative endometrium: regular tubular glands lined by pseudostratified columnar epithelium with mitotic figures in cellular stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Proliferative_phase_endometrium_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/mid_secretory.jpg",
+                "caption": "Mid-secretory endometrium: dilated tortuous glands containing eosinophilic luminal secretions within oedematous stroma (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Secretory_phase_endometrium.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/atrophic_inactive.jpg",
+                "caption": "Inactive / atrophic endometrium: low cuboidal-to-flattened mitotically inactive epithelium lacking stratification or cytological atypia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Inactive_endometrial_epithelium_--_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Endometrial polyp & disordered proliferative endometrium",
+            "points": [
+              "Endometrial polyps show irregularly distributed variably dilated glands set in fibrotic stroma containing characteristic clusters of thick-walled muscular vessels.",
+              "Disordered proliferative endometrium retains a normal gland-to-stroma ratio (< 50% glands) with scattered cystically dilated and branching proliferative glands."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/polyp_low.jpg",
+                "caption": "Benign endometrial polyp: fibrotic stroma containing prominent thick-walled muscular vessels adjacent to irregular dilated glands (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Benign_endometrial_polyp_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/polyp_vessels.jpg",
+                "caption": "Endometrial polyp: haphazardly oriented variably dilated benign glands embedded in dense collagenised stroma (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_non-complex_endometrial_polyp_without_atypia.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/disordered_proliferative.jpg",
+                "caption": "Disordered proliferative endometrium: irregularly contoured dilated proliferative glands maintaining a generous intervening stromal component (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Disordered_proliferative_endometrium_--_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Hyperplasia without atypia vs atypical hyperplasia / EIN",
+            "points": [
+              "Hyperplasia without atypia shows increased gland-to-stroma ratio (> 50%) with variably dilated and branching glands retaining uniform elongated proliferative-type nuclei.",
+              "Atypical hyperplasia / EIN requires crowded glands (> 1 mm, gland area > stroma) displaying distinct cytological demarcation (rounded vesicular nuclei, nucleoli, pale/eosinophilic cytoplasm) from background benign glands—sample the endometrium extensively to exclude carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/hyperplasia_simple.jpg",
+                "caption": "Endometrial hyperplasia without atypia: variably dilated and irregular proliferative glands with mildly increased gland-to-stroma ratio and no cytological atypia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Simple_endometrial_hyperplasia_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/hyperplasia_complex.jpg",
+                "caption": "Crowded endometrial hyperplasia without atypia: branching crowded glands still retaining uniform elongated benign nuclei (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Complex_Hyperplasia_of_the_Endometrium_(no_atypia)_(4745672105).jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/ein_demarcation.jpg",
+                "caption": "Atypical hyperplasia / EIN: abrupt cytological demarcation between crowded atypical pale glands and adjacent benign dark background glands (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometrial_Intraepithelial_Neoplasia_(EIN)_(46262991251).jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/ein_crowding.jpg",
+                "caption": "Atypical hyperplasia / EIN (high power): back-to-back crowded glands with rounded vesicular nuclei, prominent nucleoli, and altered eosinophilic cytoplasm (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_endometrial_intraepithelial_neoplasia_(EIN).jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -792,6 +897,89 @@
           "Uterus, cervix and bilateral adnexa",
           "Uterus, subtotal",
           "Myomectomy"
+        ]
+      },
+      "reference": {
+        "title": "Uterine leiomyoma variants, necrosis & STUMP / leiomyosarcoma distinction",
+        "intro": "Histological reference for conventional leiomyoma, cellular and bizarre-nuclei variants, infarct-type vs coagulative tumour cell necrosis, and STUMP / LMS criteria (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Conventional leiomyoma & hyaline degeneration",
+            "points": [
+              "Circumscribed intersecting fascicles of bland uniform spindle smooth muscle cells with cigar-shaped blunt-ended nuclei, abundant eosinophilic fibrillary cytoplasm, minimal atypia, and low mitotic activity.",
+              "Hyaline degeneration produces paucicellular eosinophilic collagenous zones—common in postmenopausal or long-standing leiomyomas."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/leiomyoma_conventional.jpg",
+                "caption": "Conventional uterine leiomyoma: well-circumscribed intersecting fascicles of uniform bland smooth muscle cells without nuclear atypia or necrosis (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_uterine_leiomyoma.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/leiomyoma_postmenopausal.jpg",
+                "caption": "Hyalinised uterine leiomyoma: transition from cellular bland smooth muscle fascicles (right) into paucicellular eosinophilic hyaline collagenous degeneration (left) (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_leiomyoma_in_a_postmenopausal_uterus,_intermediate_magnification.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Cellular leiomyoma & leiomyoma with bizarre nuclei (symplastic)",
+            "points": [
+              "Cellular leiomyoma exhibits markedly increased cellularity compared with native myometrium, often with prominent thick-walled blood vessels and cleft-like spaces (distinguish from endometrial stromal nodule using desmin / h-caldesmon / CD10).",
+              "Leiomyoma with bizarre nuclei displays patchy or diffuse markedly pleomorphic hyperchromatic/smudged giant nuclei (often with nuclear pseudoinclusions) in the absence of coagulative tumour cell necrosis and with low mitotic counts (< 10/10 HPF); screen for FH-deficient morphology (alveolar oedema, staghorn vessels, eosinophilic globules, cherry-red macronucleoli)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/leiomyoma_cellular.jpg",
+                "caption": "Highly cellular uterine leiomyoma: densely cellular uniform smooth muscle proliferation containing characteristic thick-walled muscular blood vessels (H&E).",
+                "credit": "Amarvinita, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Highly_cellular_leiomyoma_on_showing_thick_walled_vessels_at_20x.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/leiomyoma_bizarre_nuclei.jpg",
+                "caption": "Leiomyoma with bizarre nuclei (symplastic / atypical leiomyoma): scattered enlarged hyperchromatic smudged nuclei lacking tumour cell necrosis or high mitotic counts (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Atypical_leiomyoma_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Infarct-type necrosis vs coagulative tumour cell necrosis (STUMP / LMS)",
+            "points": [
+              "Infarct-type (ischaemic / hyaline) necrosis shows an interposed zone of granulation tissue, hyalinisation, or fibrosis between viable smooth muscle and mummified necrotic cells—benign (common after embolisation, progestogens, or tranexamic acid).",
+              "Coagulative tumour cell necrosis displays an abrupt sharp transition directly from viable atypical tumour cells to geographic necrotic zones with ghost nuclear debris and perivascular preservation—together with diffuse moderate-to-severe atypia and >= 10 mitoses/10 HPF (>= 2 of 3 Stanford criteria = leiomyosarcoma; equivocal/borderline combinations = STUMP)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/leiomyoma_infarct_necrosis.jpg",
+                "caption": "Infarct-type necrosis in a uterine leiomyoma: hyalinised/reactive transition zone separating viable bland smooth muscle fascicles from eosinophilic ischaemic necrosis (H&E).",
+                "credit": "Amarvinita, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Leiomyoma_with_changes_secondary_to_tranexamic_acid_treatment_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/uterine_sarcoma/uterine_lms.jpg",
+                "caption": "Uterine leiomyosarcoma (contrast with benign leiomyoma): hypercellular fascicles with diffuse moderate-to-severe nuclear pleomorphism, hyperchromasia, and brisk mitotic activity (H&E).",
+                "credit": "Eiji Kobayashi et al.",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_leiomyosarcoma.jpg"
+              },
+              {
+                "src": "assets/reference/soft_tissue_sarcoma/sarcoma_necrosis.jpg",
+                "caption": "Coagulative tumour cell necrosis: abrupt geographic transition from viable malignant spindle cells directly into necrotic tumour debris without interposed hyalinisation (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Giant_Cell_Neoplasm_of_Subcutaneous_Tissue_(6169098501).jpg"
+              }
+            ]
+          }
         ]
       }
     },
@@ -990,6 +1178,51 @@
           "Uterus, cervix and bilateral adnexa",
           "Uterus, subtotal"
         ]
+      },
+      "reference": {
+        "title": "Adenomyosis & endometrial stromal sarcoma pitfall",
+        "intro": "Histological reference confirming benign adenomyosis and distinguishing it from low-grade endometrial stromal sarcoma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Adenomyosis (endometrial glands & stroma within myometrium)",
+            "points": [
+              "Islands of benign inactive or cycling endometrial glands invested by a cuff of bland endometrial-type stroma located deep to the endomyometrial junction (>= 2.5 mm or > 1 low-power field), surrounded by hypertrophic smooth muscle.",
+              "Distinguish adenomyosis involving deep vessels/myometrium from myoinvasive endometrioid carcinoma by the presence of benign endometrial stroma and absence of desmoplastic stromal response or malignant glandular atypia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/adenomyosis_low.jpg",
+                "caption": "Uterine adenomyosis (low power): benign endometrial glands enveloped by basophilic endometrial stroma deeply embedded within hypertrophic myometrial smooth muscle (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Uterine_adenomyosis_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/adenomyosis_high.jpg",
+                "caption": "Uterine adenomyosis (intermediate power): cytologically bland endometrial gland cuffed by uniform endometrial stroma sharply bordered by smooth muscle (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Uterine_adenomyosis_--_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Differential diagnosis: low-grade endometrial stromal sarcoma (LG-ESS)",
+            "points": [
+              "LG-ESS forms destructive, tongue-like permeative islands of uniform small blue stromal cells around delicate spiral arterioles without benign endometrial glands, often with lymphovascular invasion (CD10+, ER/PR+, JAZF1::SUZ12)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterine_sarcoma/lg_ess.jpg",
+                "caption": "Low-grade endometrial stromal sarcoma: dense sheets of uniform oval stromal cells surrounding spiral arterioles without benign glands—do not misdiagnose as gland-poor adenomyosis (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometrial_stromal_sarcoma_-_very_high_mag.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1009,6 +1242,73 @@
         "is": [
           "Uterus and cervix, total hysterectomy",
           "Uterus, cervix and bilateral adnexa"
+        ]
+      },
+      "reference": {
+        "title": "Cervix in benign hysterectomy — Nabothian cyst, metaplasia & LSIL / HSIL",
+        "intro": "Histological reference for benign cervical transformation-zone findings and incidental squamous intraepithelial lesions (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Benign cervix: Nabothian cyst & squamous metaplasia",
+            "points": [
+              "Nabothian cysts are benign mucin-filled endocervical retention cysts lined by flattened, cuboidal, or columnar mucinous epithelium without atypia.",
+              "Immature squamous metaplasia undermines endocervical columnar epithelium at the transformation zone and mimics HSIL—lack of nuclear pleomorphism, absence of high-level mitoses, and negative/patchy p16 confirm benign metaplasia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/nabothian_cyst.jpg",
+                "caption": "Nabothian cysts of the uterine cervix: dilated endocervical retention cysts filled with pale mucin and lined by a single layer of bland flattened-to-cuboidal epithelium (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histology_of_nabothian_cysts_on_cervical_biopsy.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/cervical_squamous_metaplasia.jpg",
+                "caption": "Cervical squamous metaplasia: benign stratified metaplastic squamous epithelium undermining residual mucinous endocervical columnar cells without significant nuclear atypia (H&E).",
+                "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Squamous_metaplasia.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Cervical LSIL (CIN 1) & HSIL (CIN 2/3) with p16 immunohistochemistry",
+            "points": [
+              "LSIL (CIN 1) shows preserved superficial maturation with prominent koilocytes (wrinkled hyperchromatic 'raisinoid' nuclei, binucleation, sharply defined perinuclear haloes) and atypia limited to the lower third.",
+              "HSIL (CIN 2/3) shows basal-type high-N:C atypical cells extending through the middle-to-full thickness with suprabasal mitoses and strong continuous block-positive p16; embed the entire cervix to exclude invasion."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/cervix_lsil.jpg",
+                "caption": "Cervical LSIL (CIN 1) at the squamocolumnar junction: normal ectocervix (left) transitioning to prominent superficial koilocytes with preserved maturation (centre) (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CIN_1_(Low-grade_Squamous_Intraepithelial_Lesion),_Squamocolumnar_Junction_of_the_Cervix_(5916228633).jpg"
+              },
+              {
+                "src": "assets/reference/cervical_carcinoma/hsil_cin3.jpg",
+                "caption": "Cervical HSIL (CIN 3): full-thickness loss of squamous maturation with crowded hyperchromatic high-N:C nuclei and suprabasal mitoses (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Cervical_squamous_cell_carcinoma_in_situ.jpg"
+              },
+              {
+                "src": "assets/reference/lower_genital/p16_block_hsil.jpg",
+                "caption": "p16 immunohistochemistry in HSIL: strong continuous diffuse nuclear and cytoplasmic ('block-type') positivity starting at the basal layer.",
+                "credit": "Nephron, Wikimedia Commons, full figure",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High-grade_squamous_intraepithelial_lesion_-_p16_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lower_genital/p16_mosaic.jpg",
+                "caption": "p16 patchy / mosaic (non-block-type) staining: discontinuous scattered staining pattern favouring benign metaplasia or LSIL rather than HSIL.",
+                "credit": "Haddad et al., Einstein (Sao Paulo) 2025, Fig 3, panel A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12539858/"
+              }
+            ]
+          }
         ]
       }
     },
@@ -1066,6 +1366,104 @@
             ]
           }
         ]
+      },
+      "reference": {
+        "title": "Fallopian tube & benign adnexal findings (including STIC)",
+        "intro": "Histological reference for benign fallopian tube and ovarian lesions alongside incidental serous tubal intraepithelial carcinoma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Fallopian tube: normal plicae, hydrosalpinx / oedema, salpingitis & paratubal cyst",
+            "points": [
+              "Hydrosalpinx results from chronic distal tubal obstruction and manifests as a thin-walled dilated lumen with attenuated, flattened, or blunted plicae.",
+              "Chronic salpingitis exhibits thickened fibrotic or fused plicae ('follicular salpingitis') with chronic lymphoplasmacytic inflammation.",
+              "Paratubal (hydatid of Morgagni / Müllerian) cysts are thin-walled simple cysts lined by a single layer of bland ciliated cuboidal-to-columnar epithelium."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/fallopian_tube_normal.jpg",
+                "caption": "Normal fallopian tube cross-section: delicate arborising mucosal plicae lined by benign ciliated and secretory epithelium within a muscular wall (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Normal_Fallopian_Tube,_Human.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/fallopian_tube_hydrosalpinx_oedema.jpg",
+                "caption": "Dilated oedematous fallopian tube plicae (hydrosalpinx / tubal oedema pattern): markedly distended, blunted, fluid-filled plicae lined by attenuated benign tubal epithelium (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_edematous_fallopian_tubes.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/salpingitis_tube.jpg",
+                "caption": "Salpingitis: broadened, inflamed, congested fallopian tube plicae with intraluminal inflammatory exudate (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Salpingitis_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/paratubal_cyst.jpg",
+                "caption": "Paratubal cyst: thin fibrous cyst wall lined by a single layer of bland simple ciliated cuboidal epithelium without atypia or stratification (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_paratubal_cyst.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Benign ovarian lesions: endometriosis & serous cystadenoma",
+            "points": [
+              "Ovarian endometriosis requires endometrial-type glands and/or stroma, commonly accompanied by haemorrhage and haemosiderin-laden macrophages (endometriotic cyst / endometrioma).",
+              "Ovarian serous cystadenoma is a benign unilocular or multilocular cyst lined by a single layer of bland ciliated tubal-type serous epithelium without hierarchical papillary tufting (excluding serous borderline tumour)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/ovarian_endometriosis.jpg",
+                "caption": "Ovarian endometriosis: benign endometrial-type glands surrounded by cellular endometrial stroma abutting fibrotic ovarian cortex (left) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/serous_cystadenoma.jpg",
+                "caption": "Ovarian serous cystadenoma: benign simple fibrous cyst wall (top) lined by a single flat layer of bland tubal-type serous epithelium overlying ovarian stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_serous_cystadenoma_-_alt_--_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Serous tubal intraepithelial carcinoma (STIC) & p53 immunohistochemistry",
+            "points": [
+              "Examine SEE-FIM fimbrial sections carefully for STIC: abrupt transition to stratified markedly pleomorphic non-ciliated epithelium with loss of polarity, nuclear rounding, prominent nucleoli, and mitoses.",
+              "Confirm with p53 (aberrant diffuse strong overexpression or complete null absence in >= 12 consecutive secretory cells) and elevated Ki-67 (> 10%)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_he.jpg",
+                "caption": "Serous tubal intraepithelial carcinoma (STIC): stratified pleomorphic fimbrial epithelium with loss of polarity and prominent nucleoli (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_high.jpg",
+                "caption": "STIC on p53 immunohistochemistry: sharp demarcation between diffusely strong mutant-overexpressing STIC epithelium and adjacent wild-type tubal cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/p53_wildtype.jpg",
+                "caption": "p53 wild-type (normal) staining pattern: variable heterogeneous nuclear staining intensity across benign epithelium.",
+                "credit": "Köbel M, Ronnett BM, Singh N, Soslow RA, Gilks CB, McCluggage WG, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_endometrial_endometrioid_carcinoma_with_wild-type_pattern_of_p53_expression.png"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1111,6 +1509,72 @@
                 "is": [
                   "Bilateral tubes"
                 ]
+              }
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "Fallopian tube findings & STIC assessment (salpingectomy)",
+        "intro": "Histological reference for benign fallopian tube pathology, paratubal cysts, and SEE-FIM fimbrial screening for p53 signature / STIL / STIC (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Normal tube, hydrosalpinx / oedema, salpingitis & paratubal cyst",
+            "points": [
+              "Hydrosalpinx shows dilated luminal calibre with thinned, flattened plicae; chronic salpingitis shows thickened, fused, chronically inflamed plicae.",
+              "Paratubal cysts are lined by a single flat-to-cuboidal ciliated Müllerian layer without stratification or atypia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/uterus_benign/fallopian_tube_normal.jpg",
+                "caption": "Normal fallopian tube cross-section: delicate branching mucosal plicae lined by benign tubal epithelium (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Normal_Fallopian_Tube,_Human.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/fallopian_tube_hydrosalpinx_oedema.jpg",
+                "caption": "Dilated oedematous fallopian tube plicae (hydrosalpinx / tubal oedema pattern): markedly distended blunted plicae lined by attenuated benign epithelium (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_edematous_fallopian_tubes.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/salpingitis_tube.jpg",
+                "caption": "Salpingitis: broadened inflamed fallopian tube plicae with intraluminal inflammatory exudate (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Salpingitis_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/uterus_benign/paratubal_cyst.jpg",
+                "caption": "Paratubal cyst: thin fibrous wall lined by simple ciliated cuboidal epithelium (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_paratubal_cyst.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Serous tubal intraepithelial carcinoma (STIC) & p53 immunohistochemistry",
+            "points": [
+              "Distinguish p53 signature (morphologically normal, aberrant p53, low Ki-67 < 10%) and STIL (borderline atypia) from STIC (unequivocal high-grade atypia, aberrant p53, Ki-67 > 10%)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_he.jpg",
+                "caption": "Serous tubal intraepithelial carcinoma (STIC): stratified markedly atypical fimbrial epithelium with loss of polarity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/stic_p53_high.jpg",
+                "caption": "STIC on p53 immunohistochemistry: strong diffuse nuclear overexpression sharply contrasting with adjacent benign tubal cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_tubal_intraepithelial_carcinoma_-_p53_--_high_mag.jpg"
               }
             ]
           }

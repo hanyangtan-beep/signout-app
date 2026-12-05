@@ -178,9 +178,9 @@ test('GI & Gynae galleries: open-licence JPEGs <= 900px/150kB, ExpertPath links,
     gi_net: { folder: 'assets/reference/gi_net', files: 6 },
     small_intestine_carcinoma: { folder: 'assets/reference/small_intestine_carcinoma', files: 5 },
     anal_carcinoma: { folder: 'assets/reference/anal_carcinoma', files: 5 },
-    vaginal_carcinoma: { folder: 'assets/reference/vaginal_carcinoma', files: 3 },
-    uterine_sarcoma: { folder: 'assets/reference/uterine_sarcoma', files: 4 },
-    gtd: { folder: 'assets/reference/gtd', files: 4 }
+    vaginal_carcinoma: { folder: 'assets/reference/vaginal_carcinoma', files: 7 },
+    uterine_sarcoma: { folder: 'assets/reference/uterine_sarcoma', files: 9 },
+    gtd: { folder: 'assets/reference/gtd', files: 7 }
   };
 
   for (const [id, spec] of Object.entries(EXPECTED)) {

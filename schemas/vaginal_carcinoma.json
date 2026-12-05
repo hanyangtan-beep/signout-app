@@ -2,7 +2,7 @@
  "id": "vaginal_carcinoma",
  "version": "2026.11",
  "name": "Vaginal carcinoma resection",
- "shortName": "Vagina \u00b7 carcinoma resection",
+ "shortName": "Vagina · carcinoma resection",
  "label": "Vagina Ca",
  "organ": "VAGINA",
  "system": "Gynae",
@@ -237,15 +237,15 @@
     "Other (specify)"
    ],
    "reference": {
-    "title": "Vaginal carcinoma histologic types (WHO 5th)",
+    "title": "Vaginal carcinoma histological types (WHO 5th)",
     "intro": "Primary vaginal carcinoma is diagnosed only after excluding primary cervical, vulval, or endometrial extension. HPV status separates HPV-associated from HPV-independent vaginal SCC.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Squamous cell carcinoma (HPV-associated vs HPV-independent) & HSIL",
+      "heading": "Squamous cell carcinoma (HPV-associated vs HPV-independent) & HSIL (VaIN)",
       "points": [
-       "HPV-associated SCC: basaloid or non-keratinising nests with diffuse block-type p16 positivity and adjacent VaIN 2\u20133 (HSIL).",
-       "HPV-independent SCC: keratinising nests with p16 negative/patchy and often abnormal p53."
+       "HPV-associated SCC: basaloid or non-keratinising nests with diffuse block-type p16 positivity and adjacent VaIN 2–3 (HSIL).",
+       "HPV-independent SCC: keratinising nests with keratin pearls, negative/patchy p16 and frequently abnormal mutant-type p53."
       ],
       "links": [
        {
@@ -257,17 +257,38 @@
        {
         "src": "assets/reference/vaginal_carcinoma/hsil_vagina.jpg",
         "caption": "High-grade squamous intraepithelial lesion (HSIL / VaIN): full-thickness atypical basaloid proliferation beside normal epithelium (H&E).",
-        "credit": "Mikael H\u00e4ggstr\u00f6m",
+        "credit": "Mikael Häggström",
         "license": "CC0",
         "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high-grade_squamous_intraepithelial_lesion_(HSIL)_of_vulva.jpg"
+       },
+       {
+        "src": "assets/reference/vaginal_carcinoma/vagina_basaloid_scc.jpg",
+        "caption": "Basaloid squamous cell carcinoma (HPV-associated prototype): invasive nests of hyperchromatic basaloid cells with peripheral palisading in desmoplastic stroma (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_Case_275_Lobectomy_(9571648567).jpg"
+       },
+       {
+        "src": "assets/reference/vaginal_carcinoma/vagina_p16_block.jpg",
+        "caption": "Block-positive p16 immunohistochemistry (HPV-associated SCC): strong continuous diffuse nuclear and cytoplasmic positivity confirming high-risk HPV-driven pathway.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_p16_in_cervical_squamous_cell_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/vaginal_carcinoma/vagina_keratinising_scc.jpg",
+        "caption": "Keratinising squamous cell carcinoma (HPV-independent prototype): infiltrating nests of mature eosinophilic squamous cells with prominent keratin pearls (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_cell_carcinoma_2.jpg"
        }
       ]
      },
      {
       "heading": "Clear cell carcinoma (DES-related and sporadic)",
       "points": [
-       "Tubulocystic, papillary and solid patterns lined by hobnail and clear cells with glycogen-rich cytoplasm; PAX8+, HNF1B+, Napsin A+.",
-       "May arise from atypical vaginal adenosis or endometriosis."
+       "Tubulocystic, papillary and solid patterns lined by hobnail and clear cells with glycogen-rich cytoplasm; PAX8+, HNF1B+, Napsin A+, ER/PR-.",
+       "May arise from atypical vaginal adenosis (including diethylstilboestrol-related adenosis) or vaginal endometriosis."
       ],
       "links": [
        {
@@ -282,6 +303,20 @@
         "credit": "Yale Rosen",
         "license": "CC BY-SA 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_with_focal_clear_cell_change_(5765883962).jpg"
+       },
+       {
+        "src": "assets/reference/ovary_ft_peritoneum/clear_cell_hobnail.jpg",
+        "caption": "Müllerian clear cell carcinoma (tubulocystic hobnail reference): dilated tubules lined by atypical hobnail cells with projecting hyperchromatic nuclei and clear glycogen-rich cytoplasm (H&E).",
+        "credit": "Amarvinita, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:High_magnification_of_tubulocystic_clear_cell_carcinoma_of_ovary.jpg"
+       },
+       {
+        "src": "assets/reference/vaginal_carcinoma/vagina_des_adenosis.jpg",
+        "caption": "Diethylstilboestrol (DES)-related vaginal adenosis (precursor background): mucinous glandular pools and metaplastic squamous pegs beneath vaginal epithelium (H&E).",
+        "credit": "National Cancer Institute, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Diethylstilbestrol_(des)_cervix_(70).jpg"
        }
       ]
      },
@@ -301,7 +336,7 @@
        {
         "src": "assets/reference/vaginal_carcinoma/endometrioid_adeno.jpg",
         "caption": "Endometrioid adenocarcinoma: confluent back-to-back malignant glands with mucinous/squamous metaplasia (H&E).",
-        "credit": "Mikael H\u00e4ggstr\u00f6m",
+        "credit": "Mikael Häggström",
         "license": "CC0",
         "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_grade_2_endometrioid_endometrial_adenocarcinoma_with_mucinous_differentiation,_high_magnification.jpg"
        }
@@ -439,7 +474,7 @@
    "default": "All margins uninvolved by invasive carcinoma and intraepithelial neoplasia",
    "options": [
     "All margins uninvolved by invasive carcinoma and intraepithelial neoplasia",
-    "Uninvolved by invasive carcinoma; high-grade intraepithelial lesion (VaIN 2\u20133) at margin",
+    "Uninvolved by invasive carcinoma; high-grade intraepithelial lesion (VaIN 2–3) at margin",
     "Involved by invasive carcinoma",
     "Cannot be assessed"
    ]
@@ -452,7 +487,7 @@
    "default": "Uninvolved by invasive carcinoma and intraepithelial neoplasia",
    "options": [
     "Uninvolved by invasive carcinoma and intraepithelial neoplasia",
-    "Uninvolved by invasive carcinoma; VaIN 2\u20133 at margin",
+    "Uninvolved by invasive carcinoma; VaIN 2–3 at margin",
     "Involved by invasive carcinoma",
     "Cannot be assessed"
    ]
@@ -465,7 +500,7 @@
    "default": "Uninvolved by invasive carcinoma and intraepithelial neoplasia",
    "options": [
     "Uninvolved by invasive carcinoma and intraepithelial neoplasia",
-    "Uninvolved by invasive carcinoma; VaIN 2\u20133 at margin",
+    "Uninvolved by invasive carcinoma; VaIN 2–3 at margin",
     "Involved by invasive carcinoma",
     "Cannot be assessed"
    ]

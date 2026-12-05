@@ -329,14 +329,189 @@
    ],
    "reference": {
     "title": "WHO 5th salivary gland carcinomas & AJCC 9th staging",
-    "intro": "Report histologic subtype, grade/high-grade transformation, capsular invasion depth for carcinoma ex pleomorphic adenoma (intracapsular = pTis; minimally invasive <= 4–6 mm vs widely invasive), and AJCC 9th pN (pN1 = 1–3 nodes without ENE; pN2 = > 3 nodes or any definitive ENE).",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "Report histological subtype, grade or high-grade transformation, capsular invasion depth for carcinoma ex pleomorphic adenoma (intracapsular = pTis; minimally invasive <= 4–6 mm vs widely invasive), and AJCC 9th pN (pN1 = 1–3 nodes without ENE; pN2 = > 3 nodes or any definitive ENE).",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
+     {
+      "heading": "Mucoepidermoid carcinoma (MEC)",
+      "points": [
+       "Triphasic population of mucocytes (intracytoplasmic mucin, highlighted by AB-PAS or mucicarmine), intermediate cells and epidermoid (squamoid) cells forming cystic and solid nests.",
+       "Molecularly defined by CRTC1/CRTC3::MAML2 rearrangement in most low- and intermediate-grade tumours; grade using AFIP, Brandwein or MSKCC criteria (cystic proportion, PNI, necrosis, mitoses, anaplasia)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Mucoepidermoid Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_carcinoma/mec_intermed.jpg",
+        "caption": "Mucoepidermoid carcinoma (intermediate magnification): cystic and solid epithelial nests containing clear mucocytes admixed with intermediate and epidermoid cells (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_-_2_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/mec_high.jpg",
+        "caption": "Mucoepidermoid carcinoma (high magnification): bland polygonal intermediate cells and intracytoplasmic mucin-containing goblet-like mucocytes without overt keratin pearls (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_-_2_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/mec_abpas.jpg",
+        "caption": "Mucoepidermoid carcinoma (AB-PAS stain): alcian blue/PAS-positive intracytoplasmic and luminal mucin confirming true mucocyte differentiation.",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_(1)_AB-PAS_stain.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Adenoid cystic carcinoma (AdCC)",
+      "points": [
+       "Biphasic ductal (CD117+, CK7+) and abluminal myoepithelial (p63+, SOX10+, SMA+) cells arranged in cribriform (\"Swiss cheese\" pseudocysts containing basophilic myxoid/hyaline basement-membrane material), tubular or solid sheets.",
+       "MYB or MYBL1::NFIB translocation drives overexpression of MYB; always quantify % solid component (> 30% solid or comedonecrosis signifies high-grade behaviour) and search carefully for perineural invasion."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Adenoid Cystic Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_carcinoma/adcc_cribriform.jpg",
+        "caption": "Adenoid cystic carcinoma (intermediate magnification): classic cribriform lobules punched out by basophilic mucoid pseudocysts with infiltrating margins (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_cystic_carcinoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/adcc_high.jpg",
+        "caption": "Adenoid cystic carcinoma (high magnification): angulated hyperchromatic basaloid myoepithelial nuclei surrounding hyaline/basophilic pseudolumens and small true ductal lumens (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_cystic_carcinoma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/adcc_comedo.jpg",
+        "caption": "Solid-pattern adenoid cystic carcinoma with comedonecrosis: confluent sheets of basaloid cells with central necrosis indicating high-grade disease (> 30% solid architecture; H&E).",
+        "credit": "Niels Olson, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_cystic_carcinoma_with_comedonecrosis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Acinic cell carcinoma",
+      "points": [
+       "Serous acinar differentiation with abundant basophilic, finely granular (zymogen-rich, PAS-diastase-resistant) cytoplasm arranged in solid, microcystic, papillary-cystic or follicular patterns; lymphoid stroma is frequent.",
+       "Confirmed by diffuse nuclear NR4A3 overexpression (t(4;9) enhancer hijacking) and strong apical/membranous DOG1 and SOX10 positivity; exclude secretory carcinoma (S100+/mammaglobin+/DOG1-)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Acinic Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_carcinoma/acinic_cell_intermed.jpg",
+        "caption": "Acinic cell carcinoma (intermediate magnification): solid and microcystic sheets of uniform serous acinar cells with characteristic purplish granular cytoplasm (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acinic_cell_carcinoma_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/acinic_cell_high.jpg",
+        "caption": "Acinic cell carcinoma (very high magnification): polygonal tumour cells packed with basophilic cytoplasmic zymogen granules and small eccentric bland nuclei (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acinic_cell_carcinoma_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Salivary duct carcinoma (SDC)",
+      "points": [
+       "High-grade apocrine adenocarcinoma closely resembling mammary ductal carcinoma in situ and invasive ductal carcinoma: Roman-bridge cribriform ducts, central comedonecrosis, abundant pink granular cytoplasm and marked nuclear pleomorphism.",
+       "Consistently positive for androgen receptor (AR, strong diffuse nuclear) and GATA3, with HER2 overexpression/amplification in ~30–40%; frequently represents the malignant component of carcinoma ex pleomorphic adenoma."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Salivary Duct Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_carcinoma/sdc_intermed.jpg",
+        "caption": "Salivary duct carcinoma (intermediate magnification): expanded cribriform and solid ducts with central comedonecrosis infiltrating desmoplastic stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Salivary_duct_carcinoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/sdc_high.jpg",
+        "caption": "Salivary duct carcinoma (high magnification): pleomorphic apocrine cells with abundant eosinophilic cytoplasm, vesicular nuclei, prominent nucleoli and brisk mitoses (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Salivary_duct_carcinoma_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Secretory, polymorphous & epithelial-myoepithelial carcinomas",
+      "points": [
+       "Secretory carcinoma (ETV6::NTRK3, rarely ETV6::RET): microcystic, papillary and follicular spaces filled with bubbly eosinophilic colloid-like secretions; strongly S100+, mammaglobin+, pan-TRK+ and DOG1/NR4A3 negative.",
+       "Polymorphous adenocarcinoma (PRKD1/2/3 alterations): architectural diversity (tubules, cords, single-file \"Indian filing\", targetoid perineural whorls) paired with uniform optically clear/ground-glass nuclei; S100+, p63+, p40-.",
+       "Epithelial-myoepithelial carcinoma (HRAS mutated): classic biphasic tubules with an inner dark eosinophilic ductal layer cuffed by outer clear glycogen-rich myoepithelial cells (p63+/SMA+/calponin+)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Salivary Gland Carcinomas",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_carcinoma/secretory_ca.jpg",
+        "caption": "Secretory carcinoma (medium power): lobulated microcystic and follicular architecture containing abundant bubbly eosinophilic secretions (H&E).",
+        "credit": "NormanDy, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mammary_analogue_secretory_carcinoma_(H%26E,_medium_power).jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/secretory_s100.jpg",
+        "caption": "Secretory carcinoma (S100 immunohistochemistry): diffuse strong nuclear and cytoplasmic S100 positivity supporting secretory carcinoma over acinic cell carcinoma.",
+        "credit": "NormanDy, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mammary_analogue_secretory_carcinoma_(S100immunohistochemstry,_low_power).jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/polymorphous_adeno.jpg",
+        "caption": "Polymorphous adenocarcinoma (high magnification): bland uniform oval nuclei with open chromatin arranged in diverse tubular, trabecular and whorled patterns (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polymorphous_low-grade_adenocarcinoma_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/emc_high.jpg",
+        "caption": "Epithelial-myoepithelial carcinoma (high magnification): biphasic ducts showing inner cuboidal eosinophilic luminal cells surrounded by a prominent outer cuff of clear myoepithelial cells (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Epithelial-myoepithelial_carcinoma_-_high_mag.jpg"
+       }
+      ]
+     },
      {
       "heading": "Carcinoma ex pleomorphic adenoma (Ca ex PA)",
       "points": [
        "Malignant epithelial neoplasm (most commonly salivary duct carcinoma, adenocarcinoma NOS, or myoepithelial carcinoma) arising within a pre-existing or residual hyalinised/chondromyxoid pleomorphic adenoma (PLAG1 or HMGA2 rearranged).",
-       "Intracapsular (non-invasive) Ca ex PA is staged as pTis; measure maximum distance of invasion beyond the PA capsule for minimally invasive vs widely invasive disease."
+       "Intracapsular (non-invasive) Ca ex PA is staged as pTis; measure maximum distance of invasion beyond the PA capsule to separate minimally invasive from widely invasive disease."
       ],
       "links": [
        {
@@ -346,26 +521,18 @@
       ],
       "images": [
        {
+        "src": "assets/reference/salivary_carcinoma/ca_ex_pa_low.jpg",
+        "caption": "Carcinoma ex pleomorphic adenoma (low magnification): residual benign parotid parenchyma (left) and fibrous capsule bordering benign pleomorphic adenoma (upper right) transitioning into infiltrating carcinoma (lower right; H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Carcinoma_ex_pleomorphic_adenoma_--_low_mag.jpg"
+       },
+       {
         "src": "assets/reference/salivary_carcinoma/ca_ex_pa.jpg",
-        "caption": "Carcinoma ex pleomorphic adenoma: high-grade infiltrating carcinoma arising adjacent to hyalinised pleomorphic adenoma (H&E).",
-        "credit": "Nephron",
+        "caption": "Carcinoma ex pleomorphic adenoma (intermediate magnification): high-grade infiltrating carcinoma arising adjacent to hyalinised pleomorphic adenoma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Carcinoma_ex_pleomorphic_adenoma_--_intermed_mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Molecularly defined WHO 5th salivary gland carcinomas",
-      "points": [
-       "Mucoepidermoid carcinoma: CRTC1/CRTC3::MAML2 fusion; grade using AFIP/Brandwein/MSKCC criteria (cystic component, PNI, necrosis, mitoses, anaplasia).",
-       "Adenoid cystic carcinoma: MYB/MYBL1::NFIB fusion; record % solid growth (> 30% solid = high-grade behaviour) and perineural invasion.",
-       "Acinic cell carcinoma: NR4A3 nuclear overexpression; Secretory carcinoma: ETV6::NTRK3 (S100+/mammaglobin+/DOG1-); Hyalinising clear cell carcinoma: EWSR1::ATF1; Microsecretory adenocarcinoma: MEF2C::SS18.",
-       "Salivary duct carcinoma: apocrine comedonecrosis morphology; test AR (strongly positive) and HER2 (IHC/ISH) for targeted therapy."
-      ],
-      "links": [
-       {
-        "label": "ExpertPath: Salivary Gland Carcinomas",
-        "url": "https://app.expertpath.com/"
        }
       ]
      }
@@ -396,7 +563,73 @@
     "High-grade transformation present",
     "GX: Cannot be assessed",
     "Not applicable"
-   ]
+   ],
+   "reference": {
+    "title": "Salivary gland carcinoma grading & high-grade transformation",
+    "intro": "Grading criteria are subtype-specific: mucoepidermoid carcinoma uses point-based histological grading (cystic ratio, PNI, necrosis, mitoses, anaplasia), adenoid cystic carcinoma tracks > 30% solid growth, and low-grade entities can undergo abrupt high-grade transformation.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Low- to intermediate-grade morphology",
+      "points": [
+       "Well-formed microcystic/glandular architecture, abundant mucocytes or zymogen granules, uniform nuclei with low mitotic rate (< 2–4/2 mm²), and absence of confluent tumour necrosis.",
+       "In adenoid cystic carcinoma, tubular and cribriform patterns with < 30% solid growth represent grade 1–2 disease (still clinically aggressive with late distant relapse)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Salivary Gland Carcinomas",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_carcinoma/mec_intermed.jpg",
+        "caption": "Low- to intermediate-grade MEC: prominent cystic spaces, abundant mucocytes and low-grade cytological atypia without necrosis (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_-_2_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/acinic_cell_intermed.jpg",
+        "caption": "Conventional low-grade acinic cell carcinoma: uniform basophilic acinar lobules without necrosis, pleomorphism or brisk mitoses (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acinic_cell_carcinoma_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "High-grade disease & high-grade transformation",
+      "points": [
+       "Intrinsically high-grade entities include salivary duct carcinoma, high-grade MEC, solid-pattern AdCC (> 30% solid or comedonecrosis), and most widely invasive Ca ex PA.",
+       "High-grade transformation (\"dedifferentiation\") in acinic cell, adenoid cystic, epithelial-myoepithelial or secretory carcinoma shows abrupt transition to solid sheets with marked pleomorphism, comedonecrosis, brisk mitoses and high Ki-67."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Salivary Duct Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_carcinoma/adcc_comedo.jpg",
+        "caption": "High-grade (solid) adenoid cystic carcinoma: confluent basaloid sheets with central comedonecrosis portending aggressive course (H&E).",
+        "credit": "Niels Olson, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_cystic_carcinoma_with_comedonecrosis.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/sdc_intermed.jpg",
+        "caption": "Salivary duct carcinoma: prototypical high-grade salivary adenocarcinoma with cribriform comedonecrosis and desmoplastic invasion (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Salivary_duct_carcinoma_-_intermed_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "caExPaInvasionMm",
@@ -427,7 +660,44 @@
     "Not identified",
     "Present",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "Perineural invasion in salivary gland carcinomas",
+    "intro": "Perineural invasion is a hallmark of adenoid cystic carcinoma and polymorphous adenocarcinoma and an adverse feature in mucoepidermoid and salivary duct carcinomas; note whether intratumoural or extratumoural and whether named nerves (e.g. facial nerve) are involved.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Perineural tracking & targetoid neurotropism",
+      "points": [
+       "Diagnosis requires tumour within the perineural space or encircling >= 33% of the nerve circumference; skip lesions along cranial nerve branches can yield false-negative frozen sections.",
+       "In parotid resections, clinical or microscopic facial nerve invasion upstages directly to pT4a."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Adenoid Cystic Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_pni.jpg",
+        "caption": "Perineural invasion reference (head and neck carcinoma): malignant epithelial nests circumferentially wrapping a peripheral nerve within the perineural sheath (H&E).",
+        "credit": "Valerie R. Yanofsky et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_carcinoma/polymorphous_adeno.jpg",
+        "caption": "Polymorphous adenocarcinoma: characteristic targetoid concentric whirling architecture classically seen around small nerves (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polymorphous_low-grade_adenocarcinoma_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ihcText",

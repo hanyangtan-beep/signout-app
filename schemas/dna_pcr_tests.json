@@ -126,16 +126,17 @@
     "Other DNA PCR assay (specify in notes)"
    ],
    "reference": {
-    "title": "Real-time DNA PCR amplification & melting-curve quality control",
-    "intro": "Confirm adequate tumour cellularity above the assay limit of detection (typically >= 5–10% for real-time allele-specific PCR; >= 20% for Sanger sequencing) and inspect internal control Ct and melt peaks before calling a negative result.",
+    "title": "DNA PCR amplification, melting-curve, Sanger & gel quality control",
+    "intro": "Confirm adequate tumour cellularity above the assay limit of detection (typically >= 5–10% for real-time allele-specific PCR; >= 15–20% for Sanger sequencing) and inspect internal control Ct, melt peaks, or chromatogram traces before calling wild-type.",
     "note": "Reference figures are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Amplification curves & melt-peak specificity",
+      "heading": "Real-time PCR amplification curves & melting-peak genotyping",
       "points": [
-       "A valid positive call shows a clean sigmoidal amplification curve crossing the threshold within the validated Ct window with an intact endogenous internal control.",
+       "A valid positive call shows a clean sigmoidal log-linear amplification curve crossing the fluorescence threshold within the validated Ct window with an intact endogenous internal control.",
        "Non-responsive flat baselines with failed internal control indicate DNA degradation, decalcification artefact, or PCR inhibition — report as indeterminate rather than wild-type.",
-       "Derivative melting-curve analysis confirms a single specific amplicon peak and excludes primer-dimer artefacts."
+       "Derivative melting-curve analysis confirms sharp amplicon specificity (single Tm peak) and distinguishes wild-type, heterozygous (bimodal peaks), and homozygous mutant alleles."
       ],
       "links": [
        {
@@ -146,17 +147,60 @@
       "images": [
        {
         "src": "assets/reference/dna_pcr_tests/qpcr_curves.jpg",
-        "caption": "Real-time PCR amplification curves illustrating responsive target amplification, non-responsive baseline, and ambiguous traces requiring repeat or orthogonal review.",
-        "credit": "Tzachi Bar",
+        "caption": "Real-time PCR amplification curves contrasting a clean sigmoidal responsive curve against a flat non-responsive baseline and an ambiguous drift curve requiring repeat testing.",
+        "credit": "Tzachi Bar, Wikimedia Commons",
         "license": "CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Responsive,_non-responsive_and_ambiguous_real-time_PCR_curves..png"
        },
        {
-        "src": "assets/reference/dna_pcr_tests/qpcr_melting.jpg",
-        "caption": "Real-time PCR derivative melting-curve plot showing sharp, single-peak amplicon specificity across replicates.",
-        "credit": "Zuzanna K. Filutowska",
+        "src": "assets/reference/dna_pcr_tests/abi_amp_plot.jpg",
+        "caption": "Log-scale real-time PCR amplification plot (ABI 7500) showing parallel exponential phases across serial dilutions crossing the horizontal fluorescence threshold (Ct).",
+        "credit": "Ca.garcia.s, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:ABI7500-09.jpg"
+       },
+       {
+        "src": "assets/reference/dna_pcr_tests/abi_melt_curve.jpg",
+        "caption": "Derivative melting-curve plot (ABI 7500) showing distinct, sharp single-peak melting temperatures (Tm) confirming target amplicon specificity without primer-dimer artefacts.",
+        "credit": "Ca.garcia.s, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:ABI7500-11.jpg"
+       },
+       {
+        "src": "assets/reference/dna_pcr_tests/melt_curve_mutation.jpg",
+        "caption": "Mutation genotyping by melting-curve analysis: wild-type (right peak), homozygous mutant (left peak), and heterozygous mutation showing bimodal melting peaks (grey).",
+        "credit": "Nono64, Wikimedia Commons",
         "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Qpcr-melting.png"
+        "url": "https://commons.wikimedia.org/wiki/File:CourbesFusionLeiden.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Sanger electropherograms & agarose gel fragment verification",
+      "points": [
+       "Sanger sequencing detects somatic SNVs/indels down to ~15–20% mutant allele frequency; confirm heterozygous double peaks on both forward and reverse strands.",
+       "Agarose gel or capillary fragment electrophoresis confirms expected amplicon band size against a DNA ladder and rules out non-specific products or primer-dimers."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sanger Sequencing & Fragment Analysis",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/dna_pcr_tests/sanger_het_mutation.jpg",
+        "caption": "Sanger sequencing electropherograms illustrating clean heterozygous missense double peaks ('N') against an even baseline (typical somatic limit of detection ~15–20% VAF).",
+        "credit": "Petrie KA, Lee WH, Pointon JJ, Wikimedia Commons",
+        "license": "CC BY 1.0",
+        "url": "https://commons.wikimedia.org/wiki/File:FOP_mutation_electropherograms,_typical_and_atypical.png"
+       },
+       {
+        "src": "assets/reference/dna_pcr_tests/pcr_agarose_gel.jpg",
+        "caption": "UV-transilluminated agarose gel electrophoresis showing a molecular weight DNA ladder (left lane) alongside discrete PCR amplicon bands for fragment-size verification.",
+        "credit": "Mnolf, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gel_electrophoresis_2.jpg"
        }
       ]
      }

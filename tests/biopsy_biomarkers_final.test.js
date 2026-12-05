@@ -126,16 +126,16 @@ test('Final Stretch: intake routes medical biopsies and molecular/IHC biomarkers
 
 test('Biomarker reference galleries: all 10 biomarkers have JPEGs <= 900px/150kB, open licences, ExpertPath links, zero unused files', () => {
   const EXPECTED_OWN = {
-    breast_biomarkers: 3,
-    gyn_biomarkers: 2,
-    colon_her2: 2,
-    stomach_biomarkers: 2, // + 1 reused npc_eber.jpg from nasopharyngeal_carcinoma
-    mmr_msi: 2,
-    pdl1_ihc: 1,
-    dna_pcr_tests: 2,
-    rna_rtpcr_tests: 1,
-    fish_tests: 2,
-    ngs_tests: 2
+    breast_biomarkers: 7,
+    gyn_biomarkers: 6,
+    colon_her2: 3,
+    stomach_biomarkers: 1, // + reused single-frame HER2/PD-L1/EBER/MMR images
+    mmr_msi: 8,
+    pdl1_ihc: 4,
+    dna_pcr_tests: 6,
+    rna_rtpcr_tests: 3,
+    fish_tests: 5,
+    ngs_tests: 4
   };
   for (const [id, ownCount] of Object.entries(EXPECTED_OWN)) {
     const schema = registry[id].schema;
