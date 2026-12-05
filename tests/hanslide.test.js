@@ -3,7 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  BASE, PORT, HanSlideError, normaliseCode, loadSettings, saveSettings, status, proofread, describeStatus,
+  BASE, PORT, HanSlideError, normaliseCode, loadSettings, saveSettings,
+  loadBridgeSync, saveBridgeSync, isBridgeV2, hasCapability,
+  status, proofread, describeStatus,
+  clinicalContext, clinicalFocus, clinicalScores, clinicalCompleteness, clinicalJump, teachingExport,
   parseCaseParam, stashPendingCase, clearPendingCase, takePendingCase, stripCaseParam
 } from '../src/hanslide.js';
 import { openCase } from '../src/drive.js';
@@ -97,7 +100,8 @@ test('an answer without the model text is a failure', async () => {
 test('each refusal says what to do', async () => {
   for (const [code, body, kind, text] of [
     [401, { error: 'unpaired' }, 'code', /pairing code/],
-    [403, {}, 'origin', /han-signout\.pplx\.app/],
+    [403, {}, 'origin', /hanyangtan-beep\.github\.io/],
+    [404, {}, 'unsupported', /does not support this Bridge v2 feature yet/],
     [409, { why: 'the model is loading' }, 'model', /PPLX 27B is not ready in Han Slide: the model is loading\./],
     [413, {}, 'size', /too long/],
     [429, {}, 'busy', /another question/],
@@ -118,6 +122,162 @@ test('Han Slide not answering, a time limit, and a stop', async () => {
   const pending = proofread({ system: 's', prompt: 'p', code: CODE, fetchImpl: hang, signal: controller.signal, timeout: 5000 });
   controller.abort();
   await assert.rejects(pending, (err) => err.kind === 'cancelled');
+});
+
+test('Bridge v2 sync preference defaults to true and persists under signout.bridge.v2.sync', () => {
+  const storage = memoryStorage();
+  assert.equal(loadBridgeSync(storage), true);
+  saveBridgeSync(false, storage);
+  assert.equal(loadBridgeSync(storage), false);
+  assert.equal(storage.map.get('signout.bridge.v2.sync'), 'false');
+  saveBridgeSync(true, storage);
+  assert.equal(loadBridgeSync(storage), true);
+  storage.setItem('signout.bridge.v2.sync', '{"sync":false}');
+  assert.equal(loadBridgeSync(storage), false);
+  storage.setItem('signout.bridge.v2.sync', 'corrupt-json');
+  assert.equal(loadBridgeSync(storage), true);
+  assert.equal(loadBridgeSync({ getItem: () => { throw new Error('private'); } }), true);
+});
+
+test('Bridge v2 capability detection and status description stay backwards-compatible with v1', () => {
+  const v1 = { app: 'Han Slide', version: '1.13.0', api: 1, model: 'PPLX 27B', ready: true, why: '' };
+  assert.equal(isBridgeV2(v1), false);
+  assert.equal(hasCapability(v1, 'clinical_scores'), false);
+  assert.equal(describeStatus(v1), 'Connected to Han Slide 1.13.0: PPLX 27B is ready.');
+
+  const v2 = {
+    app: 'Han Slide',
+    version: '1.19.0',
+    api: 2,
+    paired: true,
+    model: 'PPLX 27B',
+    ready: true,
+    why: '',
+    capabilities: ['proofread', 'clinical_scores', 'clinical_part_sync', 'clinical_completeness', 'teaching_export']
+  };
+  assert.equal(isBridgeV2(v2), true);
+  assert.equal(isBridgeV2({ api: 3 }), true);
+  assert.equal(isBridgeV2(null), false);
+  assert.equal(hasCapability(v2, 'clinical_scores'), true);
+  assert.equal(hasCapability(v2, 'clinical_part_sync'), true);
+  assert.equal(hasCapability(v2, 'unknown_cap'), false);
+  const readyLine = describeStatus(v2);
+  assert.match(readyLine, /^Connected to Han Slide 1\.19\.0: PPLX 27B is ready/);
+  assert.match(readyLine, /Bridge v2/);
+  assert.match(readyLine, /scores/);
+  assert.match(readyLine, /part sync/);
+  assert.match(readyLine, /completeness/);
+
+  const v2NotReady = { ...v2, ready: false, why: 'model not loaded' };
+  const notReadyLine = describeStatus(v2NotReady);
+  assert.match(notReadyLine, /Bridge v2/);
+  assert.match(notReadyLine, /not ready: model not loaded\.$/);
+});
+
+test('clinicalContext: GET /v2/clinical/context with bearer auth and strict fetch options', async () => {
+  const payload = { accession: '26ZZ012345', part: 'A', block: 'A1', stain: 'H&E', slideID: 'S-1' };
+  const { calls, fetchImpl } = stub(200, payload);
+  const res = await clinicalContext({ code: CODE, fetchImpl });
+  assert.deepEqual(res, payload);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'http://127.0.0.1:47321/v2/clinical/context');
+  assert.equal(calls[0].init.method, 'GET');
+  assert.deepEqual(calls[0].init.headers, { Authorization: 'Bearer AB12-CD34-EF56-GH78' });
+  assert.equal(calls[0].init.body, undefined);
+  assert.equal(calls[0].init.mode, 'cors');
+  assert.equal(calls[0].init.credentials, 'omit');
+  assert.equal(calls[0].init.cache, 'no-store');
+  assert.equal(calls[0].init.referrerPolicy, 'no-referrer');
+});
+
+test('clinicalFocus: POST /v2/clinical/focus with defaults and explicit options', async () => {
+  const { calls, fetchImpl } = stub(200, { ok: true, highlightedSlides: 3 });
+  const res = await clinicalFocus({ accession: '26ZZ012345', part: 'B' }, { code: CODE, fetchImpl });
+  assert.deepEqual(res, { ok: true, highlightedSlides: 3 });
+  assert.equal(calls[0].url, 'http://127.0.0.1:47321/v2/clinical/focus');
+  assert.equal(calls[0].init.method, 'POST');
+  assert.equal(calls[0].init.headers['Content-Type'], 'application/json');
+  assert.deepEqual(JSON.parse(calls[0].init.body), { accession: '26ZZ012345', part: 'B', block: '', activate: false });
+
+  await clinicalFocus({ accession: '26ZZ012345', part: 'C', block: 'C2', activate: true }, { code: CODE, fetchImpl });
+  assert.deepEqual(JSON.parse(calls[1].init.body), { accession: '26ZZ012345', part: 'C', block: 'C2', activate: true });
+});
+
+test('clinicalScores and clinicalCompleteness: GET with URL-encoded accession and guard on blank accession', async () => {
+  const { calls, fetchImpl } = stub(200, { accession: 'S26/01234', scores: [] });
+  await clinicalScores('S26/01234', { code: CODE, fetchImpl });
+  assert.equal(calls[0].url, 'http://127.0.0.1:47321/v2/clinical/scores?accession=S26%2F01234');
+  assert.equal(calls[0].init.method, 'GET');
+
+  await clinicalCompleteness('26ZZ012345', { code: CODE, fetchImpl });
+  assert.equal(calls[1].url, 'http://127.0.0.1:47321/v2/clinical/completeness?accession=26ZZ012345');
+  assert.equal(calls[1].init.method, 'GET');
+
+  await assert.rejects(clinicalScores('  ', { code: CODE, fetchImpl }), (err) => err instanceof HanSlideError && err.kind === 'invalid');
+  await assert.rejects(clinicalCompleteness('', { code: CODE, fetchImpl }), (err) => err instanceof HanSlideError && err.kind === 'invalid');
+  assert.equal(calls.length, 2);
+});
+
+test('clinicalJump: POST /v2/clinical/jump sends slide bookmark coordinates with default angle 0', async () => {
+  const { calls, fetchImpl } = stub(200, { ok: true });
+  await clinicalJump({ accession: '26ZZ012345', slideID: 'SLIDE-4', x: 0.42, y: 0.68, zoom: 20 }, { code: CODE, fetchImpl });
+  assert.equal(calls[0].url, 'http://127.0.0.1:47321/v2/clinical/jump');
+  assert.equal(calls[0].init.method, 'POST');
+  assert.deepEqual(JSON.parse(calls[0].init.body), {
+    accession: '26ZZ012345',
+    slideID: 'SLIDE-4',
+    x: 0.42,
+    y: 0.68,
+    zoom: 20,
+    angle: 0
+  });
+});
+
+test('teachingExport: POST /v2/teaching/export sends bundle and rejects invalid bundle', async () => {
+  const bundle = {
+    schema: 'han-teaching-export/v1',
+    destination: 'local_pathexam_only',
+    accession: '26ZZ012345',
+    age: 42,
+    sex: 'F',
+    site: 'Thyroid',
+    diagnosis: 'Papillary thyroid carcinoma'
+  };
+  const { calls, fetchImpl } = stub(200, { ok: true, id: 'pearl-1' });
+  const res = await teachingExport(bundle, { code: CODE, fetchImpl });
+  assert.deepEqual(res, { ok: true, id: 'pearl-1' });
+  assert.equal(calls[0].url, 'http://127.0.0.1:47321/v2/teaching/export');
+  assert.equal(calls[0].init.method, 'POST');
+  assert.deepEqual(JSON.parse(calls[0].init.body), bundle);
+  await assert.rejects(teachingExport(null, { code: CODE, fetchImpl }), (err) => err instanceof HanSlideError && err.kind === 'invalid');
+});
+
+test('Bridge v2 non-proofread errors return feature-appropriate messages including 404 unsupported', async () => {
+  const { fetchImpl: f404 } = stub(404, { error: 'not_found' });
+  await assert.rejects(
+    clinicalScores('26ZZ012345', { code: CODE, fetchImpl: f404 }),
+    (err) => err instanceof HanSlideError && err.kind === 'unsupported' && err.status === 404 &&
+      err.message === 'Han Slide does not support this Bridge v2 feature yet; update Han Slide.'
+  );
+
+  const { fetchImpl: f500 } = stub(500, { error: 'disk busy' });
+  await assert.rejects(
+    clinicalContext({ code: CODE, fetchImpl: f500 }),
+    (err) => err instanceof HanSlideError && err.kind === 'failed' && err.status === 500 &&
+      /Han Slide request failed: disk busy \(500\)\./.test(err.message)
+  );
+
+  const { fetchImpl: f409 } = stub(409, { why: 'no active case open' });
+  await assert.rejects(
+    clinicalFocus({ accession: '26ZZ012345', part: 'A' }, { code: CODE, fetchImpl: f409 }),
+    (err) => err instanceof HanSlideError && err.status === 409 && /not ready for this request: no active case open/.test(err.message)
+  );
+
+  const hang = (url, init) => new Promise((resolve, reject) => init.signal.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' }))));
+  const controller = new AbortController();
+  const pending = clinicalContext({ code: CODE, fetchImpl: hang, signal: controller.signal, timeout: 5000 });
+  controller.abort();
+  await assert.rejects(pending, (err) => err.kind === 'cancelled' && /Request to Han Slide was cancelled/.test(err.message));
 });
 
 test('deep-link ?case= normalises accessions and survives OAuth redirect via sessionStorage', () => {

@@ -73,7 +73,8 @@ test('the worker stores what opens the app on install, the photographs only once
     assert.ok(list.core.includes(rel), `core lacks ${rel}`);
   }
   assert.ok(!list.core.some((p) => p.startsWith('assets/reference/')));
-  assert.deepEqual(list.lazy, ['assets/reference/']);
+  assert.ok(!list.core.some((p) => p.startsWith('assets/shared/')));
+  assert.deepEqual(list.lazy, ['assets/reference/', 'assets/shared/']);
   assert.ok((await readFile(path.join(out, 'sw.js'), 'utf8')).includes(`"${built.release}"`));
 });
 

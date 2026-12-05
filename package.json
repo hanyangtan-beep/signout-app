@@ -11,6 +11,7 @@
     "fixtures": "node tools/capture-fixtures.cjs",
     "fixtures:force": "node tools/capture-fixtures.cjs --force",
     "build": "node tools/build.js",
+    "build:packs": "node tools/build-shared-packs.mjs",
     "qa": "node tools/qa-browser.js",
     "qa:dist": "node tools/qa-dist.js",
     "release": "node tools/release.js",

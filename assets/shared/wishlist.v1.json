@@ -1,0 +1,7 @@
+{
+  "schema": "pathexam-wishlist/v1",
+  "source": "pathexam",
+  "updatedAt": null,
+  "description": "Read-only 130-entity fellowship exam scanning wish list synced from pathexam (zero patient or case data).",
+  "entities": []
+}
