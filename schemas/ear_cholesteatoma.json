@@ -17,7 +17,13 @@
   "atticotomy",
   "mastoidectomy",
   "tympanomastoidectomy",
-  "ear canal"
+  "ear canal",
+  "ossicle",
+  "malleus",
+  "incus",
+  "stapes",
+  "ossiculoplasty",
+  "stapedectomy"
  ],
  "match": {
   "site": [
@@ -36,7 +42,16 @@
    "tympanomastoidectomy",
    "external auditory canal",
    "auditory canal",
-   "ear canal"
+   "ear canal",
+   "ossicle",
+   "ossicles",
+   "ossicular",
+   "malleus",
+   "incus",
+   "stapes",
+   "ossiculoplasty",
+   "stapedectomy",
+   "stapedotomy"
   ],
   "procedure": [
    "resection",
@@ -50,6 +65,9 @@
    "mastoidectomy",
    "tympanomastoidectomy",
    "tympanoplasty",
+   "ossiculoplasty",
+   "stapedectomy",
+   "stapedotomy",
    "removal"
   ],
   "clinical": [
@@ -58,7 +76,8 @@
    "otorrhoea",
    "otorrhea",
    "ear discharge",
-   "discharging ear"
+   "discharging ear",
+   "otosclerosis"
   ],
   "not": [
    "naevus",
@@ -106,6 +125,16 @@
   "sideFromText": true,
   "fill": [
    {
+    "field": "organ",
+    "from": "map",
+    "map": [
+     [
+      "\\b(?:ossicl\\w*|malleus|incus|stapes)\\b",
+      "MIDDLE EAR"
+     ]
+    ]
+   },
+   {
     "field": "procedure",
     "from": "map",
     "map": [
@@ -120,6 +149,14 @@
      [
       "atticotom",
       "Atticotomy"
+     ],
+     [
+      "ossiculoplast",
+      "Ossiculoplasty"
+     ],
+     [
+      "stapedectom|stapedotom",
+      "Stapedectomy"
      ],
      [
       "\\bpunch",
@@ -154,6 +191,20 @@
      [
       "\\bgranulation",
       "Granulation tissue"
+     ],
+     [
+      "^(?!.*cholesteatoma).*\\b(?:ossicl\\w*|malleus|incus|stapes)\\b",
+      "Ossicle (no cholesteatoma)"
+     ]
+    ]
+   },
+   {
+    "field": "description",
+    "from": "map",
+    "map": [
+     [
+      "^(?!.*cholesteatoma).*\\b(?:ossicl\\w*|malleus|incus|stapes)\\b",
+      "An ossicle / fragment of bone"
      ]
     ]
    },
@@ -161,8 +212,8 @@
     "field": "site",
     "from": "detail",
     "fallback": "text",
-    "strip": "\\b(?:resection|resected|excision|excised|punch\\s+biopsy|punch|biopsy|curettings?|curettage|removal|atticotomy|tympanomastoidectomy|mastoidectomy|specimen)\\b",
-    "unless": "^(?:left|right|ear|left ear|right ear|tissue)$"
+    "strip": "\\b(?:bone|resection|resected|excision|excised|punch\\s+biopsy|punch|biopsy|curettings?|curettage|removal|atticotomy|tympanomastoidectomy|mastoidectomy|ossiculoplasty|stapedectomy|stapedotomy|specimen)\\b",
+    "unless": "^(?:left|right|ear|left ear|right ear|tissue|bone)$"
    }
   ]
  },
@@ -198,6 +249,10 @@
     [
      "\\bpolyp",
      "A polypoid piece of tissue"
+    ],
+    [
+     "\\b(?:ossicl\\w*|malleus|incus|stapes)\\b",
+     "An ossicle / fragment of bone"
     ]
    ]
   }
@@ -272,7 +327,9 @@
     "Curetting",
     "Atticotomy",
     "Mastoidectomy",
-    "Tympanomastoidectomy"
+    "Tympanomastoidectomy",
+    "Ossiculoplasty",
+    "Stapedectomy"
    ],
    "default": "Resection"
   },
@@ -284,7 +341,8 @@
    "options": [
     "Fragments of tan-white tissue",
     "Fragments of keratinous material",
-    "A polypoid piece of tissue"
+    "A polypoid piece of tissue",
+    "An ossicle / fragment of bone"
    ],
    "default": "Fragments of tan-white tissue"
   },
@@ -324,7 +382,8 @@
     "Cholesteatoma",
     "Keratin only",
     "Aural polyp",
-    "Granulation tissue"
+    "Granulation tissue",
+    "Ossicle (no cholesteatoma)"
    ],
    "optionLabels": {
     "Keratin only": "Keratin only (no epithelium)"

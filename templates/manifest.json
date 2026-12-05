@@ -2095,6 +2095,18 @@
         "clinical": [
           "appendicitis"
         ],
+        "exclude": [
+          "testis",
+          "testes",
+          "testicle",
+          "testicular",
+          "epididymis",
+          "epididymal",
+          "scrotum",
+          "scrotal",
+          "morgagni",
+          "epiploica"
+        ],
         "bare": true
       },
       "version": "2026.09",
@@ -2493,6 +2505,18 @@
           "teratoma",
           "chocolate cyst",
           "cyst"
+        ],
+        "exclude": [
+          "testis",
+          "testes",
+          "testicle",
+          "testicular",
+          "scrotum",
+          "scrotal",
+          "epididymis",
+          "epididymal",
+          "spermatic",
+          "morgagni"
         ]
       },
       "version": "2026.09",
@@ -2826,6 +2850,23 @@
             "face"
           ]
         },
+        "exclude": [
+          "nasal cavity",
+          "nasal polyp",
+          "nasal septum",
+          "sinonasal",
+          "inverted papilloma",
+          "sinonasal papilloma",
+          "oncocytic papilloma",
+          "ethmoid",
+          "maxillary sinus",
+          "sphenoid sinus",
+          "frontal sinus",
+          "turbinate",
+          "middle meatus",
+          "FESS",
+          "antrochoanal"
+        ],
         "clinical": [
           "BCC",
           "basal cell",
@@ -3190,6 +3231,14 @@
           "excision",
           "resection",
           "biopsy",
+          "core biopsy",
+          "core",
+          "cores",
+          "incisional biopsy",
+          "incisional",
+          "tru-cut",
+          "trucut",
+          "punch",
           "enucleation"
         ],
         "clinical": [
@@ -3206,8 +3255,59 @@
           "haemangioma",
           "hemangioma"
         ],
+        "own": {
+          "site": [
+            "soft tissue",
+            "subcutaneous",
+            "subcutis",
+            "lipoma",
+            "ganglion",
+            "abdominal wall",
+            "fascia",
+            "tendon",
+            "bursa"
+          ],
+          "procedure": [
+            "biopsy",
+            "biopsies",
+            "core",
+            "cores",
+            "core biopsy",
+            "incisional",
+            "incisional biopsy",
+            "punch",
+            "trucut",
+            "tru-cut"
+          ]
+        },
+        "bare": [
+          "soft tissue",
+          "subcutaneous",
+          "subcutis",
+          "lipoma",
+          "ganglion",
+          "abdominal wall"
+        ],
         "bias": -1,
         "fill": [
+          {
+            "field": "procedure",
+            "from": "map",
+            "map": [
+              [
+                "\\b(?:core|tru-?cut|incisional|punch)\\b|\\bbiops",
+                "Biopsy"
+              ],
+              [
+                "\\bresect",
+                "Resection"
+              ],
+              [
+                "\\bexcis|enucleat",
+                "Excision"
+              ]
+            ]
+          },
           {
             "field": "procedure",
             "from": "options"
@@ -3301,26 +3401,144 @@
           "sinus",
           "ethmoid",
           "maxillary sinus",
+          "maxillary antrum",
+          "sphenoid",
+          "sphenoid sinus",
+          "frontal sinus",
+          "paranasal",
           "turbinate",
+          "inferior turbinate",
+          "middle turbinate",
+          "middle meatus",
+          "uncinate",
+          "osteomeatal",
           "antrochoanal",
+          "antral polyp",
+          "nasal cavity",
+          "nasal septum",
+          "nasal polyp",
+          "nasal mucosa",
+          "inverted papilloma",
+          "sinonasal papilloma",
+          "oncocytic papilloma",
+          "Schneiderian",
           "FESS"
         ],
         "procedure": [
           "polypectomy",
           "FESS",
           "biopsy",
+          "biopsies",
+          "punch",
+          "curetting",
+          "curettings",
+          "curettage",
           "turbinectomy",
-          "excision"
+          "excision",
+          "resection",
+          "endoscopic",
+          "debridement"
         ],
         "clinical": [
           "nasal polyp",
           "sinusitis",
           "rhinosinusitis",
           "obstruction",
-          "CRS"
+          "CRS",
+          "inverted papilloma",
+          "sinonasal papilloma",
+          "papilloma",
+          "fungal sinusitis",
+          "allergic mucin"
+        ],
+        "own": {
+          "site": [
+            "nasal",
+            "sinonasal",
+            "sinus",
+            "ethmoid",
+            "maxillary sinus",
+            "maxillary antrum",
+            "sphenoid",
+            "sphenoid sinus",
+            "frontal sinus",
+            "paranasal",
+            "turbinate",
+            "middle meatus",
+            "uncinate",
+            "osteomeatal",
+            "antrochoanal",
+            "antral polyp",
+            "nasal cavity",
+            "nasal septum",
+            "nasal polyp",
+            "nasal mucosa",
+            "inverted papilloma",
+            "sinonasal papilloma",
+            "oncocytic papilloma",
+            "Schneiderian",
+            "FESS"
+          ],
+          "procedure": [
+            "biopsy",
+            "biopsies",
+            "punch",
+            "curetting",
+            "curettings",
+            "curettage"
+          ]
+        },
+        "bare": [
+          "nasal polyp",
+          "sinonasal",
+          "ethmoid",
+          "maxillary sinus",
+          "maxillary antrum",
+          "sphenoid sinus",
+          "frontal sinus",
+          "paranasal",
+          "turbinate",
+          "middle meatus",
+          "antrochoanal",
+          "antral polyp",
+          "nasal cavity",
+          "nasal septum",
+          "inverted papilloma",
+          "sinonasal papilloma",
+          "oncocytic papilloma",
+          "Schneiderian",
+          "FESS"
+        ],
+        "exclude": [
+          "pilonidal",
+          "nasopharynx",
+          "nasopharyngeal",
+          "post-nasal",
+          "postnasal",
+          "PNS",
+          "skin",
+          "cutaneous",
+          "BCC",
+          "basal cell",
+          "melanoma",
+          "naevus",
+          "nevus",
+          "keratosis",
+          "sebaceous",
+          "epidermal cyst",
+          "epidermoid cyst",
+          "nasal tip",
+          "nasal bridge",
+          "nasal dorsum",
+          "nasal ala",
+          "ala",
+          "alar",
+          "maxillectomy"
         ],
         "not": [
-          "pilonidal"
+          "SCC",
+          "squamous cell",
+          "carcinoma"
         ],
         "fill": [
           {
@@ -5525,6 +5743,18 @@
           "goblet cell adenocarcinoma",
           "pseudomyxoma peritonei"
         ],
+        "exclude": [
+          "testis",
+          "testes",
+          "testicle",
+          "testicular",
+          "epididymis",
+          "epididymal",
+          "scrotum",
+          "scrotal",
+          "morgagni",
+          "epiploica"
+        ],
         "fill": [
           {
             "field": "specimenName",
@@ -6732,7 +6962,13 @@
         "atticotomy",
         "mastoidectomy",
         "tympanomastoidectomy",
-        "ear canal"
+        "ear canal",
+        "ossicle",
+        "malleus",
+        "incus",
+        "stapes",
+        "ossiculoplasty",
+        "stapedectomy"
       ],
       "match": {
         "site": [
@@ -6751,7 +6987,16 @@
           "tympanomastoidectomy",
           "external auditory canal",
           "auditory canal",
-          "ear canal"
+          "ear canal",
+          "ossicle",
+          "ossicles",
+          "ossicular",
+          "malleus",
+          "incus",
+          "stapes",
+          "ossiculoplasty",
+          "stapedectomy",
+          "stapedotomy"
         ],
         "procedure": [
           "resection",
@@ -6765,6 +7010,9 @@
           "mastoidectomy",
           "tympanomastoidectomy",
           "tympanoplasty",
+          "ossiculoplasty",
+          "stapedectomy",
+          "stapedotomy",
           "removal"
         ],
         "clinical": [
@@ -6773,7 +7021,8 @@
           "otorrhoea",
           "otorrhea",
           "ear discharge",
-          "discharging ear"
+          "discharging ear",
+          "otosclerosis"
         ],
         "not": [
           "naevus",
@@ -6821,6 +7070,16 @@
         "sideFromText": true,
         "fill": [
           {
+            "field": "organ",
+            "from": "map",
+            "map": [
+              [
+                "\\b(?:ossicl\\w*|malleus|incus|stapes)\\b",
+                "MIDDLE EAR"
+              ]
+            ]
+          },
+          {
             "field": "procedure",
             "from": "map",
             "map": [
@@ -6835,6 +7094,14 @@
               [
                 "atticotom",
                 "Atticotomy"
+              ],
+              [
+                "ossiculoplast",
+                "Ossiculoplasty"
+              ],
+              [
+                "stapedectom|stapedotom",
+                "Stapedectomy"
               ],
               [
                 "\\bpunch",
@@ -6869,6 +7136,20 @@
               [
                 "\\bgranulation",
                 "Granulation tissue"
+              ],
+              [
+                "^(?!.*cholesteatoma).*\\b(?:ossicl\\w*|malleus|incus|stapes)\\b",
+                "Ossicle (no cholesteatoma)"
+              ]
+            ]
+          },
+          {
+            "field": "description",
+            "from": "map",
+            "map": [
+              [
+                "^(?!.*cholesteatoma).*\\b(?:ossicl\\w*|malleus|incus|stapes)\\b",
+                "An ossicle / fragment of bone"
               ]
             ]
           },
@@ -6876,8 +7157,8 @@
             "field": "site",
             "from": "detail",
             "fallback": "text",
-            "strip": "\\b(?:resection|resected|excision|excised|punch\\s+biopsy|punch|biopsy|curettings?|curettage|removal|atticotomy|tympanomastoidectomy|mastoidectomy|specimen)\\b",
-            "unless": "^(?:left|right|ear|left ear|right ear|tissue)$"
+            "strip": "\\b(?:bone|resection|resected|excision|excised|punch\\s+biopsy|punch|biopsy|curettings?|curettage|removal|atticotomy|tympanomastoidectomy|mastoidectomy|ossiculoplasty|stapedectomy|stapedotomy|specimen)\\b",
+            "unless": "^(?:left|right|ear|left ear|right ear|tissue|bone)$"
           }
         ]
       },
@@ -7521,7 +7802,37 @@
             "big toe",
             "fingertip"
           ],
-          "unless": "ganglion|lipoma|naev|nev[iu]|pigment|melan|seborrh|keratos|wart|verruc|skin\\s*tag|fibroepithelial|basal\\s*cell|\\bbcc\\b|squamous\\s*cell|\\bscc\\b|carcinoma|dermatofibroma|epiderm|sebaceous|abscess|ulcer|cellulitis|granulation|\\bskin\\b|soft\\s*tissue"
+          "unless": "(?:ganglion|lipoma|naev|nev[iu]|pigment|melan|seborrh|keratos|wart|verruc|skin\\s*tag|fibroepithelial|basal\\s*cell|\\bbcc\\b|squamous\\s*cell|\\bscc\\b|carcinoma|dermatofibroma|epiderm|sebaceous|abscess|ulcer|cellulitis|granulation|\\bskin\\b)|^(?!.*\\b(?:gout|toph))(?=.*\\bsoft\\s*tissue\\b)"
+        },
+        "own": {
+          "site": [
+            "nail",
+            "nails",
+            "toenail",
+            "fingernail",
+            "nail plate",
+            "nail bed",
+            "nail matrix",
+            "nail unit",
+            "nail fold",
+            "subungual",
+            "periungual",
+            "finger",
+            "thumb",
+            "toe",
+            "hallux",
+            "digit",
+            "digital",
+            "big toe",
+            "fingertip"
+          ],
+          "procedure": [
+            "curettage",
+            "punch",
+            "biopsy",
+            "clipping",
+            "clippings"
+          ]
         },
         "exclude": [
           "lymph node",
@@ -7828,7 +8139,11 @@
         "epididymal cyst",
         "spermatocele",
         "vasectomy",
-        "vas deferens"
+        "vas deferens",
+        "testicular appendage",
+        "epididymal appendage",
+        "appendix testis",
+        "hydatid of Morgagni"
       ],
       "match": {
         "site": [
@@ -7853,7 +8168,14 @@
           "vas deferens",
           "vas",
           "vasectomy",
-          "tunica vaginalis"
+          "tunica vaginalis",
+          "testicular appendage",
+          "epididymal appendage",
+          "appendix testis",
+          "appendix of testis",
+          "appendix epididymis",
+          "hydatid of morgagni",
+          "morgagni"
         ],
         "procedure": [
           "orchidectomy",
@@ -7864,7 +8186,9 @@
           "biopsy",
           "vasectomy",
           "hydrocelectomy",
-          "epididymectomy"
+          "epididymectomy",
+          "scrotal exploration",
+          "exploration"
         ],
         "clinical": [
           "torsion",
@@ -7910,12 +8234,7 @@
           "cystoprostatectomy",
           "kidney",
           "renal",
-          "lymph node",
-          "appendage",
-          "appendix testis",
-          "appendix of testis",
-          "hydatid",
-          "morgagni"
+          "lymph node"
         ],
         "bare": true,
         "bias": 1,
@@ -7925,6 +8244,10 @@
             "field": "specimen",
             "from": "map",
             "map": [
+              [
+                "appendages?|appendix\\s+(?:of\\s+)?test|appendix\\s+epididym|hydatid|morgagni",
+                "Appendage (appendix testis / epididymis)"
+              ],
               [
                 "circumcis|prepuc|preputial|foreskin|phimosis",
                 "Prepuce"
@@ -7955,6 +8278,14 @@
             "field": "organ",
             "from": "map",
             "map": [
+              [
+                "epididym\\w*\\s+appendages?|appendix\\s+epididym",
+                "EPIDIDYMAL APPENDAGE"
+              ],
+              [
+                "test\\w*\\s+appendages?|appendix\\s+(?:of\\s+)?test|hydatid|morgagni|appendages?",
+                "TESTICULAR APPENDAGE"
+              ],
               [
                 "foreskin",
                 "FORESKIN"

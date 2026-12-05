@@ -58,13 +58,19 @@ export const GRANULOMA = 'Granulomatous inflammation';
 export const SPLENOSIS = 'Splenosis';
 export const DECIDUOSIS = 'Deciduosis';
 export const WDPMT = 'Well-differentiated papillary mesothelial tumour';
+export const ATYPICAL_MESO = 'Atypical mesothelial proliferation';
 export const METASTATIC = 'Metastatic carcinoma';
+export const PSOGI = 'Mucinous peritoneal disease (PSOGI)';
 export const MESOTHELIOMA = 'Mesothelioma';
 export const OTHER = 'Other (specify)';
 export const UNCERTAIN = 'Uncertain – see comment';
+export const PSOGI_ACELLULAR = 'Acellular mucin';
+export const PSOGI_LOW = 'Low-grade mucinous carcinoma peritonei';
+export const PSOGI_HIGH = 'High-grade mucinous carcinoma peritonei';
+export const PSOGI_SIGNET = 'High-grade mucinous carcinoma peritonei with signet ring cells';
 /** The categories the sampling-caveat comment is offered for. */
 export const BENIGN = [NEM, RMH, LOOSE_BODY, ENDOMETRIOSIS, ENDOSALPINGIOSIS, FAT_NECROSIS, FIBROSIS, GRANULOMA, SPLENOSIS, DECIDUOSIS];
-export const MESOTHELIAL = [RMH, WDPMT, MESOTHELIOMA];
+export const MESOTHELIAL = [RMH, WDPMT, ATYPICAL_MESO, MESOTHELIOMA];
 /** The marker chips, in family order: keratin, mesothelial, epithelial, then site markers (IMIG 2024 panel). */
 export const MARKERS = ['AE1/AE3', 'calretinin', 'WT1', 'D2-40', 'CK5/6', 'BerEP4', 'MOC31', 'claudin-4', 'CK7', 'CK20', 'CDX2', 'SATB2', 'PAX8', 'GATA3', 'TTF-1', 'ER', 'PR'];
 const MESOTHELIAL_MARKERS = ['calretinin', 'WT1', 'D2-40', 'CK5/6'];
@@ -76,6 +82,8 @@ const LOCAL_STAIN = { d240: 'D2-40', podoplanin: 'D2-40', claudin4: 'claudin-4',
 const localName = (name) => LOCAL_STAIN[String(name).toLowerCase().replace(/[\s\-–./()]/g, '')] || name;
 
 const dxOf = (v) => v.dx || NEM;
+const psogiOf = (v) => v.psogiCategory || PSOGI_LOW;
+const isPsogiCellular = (v) => dxOf(v) === PSOGI && psogiOf(v) !== PSOGI_ACELLULAR;
 
 // ---------- the specimen line ----------
 
@@ -124,8 +132,8 @@ const P53_SENTENCE = {
 
 function cellNoun(v) {
   switch (dxOf(v)) {
-    case METASTATIC: case MESOTHELIOMA: return 'the tumour cells';
-    case NEM: case RMH: return 'the mesothelial cells';
+    case METASTATIC: case MESOTHELIOMA: case PSOGI: return 'the tumour cells';
+    case NEM: case RMH: case ATYPICAL_MESO: return 'the mesothelial cells';
     case WDPMT: return 'the lining cells';
     case ENDOSALPINGIOSIS: return 'the glandular cells';
     case DECIDUOSIS: return 'the decidual cells';
@@ -231,6 +239,21 @@ const CARCINOMA_SENTENCE = {
   'Carcinoma (type not determined)': () => 'carcinoma composed of sheets and nests of atypical epithelioid cells',
   [OTHER]: (v) => lc1(stripDot(v.carcinomaOther)) || 'carcinoma'
 };
+const PSOGI_MICRO = {
+  [PSOGI_ACELLULAR]: (t) => [
+    `Sections show ${t} containing dissecting pools of extracellular mucin.`,
+    'No neoplastic epithelium is identified on multiple levels.'
+  ],
+  [PSOGI_LOW]: (t) => [
+    `Sections show ${t} containing dissecting pools of extracellular mucin with scant strips and small clusters of low-grade neoplastic mucinous epithelium showing minimal cytological atypia and rare mitoses.`
+  ],
+  [PSOGI_HIGH]: (t) => [
+    `Sections show ${t} containing pools of extracellular mucin with abundant strips, cribriform glands and clusters of neoplastic mucinous epithelium showing high-grade cytological atypia, architectural complexity and frequent mitoses.`
+  ],
+  [PSOGI_SIGNET]: (t) => [
+    `Sections show ${t} containing pools of extracellular mucin with high-grade neoplastic mucinous epithelium and signet-ring cells with intracytoplasmic mucin displacing atypical nuclei to the periphery.`
+  ]
+};
 
 /** `{ body, close }`: the lesion sentences, and the closing negative that follows the immunohistochemistry. */
 export function lesionSentences(v) {
@@ -288,6 +311,14 @@ export function lesionSentences(v) {
           'There is no invasion of the underlying tissue.'],
         close: []
       };
+    case ATYPICAL_MESO:
+      return {
+        body: [
+          `Sections show ${t} with an atypical proliferation of mesothelial cells showing cytological atypia and architectural complexity.`,
+          'Definitive stromal invasion is not identified in this sample.'
+        ],
+        close: []
+      };
     case MESOTHELIOMA: {
       const body = [`Sections show ${t} involved by ${MESOTHELIOMA_SENTENCE[v.mesoType] || MESOTHELIOMA_SENTENCE.Epithelioid}.`];
       const inv = INVASION_SENTENCE[v.mesoInvasion ?? 'Adipose tissue'];
@@ -298,6 +329,8 @@ export function lesionSentences(v) {
       const type = v.carcinomaType || 'Adenocarcinoma';
       return { body: [`Sections show ${t} involved by ${(CARCINOMA_SENTENCE[type] || CARCINOMA_SENTENCE.Adenocarcinoma)(v)}.`], close: [] };
     }
+    case PSOGI:
+      return { body: (PSOGI_MICRO[psogiOf(v)] || PSOGI_MICRO[PSOGI_LOW])(t), close: [] };
     default: {
       const typed = stripDot(v.dxOther);
       return { body: typed ? [`Sections show ${t} with ${lc1(typed)}.`] : [], close: [] };
@@ -334,10 +367,16 @@ const CARCINOMA_DX = {
   'Squamous cell carcinoma': 'SQUAMOUS CELL CARCINOMA',
   'Carcinoma (type not determined)': 'CARCINOMA'
 };
+const PSOGI_DX = {
+  [PSOGI_ACELLULAR]: 'ACELLULAR MUCIN',
+  [PSOGI_LOW]: 'LOW-GRADE MUCINOUS CARCINOMA PERITONEI',
+  [PSOGI_HIGH]: 'HIGH-GRADE MUCINOUS CARCINOMA PERITONEI',
+  [PSOGI_SIGNET]: 'HIGH-GRADE MUCINOUS CARCINOMA PERITONEI with SIGNET-RING CELLS'
+};
 
 /** ", in keeping with colorectal primary" / ", favour Müllerian primary" / ", consistent with the known breast primary". */
 export function primaryClause(v) {
-  if (dxOf(v) !== METASTATIC || !v.primarySite || v.primarySite === UNCERTAIN) return '';
+  if ((dxOf(v) !== METASTATIC && !isPsogiCellular(v)) || !v.primarySite || v.primarySite === UNCERTAIN) return '';
   const typed = v.primarySite === OTHER ? stripDot(v.primaryOther).replace(/\s+(primary|origin)$/i, '') : v.primarySite;
   if (!typed) return '';
   const site = /^Müllerian/.test(typed) ? typed : lc1(typed);
@@ -351,6 +390,12 @@ function carcinomaDx(v) {
   const type = v.carcinomaType || 'Adenocarcinoma';
   const name = type === OTHER ? (stripDot(v.carcinomaOther) || 'carcinoma').toUpperCase() : CARCINOMA_DX[type] || 'CARCINOMA';
   return `${v.lead === 'Involved by' ? 'INVOLVED BY' : 'METASTATIC'} ${name}${primaryClause(v)}`;
+}
+
+function psogiDx(v) {
+  const cat = psogiOf(v);
+  const head = PSOGI_DX[cat] || PSOGI_DX[PSOGI_LOW];
+  return cat === PSOGI_ACELLULAR ? head : `${head}${primaryClause(v)}`;
 }
 
 /** The entity as the diagnosis line names it. */
@@ -367,15 +412,21 @@ export function entityDx(v) {
     case SPLENOSIS: return 'SPLENOSIS';
     case DECIDUOSIS: return 'DECIDUOSIS';
     case WDPMT: return 'WELL-DIFFERENTIATED PAPILLARY MESOTHELIAL TUMOUR';
+    case ATYPICAL_MESO: return 'ATYPICAL MESOTHELIAL PROLIFERATION';
     case MESOTHELIOMA: return MESOTHELIOMA_DX[v.mesoType] || MESOTHELIOMA_DX.Epithelioid;
     case METASTATIC: return carcinomaDx(v);
+    case PSOGI: return psogiDx(v);
     default: return (stripDot(v.dxOther) || 'SEE COMMENT').toUpperCase();
   }
 }
 
 const necrotising = (v) => dxOf(v) === GRANULOMA && v.granType === 'Necrotising granulomas';
 /** The diagnoses whose line closes "see comment": the comment carries the work-up. */
-export const seeComment = (v) => dxOf(v) === MESOTHELIOMA || necrotising(v) || (dxOf(v) === METASTATIC && v.primarySite === UNCERTAIN);
+export const seeComment = (v) => dxOf(v) === MESOTHELIOMA
+  || dxOf(v) === ATYPICAL_MESO
+  || (dxOf(v) === PSOGI && psogiOf(v) === PSOGI_ACELLULAR)
+  || necrotising(v)
+  || ((dxOf(v) === METASTATIC || isPsogiCellular(v)) && v.primarySite === UNCERTAIN);
 
 export function diagnosis(part) {
   const v = part.values;
@@ -438,6 +489,27 @@ export function validate(part) {
     if (positive(v, 'calretinin') && positive(v, 'D2-40', 'CK5/6') && !positive(v, ...EPITHELIAL_MARKERS)) info('Calretinin with D2-40 or CK5/6 positive, and no epithelial marker positive: consider a mesothelial lesion.', 'dx');
   }
 
+  if (d === PSOGI) {
+    const cat = psogiOf(v);
+    if (cat === PSOGI_ACELLULAR) {
+      info('PSOGI acellular mucin: examine multiple deeper levels and correlate with appendiceal and operative findings to exclude cellular peritoneal disease elsewhere.', 'psogiCategory');
+    } else {
+      if (v.primarySite === OTHER && !stripDot(v.primaryOther)) warn('Type the primary site.', 'primaryOther');
+      const markers = SITE_MARKERS[v.primarySite];
+      if (markers && v.primaryBasis !== 'Consistent with the known' && !positive(v, ...markers)) {
+        warn(`${v.primarySite} primary: ${markers.length > 1 ? `none of ${listOr(markers)} is recorded` : `${markers[0]} is not recorded`} as positive.`, 'ihcPos');
+      }
+      if (cat === PSOGI_LOW) info('PSOGI grading: any high-grade cytological atypia upgrades to high-grade mucinous carcinoma peritonei; any signet-ring cells upgrade to high-grade with signet-ring cells.', 'psogiCategory');
+    }
+  }
+
+  if (d === ATYPICAL_MESO) {
+    const lost = ['BAP1', 'MTAP'].filter((n) => resultFor(v, n) === 'lost');
+    if (lost.length) warn(`Loss of ${listJoin(lost)} supports mesothelioma (or mesothelioma in situ if strictly surface-confined): correlate with invasion and imaging.`, lost[0].toLowerCase());
+    else if (!resultFor(v, 'BAP1') && !resultFor(v, 'MTAP')) info('Atypical mesothelial proliferation: consider BAP1 and MTAP immunohistochemistry (and/or CDKN2A FISH) to distinguish reactive proliferation from mesothelioma.', 'bap1');
+    if (positive(v, ...EPITHELIAL_MARKERS)) warn(`${listJoin(EPITHELIAL_MARKERS.filter((m) => positive(v, m)))} positive: this favours carcinoma over a mesothelial proliferation.`, 'ihcPos');
+  }
+
   if (d === MESOTHELIOMA) {
     const meso = MESOTHELIAL_MARKERS.filter((m) => positive(v, m)).length;
     if (meso < 2) warn('Mesothelioma: record at least two mesothelial markers (calretinin, WT1, D2-40, CK5/6) as positive.', 'ihcPos');
@@ -482,9 +554,9 @@ export function contribution(part) {
     siteLabel,
     region,
     dx,
-    malignant: dx === 'Metastatic carcinoma',
-    negative: dx === 'No evidence of malignancy',
-    carcinomaType: v.carcinomaType || '',
+    malignant: dx === METASTATIC || isPsogiCellular(v),
+    negative: dx === NEM,
+    carcinomaType: dx === PSOGI ? psogiOf(v) : (v.carcinomaType || ''),
     primarySite: v.primarySite || ''
   };
 }

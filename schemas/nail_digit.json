@@ -82,7 +82,37 @@
     "big toe",
     "fingertip"
    ],
-   "unless": "ganglion|lipoma|naev|nev[iu]|pigment|melan|seborrh|keratos|wart|verruc|skin\\s*tag|fibroepithelial|basal\\s*cell|\\bbcc\\b|squamous\\s*cell|\\bscc\\b|carcinoma|dermatofibroma|epiderm|sebaceous|abscess|ulcer|cellulitis|granulation|\\bskin\\b|soft\\s*tissue"
+   "unless": "(?:ganglion|lipoma|naev|nev[iu]|pigment|melan|seborrh|keratos|wart|verruc|skin\\s*tag|fibroepithelial|basal\\s*cell|\\bbcc\\b|squamous\\s*cell|\\bscc\\b|carcinoma|dermatofibroma|epiderm|sebaceous|abscess|ulcer|cellulitis|granulation|\\bskin\\b)|^(?!.*\\b(?:gout|toph))(?=.*\\bsoft\\s*tissue\\b)"
+  },
+  "own": {
+   "site": [
+    "nail",
+    "nails",
+    "toenail",
+    "fingernail",
+    "nail plate",
+    "nail bed",
+    "nail matrix",
+    "nail unit",
+    "nail fold",
+    "subungual",
+    "periungual",
+    "finger",
+    "thumb",
+    "toe",
+    "hallux",
+    "digit",
+    "digital",
+    "big toe",
+    "fingertip"
+   ],
+   "procedure": [
+    "curettage",
+    "punch",
+    "biopsy",
+    "clipping",
+    "clippings"
+   ]
   },
   "exclude": [
    "lymph node",

@@ -235,11 +235,12 @@ test('a glioblastoma reads alike on the biopsy and on the resection', () => {
   assert.equal(resection.molecularClause(biopsy), resection.molecularClause(res));
 });
 
-test('a layer field needs both a glioma finding and its own branch', () => {
+test('a layer field needs a glioma finding, reported molecular status and its own branch', () => {
   const field = schema.fields.find((f) => f.id === 'atrx');
   assert.ok(Array.isArray(field.showIf.all));
-  const base = { finding: 'Glioblastoma, IDH-wildtype', idhBranch: 'IDH-mutant' };
+  const base = { finding: 'Glioblastoma, IDH-wildtype', molStatus: 'Reported', idhBranch: 'IDH-mutant' };
   assert.equal(isVisible(field, base), true);
+  assert.equal(isVisible(field, { ...base, molStatus: 'Not performed' }), false);
   assert.equal(isVisible(field, { ...base, idhBranch: 'IDH-wildtype' }), false);
   assert.equal(isVisible(field, { ...base, finding: 'Meningioma' }), false);
 });

@@ -771,8 +771,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-mutant"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-mutant"
+      }
+     ]
     }
    },
    {
@@ -791,8 +799,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-mutant"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-mutant"
+      }
+     ]
     }
    },
    {
@@ -812,8 +828,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-mutant"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-mutant"
+      }
+     ]
     }
    },
    {
@@ -861,8 +885,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-mutant"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-mutant"
+      }
+     ]
     }
    },
    {
@@ -886,8 +918,16 @@
      "A_IDH_HG methylation signature"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-mutant"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-mutant"
+      }
+     ]
     },
     "help": "Alterations that mark an IDH-mutant astrocytoma out as higher risk at the grade 2 / 3 interface. Any one of them carries the proposal to grade 3 where microvascular proliferation, necrosis, CDKN2A/B homozygous deletion and PDGFRA amplification are absent."
    },
@@ -921,8 +961,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-wildtype"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-wildtype"
+      }
+     ]
     }
    },
    {
@@ -940,8 +988,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-wildtype"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-wildtype"
+      }
+     ]
     }
    },
    {
@@ -1029,8 +1085,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-wildtype"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-wildtype"
+      }
+     ]
     }
    },
    {
@@ -1046,8 +1110,16 @@
      "Cannot be determined"
     ],
     "showIf": {
-     "field": "idhBranch",
-     "is": "IDH-wildtype"
+     "all": [
+      {
+       "field": "molStatus",
+       "is": "Reported"
+      },
+      {
+       "field": "idhBranch",
+       "is": "IDH-wildtype"
+      }
+     ]
     }
    },
    {

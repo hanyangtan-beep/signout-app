@@ -1504,6 +1504,10 @@
             ]
           },
           {
+            "field": "molStatus",
+            "is": "Reported"
+          },
+          {
             "field": "idhBranch",
             "is": "IDH-mutant"
           }
@@ -1537,6 +1541,10 @@
               "Pilocytic astrocytoma",
               "Ependymoma"
             ]
+          },
+          {
+            "field": "molStatus",
+            "is": "Reported"
           },
           {
             "field": "idhBranch",
@@ -1573,6 +1581,10 @@
               "Pilocytic astrocytoma",
               "Ependymoma"
             ]
+          },
+          {
+            "field": "molStatus",
+            "is": "Reported"
           },
           {
             "field": "idhBranch",
@@ -1669,6 +1681,10 @@
             ]
           },
           {
+            "field": "molStatus",
+            "is": "Reported"
+          },
+          {
             "field": "idhBranch",
             "is": "IDH-mutant"
           }
@@ -1707,6 +1723,10 @@
               "Pilocytic astrocytoma",
               "Ependymoma"
             ]
+          },
+          {
+            "field": "molStatus",
+            "is": "Reported"
           },
           {
             "field": "idhBranch",
@@ -1774,6 +1794,10 @@
             ]
           },
           {
+            "field": "molStatus",
+            "is": "Reported"
+          },
+          {
             "field": "idhBranch",
             "is": "IDH-wildtype"
           }
@@ -1806,6 +1830,10 @@
               "Pilocytic astrocytoma",
               "Ependymoma"
             ]
+          },
+          {
+            "field": "molStatus",
+            "is": "Reported"
           },
           {
             "field": "idhBranch",
@@ -1987,6 +2015,10 @@
             ]
           },
           {
+            "field": "molStatus",
+            "is": "Reported"
+          },
+          {
             "field": "idhBranch",
             "is": "IDH-wildtype"
           }
@@ -2017,6 +2049,10 @@
               "Pilocytic astrocytoma",
               "Ependymoma"
             ]
+          },
+          {
+            "field": "molStatus",
+            "is": "Reported"
           },
           {
             "field": "idhBranch",

@@ -64,6 +64,18 @@
       "teratoma",
       "chocolate cyst",
       "cyst"
+    ],
+    "exclude": [
+      "testis",
+      "testes",
+      "testicle",
+      "testicular",
+      "scrotum",
+      "scrotal",
+      "epididymis",
+      "epididymal",
+      "spermatic",
+      "morgagni"
     ]
   },
   "macroExtract": {

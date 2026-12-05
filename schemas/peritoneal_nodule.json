@@ -492,7 +492,9 @@
         "Splenosis",
         "Deciduosis",
         "Well-differentiated papillary mesothelial tumour",
+        "Atypical mesothelial proliferation",
         "Metastatic carcinoma",
+        "Mucinous peritoneal disease (PSOGI)",
         "Mesothelioma",
         "Other (specify)"
       ],
@@ -518,16 +520,18 @@
           ]
         },
         {
-          "label": "Mesothelial tumour",
+          "label": "Mesothelial tumour / uncertain",
           "options": [
             "Well-differentiated papillary mesothelial tumour",
+            "Atypical mesothelial proliferation",
             "Mesothelioma"
           ]
         },
         {
-          "label": "Carcinoma",
+          "label": "Carcinoma / mucinous",
           "options": [
-            "Metastatic carcinoma"
+            "Metastatic carcinoma",
+            "Mucinous peritoneal disease (PSOGI)"
           ]
         }
       ],
@@ -919,6 +923,24 @@
       }
     },
     {
+      "id": "psogiCategory",
+      "label": "PSOGI category",
+      "type": "select",
+      "group": "Diagnosis",
+      "default": "Low-grade mucinous carcinoma peritonei",
+      "options": [
+        "Acellular mucin",
+        "Low-grade mucinous carcinoma peritonei",
+        "High-grade mucinous carcinoma peritonei",
+        "High-grade mucinous carcinoma peritonei with signet ring cells"
+      ],
+      "showIf": {
+        "field": "dx",
+        "is": "Mucinous peritoneal disease (PSOGI)"
+      },
+      "help": "Peritoneal Surface Oncology Group International (PSOGI) consensus categories for pseudomyxoma peritonei."
+    },
+    {
       "id": "carcinomaType",
       "label": "Carcinoma type",
       "type": "select",
@@ -1122,8 +1144,24 @@
         "": "Not stated"
       },
       "showIf": {
-        "field": "dx",
-        "is": "Metastatic carcinoma"
+        "any": [
+          {
+            "field": "dx",
+            "is": "Metastatic carcinoma"
+          },
+          {
+            "all": [
+              {
+                "field": "dx",
+                "is": "Mucinous peritoneal disease (PSOGI)"
+              },
+              {
+                "field": "psogiCategory",
+                "not": "Acellular mucin"
+              }
+            ]
+          }
+        ]
       },
       "help": "\"Uncertain – see comment\" prints \"; see comment\" on the diagnosis line and suggests the correlation comment."
     },
@@ -1137,8 +1175,24 @@
       "showIf": {
         "all": [
           {
-            "field": "dx",
-            "is": "Metastatic carcinoma"
+            "any": [
+              {
+                "field": "dx",
+                "is": "Metastatic carcinoma"
+              },
+              {
+                "all": [
+                  {
+                    "field": "dx",
+                    "is": "Mucinous peritoneal disease (PSOGI)"
+                  },
+                  {
+                    "field": "psogiCategory",
+                    "not": "Acellular mucin"
+                  }
+                ]
+              }
+            ]
           },
           {
             "field": "primarySite",
@@ -1161,8 +1215,24 @@
       "showIf": {
         "all": [
           {
-            "field": "dx",
-            "is": "Metastatic carcinoma"
+            "any": [
+              {
+                "field": "dx",
+                "is": "Metastatic carcinoma"
+              },
+              {
+                "all": [
+                  {
+                    "field": "dx",
+                    "is": "Mucinous peritoneal disease (PSOGI)"
+                  },
+                  {
+                    "field": "psogiCategory",
+                    "not": "Acellular mucin"
+                  }
+                ]
+              }
+            ]
           },
           {
             "field": "primarySite",
@@ -1270,6 +1340,7 @@
         "is": [
           "Reactive mesothelial hyperplasia",
           "Well-differentiated papillary mesothelial tumour",
+          "Atypical mesothelial proliferation",
           "Mesothelioma"
         ]
       }
@@ -1290,6 +1361,7 @@
         "is": [
           "Reactive mesothelial hyperplasia",
           "Well-differentiated papillary mesothelial tumour",
+          "Atypical mesothelial proliferation",
           "Mesothelioma"
         ]
       }
@@ -1338,8 +1410,24 @@
       "auto": {
         "all": [
           {
-            "field": "dx",
-            "is": "Metastatic carcinoma"
+            "any": [
+              {
+                "field": "dx",
+                "is": "Metastatic carcinoma"
+              },
+              {
+                "all": [
+                  {
+                    "field": "dx",
+                    "is": "Mucinous peritoneal disease (PSOGI)"
+                  },
+                  {
+                    "field": "psogiCategory",
+                    "not": "Acellular mucin"
+                  }
+                ]
+              }
+            ]
           },
           {
             "field": "primarySite",
@@ -1389,6 +1477,32 @@
         "is": "Reactive mesothelial hyperplasia"
       },
       "text": "The mesothelial proliferation ({parts}) is confined to the surface, without invasion of the underlying tissue; these features favour a reactive process over a mesothelial neoplasm."
+    },
+    {
+      "id": "peri_atypical_meso",
+      "label": "Atypical mesothelial proliferation: work-up",
+      "auto": {
+        "field": "dx",
+        "is": "Atypical mesothelial proliferation"
+      },
+      "text": "The atypical mesothelial proliferation ({parts}) shows features worrisome for mesothelioma, but definitive stromal invasion cannot be established in this biopsy; correlation with the operative and imaging findings, BAP1/MTAP immunohistochemistry and multidisciplinary discussion are advised."
+    },
+    {
+      "id": "peri_acellular_mucin",
+      "label": "Acellular mucin: sampling & appendiceal correlation",
+      "auto": {
+        "all": [
+          {
+            "field": "dx",
+            "is": "Mucinous peritoneal disease (PSOGI)"
+          },
+          {
+            "field": "psogiCategory",
+            "is": "Acellular mucin"
+          }
+        ]
+      },
+      "text": "Acellular mucin ({parts}) does not exclude a mucinous neoplasm elsewhere in the peritoneum or appendix; thorough sampling, evaluation of the appendix and correlation with the operative and imaging findings are advised."
     },
     {
       "id": "peri_mesothelioma",

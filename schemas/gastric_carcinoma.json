@@ -1074,11 +1074,19 @@
       "type": "text",
       "group": "Margins",
       "showIf": {
-        "field": "hmMargin",
-        "is": [
-          "Uninvolved by invasive carcinoma, involved by carcinoma in situ (high-grade dysplasia) (specify location)",
-          "Uninvolved by invasive carcinoma, involved by low-grade dysplasia (specify location)",
-          "Uninvolved by invasive carcinoma, involved by high-grade dysplasia (specify location)"
+        "all": [
+          {
+            "field": "procedure",
+            "is": "Endoscopic resection"
+          },
+          {
+            "field": "hmMargin",
+            "is": [
+              "Uninvolved by invasive carcinoma, involved by carcinoma in situ (high-grade dysplasia) (specify location)",
+              "Uninvolved by invasive carcinoma, involved by low-grade dysplasia (specify location)",
+              "Uninvolved by invasive carcinoma, involved by high-grade dysplasia (specify location)"
+            ]
+          }
         ]
       }
     },
@@ -1105,8 +1113,16 @@
       "group": "Margins",
       "min": 0,
       "showIf": {
-        "field": "vmMargin",
-        "is": "Uninvolved (specify distance)"
+        "all": [
+          {
+            "field": "procedure",
+            "is": "Endoscopic resection"
+          },
+          {
+            "field": "vmMargin",
+            "is": "Uninvolved (specify distance)"
+          }
+        ]
       }
     },
     {

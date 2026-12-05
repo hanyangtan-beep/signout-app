@@ -290,7 +290,8 @@ export function scorePart(part, ctx, manifest) {
     // likely to be a segment of a resection as a polyp, and a bare "prostate" as likely chips as
     // cores. A bonus and not a penalty on the resection, so an organ whose only template is a
     // resection keeps a non-negative score and stays out of the generic bucket.
-    if (!resected && !biopsied && mt.bare) score += 2;
+    const bareOk = Array.isArray(mt.bare) ? hits(mt.bare, text) > 0 : !!mt.bare;
+    if (!resected && !biopsied && bareOk) score += 2;
     if (cancer && !biopsied && CANCER_KINDS.includes(t.kind)) score += 1;
     out.push({ id: t.id, score, name: t.name, rank: t.rank ?? 999 });
   }

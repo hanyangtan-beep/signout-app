@@ -57,6 +57,14 @@
    "excision",
    "resection",
    "biopsy",
+   "core biopsy",
+   "core",
+   "cores",
+   "incisional biopsy",
+   "incisional",
+   "tru-cut",
+   "trucut",
+   "punch",
    "enucleation"
   ],
   "clinical": [
@@ -73,8 +81,59 @@
    "haemangioma",
    "hemangioma"
   ],
+  "own": {
+   "site": [
+    "soft tissue",
+    "subcutaneous",
+    "subcutis",
+    "lipoma",
+    "ganglion",
+    "abdominal wall",
+    "fascia",
+    "tendon",
+    "bursa"
+   ],
+   "procedure": [
+    "biopsy",
+    "biopsies",
+    "core",
+    "cores",
+    "core biopsy",
+    "incisional",
+    "incisional biopsy",
+    "punch",
+    "trucut",
+    "tru-cut"
+   ]
+  },
+  "bare": [
+   "soft tissue",
+   "subcutaneous",
+   "subcutis",
+   "lipoma",
+   "ganglion",
+   "abdominal wall"
+  ],
   "bias": -1,
   "fill": [
+   {
+    "field": "procedure",
+    "from": "map",
+    "map": [
+     [
+      "\\b(?:core|tru-?cut|incisional|punch)\\b|\\bbiops",
+      "Biopsy"
+     ],
+     [
+      "\\bresect",
+      "Resection"
+     ],
+     [
+      "\\bexcis|enucleat",
+      "Excision"
+     ]
+    ]
+   },
    {
     "field": "procedure",
     "from": "options"

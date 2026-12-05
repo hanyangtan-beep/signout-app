@@ -21,7 +21,11 @@
   "epididymal cyst",
   "spermatocele",
   "vasectomy",
-  "vas deferens"
+  "vas deferens",
+  "testicular appendage",
+  "epididymal appendage",
+  "appendix testis",
+  "hydatid of Morgagni"
  ],
  "match": {
   "site": [
@@ -46,7 +50,14 @@
    "vas deferens",
    "vas",
    "vasectomy",
-   "tunica vaginalis"
+   "tunica vaginalis",
+   "testicular appendage",
+   "epididymal appendage",
+   "appendix testis",
+   "appendix of testis",
+   "appendix epididymis",
+   "hydatid of morgagni",
+   "morgagni"
   ],
   "procedure": [
    "orchidectomy",
@@ -57,7 +68,9 @@
    "biopsy",
    "vasectomy",
    "hydrocelectomy",
-   "epididymectomy"
+   "epididymectomy",
+   "scrotal exploration",
+   "exploration"
   ],
   "clinical": [
    "torsion",
@@ -103,12 +116,7 @@
    "cystoprostatectomy",
    "kidney",
    "renal",
-   "lymph node",
-   "appendage",
-   "appendix testis",
-   "appendix of testis",
-   "hydatid",
-   "morgagni"
+   "lymph node"
   ],
   "bare": true,
   "bias": 1,
@@ -118,6 +126,10 @@
     "field": "specimen",
     "from": "map",
     "map": [
+     [
+      "appendages?|appendix\\s+(?:of\\s+)?test|appendix\\s+epididym|hydatid|morgagni",
+      "Appendage (appendix testis / epididymis)"
+     ],
      [
       "circumcis|prepuc|preputial|foreskin|phimosis",
       "Prepuce"
@@ -148,6 +160,14 @@
     "field": "organ",
     "from": "map",
     "map": [
+     [
+      "epididym\\w*\\s+appendages?|appendix\\s+epididym",
+      "EPIDIDYMAL APPENDAGE"
+     ],
+     [
+      "test\\w*\\s+appendages?|appendix\\s+(?:of\\s+)?test|hydatid|morgagni|appendages?",
+      "TESTICULAR APPENDAGE"
+     ],
      [
       "foreskin",
       "FORESKIN"
@@ -300,7 +320,8 @@
     "Testicular biopsy",
     "Hydrocele sac",
     "Epididymal cyst or spermatocele",
-    "Vas deferens"
+    "Vas deferens",
+    "Appendage (appendix testis / epididymis)"
    ],
    "default": "Prepuce"
   },
@@ -316,7 +337,9 @@
     "EPIDIDYMIS",
     "SPERMATIC CORD",
     "VAS DEFERENS",
-    "TUNICA VAGINALIS"
+    "TUNICA VAGINALIS",
+    "TESTICULAR APPENDAGE",
+    "EPIDIDYMAL APPENDAGE"
    ],
    "optionLabels": {
     "": "Per specimen"
@@ -537,17 +560,22 @@
    ],
    "default": "No hyperplasia",
    "showIf": {
-    "all": [
+    "any": [
      {
       "field": "specimen",
-      "is": [
-       "Orchidectomy",
-       "Testicular biopsy"
-      ]
+      "is": "Testicular biopsy"
      },
      {
-      "field": "orchidDx",
-      "not": "Torsion"
+      "all": [
+       {
+        "field": "specimen",
+        "is": "Orchidectomy"
+       },
+       {
+        "field": "orchidDx",
+        "not": "Torsion"
+       }
+      ]
      }
     ]
    }
@@ -562,17 +590,22 @@
    ],
    "default": "Not identified",
    "showIf": {
-    "all": [
+    "any": [
      {
       "field": "specimen",
-      "is": [
-       "Orchidectomy",
-       "Testicular biopsy"
-      ]
+      "is": "Testicular biopsy"
      },
      {
-      "field": "orchidDx",
-      "not": "Torsion"
+      "all": [
+       {
+        "field": "specimen",
+        "is": "Orchidectomy"
+       },
+       {
+        "field": "orchidDx",
+        "not": "Torsion"
+       }
+      ]
      }
     ]
    }
@@ -617,6 +650,20 @@
    "showIf": {
     "field": "specimen",
     "is": "Vas deferens"
+   }
+  },
+  {
+   "id": "appendageDx",
+   "label": "Diagnosis",
+   "type": "select",
+   "options": [
+    "Torsion / infarction",
+    "Unremarkable appendage"
+   ],
+   "default": "Torsion / infarction",
+   "showIf": {
+    "field": "specimen",
+    "is": "Appendage (appendix testis / epididymis)"
    }
   },
   {
