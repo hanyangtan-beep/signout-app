@@ -18,6 +18,19 @@ export function normaliseAccession(raw) {
   return String(raw || '').toUpperCase().replace(/[\s\-_/]+/g, '').trim();
 }
 
+/**
+ * Loose equality for accessions that also tolerates leading-zero padding differences between
+ * Han Slide (which pads numeric runs to 6 digits, e.g. 26ZZ012345) and Han Sign-out (e.g. 26ZZ12345).
+ */
+export function accessionsMatch(a, b) {
+  const na = normaliseAccession(a);
+  const nb = normaliseAccession(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  const stripPad = (s) => s.replace(/^([0-9]{2}[A-Z]{2,4}|[A-Z]{1,4}[0-9]{2})0+(\d+)$/, '$1$2');
+  return stripPad(na) === stripPad(nb);
+}
+
 const HKID = /\b[A-Z]{1,2}\s?\d{6}\s?\([\dA]\)/i;            // e.g. A123456(7); the check digit in brackets distinguishes it from an accession like S25-00123
 const HONORIFIC = /\b(Mr|Mrs|Ms|Miss|Mdm|Madam)\.?\s+[A-Z][a-z]+/;   // clinicians (Dr …) are allowed, e.g. frozen section phone reports
 const PHONE = /\b(\+?852[\s-]?)?[2-9]\d{3}[\s-]?\d{4}\b/;

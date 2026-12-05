@@ -8,15 +8,72 @@
 // 127.0.0.1. Chrome asks once whether the site may reach this computer and the local network
 // (https://developer.chrome.com/blog/local-network-access); the user allows it.
 
+import { normaliseAccession } from './docformat.js';
+
 export const PORT = 47321;
 export const BASE = `http://127.0.0.1:${PORT}`;
 const KEY = 'signout.proofread.v1';
 const BRIDGE_SYNC_KEY = 'signout.bridge.v2.sync';
+const PENDING_CASE_KEY = 'signout.pending.case.v1';
 const STATUS_TIMEOUT_MS = 4000;
 const INTERACTIVE_TIMEOUT_MS = 4000;
 const TEACHING_EXPORT_TIMEOUT_MS = 15000;
 /** Han Slide gives the model up to 5 minutes; the page waits a little longer. */
 const PROOFREAD_TIMEOUT_MS = 330000;
+
+/** Extract and normalise a `?case=` (or `?accession=`) accession from a URL search string. */
+export function parseCaseParam(search = '') {
+  try {
+    const q = new URLSearchParams(String(search || ''));
+    const raw = q.get('case') ?? q.get('accession') ?? '';
+    return normaliseAccession(raw).slice(0, 40);
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Stash a `?case=` accession in sessionStorage before the sign-in gate so it survives a
+ * Google OAuth redirect back to the bare app URL. Returns the normalised accession, or ''.
+ */
+export function stashPendingCase(search = '', storage = globalThis.sessionStorage) {
+  const acc = parseCaseParam(search);
+  if (!acc) return '';
+  try { storage?.setItem(PENDING_CASE_KEY, acc); } catch { /* private mode */ }
+  return acc;
+}
+
+/** Clear any stashed deep-link accession (e.g. when sign-in is refused or cancelled). */
+export function clearPendingCase(storage = globalThis.sessionStorage) {
+  try { storage?.removeItem(PENDING_CASE_KEY); } catch { /* ignore */ }
+}
+
+/**
+ * Read and consume the requested accession from the current URL query or sessionStorage.
+ * Returns the normalised accession, or '' if none was requested.
+ */
+export function takePendingCase(search = '', storage = globalThis.sessionStorage) {
+  const fromUrl = parseCaseParam(search);
+  let fromStorage = '';
+  try {
+    fromStorage = normaliseAccession(storage?.getItem(PENDING_CASE_KEY) || '').slice(0, 40);
+    storage?.removeItem(PENDING_CASE_KEY);
+  } catch { /* ignore */ }
+  return fromUrl || fromStorage;
+}
+
+/** Remove `case` and `accession` query params from a URL while preserving other params and hash. */
+export function stripCaseParam(urlString) {
+  try {
+    const u = new URL(urlString);
+    if (!u.searchParams.has('case') && !u.searchParams.has('accession')) return null;
+    u.searchParams.delete('case');
+    u.searchParams.delete('accession');
+    return u.pathname + (u.search ? u.search : '') + u.hash;
+  } catch {
+    return null;
+  }
+}
 
 /** A failure, with `kind` for the page and a message saying what to do. */
 export class HanSlideError extends Error {

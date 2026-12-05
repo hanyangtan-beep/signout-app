@@ -12,7 +12,7 @@ import { loadConfig, saveConfig, accountConfig, rememberForAccount } from './con
 import { getToken, fetchUserInfo, isSignedIn, currentUser, signOut, consumeRedirect, setActiveAction, renewalDue, renewSignIn } from './gauth.js';
 import { gateEnabled, gateState, parseAllowList, formatAllowList, BUILT_IN_ALLOWED, emailDigest, canonicalEmail } from './gate.js';
 import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules } from './drive.js';
-import { normaliseAccession, phiWarnings, STATUSES, statusOf } from './docformat.js';
+import { normaliseAccession, accessionsMatch, phiWarnings, STATUSES, statusOf } from './docformat.js';
 import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget } from './lisbridge.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
 import { parseFrozenBatch, buildFrozenBatchCase, FROZEN_BATCH_RESPONSE_SCHEMA, buildFrozenBatchAiPrompt, parseFrozenBatchAiReply, vetFrozenBatchAiReply } from './frozenbatch.js';
@@ -32,7 +32,8 @@ import { writeBack, carryPatches, carryText, blockText, showValue, patchFor } fr
 import {
   loadSettings as loadProofSettings, saveSettings as saveProofSettings, loadBridgeSync, saveBridgeSync,
   status as hanSlideStatus, proofread as hanSlideProofread, describeStatus, normaliseCode,
-  isBridgeV2, hasCapability, clinicalFocus, clinicalScores, clinicalCompleteness, clinicalJump, teachingExport
+  isBridgeV2, hasCapability, clinicalFocus, clinicalScores, clinicalCompleteness, clinicalJump, teachingExport,
+  stashPendingCase, clearPendingCase, takePendingCase, stripCaseParam
 } from './hanslide.js';
 import { planScoreUpdates, applyScorePlan, formatCompletenessChecks } from './bridgescores.js';
 import { loadWishlist, matchWishlist } from './wishlist.js';
@@ -6814,11 +6815,59 @@ function scheduleOffline() {
   else window.addEventListener('load', later, { once: true });
 }
 
+/**
+ * Open a case requested via `?case=<accession>` (e.g. from Han Slide's "Open in Han Sign-out").
+ * Loads the saved case from Google Drive when signed in; if not saved yet (or offline/localhost),
+ * starts a clean case pre-filled with that accession without overwriting an already-open copy of it.
+ */
+async function openLinkedCase(accession, defaultId) {
+  const curAcc = normaliseAccession(state.caseState?.meta?.accession);
+  if (accessionsMatch(curAcc, accession)) {
+    toast(`Opened ${curAcc || accession}`);
+    return;
+  }
+  const applyNewAccession = async (msg) => {
+    await newCase(defaultId);
+    state.caseState.meta.accession = accession;
+    nodes.meta.accession.value = accession;
+    render();
+    cacheCase(state.caseState);
+    toast(msg);
+  };
+  if (isSignedIn() && state.config?.clientId) {
+    toast(`Opening ${accession}…`);
+    try {
+      const cs = await driveOpen(state.config, accession);
+      const ids = templatesInUse(cs);
+      if (!ids.every((id) => entryOf(id))) {
+        toast(`Could not open ${accession}: its template is not installed`);
+        return;
+      }
+      await ensureTemplates(ids);
+      markAllPopulatedTouched(cs);
+      setCase(cs, 0);
+      toast(`Opened ${accession}`);
+      return;
+    } catch (err) {
+      if (err?.notFound) {
+        await applyNewAccession(`${accession} is not saved in Drive yet — ready to start`);
+        return;
+      }
+      toast(`Could not open ${accession}: ${err.message}`);
+      return;
+    }
+  }
+  await applyNewAccession(`Ready for ${accession}`);
+}
+
 async function boot() {
   initTheme();
   initDensity();
   initColumnLayout();
   mountOrganSprite(); // organ glyphs; non-blocking, falls back to a neutral glyph
+  // Stash `?case=` before any OAuth redirect so a newly opened tab from Han Slide still opens the
+  // requested case after signing in with Google.
+  stashPendingCase(window.location.search);
   const back = consumeRedirect(); // did Google just send us back here?
   // The gate runs before any case is built, so a refused visitor gets an empty page rather than a
   // hidden-but-present workspace. Off on localhost so `npm run qa` drives the app without a
@@ -6836,6 +6885,7 @@ async function boot() {
       builtIn: BUILT_IN_ALLOWED, digest: BUILT_IN_ALLOWED.length && email ? await emailDigest(email) : ''
     });
     if (decision !== 'open') {
+      if (decision === 'denied' || back?.error) clearPendingCase();
       if (back?.error) toast(back.error === 'access_denied' ? 'Google sign-in was cancelled' : `Google sign-in failed: ${back.error}`);
       showGate(decision);
       // The sign-in screen starts the offline copy too, so a computer has it from its first open:
@@ -6870,6 +6920,12 @@ async function boot() {
     markAllPopulatedTouched(saved);
     setCase(saved, 0);
   } else await newCase(defaultId);
+  const wantedCase = takePendingCase(window.location.search);
+  if (wantedCase) {
+    const cleaned = stripCaseParam(window.location.href);
+    if (cleaned) try { history.replaceState(null, '', cleaned); } catch { /* ignore */ }
+    await openLinkedCase(wantedCase, defaultId);
+  }
   if (isSignedIn() && !currentUser()) fetchUserInfo(await getToken(state.config, { interactive: false })).then(() => { useAccount(); renderAccount(); syncAiRulesFromDrive(); }).catch(() => {});
   else if (isSignedIn()) syncAiRulesFromDrive();
   const note = takeNote(); // what New case or Save & new said before a release or a renewed sign-in reloaded the page
@@ -6881,7 +6937,7 @@ async function boot() {
     else if (back.action === 'savenew') { state.dirty = true; queueMicrotask(saveAndNew); }
     else if (back.action === 'open') queueMicrotask(doOpen);
     else if (back.action === 'renew') toast(note || 'Google sign-in renewed');
-    else toast('Signed in');
+    else if (!wantedCase) toast('Signed in');
   } else if (note) toast(note);
 
   nodes.addPart.addEventListener('click', addPart);
