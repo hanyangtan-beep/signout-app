@@ -264,15 +264,14 @@
    ],
    "reference": {
     "title": "WHO 5th urethral & periurethral carcinoma — dual-track AJCC 8th staging",
-    "intro": "Urethral carcinomas follow two separate AJCC 8th pT tables depending on anatomic site: Male penile/bulbomembranous & female urethra vs Prostatic urethra. Specify percentages of any urothelial histologic subtypes or divergent differentiations.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "Urethral carcinomas follow two separate AJCC 8th pT tables depending on anatomical site: Male penile/bulbomembranous & female urethra vs Prostatic urethra. Specify percentages of any urothelial histological subtypes or divergent differentiations.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Site-specific tumour spectrum & staging landmarks",
+      "heading": "Urothelial carcinoma (papillary, micropapillary & flat CIS)",
       "points": [
-       "Distal male/female urethra predominantly yields squamous cell carcinoma; proximal/prostatic urethra yields urothelial carcinoma; urethral diverticula (especially in females) are enriched for clear cell adenocarcinoma (PAX8+, HNF1beta+, Napsin A+) and enteric/mucinous adenocarcinoma.",
-       "Prostatic urethra pT: pTis = CIS involving prostatic urethra or prostatic ducts without stromal invasion; pT1 = subepithelial connective tissue; pT2 = prostatic stroma; pT3 = periprostatic fat; pT4 = extraprostatic bladder wall / rectal wall / seminal vesicle.",
-       "Male penile / female urethra pT: pT2 = corpus spongiosum or periurethral muscle; pT3 = corpus cavernosum or anterior vagina; pT4 = bladder wall or other adjacent organs."
+       "Proximal and prostatic urethra predominantly yield high-grade urothelial carcinoma (GATA3+, p63+, uroplakin II+, CK7+/CK20+); always document divergent differentiation or aggressive subtypes such as micropapillary, plasmacytoid, nested or sarcomatoid.",
+       "Flat urothelial carcinoma in situ (pTis) involving prostatic urethra or prostatic ducts without stromal invasion requires careful distinction from prostatic stromal invasion (pT2)."
       ],
       "links": [
        {
@@ -294,6 +293,64 @@
         "credit": "González IA, Bauer PS, Liu J, Chatterjee D",
         "license": "CC BY 4.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AHistopathology_of_typical_micropapillary_urothelial_carcinoma_infiltrating_the_lamina_propria.jpg"
+       },
+       {
+        "src": "assets/reference/urethral_carcinoma/urethra_cis.jpg",
+        "caption": "Urothelial carcinoma in situ (flat pTis): full-thickness severely pleomorphic hyperchromatic urothelial cells with loss of polarity and intact basement membrane (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Invasive urothelial carcinoma & dual-track AJCC 8th staging",
+      "points": [
+       "Prostatic urethra pT: pTis = CIS of prostatic urethra/ducts; pT1 = subepithelial connective tissue; pT2 = prostatic stroma; pT3 = periprostatic fat; pT4 = extraprostatic bladder wall, rectal wall or seminal vesicle.",
+       "Male penile / female urethra pT: pT1 = subepithelial connective tissue; pT2 = corpus spongiosum or periurethral muscle; pT3 = corpus cavernosum or anterior vagina; pT4 = bladder wall or other adjacent organs."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Carcinoma of the Urethra",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urethral_carcinoma/urethra_invasive.jpg",
+        "caption": "Invasive high-grade urothelial carcinoma: irregular nests and cords of malignant urothelial cells dissecting smooth muscle bundles with desmoplastic stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Muscle_invasive_urothelial_carcinoma_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Squamous cell carcinoma & urethral adenocarcinoma",
+      "points": [
+       "Distal male and female urethra predominantly yield squamous cell carcinoma (keratin pearls, intercellular bridges; evaluate HPV/p16 status where relevant).",
+       "Urethral diverticula (especially in females) are enriched for clear cell adenocarcinoma (PAX8+, HNF1beta+, Napsin A+) and enteric/mucinous adenocarcinoma; distinguish prostatic urethral ductal adenocarcinoma (NKX3.1+, PSA+) from primary urethral adenocarcinoma."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Carcinoma of the Urethra",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urethral_carcinoma/urethra_scc.jpg",
+        "caption": "Urinary tract squamous cell carcinoma (high magnification): malignant squamous cells with abundant eosinophilic cytoplasm, intercellular bridges and concentric keratin pearl formation (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_urinary_bladder,_high_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/urethral_carcinoma/urethra_adeno.jpg",
+        "caption": "Papillary / glandular adenocarcinoma involving the prostatic urethra: complex arborising malignant glands lined by stratified columnar epithelium — always exclude prostatic ductal origin with NKX3.1 and PSA (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ductal_Adenocarcinoma_of_Prostatic_Urethra_(3903520365).jpg"
        }
       ]
      }

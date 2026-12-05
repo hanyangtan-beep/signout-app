@@ -156,7 +156,7 @@ test('HPB galleries: all panels on select/multiselect fields, open-licence JPEGs
     bile_duct_carcinoma: { panels: 4, folder: 'assets/reference/bile_duct_carcinoma', files: 3 },
     intrahepatic_cholangiocarcinoma: { panels: 2, folder: 'assets/reference/intrahepatic_cholangiocarcinoma', files: 3 },
     pancreas_net: { panels: 4, folder: null, files: 0 },
-    hepatoblastoma: { panels: 4, folder: 'assets/reference/hepatoblastoma', files: 4 }
+    hepatoblastoma: { panels: 4, folder: 'assets/reference/hepatoblastoma', files: 8 }
   };
 
   for (const [id, spec] of Object.entries(EXPECTED)) {

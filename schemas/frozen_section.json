@@ -426,7 +426,53 @@
         "field": "scenario",
         "is": "Margin"
       },
-      "group": "Margin"
+      "group": "Margin",
+      "reference": {
+        "title": "Surgical margin frozen section & cryostat artefact reference",
+        "intro": "Key histological benchmarks for oral, head and neck, and skin/Mohs margin frozen sections — defer indeterminate atypia or severe freezing artefact to permanent paraffin sections (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Invasive carcinoma vs dysplasia/CIS vs cryostat freezing artefact",
+            "points": [
+              "Confirm true stromal invasion (jagged nests, paradoxical maturation, desmoplasia) versus tangential sectioning of reactive hyperplasia or adnexal structures.",
+              "Report high-grade dysplasia / carcinoma in situ at mucosal margins separately from invasive carcinoma.",
+              "Slow freezing produces Swiss-cheese ice-crystal vacuoles and nuclear chromatin smudging — when cytological detail is compromised, defer to paraffin rather than overcalling malignancy."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_scc/scc_well_diff.jpg",
+                "caption": "Invasive keratinising squamous cell carcinoma at a surgical margin: jagged infiltrative nests with keratin pearls and desmoplasia (distinguish from tangential sectioning of reactive epithelium).",
+                "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_well-differentiated_and_invasive_squamous-cell_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/skin_scc/bowen_insitu_high.jpg",
+                "caption": "High-grade squamous dysplasia / carcinoma in situ: full-thickness nuclear pleomorphism, loss of maturation, and suprabasal mitoses with an intact basement membrane.",
+                "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_-_400x.jpg"
+              },
+              {
+                "src": "assets/reference/vulval_carcinoma/bcc_clitoris.jpg",
+                "caption": "Basal cell carcinoma on skin margin assessment: basaloid nests with peripheral nuclear palisading and stromal clefting (distinguish from tangentially sectioned hair follicles).",
+                "credit": "Asuman et al., Indian J Dermatol 2008, Fig 2",
+                "license": "CC BY 2.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2763753/"
+              },
+              {
+                "src": "assets/reference/frozen_section/freezing_ice_artefact.jpg",
+                "caption": "Cryostat freezing (ice-crystal) artefact: vacuolated Swiss-cheese architectural distortion from slow freezing — defer indeterminate atypia to permanent paraffin sections.",
+                "credit": "Yale Rosen, MD, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Freezing_(ice_crystal)_artifact_(7493541268).jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons and open-access PMC articles under Creative Commons licences."
+      }
     },
     {
       "id": "marginDistance",
@@ -567,6 +613,52 @@
       "showIf": {
         "field": "scenario",
         "is": "Pancreatic / bile duct margin"
+      },
+      "reference": {
+        "title": "Pancreatic neck & bile duct margin frozen section criteria",
+        "intro": "Distinguishing invasive pancreatic ductal adenocarcinoma and cholangiocarcinoma from reactive atrophy, chronic pancreatitis, and benign peribiliary glands on frozen section (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Pancreatic & biliary invasion vs dysplasia (BilIN / PanIN)",
+            "points": [
+              "Major criteria for invasive pancreatic ductal adenocarcinoma on frozen section: > 4:1 nuclear size variation within a single gland, incomplete lumina, haphazard loss of lobular architecture, perineural invasion, or muscular artery proximity.",
+              "Reactive chronic pancreatitis preserves lobular architecture and lacks > 4:1 nuclear anisonucleosis and perineural invasion.",
+              "Bile duct margin: separate reactive stent-related atypia from high-grade BilIN (marked nuclear pleomorphism, micropapillae, loss of polarity) and invasive cholangiocarcinoma infiltrating beyond peribiliary gland lobules."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_glands_desmoplasia.jpg",
+                "caption": "Pancreatic ductal adenocarcinoma at neck margin: haphazard angular glands with luminal necrosis, nuclear variation > 4:1, and loss of lobular architecture in desmoplastic stroma.",
+                "credit": "Singh et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatic_ductal_adenocarcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_perineural_invasion.jpg",
+                "caption": "Perineural invasion by pancreatic adenocarcinoma: malignant ductal glands cuffing a nerve fascicle — diagnostic of invasive carcinoma at pancreatic or bile duct margin.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(1)_Case_01.jpg"
+              },
+              {
+                "src": "assets/reference/bile_duct_carcinoma/ebdc_bilin_dysplasia.jpg",
+                "caption": "Biliary intraepithelial neoplasia (BilIN) at bile duct margin: pseudostratified atypical biliary epithelium without stromal invasion (distinguish from reactive stent atypia; high-grade BilIN warrants re-excision if feasible).",
+                "credit": "Ed Uthman, MD, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_Biliary_Intraepithelial_Neoplasia_of_the_Gallbladder_(51031106572).jpg"
+              },
+              {
+                "src": "assets/reference/bile_duct_carcinoma/ebdc_cholangioca_he.jpg",
+                "caption": "Invasive cholangiocarcinoma infiltrating fibromuscular bile duct wall: angulated irregular glands with desmoplastic response beyond benign peribiliary gland lobules.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_high_mag.jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences."
       }
     },
     {
@@ -656,6 +748,38 @@
       "showIf": {
         "field": "scenario",
         "is": "Parathyroid"
+      },
+      "reference": {
+        "title": "Intraoperative parathyroid identification",
+        "intro": "Confirming parathyroid parenchyma and contrasting hypercellular adenoma/hyperplasia with normocellular fat-containing gland on frozen section (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Hypercellular parathyroid vs normocellular fat-rich gland",
+            "points": [
+              "Hypercellular parathyroid (adenoma or hyperplasia): sheets and cords of uniform chief/oxyphil cells with markedly reduced or absent stromal adipocytes; a compressed rim of normocellular fatty gland supports adenoma.",
+              "Normocellular adult parathyroid typically contains 30–50% mature stromal adipose tissue admixed with chief-cell lobules (oil red O/fat stain highlights intracellular lipid in suppressed normal chief cells).",
+              "Pitfalls: parathyroid microfollicles containing colloid-like material can mimic thyroid follicles; distinguish by delicate capillary network and absence of birefringent calcium oxalate crystals."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/frozen_section/parathyroid_adenoma_low.jpg",
+                "caption": "Hypercellular parathyroid adenoma (left) devoid of stromal adipocytes, sharply demarcated from a compressed rim of normocellular fat-containing parathyroid gland (right).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Parathyroid_adenoma_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/frozen_section/parathyroid_normal_fat.jpg",
+                "caption": "Normocellular adult parathyroid gland showing cords of chief cells intimately admixed with abundant mature stromal adipocytes (typically 30–50% fat).",
+                "credit": "Berkshire Community College Bioscience Image Library, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adult_Parathyroid_Gland_(46607202035).jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences."
       }
     },
     {
@@ -806,7 +930,84 @@
         "field": "scenario",
         "is": "CNS / pituitary"
       },
-      "group": "CNS / pituitary"
+      "group": "CNS / pituitary",
+      "reference": {
+        "title": "CNS & pituitary intraoperative smear / frozen section atlas",
+        "intro": "Cytological squash-smear and frozen-section cues for common intracranial and sellar consultations; reserve fresh tissue when lymphoma is suspected (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Meningioma & glial neoplasms (smear & frozen H&E)",
+            "points": [
+              "Meningioma smear: cohesive syncytial sheets and tight cellular whorls with uniform oval nuclei and intranuclear pseudoinclusions.",
+              "Pilocytic astrocytoma smear: long bipolar hair-like fibrillary processes and bright pink Rosenthal fibres.",
+              "High-grade glioma: hypercellular fibrillary background, marked nuclear pleomorphism, microvascular proliferation, and pseudopalisading necrosis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/frozen_section/meningioma_smear.jpg",
+                "caption": "Intraoperative CNS squash smear of meningioma: cohesive syncytial whorls of uniform oval nuclei with delicate chromatin and occasional intranuclear pseudoinclusions.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Meningioma_cytologie.jpg"
+              },
+              {
+                "src": "assets/reference/frozen_section/meningioma_frozen_he.jpg",
+                "caption": "Intraoperative CNS frozen section (H&E) showing meningothelial whorls and plump eosinophilic epithelioid cells.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Rhabdoid_meningioma_frozen_section_HE.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/pilocytic_smear.jpg",
+                "caption": "Intraoperative CNS squash smear of pilocytic astrocytoma: long hair-like piloid fibrillary processes and bright eosinophilic Rosenthal fibres.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pilocytic_astrocytoma_-_smear_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/gbm_pseudopalisading.jpg",
+                "caption": "High-grade glioma (glioblastoma): pseudopalisading necrosis and pleomorphic astrocytic cells in a fibrillary glial background.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:GBM_pseudopalisading_necrosis.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Pituitary adenoma (PitNET), CNS lymphoma & metastatic carcinoma",
+            "points": [
+              "Pituitary adenoma (PitNET): smears easily into monotonous dyscohesive sheets of round stippled nuclei lacking acinar architecture.",
+              "Primary CNS lymphoma: dyscohesive large atypical lymphoid cells with angiocentric cuffing and frequent tingible-body macrophages — keep fresh tissue for flow cytometry.",
+              "Metastatic carcinoma: sharply cohesive three-dimensional epithelial clusters with crisp cytoplasmic borders and necrotic background, lacking fibrillary glial processes."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/frozen_section/pituitary_adenoma_he.jpg",
+                "caption": "Pituitary adenoma (PitNET): monotonous dyscohesive sheets of round uniform cells with stippled chromatin and loss of the normal acinar reticulin architecture.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE-GHoma.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/pcnsl_angiocentric.jpg",
+                "caption": "Primary CNS lymphoma: angiocentric cuffs of atypical large lymphoid cells without cohesive epithelial clusters — reserve fresh tissue for flow cytometry.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Primary_CNS_lymphoma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/metastatic_carcinoma.jpg",
+                "caption": "Metastatic carcinoma in brain: sharply cohesive epithelial nests with crisp borders lacking a fibrillary glial smear background.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Brain_metastasis_-_high_mag.jpg"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences."
+      }
     },
     {
       "id": "cnsOther",
@@ -1016,7 +1217,69 @@
         "field": "scenario",
         "is": "Ovarian / adnexal mass"
       },
-      "group": "Ovarian / adnexal mass"
+      "group": "Ovarian / adnexal mass",
+      "reference": {
+        "title": "Ovarian / adnexal mass frozen section triage (benign vs borderline vs carcinoma)",
+        "intro": "Intraoperative frozen section guides staging extent; mucinous masses and large borderline tumours require extensive permanent sampling to exclude focal invasion (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Serous spectrum: cystadenoma vs borderline vs high-grade serous carcinoma",
+            "points": [
+              "Benign serous cystadenoma: single-layered bland cuboidal-to-ciliated epithelium without stratification or papillary tufting.",
+              "Serous borderline tumour: hierarchical branching papillae with epithelial budding and mild-to-moderate atypia lacking destructive stromal invasion (report 'at least borderline' if sampling limited).",
+              "High-grade serous carcinoma: slit-like papillary/solid sheets with marked nuclear pleomorphism (> 3:1) and high mitotic index."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/frozen_section/ovary_serous_cystadenoma.jpg",
+                "caption": "Benign ovarian serous cystadenoma: single layer of bland cuboidal-to-ciliated epithelium without epithelial stratification, tufting, or stromal invasion.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_serous_cystadenoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/sbt_branching.jpg",
+                "caption": "Serous borderline tumour: hierarchical branching papillae with epithelial budding and mild-to-moderate atypia lacking destructive stromal invasion ('at least borderline' on frozen if sampling limited).",
+                "credit": "Amarvinita, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low_maginification_of_borderline_serous_tumor_of_the_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/hgsc_ovary.jpg",
+                "caption": "High-grade serous carcinoma: slit-like papillary and solid architecture with marked nuclear pleomorphism (> 3x variation) and brisk mitotic activity.",
+                "credit": "Ed Uthman, MD, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_(3061775966).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous spectrum: borderline vs infiltrative carcinoma & metastasis caveat",
+            "points": [
+              "Mucinous borderline tumour: gastrointestinal-type mucinous epithelium with stratification and villoglandular architecture — always include the sampling/heterogeneity caveat on large mucinous cysts.",
+              "Infiltrative mucinous carcinoma displays destructive stromal invasion with desmoplasia; bilateral involvement, size < 10 cm, or surface deposits raise strong suspicion for metastatic GI/appendiceal adenocarcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_borderline.jpg",
+                "caption": "Mucinous borderline tumour: gastrointestinal-type mucinous epithelium with stratification and villoglandular tufting — large mucinous masses carry a heterogeneity caveat on frozen section.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_borderline_tumor_of_ovary_(2)_histopatholgy.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_infiltrative.jpg",
+                "caption": "Infiltrative mucinous carcinoma: irregular malignant glands evoking desmoplastic stroma — consider metastatic gastrointestinal/appendiceal primary if bilateral or surface-involved.",
+                "credit": "Huin et al., J Clin Med 2022, Fig 1B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605042/"
+              }
+            ]
+          }
+        ],
+        "note": "Photomicrographs are from Wikimedia Commons and open-access PMC articles under Creative Commons licences."
+      }
     },
     {
       "id": "ovType",
@@ -1703,6 +1966,43 @@
               "Isolated tumour cells: single cells or clusters 0.2 mm or less, or fewer than 200 cells in a single cross-section, on H&E or immunohistochemistry; pN0(i+), counted as examined but not as positive.",
               "Measure the largest group of touching tumour cells, including any part outside the node or in an adjacent lymphatic; the distance between clusters is not added.",
               "More than 200 dispersed or nearly confluent cells in one section of a node is a micrometastasis (about 1000 cells fill a 0.2 mm cluster). The 200 cells must lie in a single node profile; cells in different sections or levels are not added. The threshold is a guide: judge whether the cluster is a true micrometastasis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/thyroid_carcinoma/ln_ene_reference.jpg",
+                "caption": "Macrometastasis (> 2 mm) of breast carcinoma replacing subcapsular and cortical lymph node parenchyma with focal capsular breach into perinodal fat.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_carcinoma_in_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_micromet_ae1ae3.jpg",
+                "caption": "Pancytokeratin AE1/AE3 IHC highlighting nodal micrometastasis (> 0.2 mm to 2.0 mm, or > 200 tumour cells in a single cross-section) dispersed within subcapsular and medullary sinuses.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_endometrial_adenocarcinoma_metastasis_to_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_micromet_he.jpg",
+                "caption": "High-power H&E of subtle nodal micrometastasis: cohesive atypical epithelial tumour cells with enlarged pleomorphic nuclei and prominent nucleoli nestled within a sinusoidal background.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_endometrial_adenocarcinoma_metastasis_to_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_itc_ae1ae3.jpg",
+                "caption": "Isolated tumour cells (ITCs, <= 0.2 mm and <= 200 cells) highlighted in the subcapsular sinus by pancytokeratin AE1/AE3 IHC — staged pN0(i+), counted as examined but not positive.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_isolated_tumor_cells_(ITCs)_of_endometrial_adenocarcinoma_in_a_lymph_node_(original).jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_itc_he.jpg",
+                "caption": "High-power H&E of subcapsular isolated tumour cells (<= 0.2 mm): small clusters of atypical epithelial cells tucked immediately beneath the lymph node capsule.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:HE_histopathology_and_CK_AE1-AE3_immunohistochemistry_in_isolated_tumor_cells_(ITCs)_of_endometrial_adenocarcinoma_in_a_lymph_node_(original).jpg"
+              }
             ]
           },
           {
@@ -1711,6 +2011,22 @@
               "Tumour extending through the lymph node capsule into the adjacent tissue.",
               "Extent beyond the capsule: 2 mm or less, or more than 2 mm; measured perpendicular to the capsule or in another dimension, the larger measurement preferred.",
               "The part outside the node is included in the size of the deposit."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymph_node/breast_ene_arrows.jpg",
+                "caption": "Extranodal extension (arrows): metastatic invasive ductal carcinoma extending directly through the lymph node capsule into perinodal adipose tissue; measure extent beyond capsule (<= 2 mm vs > 2 mm).",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_lymph_node_with_metastatic_invasive_ductal_carcinoma_from_the_breast.jpg"
+              },
+              {
+                "src": "assets/reference/thyroid_carcinoma/ln_ene_reference.jpg",
+                "caption": "Macrometastasis (> 2 mm) of breast carcinoma replacing subcapsular and cortical lymph node parenchyma with focal capsular breach into perinodal fat.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_carcinoma_in_a_lymph_node.jpg"
+              }
             ]
           },
           {
@@ -1718,6 +2034,22 @@
             "points": [
               "ypN uses the largest contiguous focus of residual tumour; treatment-related fibrosis beside it is not measured.",
               "Treatment effect in the nodes: no definite response in metastatic carcinoma; metastatic carcinoma with response (for example small deposits within fibrosis); no metastasis but fibrous scarring or histiocytic aggregates, possibly a prior metastasis with complete response; no metastasis and no scarring or aggregates."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_carcinoma/nact_partial.jpg",
+                "caption": "Residual small clusters of breast carcinoma embedded within dense post-presurgical therapy fibrous stroma — for ypN measure only the largest contiguous focus of viable tumour cells, excluding intervening fibrosis.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma_with_partial_response_to_chemotherapy.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/ln_hyalinisation_scar.jpg",
+                "caption": "Nodal fibrous scarring and hyalinisation without residual tumour: in post-neoadjuvant breast cases, document treatment-related scarring separately from residual viable tumour.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hyalinized_lymph_node_--_intermed_mag.jpg"
+              }
             ]
           },
           {
@@ -1727,6 +2059,50 @@
               "Record the largest discrete deposit (cells in direct continuity) to the nearest 0.1 mm: the largest single deposit, not the area the deposits are scattered over.",
               "Location: subcapsular sinus, nodal parenchyma, or both.",
               "Nodal naevus: bland cells in the capsule and trabeculae, no mitoses, minimal HMB45 and Ki-67 below 2%; isolated Melan-A-positive cells are not overinterpreted."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymph_node/melanoma_ln_met_he.jpg",
+                "caption": "Metastatic malignant melanoma replacing lymph node architecture with patchy dark-brown intracytoplasmic melanin pigment.",
+                "credit": "Gabriel Caponetti, MD, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lymph_node_with_metastatic_melanoma_-_by_Gabriel_Caponetti,_MD.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_sox10_ihc.jpg",
+                "caption": "SOX10 nuclear IHC highlighting metastatic melanoma cells in a lymph node — in melanoma, any metastatic tumour cells make the node positive (no ITC category).",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_SOX10_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_melana_ihc.jpg",
+                "caption": "Melan-A cytoplasmic IHC in metastatic melanoma to a lymph node; correlate with H&E and SOX10/HMB45 to avoid overcalling isolated Melan-A-positive macrophages or capsular naevus cells.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_Melan-A_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_hmb45_ihc.jpg",
+                "caption": "HMB45 strong cytoplasmic positivity in malignant melanoma — aids distinction from benign capsular nodal naevus (typically HMB45-negative or minimal and Ki-67 < 2%).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_HMB45.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/nodal_naevus_low.jpg",
+                "caption": "Benign nodal (capsular) naevus mimic: cohesive bland melanocytic nest confined strictly to the fibrous lymph node capsule without parenchymal invasion.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodal_nevus_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node/nodal_naevus_high.jpg",
+                "caption": "High-power nodal naevus: uniform small oval nuclei with even chromatin, inconspicuous nucleoli, and zero mitotic activity (HMB45-negative, PRAME-negative, Ki-67 < 2%).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodal_nevus_--_very_high_mag.jpg"
+              }
             ]
           }
         ],
@@ -2349,11 +2725,46 @@
       "label": "Oral tongue (5 margins)",
       "help": "Anterior, posterior, medial, lateral and deep margins",
       "parts": [
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "anterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "posterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "medial", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "lateral", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "deep", "mgProcedure": "excision" } }
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "anterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "posterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "medial",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "lateral",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "deep",
+            "mgProcedure": "excision"
+          }
+        }
       ]
     },
     {
@@ -2361,12 +2772,54 @@
       "label": "Oral tongue (6 margins)",
       "help": "Anterior, posterior, medial, lateral, deep and floor of mouth margins",
       "parts": [
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "anterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "posterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "medial", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "lateral", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "deep", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "TONGUE", "mgDescriptor": "floor of mouth", "mgProcedure": "excision" } }
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "anterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "posterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "medial",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "lateral",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "deep",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "TONGUE",
+            "mgDescriptor": "floor of mouth",
+            "mgProcedure": "excision"
+          }
+        }
       ]
     },
     {
@@ -2374,13 +2827,62 @@
       "label": "Oropharynx (7 margins)",
       "help": "Anterior, posterior, superior, inferior, medial, lateral and deep margins",
       "parts": [
-        { "values": { "scenario": "Margin", "mgOrgan": "OROPHARYNX", "mgDescriptor": "anterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "OROPHARYNX", "mgDescriptor": "posterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "OROPHARYNX", "mgDescriptor": "superior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "OROPHARYNX", "mgDescriptor": "inferior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "OROPHARYNX", "mgDescriptor": "medial", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "OROPHARYNX", "mgDescriptor": "lateral", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "OROPHARYNX", "mgDescriptor": "deep", "mgProcedure": "excision" } }
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "OROPHARYNX",
+            "mgDescriptor": "anterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "OROPHARYNX",
+            "mgDescriptor": "posterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "OROPHARYNX",
+            "mgDescriptor": "superior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "OROPHARYNX",
+            "mgDescriptor": "inferior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "OROPHARYNX",
+            "mgDescriptor": "medial",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "OROPHARYNX",
+            "mgDescriptor": "lateral",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "OROPHARYNX",
+            "mgDescriptor": "deep",
+            "mgProcedure": "excision"
+          }
+        }
       ]
     },
     {
@@ -2388,11 +2890,59 @@
       "label": "Nasal ala BCC (Rm A-D + deep)",
       "help": "Four radial skin margins (Rm A-D) plus deep margin",
       "parts": [
-        { "values": { "scenario": "Margin", "mgOrgan": "SKIN", "mgDescriptor": "Other", "mgDescriptorOther": "Rm A (superior)", "mgProcedure": "excision", "tissueDesc": "skin", "tumourType": "basal cell carcinoma" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "SKIN", "mgDescriptor": "Other", "mgDescriptorOther": "Rm B (inferior)", "mgProcedure": "excision", "tissueDesc": "skin", "tumourType": "basal cell carcinoma" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "SKIN", "mgDescriptor": "Other", "mgDescriptorOther": "Rm C (medial)", "mgProcedure": "excision", "tissueDesc": "skin", "tumourType": "basal cell carcinoma" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "SKIN", "mgDescriptor": "Other", "mgDescriptorOther": "Rm D (lateral)", "mgProcedure": "excision", "tissueDesc": "skin", "tumourType": "basal cell carcinoma" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "SKIN", "mgDescriptor": "deep", "mgProcedure": "excision", "tumourType": "basal cell carcinoma" } }
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "SKIN",
+            "mgDescriptor": "Other",
+            "mgDescriptorOther": "Rm A (superior)",
+            "mgProcedure": "excision",
+            "tissueDesc": "skin",
+            "tumourType": "basal cell carcinoma"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "SKIN",
+            "mgDescriptor": "Other",
+            "mgDescriptorOther": "Rm B (inferior)",
+            "mgProcedure": "excision",
+            "tissueDesc": "skin",
+            "tumourType": "basal cell carcinoma"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "SKIN",
+            "mgDescriptor": "Other",
+            "mgDescriptorOther": "Rm C (medial)",
+            "mgProcedure": "excision",
+            "tissueDesc": "skin",
+            "tumourType": "basal cell carcinoma"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "SKIN",
+            "mgDescriptor": "Other",
+            "mgDescriptorOther": "Rm D (lateral)",
+            "mgProcedure": "excision",
+            "tissueDesc": "skin",
+            "tumourType": "basal cell carcinoma"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "SKIN",
+            "mgDescriptor": "deep",
+            "mgProcedure": "excision",
+            "tumourType": "basal cell carcinoma"
+          }
+        }
       ]
     },
     {
@@ -2400,12 +2950,54 @@
       "label": "Maxillectomy (6 margins)",
       "help": "Anterior, posterior, superior, inferior, medial and deep margins",
       "parts": [
-        { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "anterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "posterior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "superior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "inferior", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "medial", "mgProcedure": "excision" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "NASAL CAVITY", "mgDescriptor": "deep", "mgProcedure": "excision" } }
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "NASAL CAVITY",
+            "mgDescriptor": "anterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "NASAL CAVITY",
+            "mgDescriptor": "posterior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "NASAL CAVITY",
+            "mgDescriptor": "superior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "NASAL CAVITY",
+            "mgDescriptor": "inferior",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "NASAL CAVITY",
+            "mgDescriptor": "medial",
+            "mgProcedure": "excision"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "NASAL CAVITY",
+            "mgDescriptor": "deep",
+            "mgProcedure": "excision"
+          }
+        }
       ]
     },
     {
@@ -2413,11 +3005,51 @@
       "label": "Breast cavity shaves (5 margins)",
       "help": "Superior, inferior, medial, lateral and anterior breast cavity shave margins",
       "parts": [
-        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "superior", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "inferior", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "medial", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "lateral", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } },
-        { "values": { "scenario": "Margin", "mgOrgan": "BREAST", "mgDescriptor": "anterior", "mgProcedure": "shave", "tissueDesc": "fibrofatty tissue" } }
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "BREAST",
+            "mgDescriptor": "superior",
+            "mgProcedure": "shave",
+            "tissueDesc": "fibrofatty tissue"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "BREAST",
+            "mgDescriptor": "inferior",
+            "mgProcedure": "shave",
+            "tissueDesc": "fibrofatty tissue"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "BREAST",
+            "mgDescriptor": "medial",
+            "mgProcedure": "shave",
+            "tissueDesc": "fibrofatty tissue"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "BREAST",
+            "mgDescriptor": "lateral",
+            "mgProcedure": "shave",
+            "tissueDesc": "fibrofatty tissue"
+          }
+        },
+        {
+          "values": {
+            "scenario": "Margin",
+            "mgOrgan": "BREAST",
+            "mgDescriptor": "anterior",
+            "mgProcedure": "shave",
+            "tissueDesc": "fibrofatty tissue"
+          }
+        }
       ]
     }
   ],

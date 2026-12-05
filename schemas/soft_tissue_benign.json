@@ -90,15 +90,42 @@
     "from": "map",
     "noGuess": true,
     "map": [
-     ["\\blipomas?\\b", "lipoma"],
-     ["\\bganglion\\b", "ganglion"],
-     ["\\bcysts?\\b", "cyst"],
-     ["\\bnodules?\\b", "nodule"],
-     ["\\bmass(?:es)?\\b", "mass"],
-     ["\\blumps?\\b", "lump"],
-     ["\\bswellings?\\b", "swelling"],
-     ["\\btumou?rs?\\b", "tumour"],
-     ["\\blesions?\\b", "lesion"]
+     [
+      "\\blipomas?\\b",
+      "lipoma"
+     ],
+     [
+      "\\bganglion\\b",
+      "ganglion"
+     ],
+     [
+      "\\bcysts?\\b",
+      "cyst"
+     ],
+     [
+      "\\bnodules?\\b",
+      "nodule"
+     ],
+     [
+      "\\bmass(?:es)?\\b",
+      "mass"
+     ],
+     [
+      "\\blumps?\\b",
+      "lump"
+     ],
+     [
+      "\\bswellings?\\b",
+      "swelling"
+     ],
+     [
+      "\\btumou?rs?\\b",
+      "tumour"
+     ],
+     [
+      "\\blesions?\\b",
+      "lesion"
+     ]
     ]
    }
   ]
@@ -308,7 +335,272 @@
     "Metastatic malignancy",
     "Lymphoma"
    ],
-   "default": "Lipoma"
+   "default": "Lipoma",
+   "reference": {
+    "title": "Benign & locally aggressive soft tissue tumours — diagnostic atlas",
+    "intro": "Histological and immunohistochemical reference for common benign soft tissue excisions and key locally aggressive or sarcoma mimics (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Lipoma, fibrolipoma, angiolipoma & spindle cell lipoma",
+      "points": [
+       "Conventional lipoma consists of lobules of uniform mature adipocytes separated by thin fibrous septa without hyperchromatic stromal atypia or lipoblasts; fibrolipoma contains abundant bland fibrous bands.",
+       "Angiolipoma is a well-circumscribed subcutaneous lipoma with peripheral proliferation of small capillaries containing diagnostic eosinophilic fibrin microthrombi.",
+       "Spindle cell lipoma (typically posterior neck/shoulder/back in older men) combines mature adipocytes, uniform bland spindle cells, and thick ropey eosinophilic collagen bundles (CD34+, nuclear Rb loss, MDM2 negative)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_benign/lipoma.jpg",
+        "caption": "Conventional lipoma: uniform mature adipocytes with small flattened peripheral nuclei and delicate capillaries without atypical stromal cells (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lipoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/fibrolipoma.jpg",
+        "caption": "Fibrolipoma: broad bands of bland mature collagenous fibrous tissue interspersed among lobules of uniform mature adipose tissue (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_fibrolipoma.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/angiolipoma.jpg",
+        "caption": "Angiolipoma: mature adipocytes admixed with branching capillary vessels containing bright eosinophilic intraluminal fibrin microthrombi (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_angiolipoma.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/spindle_cell_lipoma.jpg",
+        "caption": "Spindle cell lipoma: mature adipocytes admixed with parallel arrays of bland spindle cells, thick ropey eosinophilic collagen bundles, and pale myxoid stroma (H&E).",
+        "credit": "Jerad M Gardner, MD, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Spindle_cell_lipoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Atypical lipomatous tumour / WDLPS mimic (MDM2 amplified)",
+      "points": [
+       "Always sample fibrous septa thoroughly in deep-seated, retroperitoneal, or large (> 10 cm) lipomatous masses to exclude enlarged hyperchromatic atypical stromal cells and multivacuolated lipoblasts.",
+       "MDM2 FISH amplification (12q13–15) is the gold standard for confirming ALT / WDLPS; switch to the QMH soft tissue sarcoma template when positive."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/wdlps_he.jpg",
+        "caption": "Atypical lipomatous tumour / well-differentiated liposarcoma (ALT / WDLPS): enlarged hyperchromatic atypical stromal nuclei within thickened fibrous septa between variably sized adipocytes (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_liposarcoma.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/lipoblast_he.jpg",
+        "caption": "Lipoblast: sharply defined intracytoplasmic lipid vacuoles scalloping a hyperchromatic atypical nucleus (distinguish from foamy lipophages in fat necrosis) (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lipoblast_features.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/mdm2_ihc.jpg",
+        "caption": "MDM2 immunohistochemistry in ALT / WDLPS: strong nuclear positivity supporting MDM2 gene amplification (confirm by MDM2 FISH).",
+        "credit": "Nishio J, Nakayama S, Nabeshima K & Yamamoto T, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_dedifferentiated_liposarcoma.png"
+       }
+      ]
+     },
+     {
+      "heading": "Schwannoma (Antoni A/B & Verocay bodies) & neurofibroma",
+      "points": [
+       "Schwannoma is encapsulated and biphasic, alternating cellular Antoni A zones (with palisaded Verocay bodies) and hypocellular myxoid Antoni B zones with hyalinised vessels; diffuse strong S100 and SOX10 positivity.",
+       "Neurofibroma is unencapsulated and combines wavy, buckled Schwann cell nuclei, fibroblasts, mast cells, and wiry 'shredded-carrot' collagen bundles; S100 highlights a major subset alongside CD34-positive stromal cells."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cns_biopsy/schwannoma_antoni_ab.jpg",
+        "caption": "Schwannoma biphasic architecture: cellular fascicular Antoni A zone transitioning to loose hypocellular microcystic Antoni B stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Schwannoma_-_Antoni_A_and_B_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/cns_biopsy/schwannoma_verocay.jpg",
+        "caption": "Schwannoma — Verocay bodies: parallel nuclear palisading of bland wavy Schwann cells flanking acellular eosinophilic fibrillary zones (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Akn_t4_antoni_a.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/neurofibroma.jpg",
+        "caption": "Neurofibroma: bland wavy buckled spindle cells dispersed within delicate wavy eosinophilic ('shredded-carrot') collagen bundles (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neurofibroma,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/neurofibroma_s100.jpg",
+        "caption": "S100 immunohistochemistry in neurofibroma: strong positivity highlighting the proliferating wavy Schwann cell component.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neurofibroma_S100_Stain,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Dermatofibrosarcoma protuberans (DFSP — storiform, fat infiltration & CD34)",
+      "points": [
+       "Densely cellular, monotonous slender spindle cells arranged in tight cartwheel / storiform whorls diffusely expanding the dermis and infiltrating subcutaneous adipose tissue in a lace-like ('honeycomb') pattern.",
+       "Strong diffuse CD34 positivity (Factor XIIIa negative) and COL1A1::PDGFB rearrangement confirm DFSP; inspect carefully for high-grade fibrosarcomatous herringbone transformation (CD34 often reduced/lost)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_benign/dfsp_storiform.jpg",
+        "caption": "Dermatofibrosarcoma protuberans (DFSP): tight monotonous cartwheel / storiform whorls of slender bland spindle cells radiating from central hubs (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Storiform_pattern_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/dfsp_dermal.jpg",
+        "caption": "Dermatofibrosarcoma protuberans (low power): diffuse dermal replacement by monotonous spindle cells beneath an attenuated epidermis (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dermatofibrosarcoma_protuberans_(1)_recurrence.JPG"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/dfsp_cd34.jpg",
+        "caption": "CD34 immunohistochemistry in DFSP: strong diffuse membranous/cytoplasmic staining of storiform spindle cells entrapping round subcutaneous adipocytes in a honeycomb pattern.",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dermatofibrosarcoma_protuberans_(5)_CD34.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Solitary fibrous tumour (staghorn vessels & nuclear STAT6)",
+      "points": [
+       "Patternless proliferation of uniform ovoid-to-spindle cells in variably collagenous stroma punctuated by thin-walled branching staghorn (haemangiopericytoma-like) blood vessels.",
+       "Strong diffuse nuclear STAT6 positivity (surrogate for NAB2::STAT6 fusion) confirms the diagnosis; always record age, size, mitoses per 10 HPF, and necrosis for Demicco risk stratification."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cns_biopsy/sft_staghorn.jpg",
+        "caption": "Solitary fibrous tumour: patternless sheets of bland ovoid-to-spindle cells punctuated by gaping thin-walled branching staghorn blood vessels (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neuropathology_case_VI_03.jpg"
+       },
+       {
+        "src": "assets/reference/cns_biopsy/sft_stat6.jpg",
+        "caption": "STAT6 immunohistochemistry in solitary fibrous tumour: crisp, diffuse strong nuclear staining confirming NAB2::STAT6-driven SFT.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neuropathology_case_VI_01.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Desmoid-type fibromatosis (long fascicles & nuclear beta-catenin)",
+      "points": [
+       "Infiltrative, hypocellular-to-moderately cellular long sweeping fascicles of bland uniform myofibroblasts set in collagenous stroma with thin-walled open vessels and perivascular oedema.",
+       "Aberrant nuclear beta-catenin positivity (present in ~80% of cases, reflecting CTNNB1 or APC mutation) supports desmoid-type fibromatosis over reactive scar or low-grade fibrosarcoma."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_benign/desmoid_he.jpg",
+        "caption": "Desmoid-type fibromatosis: long sweeping fascicles of uniform bland myofibroblasts without nuclear atypia, accompanied by delicate curving thin-walled vessels (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:SoftTissue_ChestWall_DesmoidFirbomatosis_MP_CTR.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/desmoid_betacatenin.jpg",
+        "caption": "Beta-catenin immunohistochemistry in desmoid-type fibromatosis: diagnostic crisp nuclear positivity in bland myofibroblastic spindle cells.",
+        "credit": "Roserocuesta, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nuclear_positivity_for_Beta-Catenina_seen_in_fibromatosis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Nodular fasciitis (tissue-culture myofibroblasts & USP6)",
+      "points": [
+       "Rapidly growing self-limited myofibroblastic pseudosarcoma (USP6 rearranged) showing plump 'tissue-culture-like' spindle cells in a loose myxoid-to-fibrous stroma with extravasated erythrocytes, scattered lymphocytes, and keloidal collagen.",
+       "Mitotic figures may be frequent but are always typical (no atypical mitoses or severe nuclear pleomorphism)—do not overcall as sarcoma."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_benign/nodular_fasciitis.jpg",
+        "caption": "Nodular fasciitis (intermediate power): loosely arranged myofibroblastic fascicles with peripheral inflammatory cells and extravasated erythrocytes (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nodular_fasciitis_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/nodular_fasciitis_high.jpg",
+        "caption": "Nodular fasciitis (high power): feathery 'tissue-culture' myofibroblasts in microcystic myxoid stroma with extravasated red blood cells and bland vesicular nuclei (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nodular_fasciitis_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Tenosynovial giant cell tumour (GCT of tendon sheath)",
+      "points": [
+       "Polymorphous cellular proliferation combining small round-to-oval histiocytoid mononuclear cells, larger epithelioid cells (often with peripheral haemosiderin ring), osteoclast-like multinucleated giant cells, and foamy xanthoma cells.",
+       "Distinguish well-circumscribed localised form (digits / tendon sheath) from infiltrative diffuse intra-articular / extra-articular form (formerly PVNS), which has a high local recurrence rate."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_benign/tsgct_low.jpg",
+        "caption": "Tenosynovial giant cell tumour (localised GCT of tendon sheath, intermediate power): lobulated sheets of mononuclear cells with collagenous septa and scattered giant cells (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giant_cell_tumour_of_the_tendon_sheath_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/tsgct_high.jpg",
+        "caption": "Tenosynovial giant cell tumour (high power): bland mononuclear histiocyte-like cells admixed with osteoclast-like multinucleated giant cells and collagenous stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giant_cell_tumour_of_the_tendon_sheath_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Intramuscular myxoma & ganglion cyst (vs myxofibrosarcoma)",
+      "points": [
+       "Intramuscular myxoma (GNAS-mutated) is remarkably hypocellular and hypovascular with sparse bland stellate/spindle cells in abundant mucoid matrix infiltrating adjacent skeletal muscle fibres slightly at the periphery.",
+       "Ganglion cyst shows a fibromyxoid pseudocyst wall lacking a true synovial epithelial lining.",
+       "Exclude low-grade myxofibrosarcoma by checking carefully for curvilinear thick-walled vessels and nuclear hyperchromasia/atypia along vessel walls."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_benign/intramuscular_myxoma.jpg",
+        "caption": "Intramuscular myxoma: paucicellular, strikingly hypovascular myxoid lesion of bland stellate cells sharply abutting skeletal muscle fibres (left) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Intramuscular_myxoma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/ganglion_cyst.jpg",
+        "caption": "Ganglion cyst: dense fibrous wall undergoing focal myxoid degeneration around a pseudocystic space lacking a true synovial lining (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ganglion_cyst_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/myxofibrosarcoma_he.jpg",
+        "caption": "Myxofibrosarcoma (key malignant mimic): myxoid stroma containing prominent curvilinear blood vessels lined by pleomorphic hyperchromatic spindle cells (H&E).",
+        "credit": "TexasPathologistMSW, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:3_199622174_sl_3.png"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "mdm2",
@@ -339,6 +631,64 @@
       "Not tested"
      ]
     }
+   },
+   "reference": {
+    "title": "MDM2 testing — benign lipomatous tumour vs ALT / WDLPS",
+    "intro": "Histological reference guiding MDM2 FISH triage for deep-seated, large (> 10 cm), or cytologically suspicious adipocytic tumours (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Benign lipomatous tumours (MDM2 not amplified)",
+      "points": [
+       "Conventional lipoma and spindle cell lipoma lack MDM2 amplification; spindle cell lipoma shows CD34 positivity and nuclear Rb loss."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_benign/lipoma.jpg",
+        "caption": "Benign lipoma (MDM2 non-amplified): uniform mature adipocytes with bland small peripheral nuclei (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lipoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_benign/spindle_cell_lipoma.jpg",
+        "caption": "Spindle cell lipoma (MDM2 non-amplified): bland spindle cells, ropey collagen, and mature adipocytes (CD34+, Rb lost) (H&E).",
+        "credit": "Jerad M Gardner, MD, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Spindle_cell_lipoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Atypical lipomatous tumour / WDLPS (MDM2 amplified)",
+      "points": [
+       "Enlarged hyperchromatic stromal cells in fibrous septa and/or lipoblasts with confirmed MDM2 FISH amplification establish ALT / WDLPS—switch to the soft tissue sarcoma synoptic template."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/wdlps_he.jpg",
+        "caption": "ALT / WDLPS (MDM2 amplified): hyperchromatic atypical stromal cells within widened fibrous septa (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_liposarcoma.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/lipoblast_he.jpg",
+        "caption": "Multivacuolated lipoblast indenting a hyperchromatic nucleus in ALT / WDLPS (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lipoblast_features.jpg"
+       },
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/mdm2_ihc.jpg",
+        "caption": "Nuclear MDM2 overexpression supporting MDM2 amplification on FISH.",
+        "credit": "Nishio J, Nakayama S, Nabeshima K & Yamamoto T, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_dedifferentiated_liposarcoma.png"
+       }
+      ]
+     }
+    ]
    }
   },
   {

@@ -191,13 +191,13 @@ test('Wave 2 templates: intake routes each resection accurately without collidin
 
 test('Wave 2 reference galleries: JPEGs <= 900px/150kB, non-commercial open licences, ExpertPath links, saved QMH HTMLs, zero unused images', () => {
   const EXPECTED = {
-    mesothelioma: 1,
-    thymic_tumour: 3,
+    mesothelioma: 6,
+    thymic_tumour: 8,
     melanoma: 16,
-    meningioma: 2,
-    ewing_sarcoma: 1,
-    rhabdomyosarcoma: 1,
-    extragonadal_gct: 1
+    meningioma: 8,
+    ewing_sarcoma: 5,
+    rhabdomyosarcoma: 6,
+    extragonadal_gct: 6
   };
   for (const [id, count] of Object.entries(EXPECTED)) {
     const schema = registry[id].schema;

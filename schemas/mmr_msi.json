@@ -96,14 +96,16 @@
    ],
    "reference": {
     "title": "CAP MMR IHC & MSI interpretation and Lynch reflex algorithm",
-    "intro": "Any unequivocal nuclear staining in tumour cells (even focal, weaker than internal control) is scored as intact. Confirmed loss requires an intact positive internal control (stromal cells, lymphocytes, or normal crypts).",
+    "intro": "Any unequivocal nuclear staining in tumour cells (even focal or weaker than internal control) is scored as intact. Confirmed loss requires an intact positive internal control (stromal cells, lymphocytes, or normal crypts).",
     "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Reflex testing algorithm & MMR IHC patterns",
+      "heading": "MLH1 & PMS2 loss (with intact internal control)",
       "points": [
+       "Heterodimer biology: MLH1 stabilises PMS2 — loss of MLH1 causes dual loss of MLH1 and PMS2, whereas isolated PMS2 loss points to a PMS2 alteration.",
        "Loss of MLH1 + PMS2: in colorectal carcinoma test BRAF V600E (or MLH1 promoter hypermethylation); in endometrial carcinoma test MLH1 promoter hypermethylation directly (BRAF is not informative).",
-       "Loss of MSH2 + MSH6, isolated MSH6 loss, or isolated PMS2 loss: high likelihood of Lynch syndrome — recommend genetic counselling and germline testing."
+       "Verify strong nuclear positivity in tumour-infiltrating lymphocytes or stromal fibroblasts before calling loss."
       ],
       "links": [
        {
@@ -115,16 +117,81 @@
        {
         "src": "assets/reference/mmr_msi/mlh1_loss.jpg",
         "caption": "Colorectal adenocarcinoma showing complete loss of MLH1 nuclear expression in tumour glands with intact positive stromal and lymphocytic internal control.",
-        "credit": "Nephron",
+        "credit": "Nephron, Wikimedia Commons",
         "license": "CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_MMR_-_MLH1_--_high_mag.jpg"
        },
        {
+        "src": "assets/reference/mmr_msi/mlh1_loss_corus.jpg",
+        "caption": "Complete loss of MLH1 nuclear staining in MSI-H colorectal adenocarcinoma with crisp brown nuclear staining in adjacent stromal lymphocytes.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:MSI-H_colorectal_adenocarcinoma_-_MLH1.jpg"
+       },
+       {
+        "src": "assets/reference/mmr_msi/pms2_loss.jpg",
+        "caption": "Paired loss of PMS2 nuclear staining in MLH1-deficient colorectal adenocarcinoma with retained internal stromal and lymphocytic control.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:MSI-H_colorectal_adenocarcinoma_-_PMS2.jpg"
+       },
+       {
+        "src": "assets/reference/mmr_msi/pms2_loss_medullary.jpg",
+        "caption": "Medullary colonic carcinoma showing complete PMS2 nuclear loss across tumour sheets with prominent tumour-infiltrating lymphocytes serving as positive internal control.",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Medullary_Carcinoma_of_the_Colon,_PMS2_(8814074606).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "MSH2 & MSH6 intact expression, indeterminate staining & MSI PCR",
+      "points": [
+       "MSH2 stabilises MSH6: dual MSH2/MSH6 loss or isolated MSH6 loss carries a high likelihood of Lynch syndrome — recommend genetic counselling and germline testing.",
+       "Focal/indeterminate MSH6 staining (< 10% nuclei, or post-neoadjuvant chemoradiotherapy MSH6 diminution) warrants repeat on an untreated block or orthogonal MSI PCR / NGS.",
+       "Pentaplex mononucleotide MSI PCR (BAT25, BAT26, NR21, NR24, NR27): instability in >= 2 of 5 markers confirms MSI-H."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Microsatellite Instability (MSI) Testing",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/mmr_msi/msh2_intact_high.jpg",
+        "caption": "High-power MSH2 IHC showing intact strong nuclear expression in invasive adenocarcinoma (left) matching adjacent benign colonic crypt epithelium (right).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_MMR_-_MSH2_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colon_resection/crc_msh2_intact.jpg",
+        "caption": "Intact diffuse nuclear MSH2 expression in colorectal adenocarcinoma glands alongside positive stromal nuclei.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:MSI-H_colorectal_adenocarcinoma_-_MSH2.jpg"
+       },
+       {
+        "src": "assets/reference/mmr_msi/msh6_intact.jpg",
+        "caption": "Intact nuclear MSH6 expression in tumour cells (paired with intact MSH2 in sporadic MLH1/PMS2-deficient carcinoma).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:MSI-H_colorectal_adenocarcinoma_-_MSH6.jpg"
+       },
+       {
         "src": "assets/reference/mmr_msi/msh6_indeterminate.jpg",
-        "caption": "Indeterminate MSH6 immunohistochemistry (> 0% and < 10% nuclear staining) in colonic adenocarcinoma — warrants orthogonal MSI PCR / NGS correlation.",
-        "credit": "Mikael Häggström",
+        "caption": "Indeterminate/focal MSH6 immunohistochemistry (> 0% and < 10% nuclear staining) in colonic adenocarcinoma — warrants orthogonal MSI PCR or NGS correlation.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
         "license": "CC0",
         "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_indeterminate_expression_of_MSH-6.jpg"
+       },
+       {
+        "src": "assets/reference/mmr_msi/msi_pcr_curves.jpg",
+        "caption": "Pentaplex mononucleotide MSI real-time PCR melt curves (BAT26, NR24, NR21, NR27, BAT25): MSI-H shows shifted tumour peaks (red) versus normal (blue), whereas MSS peaks overlap.",
+        "credit": "Ruffyvip, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:MSI_detection_by_real_time_PCR.jpg"
        }
       ]
      }

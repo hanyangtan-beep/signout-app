@@ -201,14 +201,13 @@
    "reference": {
     "title": "WHO 5th Ewing sarcoma, FET::ETS confirmation & post-chemo necrosis",
     "intro": "Definitive diagnosis of Ewing sarcoma requires molecular confirmation of a FET::ETS fusion (most commonly EWSR1::FLI1 or EWSR1::ERG, rarely FUS::ETS) to separate it from CIC-rearranged, BCOR-altered, and EWSR1::non-ETS round cell sarcomas.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Immunophenotype, molecular confirmation & therapy response",
+      "heading": "Small round blue cell morphology & lobular architecture",
       "points": [
-       "Classic Ewing sarcoma: uniform sheets of small round blue cells with finely dispersed chromatin, glycogen-rich clear cytoplasm (PAS+), diffuse strong membranous CD99 and nuclear NKX2.2 positivity.",
-       "Post-neoadjuvant chemotherapy response: map entire cross-section and report % necrosis (>= 90% or >= 95% necrosis / < 10% viable tumour indicates good histologic response).",
-       "CIC-rearranged sarcomas (ETV4+, WT1+) and BCOR-altered sarcomas (BCOR+, SATB2+, cyclin D1+) are distinct WHO 5th entities with different clinical trajectories."
+       "Classic Ewing sarcoma forms uniform lobules and sheets of monomorphic small round blue cells with finely dispersed powdery chromatin, inconspicuous nucleoli and scant clear glycogen-rich cytoplasm.",
+       "Homer Wright-like pseudorosettes may be seen in neuroectodermally differentiated cases; avoid misclassifying nuclear pleomorphism or spindle zones without molecular testing."
       ],
       "links": [
        {
@@ -223,6 +222,71 @@
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AEwing_sarcoma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/ewing_sarcoma/ewing_rosettes.jpg",
+        "caption": "Ewing sarcoma (low-to-intermediate power): cohesive lobules and sheets of uniform small round blue cells partitioned by delicate fibrous septa (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ewing_Sarcoma_(2274259503).jpg"
+       },
+       {
+        "src": "assets/reference/ewing_sarcoma/ewing_intermed.jpg",
+        "caption": "Ewing sarcoma infiltrating adjacent parenchyma (intermediate magnification): densely packed monomorphic small round cells with minimal intervening stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ewing_sarcoma_-_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Ancillary confirmation (CD99 membranous IHC, PAS glycogen & FET::ETS)",
+      "points": [
+       "Diffuse, strong, crisp membranous CD99 staining combined with nuclear NKX2.2 positivity strongly supports Ewing sarcoma (confirm with EWSR1/FUS::ETS FISH, RT-PCR or RNA fusion panel).",
+       "Intracytoplasmic glycogen granules are highlighted by PAS (diastase-sensitive); CIC-rearranged sarcomas (ETV4+, WT1+) and BCOR-altered sarcomas (BCOR+, SATB2+, cyclin D1+) show distinct immunoprofiles."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Ewing Sarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ewing_sarcoma/ewing_cd99.jpg",
+        "caption": "CD99 immunohistochemistry in Ewing sarcoma: diffuse strong crisp membranous staining outlining neoplastic small round cells.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CD99_(%2B)_(2164277470).jpg"
+       },
+       {
+        "src": "assets/reference/ewing_sarcoma/ewing_pas.jpg",
+        "caption": "Periodic acid-Schiff (PAS) stain in Ewing sarcoma: magenta cytoplasmic staining highlighting abundant intracytoplasmic glycogen granules.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ewing_sarcoma_-_PAS_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Post-neoadjuvant chemotherapy necrosis & round cell differential",
+      "points": [
+       "Post-neoadjuvant resection specimens require a mapped whole-slice grid to estimate % necrosis (>= 90% or >= 95% necrosis / < 10% viable tumour indicates good histological response).",
+       "Distinguish true coagulative tumour necrosis and hyalinised fibrosis from viable residual small round cell islands."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Ewing Sarcoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/sarcoma_necrosis.jpg",
+        "caption": "Geographic coagulative tumour cell necrosis (reference): acellular eosinophilic karyorrhectic necrosis sharply demarcated from viable tumour cells (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giant_Cell_Neoplasm_of_Subcutaneous_Tissue_(6169098501).jpg"
        }
       ]
      }

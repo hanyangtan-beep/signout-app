@@ -681,10 +681,10 @@
             "images": [
               {
                 "src": "assets/reference/endometrium/type_scnec_cytology.jpg",
-                "caption": "Small cell NEC: scant cytoplasm, nuclear moulding, finely granular chromatin (400x)",
-                "credit": "Hou et al., Open Life Sci 2021, Fig 2e (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.1515/biol-2021-0122"
+                "caption": "Small cell neuroendocrine carcinoma: sheets of small tumour cells with scant cytoplasm, nuclear moulding and finely granular salt-and-pepper chromatin (H&E; representative high-grade neuroendocrine cytology).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_small_cell_carcinoma.jpg"
               },
               {
                 "src": "assets/reference/endometrium/type_scnec_mixed.jpg",
@@ -706,10 +706,10 @@
             "images": [
               {
                 "src": "assets/reference/endometrium/type_lcnec_abc.jpg",
-                "caption": "Large cell NEC: organoid nests of large cells with vesicular nuclei, prominent nucleoli, brisk mitoses and necrosis; Syn/CgA/CD56 positive (intramyometrial uterine case)",
-                "credit": "Yi et al., Front Oncol 2026, Fig 2A-C (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.3389/fonc.2026.1783601"
+                "caption": "Large cell neuroendocrine carcinoma: organoid and insular nests of large tumour cells with peripheral palisading, vesicular nuclei, prominent nucleoli and brisk mitotic activity (H&E; representative high-grade neuroendocrine morphology; Syn/CgA/INSM1 positive).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Large_cell_neuroendocrine_carcinoma_(4387600667).jpg"
               }
             ]
           }
@@ -800,10 +800,10 @@
               },
               {
                 "src": "assets/reference/endometrium/grade1_squamous_not_solid.jpg",
-                "caption": "Grade 1 with extensive squamous differentiation: squamous areas are not counted as solid",
-                "credit": "Soslow et al., Int J Gynecol Pathol 2019, Fig 1A (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.1097/PGP.0000000000000518"
+                "caption": "FIGO grade 1 endometrioid carcinoma with extensive squamous differentiation and keratin granulomas: squamous areas are excluded when calculating the solid non-squamous percentage (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometrial_endometrioid_carcinoma_with_squamous_differentiation_and_keratin_granulomas,_low_magnification.jpg"
               }
             ]
           },
@@ -832,10 +832,10 @@
               },
               {
                 "src": "assets/reference/endometrium/grade2_under50_solid.jpg",
-                "caption": "Grade 2: <50% solid non-squamous growth",
-                "credit": "Soslow et al., Int J Gynecol Pathol 2019, Fig 1B (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.1097/PGP.0000000000000518"
+                "caption": "FIGO grade 2 endometrioid endometrial carcinoma: confluent and solid non-squamous growth comprising 6-50% of the tumour alongside well-formed endometrioid glands (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_grade_2_endometrioid_endometrial_adenocarcinoma_with_mucinous_differentiation,_low_magnification.jpg"
               }
             ]
           },
@@ -863,10 +863,10 @@
               },
               {
                 "src": "assets/reference/endometrium/grade3_microacinar.jpg",
-                "caption": "High-grade: microacinar pattern counts as solid, not glandular",
-                "credit": "Soslow et al., Int J Gynecol Pathol 2019, Fig 1D (cropped)",
+                "caption": "FIGO grade 3 endometrioid carcinoma: >50% solid non-squamous growth (microacinar and sheet-like areas count as solid rather than glandular; H&E).",
+                "credit": "Murali et al., Int J Gynecol Pathol 2019, Wikimedia Commons",
                 "license": "CC BY 4.0",
-                "url": "https://doi.org/10.1097/PGP.0000000000000518"
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_solid_FIGO_grade_3_endometrioid_carcinoma_of_the_endometrium.png"
               }
             ]
           }
@@ -932,10 +932,10 @@
             "images": [
               {
                 "src": "assets/reference/endometrium/nuclear_grade3_glandular.jpg",
-                "caption": "Grade 3 nuclei in a glandular tumour: marked pleomorphism, prominent nucleoli (raises grade 1-2 architecture by one)",
-                "credit": "Murali et al., Int J Gynecol Pathol 2019, Fig 1B (cropped)",
+                "caption": "Nuclear grade 3 in a glandular endometrioid carcinoma: marked nuclear pleomorphism and prominent nucleoli in the majority of the tumour (upgrades architectural grade 1-2 by one; H&E).",
+                "credit": "Murali et al., Int J Gynecol Pathol 2019, Wikimedia Commons",
                 "license": "CC BY 4.0",
-                "url": "https://doi.org/10.1097/PGP.0000000000000491"
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_FIGO_grade_3_endometrioid_carcinoma_of_the_endometrium_with_glandular_architecture.png"
               },
               {
                 "src": "assets/reference/endometrium/nuclear_grade3_clear_nuclei.jpg",
@@ -993,10 +993,10 @@
               },
               {
                 "src": "assets/reference/endometrium/diff_squamous_extensive.jpg",
-                "caption": "Extensive squamous differentiation in a grade 1 tumour: excluded from the solid percentage",
-                "credit": "Soslow et al., Int J Gynecol Pathol 2019, Fig 1A (cropped)",
-                "license": "CC BY 4.0",
-                "url": "https://doi.org/10.1097/PGP.0000000000000518"
+                "caption": "Squamous differentiation in endometrioid carcinoma: morular and keratinising squamous nests with keratin granulomas; excluded from the solid percentage when grading (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometrial_endometrioid_carcinoma_with_squamous_differentiation_and_keratin_granulomas,_high_magnification.jpg"
               },
               {
                 "src": "assets/reference/endometrium/diff_squamous_morules.jpg",

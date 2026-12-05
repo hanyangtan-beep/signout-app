@@ -1,379 +1,614 @@
 {
- "id": "ovarian_cyst",
- "version": "2026.09",
- "name": "Ovarian cyst",
- "shortName": "Ovary · cystectomy",
- "label": "Ovarian cyst",
- "organ": "OVARY",
- "system": "Gynae",
- "kind": "benign resection",
- "layout": {
-  "pack": true,
-  "macroGroups": [
-   "Macroscopy"
-  ],
-  "macroFields": [
-   "specimenName"
-  ]
- },
- "rank": 28,
- "aliases": [
-  "ovary",
-  "cyst",
-  "cystectomy",
-  "oophorectomy",
-  "salpingo-oophorectomy",
-  "adnexa",
-  "endometriotic",
-  "endometrioma",
-  "chocolate cyst",
-  "corpus luteum",
-  "follicular",
-  "serous cystadenoma",
-  "mucinous cystadenoma",
-  "dermoid",
-  "teratoma",
-  "paratubal",
-  "torsion",
-  "fibroma"
- ],
- "match": {
-  "site": [
-   "ovary",
-   "ovarian",
-   "adnexa",
-   "adnexal",
-   "appendages",
-   "salpingo-oophorectomy",
-   "oophorectomy",
-   "cystectomy"
-  ],
-  "procedure": [
-   "cystectomy",
-   "oophorectomy",
-   "salpingo-oophorectomy",
-   "excision",
-   "resection"
-  ],
-  "clinical": [
-   "ovarian cyst",
-   "endometrioma",
-   "endometriotic",
-   "endometriosis",
-   "dermoid",
-   "teratoma",
-   "chocolate cyst",
-   "cyst"
-  ]
- },
- "macroExtract": {
-  "dimensions": {
-   "concept": "dims",
-   "unit": "cm",
-   "near": "specimen|cyst|ovar|mass"
-  },
-  "cystSize": {
-   "concept": "size",
-   "unit": "cm",
-   "near": "cyst"
-  },
-  "wallThickness": {
-   "concept": "wallThickness",
-   "unit": "mm",
-   "label": true
-  },
-  "tubeLength": {
-   "concept": "length",
-   "unit": "cm",
-   "near": "tube|fallopian|salpin"
-  },
-  "blocks": {
-   "concept": "blocks",
-   "unit": "count"
-  }
- },
- "specimenNoun": "cystectomy",
- "maxParts": 3,
- "defaultParts": 1,
- "generator": "ovary",
- "style": {
-  "british": true
- },
- "caseFields": [],
- "options": [
-  {
-   "$use": "includeHeader"
-  },
-  {
-   "id": "macro",
-   "label": "Generate the macroscopic description and block key",
-   "type": "checkbox",
-   "default": true
-  }
- ],
- "fields": [
-  {
-   "id": "specimenName",
-   "label": "Specimen as received",
-   "type": "text",
-   "placeholder": "Right ovarian cyst, cystectomy",
-   "default": ""
-  },
-  {
-   "id": "side",
-   "label": "Side",
-   "type": "select",
-   "options": [
-    "Right",
-    "Left",
-    "Not stated"
-   ],
-   "default": "Right"
-  },
-  {
-   "id": "procedure",
-   "label": "Procedure",
-   "type": "select",
-   "options": [
-    "Cystectomy",
-    "Oophorectomy",
-    "Salpingo-oophorectomy",
-    "Cyst wall, excision"
-   ],
-   "default": "Cystectomy"
-  },
-  {
-   "id": "receivedState",
-   "label": "Specimen",
-   "type": "select",
-   "group": "Macroscopy",
-   "options": [
-    "Intact",
-    "Ruptured"
-   ],
-   "default": "Intact"
-  },
-  {
-   "id": "dimensions",
-   "label": "Specimen dimensions (cm)",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "5 x 4.5 x 3",
-   "default": ""
-  },
-  {
-   "id": "cystSize",
-   "label": "Cyst size (cm, maximum dimension)",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "5",
-   "default": ""
-  },
-  {
-   "id": "wallThickness",
-   "label": "Cyst wall thickness (mm or cm)",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "0.2 cm / 2 mm",
-   "default": ""
-  },
-  {
-   "id": "contents",
-   "label": "Contents",
-   "type": "select",
-   "group": "Macroscopy",
-   "options": [
-    "Chocolate-brown fluid",
-    "Serous fluid",
-    "Mucinous material",
-    "Sebaceous material and hair",
-    "Blood clot",
-    "Clear fluid"
-   ],
-   "default": "Chocolate-brown fluid"
-  },
-  {
-   "id": "lining",
-   "label": "Inner lining",
-   "type": "select",
-   "group": "Macroscopy",
-   "options": [
-    "Smooth",
-    "Papillary excrescences – describe",
-    "Solid areas – describe"
-   ],
-   "default": "Smooth"
-  },
-  {
-   "id": "liningDescription",
-   "label": "Papillary / solid area description",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "a 0.5 cm cluster of papillary excrescences",
-   "default": "",
-   "showIf": {
-    "field": "lining",
-    "is": [
-     "Papillary excrescences – describe",
-     "Solid areas – describe"
+  "id": "ovarian_cyst",
+  "version": "2026.09",
+  "name": "Ovarian cyst",
+  "shortName": "Ovary · cystectomy",
+  "label": "Ovarian cyst",
+  "organ": "OVARY",
+  "system": "Gynae",
+  "kind": "benign resection",
+  "layout": {
+    "pack": true,
+    "macroGroups": [
+      "Macroscopy"
+    ],
+    "macroFields": [
+      "specimenName"
     ]
-   }
   },
-  {
-   "id": "tube",
-   "label": "Fallopian tube",
-   "type": "select",
-   "group": "Macroscopy",
-   "options": [
-    "Not included",
-    "Unremarkable",
-    "Hydrosalpinx",
-    "Paratubal cyst"
-   ],
-   "default": "Not included"
-  },
-  {
-   "id": "tubeLength",
-   "label": "Tube length (cm)",
-   "type": "text",
-   "group": "Macroscopy",
-   "placeholder": "6",
-   "default": "",
-   "showIf": {
-    "field": "tube",
-    "not": "Not included"
-   }
-  },
-  {
-   "id": "blocks",
-   "label": "Blocks (cyst wall and ovary; the tube adds one)",
-   "type": "number",
-   "group": "Macroscopy",
-   "min": 1,
-   "step": 1,
-   "default": "4"
-  },
-  {
-   "id": "cystType",
-   "label": "Cyst / lesion type",
-   "type": "select",
-   "options": [
-    "Endometriotic cyst",
-    "Burnt-out endometriotic cyst (haemorrhagic cyst)",
-    "Haemorrhagic corpus luteum cyst",
-    "Follicular cyst",
-    "Simple cyst",
-    "Serous cystadenoma",
-    "Mucinous cystadenoma",
-    "Seromucinous cystadenoma",
-    "Mature cystic teratoma",
-    "Fibroma",
-    "Paratubal cyst",
-    "Borderline tumour – see comment",
-    "Carcinoma – see comment"
-   ],
-   "default": "Endometriotic cyst"
-  },
-  {
-   "id": "torsion",
-   "label": "Torsion / haemorrhagic infarction",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Present"
-   ],
-   "default": "Absent"
-  },
-  {
-   "id": "endometriosisElsewhere",
-   "label": "Endometriosis elsewhere (ovarian surface / adjacent tissue)",
-   "type": "select",
-   "options": [
-    "Absent",
-    "Present"
-   ],
-   "default": "Absent"
-  },
-  {
-   "id": "ovarianStroma",
-   "label": "Ovarian stroma at periphery",
-   "type": "select",
-   "options": [
-    "Yes",
-    "No"
-   ],
-   "default": "Yes"
-  },
-  {
-   "id": "tubeFindings",
-   "label": "Fallopian tube (microscopy)",
-   "type": "select",
-   "options": [
-    "Unremarkable",
-    "Hydrosalpinx",
-    "Paratubal cyst",
-    "Chronic salpingitis",
-    "Endometriosis"
-   ],
-   "default": "Unremarkable",
-   "showIf": {
-    "field": "tube",
-    "not": "Not included"
-   }
-  },
-  {
-   "id": "additionalNotes",
-   "label": "Additional microscopy",
-   "type": "textarea",
-   "placeholder": "Free text appended to the microscopy for this part",
-   "default": ""
-  }
- ],
- "snippets": [
-  {
-   "id": "ovary_cancer_template",
-   "label": "Borderline / carcinoma — use the QMH ovarian cancer template",
-   "auto": {
-    "field": "cystType",
-    "is": [
-     "Borderline tumour – see comment",
-     "Carcinoma – see comment"
+  "rank": 28,
+  "aliases": [
+    "ovary",
+    "cyst",
+    "cystectomy",
+    "oophorectomy",
+    "salpingo-oophorectomy",
+    "adnexa",
+    "endometriotic",
+    "endometrioma",
+    "chocolate cyst",
+    "corpus luteum",
+    "follicular",
+    "serous cystadenoma",
+    "mucinous cystadenoma",
+    "dermoid",
+    "teratoma",
+    "paratubal",
+    "torsion",
+    "fibroma"
+  ],
+  "match": {
+    "site": [
+      "ovary",
+      "ovarian",
+      "adnexa",
+      "adnexal",
+      "appendages",
+      "salpingo-oophorectomy",
+      "oophorectomy",
+      "cystectomy"
+    ],
+    "procedure": [
+      "cystectomy",
+      "oophorectomy",
+      "salpingo-oophorectomy",
+      "excision",
+      "resection"
+    ],
+    "clinical": [
+      "ovarian cyst",
+      "endometrioma",
+      "endometriotic",
+      "endometriosis",
+      "dermoid",
+      "teratoma",
+      "chocolate cyst",
+      "cyst"
     ]
-   },
-   "text": "A borderline or malignant epithelial tumour is identified in the ovary ({parts}). This benign template does not type, grade or stage the lesion; the QMH ovarian cancer template should be used for the final synoptic report."
-  }
- ],
- "example": {
-  "caseTitle": "",
-  "options": {
-   "includeHeader": false,
-   "macro": true
   },
-  "parts": [
-   {
-    "label": "A",
-    "values": {
-     "specimenName": "",
-     "side": "Right",
-     "procedure": "Cystectomy",
-     "receivedState": "Intact",
-     "dimensions": "5 x 4.5 x 3",
-     "cystSize": "5",
-     "wallThickness": "0.2 cm",
-     "contents": "Chocolate-brown fluid",
-     "lining": "Smooth",
-     "liningDescription": "",
-     "tube": "Not included",
-     "tubeLength": "",
-     "blocks": "4",
-     "cystType": "Endometriotic cyst",
-     "torsion": "Absent",
-     "endometriosisElsewhere": "Absent",
-     "ovarianStroma": "Yes",
-     "tubeFindings": "Unremarkable",
-     "additionalNotes": ""
+  "macroExtract": {
+    "dimensions": {
+      "concept": "dims",
+      "unit": "cm",
+      "near": "specimen|cyst|ovar|mass"
+    },
+    "cystSize": {
+      "concept": "size",
+      "unit": "cm",
+      "near": "cyst"
+    },
+    "wallThickness": {
+      "concept": "wallThickness",
+      "unit": "mm",
+      "label": true
+    },
+    "tubeLength": {
+      "concept": "length",
+      "unit": "cm",
+      "near": "tube|fallopian|salpin"
+    },
+    "blocks": {
+      "concept": "blocks",
+      "unit": "count"
     }
-   }
-  ]
- }
+  },
+  "specimenNoun": "cystectomy",
+  "maxParts": 3,
+  "defaultParts": 1,
+  "generator": "ovary",
+  "style": {
+    "british": true
+  },
+  "caseFields": [],
+  "options": [
+    {
+      "$use": "includeHeader"
+    },
+    {
+      "id": "macro",
+      "label": "Generate the macroscopic description and block key",
+      "type": "checkbox",
+      "default": true
+    }
+  ],
+  "fields": [
+    {
+      "id": "specimenName",
+      "label": "Specimen as received",
+      "type": "text",
+      "placeholder": "Right ovarian cyst, cystectomy",
+      "default": ""
+    },
+    {
+      "id": "side",
+      "label": "Side",
+      "type": "select",
+      "options": [
+        "Right",
+        "Left",
+        "Not stated"
+      ],
+      "default": "Right"
+    },
+    {
+      "id": "procedure",
+      "label": "Procedure",
+      "type": "select",
+      "options": [
+        "Cystectomy",
+        "Oophorectomy",
+        "Salpingo-oophorectomy",
+        "Cyst wall, excision"
+      ],
+      "default": "Cystectomy"
+    },
+    {
+      "id": "receivedState",
+      "label": "Specimen",
+      "type": "select",
+      "group": "Macroscopy",
+      "options": [
+        "Intact",
+        "Ruptured"
+      ],
+      "default": "Intact"
+    },
+    {
+      "id": "dimensions",
+      "label": "Specimen dimensions (cm)",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "5 x 4.5 x 3",
+      "default": ""
+    },
+    {
+      "id": "cystSize",
+      "label": "Cyst size (cm, maximum dimension)",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "5",
+      "default": ""
+    },
+    {
+      "id": "wallThickness",
+      "label": "Cyst wall thickness (mm or cm)",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "0.2 cm / 2 mm",
+      "default": ""
+    },
+    {
+      "id": "contents",
+      "label": "Contents",
+      "type": "select",
+      "group": "Macroscopy",
+      "options": [
+        "Chocolate-brown fluid",
+        "Serous fluid",
+        "Mucinous material",
+        "Sebaceous material and hair",
+        "Blood clot",
+        "Clear fluid"
+      ],
+      "default": "Chocolate-brown fluid"
+    },
+    {
+      "id": "lining",
+      "label": "Inner lining",
+      "type": "select",
+      "group": "Macroscopy",
+      "options": [
+        "Smooth",
+        "Papillary excrescences – describe",
+        "Solid areas – describe"
+      ],
+      "default": "Smooth"
+    },
+    {
+      "id": "liningDescription",
+      "label": "Papillary / solid area description",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "a 0.5 cm cluster of papillary excrescences",
+      "default": "",
+      "showIf": {
+        "field": "lining",
+        "is": [
+          "Papillary excrescences – describe",
+          "Solid areas – describe"
+        ]
+      }
+    },
+    {
+      "id": "tube",
+      "label": "Fallopian tube",
+      "type": "select",
+      "group": "Macroscopy",
+      "options": [
+        "Not included",
+        "Unremarkable",
+        "Hydrosalpinx",
+        "Paratubal cyst"
+      ],
+      "default": "Not included"
+    },
+    {
+      "id": "tubeLength",
+      "label": "Tube length (cm)",
+      "type": "text",
+      "group": "Macroscopy",
+      "placeholder": "6",
+      "default": "",
+      "showIf": {
+        "field": "tube",
+        "not": "Not included"
+      }
+    },
+    {
+      "id": "blocks",
+      "label": "Blocks (cyst wall and ovary; the tube adds one)",
+      "type": "number",
+      "group": "Macroscopy",
+      "min": 1,
+      "step": 1,
+      "default": "4"
+    },
+    {
+      "id": "cystType",
+      "label": "Cyst / lesion type",
+      "type": "select",
+      "options": [
+        "Endometriotic cyst",
+        "Burnt-out endometriotic cyst (haemorrhagic cyst)",
+        "Haemorrhagic corpus luteum cyst",
+        "Follicular cyst",
+        "Simple cyst",
+        "Serous cystadenoma",
+        "Mucinous cystadenoma",
+        "Seromucinous cystadenoma",
+        "Mature cystic teratoma",
+        "Fibroma",
+        "Paratubal cyst",
+        "Borderline tumour – see comment",
+        "Carcinoma – see comment"
+      ],
+      "default": "Endometriotic cyst",
+      "reference": {
+        "title": "Ovarian cysts, benign tumours & borderline thresholds",
+        "intro": "Histological reference for benign ovarian cysts, stromal tumours and borderline lesions to exclude on benign cystectomies (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Mature cystic teratoma (dermoid cyst)",
+            "points": [
+              "Cyst lined by mature keratinising stratified squamous epithelium with pilosebaceous adnexa, often accompanied by adipose tissue, hyaline cartilage, bone, respiratory epithelium or glia",
+              "Sample any solid Rokitansky protuberance thoroughly to exclude immature neuroectoderm (immature teratoma) or somatic-type malignancy"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/teratoma_hair_skin.jpg",
+                "caption": "Mature cystic teratoma: mature hair follicles and cutaneous adnexal structures within fibrous and adipose cyst wall stroma (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mature_Cystic_Teratoma_of_the_Ovary_Hair_Follicles_(4047144010).jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/teratoma_cartilage.jpg",
+                "caption": "Mature cystic teratoma: well-circumscribed nodule of mature hyaline cartilage embedded in fibrous ovarian cyst wall (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Cartilage_in_a_mature_cystic_teratoma.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Endometriotic cyst (endometrioma)",
+            "points": [
+              "Requires at least two of: endometrial-type epithelium, endometrial-type stroma, haemosiderin-laden macrophages, or fresh/old haemorrhage",
+              "Long-standing cysts may lose epithelium ('burnt-out' endometrioma) leaving a fibrotic wall lined by haemosiderin-laden pseudoxanthoma cells"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/endometrioma_wall.jpg",
+                "caption": "Ovarian endometriosis: benign endometrial-type glands surrounded by cellular endometrial-type stroma within ovarian parenchyma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/endometrioma_lining.jpg",
+                "caption": "Endometriotic cyst wall: attenuated endometrial-type epithelial lining overlying cellular stroma with haemorrhage and haemosiderin-laden macrophages (H&E).",
+                "credit": "Zucchini et al., Wikimedia Commons",
+                "license": "CC BY 2.5",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_ovarian_endometrioma.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Serous cystadenoma",
+            "points": [
+              "Thin-walled unilocular or oligolocular cyst (>1 cm; <1 cm termed surface inclusion cyst) lined by a single layer of bland cuboidal to columnar ciliated tubal-type epithelium",
+              "Must lack hierarchical papillary branching, epithelial stratification/tufting (>10% defines serous borderline tumour) and significant nuclear atypia"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/serous_cystadenoma_low.jpg",
+                "caption": "Serous cystadenoma (low power): smooth fibrous cyst wall lined by a flat single epithelial layer overlying benign ovarian cortex (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_serous_cystadenoma_-_alt_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/serous_cystadenoma_ciliated.jpg",
+                "caption": "Serous cystadenoma (high power): bland monolayer of cuboidal-to-columnar ciliated serous cells with uniform basal nuclei and no stratification (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_serous_cystadenoma_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous cystadenoma",
+            "points": [
+              "Multilocular cyst lined by a single layer of bland gastrointestinal-type tall columnar mucinous cells with basally placed uniform nuclei and abundant apical mucin",
+              "Sample generously (1–2 blocks per cm, focusing on solid/thickened areas) to exclude mucinous borderline tumour (>=10% epithelial proliferation/tufting) or carcinoma"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/mucinous_cystadenoma_low.jpg",
+                "caption": "Mucinous cystadenoma (low power): fibrous cyst wall lined by a uniform single layer of pale mucin-rich epithelium without papillae or complexity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_mucinous_cystadenoma_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/mucinous_cystadenoma_high.jpg",
+                "caption": "Mucinous cystadenoma (high power): single row of tall columnar endocervical/gastrointestinal-type mucinous cells with bland basal nuclei and abundant intracytoplasmic mucin (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_mucinous_cystadenoma_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Corpus luteum & follicular cysts",
+            "points": [
+              "Corpus luteum cyst shows a festooned, convoluted wall of large eosinophilic luteinised granulosa cells with outer smaller theca lutein cells and central fibrin/haemorrhage",
+              "Follicular cysts are lined by an inner layer of granulosa cells (often luteinised in pregnancy) with an outer layer of plump theca interna cells"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/corpus_luteum_low.jpg",
+                "caption": "Corpus luteum cyst (low power): characteristic convoluted yellow-pink festooned luteinised wall surrounding a haemorrhagic fibrinous lumen (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_corpus_luteum_cyst,_low_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/corpus_luteum_high.jpg",
+                "caption": "Corpus luteum cyst (high power): plump polygonal luteinised granulosa cells with abundant eosinophilic vacuolated cytoplasm bordering luminal fibrin (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_corpus_luteum_cyst,_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/follicular_cyst.jpg",
+                "caption": "Luteinised follicular cyst: folded ovarian cyst lined by uniform layers of granulosa cells with underlying luteinised theca interna (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Luteinized_follicular_cyst.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Fibroma & thecoma",
+            "points": [
+              "Fibroma: intersecting fascicles and storiform bundles of bland spindle cells in collagenous or hyalinised stroma, often with focal oedema or calcification; <4 mitoses/10 HPF",
+              "Thecoma: sheets of plump oval-to-spindle cells with abundant pale lipid-rich cytoplasm (fibrothecoma when mixed with fibrous bands)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovarian_cyst/fibroma.jpg",
+                "caption": "Ovarian fibroma: fascicles of bland uniform spindle cells separated by dense hyalinised collagenous plaques without nuclear atypia or necrosis (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ovarian_fibroma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/ovarian_cyst/thecoma.jpg",
+                "caption": "Ovarian thecoma: diffuse sheets of bland plump oval-to-spindle cells with pale lipid-rich cytoplasm bordered by compressed fibrous ovarian cortex (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Thecoma_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Serous & mucinous borderline tumours (exclusion threshold)",
+            "points": [
+              "Serous borderline tumour: hierarchical papillary branching with detached epithelial tufts and mild-to-moderate atypia in >=10% of tumour without destructive stromal invasion",
+              "Mucinous borderline tumour: epithelial stratification, papillary tufting and mild-to-moderate nuclear atypia in >=10% of tumour; switch to the ovarian synoptic template if confirmed"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/sbt_branching.jpg",
+                "caption": "Serous borderline tumour (SBT): classic hierarchical branching from broad oedematous fibrous papillae down to delicate detached epithelial tufts without destructive stromal invasion (H&E).",
+                "credit": "Amarvinita, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low_maginification_of_borderline_serous_tumor_of_the_ovary.jpg"
+              },
+              {
+                "src": "assets/reference/ovary_ft_peritoneum/mucinous_borderline.jpg",
+                "caption": "Ovarian mucinous borderline tumour: complex tufted papillae lined by stratified gastrointestinal-type mucinous epithelium with mild-to-moderate nuclear atypia and goblet cells, lacking destructive invasion (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_borderline_tumor_of_ovary_(2)_histopatholgy.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "torsion",
+      "label": "Torsion / haemorrhagic infarction",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent"
+    },
+    {
+      "id": "endometriosisElsewhere",
+      "label": "Endometriosis elsewhere (ovarian surface / adjacent tissue)",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent"
+    },
+    {
+      "id": "ovarianStroma",
+      "label": "Ovarian stroma at periphery",
+      "type": "select",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "default": "Yes"
+    },
+    {
+      "id": "tubeFindings",
+      "label": "Fallopian tube (microscopy)",
+      "type": "select",
+      "options": [
+        "Unremarkable",
+        "Hydrosalpinx",
+        "Paratubal cyst",
+        "Chronic salpingitis",
+        "Endometriosis"
+      ],
+      "default": "Unremarkable",
+      "showIf": {
+        "field": "tube",
+        "not": "Not included"
+      },
+      "reference": {
+        "title": "Associated fallopian tube findings",
+        "intro": "Benign tubal lesions commonly accompanying ovarian cystectomy or salpingo-oophorectomy specimens (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Paratubal cyst",
+            "points": [
+              "Thin-walled fluid-filled mesothelial or paramesonephric (Müllerian) cyst attached to the broad ligament or fimbriae, lined by simple cuboidal-to-columnar ciliated epithelium"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/adnexa_benign/paratubal_cyst.jpg",
+                "caption": "Paratubal cyst: thin fibrous wall lined by a single flat-to-cuboidal layer of bland epithelial cells with no cytological atypia (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_paratubal_cyst.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Hydrosalpinx & chronic salpingitis",
+            "points": [
+              "Chronic salpingitis produces blunted, fused, club-shaped mucosal plicae expanded by lymphocytes and plasma cells",
+              "Hydrosalpinx results from distal fimbrial occlusion with luminal dilatation and attenuated, flattened residual plicae"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/adnexa_benign/hydrosalpinx.jpg",
+                "caption": "Dilated fallopian tube with salpingitis (low power): expanded lumen with blunted, congested and focally fused mucosal plicae (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Salpingitis_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/adnexa_benign/salpingitis_chronic.jpg",
+                "caption": "Chronic salpingitis: broadened, blunted tubal plicae expanded by a dense lymphoplasmacytic inflammatory infiltrate (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Salpingitis_-_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Tubal endometriosis",
+            "points": [
+              "Serosal or luminal replacement of tubal mucosa by endometrial-type glands and stroma, often with luminal haemorrhage or fibrosis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/adnexa_benign/tubal_endometriosis.jpg",
+                "caption": "Tubal endometriosis (luminal pattern): normal folded tubal plicae replaced by attenuated endometrial-type lining surrounding luminal blood and fibrin (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_Fallopian_Tube_(Luminal_Pattern)_(7116632365).jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "additionalNotes",
+      "label": "Additional microscopy",
+      "type": "textarea",
+      "placeholder": "Free text appended to the microscopy for this part",
+      "default": ""
+    }
+  ],
+  "snippets": [
+    {
+      "id": "ovary_cancer_template",
+      "label": "Borderline / carcinoma — use the QMH ovarian cancer template",
+      "auto": {
+        "field": "cystType",
+        "is": [
+          "Borderline tumour – see comment",
+          "Carcinoma – see comment"
+        ]
+      },
+      "text": "A borderline or malignant epithelial tumour is identified in the ovary ({parts}). This benign template does not type, grade or stage the lesion; the QMH ovarian cancer template should be used for the final synoptic report."
+    }
+  ],
+  "example": {
+    "caseTitle": "",
+    "options": {
+      "includeHeader": false,
+      "macro": true
+    },
+    "parts": [
+      {
+        "label": "A",
+        "values": {
+          "specimenName": "",
+          "side": "Right",
+          "procedure": "Cystectomy",
+          "receivedState": "Intact",
+          "dimensions": "5 x 4.5 x 3",
+          "cystSize": "5",
+          "wallThickness": "0.2 cm",
+          "contents": "Chocolate-brown fluid",
+          "lining": "Smooth",
+          "liningDescription": "",
+          "tube": "Not included",
+          "tubeLength": "",
+          "blocks": "4",
+          "cystType": "Endometriotic cyst",
+          "torsion": "Absent",
+          "endometriosisElsewhere": "Absent",
+          "ovarianStroma": "Yes",
+          "tubeFindings": "Unremarkable",
+          "additionalNotes": ""
+        }
+      }
+    ]
+  }
 }

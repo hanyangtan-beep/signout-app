@@ -203,13 +203,13 @@ test('Wave 1 templates: intake routes each resection accurately without collidin
 
 test('Wave 1 reference galleries: open-licence JPEGs <= 900px/150kB, ExpertPath links, zero unused images', () => {
   const EXPECTED = {
-    adrenal_cortical_carcinoma: 2,
-    pheochromocytoma: 2,
-    neuroblastoma: 1,
-    urethral_carcinoma: 2,
-    penile_carcinoma: 2,
-    testis_tumour: 4,
-    wilms_tumour: 2
+    adrenal_cortical_carcinoma: 6,
+    pheochromocytoma: 6,
+    neuroblastoma: 7,
+    urethral_carcinoma: 6,
+    penile_carcinoma: 8,
+    testis_tumour: 8,
+    wilms_tumour: 6
   };
   for (const [id, count] of Object.entries(EXPECTED)) {
     const schema = registry[id].schema;

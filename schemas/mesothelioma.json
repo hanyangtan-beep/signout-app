@@ -214,14 +214,13 @@
    "reference": {
     "title": "WHO 5th pleural mesothelioma nuclear grading, BAP1/MTAP & AJCC 9th",
     "intro": "WHO 5th mandates 2-tier nuclear grading (Low vs High grade) for all epithelioid mesotheliomas using nuclear atypia (1–3), mitotic count (1–3), and necrosis. Report % sarcomatoid component in biphasic mesothelioma.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Epithelioid 2-tier nuclear grading & ancillary confirmation",
+      "heading": "Epithelioid mesothelioma & 2-tier nuclear grading",
       "points": [
-       "Nuclear atypia (1=mild, 2=moderate, 3=severe) + mitotic count (1=<=1/2 mm2, 2=2–4/2 mm2, 3=>=5/2 mm2) = total score 2–6 (Grade I=2–3, Grade II=4–5, Grade III=6). Low grade = Grade I, or Grade II without necrosis; High grade = Grade II with necrosis, or Grade III.",
-       "Mesothelial confirmation: at least 2 positive mesothelial markers (calretinin nuclear+cytoplasmic, WT1, D2-40, CK5/6) and 2 negative carcinoma markers (claudin-4, BerEP4, TTF-1, PAX8).",
-       "Malignancy vs reactive mesothelial hyperplasia: BAP1 nuclear loss (~50–70% epithelioid) and/or MTAP cytoplasmic loss / CDKN2A (p16) homozygous deletion by FISH."
+       "Nuclear atypia (1=mild, 2=moderate, 3=severe) + mitotic count (1=<=1/2 mm2, 2=2–4/2 mm2, 3=>=5/2 mm2) = total score 2–6 (Grade I=2–3, Grade II=4–5, Grade III=6).",
+       "Low grade = Grade I, or Grade II without necrosis; High grade = Grade II with necrosis, or Grade III."
       ],
       "links": [
        {
@@ -236,6 +235,71 @@
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AMalignant_epithelioid_mesothelioma_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/mesothelioma/meso_high_grade.jpg",
+        "caption": "High-grade epithelioid pleural mesothelioma: sheets of pleomorphic polygonal epithelioid cells with marked nuclear enlargement, macronucleoli and abundant glassy eosinophilic cytoplasm (nuclear atypia score 3) (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Epithelioid_mesothelioma_-_Case_297_(15762835753).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Pleural invasion, mesothelioma in situ & biphasic / sarcomatoid differential",
+      "points": [
+       "True subpleural stromal or adipose invasion distinguishes invasive epithelioid mesothelioma from mesothelioma in situ and reactive mesothelial hyperplasia.",
+       "Biphasic mesothelioma requires both epithelioid and sarcomatoid components (report % sarcomatoid in resection specimens); sarcomatoid/desmoplastic mesothelioma is composed of malignant spindle cells infiltrating fat or lung parenchyma."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Pleural Mesothelioma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/mesothelioma/meso_pleural_invasion.jpg",
+        "caption": "Invasive epithelioid pleural mesothelioma (intermediate magnification): infiltrating tubulopapillary and solid nests breaching the thickened pleura into subpleural fibroadipose tissue (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_epithelioid_mesothelioma_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/mesothelioma/meso_in_situ.jpg",
+        "caption": "Invasive epithelioid mesothelioma with adjacent mesothelioma in situ along the visceral pleural surface: atypical cuboidal mesothelial cells lining the surface overlying invasive nests (H&E).",
+        "credit": "John Maddox / Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mesothelioma_in_situ_-_Case_298_(16195375428).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Ancillary immunohistochemistry (calretinin, WT1, D2-40, BAP1/MTAP)",
+      "points": [
+       "Mesothelial confirmation: at least 2 positive mesothelial markers (calretinin nuclear + cytoplasmic, WT1 nuclear, D2-40 membranous, CK5/6) and 2 negative carcinoma markers (claudin-4, BerEP4, TTF-1, PAX8).",
+       "Malignancy vs reactive mesothelial hyperplasia: BAP1 nuclear loss (~50–70% of epithelioid cases) and/or MTAP cytoplasmic loss or CDKN2A (p16) homozygous deletion by FISH."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Pleural Mesothelioma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/mesothelioma/meso_calretinin.jpg",
+        "caption": "Calretinin immunohistochemistry in epithelioid mesothelioma (intermediate power): strong diffuse staining highlighting invasive mesothelial tubules and nests within the pleura.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_epithelioid_mesothelioma_-_calretinin_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/mesothelioma/meso_calretinin_high.jpg",
+        "caption": "Calretinin immunohistochemistry in epithelioid mesothelioma (high power): characteristic combined nuclear and cytoplasmic ('fried-egg') positivity supporting mesothelial lineage.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_epithelioid_mesothelioma_-_calretinin_-_high_mag.jpg"
        }
       ]
      }

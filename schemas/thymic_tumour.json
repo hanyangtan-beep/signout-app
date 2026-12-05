@@ -193,13 +193,84 @@
    "reference": {
     "title": "WHO 5th thymic epithelial tumours & AJCC 9th (2025) staging",
     "intro": "AJCC 9th (2025) splits pT1 by tumour size (pT1a <= 50 mm vs pT1b > 50 mm) and moves direct invasion of lung and phrenic nerve into pT2 alongside pericardium. Report mixed thymomas in 10% increments.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "WHO 5th subtypes, IHC & AJCC 9th revisions",
+      "heading": "WHO Type A, AB & B1 thymomas (spindle cell & lymphocyte-rich organoid)",
       "points": [
-       "Thymoma A (bland spindle/oval cells, TdT-poor) vs AB (A + lymphocyte-rich B-like areas) vs B1 (resembles normal thymus with medullary islands) vs B2 (polygonal epithelioid clusters in dense TdT+ T-cell background) vs B3 (sheets of mildly atypical polygonal cells, sparse TdT+ cells).",
-       "Thymic squamous cell carcinoma is typically CD5+, CD117 (KIT)+, GLUT1+, PAX8+ (polyclonal) and lacks TdT+ immature thymocytes.",
+       "Type A thymoma: bland spindle-to-oval epithelial cells arranged in fascicles or storiform patterns with sparse or absent TdT+ immature T lymphocytes.",
+       "Type AB combines lymphocyte-poor Type A areas with lymphocyte-rich B-like lobules; Type B1 closely mimics normal thymic cortex with pale medullary islands and thick fibrous septa."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Thymoma and Thymic Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thymic_tumour/thymoma_spindle_ab.jpg",
+        "caption": "Thymoma with bland oval-to-spindle epithelial cells intermixed with small lymphocytes: characteristic morphology of WHO Type A / AB thymoma areas (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleural_based_thymoma_-_Case_282_(12074251295).jpg"
+       },
+       {
+        "src": "assets/reference/thymic_tumour/thymoma_b1_low.jpg",
+        "caption": "Type B1 thymoma (low magnification): lobulated lymphocyte-rich organoid architecture subdivided by broad fibrous bands adjacent to mediastinal adipose tissue (H&E).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thymoma_type_B1_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thymic_tumour/thymoma_a.jpg",
+        "caption": "Type B1 thymoma: lymphocyte-rich organoid lobules closely recapitulating normal thymic cortex with paler medullary islands (H&E).",
+        "credit": "KGH",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File%3AThymoma_type_B1_%281%29.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "WHO Type B2 & B3 thymomas & epithelial / T-cell IHC",
+      "points": [
+       "Type B2 thymoma shows clustered large polygonal epithelial cells with vesicular nuclei and prominent nucleoli in a dense TdT+/CD3+ immature T-cell background with perivascular spaces.",
+       "Type B3 thymoma forms solid sheets of mildly atypical polygonal epithelial cells with sparse lymphocytes; AE1/AE3 highlights the delicate thymic epithelial meshwork alongside CD3+/TdT+ thymocytes."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Thymoma and Thymic Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thymic_tumour/thymoma_b2.jpg",
+        "caption": "Type B2 thymoma (intermediate magnification): lobules of polygonal epithelial cells amidst dense immature T lymphocytes (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File%3AThymoma_type_B2_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thymic_tumour/thymoma_ck_ihc.jpg",
+        "caption": "Pan-cytokeratin (AE1/AE3) immunohistochemistry in thymoma: crisp interconnecting membranous meshwork highlighting neoplastic thymic epithelial cells.",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleural_based_thymoma_-_Cytokeratin_AE1_AE3_immunostain_-_Case_282_(12074247235).jpg"
+       },
+       {
+        "src": "assets/reference/thymic_tumour/thymoma_cd3_ihc.jpg",
+        "caption": "CD3 immunohistochemistry in thymoma: dense background infiltrate of thymic T lymphocytes admixed with unstained pale epithelial lobules.",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleural_based_thymoma_-_CD3_immunostain_-_Case_282_(12074245855).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Thymic carcinoma (WHO 5th) & AJCC 9th staging",
+      "points": [
+       "Thymic squamous cell and basaloid carcinomas display overt cytological malignancy, desmoplastic stroma, and typically express CD5, CD117 (KIT), GLUT1 and polyclonal PAX8 while lacking TdT+ immature thymocytes.",
        "AJCC 9th pT: pT1a <= 5 cm, pT1b > 5 cm (thymus/mediastinal fat/mediastinal pleura); pT2 = pericardium, lung, or phrenic nerve; pT3 = brachiocephalic vein, SVC, chest wall, or extrapericardial pulmonary vessels; pT4 = aorta, arch vessels, intrapericardial pulmonary vessels, myocardium, trachea, or oesophagus."
       ],
       "links": [
@@ -210,25 +281,18 @@
       ],
       "images": [
        {
-        "src": "assets/reference/thymic_tumour/thymoma_a.jpg",
-        "caption": "Type B1 thymoma: lymphocyte-rich organoid lobules closely recapitulating normal thymic cortex with paler medullary islands (H&E).",
-        "credit": "KGH",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File%3AThymoma_type_B1_%281%29.JPG"
-       },
-       {
-        "src": "assets/reference/thymic_tumour/thymoma_b2.jpg",
-        "caption": "Type B2 thymoma (intermediate magnification): lobules of polygonal epithelial cells amidst dense immature T lymphocytes (H&E).",
-        "credit": "Nephron",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File%3AThymoma_type_B2_--_intermed_mag.jpg"
-       },
-       {
         "src": "assets/reference/thymic_tumour/thymic_ca.jpg",
         "caption": "Thymic carcinoma: infiltrating nests of overtly malignant epithelial cells within a desmoplastic stroma lacking immature thymocytes (H&E).",
         "credit": "Humpath",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AThymic_carcinoma_NOS_2.jpg"
+       },
+       {
+        "src": "assets/reference/thymic_tumour/thymic_ca_basaloid.jpg",
+        "caption": "Basaloid thymic carcinoma: lobules and anastomosing nests of hyperchromatic basaloid malignant epithelial cells with peripheral palisading in fibrotic stroma (H&E).",
+        "credit": "Humpath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thymic_carcinoma_basaloid_1.jpg"
        }
       ]
      }

@@ -263,14 +263,14 @@
    "reference": {
     "title": "WHO 5th head and neck mucosal melanoma & AJCC 8th staging",
     "intro": "Primary mucosal melanoma of the head and neck begins at pT3 (mucosa/submucosa); pT4a involves deep soft tissue, muscle, cartilage, bone or overlying skin; pT4b involves brain, dura, skull base, lower cranial nerves (IX–XII), masticator space, carotid artery, prevertebral space or mediastinum.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Morphology, immunohistochemistry & molecular testing",
+      "heading": "Pigmented & epithelioid mucosal melanoma",
       "points": [
-       "Pleomorphic epithelioid, spindled, plasmacytoid or small round cell sheets with prominent cherry-red nucleoli, intranuclear pseudoinclusions, necrosis and variable (or absent) melanin pigment.",
-       "Confirm melanocytic lineage with SOX10, S100, Melan-A, HMB45 and/or PRAME (amelanotic tumours mimic SNUC, lymphoma, olfactory neuroblastoma or sarcoma).",
-       "Molecular profile differs from cutaneous melanoma: KIT, NRAS and SF3B1 mutations are enriched while BRAF V600E is uncommon."
+       "Pleomorphic epithelioid, plasmacytoid or small round cell sheets with prominent cherry-red macronucleoli, intranuclear cytoplasmic pseudoinclusions, necrosis and variable coarse brown-black intracytoplasmic melanin pigment.",
+       "Molecular profile differs from cutaneous melanoma: KIT, NRAS and SF3B1 mutations are enriched while BRAF V600E is uncommon (< 5–10%); test KIT/NRAS/BRAF for systemic therapy planning."
       ],
       "links": [
        {
@@ -280,11 +280,90 @@
       ],
       "images": [
        {
+        "src": "assets/reference/mucosal_melanoma/sinonasal_mel_he.jpg",
+        "caption": "Primary sinonasal mucosal melanoma (H&E): atypical epithelioid and spindled melanocytes loaded with coarse dark brown intracytoplasmic melanin pigment.",
+        "credit": "Olivares-Solis et al., Cureus 2026 (PMC13537831), Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13537831/"
+       },
+       {
         "src": "assets/reference/mucosal_melanoma/melanoma_pigment.jpg",
-        "caption": "Nodular melanoma showing sheets of pleomorphic epithelioid melanocytes with heavy intracytoplasmic melanin pigmentation (H&E).",
-        "credit": "Ahmet Cemil Kaur / Zekayi Kutlubay et al.",
+        "caption": "Heavily pigmented epithelioid melanoma reference: sheets of pleomorphic epithelioid melanocytes with dense intracytoplasmic melanin (H&E).",
+        "credit": "Ahmet Cemil Kaur / Zekayi Kutlubay et al., Wikimedia Commons",
         "license": "CC BY 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Nodular_melanoma_with_heavy_melanin_pigmentation.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_nodular_high.jpg",
+        "caption": "Epithelioid melanoma (high magnification): vesicular nuclei with prominent cherry-red macronucleoli, nuclear pleomorphism and mitotic figures (H&E).",
+        "credit": "Ahmet Cemil Kaur / Zekayi Kutlubay et al., Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nodular_melanoma,_high_magnification.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Spindle-cell, amelanotic & desmoplastic patterns",
+      "points": [
+       "Up to 30–40% of sinonasal/oral mucosal melanomas are amelanotic or paucimelanotic, closely mimicking SNUC, lymphoma, olfactory neuroblastoma, undifferentiated sarcoma or spindle-cell SCC.",
+       "Spindle-cell and desmoplastic variants frequently lose Melan-A and HMB-45 while retaining strong nuclear SOX10 and S100 — always include SOX10 and S100 in the undifferentiated sinonasal/oral neoplasm panel."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal and Oral Mucosal Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/mucosal_melanoma/mucosal_mel_spindle.jpg",
+        "caption": "Mucosal melanoma, spindle-cell pattern: intersecting fascicles of atypical spindled melanocytes with elongated hyperchromatic nuclei and focal melanin (H&E).",
+        "credit": "Stoidis et al., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Anorektales_Melanom_03.jpg"
+       },
+       {
+        "src": "assets/reference/mucosal_melanoma/amelanotic_spindle.jpg",
+        "caption": "Amelanotic spindle-cell and epithelioid melanoma: pleomorphic pigment-free tumour cells mimicking high-grade sarcoma or undifferentiated carcinoma (H&E).",
+        "credit": "Yale Rosen, M.D., Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Metastatic_melanoma_Case_171_(5600773581).jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_desmoplastic.jpg",
+        "caption": "Desmoplastic spindle-cell melanoma pattern reference: paucicellular atypical spindle cells infiltrating dense fibrous stroma with lymphoid aggregates (SOX10+/S100+, often Melan-A/HMB-45 negative; H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-P6231246.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mucosal lentiginous / in situ melanoma spread",
+      "points": [
+       "Confluent lentiginous proliferation of atypical melanocytes along the mucosal basal epithelium and seromucinous ducts confirms primary mucosal origin (vs metastasis) and frequently extends well beyond macroscopic pigmentation.",
+       "Evaluate mucosal margins separately for invasive and in situ melanoma using SOX10 IHC where inflammation or ulceration obscures subtle basal melanocytic atypia."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal and Oral Mucosal Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_lm_insitu.jpg",
+        "caption": "Lentiginous melanoma in situ pattern reference: confluent basal-layer proliferation of atypical hyperchromatic melanocytes with pagetoid upward spread (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lentigo_maligna_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_sox10_lm.jpg",
+        "caption": "SOX10 immunohistochemistry highlighting confluent lentiginous in situ melanocytes along the basal epithelium (SOX10 IHC).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:SOX10_immunohistochemistry_of_lentigo_maligna_(original).jpg"
        }
       ]
      }
@@ -347,14 +426,116 @@
     "Not identified",
     "Present",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "Neurotropic & perineural invasion in mucosal melanoma",
+    "intro": "Perineural invasion and neurotropism are common in spindle-cell and desmoplastic mucosal melanomas of the sinonasal tract and palate; involvement of lower cranial nerves (IX–XII) upstages directly to pT4b.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Perineural tracking & skull-base nerve assessment",
+      "points": [
+       "Look carefully around submucosal and deep nerve bundles for atypical spindled or epithelioid melanocytes tracking within the perineurium; S100 stains Schwann cells too, so correlate with atypia, mitotic figures, HMB-45/Melan-A or PRAME."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal and Oral Mucosal Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_neurotropic.jpg",
+        "caption": "Neurotropic melanoma reference: atypical spindle melanocytes infiltrating and expanding peripheral nerve sheaths (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-470.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ihcText",
    "label": "Immunohistochemistry / molecular (SOX10 / S100 / HMB45 / KIT / NRAS / BRAF)",
    "group": "Histology & Grade",
    "type": "text",
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "Melanocytic immunohistochemistry panel for mucosal melanoma",
+    "intro": "Amelanotic sinonasal and oral mucosal melanomas are classic diagnostic mimics; pair nuclear SOX10 and S100 (highest sensitivity, including spindle/desmoplastic variants) with cytoplasmic Melan-A and HMB-45 (and PRAME where helpful), using red chromogen if heavy brown melanin obscures DAB.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "SOX10 & S100 — high-sensitivity screening markers",
+      "points": [
+       "SOX10 provides clean nuclear positivity (> 95% sensitivity, retained in spindle/desmoplastic melanoma) without cytoplasmic pigment confusion; remember salivary/myoepithelial tumours and peripheral nerve sheath tumours are also SOX10+.",
+       "S100 shows strong diffuse nuclear and cytoplasmic reactivity across epithelioid and spindle variants."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal and Oral Mucosal Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/mucosal_melanoma/sinonasal_mel_sox10.jpg",
+        "caption": "Primary sinonasal mucosal melanoma (SOX10 IHC): strong diffuse nuclear SOX10 positivity across tumour sheets confirming melanocytic differentiation.",
+        "credit": "Olivares-Solis et al., Cureus 2026 (PMC13537831), Fig 4",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13537831/"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_sox10_ihc.jpg",
+        "caption": "SOX10 immunohistochemistry (high power reference): crisp diffuse nuclear reactivity cleanly separating melanoma from undifferentiated carcinoma and lymphoma.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_SOX10_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_s100_ihc.jpg",
+        "caption": "S100 immunohistochemistry reference: strong diffuse nuclear and cytoplasmic positivity characteristic of melanoma.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_Melanoma,_Liver_FNA,_Clot_Section,_S-100_Protein_(8190186117).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Melan-A (MART-1) & HMB-45 — cytoplasmic melanocytic confirmation",
+      "points": [
+       "Melan-A and HMB-45 confirm melanocytic differentiation in epithelioid tumours (high specificity, excluding schwannoma/MPNST and salivary myoepithelial tumours), though both may be focal or negative in spindle-cell/desmoplastic melanoma.",
+       "In heavily pigmented lesions, bleach sections or use an alkaline phosphatase (red) chromogen to avoid mistaking native brown melanin for positive DAB staining."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Sinonasal and Oral Mucosal Melanoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/melanoma/mel_melana_ihc.jpg",
+        "caption": "Melan-A (MART-1) immunohistochemistry reference: strong diffuse cytoplasmic reactivity confirming melanocytic lineage.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_Melan-A_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+       },
+       {
+        "src": "assets/reference/melanoma/mel_hmb45_ihc.jpg",
+        "caption": "HMB-45 immunohistochemistry reference: strong granular cytoplasmic staining in epithelioid melanoma cells.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_HMB45.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "histologyNotes",

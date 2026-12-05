@@ -571,6 +571,243 @@
           "Shave": "Seborrhoeic keratosis",
           "Curettings": "Seborrhoeic keratosis"
         }
+      },
+      "reference": {
+        "title": "Skin lesion excision — diagnostic histology atlas",
+        "intro": "Histological reference for common basal cell carcinomas, keratinocytic proliferations, melanocytic naevi, fibrous/vascular lesions, pilomatrixoma, and cutaneous cysts (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Basal cell carcinoma (nodular, superficial & infiltrative)",
+            "points": [
+              "Nodular BCC forms lobules of basaloid cells with prominent peripheral nuclear palisading and stromal mucinous retraction artefact.",
+              "Superficial BCC displays multifocal basaloid buds attached to the undersurface of the epidermis above a papillary dermal inflammatory rim.",
+              "Infiltrative / morphoeic BCC forms thin, angulated basaloid cords in a desmoplastic sclerotic stroma with a higher risk of positive margins and perineural spread."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/bcc_nodular.jpg",
+                "caption": "Nodular basal cell carcinoma: dermal lobules of basaloid cells displaying peripheral nuclear palisading and focal stromal retraction clefting (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Basal_cell_carcinoma_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/bcc_palisading.jpg",
+                "caption": "Peripheral palisading in nodular basal cell carcinoma: picket-fence alignment of outer basaloid nuclei (arrows) at the tumour–stroma interface (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Palisading_in_basal_cell_cancer.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/bcc_superficial.jpg",
+                "caption": "Superficial basal cell carcinoma: multiple basaloid tumour buds dropping from the basal epidermis into the superficial papillary dermis (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:SkinTumors-P6160271.JPG"
+              },
+              {
+                "src": "assets/reference/skin_excision/bcc_infiltrative.jpg",
+                "caption": "Infiltrative (desmoplastic) basal cell carcinoma: irregular jagged cords and strands of basaloid cells permeating sclerotic dermal stroma (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:SkinTumors-P6160279.JPG"
+              }
+            ]
+          },
+          {
+            "heading": "Seborrhoeic keratosis & verruca vulgaris",
+            "points": [
+              "Seborrhoeic keratosis is sharply demarcated with a flat horizontal base ('string sign'), monotonous basaloid acanthosis, and keratin-filled horn pseudocysts.",
+              "Irritated seborrhoeic keratosis contains benign squamous eddies and inflammatory infiltrates—avoid overcalling as invasive squamous cell carcinoma.",
+              "Verruca vulgaris shows digitate papillomatosis, tier-like columns of parakeratosis over papillary tips, hypergranulosis with coarse keratohyalin granules, and inward-curving rete ridges."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/seborrhoeic_keratosis.jpg",
+                "caption": "Seborrhoeic keratosis: sharply circumscribed acanthotic proliferation of uniform basaloid keratinocytes with horn pseudocysts and a flat base (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Seborrheic_keratosis_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/verruca_vulgaris.jpg",
+                "caption": "Verruca vulgaris: exophytic papillomatosis, hyperkeratosis with parakeratotic columns, prominent hypergranulosis, and inward-turning peripheral rete ridges (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Verruca_vulgaris_-_very_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Actinic keratosis, Bowen disease (SCC in situ) & keratoacanthoma",
+            "points": [
+              "Actinic keratosis shows partial-thickness basal keratinocyte atypia, alternating parakeratosis/orthokeratosis ('flag sign'), adnexal sparing, and dermal solar elastosis.",
+              "Bowen disease (SCC in situ) displays full-thickness epidermal disorder, pleomorphic hyperchromatic nuclei, and suprabasal mitoses without dermal invasion.",
+              "Keratoacanthoma is a symmetrical crateriform squamoproliferative lesion with overhanging epidermal lips and glassy eosinophilic cytoplasm; inspect the base carefully to exclude invasive SCC."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/actinic_keratosis.jpg",
+                "caption": "Actinic keratosis (right) adjacent to uninvolved epidermis (left): basal and lower-spinous keratinocyte atypia with overlying parakeratosis sparing the upper maturation zone (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_actinic_keratosis.jpg"
+              },
+              {
+                "src": "assets/reference/skin_scc/bowen_insitu_low.jpg",
+                "caption": "Squamous cell carcinoma in situ (Bowen disease, low power): full-thickness epidermal dysplasia with intact basement membrane and no dermal invasion (H&E).",
+                "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_-_100x.jpg"
+              },
+              {
+                "src": "assets/reference/skin_scc/bowen_insitu_high.jpg",
+                "caption": "Squamous cell carcinoma in situ (Bowen disease, high power): full-thickness nuclear pleomorphism, hyperchromasia, dyskeratosis, and suprabasal mitoses (H&E).",
+                "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_-_400x.jpg"
+              },
+              {
+                "src": "assets/reference/skin_scc/keratoacanthoma_low.jpg",
+                "caption": "Keratoacanthoma (low power): symmetrical exo-endophytic cup-shaped keratin-filled crater buttressed by overhanging epidermal lips (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Keratoacanthoma_(1),_H%26E.jpg"
+              },
+              {
+                "src": "assets/reference/skin_scc/keratoacanthoma_high.jpg",
+                "caption": "Keratoacanthoma (higher power): pushing lobules of large squamous cells with abundant glassy eosinophilic cytoplasm and minimal cytological atypia (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Keratoacanthoma_(3),_H%26E.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Melanocytic naevi (compound, intradermal, blue, Spitz & dysplastic)",
+            "points": [
+              "Benign compound and intradermal naevi are symmetrical, well-circumscribed, and demonstrate clear dermal maturation with smaller, dispersed naevocytes towards the base.",
+              "Blue naevus consists of heavily pigmented dendritic dermal melanocytes and melanophages within sclerotic reticular dermis.",
+              "Spitz naevus forms symmetrical nests of large epithelioid and spindle melanocytes with epidermal hyperplasia, junctional clefting, and maturation with depth; correlate with patient age.",
+              "Dysplastic (Clark) naevus exhibits junctional shouldering, bridging of adjacent rete ridges, lamellar fibroplasia, and random mild-to-moderate cytological atypia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/naevus_compound.jpg",
+                "caption": "Compound melanocytic naevus: regular junctional nests at rete tips combined with maturing nested dermal naevocytes (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Compound_nevus_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/naevus_intradermal.jpg",
+                "caption": "Intradermal melanocytic naevus: benign dermal nests and cords of bland naevocytes showing maturation with depth beneath an uninvolved epidermis (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Intradermal_nevus_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/naevus_blue.jpg",
+                "caption": "Blue naevus: heavily pigmented dermal dendritic melanocytes and melanophages distributed between thickened dermal collagen bundles (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Blue_nevus_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/naevus_spitz.jpg",
+                "caption": "Spitz naevus: symmetrical vertically oriented nests of large spindle and epithelioid melanocytes with retraction clefts and progressive dermal maturation (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Spitz_nevus_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/naevus_dysplastic.jpg",
+                "caption": "Dysplastic (Clark) melanocytic naevus: bridging of elongated rete ridges by irregular junctional nests, concentric lamellar fibroplasia, and patchy lymphocytic infiltrate (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Dysplastic_nevus_-_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Dermatofibroma (benign fibrous histiocytoma)",
+            "points": [
+              "Ill-defined dermal proliferation of bland fibrohistiocytic spindle cells separated from an acanthotic, basally hyperpigmented epidermis by a narrow grenz zone.",
+              "Peripheral trapping of hyalinised dermal collagen bundles and Factor XIIIa positivity (CD34 negative) help distinguish dermatofibroma from DFSP."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/dermatofibroma.jpg",
+                "caption": "Dermatofibroma: reactive epidermal hyperplasia overlying a dermal proliferation of bland storiform fibrohistiocytes with peripheral collagen trapping (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:SkinTumors-P9280843.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Pilomatrixoma & cutaneous cysts (epidermal inclusion & pilar cyst)",
+            "points": [
+              "Pilomatrixoma exhibits a characteristic biphasic transition from uniform blue basaloid matrical cells into eosinophilic anucleate shadow ('ghost') cells, often with foreign-body giant cells and calcification.",
+              "Epidermal inclusion cyst has a stratified squamous lining with a preserved granular layer and loose laminated orthokeratin flakes.",
+              "Pilar (trichilemmal) cyst shows abrupt trichilemmal keratinisation into dense homogeneous eosinophilic keratin without an intervening granular layer."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/pilomatrixoma.jpg",
+                "caption": "Pilomatrixoma (pilomatricoma): peripheral proliferating basaloid matrical epithelium (lower right) transitioning abruptly to eosinophilic anucleate ghost/shadow cells (upper left) (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pilomatricoma,_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/epidermal_cyst.jpg",
+                "caption": "Epidermal inclusion cyst: stratified squamous wall with a well-formed granular cell layer enclosing loose flaky laminated orthokeratin (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Epidermal_inclusion_cyst_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/pilar_cyst.jpg",
+                "caption": "Pilar (trichilemmal) cyst: palisaded basal layer maturing into swollen pale keratinocytes with abrupt keratinisation into dense pink keratin and absent granular layer (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_trichilemmal_cyst.jpg"
+              },
+              {
+                "src": "assets/reference/skin_inflammatory/ruptured_cyst.jpg",
+                "caption": "Ruptured epidermal inclusion cyst: brisk foreign-body multinucleated giant cell reaction engulfing extruded keratin flakes in the dermis (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons, full figure",
+                "license": "CC0 1.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_granulomatous_inflammation_by_a_ruptured_inclusion_cyst.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Haemangioma & pyogenic granuloma (lobular capillary haemangioma)",
+            "points": [
+              "Pyogenic granuloma (lobular capillary haemangioma) forms distinct lobules of plump capillaries separated by fibromyxoid septa, frequently with surface ulceration and an epidermal collarette.",
+              "Capillary haemangioma consists of tightly packed small thin-walled vascular channels lined by bland flattened endothelium without nuclear atypia or multilayering (excluding angiosarcoma)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/pyogenic_granuloma.jpg",
+                "caption": "Pyogenic granuloma (lobular capillary haemangioma): circumscribed lobules of proliferating capillary-sized vessels separated by fibrous septa beneath the epidermis (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lobular_Capillary_Hemangioma_(14083054265).jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/capillary_haemangioma.jpg",
+                "caption": "Capillary haemangioma: benign lobulated proliferation of small congested thin-walled vascular channels lined by cytologically bland endothelial cells (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Capillary_hemangioma_-_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -596,7 +833,59 @@
         "Absent",
         "Present"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Perineural invasion & invasive skin cancer synoptic triggers",
+        "intro": "Histological reference for perineural invasion in cutaneous malignancy and invasive SCC / melanoma findings that require the cancer synoptic template (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Perineural invasion in cutaneous carcinoma & neurotropic melanoma",
+            "points": [
+              "Assess both nerve calibre (>= 0.1 mm is a high-risk staging feature in SCC) and anatomical level (dermal vs subcutaneous).",
+              "In infiltrative BCC, SCC, or desmoplastic melanoma, scrutinise deep dermal and subcutaneous nerves closely; SOX10/S100 or cytokeratin IHC helps confirm subtle perineural spread."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_scc/scc_pni.jpg",
+                "caption": "Perineural invasion in cutaneous SCC: infiltrative malignant squamous nests tightly encircling a dermal nerve twig (H&E).",
+                "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_neurotropic.jpg",
+                "caption": "Neurotropic melanoma: atypical hyperchromatic spindle melanocytes tracking directly around and within a peripheral nerve (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-470.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Invasive SCC & melanoma triggers (switch to cancer synoptic template)",
+            "points": [
+              "Once invasive squamous cell carcinoma or invasive melanoma is identified on an excision, transition to the QMH skin cancer synoptic template for staging, Breslow thickness / DOI, and margin reporting."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_scc/scc_well_diff.jpg",
+                "caption": "Invasive well-differentiated cutaneous SCC: jagged dermal nests of atypical eosinophilic squamous cells with keratin pearls—report using the skin SCC synoptic template (H&E).",
+                "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_well-differentiated_and_invasive_squamous-cell_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_ssm.jpg",
+                "caption": "Invasive superficial spreading melanoma: asymmetric confluent atypical melanocytes with pagetoid spread and dermal invasion—report using the melanoma synoptic template (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Skin_Tumors-451.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ulceration",

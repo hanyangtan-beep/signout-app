@@ -220,15 +220,14 @@
    ],
    "reference": {
     "title": "WHO CNS5 meningioma integrated grading & molecular overrule",
-    "intro": "WHO CNS5 treats meningioma as a single tumour type with 15 subtypes and assigns CNS WHO grade 1, 2, or 3 using combined histologic and molecular criteria. TERT promoter mutation or CDKN2A/B homozygous deletion automatically assigns CNS WHO grade 3 regardless of histology.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "WHO CNS5 treats meningioma as a single tumour type with 15 subtypes and assigns CNS WHO grade 1, 2, or 3 using combined histological and molecular criteria. TERT promoter mutation or CDKN2A/B homozygous deletion automatically assigns CNS WHO grade 3 regardless of histology.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "WHO CNS5 grading rules & key IHC/molecular associations",
+      "heading": "CNS WHO grade 1 subtypes (meningothelial, fibrous, psammomatous) & cytology",
       "points": [
-       "CNS WHO grade 2: 4–19 mitoses/10 HPF (1.6 mm2), OR brain invasion (irregular tongues into GFAP+ brain parenchyma), OR >= 3 of 5 atypical features (sheeting, hypercellularity, small cells with high N:C, prominent nucleoli, spontaneous necrosis), OR chordoid / clear cell subtype.",
-       "CNS WHO grade 3: >= 20 mitoses/10 HPF, OR frank anaplasia (carcinoma/melanoma/sarcoma-like), OR TERT promoter mutation, OR CDKN2A/B homozygous deletion. (Papillary and rhabdoid are no longer grade 3 on morphology alone.)",
-       "IHC/molecular: SSTR2A (most sensitive) and EMA positive; STAT6 negative (excludes solitary fibrous tumour); SMARCE1 loss in clear cell; BAP1 loss in aggressive rhabdoid/papillary; KLF4/TRAF7 in secretory."
+       "Grade 1 subtypes show < 4 mitoses/10 HPF (1.6 mm2), no brain invasion, and < 3 atypical features; common patterns include meningothelial (syncytial whorls), fibrous (interlacing spindle fascicles), transitional and psammomatous.",
+       "Immunophenotype: SSTR2A (most sensitive) and EMA positive; STAT6 negative (excludes solitary fibrous tumour); KLF4/TRAF7 mutations characterise secretory meningioma."
       ],
       "links": [
        {
@@ -237,6 +236,20 @@
        }
       ],
       "images": [
+       {
+        "src": "assets/reference/meningioma/mng_meningothelial.jpg",
+        "caption": "Meningothelial meningioma (CNS WHO grade 1): syncytial lobules and concentric cellular whorls of uniform oval meningothelial cells with delicate chromatin (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningeotheliomatous_meningeoma_whorl_formations.jpg"
+       },
+       {
+        "src": "assets/reference/meningioma/mng_fibrous.jpg",
+        "caption": "Fibrous (fibroblastic) meningioma (CNS WHO grade 1): intersecting fascicles of bland spindle cells embedded in collagenous matrix (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 2.0 de",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningioma_fibromatous_variant.jpg"
+       },
        {
         "src": "assets/reference/meningioma/mng_psammomatous.jpg",
         "caption": "Psammomatous meningioma: numerous concentrically laminated calcified psammoma bodies within meningothelial whorls (H&E).",
@@ -250,6 +263,64 @@
         "credit": "Jensflorian",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AMeningioma_cytologie.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "CNS WHO grade 2 criteria (brain invasion, atypical features & chordoid/clear cell)",
+      "points": [
+       "CNS WHO grade 2: 4–19 mitoses/10 HPF (1.6 mm2), OR brain invasion (irregular tongues of tumour breaching the pia into GFAP+ brain parenchyma), OR >= 3 of 5 atypical features (sheeting, hypercellularity, small cells with high N:C ratio, prominent nucleoli, spontaneous necrosis).",
+       "Chordoid and clear cell meningiomas (SMARCE1 loss in clear cell) are intrinsically assigned CNS WHO grade 2."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Meningioma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/meningioma/mng_brain_invasion.jpg",
+        "caption": "Brain-invasive meningioma (CNS WHO grade 2): irregular lobules and tongues of meningioma directly infiltrating reactive gliotic brain parenchyma without an intervening pial barrier (HPS).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningioma_-_brain_invasion_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/meningioma/mng_chordoid.jpg",
+        "caption": "Chordoid meningioma (CNS WHO grade 2): anastomosing cords and trabeculae of eosinophilic vacuolated meningothelial cells set in basophilic mucin-rich stroma (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chordoid_meningoma_HE_x200.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "CNS WHO grade 3 (anaplastic, rhabdoid & TERT / CDKN2A/B overrule)",
+      "points": [
+       "CNS WHO grade 3: >= 20 mitoses/10 HPF (1.6 mm2), OR frank anaplasia (carcinoma-, melanoma-, or sarcoma-like cytology), OR TERT promoter mutation, OR CDKN2A/B homozygous deletion.",
+       "Rhabdoid and papillary meningiomas are no longer graded CNS WHO grade 3 on architecture alone — grade by mitotic count, anaplasia and molecular markers (screen BAP1 loss in aggressive rhabdoid/papillary cases)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Meningioma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/meningioma/mng_anaplastic.jpg",
+        "caption": "Anaplastic meningioma (CNS WHO grade 3): densely cellular malignant sheets displaying marked nuclear atypia and brisk mitotic activity (H&E).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mitoses_anaplastic_meningioma.jpg"
+       },
+       {
+        "src": "assets/reference/meningioma/mng_rhabdoid.jpg",
+        "caption": "Rhabdoid meningioma: sheets of plump discohesive cells with eccentric vesicular nuclei, prominent nucleoli and eccentric eosinophilic hyaline cytoplasmic inclusions (H&E).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Rhabdoid_Meningioma_Histopathology.jpg"
        }
       ]
      }

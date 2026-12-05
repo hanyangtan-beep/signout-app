@@ -2,7 +2,7 @@
  "id": "hepatoblastoma",
  "version": "2026.11",
  "name": "Hepatoblastoma (paediatric) resection",
- "shortName": "Liver \u00b7 hepatoblastoma (paediatric)",
+ "shortName": "Liver · hepatoblastoma (paediatric)",
  "label": "Hepatoblastoma",
  "organ": "LIVER",
  "system": "Hepatobiliary",
@@ -231,11 +231,11 @@
    "label": "Serum alpha-fetoprotein (AFP) level",
    "group": "Specimen & Gross",
    "type": "select",
-   "default": "100 ng/mL \u2013 1.2 million ng/mL",
+   "default": "100 ng/mL – 1.2 million ng/mL",
    "options": [
     "Not known",
     "< 100 ng/mL",
-    "100 ng/mL \u2013 1.2 million ng/mL",
+    "100 ng/mL – 1.2 million ng/mL",
     "> 1.2 million ng/mL"
    ]
   },
@@ -279,14 +279,14 @@
     "Hepatocellular neoplasm, NOS"
    ],
    "reference": {
-    "title": "Hepatoblastoma histologic patterns (fetal, embryonal, mesenchymal, SCUD)",
+    "title": "Hepatoblastoma histological patterns (fetal, embryonal, mesenchymal, SCUD)",
     "intro": "Identify all epithelial and mesenchymal patterns present. Pure well-differentiated (mitotically inactive, <= 2 mitoses/10 HPF) fetal hepatoblastoma completely resected upfront has an excellent prognosis; small cell undifferentiated (SCUD) foci require INI1/SMARCB1 testing to exclude malignant rhabdoid tumour.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "Fetal pattern (well-differentiated vs crowded/mitotically active)",
       "points": [
-       "Thin trabeculae/sheets of small uniform hepatoblasts with alternating clear (glycogen/lipid-rich) and eosinophilic cytoplasm ('light and dark' pattern) and extramedullary haematopoiesis.",
+       "Thin trabeculae and sheets of small uniform hepatoblasts with alternating clear (glycogen/lipid-rich) and eosinophilic cytoplasm ('light and dark' pattern) and extramedullary haematopoiesis.",
        "Well-differentiated fetal: <= 2 mitoses/10 HPF; crowded/mitotically active fetal: > 2 mitoses/10 HPF with amphophilic cytoplasm."
       ],
       "links": [
@@ -325,8 +325,15 @@
       ],
       "images": [
        {
+        "src": "assets/reference/hepatoblastoma/hb_vhigh_embryonal.jpg",
+        "caption": "Hepatoblastoma (high magnification): crowded primitive hepatoblasts with high nuclear-to-cytoplasmic ratio, hyperchromatic nuclei, frequent mitoses and scattered erythroid islands (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hepatoblastoma_-_2_-_very_high_mag.jpg"
+       },
+       {
         "src": "assets/reference/hepatoblastoma/hb_embryonal.jpg",
-        "caption": "Hepatoblastoma (embryonal pattern): primitive hepatoblasts with high nuclear-to-cytoplasmic ratio arranged in ribbons and nests.",
+        "caption": "Hepatoblastoma (embryonal-type cytology aspirate): crowded clusters of primitive oval-to-spindle hepatoblasts with high nuclear-to-cytoplasmic ratio, scant cytoplasm and prominent nucleoli.",
         "credit": "David C Chhieng",
         "license": "CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Hepatoblastoma.jpg"
@@ -336,8 +343,8 @@
      {
       "heading": "Mixed epithelial-mesenchymal & pleomorphic / rhabdoid patterns",
       "points": [
-       "Mixed epithelial-mesenchymal hepatoblastoma contains osteoid-like matrix (very common post-chemotherapy!), spindle cell stroma, cartilage or skeletal muscle (teratoid if neuroectodermal/melanin/glandular elements present).",
-       "Pleomorphic / rhabdoid or small cell undifferentiated patterns warrant INI1 (SMARCB1) IHC to exclude malignant rhabdoid tumour."
+       "Mixed epithelial-mesenchymal hepatoblastoma contains osteoid-like matrix (also very common post-chemotherapy), spindle cell stroma, cartilage or skeletal muscle (teratoid if neuroectodermal/melanin/glandular elements are present).",
+       "Pleomorphic, macrotrabecular, rhabdoid or small cell undifferentiated (SCUD) patterns warrant INI1 (SMARCB1) IHC to exclude malignant rhabdoid tumour of the liver."
       ],
       "links": [
        {
@@ -348,10 +355,10 @@
       "images": [
        {
         "src": "assets/reference/hepatoblastoma/hb_mixed_mesenchymal.jpg",
-        "caption": "High-grade / rhabdoid-like hepatoblastoma: evaluate INI1 (SMARCB1) nuclear expression whenever rhabdoid or small cell undifferentiated features are seen.",
-        "credit": "Viola Salvestrini",
-        "license": "CC BY 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Adult_Hepatoblastoma_with_rhabdoid_features.jpg"
+        "caption": "Cellular hepatoblastoma (high magnification): dense sheets of crowded and pleomorphic hepatoblasts — evaluate mesenchymal osteoid/spindle components and perform INI1 IHC whenever rhabdoid or SCUD foci are present (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hepatoblastoma_-_2_-_high_mag.jpg"
        }
       ]
      }
@@ -396,18 +403,34 @@
    "reference": {
     "title": "Post-chemotherapy changes in hepatoblastoma",
     "intro": "Most hepatoblastomas are resected after cisplatin-based neoadjuvant chemotherapy. Post-therapy specimens commonly show extensive necrosis, fibrosis, haemosiderin-laden macrophages, calcification and prominent osteoid-like matrix.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "Distinguishing therapy effect from native mesenchymal osteoid",
       "points": [
-       "Estimate percentage of tumour necrosis across mapped whole-slice sections.",
-       "Chemotherapy-induced cyto-differentiation can mimic mature hepatocytes or osteoid; always review pre-treatment biopsy if available."
+       "Estimate percentage of tumour necrosis across mapped whole-slice sections, distinguishing acellular coagulative necrosis and fibrosis from viable residual hepatoblasts.",
+       "Chemotherapy-induced osteoid-like matrix and cyto-differentiation can mimic native mesenchymal osteoid or mature hepatocytes; always correlate with the pre-treatment biopsy if available."
       ],
       "links": [
        {
         "label": "ExpertPath: Hepatoblastoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/soft_tissue_sarcoma/sarcoma_necrosis.jpg",
+        "caption": "Geographic coagulative tumour cell necrosis (reference): acellular eosinophilic karyorrhectic necrosis sharply demarcated from viable tumour cells (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Giant_Cell_Neoplasm_of_Subcutaneous_Tissue_(6169098501).jpg"
+       },
+       {
+        "src": "assets/reference/hepatoblastoma/hb_osteoid.jpg",
+        "caption": "Osteoid matrix and fibrous stromal response (reference): pink amorphous osteoid trabeculae amidst cellular stroma — in post-chemotherapy hepatoblastoma, prominent osteoid-like matrix frequently represents therapy effect rather than primary osteosarcomatous differentiation (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_-_intermed_mag.jpg"
        }
       ]
      }
@@ -477,19 +500,35 @@
    "reference": {
     "title": "Mandatory IHC panel in hepatoblastoma (INI1, Beta-catenin, Glypican-3)",
     "intro": "CAP 5.0.0.1 highlights three key immunostains: INI1 (SMARCB1) to exclude malignant rhabdoid tumour, nuclear beta-catenin (CTNNB1 pathway), and Glypican-3.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "INI1 (SMARCB1), Beta-catenin and Glypican-3",
       "points": [
-       "INI1 (SMARCB1): retained in true hepatoblastoma; loss of nuclear INI1 in a small cell undifferentiated / rhabdoid tumour with low serum AFP (< 100 ng/mL) indicates malignant rhabdoid tumour of the liver.",
-       "Beta-catenin: aberrant nuclear (and cytoplasmic) staining is seen in ~80\u201390% of hepatoblastomas.",
-       "Glypican-3: fine granular cytoplasmic staining in fetal hepatoblastoma and coarse/diffuse positivity in embryonal areas."
+       "INI1 (SMARCB1): retained nuclear expression in true hepatoblastoma; complete loss of nuclear INI1 (with intact internal vascular/lymphocyte controls) in a small cell undifferentiated or rhabdoid tumour with low serum AFP (< 100 ng/mL) indicates malignant rhabdoid tumour of the liver.",
+       "Beta-catenin: aberrant nuclear (and cytoplasmic) staining is seen in ~80–90% of hepatoblastomas (most pronounced in embryonal and crowded fetal components).",
+       "Glypican-3: fine granular cytoplasmic staining in fetal hepatoblastoma and coarse diffuse positivity in embryonal areas."
       ],
       "links": [
        {
         "label": "ExpertPath: Hepatoblastoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hepatoblastoma/hb_ini1_loss.jpg",
+        "caption": "INI1 (SMARCB1) immunohistochemistry loss reference (paediatric rhabdoid tumour): complete nuclear loss in malignant tumour cells contrasting with crisp brown nuclear staining in internal endothelial and lymphocytic controls — excludes true hepatoblastoma.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neuropathology_case_IV_04.jpg"
+       },
+       {
+        "src": "assets/reference/hepatoblastoma/hb_bcatenin.jpg",
+        "caption": "Aberrant nuclear and cytoplasmic beta-catenin immunohistochemistry (reference): diffuse strong nuclear translocation characteristic of CTNNB1-mutated tumours including hepatoblastoma.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Beta-catenin_immunohistochemistry_in_solid_pseudopapillary_tumor.jpg"
        }
       ]
      }
@@ -550,18 +589,27 @@
    "reference": {
     "title": "Hepatoblastoma surgical margins & PRETEXT/POST-TEXT context",
     "intro": "Report distance (mm) to the closest hepatic parenchymal and soft tissue margins, and document any preoperative rupture or intraoperative tumour spill.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "Margins & staging context",
       "points": [
-       "Microscopic margin involvement at the hepatic parenchymal surface vs extrahepatic soft tissue is key for postoperative risk stratification.",
+       "Microscopic margin involvement at the hepatic parenchymal transection plane vs extrahepatic soft tissue is critical for postoperative risk stratification; assess fibrous pseudocapsule breach and macro-/microvascular invasion.",
        "No AJCC pTNM system applies to hepatoblastoma; clinical staging relies on PRETEXT / POST-TEXT imaging."
       ],
       "links": [
        {
         "label": "ExpertPath: Hepatoblastoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hepatoblastoma/hb_low_mag.jpg",
+        "caption": "Hepatoblastoma tumour-capsule interface (low power): lobulated hepatoblastoma bordered by a fibrous capsule and surgical periphery — measure closest microscopic distance (mm) to inked hepatic parenchymal and soft tissue margins (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hepatoblastoma_-_low_mag.jpg"
        }
       ]
      }
@@ -680,7 +728,7 @@
      "macroExtent": [
       "Tumour confined to liver"
      ],
-     "afpLevel": "100 ng/mL \u2013 1.2 million ng/mL",
+     "afpLevel": "100 ng/mL – 1.2 million ng/mL",
      "pretext": "PRETEXT III / POST-TEXT II",
      "blocks": "16",
      "blockKeyText": "A1-A2: hepatic parenchymal margin\nA3-A12: mapped full-face tumour sections\nA13-A14: background liver\nA15-A16: hilar lymph nodes",

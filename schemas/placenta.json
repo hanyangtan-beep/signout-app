@@ -75,19 +75,43 @@
       {
         "field": "plurality",
         "map": [
-          ["\\btriplets?\\b|\\bTCTA\\b|\\bDCTA\\b|\\bMCTA\\b", "Triplet"],
-          ["\\btwins?\\b|\\bDCDA\\b|\\bMCDA\\b|\\bMCMA\\b|\\bdichorionic\\b|\\bmonochorionic\\b", "Twin"]
+          [
+            "\\btriplets?\\b|\\bTCTA\\b|\\bDCTA\\b|\\bMCTA\\b",
+            "Triplet"
+          ],
+          [
+            "\\btwins?\\b|\\bDCDA\\b|\\bMCDA\\b|\\bMCMA\\b|\\bdichorionic\\b|\\bmonochorionic\\b",
+            "Twin"
+          ]
         ]
       },
       {
         "field": "requestChorionicity",
         "map": [
-          ["\\bTCTA\\b|trichorionic", "Triplet - TCTA"],
-          ["\\bDCTA\\b", "Triplet - DCTA"],
-          ["\\bMCTA\\b", "Triplet - MCTA"],
-          ["\\bDCDA\\b|dichorionic\\s+diamniotic", "DCDA"],
-          ["\\bMCDA\\b|monochorionic\\s+diamniotic", "MCDA"],
-          ["\\bMCMA\\b|monochorionic\\s+monoamniotic", "MCMA"]
+          [
+            "\\bTCTA\\b|trichorionic",
+            "Triplet - TCTA"
+          ],
+          [
+            "\\bDCTA\\b",
+            "Triplet - DCTA"
+          ],
+          [
+            "\\bMCTA\\b",
+            "Triplet - MCTA"
+          ],
+          [
+            "\\bDCDA\\b|dichorionic\\s+diamniotic",
+            "DCDA"
+          ],
+          [
+            "\\bMCDA\\b|monochorionic\\s+diamniotic",
+            "MCDA"
+          ],
+          [
+            "\\bMCMA\\b|monochorionic\\s+monoamniotic",
+            "MCMA"
+          ]
         ]
       }
     ]
@@ -413,8 +437,14 @@
       "default": "",
       "showIf": {
         "all": [
-          { "field": "plurality", "not": "Singleton" },
-          { "field": "discConfiguration", "is": "Separate" }
+          {
+            "field": "plurality",
+            "not": "Singleton"
+          },
+          {
+            "field": "discConfiguration",
+            "is": "Separate"
+          }
         ]
       },
       "group": "Twin I"
@@ -496,8 +526,14 @@
       "default": "",
       "showIf": {
         "all": [
-          { "field": "plurality", "not": "Singleton" },
-          { "field": "discConfiguration", "is": "Separate" }
+          {
+            "field": "plurality",
+            "not": "Singleton"
+          },
+          {
+            "field": "discConfiguration",
+            "is": "Separate"
+          }
         ]
       },
       "group": "Twin II"
@@ -579,8 +615,14 @@
       "default": "",
       "showIf": {
         "all": [
-          { "field": "plurality", "is": "Triplet" },
-          { "field": "discConfiguration", "is": "Separate" }
+          {
+            "field": "plurality",
+            "is": "Triplet"
+          },
+          {
+            "field": "discConfiguration",
+            "is": "Separate"
+          }
         ]
       },
       "group": "Twin III"
@@ -835,7 +877,53 @@
         "field": "plurality",
         "not": "Singleton"
       },
-      "group": "Dividing membrane"
+      "group": "Dividing membrane",
+      "reference": {
+        "title": "Twin dividing membrane — chorionicity",
+        "intro": "Histological confirmation of twin chorionicity on membrane rolls and T-zone sections (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Diamniotic-dichorionic (DCDA — T-zone & chorion between amnions)",
+            "points": [
+              "Four-layer dividing membrane (amnion–chorion–chorion–amnion) with fused chorionic trophoblast, fibrinoid and atrophic villi separating the two amnions",
+              "T-zone section shows a triangular chorionic wedge continuous with the chorionic plate (lambda sign)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/dcda_tzone.jpg",
+                "caption": "Diamniotic-dichorionic (DCDA) twin dividing membrane: central fused chorion with trophoblast layers flanked on either side by amnion (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diamniotic-dichorionic_twin_placenta_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/placenta/dcda_membrane.jpg",
+                "caption": "DCDA dividing membrane roll: thick opaque septum containing fused chorion and intervening trophoblastic remnants between two amnions (H&E).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diamniotic_dichorionic_placenta,_HE_1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Diamniotic-monochorionic (MCDA — two amnions without chorion)",
+            "points": [
+              "Two apposed translucent amniotic layers joined back-to-back with no intervening chorion, trophoblast or atrophic villi",
+              "T-zone section shows two amnions meeting over an uninterrupted chorionic plate"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/mcda_membrane.jpg",
+                "caption": "Diamniotic-monochorionic (MCDA) twin dividing membrane: thin bilaminar septum formed by two back-to-back amnions with complete absence of intervening chorion (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Monochorionic_Diamniotic_Twins,_Intervening_Membrane.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "chorionContents",
@@ -851,7 +939,10 @@
       ],
       "showIf": {
         "all": [
-          { "field": "plurality", "not": "Singleton" },
+          {
+            "field": "plurality",
+            "not": "Singleton"
+          },
           {
             "field": "membraneLayers",
             "is": [
@@ -871,8 +962,14 @@
       "default": true,
       "showIf": {
         "all": [
-          { "field": "plurality", "not": "Singleton" },
-          { "field": "membraneLayers", "is": "Two amnions without chorion" }
+          {
+            "field": "plurality",
+            "not": "Singleton"
+          },
+          {
+            "field": "membraneLayers",
+            "is": "Two amnions without chorion"
+          }
         ]
       },
       "group": "Dividing membrane"
@@ -1009,7 +1106,53 @@
         "Stage 2 - acute chorioamnionitis",
         "Stage 3 - necrotising"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Acute chorioamnionitis (maternal inflammatory response)",
+        "intro": "Amsterdam Consensus staging of maternal neutrophilic response in extraplacental membranes and chorionic plate (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Stage 1 — acute subchorionitis / chorionitis",
+            "points": [
+              "Maternal neutrophils accumulate in the subchorionic fibrin or lower chorionic trophoblast layer without penetrating the fibrous chorion",
+              "Distinguish true subchorionitis from maternal neutrophils confined solely to decidua parietalis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/acute_subchorionitis.jpg",
+                "caption": "Acute subchorionitis / choriodeciduitis (stage 1): maternal neutrophils infiltrating decidua and chorion while sparing the overlying amnion (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_acute_choriodeciduitis.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Stage 2–3 — acute chorioamnionitis & necrotising chorioamnionitis",
+            "points": [
+              "Stage 2: neutrophils extend into the fibrous chorion and amnion; stage 3 adds karyorrhexis, amniocyte necrosis and thickened eosinophilic amniotic basement membrane",
+              "Grade 2 (severe) is assigned when confluent neutrophilic microabscesses (>=10x20 cells) form along the chorion–decidua interface"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/acute_chorioamnionitis.jpg",
+                "caption": "Acute chorioamnionitis (stage 2): dense band of maternal neutrophils infiltrating across the chorionic fibrous connective tissue towards the amnion (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chorioamnionitis_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/placenta/acute_amnionitis.jpg",
+                "caption": "Acute amnionitis: maternal neutrophils migrating directly into the amniotic connective tissue beneath the cuboidal amniotic epithelium (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_amnionitis.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fetalResponse",
@@ -1021,7 +1164,37 @@
         "Stage 2 - umbilical arteritis",
         "Stage 3 - necrotising funisitis"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Funisitis & foetal inflammatory response (FIR)",
+        "intro": "Amsterdam Consensus staging of foetal neutrophilic migration from chorionic and umbilical vessels (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Chorionic vasculitis & umbilical phlebitis / funisitis",
+            "points": [
+              "Stage 1: foetal neutrophils migrate through the wall of chorionic plate vessels (chorionic vasculitis) or the umbilical vein (umbilical phlebitis) towards the amniotic cavity",
+              "Stage 2 involves one or both umbilical arteries; stage 3 (necrotising funisitis) shows concentric arcs of necrotic neutrophils and debris in Wharton jelly"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/chorionic_vasculitis.jpg",
+                "caption": "Chorionic vasculitis (stage 1 foetal inflammatory response): foetal neutrophils marginating and migrating through the wall of a chorionic plate vessel towards the amnion (H&E).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chorial_vasculitis_and_chorioamnionitis_in_AIS,_HE_1.jpg"
+              },
+              {
+                "src": "assets/reference/placenta/funisitis_phlebitis.jpg",
+                "caption": "Foetal vascular wall infiltration (high power): abundant neutrophils traversing the muscular wall of a foetal vessel with intramural oedema and karyorrhectic debris (H&E).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chorial_vasculitis_and_chorioamnionitis_in_AIS,_HE_5.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "villitis",
@@ -1032,7 +1205,37 @@
         "Chronic villitis of unknown aetiology - low grade",
         "Chronic villitis of unknown aetiology - high grade"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Villitis of unknown aetiology (VUE)",
+        "intro": "Chronic lymphohistiocytic infiltration of chorionic villi after excluding infectious villitis (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Chronic villitis of unknown aetiology (low & high grade)",
+            "points": [
+              "Maternal T-lymphocytes and foetal Hofbauer histiocytes infiltrate terminal and stem villous stroma, causing villous agglutination and capillary obliteration",
+              "Low-grade VUE involves <10 contiguous villi per focus (focal or multifocal); high-grade VUE shows multiple foci with >=10 contiguous villi (patchy or diffuse); exclude plasma cells/inclusions of CMV or syphilis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/vue_low.jpg",
+                "caption": "Villitis of unknown aetiology (intermediate power): patchy expansion and hypercellularity of clustered terminal villi by chronic mononuclear inflammation (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Villitis_of_unknown_etiology_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/placenta/vue_high.jpg",
+                "caption": "Villitis of unknown aetiology (high power): dense lymphohistiocytic infiltrate obliterating villous capillaries without plasma cells or viral inclusions (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Villitis_of_unknown_etiology_-_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "infarcts",
@@ -1082,7 +1285,78 @@
       ],
       "default": [
         "None"
-      ]
+      ],
+      "reference": {
+        "title": "Maternal vascular malperfusion (MVM)",
+        "intro": "Histological hallmarks of placental maternal vascular malperfusion per Amsterdam criteria (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Distal villous hypoplasia",
+            "points": [
+              "Paucity of terminal villi in the lower two-thirds of the disc with long, thin, poorly branched villi and widely open intervillous spaces",
+              "Most specific before 32 weeks gestation; commonly accompanies accelerated maturation and syncytial knotting"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/distal_villous_hypoplasia.jpg",
+                "caption": "Distal villous hypoplasia: small, slender, poorly branched distal villi separated by markedly expanded intervillous spaces (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Distal_villous_hypoplasia_--_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Accelerated villous maturation & increased syncytial knots",
+            "points": [
+              "Small hypermature terminal villi alternating with areas of villous paucity, accompanied by prominent Tenney-Parker syncytial knots",
+              "Syncytial knots in >33% of terminal villi at term (or prominent preterm) indicate maternal uteroplacental hypoxia"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/syncytial_knots.jpg",
+                "caption": "Increased syncytial knotting (accelerated villous maturation): frequent dark multinucleated syncytiotrophoblast aggregates along small hypermature terminal villi (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_placenta_with_increased_syncytial_knotting_of_chorionic_villi.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Decidual arteriopathy",
+            "points": [
+              "Persistence of muscularised spiral arteries in decidua basalis or parietalis (hypertrophic decidual vasculopathy)",
+              "Severe lesions show fibrinoid necrosis of the vessel wall with foamy macrophages (acute atherosis) and mural thrombosis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/decidual_arteriopathy.jpg",
+                "caption": "Hypertrophic decidual arteriopathy: markedly thickened, muscularised decidual spiral arterioles with narrowed lumina and perivascular mononuclear cuffing (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hypertrophic_decidual_vasculopathy_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Villous infarction",
+            "points": [
+              "Coagulative ischaemic necrosis of crowded, collapsed chorionic villi with loss of trophoblastic nuclear basophilia and obliterated intervillous spaces",
+              "Non-peripheral infarcts (or >5% parenchyma at term; any infarct preterm) support maternal vascular malperfusion"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/villous_infarction.jpg",
+                "caption": "Placental villous infarction: sharply demarcated zone of crowded, eosinophilic ghost-like necrotic villi with collapsed intervillous spaces bordering viable villi on the right (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Placental_infarct_-_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fvm",
@@ -1099,7 +1373,46 @@
       ],
       "default": [
         "None"
-      ]
+      ],
+      "reference": {
+        "title": "Foetal vascular malperfusion (FVM)",
+        "intro": "Histological features of obstructed foetal blood flow in chorionic, stem and distal villous vessels (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Avascular villi & stromal-vascular karyorrhexis",
+            "points": [
+              "Clustered hyalinised, fibrotic terminal villi completely devoid of foetal capillaries alongside preserved maternal intervillous syncytiotrophoblast",
+              "Early downstream injury shows villous stromal-vascular karyorrhexis (fragmented red cells and endothelial nuclear debris within degenerating capillaries)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/fvm_avascular_villi.jpg",
+                "caption": "Foetal vascular malperfusion (foetal thrombotic vasculopathy): occlusive stem vessel thrombus adjacent to downstream pale, fibrotic avascular chorionic villi (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Fetal_thrombotic_vasculopathy_-_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Thrombosis of foetal stem / chorionic vessels",
+            "points": [
+              "Occlusive or mural fibrin thrombi within large chorionic plate or stem villous vessels, often with intimal fibrin cushions or recanalisation",
+              "High-grade FVM requires >45 avascular villi over three sections, >=2 thrombi in chorionic/stem vessels, or multiple non-occlusive thrombi"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/placenta/fvm_thrombosis.jpg",
+                "caption": "Foetal stem vessel thrombosis (low power): large organising thrombus within a stem villous vessel with adjacent groups of hyalinised avascular terminal villi (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Fetal_thrombotic_vasculopathy_-_low_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "meconium",
@@ -1160,8 +1473,12 @@
           "villitis": "Absent",
           "infarcts": "Absent",
           "retroplacentalHaematoma": "Absent",
-          "mvm": ["None"],
-          "fvm": ["None"],
+          "mvm": [
+            "None"
+          ],
+          "fvm": [
+            "None"
+          ],
           "meconium": "Absent",
           "intervillousThrombi": "Absent",
           "additionalNotes": ""

@@ -181,7 +181,127 @@
     "Urothelial carcinoma in situ",
     "Invasive urothelial carcinoma, non-papillary"
    ],
-   "default": "None"
+   "default": "None",
+   "reference": {
+    "title": "WHO 5th urothelial neoplasm classification on TURBT",
+    "intro": "Histological reference separating benign urothelial papilloma, PUNLMP, low-grade and high-grade papillary urothelial carcinoma, and flat urothelial CIS (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Urothelial papilloma, inverted papilloma & PUNLMP",
+      "points": [
+       "Urothelial papilloma shows delicate fibrovascular stalks lined by normal-thickness (<= 7 cell layers) cytologically normal urothelium with preserved umbrella cells.",
+       "Inverted urothelial papilloma forms smooth anastomosing endophytic cords in the lamina propria with peripheral palisading, central spindling, and no significant atypia.",
+       "PUNLMP exhibits thickened (> 7 layers), orderly papillary urothelium with minimal-to-absent cytological atypia, uniform elongated nuclei, and rare basal mitoses."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/turbt/urothelial_papilloma.jpg",
+        "caption": "Exophytic urothelial papilloma: delicate branching fibrovascular stalks lined by normal-thickness, cytologically bland urothelium (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_papilloma,_intermed._mag.1.jpg"
+       },
+       {
+        "src": "assets/reference/turbt/inverted_urothelial_papilloma.jpg",
+        "caption": "Inverted urothelial papilloma: smooth endophytic anastomosing urothelial cords with peripheral palisading and minimal cytological atypia (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Inverted_urothelial_papilloma,_intermed._mag.2.jpg"
+       },
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/utuc_punlmp.jpg",
+        "caption": "Papillary urothelial neoplasm of low malignant potential (PUNLMP): thickened orderly papillary urothelium with uniform nuclei, retained polarity, and absent pleomorphism (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Punlmp2.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Low-grade papillary urothelial carcinoma",
+      "points": [
+       "Maintains overall orderly papillary architecture at low power, but shows mild nuclear enlargement, subtle variation in nuclear size/shape, mild chromatin irregularity, and occasional mitoses above the basal layer."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/turbt/lgpuc_low.jpg",
+        "caption": "Low-grade papillary urothelial carcinoma (low power): branching fused-to-discrete papillary fronds lined by thickened orderly urothelium with intact basement membrane (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_urothelial_carcinoma_(low-grade),_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_low_grade_papillary.jpg",
+        "caption": "Low-grade papillary urothelial carcinoma (higher power): largely preserved polarity with mild nuclear enlargement and subtle pleomorphism (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_papillary_urothelial_carcinoma_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "High-grade papillary & invasive urothelial carcinoma",
+      "points": [
+       "Recognisable even at low-to-medium power by architectural disorganisation, loss of polarity, marked nuclear pleomorphism, coarse chromatin, prominent nucleoli, and brisk/atypical mitoses.",
+       "Any high-grade component (>= 5% by WHO 5th) upgrades a mixed papillary lesion to high-grade papillary urothelial carcinoma."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_high_grade.jpg",
+        "caption": "High-grade urothelial carcinoma: marked loss of polarity, nuclear pleomorphism, hyperchromasia, and atypical mitotic figures (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high_grade_urothelial_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt1_lamina_propria.jpg",
+        "caption": "Invasive high-grade urothelial carcinoma (pT1): irregular malignant nests with retraction clefts invading the lamina propria (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_urothelial_carcinoma_with_early_invasion,_intermed._mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Urothelial carcinoma in situ (UCIS) vs benign / reactive urothelium",
+      "points": [
+       "UCIS is a flat high-grade lesion with marked nuclear enlargement (> 5x lymphocyte), hyperchromasia, pleomorphism, loss of polarity, and frequent pagetoid spread or denudation ('clinging CIS').",
+       "Typical UCIS immunophenotype: full-thickness CK20 positivity, aberrant p53 (diffuse overexpression or null), high Ki-67, and loss of CD44 (contrast with reactive atypia: umbrella-only CK20, wild-type p53, full-thickness CD44)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_he.jpg",
+        "caption": "Urothelial carcinoma in situ (H&E): flat urothelium containing markedly enlarged, pleomorphic, hyperchromatic nuclei with loss of polarity.",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_ck20.jpg",
+        "caption": "CK20 immunohistochemistry in UCIS: strong diffuse full-thickness cytoplasmic positivity (contrasting with superficial umbrella-only staining in benign urothelium).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_-_CK20,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_p53.jpg",
+        "caption": "p53 immunohistochemistry in UCIS: diffuse strong nuclear overexpression (aberrant mutant-type pattern).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_-_p53,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_benign_umbrella.jpg",
+        "caption": "Benign urothelium: preserved basal-to-luminal maturation, uniform oval grooved nuclei, and intact superficial umbrella cells (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_urothelium_with_large_superficial_cells_--_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "cis",
@@ -218,6 +338,74 @@
      "High grade papillary urothelial carcinoma",
      "Invasive urothelial carcinoma, non-papillary"
     ]
+   },
+   "reference": {
+    "title": "Depth of invasion on TURBT (pTa vs pT1 vs pT2) & muscularis mucosae pitfall",
+    "intro": "Histological staging landmarks in transurethral resection chips, highlighting lamina propria invasion and the muscularis mucosae pitfall (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Non-invasive papillary urothelial carcinoma (pTa)",
+      "points": [
+       "Smooth, intact epithelial–stromal interface along fibrovascular stalks and papillary bases without paradoxical eosinophilic nests, single-cell infiltration, or desmoplasia in the lamina propria."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/turbt/lgpuc_low.jpg",
+        "caption": "Non-invasive papillary urothelial carcinoma (pTa): intact smooth basement membrane along the stalk base with uninvolved lamina propria (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_urothelial_carcinoma_(low-grade),_low_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lamina propria invasion (pT1) & the muscularis mucosae pitfall",
+      "points": [
+       "Lamina propria invasion (pT1) shows jagged nests, cords, or single cells with paradoxical cytoplasmic eosinophilia, stromal retraction artefact (mimicking LVI), and desmoplastic/inflammatory stroma.",
+       "CRITICAL PITFALL: discontinuous, thin, wispy smooth muscle fascicles associated with large lamina propria vessels represent muscularis mucosae—invasion into muscularis mucosae is still pT1, NOT pT2."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt1_lamina_propria.jpg",
+        "caption": "Lamina propria invasion (pT1): irregular malignant urothelial nests and retraction spaces infiltrating superficial lamina propria stroma (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_urothelial_carcinoma_with_early_invasion,_intermed._mag.jpg"
+       },
+       {
+        "src": "assets/reference/turbt/muscularis_mucosae_pitfall.jpg",
+        "caption": "Urinary bladder muscularis mucosae (pT1 pitfall): wispy, discontinuous slender smooth muscle fibres within the lamina propria—do not mistake for detrusor muscle (pT2) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urinary_bladder_muscularis_mucosae_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Muscularis propria (detrusor) invasion (pT2 at least)",
+      "points": [
+       "True muscularis propria (detrusor) consists of thick, compact, intersecting smooth muscle fascicles; malignant nests splitting these thick bundles establish at least pT2 disease.",
+       "When cautery or hyperplastic muscularis mucosae creates ambiguity, smoothelin (strong in detrusor, weak/absent in muscularis mucosae) and desmin help support the distinction alongside morphology."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt2_detrusor.jpg",
+        "caption": "Muscularis propria invasion (pT2 at least): irregular nests of high-grade urothelial carcinoma dissecting directly between thick compact detrusor smooth muscle bundles (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_urothelial_carcinoma_invading_the_detrusor_muscle.jpg"
+       },
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/ureter_pt2_muscularis.jpg",
+        "caption": "Muscularis propria invasion: infiltrative malignant urothelial cords splitting compact smooth muscle fascicles (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_of_the_ureter,_intermed._mag.1.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -229,7 +417,59 @@
     "Not represented",
     "Present and involved"
    ],
-   "default": "Present and uninvolved"
+   "default": "Present and uninvolved",
+   "reference": {
+    "title": "Identifying muscularis propria (detrusor) vs muscularis mucosae",
+    "intro": "Mandatory TURBT adequacy landmark: confirm whether thick detrusor bundles are represented and avoid confusing hyperplastic muscularis mucosae for detrusor (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Muscularis mucosae (lamina propria) vs uninvolved detrusor muscle",
+      "points": [
+       "Muscularis mucosae forms thin, interrupted wisps of smooth muscle in the mid-lamina propria adjacent to medium-sized vessels.",
+       "True muscularis propria (detrusor) consists of large, dense, compact bundles of smooth muscle; always document explicitly whether muscularis propria is represented."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/turbt/muscularis_mucosae_pitfall.jpg",
+        "caption": "Muscularis mucosae in the lamina propria: thin slender interrupted smooth muscle fibres that must not be overcalled as muscularis propria (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urinary_bladder_muscularis_mucosae_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/turbt/eosinophilic_cystitis.jpg",
+        "caption": "Thick compact smooth muscle fascicles of the urinary bladder muscularis propria (here showing eosinophilic infiltration without carcinoma) (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Eosinophilic_cystitis,_high_mag.2.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Muscularis propria involved (pT2) vs lamina propria only (pT1)",
+      "points": [
+       "Confirm tumour cells intimately dissecting between thick detrusor bundles before diagnosing pT2; if only lamina propria is invaded, report muscularis propria separately as present and uninvolved (or not represented)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt2_detrusor.jpg",
+        "caption": "Muscularis propria involved (pT2 at least): high-grade urothelial carcinoma infiltrating thick detrusor muscle bundles (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_urothelial_carcinoma_invading_the_detrusor_muscle.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt1_lamina_propria.jpg",
+        "caption": "Lamina propria invasion only (pT1): malignant nests confined to lamina propria without detrusor involvement (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_urothelial_carcinoma_with_early_invasion,_intermed._mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "variant",
@@ -251,6 +491,80 @@
      "Low grade papillary urothelial carcinoma",
      "High grade papillary urothelial carcinoma",
      "Invasive urothelial carcinoma, non-papillary"
+    ]
+   },
+   "reference": {
+    "title": "Divergent differentiation & WHO 5th urothelial carcinoma subtypes",
+    "intro": "Histological reference for clinically important divergent differentiation and aggressive urothelial carcinoma subtypes on TURBT (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Squamous & glandular divergent differentiation",
+      "points": [
+       "Squamous differentiation shows intercellular bridges and/or keratin pearls; glandular differentiation shows true malignant luminal glands with mucin.",
+       "Estimate approximate percentage of divergent differentiation where clinically helpful; distinguish from benign keratinising squamous metaplasia and cystitis glandularis."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_scc.jpg",
+        "caption": "Squamous differentiation / squamous cell carcinoma of the bladder: infiltrative malignant squamous nests with keratinisation (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_urinary_bladder,_low_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_adeno.jpg",
+        "caption": "Glandular differentiation / enteric-type bladder adenocarcinoma: malignant stratified columnar glands with luminal mucin and necrosis (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_the_urinary_bladder_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Aggressive histological subtypes (micropapillary, nested, plasmacytoid, sarcomatoid, small cell)",
+      "points": [
+       "Micropapillary (small tufts in lacunar spaces, reverse polarity), plasmacytoid (discohesive CDH1-loss single cells), sarcomatoid, and small cell neuroendocrine subtypes carry high upstaging risk and must be flagged on TURBT.",
+       "Nested urothelial carcinoma mimics florid von Brunn nests superficially—look for deep irregular infiltration, confluent/anastomosing nests, and focal cytological atypia in deeper layers."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_micropapillary.jpg",
+        "caption": "Micropapillary urothelial carcinoma: tight small clusters and tufts within lacunar retraction spaces mimicking lymphovascular invasion (H&E).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micropapillary_urothelial_carcinoma,_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_nested.jpg",
+        "caption": "Nested urothelial carcinoma: deceptively bland infiltrating nests in deep lamina propria/muscularis simulating von Brunn nests (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nested_variant_of_urothelial_carcinoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_plasmacytoid.jpg",
+        "caption": "Plasmacytoid urothelial carcinoma: discohesive single cells with eccentric nuclei and eosinophilic cytoplasm infiltrating diffusely (H&E).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Plasmacytoid_urothelial_carcinoma,_very_high_mag.1.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_sarcomatoid.jpg",
+        "caption": "Sarcomatoid urothelial carcinoma: high-grade malignant spindle cell component arising from urothelial carcinoma (H&E).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcomatoid_carcinoma_of_the_urinary_bladder,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_small_cell.jpg",
+        "caption": "Small cell neuroendocrine carcinoma of the bladder: sheets of hyperchromatic high-N:C cells with nuclear moulding, crush artefact, and brisk apoptosis (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_carcinoma_of_the_urinary_bladder_--_high_mag.jpg"
+       }
+      ]
+     }
     ]
    }
   },
@@ -287,7 +601,98 @@
     "Radiation or chemotherapy change",
     "Polypoid cystitis"
    ],
-   "default": "None"
+   "default": "None",
+   "reference": {
+    "title": "Benign urothelial mimics & cystitis patterns on TURBT",
+    "intro": "Histological reference for von Brunn nests, cystitis cystica et glandularis, reactive cystitis variants, squamous metaplasia, and nephrogenic adenoma (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Von Brunn nests & cystitis cystica et glandularis (carcinoma mimics)",
+      "points": [
+       "Von Brunn nests are smooth, rounded, well-circumscribed nests of bland urothelium in the superficial lamina propria at a uniform flat base—distinguish from nested urothelial carcinoma.",
+       "Cystitis cystica et glandularis shows central cystic dilatation lined by flattened urothelium or columnar/goblet-cell intestinal metaplasia without cytological atypia or desmoplasia."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/turbt/von_brunn_nests.jpg",
+        "caption": "Von Brunn nests: well-circumscribed, smooth-contoured nests of cytologically bland urothelium in the superficial lamina propria with focal microcystic lumina (H&E).",
+        "credit": "M.urezkova, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hematoxylin_and_eosin_Happy_Face.jpg"
+       },
+       {
+        "src": "assets/reference/turbt/cystitis_cystica_glandularis.jpg",
+        "caption": "Cystitis cystica et glandularis: superficial von Brunn nests alongside cystic glandular spaces lined by benign columnar and mucinous goblet cells (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cystitis_cystica_et_glandularis_--_low_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Polypoid, follicular, eosinophilic & BCG-related granulomatous cystitis",
+      "points": [
+       "Polypoid cystitis forms broad, oedematous finger-like mucosal projections with congested vessels (often catheter-related)—wider and less branching than true papillary urothelial carcinoma.",
+       "Follicular cystitis displays reactive lymphoid follicles with germinal centres in the lamina propria; eosinophilic cystitis shows dense eosinophilic infiltrates extending into detrusor.",
+       "BCG-related granulomatous cystitis shows non-caseating epithelioid granulomas with giant cells in the superficial lamina propria; correlate with intravesical BCG history and consider ZN stain if necrotising."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/turbt/polypoid_cystitis.jpg",
+        "caption": "Polypoid cystitis: broad oedematous inflamed mucosal frond with prominent congested vessels and reactive non-neoplastic urothelium (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polypoid_cystitis,_intermed._mag.jpg"
+       },
+       {
+        "src": "assets/reference/turbt/follicular_cystitis.jpg",
+        "caption": "Follicular cystitis: prominent reactive lymphoid follicles with germinal centres within an inflamed lamina propria (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Follicular_cystitis,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/turbt/eosinophilic_cystitis.jpg",
+        "caption": "Eosinophilic cystitis: dense infiltrate of bright pink eosinophils involving the lamina propria and muscularis propria (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Eosinophilic_cystitis,_high_mag.2.jpg"
+       },
+       {
+        "src": "assets/reference/turbt/bcg_granulomatous_cystitis.jpg",
+        "caption": "BCG-induced granulomatous cystitis: non-caseating epithelioid histiocytic granulomas embedded in dense chronic lymphocytic inflammation (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:BCG-induced_granulomatous_cystitis,_intermed._mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Squamous metaplasia & nephrogenic adenoma",
+      "points": [
+       "Non-keratinising (glycogenated) squamous metaplasia is a common benign finding in the trigone; keratinising squamous metaplasia warrants clinical surveillance and exclusion of dysplasia/SCC.",
+       "Nephrogenic adenoma forms small tubules, cysts, or papillae lined by a single layer of bland cuboidal-to-hobnail cells with a thickened hyaline basement membrane (PAX8+, GATA3−, p63−)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/turbt/bladder_squamous_metaplasia.jpg",
+        "caption": "Squamous metaplasia of the urinary bladder on TURBT: non-keratinising glycogenated squamous metaplasia (left) transitioning to keratinising squamous metaplasia (right) (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nonkeratinizing_%26_keratinizing_squamous_metaplasia_of_the_urinary_bladder,_intermed._mag.jpg"
+       },
+       {
+        "src": "assets/reference/prostate/cat_mimic_nephrogenic.jpg",
+        "caption": "Nephrogenic adenoma: benign small tubules lined by flattened-to-hobnail bland cells with a characteristic pink hyaline basement membrane rim (H&E).",
+        "credit": "Nephron, Wikimedia Commons, full figure",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nephrogenic_adenoma_-_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "squamousMetaplasia",

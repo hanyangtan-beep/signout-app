@@ -217,14 +217,15 @@
    ],
    "reference": {
     "title": "WHO 5th nasopharyngeal carcinoma subtypes & EBV (EBER) testing",
-    "intro": "Non-keratinising NPC (undifferentiated and differentiated subtypes) accounts for > 95% of cases in endemic areas and is strongly EBV-driven (diffuse nuclear EBER ISH positive). Always confirm EBER ISH and p16/HPV where relevant.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "Non-keratinising NPC (undifferentiated and differentiated subtypes) accounts for > 95% of cases in endemic areas and is strongly EBV-driven (diffuse nuclear EBER ISH positive). Always confirm EBER ISH and assess p16/HPV in EBER-negative tumours.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Non-keratinising NPC (undifferentiated & differentiated) & EBER ISH",
+      "heading": "Non-keratinising undifferentiated NPC",
       "points": [
-       "Undifferentiated subtype: syncytial sheets (Regaud) or irregular anastomosing cords (Schmincke) of large cells with indistinct borders, vesicular nuclei, prominent single eosinophilic nucleoli and dense lymphoplasmacytic infiltrate.",
-       "EBER ISH shows strong diffuse nuclear positivity; tumour cells are CK5/6+, p63+, p40+, and negative for lymphoid markers."
+       "Syncytial sheets (Regaud pattern) or irregular anastomosing cords and single cells (Schmincke pattern) of large epithelial cells with indistinct borders, round-to-oval vesicular nuclei, prominent single eosinophilic nucleoli and dense lymphoplasmacytic infiltrate.",
+       "EBER ISH shows strong diffuse nuclear positivity; tumour cells are CK5/6+, p63+, p40+ and negative for lymphoid markers (CD45/CD20/CD3) — always exclude lymphoma and melanoma on small or crushed specimens."
       ],
       "links": [
        {
@@ -235,30 +236,83 @@
       "images": [
        {
         "src": "assets/reference/nasopharyngeal_carcinoma/npc_nonkerat.jpg",
-        "caption": "Non-keratinising nasopharyngeal carcinoma: syncytial islands of atypical epithelial cells amidst a dense lymphoid infiltrate (H&E).",
-        "credit": "Nephron",
+        "caption": "Non-keratinising undifferentiated NPC (low magnification): syncytial islands of atypical epithelial cells embedded amidst a dense lymphoid stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
         "license": "CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_--_low_mag.jpg"
        },
        {
-        "src": "assets/reference/nasopharyngeal_carcinoma/npc_eber.jpg",
-        "caption": "Nasopharyngeal carcinoma — EBER ISH: strong, diffuse nuclear positivity in the malignant syncytial epithelial nests.",
-        "credit": "Nephron",
+        "src": "assets/reference/nasopharyngeal_carcinoma/npc_undiff_high.jpg",
+        "caption": "Non-keratinising undifferentiated NPC (high magnification): syncytial sheets of overlapping large vesicular nuclei with prominent eosinophilic nucleoli and intermingled lymphocytes (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_high_mag.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_undiff_high.jpg",
+        "caption": "Non-keratinising undifferentiated NPC (very high magnification): open chromatin, prominent cherry-red macronucleoli, indistinct syncytial cell borders and mitotic figures (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Non-keratinising differentiated NPC & reactive lymphoid mimics",
+      "points": [
+       "Differentiated non-keratinising NPC exhibits stratified plexiform/transitional-like nests with slightly better-defined cell borders and mild cellular maturation without frank keratin pearls; both undifferentiated and differentiated subtypes share EBV association and identical staging/management.",
+       "Reactive nasopharyngeal mucosa with follicular hyperplasia and crypt epithelium may mimic NPC on tangential sectioning — benign crypt cells lack pleomorphic macronucleoli and are EBER negative."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Nasopharyngeal Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_intermed.jpg",
+        "caption": "Non-keratinising nasopharyngeal carcinoma (intermediate magnification): cohesive stratified epithelial nests and plexiform ribbons within lymphoid stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/reactive_lymphoid_mucosa.jpg",
+        "caption": "Reactive lymphoid mucosa reference (differential): benign reactive lymphoid follicles with preserved crypt epithelium lacking syncytial sheets or nuclear atypia (H&E).",
+        "credit": "Patho, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chronic_recurrent_Tonsillitis,_HE_1.jpg"
        }
       ]
      },
      {
       "heading": "Keratinising SCC, basaloid SCC & low-grade nasopharyngeal papillary adenocarcinoma",
       "points": [
-       "Keratinising SCC shows definite keratin pearls and intercellular bridges with desmoplastic stroma; EBV association is lower.",
-       "Low-grade nasopharyngeal papillary adenocarcinoma (LGNPPA): arborising papillae with hyalinised cores, optically clear/grooved nuclei mimicking papillary thyroid carcinoma, TTF1+ but thyroglobulin-negative."
+       "Keratinising SCC shows definite keratin pearls and intercellular bridges with desmoplastic stroma; EBV association is lower than in non-keratinising NPC.",
+       "Basaloid SCC forms lobules of hyperchromatic basaloid cells with peripheral palisading and comedonecrosis; test both EBER ISH and p16/HPV.",
+       "Low-grade nasopharyngeal papillary adenocarcinoma (LGNPPA): arborising papillae with hyalinised fibrovascular cores, optically clear/grooved nuclei mimicking papillary thyroid carcinoma, TTF-1+ and CK7+ but thyroglobulin and PAX8 negative."
       ],
       "links": [
        {
         "label": "ExpertPath: Nasopharyngeal Papillary Adenocarcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_keratinising_scc.jpg",
+        "caption": "Keratinising squamous cell carcinoma reference: infiltrating nests with abundant eosinophilic cytoplasm, keratin pearls and desmoplastic stroma (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_cell_carcinoma_2.jpg"
+       },
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_basaloid.jpg",
+        "caption": "Basaloid squamous cell carcinoma: solid lobules of basaloid cells with peripheral palisading and surface dysplasia (H&E).",
+        "credit": "Samir K El-Mofty, Wikimedia Commons",
+        "license": "CC BY 2.5",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_basaloid_squamous_cell_carcinoma.png"
        }
       ]
      }
@@ -330,7 +384,44 @@
     "Negative",
     "Not performed",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "EBER in situ hybridisation (ISH) in nasopharyngeal carcinoma",
+    "intro": "EBER ISH is the gold-standard test for EBV association in NPC (> 95% of non-keratinising NPC), essential for confirming occult primary origin in cervical nodal metastases and detecting minimal residual disease after radiotherapy.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Diffuse nuclear EBER ISH positivity",
+      "points": [
+       "Strong, crisp, diffuse nuclear staining restricted to the malignant epithelial nests/cords (background lymphocytes are negative or show only rare scattered bystander B-cells).",
+       "In post-radiation salvage nasopharyngectomies, EBER ISH paired with p40/AE1-AE3 helps distinguish viable residual NPC from radiation-atypical stromal fibroblasts or benign crypt epithelium."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Nasopharyngeal Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_eber_low.jpg",
+        "caption": "Nasopharyngeal carcinoma — EBER ISH (low magnification): confluent dark nuclear positivity sharply outlining infiltrating tumour islands amidst negative lymphoid stroma.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/nasopharyngeal_carcinoma/npc_eber.jpg",
+        "caption": "Nasopharyngeal carcinoma — EBER ISH (high magnification): strong, diffuse nuclear positivity throughout the malignant syncytial epithelial nests.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "p16",
@@ -343,7 +434,44 @@
     "Positive",
     "Negative",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "p16 / high-risk HPV testing in EBER-negative nasopharyngeal tumours",
+    "intro": "A subset of EBER-negative non-keratinising nasopharyngeal carcinomas — particularly in non-endemic populations or contiguous oropharyngeal extension — are high-risk HPV-driven and show diffuse block-positive p16.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Block-positive p16 vs negative / patchy staining",
+      "points": [
+       "Diffuse strong nuclear and cytoplasmic p16 (>= 70% of tumour cells) in an EBER-negative tumour warrants high-risk HPV ISH/PCR confirmation and anatomical review to exclude an oropharyngeal primary.",
+       "Patchy or focal (< 70%) staining is scored as p16 negative."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Nasopharyngeal Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral_carcinoma/oropharyngeal_hpv_scc_p16.jpg",
+        "caption": "Block-positive p16 IHC: diffuse strong nuclear and cytoplasmic staining (>= 70%) supporting HPV-associated carcinoma in EBER-negative cases.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_-_p16_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/lower_genital/p16_mosaic.jpg",
+        "caption": "Negative / patchy p16 IHC reference: discontinuous mosaic staining (< 70%) interpreted as negative.",
+        "credit": "Haddad et al., Einstein (Sao Paulo) 2025, Fig 3, panel A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12539858/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ihcText",
@@ -460,7 +588,44 @@
     "Present, major (> 2 mm)",
     "Cannot be determined"
    ],
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "Extranodal extension (ENE) & AJCC 9th advanced ENE in NPC",
+    "intro": "In AJCC 9th staging for nasopharyngeal carcinoma, document radiological/pathological ENE and specifically note advanced ENE (invasion into adjacent muscle, skin, salivary gland or neurovascular bundle — which upstages nodal disease to pN3).",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Microscopic vs extensive / matted extranodal extension",
+      "points": [
+       "ENE requires tumour transgressing through the lymph node capsule into perinodal fat or soft tissue with desmoplasia.",
+       "Macroscopic/advanced ENE invading skeletal muscle, skin, parotid gland or neurovascular structures carries adverse prognosis and upstages NPC nodal category under AJCC 9th."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Extranodal Extension in Head and Neck SCC",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/ene_minor.jpg",
+        "caption": "Microscopic ENE reference (HNSCC): tumour nests breaching the lymph node capsule into perinodal fibroadipose tissue with desmoplasia (H&E).",
+        "credit": "Gupta et al., Head and Neck Pathology 2025 (PMC11805726), Fig 1",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805726/"
+       },
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/ene_matted.jpg",
+        "caption": "Extensive / matted nodal ENE reference (HNSCC): confluent transcapsular carcinoma fusing adjacent lymph nodes (H&E).",
+        "credit": "Gupta et al., Head and Neck Pathology 2025 (PMC11805726), Fig 8",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805726/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "advancedEne",

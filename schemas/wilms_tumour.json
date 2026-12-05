@@ -242,14 +242,13 @@
    "reference": {
     "title": "WHO 5th Wilms tumour — COG vs SIOP risk groups & anaplasia criteria",
     "intro": "Anaplasia requires ALL three criteria: (1) multipolar polyploid mitotic figures, (2) marked nuclear enlargement (>= 3x adjacent nuclei of same lineage), and (3) hyperchromasia. Tumour rupture/spillage, positive margins, or regional lymph node metastasis automatically upgrades to Stage III.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "COG vs SIOP stratification & adverse molecular markers",
+      "heading": "Triphasic nephroblastoma (blastemal, epithelial & stromal elements)",
       "points": [
-       "Focal anaplasia: sharply circumscribed anaplastic focus confined within the primary tumour without nuclear unrest elsewhere and without anaplasia in vessels/extratumoural sites. Any other pattern = diffuse anaplasia.",
-       "SIOP post-chemotherapy high-risk: blastemal-predominant (> 66% viable tumour is blastema with < 66% chemotherapy-induced necrosis) or diffuse anaplasia; low-risk: completely necrotic.",
-       "Adverse biomarkers: combined LOH at 1p and 16q, 1q gain, and TP53 mutation (strongly linked to anaplasia). WT1 nuclear positivity highlights blastema/epithelium; BCOR/cyclin D1 flags CCSK; INI1 loss flags MRTK."
+       "Classic triphasic Wilms tumour combines sheets of dense small round blue blastema, primitive epithelial tubules/glomeruloid rosettes, and spindled mesenchymal stroma (which may show heterologous skeletal muscle, cartilage or adipose differentiation).",
+       "WT1 nuclear positivity highlights blastemal and epithelial components; screen BCOR/cyclin D1 for clear cell sarcoma of kidney (CCSK) and INI1 loss for malignant rhabdoid tumour of kidney (MRTK)."
       ],
       "links": [
        {
@@ -266,11 +265,69 @@
         "url": "https://commons.wikimedia.org/wiki/File%3AWilms_tumour_-_high_mag.jpg"
        },
        {
+        "src": "assets/reference/wilms_tumour/wilms_triphasic_cc0.jpg",
+        "caption": "Triphasic Wilms tumour (H&E): juxtaposed sheets of primitive blastema, differentiating epithelial tubules and loose mesenchymal stroma.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_Wilms%27_tumor,_original.jpg"
+       },
+       {
         "src": "assets/reference/wilms_tumour/wilms_nephro.jpg",
         "caption": "Nephroblastoma (Wilms tumour): dense small round blue blastema with differentiating tubules (H&E).",
         "credit": "Ed Uthman from Houston, TX, USA",
         "license": "CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File%3AWilms_Tumor_%28Nephroblastoma%29_%284882456062%29.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Blastemal predominance, cytomorphology & anaplasia screening",
+      "points": [
+       "Focal anaplasia: sharply circumscribed anaplastic focus confined within the primary tumour without nuclear unrest elsewhere and without anaplasia in vessels or extratumoural sites. Any other pattern = diffuse anaplasia (strongly associated with TP53 mutation).",
+       "SIOP post-chemotherapy high-risk: blastemal-predominant (> 66% viable tumour is blastema with < 66% chemotherapy-induced necrosis) or diffuse anaplasia; low-risk: completely necrotic."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Wilms Tumor (Nephroblastoma)",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/wilms_tumour/wilms_vhigh.jpg",
+        "caption": "Wilms tumour (very high magnification): tightly packed hyperchromatic blastemal cells surrounding primitive tubules — scrutinise high-power fields for >= 3x nuclear enlargement, hyperchromasia and multipolar mitoses defining anaplasia (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Wilms_tumour_-_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Renal parenchymal interface, pseudocapsule & COG / SIOP staging",
+      "points": [
+       "Carefully sample the renal sinus soft tissue, renal vein, and perirenal capsule interface: sinus soft tissue or capsular penetration upgrades Stage I to Stage II; positive margins, tumour rupture/spill, or positive lymph nodes = Stage III.",
+       "Document nephrogenic rests (perilobar vs intralobar) in the non-neoplastic kidney and note adverse molecular markers (combined LOH 1p/16q, 1q gain)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Wilms Tumor (Nephroblastoma)",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/wilms_tumour/wilms_parenchyma.jpg",
+        "caption": "Wilms tumour abutting non-neoplastic renal parenchyma (low magnification): lobulated blastemal-rich tumour bordered by compressed cortex and fibrous capsule — evaluate capsular and renal sinus invasion for staging (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Part_of_whole_slide_image_of_a_Wilms%27_tumor_of_the_kidney.jpg"
+       },
+       {
+        "src": "assets/reference/wilms_tumour/wilms_low.jpg",
+        "caption": "Wilms tumour (low magnification): multinodular lobulated architecture of basophilic blastemal islands separated by fibrous and mesenchymal stromal septa (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Wilms_tumour_-_low_mag.jpg"
        }
       ]
      }

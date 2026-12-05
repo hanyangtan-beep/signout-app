@@ -274,7 +274,254 @@
         "DCIS – see comment",
         "Invasive carcinoma – see comment"
       ],
-      "default": "No evidence of malignancy (benign breast tissue)"
+      "default": "No evidence of malignancy (benign breast tissue)",
+      "reference": {
+        "title": "Breast excision & cavity shave — benign, atypical & carcinoma atlas",
+        "intro": "Histological reference for common benign breast excision entities, B3/atypical proliferations, and incidental DCIS or invasive carcinoma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Fibroadenoma & phyllodes tumour",
+            "points": [
+              "Fibroadenoma is a sharply circumscribed biphasic fibroepithelial lesion with hypocellular bland intralobular stroma compressing ducts into pericanalicular or slit-like intracanalicular profiles.",
+              "Distinguish cellular fibroadenoma from benign phyllodes tumour by assessing leaf-like stromal fronds, stromal hypercellularity, subepithelial condensation, mitoses, and border circumscription."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/fibroadenoma.jpg",
+                "caption": "Fibroadenoma: circumscribed biphasic proliferation of compressed slit-like benign ducts embedded in uniform bland myxoid-to-fibrous stroma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_proliferating_stroma.jpg"
+              },
+              {
+                "src": "assets/reference/breast_excision/fibroadenoma_excision.jpg",
+                "caption": "Fibroadenoma on excision: mixed pericanalicular and compressed intracanalicular ducts with bland stroma clearly separated from the green-inked margin (upper left) (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_variable_gland_compression.jpg"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_leaflike.jpg",
+                "caption": "Phyllodes tumour: broad leaf-like stromal fronds lined by benign bilayered epithelium protruding into cleft-like spaces (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour.jpg"
+              },
+              {
+                "src": "assets/reference/phyllodes/phyllodes_mild_cellularity.jpg",
+                "caption": "Benign phyllodes tumour: mild-to-moderate uniform stromal cellularity without significant nuclear pleomorphism or brisk mitotic activity (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_benign_phyllodes_tumor_with_mildly_increased_stromal_cellularity.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Intraductal papilloma",
+            "points": [
+              "Arborising fibrovascular cores lined by an intact dual cell layer (inner luminal epithelial cells and outer myoepithelial cells confirmed by p63 / SMMHC / calponin).",
+              "Always evaluate excised papillomas for epithelial atypia (ADH < 3 mm vs DCIS >= 3 mm) and entrapped pseudoinvasive glands in sclerotic stalks."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_excision/intraductal_papilloma_low.jpg",
+                "caption": "Intraductal papilloma (low power): circumscribed arborising papillary lesion distending a dilated breast duct, clear of the blue-inked margin (lower right) (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_IntraductalPapilloma_LP_PA.JPG"
+              },
+              {
+                "src": "assets/reference/breast_excision/intraductal_papilloma_high.jpg",
+                "caption": "Intraductal papilloma (high power): fibrovascular papillae lined by benign bilayered luminal and myoepithelial cells without monotonous atypia (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intraductal_papilloma.jpg"
+              },
+              {
+                "src": "assets/reference/breast_excision/intraductal_papilloma_p63.jpg",
+                "caption": "p63 immunohistochemistry in intraductal papilloma: continuous nuclear staining of the outer myoepithelial layer along every fibrovascular stalk confirms benignity.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Intraductal_papilloma_histopathology_(3)_p63.JPG"
+              }
+            ]
+          },
+          {
+            "heading": "Radial scar / complex sclerosing lesion & sclerosing adenosis",
+            "points": [
+              "Radial scar features a stellate central fibroelastotic core containing entrapped compressed bilayered tubules surrounded by radiating proliferative/cystic lobules—a key mimic of tubular carcinoma.",
+              "Sclerosing adenosis preserves lobulocentric architecture at low power and retains an intact peripheral myoepithelial rim (calponin / p63 / SMMHC positive)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/radial_scar.jpg",
+                "caption": "Radial scar / complex sclerosing lesion: stellate central fibroelastotic nidus with entrapped benign bilayered ducts mimicking invasive carcinoma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_radial_scar_of_the_breast.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/sclerosing_adenosis.jpg",
+                "caption": "Sclerosing adenosis: lobulocentric proliferation of compressed, distorted acini in sclerotic stroma (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_sclerosing_adenosis_of_the_breast.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/sclerosing_adenosis_calponin.jpg",
+                "caption": "Calponin immunohistochemistry in sclerosing adenosis: intact continuous myoepithelial rim around distorted acini excludes invasive carcinoma.",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chromogenic_immunohistochemistry_for_calponin_in_sclerosing_adenosis.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Fibrocystic change, usual ductal hyperplasia (UDH) & columnar cell change",
+            "points": [
+              "Fibrocystic change combines dilated cysts, stromal fibrosis, and apocrine metaplasia (abundant eosinophilic granular cytoplasm, apical snouts, prominent central nucleoli).",
+              "Usual ductal hyperplasia displays streaming heterogeneous cells with irregular slit-like peripheral fenestrations and a characteristic mosaic CK5/6 staining pattern.",
+              "Columnar cell change shows dilated acini lined by 1–2 layers of bland columnar cells with apical snouts and elongated perpendicular nuclei (lacking the rounded monomorphic atypia of FEA)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/fibrocystic_apocrine.jpg",
+                "caption": "Fibrocystic change: variably dilated cysts, stromal fibrosis, and focal benign apocrine metaplasia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_change_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/apocrine_metaplasia.jpg",
+                "caption": "Apocrine metaplasia: abundant granular eosinophilic cytoplasm, apical decapitation snouts, and uniform round nuclei with crisp nucleoli (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_change_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/breast_excision/udh_florid.jpg",
+                "caption": "Florid usual ductal hyperplasia (UDH): cohesive streaming heterogeneous epithelial proliferation with irregular slit-like peripheral spaces and overlapping nuclei (H&E).",
+                "credit": "Librepath, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Proliferative_fibrocystic_changes_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/breast_excision/udh_ck56_mosaic.jpg",
+                "caption": "CK5/6 immunohistochemistry in usual ductal hyperplasia: classic heterogeneous mosaic staining pattern distinguishes benign UDH from clonal ADH / low-grade DCIS.",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_with_cytokeratin_5_6_antibodies_in_usual_ductal_hyperplasia_showing_mosaic_pattern.jpg"
+              },
+              {
+                "src": "assets/reference/breast_excision/columnar_cell_change.jpg",
+                "caption": "Columnar cell change: dilated acinus lined by bland columnar cells with elongated orienting nuclei and prominent apical snouts (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Columnar_cell_change_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Atypical epithelial lesions (FEA, ADH, ALH / LCIS)",
+            "points": [
+              "Flat epithelial atypia (FEA) consists of dilated acini lined by 1–5 layers of monotonous rounded low-grade atypical nuclei without architectural complexity.",
+              "Atypical ductal hyperplasia (ADH) shows cytologically and architecturally monotonous low-grade cribriform/micropapillary proliferation limited in extent (< 2 mm or < 2 complete spaces).",
+              "Lobular neoplasia (ALH / classic LCIS) fills and expands acini with uniform discohesive small cells showing complete loss of membranous E-cadherin."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/fea.jpg",
+                "caption": "Flat epithelial atypia (upper acinus) contrasted with benign columnar cell change (lower acinus): rounded monotonous atypical nuclei without secondary architectural arches (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_flat_epithelial_atypia_and_columnar_cell_change.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/adh.jpg",
+                "caption": "Atypical ductal hyperplasia (ADH): monotonous rigid cribriform proliferation limited in extent (< 2 mm) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Atypical_ductal_hyperplasia_-_very_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/lcis.jpg",
+                "caption": "Classic lobular carcinoma in situ (LCIS): terminal duct-lobular acini filled and distended by uniform discohesive round cells (H&E).",
+                "credit": "Difu Wu, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_in_situ.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/lcis_ecadherin.jpg",
+                "caption": "E-cadherin immunohistochemistry in LCIS: complete loss of membranous staining in the distended lobular proliferation with retained positive internal control in adjacent benign ducts.",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_E-cadherin_in_lobular_carcinoma_in_situ.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Fat necrosis & duct ectasia",
+            "points": [
+              "Fat necrosis shows degenerate anucleate adipocytes, lipid vacuoles, foamy histiocytes (lipophages), multinucleated giant cells, cholesterol clefts, and variable fibrosis—common in cavity shaves.",
+              "Duct ectasia features dilated subareolar ducts packed with foamy macrophages and lipid-rich amorphous secretions accompanied by periductal fibrosis and chronic lymphoplasmacytic inflammation."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/fat_necrosis.jpg",
+                "caption": "Fat necrosis: necrotic anucleate adipocytes surrounded by foamy histiocytes, multinucleated giant cells, and cholesterol clefts (H&E).",
+                "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_tissue_showing_fat_necrosis.jpg"
+              },
+              {
+                "src": "assets/reference/breast_excision/duct_ectasia.jpg",
+                "caption": "Mammary duct ectasia: ectatic ducts distended by foamy macrophages and proteinaceous secretions with periductal fibrosis and chronic inflammation (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DuctEctasia_MP_PA.JPG"
+              }
+            ]
+          },
+          {
+            "heading": "DCIS & invasive carcinoma (use breast cancer synoptic template)",
+            "points": [
+              "Extensive monotonous cribriform/micropapillary proliferation (>= 2 mm) or intermediate/high-grade intraductal atypia represents DCIS; measure span and margin clearance in the cancer template.",
+              "Distinguish cancerisation of lobules (retained myoepithelial rim, lobular contour) from true microinvasion (<= 1 mm) or frank invasive carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_low_cribriform.jpg",
+                "caption": "Low-grade cribriform DCIS: rigid punched-out secondary lumina lined by polarised monotonous small nuclei (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_DCIS_Cribriform_MP_CTR.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/dcis_high_comedo.jpg",
+                "caption": "High-grade DCIS with comedonecrosis: expanded duct lined by markedly pleomorphic high-grade nuclei with central necrotic debris (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_ductal_carcinoma_in_situ_with_comedo_necrosis.jpg"
+              },
+              {
+                "src": "assets/reference/breast_dcis/dcis_cancerisation.jpg",
+                "caption": "Cancerisation of lobules by DCIS (mimic of invasion): expanded lobular acini maintaining rounded contours and an intact myoepithelial layer (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_DCIS_with_lobular_cancerization.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+                "caption": "Invasive carcinoma of no special type (NST): irregular infiltrative nests and cords in desmoplastic stroma—switch to the QMH breast cancer template (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "secondary",
@@ -306,7 +553,44 @@
         "Present, benign",
         "Present, in DCIS"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Microcalcifications in breast excisions",
+        "intro": "Histological reference distinguishing benign lobular/stromal microcalcifications from dystrophic comedo microcalcifications in DCIS (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Benign microcalcifications",
+            "points": [
+              "Benign calcium phosphate deposits appear basophilic and smooth/laminated within fibrocystic microcysts, columnar cell change, sclerosing adenosis, or hyalinised fibroadenomas; calcium oxalate requires polarised light."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/calcification_benign.jpg",
+                "caption": "Benign breast microcalcifications: smooth basophilic concentrically laminated calcium phosphate deposits within benign acini (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_microcalcifications_in_non-neoplastic_breast.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "DCIS-associated microcalcifications",
+            "points": [
+              "Coarse, fragmented, pleomorphic dystrophic purple microcalcifications typically arise within central comedonecrosis of DCIS and correlate with casting/pleomorphic mammographic calcifications."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_biopsy_core/calcification_dcis.jpg",
+                "caption": "Dystrophic microcalcifications in DCIS: coarse, irregular dark purple calcific fragments embedded within necrotic intraductal debris (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_dystrophic_microcalcifications_in_ductal_carcinoma_in_situ.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "biopsySite",
@@ -316,7 +600,51 @@
         "Absent",
         "Present"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Prior breast biopsy site & surgical cavity wall changes",
+        "intro": "Histological confirmation of prior core biopsy tract or cavity wall changes to verify radiopathological targeting (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Early biopsy site changes (granulation tissue & fat necrosis)",
+            "points": [
+              "Recent core needle biopsy tracts (days to 2 weeks) show linear granulation tissue, organising haemorrhage, haemosiderin-laden macrophages, and adjacent fat necrosis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_excision/biopsy_site_11d.jpg",
+                "caption": "Breast biopsy site at 11 days: linear tract of vascular granulation tissue, haemorrhage, lymphocytes, and surrounding fat necrosis confirming site targeting (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Biopsy_site_at_11_days,_low_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biopsy_core/fat_necrosis.jpg",
+                "caption": "Fat necrosis in a cavity wall / biopsy site: lipophages, cholesterol clefts, and chronic inflammation around degenerate adipocytes (H&E).",
+                "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_tissue_showing_fat_necrosis.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Late biopsy site changes (fibrosis & foreign-body marker reaction)",
+            "points": [
+              "Older biopsy sites (weeks to months) display dense collagenous scar, haemosiderin deposition, and foreign-body giant cell reaction to clip hydrogel/gel-foam material."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_excision/biopsy_site_1mo.jpg",
+                "caption": "One-month-old breast biopsy site: dense organising fibrosis containing pale amorphous gel-foam / biopsy-marker material rimmed by foreign-body giant cells (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_one_month_old_biopsy_site.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "margins",
@@ -331,6 +659,59 @@
       "showIf": {
         "field": "partType",
         "is": "Breast lesion excision"
+      },
+      "reference": {
+        "title": "Surgical inked margin assessment in breast excisions",
+        "intro": "Histological reference for evaluating inked excision margins in benign lesions, DCIS, and invasive breast carcinoma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Clear inked margin (negative)",
+            "points": [
+              "Confirm that surface surgical ink is intact and measure the shortest microscopic distance in millimetres from lesion or carcinoma to the inked edge.",
+              "Ensure ink has not tracked deeply into artefactual tissue clefts before calling a margin involved."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/breast_excision/fibroadenoma_excision.jpg",
+                "caption": "Clear inked excision margin: fibroadenoma separated by a thin rim of benign stroma from the intact green-inked surface (upper left) (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_variable_gland_compression.jpg"
+              },
+              {
+                "src": "assets/reference/breast_excision/intraductal_papilloma_low.jpg",
+                "caption": "Close but clear blue-inked margin (lower right) around a circumscribed intraductal papilloma—document exact clearance if atypia or DCIS is present (H&E).",
+                "credit": "Sarahkayb, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Breast_IntraductalPapilloma_LP_PA.JPG"
+              }
+            ]
+          },
+          {
+            "heading": "Positive inked margin ('tumour on ink') & DCIS margin threshold",
+            "points": [
+              "For invasive breast carcinoma, 'no ink on tumour' defines an adequate clear margin; direct contact of malignant cells with surgical ink constitutes a positive margin.",
+              "For pure DCIS, guidelines favour >= 2 mm clearance; always report exact distance (< 1 mm, 1–2 mm, or at ink) and switch to the cancer synoptic template when DCIS or invasive carcinoma is present."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/prostate_radical/margin_positive_ink_a.jpg",
+                "caption": "Positive inked surgical margin principle (illustrative adenocarcinoma directly touching black surgical ink): direct tumour-on-ink contact defines margin involvement (H&E).",
+                "credit": "Aksoy et al. (2025), J Clin Med (PMC12193871)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12193871/"
+              },
+              {
+                "src": "assets/reference/breast_dcis/dcis_microinvasion.jpg",
+                "caption": "DCIS with microinvasion (<= 1 mm): scrutinise close margins and periductal stroma carefully to exclude microinvasive nests near ink (H&E).",
+                "credit": "Moatasim A, Mamoon N., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_microinvasive_ductal_carcinoma_in_situ,_original.png"
+              }
+            ]
+          }
+        ]
       }
     },
     {

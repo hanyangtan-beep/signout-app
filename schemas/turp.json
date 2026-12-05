@@ -168,7 +168,81 @@
         "Predominantly stromal",
         "Predominantly glandular"
       ],
-      "default": "Glandular and stromal"
+      "default": "Glandular and stromal",
+      "reference": {
+        "title": "Benign prostatic hyperplasia (BPH) & benign mimics on TURP",
+        "intro": "Histological reference for nodular glandular and fibromuscular hyperplasia, corpora amylacea, prostatic atrophy, and adenosis (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Benign prostatic hyperplasia (nodular glandular & fibromuscular)",
+            "points": [
+              "Well-circumscribed nodules combining hyperplastic glands (undulating luminal borders, papillary infoldings, pale secretory cytoplasm, intact basal cell layer) and fibromuscular stroma.",
+              "Intraluminal concentrically laminated eosinophilic corpora amylacea are a reassuring benign feature (contrast with sharp angulated crystalloids in adenocarcinoma)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/turp/bph_nodular.jpg",
+                "caption": "Nodular hyperplasia of the prostate (TURP chips): well-circumscribed nodule of variably dilated hyperplastic glands with undulating epithelium and fibromuscular stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodular_hyperplasia_of_the_prostate.jpg"
+              },
+              {
+                "src": "assets/reference/turp/bph_glandular_stromal.jpg",
+                "caption": "Fibromuscular and glandular BPH: hyperplastic smooth muscle and fibrous stromal bundles surrounding bland bilayered prostatic acini (H&E).",
+                "credit": "S.M. Samee, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Benign_prostate_hyperplasia.jpg"
+              },
+              {
+                "src": "assets/reference/turp/corpora_amylacea.jpg",
+                "caption": "Corpora amylacea in benign hyperplastic prostatic glands: concentrically laminated eosinophilic secretions within bilayered undulating acini (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Corpora_amylacea_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/cat_normal.jpg",
+                "caption": "Benign prostatic glands: undulating luminal contours, pale secretory cytoplasm, and a visible outer basal cell layer (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons, full figure",
+                "license": "CC0 1.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Prostatic atrophy & adenosis (benign carcinoma mimics)",
+            "points": [
+              "Atrophy (simple, partial, and post-atrophic hyperplasia) produces small crowded basophilic glands with scant cytoplasm that simulate carcinoma at low power, but retain lobular architecture, basal cells (p63 / 34betaE12), and lack macronucleoli.",
+              "Adenosis (atypical adenomatous hyperplasia) is a circumscribed transition-zone lobule of crowded small pale glands merging into larger benign BPH glands at the periphery, with patchy retained basal cells."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/turp/prostate_atrophy.jpg",
+                "caption": "Prostatic atrophy (intermediate power): lobular cluster of small angulated basophilic glands with scant cytoplasm adjacent to dilated benign glands (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Atrophic_prostatic_glands_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/turp/prostate_atrophy_high.jpg",
+                "caption": "Prostatic atrophy (high power): attenuated dark epithelium with scant cytoplasm, bland uniform nuclei without prominent nucleoli, and retained basal cells (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Atrophic_prostatic_glands_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/cat_mimic_adenosis.jpg",
+                "caption": "Adenosis (atypical adenomatous hyperplasia): circumscribed lobular proliferation of small pale glands blending seamlessly with adjacent benign glands (H&E).",
+                "credit": "Nephron, Wikimedia Commons, full figure",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenosis_of_prostate_--_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "inflammation",
@@ -181,7 +255,53 @@
         "Granulomatous prostatitis – see comment",
         "Post-BCG granulomatous prostatitis"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Chronic, acute & granulomatous prostatitis on TURP",
+        "intro": "Histological reference for prostatic inflammation and granulomatous prostatitis (a classic mimic of high-grade carcinoma at low power; never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Chronic & acute prostatitis",
+            "points": [
+              "Chronic prostatitis features periglandular and stromal lymphoplasmacytic infiltrates; mild patchy lymphocytic cuffs are extremely common in TURP chips.",
+              "Acute prostatitis shows intraluminal and intraepithelial neutrophils, often accompanying obstruction, catheterisation, or adjacent prostatic infarction."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/turp/chronic_prostatitis.jpg",
+                "caption": "Chronic prostatitis: periglandular lymphoplasmacytic inflammatory infiltrate surrounding benign bilayered prostatic acini (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Inflammation_of_prostate.jpg"
+              },
+              {
+                "src": "assets/reference/turp/acute_prostatitis.jpg",
+                "caption": "Acute prostatitis: abundant neutrophils filling dilated prostatic acinar lumina and infiltrating benign epithelium (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Acute_inflammation_of_prostate.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Granulomatous prostatitis (non-specific & post-BCG)",
+            "points": [
+              "Dense sheets of epithelioid histiocytes, lymphocytes, plasma cells, and multinucleated giant cells can closely simulate Gleason pattern 5 carcinoma at low power (CD68+, cytokeratin−).",
+              "Non-specific granulomatous prostatitis is typically lobulocentric around ruptured ducts; post-BCG granulomatous prostatitis often shows caseating/non-caseating epithelioid granulomas near the bladder neck and prostatic urethra—perform ZN and GMS stains."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/turp/granulomatous_prostatitis.jpg",
+                "caption": "Post-BCG granulomatous prostatitis: large necrotising epithelioid granuloma beside benign prostatic glands and a metaplastic squamous/urothelial ductal nest (centre-left) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Granulomatous_inflammation_of_bladder_neck.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "infarction",
@@ -201,7 +321,60 @@
         "Absent",
         "Present"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Basal cell hyperplasia & urothelial / squamous metaplasia",
+        "intro": "Histological reference for basal cell hyperplasia and metaplastic mimics frequently encountered in transition-zone TURP chips (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Basal cell hyperplasia (BCH)",
+            "points": [
+              "Small solid, nested, or pseudocribriform lobular proliferations of uniform basaloid cells with round-to-oval nuclei, sometimes with small nucleoli ('atypical BCH').",
+              "Strong diffuse p63 and 34betaE12 positivity (with PSA/NKX3.1 negative in basaloid cells) cleanly excludes acinar adenocarcinoma and IDC-P."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/prostate/cat_mimic_bch.jpg",
+                "caption": "Basal cell hyperplasia: lobular proliferation of small solid and glandular nests composed of uniform dark basaloid cells (H&E).",
+                "credit": "Librepath, Wikimedia Commons, full figure",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Basal_cell_hyperplasia_of_prostate_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/idcp_vs_bch.jpg",
+                "caption": "Basal cell hyperplasia with urothelial metaplasia: solid nests of bland streaming basaloid/metaplastic cells lacking malignant pleomorphism (H&E).",
+                "credit": "Smith & Wobker, Cancers 2024, Fig 6B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/cancers16061097"
+              }
+            ]
+          },
+          {
+            "heading": "Urothelial (transitional) & squamous metaplasia",
+            "points": [
+              "Urothelial metaplasia displays streaming elongated oval nuclei with longitudinal nuclear grooves and pale eosinophilic cytoplasm in periurethral ducts; positive for GATA3, p63, and 34betaE12.",
+              "Squamous metaplasia in TURP chips is classically reactive adjacent to prostatic infarction or prior instrumentation/hormonal therapy—avoid overcalling as squamous carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/prostate/idcp_vs_bch.jpg",
+                "caption": "Prostatic basal cell hyperplasia with urothelial (transitional) metaplasia: bland elongated streaming nuclei with longitudinal grooves within pre-existing ducts (H&E).",
+                "credit": "Smith & Wobker, Cancers 2024, Fig 6B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/cancers16061097"
+              },
+              {
+                "src": "assets/reference/turp/granulomatous_prostatitis.jpg",
+                "caption": "Reactive metaplastic ductal squamous/urothelial nest (lower-centre left) adjacent to post-BCG granulomatous inflammation in prostatic tissue (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Granulomatous_inflammation_of_bladder_neck.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "urothelialMetaplasia",
@@ -242,7 +415,130 @@
         "Absent",
         "Present – incidental adenocarcinoma"
       ],
-      "default": "Absent"
+      "default": "Absent",
+      "reference": {
+        "title": "Incidental prostatic adenocarcinoma (Gleason patterns 3–5) & HGPIN",
+        "intro": "Histological grading reference for incidental adenocarcinoma discovered in TURP chips (<= 5% tissue = pT1a; > 5% = pT1b; never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "High-grade PIN (precursor — basal layer retained)",
+            "points": [
+              "Cytologically atypical enlarged nuclei with prominent nucleoli lining pre-existing large prostatic ducts/acini with a retained (sometimes discontinuous) p63/34betaE12 basal cell layer."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/prostate/cat_hgpin.jpg",
+                "caption": "High-grade PIN: tufted pseudostratified atypical nuclei with prominent nucleoli confined to a pre-existing prostatic gland (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons, full figure",
+                "license": "CC0 1.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high-grade_prostatic_intraepithelial_neoplasia_(HGPIN),_original.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/cat_hgpin_ihc.jpg",
+                "caption": "HGPIN dual immunohistochemistry (p63/HMWCK brown, AMACR red): retained brown basal cell rim confirms non-invasive intraductal disease despite AMACR positivity.",
+                "credit": "Smith & Wobker, Cancers 2024, Fig 2B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/cancers16061097"
+              }
+            ]
+          },
+          {
+            "heading": "Incidental acinar adenocarcinoma — Gleason pattern 3",
+            "points": [
+              "Discrete, well-formed separate infiltrating acini lacking a basal cell layer, often with amphophilic cytoplasm, prominent nucleoli, blue-tinged luminal mucin, crystalloids, or perineural invasion."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/prostate/cat_adenocarcinoma.jpg",
+                "caption": "Gleason pattern 3 acinar adenocarcinoma: discrete separate variably sized malignant acini infiltrating between benign structures without basal cells (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 2a",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_6_(3%2B3).jpg"
+              },
+              {
+                "src": "assets/reference/prostate/secondary_p3_mucin.jpg",
+                "caption": "Gleason pattern 3 adenocarcinoma with blue-tinged intraluminal mucin and uniform prominent nucleoli (H&E).",
+                "credit": "Cruz et al., J Bras Patol Med Lab 2016, via Wikimedia Commons, panel A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_histopathological_criteria_for_prostate_cancer.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/cat_pni.jpg",
+                "caption": "Circumferential perineural invasion by discrete Gleason pattern 3 prostatic adenocarcinoma glands (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons, full figure",
+                "license": "CC0 1.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_prostatic_adenocarcinoma_with_circumferential_perineural_invasion.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Gleason pattern 4 (fused, poorly formed, cribriform, glomeruloid)",
+            "points": [
+              "Includes fused glands sharing common walls, poorly formed glands with incomplete/absent lumina, any true cribriform architecture (report presence explicitly), and glomeruloid structures."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/prostate/primary_p4_fused.jpg",
+                "caption": "Gleason pattern 4 — fused glands: coalescent malignant acini sharing common walls without intervening stroma (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 2d",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_8_(4%2B4)_with_fused_glands_with_cytoplasmic_vacuoles.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/primary_p4_poorly_formed.jpg",
+                "caption": "Gleason pattern 4 — poorly formed glands: tiny irregular glandular clusters with incomplete or barely discernible lumina (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 2f",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_8_(4%2B4)_with_poorly-formed_glands.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/primary_p4_cribriform.jpg",
+                "caption": "Gleason pattern 4 — cribriform glands: expansive confluent sheets perforated by multiple punched-out lumina without intervening stroma (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 2c",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_8_(4%2B4)_with_irregular_cribriform_glands.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/primary_p4_glomeruloid.jpg",
+                "caption": "Gleason pattern 4 — glomeruloid glands: intraluminal cribriform epithelial tufts attached at one pole of a dilated malignant gland (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 2e",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_8_(4%2B4)_with_glomeruloid_glands.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Gleason pattern 5 (sheets, cords, single cells, comedonecrosis)",
+            "points": [
+              "Solid sheets, linear cords, single infiltrating tumour cells without gland formation, or unequivocal intraluminal comedonecrosis within cribriform/solid nests."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/prostate/primary_p5_sheets.jpg",
+                "caption": "Gleason pattern 5 — solid sheets: confluent tumour cells lacking any glandular differentiation (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 3a",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_10_(5%2B5)_with_solid_sheets_of_cells.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/primary_p5_single_cells.jpg",
+                "caption": "Gleason pattern 5 — single infiltrating cells: discohesive individual malignant cells permeating stroma (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 3c",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_10_(5%2B5)_with_individual_cells.jpg"
+              },
+              {
+                "src": "assets/reference/prostate/primary_p5_comedonecrosis.jpg",
+                "caption": "Gleason pattern 5 — comedonecrosis: unequivocal necrotic cellular debris within central lumina of cribriform/solid tumour nests (H&E).",
+                "credit": "Gordetsky & Epstein, Diagn Pathol 2016, via Wikimedia Commons, Fig 3d",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_prostate_cancer_with_Gleason_score_9_(4%2B5)_with_cribriform_glands,_some_with_necrosis.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "primary",

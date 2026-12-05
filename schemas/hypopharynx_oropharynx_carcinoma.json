@@ -240,14 +240,15 @@
    ],
    "reference": {
     "title": "WHO 5th hypopharyngeal & HPV-independent oropharyngeal SCC variants",
-    "intro": "Confirm HPV-independent status (p16 negative/patchy) for oropharyngeal primaries; p16-positive oropharyngeal SCC uses the separate HPV-associated staging system.",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "Confirm HPV-independent status (p16 negative/patchy) for oropharyngeal primaries; p16-positive / HPV-associated oropharyngeal SCC uses a separate AJCC 8th staging system.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
     "groups": [
      {
-      "heading": "Basaloid squamous cell carcinoma & conventional SCC",
+      "heading": "Conventional keratinising HPV-independent SCC",
       "points": [
-       "Basaloid SCC: lobules of hyperchromatic basaloid cells with peripheral palisading, comedonecrosis and stromal hyalinisation; aggressive behaviour in hypopharynx/HPV-negative oropharynx.",
-       "Conventional keratinising SCC: infiltrating nests with keratin pearls, intercellular bridges, desmoplasia and adjacent mucosal dysplasia."
+       "Infiltrating jagged nests of eosinophilic squamous cells with keratin pearls, intercellular bridges, stromal desmoplasia and adjacent surface mucosal dysplasia.",
+       "Classically associated with tobacco and alcohol exposure in the piriform sinus, postcricoid region, posterior pharyngeal wall and HPV-independent oropharynx."
       ],
       "links": [
        {
@@ -257,33 +258,90 @@
       ],
       "images": [
        {
-        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_basaloid.jpg",
-        "caption": "Basaloid squamous cell carcinoma: lobules of basaloid cells with peripheral palisading and surface squamous dysplasia (H&E).",
-        "credit": "Samir K El-Mofty",
-        "license": "CC BY 2.5",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_basaloid_squamous_cell_carcinoma.png"
+        "src": "assets/reference/oral_carcinoma/oral_scc_well_diff.jpg",
+        "caption": "Conventional keratinising mucosal squamous cell carcinoma: irregular infiltrating nests with abundant pink cytoplasm, keratin pearls and desmoplastic stroma (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Oral_cancer_(1)_squamous_cell_carcinoma_histopathology.jpg"
+       },
+       {
+        "src": "assets/reference/oral_carcinoma/scc_keratin_pearls.jpg",
+        "caption": "Keratinising head and neck squamous cell carcinoma: laminated keratin pearls within infiltrating malignant squamous islands (H&E).",
+        "credit": "Ed Uthman, M.D., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Keratin_Pearls_in_Squamous_Cell_Carcinoma_of_the_Larynx_(35398275972).jpg"
        }
       ]
      },
      {
-      "heading": "Perineural invasion & extranodal extension (ENE)",
+      "heading": "Basaloid, spindle-cell & verrucous variants",
       "points": [
-       "Perineural invasion (especially extratumoural or large-nerve involvement) is a core adverse feature guiding adjuvant chemoradiation.",
-       "Pathological ENE upstages a single ipsilateral node <= 3 cm to pN2a and any larger/multiple/contralateral node to pN3b."
+       "Basaloid SCC: lobules of hyperchromatic basaloid cells with peripheral palisading, comedonecrosis and stromal hyalinisation; aggressive behaviour in hypopharynx and HPV-independent oropharynx (must exclude HPV-associated non-keratinising SCC via p16/HPV).",
+       "Spindle cell (sarcomatoid) SCC and verrucous carcinoma represent rare variants with distinct immunohistochemical and interface-sampling pitfalls."
       ],
       "links": [
        {
-        "label": "ExpertPath: Extranodal Extension in Head and Neck SCC",
+        "label": "ExpertPath: Basaloid Squamous Cell Carcinoma",
         "url": "https://app.expertpath.com/"
        }
       ],
       "images": [
        {
-        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_pni.jpg",
-        "caption": "Squamous cell carcinoma with perineural invasion: malignant squamous nests circumferentially tracking a peripheral nerve (H&E).",
-        "credit": "Valerie R. Yanofsky et al.",
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_basaloid.jpg",
+        "caption": "Basaloid squamous cell carcinoma: lobules of hyperchromatic basaloid cells with peripheral palisading and overlying surface squamous dysplasia (H&E).",
+        "credit": "Samir K El-Mofty, Wikimedia Commons",
+        "license": "CC BY 2.5",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_basaloid_squamous_cell_carcinoma.png"
+       },
+       {
+        "src": "assets/reference/oral_carcinoma/basaloid_scc.jpg",
+        "caption": "Basaloid squamous cell carcinoma (high power): tightly packed basaloid nests with central comedonecrosis and scant cytoplasm (H&E).",
+        "credit": "Yale Rosen, M.D., Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_Case_247_(8204425344).jpg"
+       },
+       {
+        "src": "assets/reference/oral_carcinoma/spindle_cell_scc_he.jpg",
+        "caption": "Spindle cell (sarcomatoid) squamous cell carcinoma: atypical malignant spindle cells arranged in intersecting fascicles (confirm with p40/p63/keratin panel; H&E).",
+        "credit": "Yanofsky et al., Wikimedia Commons",
         "license": "CC BY 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/oral_carcinoma/verrucous_carcinoma.jpg",
+        "caption": "Verrucous squamous cell carcinoma: heavily parakeratotic warty surface and broad pushing bulbous rete pegs with minimal atypia (H&E).",
+        "credit": "Philippou et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_penile_verrucous_carcinoma_-_20x.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Differential: HPV-associated non-keratinising oropharyngeal SCC",
+      "points": [
+       "Arises from tonsillar/base-of-tongue crypt reticulated epithelium; forms smooth-contoured lobules of non-keratinising basaloid cells with indistinct borders, vesicular nuclei, brisk mitoses and prominent lymphoid stroma without surface dysplasia.",
+       "Strong diffuse nuclear and cytoplasmic p16 (>= 70% of tumour cells) serves as the CAP/AJCC surrogate for HPV-associated oropharyngeal SCC — always re-route p16-positive oropharyngeal primaries to the HPV-associated staging rules."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: HPV-Associated Oropharyngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral_carcinoma/oropharyngeal_hpv_scc_he.jpg",
+        "caption": "HPV-associated non-keratinising oropharyngeal SCC (H&E): smooth lobules of basaloid non-keratinising squamous cells with brisk mitotic and apoptotic activity and absent keratin pearls.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oral_carcinoma/oropharyngeal_hpv_scc_p16.jpg",
+        "caption": "HPV-associated oropharyngeal SCC (p16 IHC): strong diffuse nuclear and cytoplasmic block-positivity (>= 70% of tumour cells).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_-_p16_--_high_mag.jpg"
        }
       ]
      }
@@ -342,7 +400,37 @@
     "Present, intratumoural",
     "Present, extratumoural",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "Perineural invasion in hypopharyngeal & oropharyngeal SCC",
+    "intro": "Perineural invasion — particularly extratumoural PNI or involvement of nerves >= 1 mm in diameter — is a key adverse pathological risk factor informing adjuvant radiotherapy or chemoradiation.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Diagnostic criteria for perineural invasion",
+      "points": [
+       "Tumour cells situated within any layer of the nerve sheath (epineurium, perineurium or endoneurium) or encircling >= 33% of the nerve circumference.",
+       "Record whether intratumoural or extratumoural and note large-nerve involvement where present."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Hypopharyngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/scc_pni.jpg",
+        "caption": "Squamous cell carcinoma with perineural invasion: malignant squamous nests circumferentially tracking a peripheral nerve (H&E).",
+        "credit": "Valerie R. Yanofsky et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "p16",
@@ -355,7 +443,65 @@
     "Positive",
     "Not performed",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "p16 IHC scoring criteria (>= 70% nuclear & cytoplasmic block positivity)",
+    "intro": "For oropharyngeal SCC, CAP/AJCC defines p16 positivity strictly as strong, diffuse nuclear and cytoplasmic staining in >= 70% of tumour cells; focal, weak, cytoplasmic-only or patchy mosaic staining is scored as negative.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Block-positive (>= 70%) — HPV-associated",
+      "points": [
+       "Continuous, intense dark brown nuclear AND cytoplasmic reactivity across >= 70% of invasive carcinoma cells.",
+       "If morphology is atypical (e.g. heavily keratinising or hypopharyngeal primary with p16 positivity), confirm with high-risk HPV RNA ISH or PCR before assigning HPV-associated status."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: HPV-Associated Oropharyngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/oral_carcinoma/oropharyngeal_hpv_scc_p16.jpg",
+        "caption": "Positive p16 IHC (high power): uniform strong nuclear and cytoplasmic positivity across > 90% of non-keratinising tumour cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_-_p16_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/oral_carcinoma/hpv_scc_p16_block.jpg",
+        "caption": "Block-positive p16 IHC (intermediate power): confluent dark brown nuclear and cytoplasmic block staining throughout infiltrating tumour nests.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Anal_squamous_cell_carcinoma_(p16),_intermed._mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Negative / patchy non-block staining — HPV-independent",
+      "points": [
+       "Patchy, mosaic, weak or < 70% tumour cell reactivity does NOT meet criteria for p16 positivity and must be reported as p16 negative (HPV-independent)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Hypopharyngeal Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lower_genital/p16_mosaic.jpg",
+        "caption": "Negative / patchy non-block p16 pattern reference: scattered focal or mosaic staining (< 70%) that must be interpreted as p16 negative (p16 IHC).",
+        "credit": "Haddad et al., Einstein (Sao Paulo) 2025, Fig 3, panel A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12539858/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "eber",
@@ -485,7 +631,66 @@
     "Present, major (> 2 mm)",
     "Cannot be determined"
    ],
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "Pathological extranodal extension (ENE) measurement & staging",
+    "intro": "In hypopharyngeal and HPV-independent oropharyngeal SCC, any definitive pathological ENE upstages a single ipsilateral node <= 3 cm to pN2a and any larger, multiple or contralateral node to pN3b. Measure perpendicular extension from the reconstructed nodal capsule to distinguish minor (<= 2 mm) from major (> 2 mm) ENE.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access pathology journals under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Minor ENE (<= 2 mm) & hilar/desmoplastic ENE",
+      "points": [
+       "Definitive ENE requires tumour transgressing through the lymph node capsule into perinodal adipose tissue or soft tissue, typically accompanied by a desmoplastic stromal reaction.",
+       "Hilar ENE is confirmed when irregular tumour nests infiltrate perinodal hilar adipose tissue with desmoplasia beyond the nodal contour (do not overcall tumour confined within normal subcapsular fat beneath an intact capsule)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Extranodal Extension in Head and Neck SCC",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/ene_minor.jpg",
+        "caption": "Minor extranodal extension (ENE <= 2 mm, HNSCC): metastatic squamous nests infiltrating beyond the nodal capsule into perinodal adipose tissue with desmoplasia (measured up to 0.91 mm; H&E).",
+        "credit": "Gupta et al., Head and Neck Pathology 2025 (PMC11805726), Fig 1",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805726/"
+       },
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/ene_hilar.jpg",
+        "caption": "Extranodal extension at the lymph node hilum (HNSCC): irregular malignant squamous nests infiltrating hilar fibroadipose tissue with prominent stromal desmoplasia (H&E).",
+        "credit": "Gupta et al., Head and Neck Pathology 2025 (PMC11805726), Fig 6",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805726/"
+       }
+      ]
+     },
+     {
+      "heading": "Major ENE (> 2 mm) & matted lymph nodes",
+      "points": [
+       "Major ENE (> 2 mm beyond capsule, gross soft-tissue deposit without residual nodal architecture, or matted nodes fused by transcapsular tumour with desmoplasia) carries high risk of regional relapse and distant spread.",
+       "Distinguish true matted nodes (tumour crossing between capsules with desmoplasia) from simple fibrous adherence between adjacent nodes with intact capsules."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Extranodal Extension in Head and Neck SCC",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/hypopharynx_oropharynx_carcinoma/ene_matted.jpg",
+        "caption": "Matted metastatic lymph nodes with ENE (HNSCC): cystic nodal metastases fused by transcapsular infiltrating carcinoma and desmoplastic stroma bridging adjacent nodes (H&E).",
+        "credit": "Gupta et al., Head and Neck Pathology 2025 (PMC11805726), Fig 8",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805726/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "distantMets",

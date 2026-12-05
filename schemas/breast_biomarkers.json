@@ -123,7 +123,97 @@
     "3+"
    ],
    "default": "",
-   "help": "Not printed. Groups 2-4 take their result from it (ASCO/CAP 2018; CAP 2023 algorithm): Groups 2 and 4 are positive only with IHC 3+, Group 3 with IHC 2+ or 3+; IHC 2+ asks for a blinded recount by a second observer first."
+   "help": "Not printed. Groups 2-4 take their result from it (ASCO/CAP 2018; CAP 2023 algorithm): Groups 2 and 4 are positive only with IHC 3+, Group 3 with IHC 2+ or 3+; IHC 2+ asks for a blinded recount by a second observer first.",
+   "reference": {
+    "title": "Concurrent HER2 IHC (0 / 1+ / 2+ / 3+) & ISH counting caveats",
+    "intro": "Correlate invasive carcinoma HER2 IHC score (ASCO/CAP 2023 including HER2-low 1+ and 2+/ISH-negative) with brightfield DISH/SISH or FISH signal patterns; score only invasive nuclei mapped to the matching H&E.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "HER2 IHC 0 / 1+ (HER2-low) / 2+ (equivocal) / 3+ (positive)",
+      "points": [
+       "IHC 0 (Negative): no staining, or incomplete faint/barely perceptible membrane staining in <= 10% of invasive tumour cells (note 'ultralow' if > 0% to <= 10% when clinically requested).",
+       "IHC 1+ (Negative / HER2-low): incomplete faint/barely perceptible membrane staining in > 10% of invasive tumour cells.",
+       "IHC 2+ (Equivocal): weak-to-moderate complete membrane staining in > 10% (or intense complete in <= 10%) — requires reflex ISH.",
+       "IHC 3+ (Positive): strong, complete, circumferential ('chicken-wire') membrane staining in > 10% of invasive tumour cells."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Breast HER2 IHC & HER2-Low Scoring",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colon_her2/her2_ihc_2plus.jpg",
+        "caption": "HER2 IHC 2+ (equivocal): weak-to-moderate complete or basolateral membranous staining requiring reflex ISH/DISH confirmation.",
+        "credit": "Nitta H, Kelly BD, Padilla M, Wick N, Brunhoeber P, Bai I, Wikimedia Commons",
+        "license": "CC BY 2.5",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_immunohistochemistry_with_2_plus_pattern.png"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_ihc_3plus_membranous.jpg",
+        "caption": "HER2 IHC 3+ (positive): intense complete circumferential ('chicken-wire') membranous staining in invasive carcinoma nests.",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Her2neu_3%2Bstaining.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Brightfield DISH/SISH, non-amplified Group 5 & counting pitfalls",
+      "points": [
+       "Brightfield SISH/DISH amplification shows tight black HER2 silver clusters or multiple discrete dots far outnumbering red CEP17 controls.",
+       "Map invasive tumour islands on the matching H&E to avoid counting DCIS, benign lobules, or stromal nuclei.",
+       "Exclude out-of-focus fluorescent/silver debris outside intact nuclear borders and estimate overlapping clusters systematically against single-copy signals."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: HER2 Dual In Situ Hybridisation Pitfalls",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gastric/her2_sish_amp.jpg",
+        "caption": "Brightfield HER2 silver ISH (SISH/DISH) showing gene amplification with dense black HER2 signal clusters across tumour nuclei.",
+        "credit": "Siddhartha Deb et al., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_SISH_demonstrating_HER2_amplification_in_male_breast_cancer.jpg"
+       },
+       {
+        "src": "assets/reference/gastric/her2_fish_nonamp.jpg",
+        "caption": "Non-amplified HER2/CEP17 FISH (Group 5): roughly two red HER2 signals and two green CEP17 signals per nucleus (ratio < 2.0, mean HER2 < 4.0).",
+        "credit": "Manuel Medina Pérez, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_del_gen_Her2_(no_amplificado).jpg"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_counting.jpg",
+        "caption": "HER2 ISH cluster estimation guide: calibrate against an isolated single signal and estimate overlapping cluster copy number across non-overlapping tumour nuclei.",
+        "credit": "Halilovic A et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Counting_HER2_versus_CEP17_probes_in_FISH_of_HER2_amplified_cell.png"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_tumour_vs_normal.jpg",
+        "caption": "Correlating invasive tumour nests against surrounding benign stroma and fat on ISH: score only invasive carcinoma nuclei mapped to the matching H&E.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tumor_cells_and_normal_tissue_of_the_breast_in_FISH.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_fish_pitfall_debris.jpg",
+        "caption": "ISH counting pitfall: exclude faint out-of-plane fluorescent debris or precipitate outside the nuclear contour from the signal count.",
+        "credit": "Halilovic A et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH_with_debris.png"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "her2Dish",

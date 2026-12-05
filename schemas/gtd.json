@@ -2,7 +2,7 @@
  "id": "gtd",
  "version": "2026.11",
  "name": "Gestational trophoblastic disease",
- "shortName": "Trophoblast \u00b7 gestational trophoblastic disease",
+ "shortName": "Trophoblast · gestational trophoblastic disease",
  "label": "GTD",
  "organ": "TROPHOBLAST",
  "system": "Gynae",
@@ -260,14 +260,14 @@
    ],
    "reference": {
     "title": "WHO 5th gestational trophoblastic neoplasms & IHC panel",
-    "intro": "Distinguish choriocarcinoma (trimorphic/dimorphic, hCG+, high Ki-67 > 90%) from intermediate trophoblastic tumours: PSTT (hPL+, Mel-CAM+, Ki-67 10\u201330%) and ETT (p63+, Cyclin E+, HLA-G+).",
-    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "intro": "Distinguish choriocarcinoma (trimorphic/dimorphic, hCG+, high Ki-67 > 90%) from intermediate trophoblastic tumours: PSTT (hPL+, Mel-CAM+, Ki-67 10–30%) and ETT (p63+, Cyclin E+, HLA-G+).",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons or public-domain licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Invasive hydatidiform mole",
+      "heading": "Hydatidiform mole (complete vs partial) & invasive mole",
       "points": [
-       "Hydropic chorionic villi with circumferential trophoblastic hyperplasia directly invading myometrium or myometrial vessels.",
-       "p57 nuclear expression is lost in complete mole villous cytotrophoblast and stromal cells (retained in partial mole)."
+       "Complete mole shows markedly hydropic avascular villi with central cisterns, circumferential trophoblastic hyperplasia and LOSS of p57 nuclear expression in villous cytotrophoblast and stromal cells (retained in partial mole, which shows dual scalloped villi with trophoblastic pseudoinclusions).",
+       "Invasive hydatidiform mole demonstrates direct myometrial or vascular invasion by molar chorionic villi."
       ],
       "links": [
        {
@@ -289,6 +289,20 @@
         "credit": "Ed Uthman",
         "license": "CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Partial_Hydatidiform_Mole_(134249052).jpg"
+       },
+       {
+        "src": "assets/reference/gtd/partial_mole_scalloped.jpg",
+        "caption": "Partial hydatidiform mole: irregularly scalloped ('fjord-like') hydropic villi with trophoblastic stromal pseudoinclusions and retained p57 nuclear staining (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Partial_Hydatidiform_Mole_3_(570796738).jpg"
+       },
+       {
+        "src": "assets/reference/gtd/invasive_mole.jpg",
+        "caption": "Invasive hydatidiform mole (intermediate magnification): hydropic chorionic villus with hyperplastic trophoblast directly invading myometrial smooth muscle (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Invasive_hydatidiform_mole_-_intermed_mag.jpg"
        }
       ]
      },
@@ -296,7 +310,7 @@
       "heading": "Choriocarcinoma",
       "points": [
        "Biphasic/trimorphic sheets of cytotrophoblast, intermediate trophoblast and multinucleated syncytiotrophoblast with extensive haemorrhage and necrosis, lacking chorionic villi.",
-       "Diffusely hCG+, SALL4+, GATA3+, Ki-67 > 90%."
+       "Diffusely beta-hCG+, SALL4+, GATA3+, Ki-67 > 90%."
       ],
       "links": [
        {
@@ -311,14 +325,21 @@
         "credit": "Yale Rosen",
         "license": "CC BY-SA 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Metastatic_choriocarcinoma_(5433741268).jpg"
+       },
+       {
+        "src": "assets/reference/gtd/choriocarcinoma_high.jpg",
+        "caption": "Choriocarcinoma (high magnification): intimate admixture of pleomorphic mononuclear cytotrophoblast and multinucleated syncytiotrophoblast with brisk mitoses and haemorrhage, devoid of chorionic villi (H&E).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Choriocarcinoma_to_lung_--_high_mag.jpg"
        }
       ]
      },
      {
       "heading": "PSTT & ETT (intermediate trophoblastic tumours)",
       "points": [
-       "PSTT: monomorphic implantation-site intermediate trophoblast infiltrating between myometrial fibres and replacing spiral artery walls; hPL+, Mel-CAM+, p63-, Ki-67 10\u201330%.",
-       "ETT: nests and cords of chorionic-type intermediate trophoblast with eosinophilic cytoplasm and geographic hyaline necrosis; p63+, Cyclin E+, GATA3+, hPL focal/negative."
+       "PSTT: monomorphic implantation-site intermediate trophoblast infiltrating between myometrial fibres and replacing spiral artery walls with fibrinoid material; hPL+, Mel-CAM (CD146)+, p63-, Ki-67 10–30%.",
+       "ETT: nodular nests and cords of chorionic-type intermediate trophoblast with eosinophilic cytoplasm and geographic hyaline necrosis; p63+, Cyclin E+, GATA3+, hPL focal/negative."
       ],
       "links": [
        {
@@ -329,10 +350,10 @@
       "images": [
        {
         "src": "assets/reference/gtd/pstt.jpg",
-        "caption": "Placental site trophoblastic tumour (PSTT): sheets of monomorphic implantation-site intermediate trophoblast infiltrating myometrium (H&E).",
-        "credit": "Mike Burdett",
-        "license": "CC BY-SA 2.0",
-        "url": "https://commons.wikimedia.org/wiki/File:G-PSST_(33068002045).jpg"
+        "caption": "Placental site trophoblastic tumour (PSTT): sheets of monomorphic polygonal implantation-site intermediate trophoblast with abundant eosinophilic cytoplasm infiltrating between myometrial smooth muscle fibres (H&E).",
+        "credit": "Behtash et al., World J Surg Oncol 2005 (Wikimedia Commons)",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:PSTT.jpg"
        }
       ]
      }
@@ -506,8 +527,8 @@
    "default": "",
    "options": [
     "",
-    "1\u20134",
-    "5\u20138",
+    "1–4",
+    "5–8",
     "> 8"
    ]
   },
