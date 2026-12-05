@@ -51,6 +51,20 @@ import { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply, append
 import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vetBlockKeyReply, applyBlockKeyFieldPatch } from './aiblockkey.js';
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
 import { EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields, CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields, INTAKE_RESPONSE_SCHEMA, isComplexIntake, buildIntakePrompt, parseIntakeReply, vetIntakeParts } from './aiextract.js';
+import { loadFestivePrefs, saveFestivePrefs, getFestiveTheme, formatFestiveToast } from './festive-data.js';
+
+// Festive / Seasonal Mode visual engine (src/festive.js) loads lazily only when enabled or opened,
+// keeping startup request count unchanged when Festive Mode is off (the default).
+let festiveMod = null;
+let festivePrefs = loadFestivePrefs();
+let festiveToastSeed = 0;
+const readinessCelebrated = new WeakSet();
+let prevReadinessCase = null;
+let prevReadinessScore = null;
+async function loadFestive() {
+  if (!festiveMod) festiveMod = await import('./festive.js');
+  return festiveMod;
+}
 
 // The CNS-only code (guided intake, pathway algorithm, family plates and live layered summary)
 // loads the first time a CNS form opens rather than at start-up (docs/specs/speed.md, Phase 79).
@@ -225,6 +239,8 @@ const nodes = {
   example: $('#btn-example'),
   newCase: $('#btn-new'),
   theme: $('#theme-toggle'),
+  festiveBtn: $('#btn-festive'),
+  festiveMenu: $('#btn-festive-menu'),
   open: $('#btn-open'),
   frozenBatch: $('#btn-frozen-batch'),
   save: $('#btn-save'),
@@ -311,6 +327,60 @@ function initTheme() {
     document.documentElement.dataset.theme = next;
     syncLabel();
     try { localStorage.setItem('signout.theme', next); } catch { /* ignore */ }
+    festiveMod?.notifyColorSchemeChange();
+  });
+}
+
+// ---------- festive / seasonal mode ----------
+function festiveMsg(kind, baseMessage) {
+  return formatFestiveToast(kind, baseMessage, festivePrefs, { seed: ++festiveToastSeed });
+}
+
+function celebrate(anchorEl, kind = 'save') {
+  if (festivePrefs.mode !== 'full') return;
+  loadFestive().then((m) => m.triggerCelebration(anchorEl, kind)).catch(() => {});
+}
+
+function updateFestivePrefs(next) {
+  festivePrefs = saveFestivePrefs(next);
+  const root = document.documentElement;
+  if (festivePrefs.mode === 'off') {
+    delete root.dataset.festive;
+    delete root.dataset.festiveMode;
+    if (festiveMod) festiveMod.applyFestiveVisuals(festivePrefs);
+    else {
+      if (nodes.festiveBtn) {
+        nodes.festiveBtn.classList.remove('is-active');
+        nodes.festiveBtn.setAttribute('aria-pressed', 'false');
+        nodes.festiveBtn.title = 'Festive mode (Off) — seasonal themes';
+      }
+      if (nodes.festiveMenu) nodes.festiveMenu.textContent = 'Festive mode…';
+    }
+    return;
+  }
+  const theme = getFestiveTheme(festivePrefs.theme);
+  root.dataset.festive = theme.id;
+  root.dataset.festiveMode = festivePrefs.mode;
+  loadFestive().then((m) => m.applyFestiveVisuals(festivePrefs)).catch(() => {});
+}
+
+function initFestive() {
+  festivePrefs = loadFestivePrefs();
+  if (festivePrefs.mode !== 'off') {
+    const theme = getFestiveTheme(festivePrefs.theme);
+    document.documentElement.dataset.festive = theme.id;
+    document.documentElement.dataset.festiveMode = festivePrefs.mode;
+    loadFestive().then((m) => m.applyFestiveVisuals(festivePrefs)).catch(() => {});
+  }
+  nodes.festiveBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeCaseMenu();
+    loadFestive().then((m) => m.toggleFestivePopover(festivePrefs, updateFestivePrefs)).catch(() => {});
+  });
+  nodes.festiveMenu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeCaseMenu();
+    loadFestive().then((m) => m.toggleFestivePopover(festivePrefs, updateFestivePrefs, { forceOpen: true })).catch(() => {});
   });
 }
 
@@ -877,6 +947,7 @@ function initCaseMenu() {
   });
   nodes.caseMenuBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    festiveMod?.closeFestivePopover?.();
     const open = !nodes.caseMenuList.hidden;
     open ? closeCaseMenu() : (nodes.caseMenuList.hidden = false, nodes.caseMenuBtn.setAttribute('aria-expanded', 'true'));
   });
@@ -3493,6 +3564,16 @@ function renderReport() {
   });
   state.caseState.readiness = makeReadinessRecord(readiness);
   state.lastReadiness = readiness;
+  if (state.caseState !== prevReadinessCase) {
+    prevReadinessCase = state.caseState;
+    prevReadinessScore = readiness.score;
+  } else {
+    if (prevReadinessScore !== null && prevReadinessScore < 100 && readiness.score === 100 && !readinessCelebrated.has(state.caseState)) {
+      readinessCelebrated.add(state.caseState);
+      celebrate(nodes.caseId, 'readiness');
+    }
+    prevReadinessScore = readiness.score;
+  }
   renderCaseId();
   renderWishlistBadge(out);
   const checks = [renderReadinessBox(readiness), checksBox, renderBridgeCompletenessBox(), renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
@@ -5589,7 +5670,7 @@ async function copyForLis() {
   const ok = await copyText(buildPayload(out, keys));
   if (!ok) return toast('Copy failed');
   const changed = record?.at ? changedSince(record, sections).map((k) => sectionOf(k)?.label || k) : [];
-  toast(`${keys.length} block${keys.length === 1 ? '' : 's'} on the clipboard: ${keys.map(payloadLabel).join(', ')}${changed.length ? `. Changed since proofreading: ${changed.join(', ')}` : ''}`);
+  toast(festiveMsg('copyLis', `${keys.length} block${keys.length === 1 ? '' : 's'} on the clipboard: ${keys.map(payloadLabel).join(', ')}${changed.length ? `. Changed since proofreading: ${changed.join(', ')}` : ''}`));
 }
 
 /** Apply harvested text to the case meta and refresh whatever depends on it. */
@@ -6123,7 +6204,8 @@ async function doSave({ action = 'save', quiet = false } = {}) {
     state.dirty = false;
     cacheCase(state.caseState);
     if (!quiet) {
-      toast(`Saved ${normaliseAccession(meta.accession)} to Drive`);
+      toast(festiveMsg(meta.status === 'signed' ? 'signed' : 'save', `Saved ${normaliseAccession(meta.accession)} to Drive`));
+      if (meta.status === 'signed') celebrate(nodes.save, 'signed');
       setTimeout(proofreadIfChanged, 0); // while Ready, a changed report is proofread again
     }
     return true;
@@ -6205,7 +6287,8 @@ async function saveAndNew() {
   const accession = normaliseAccession(state.caseState.meta?.accession);
   const inDrive = !state.dirty && !!state.caseState.drive?.savedAt;
   if (!inDrive && !(await doSave({ action: 'savenew', quiet: true }))) return;
-  await startNewCase(inDrive ? `${accession} is already in Drive. New case started` : `Saved ${accession} to Drive. New case started`);
+  celebrate(nodes.saveNew, 'saveNew');
+  await startNewCase(festiveMsg('saveNew', inDrive ? `${accession} is already in Drive. New case started` : `Saved ${accession} to Drive. New case started`));
 }
 
 /**
@@ -6256,6 +6339,7 @@ function statusMenu(r) {
       const { doc } = await setCaseStatus(state.config, r.accession, next, r.doc_id);
       r.status = next;
       followStatus(r.accession, next);
+      if (next === 'signed') celebrate(menu, 'signed');
       openNote(`${r.accession} marked ${STATUS_LABEL[next]}${doc === 'failed' || doc === 'no-line' ? '; its Doc was not changed' : ''}`);
     } catch (err) {
       show(statusOf(r.status) || 'draft');
@@ -6604,6 +6688,13 @@ function initFrozenBatch() {
  */
 function applySettingsForm() {
   setDensity($('#cfg-density').value);
+  if ($('#cfg-festiveMode')) {
+    updateFestivePrefs({
+      mode: $('#cfg-festiveMode').value,
+      theme: $('#cfg-festiveTheme')?.value || 'auto',
+      toasts: $('#cfg-festiveToasts') ? !!$('#cfg-festiveToasts').checked : true
+    });
+  }
   const patch = {};
   for (const k of ['clientId', 'folderId', 'sheetName', 'scopeMode']) patch[k] = $(`#cfg-${k}`).value.trim();
   // A built-in list is fixed in the build, so the Settings field is read-only and saves nothing.
@@ -6655,6 +6746,9 @@ function openSettings() {
   allow.value = allow.disabled ? '' : formatAllowList(state.config.allowedEmails);
   if (allow.disabled) allow.placeholder = `Fixed in this build: ${BUILT_IN_ALLOWED.length} Google account${BUILT_IN_ALLOWED.length === 1 ? '' : 's'}`;
   $('#cfg-density').value = document.documentElement.dataset.density || 'comfortable';
+  if ($('#cfg-festiveMode')) $('#cfg-festiveMode').value = festivePrefs.mode;
+  if ($('#cfg-festiveTheme')) $('#cfg-festiveTheme').value = festivePrefs.theme;
+  if ($('#cfg-festiveToasts')) $('#cfg-festiveToasts').checked = !!festivePrefs.toasts;
   const proof = loadProofSettings();
   $('#cfg-proofOn').checked = proof.on;
   if ($('#cfg-proofAutoReady')) $('#cfg-proofAutoReady').checked = autoProofreadOn();
@@ -6681,6 +6775,9 @@ function initDrive() {
       markDirty();
       const prev = state.caseState.meta[k] || '';
       state.caseState.meta[k] = e.target.value;
+      if (k === 'status' && prev !== 'signed' && e.target.value === 'signed') {
+        celebrate(nodes.caseId, 'signed');
+      }
       if (k === 'macro') {
         const hasText = !!e.target.value.trim();
         if (hasText && (!prev.trim() || e.inputType === 'insertFromPaste')) state.caseState.meta.useLisMacro = true;
@@ -6862,6 +6959,7 @@ async function openLinkedCase(accession, defaultId) {
 
 async function boot() {
   initTheme();
+  initFestive();
   initDensity();
   initColumnLayout();
   mountOrganSprite(); // organ glyphs; non-blocking, falls back to a neutral glyph
