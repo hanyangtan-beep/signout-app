@@ -1,6 +1,6 @@
 {
   "generated": "scripts/build-manifest.mjs",
-  "count": 140,
+  "count": 143,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -13798,6 +13798,155 @@
       "schemaPath": "schemas/breast_biomarkers.json"
     },
     {
+      "id": "respiratory_cytology",
+      "name": "Respiratory cytology (PSC)",
+      "shortName": "Respiratory · cytology",
+      "label": "Respiratory",
+      "organ": "Respiratory",
+      "system": "Cytology",
+      "kind": "cytology",
+      "rank": 670,
+      "aliases": [
+        "sputum",
+        "bronchial washing",
+        "bronchial aspirate",
+        "trap",
+        "lavage",
+        "BAL",
+        "bronchoalveolar lavage",
+        "brushing",
+        "bronchial brushing",
+        "respiratory cytology",
+        "papanicolaou"
+      ],
+      "match": {
+        "site": [
+          "sputum",
+          "bronchial washing",
+          "bronchial aspirate",
+          "bronchial trap",
+          "bronchial lavage",
+          "bronchoalveolar lavage",
+          "bronchoalveolar",
+          "BAL",
+          "bronchial brushing",
+          "bronchial brush",
+          "tracheal aspirate",
+          "endotracheal aspirate",
+          "respiratory cytology",
+          "bronchus",
+          "bronchial"
+        ],
+        "gate": "\\b(?:sputum|washing|washings|aspirate|aspiration|trap|lavage|BAL|brushing|brushings|brush|cytology|smear)\\b",
+        "procedure": [
+          "sputum",
+          "washing",
+          "aspirate",
+          "aspiration",
+          "trap",
+          "lavage",
+          "BAL",
+          "brushing",
+          "brush",
+          "cytology"
+        ],
+        "clinical": [
+          "lung mass",
+          "lung nodule",
+          "haemoptysis",
+          "hemoptysis",
+          "pneumonia",
+          "pneumocystis",
+          "PJP",
+          "PCP",
+          "TB",
+          "tuberculosis",
+          "bronchoscopy",
+          "lung ca",
+          "lung cancer"
+        ],
+        "exclude": [
+          "biopsy",
+          "biopsies",
+          "bx",
+          "cryobiopsy",
+          "core",
+          "forceps",
+          "resection",
+          "lobectomy",
+          "wedge",
+          "frozen",
+          "FS",
+          "margin",
+          "pleural",
+          "peritoneal",
+          "ascitic",
+          "pericardial",
+          "lymph node",
+          "LN",
+          "TBNA",
+          "EBUS-TBNA",
+          "bile duct",
+          "biliary",
+          "pancreatic",
+          "oesophageal",
+          "esophageal",
+          "gastric",
+          "bladder",
+          "ureteric",
+          "renal pelvic",
+          "joint",
+          "synovial",
+          "CSF",
+          "cerebrospinal"
+        ],
+        "bare": true,
+        "bias": 2,
+        "fill": [
+          {
+            "field": "specimenType",
+            "from": "map",
+            "map": [
+              [
+                "\\binduced\\s+sputum\\b|\\bsputum\\b.*\\binduced\\b",
+                "Sputum (induced)"
+              ],
+              [
+                "\\bsputum\\b",
+                "Sputum (spontaneous)"
+              ],
+              [
+                "\\bbronchoalveolar\\b|\\bBAL\\b",
+                "Bronchoalveolar lavage"
+              ],
+              [
+                "\\bbronchial\\s+brush(?:ing|ings)?\\b|\\bbrush(?:ing|ings)?\\b",
+                "Bronchial brushing"
+              ],
+              [
+                "\\bbronchial\\s+aspirate\\b|\\btrap\\b|\\btracheal\\s+aspirate\\b|\\bendotracheal\\s+aspirate\\b",
+                "Bronchial aspirate / trap"
+              ],
+              [
+                "\\bbronchial\\s+washing|\\bwashing\\b|\\blavage\\b",
+                "Bronchial washing"
+              ]
+            ]
+          },
+          {
+            "field": "specimenName",
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:spontaneous|induced|sputum|bronchial|bronchoalveolar|tracheal|endotracheal|respiratory|washing|washings|aspirate|aspiration|trap|lavage|BAL|brushing|brushings|brush|fluid|cytology|smear|specimen)\\b|[/]+"
+          }
+        ]
+      },
+      "version": 1,
+      "generator": "cytology",
+      "generatorPath": "generators/cytology.js",
+      "schemaPath": "schemas/respiratory_cytology.json"
+    },
+    {
       "id": "gyn_biomarkers",
       "name": "Gynaecological biomarkers (ER / PR / p53 / MMR / HER2)",
       "shortName": "Gynae · biomarker panel",
@@ -14230,6 +14379,211 @@
       "generator": "biomarker_suite",
       "generatorPath": "generators/biomarker_suite.js",
       "schemaPath": "schemas/ngs_tests.json"
+    },
+    {
+      "id": "joint_fluid_cytology",
+      "name": "Joint fluid cytology (synovial fluid)",
+      "shortName": "Joint fluid · cytology",
+      "label": "Joint fluid",
+      "organ": "Joint fluid",
+      "system": "Cytology",
+      "kind": "cytology",
+      "rank": 680,
+      "aliases": [
+        "joint fluid",
+        "synovial fluid",
+        "arthrocentesis",
+        "knee aspirate",
+        "knee fluid",
+        "gout",
+        "cppd",
+        "pseudogout",
+        "crystals",
+        "polarised light"
+      ],
+      "match": {
+        "site": [
+          "joint fluid",
+          "synovial fluid",
+          "arthrocentesis",
+          "joint",
+          "synovial",
+          "knee",
+          "hip",
+          "elbow",
+          "shoulder",
+          "wrist",
+          "ankle"
+        ],
+        "gate": "\\b(?:fluid|aspirate|aspiration|arthrocentesis|cytology|crystal|crystals|effusion)\\b",
+        "procedure": [
+          "joint fluid",
+          "synovial fluid",
+          "fluid",
+          "aspirate",
+          "aspiration",
+          "arthrocentesis",
+          "cytology"
+        ],
+        "clinical": [
+          "gout",
+          "pseudogout",
+          "CPPD",
+          "crystal",
+          "arthritis",
+          "septic arthritis",
+          "joint effusion",
+          "knee effusion",
+          "synovitis",
+          "haemarthrosis"
+        ],
+        "exclude": [
+          "pleural",
+          "peritoneal",
+          "ascitic",
+          "pericardial",
+          "CSF",
+          "cerebrospinal",
+          "biopsy",
+          "biopsies",
+          "bx",
+          "resection",
+          "excision",
+          "replacement",
+          "TKR",
+          "THR",
+          "arthroplasty",
+          "synovectomy",
+          "synovium",
+          "frozen",
+          "FS",
+          "skin",
+          "sarcoma",
+          "bursa",
+          "ganglion",
+          "sputum",
+          "bronchial",
+          "BAL"
+        ],
+        "sideFromText": true,
+        "bare": true,
+        "bias": 2,
+        "fill": [
+          {
+            "field": "joint",
+            "from": "options"
+          }
+        ]
+      },
+      "version": 1,
+      "generator": "cytology",
+      "generatorPath": "generators/cytology.js",
+      "schemaPath": "schemas/joint_fluid_cytology.json"
+    },
+    {
+      "id": "csf_cytology",
+      "name": "CSF cytology",
+      "shortName": "CSF · cytology",
+      "label": "CSF cytology",
+      "organ": "Cerebrospinal fluid",
+      "system": "Cytology",
+      "kind": "cytology",
+      "rank": 690,
+      "aliases": [
+        "csf",
+        "cerebrospinal fluid",
+        "lumbar puncture",
+        "lp",
+        "ventricular fluid",
+        "shunt fluid",
+        "cisternal",
+        "leptomeningeal"
+      ],
+      "match": {
+        "site": [
+          "CSF",
+          "cerebrospinal fluid",
+          "cerebrospinal",
+          "lumbar puncture",
+          "ventricular fluid",
+          "cisternal fluid",
+          "shunt fluid",
+          "Ommaya"
+        ],
+        "procedure": [
+          "CSF",
+          "cerebrospinal fluid",
+          "lumbar puncture",
+          "LP",
+          "fluid",
+          "cytology",
+          "tap",
+          "shunt",
+          "aspirate",
+          "aspiration"
+        ],
+        "clinical": [
+          "leptomeningeal",
+          "meningitis",
+          "CNS lymphoma",
+          "leukaemia",
+          "leukemia",
+          "meningeal",
+          "carcinomatosis",
+          "medulloblastoma"
+        ],
+        "exclude": [
+          "pleural",
+          "peritoneal",
+          "ascitic",
+          "pericardial",
+          "joint",
+          "synovial",
+          "sputum",
+          "bronchial",
+          "BAL",
+          "biopsy",
+          "biopsies",
+          "bx",
+          "resection",
+          "excision",
+          "craniotomy",
+          "frozen",
+          "FS",
+          "skin",
+          "punch"
+        ],
+        "bare": true,
+        "bias": 2,
+        "fill": [
+          {
+            "field": "specimenType",
+            "from": "map",
+            "map": [
+              [
+                "\\blumbar\\s+puncture\\b|\\bLP\\b",
+                "Lumbar puncture"
+              ],
+              [
+                "\\bventricular\\b|\\bEVD\\b|\\bventriculostomy\\b",
+                "Ventricular"
+              ],
+              [
+                "\\bcisternal\\b",
+                "Cisternal"
+              ],
+              [
+                "\\bshunt\\b|\\breservoir\\b|\\bOmmaya\\b|\\bVP\\s+shunt\\b",
+                "Shunt / reservoir"
+              ]
+            ]
+          }
+        ]
+      },
+      "version": 1,
+      "generator": "cytology",
+      "generatorPath": "generators/cytology.js",
+      "schemaPath": "schemas/csf_cytology.json"
     }
   ]
 }

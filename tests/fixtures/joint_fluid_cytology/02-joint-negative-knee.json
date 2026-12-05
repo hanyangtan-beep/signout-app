@@ -1,0 +1,18 @@
+{
+  "templateId": "joint_fluid_cytology",
+  "values": {
+    "joint": "Knee",
+    "side": "Right",
+    "volume": "10",
+    "appearance": "Clear yellow",
+    "cytospin": 2,
+    "crystals": "None seen",
+    "adequacy": "Adequate",
+    "features": [
+      "Histiocytes / macrophages",
+      "Synovial lining cells"
+    ],
+    "interpretation": "No malignant cells"
+  },
+  "report": "Joint fluid, right knee\n\nReceived is 10 ml of clear yellow fluid, processed as cytospin (2 slides).\n\nThe cytospin (2 slides) is adequate for evaluation and shows histiocytes / macrophages and benign synovial lining cells. Polarised-light microscopy shows no birefringent crystals. There is no evidence of malignancy.\n\nJOINT FLUID, right knee - NO CRYSTALS IDENTIFIED; NO MALIGNANT CELLS\n\nCrystals were sought under polarised light and none were identified."
+}

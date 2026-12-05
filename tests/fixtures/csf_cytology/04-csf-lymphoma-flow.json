@@ -1,0 +1,18 @@
+{
+  "templateId": "csf_cytology",
+  "values": {
+    "specimenType": "Lumbar puncture",
+    "volume": "4",
+    "appearance": "Turbid",
+    "cytospin": 2,
+    "cellCount": "180",
+    "adequacy": "Adequate",
+    "features": [
+      "Discohesive atypical lymphoid / blast cells",
+      "Mitotic figures"
+    ],
+    "interpretation": "Malignant",
+    "malignantType": "Lymphoma / leukaemic infiltrate"
+  },
+  "report": "Cerebrospinal fluid, lumbar puncture\n\nReceived is 4 ml of turbid cerebrospinal fluid, processed as cytocentrifuge preparation (2 slides).\n\nThe cytocentrifuge preparation (2 slides) is adequate for evaluation and shows a discohesive population of atypical lymphoid / blast-like cells and mitotic figures. The nucleated cell count is 180/mm3. Features are those of lymphoma / leukaemic infiltrate.\n\nCEREBROSPINAL FLUID, lumbar puncture - LYMPHOMA / LEUKAEMIC INFILTRATE\n\nCorrelation with flow cytometry immunophenotyping, haematological studies and the clinical and neuroimaging findings is recommended."
+}

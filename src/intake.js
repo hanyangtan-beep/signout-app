@@ -141,7 +141,7 @@ function historyOf(lines) {
 // ---------- matching ----------
 
 const RESECTION_CTX = /\b(resection|excision|re-excision|\w+ectomy|wedge|lobectomy|dissection|debulking|amputation|enucleation|replacement|explant|turbt|turp|leep|lletz|cone|closure|reversal|revision)\b/i;
-const BIOPSY_CTX = /\b(biops(y|ies)|bx|punch|cores?|curett\w*|pipelle|polypectomy|emr|esd|fna|aspirate|smear|cytology|fluid|washing|urine|brushing|shave)\b/i;
+const BIOPSY_CTX = /\b(biops(y|ies)|bx|punch|cores?|curett\w*|pipelle|polypectomy|emr|esd|fna|aspirat(?:e|ion)|smear|cytology|fluid|washing|urine|brushing|sputum|lavage|bal|trap|csf|arthrocentesis|shave)\b/i;
 const CANCER_CTX = /\b(ca|carcinoma|cancer|malignan\w*|adenocarcinoma|tumou?r|gist|lymphoma|sarcoma|metasta\w*|mets?)\b/i;
 const NODE_STRONG = /\b(ln|slnb?|sentinel)\b/i;
 const NODE = /\b(lymph\s*nodes?|nodes?)\b/i;
@@ -150,7 +150,7 @@ const NODE = /\b(lymph\s*nodes?|nodes?)\b/i;
 // It is a node part when nothing else on the line names a site: "hemiglossectomy and neck
 // dissection" in one part still scores as the primary.
 const NECK_DISSECTION = /\bneck\s+dissections?\b/gi;
-const CYTO = /\b(fna|aspirate|smear|cytology|tbna|washing|fluid)\b/i;
+const CYTO = /\b(fna|aspirat(?:e|ion)|smear|cytology|tbna|washing|fluid|sputum|lavage|bal|trap|brushing|csf|arthrocentesis)\b/i;
 const MARGIN = /\bmargin\b/i;
 const CANCER_KINDS = ['cancer resection'];
 const RESECTION_KINDS = ['benign resection', 'cancer resection'];

@@ -3796,6 +3796,61 @@ await check('Exam Practice Mode isolates clinical draft, disables Drive Save, an
   }
 });
 
+await check('Cytology completion suite: respiratory, joint fluid and CSF intake routing, fields, auto snippets and reference galleries', async () => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  const verifyGallery = async (fieldId, minPhotos) => {
+    await page.locator(`.field[data-field="${fieldId}"] .ref-toggle`).first().click();
+    await page.waitForSelector(`.field[data-field="${fieldId}"] .ref-panel img`, { timeout: 5000 });
+    const pics = page.locator(`.field[data-field="${fieldId}"] .ref-panel img`);
+    const n = await pics.count();
+    assert(n >= minPhotos, `${fieldId} gallery holds ${n} photos, expected >= ${minPhotos}`);
+    for (let i = 0; i < n; i++) await pics.nth(i).scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      (fid) => [...document.querySelectorAll(`.field[data-field="${fid}"] .ref-panel img`)].every((im) => im.complete && im.naturalWidth > 0),
+      fieldId,
+      { timeout: 8000 }
+    );
+    await page.locator(`.field[data-field="${fieldId}"] .ref-toggle`).first().click();
+  };
+
+  // 1. Respiratory cytology: bronchial washing SCC + cell-block IHC in same paragraph + auto NSCC molecular snippet + gallery
+  let routed = await pasteAndBuild('Bronchial washing, RUL');
+  assert(routed === 'respiratory_cytology', `bronchial washing routed to ${routed}`);
+  await pickField('category', 'Malignant');
+  await pickField('malignantType', 'Squamous cell carcinoma');
+  await pickField('ihcP40', 'Positive');
+  await pickField('ihcTtf1', 'Negative');
+  let rep = await reportText();
+  assert(rep.includes('BRONCHIAL WASHING, RUL - SQUAMOUS CELL CARCINOMA (PSC: Malignant)'), `respiratory dx wrong: ${rep.slice(-350)}`);
+  assert(rep.includes('Immunostaining on the cell block shows the tumour cells to be positive for p40 and negative for TTF-1. Features are those of squamous cell carcinoma.'), 'cell-block IHC missing from microscopy paragraph');
+  assert(rep.includes('PD-L1 and molecular profiling'), 'NSCC molecular snippet missing');
+  await verifyGallery('category', 6);
+
+  // 2. Joint fluid cytology: knee aspirate with CPPD crystals + polarised-light gallery
+  routed = await pasteAndBuild('Joint fluid, right knee');
+  assert(routed === 'joint_fluid_cytology', `joint fluid routed to ${routed}`);
+  await pickField('crystals', 'Calcium pyrophosphate dihydrate (positively birefringent rhomboids)');
+  rep = await reportText();
+  assert(rep.includes('JOINT FLUID, right knee - CALCIUM PYROPHOSPHATE DIHYDRATE CRYSTALS IDENTIFIED'), `joint dx wrong: ${rep.slice(-300)}`);
+  assert(rep.includes('weakly positively birefringent crystals consistent with calcium pyrophosphate dihydrate (CPPD)'), 'CPPD polarised sentence missing');
+  await verifyGallery('crystals', 5);
+
+  // 3. CSF cytology: low-volume LP triggers caveat snippet + Checks info + gallery
+  routed = await pasteAndBuild('CSF, LP');
+  assert(routed === 'csf_cytology', `CSF LP routed to ${routed}`);
+  await page.fill('#f-A-volume', '1');
+  await page.locator('#f-A-volume').dispatchEvent('input');
+  await page.waitForTimeout(150);
+  const printedCsf = (await page.locator('#report-blocks .block .block-body').allInnerTexts()).join('\n');
+  assert(printedCsf.includes('CEREBROSPINAL FLUID, lumbar puncture - NEGATIVE FOR MALIGNANCY'), `CSF dx wrong: ${printedCsf.slice(-300)}`);
+  assert(printedCsf.includes('limited by the small sample volume received'), 'CSF low-volume caveat snippet missing');
+  assert(!printedCsf.includes('2 ml'), 'CSF low-volume threshold leaked into report text');
+  const chk = await checksText();
+  assert(/below the 2 ml adequacy threshold/.test(chk), `CSF Checks threshold missing: ${chk.slice(0, 200)}`);
+  await verifyGallery('interpretation', 6);
+  return 'respiratory SCC + IHC + gallery, joint fluid CPPD + gallery, CSF low-volume caveat + Checks + gallery verified';
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

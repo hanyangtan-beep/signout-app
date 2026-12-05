@@ -1,0 +1,1154 @@
+{
+ "id": "respiratory_cytology",
+ "version": 1,
+ "style": {
+  "british": true
+ },
+ "name": "Respiratory cytology (PSC)",
+ "shortName": "Respiratory · cytology",
+ "label": "Respiratory",
+ "organ": "Respiratory",
+ "system": "Cytology",
+ "kind": "cytology",
+ "rank": 670,
+ "aliases": [
+  "sputum",
+  "bronchial washing",
+  "bronchial aspirate",
+  "trap",
+  "lavage",
+  "BAL",
+  "bronchoalveolar lavage",
+  "brushing",
+  "bronchial brushing",
+  "respiratory cytology",
+  "papanicolaou"
+ ],
+ "match": {
+  "site": [
+   "sputum",
+   "bronchial washing",
+   "bronchial aspirate",
+   "bronchial trap",
+   "bronchial lavage",
+   "bronchoalveolar lavage",
+   "bronchoalveolar",
+   "BAL",
+   "bronchial brushing",
+   "bronchial brush",
+   "tracheal aspirate",
+   "endotracheal aspirate",
+   "respiratory cytology",
+   "bronchus",
+   "bronchial"
+  ],
+  "gate": "\\b(?:sputum|washing|washings|aspirate|aspiration|trap|lavage|BAL|brushing|brushings|brush|cytology|smear)\\b",
+  "procedure": [
+   "sputum",
+   "washing",
+   "aspirate",
+   "aspiration",
+   "trap",
+   "lavage",
+   "BAL",
+   "brushing",
+   "brush",
+   "cytology"
+  ],
+  "clinical": [
+   "lung mass",
+   "lung nodule",
+   "haemoptysis",
+   "hemoptysis",
+   "pneumonia",
+   "pneumocystis",
+   "PJP",
+   "PCP",
+   "TB",
+   "tuberculosis",
+   "bronchoscopy",
+   "lung ca",
+   "lung cancer"
+  ],
+  "exclude": [
+   "biopsy",
+   "biopsies",
+   "bx",
+   "cryobiopsy",
+   "core",
+   "forceps",
+   "resection",
+   "lobectomy",
+   "wedge",
+   "frozen",
+   "FS",
+   "margin",
+   "pleural",
+   "peritoneal",
+   "ascitic",
+   "pericardial",
+   "lymph node",
+   "LN",
+   "TBNA",
+   "EBUS-TBNA",
+   "bile duct",
+   "biliary",
+   "pancreatic",
+   "oesophageal",
+   "esophageal",
+   "gastric",
+   "bladder",
+   "ureteric",
+   "renal pelvic",
+   "joint",
+   "synovial",
+   "CSF",
+   "cerebrospinal"
+  ],
+  "bare": true,
+  "bias": 2,
+  "fill": [
+   {
+    "field": "specimenType",
+    "from": "map",
+    "map": [
+     [
+      "\\binduced\\s+sputum\\b|\\bsputum\\b.*\\binduced\\b",
+      "Sputum (induced)"
+     ],
+     [
+      "\\bsputum\\b",
+      "Sputum (spontaneous)"
+     ],
+     [
+      "\\bbronchoalveolar\\b|\\bBAL\\b",
+      "Bronchoalveolar lavage"
+     ],
+     [
+      "\\bbronchial\\s+brush(?:ing|ings)?\\b|\\bbrush(?:ing|ings)?\\b",
+      "Bronchial brushing"
+     ],
+     [
+      "\\bbronchial\\s+aspirate\\b|\\btrap\\b|\\btracheal\\s+aspirate\\b|\\bendotracheal\\s+aspirate\\b",
+      "Bronchial aspirate / trap"
+     ],
+     [
+      "\\bbronchial\\s+washing|\\bwashing\\b|\\blavage\\b",
+      "Bronchial washing"
+     ]
+    ]
+   },
+   {
+    "field": "specimenName",
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:spontaneous|induced|sputum|bronchial|bronchoalveolar|tracheal|endotracheal|respiratory|washing|washings|aspirate|aspiration|trap|lavage|BAL|brushing|brushings|brush|fluid|cytology|smear|specimen)\\b|[/]+"
+   }
+  ]
+ },
+ "specimenNoun": "respiratory cytology specimen",
+ "maxParts": 6,
+ "generator": "cytology",
+ "source": "Respiratory cytology (Papanicolaou Society of Cytopathology respiratory reporting system; Layfield LJ et al., Diagn Cytopathol 2016; PMC6161499). Alveolar macrophages required for lower-respiratory sputum adequacy. Cell-block IHC printed in the same microscopy paragraph.",
+ "caseFields": [],
+ "options": [
+  {
+   "$use": "includeHeader"
+  },
+  {
+   "id": "macro",
+   "label": "Generate the preparations line (received / processed as)",
+   "type": "checkbox",
+   "default": true
+  }
+ ],
+ "fields": [
+  {
+   "id": "specimenType",
+   "label": "Specimen",
+   "type": "select",
+   "options": [
+    "Sputum (spontaneous)",
+    "Sputum (induced)",
+    "Bronchial washing",
+    "Bronchial aspirate / trap",
+    "Bronchoalveolar lavage",
+    "Bronchial brushing"
+   ],
+   "default": "Sputum (spontaneous)"
+  },
+  {
+   "id": "specimenName",
+   "label": "Lobe / segment (optional)",
+   "type": "text",
+   "default": "",
+   "placeholder": "RUL / RML / RLL / LUL / LLL / RB3"
+  },
+  {
+   "id": "volume",
+   "label": "Volume (ml, optional)",
+   "type": "text",
+   "default": "",
+   "group": "Preparations",
+   "placeholder": "20"
+  },
+  {
+   "id": "appearance",
+   "label": "Appearance",
+   "type": "select",
+   "options": [
+    "Mucoid",
+    "Mucopurulent",
+    "Clear",
+    "Turbid",
+    "Blood-stained",
+    "Haemorrhagic",
+    "Purulent",
+    "Not stated"
+   ],
+   "default": "Mucoid",
+   "defaultByField": {
+    "field": "specimenType",
+    "map": {
+     "Sputum (spontaneous)": "Mucoid",
+     "Sputum (induced)": "Mucoid",
+     "Bronchial washing": "Clear",
+     "Bronchial aspirate / trap": "Mucoid",
+     "Bronchoalveolar lavage": "Clear",
+     "Bronchial brushing": "Not stated"
+    }
+   },
+   "group": "Preparations"
+  },
+  {
+   "$use": "smearsAir",
+   "default": 0
+  },
+  {
+   "$use": "smearsAlc",
+   "default": 2,
+   "defaultByField": {
+    "field": "specimenType",
+    "map": {
+     "Sputum (spontaneous)": 2,
+     "Sputum (induced)": 2,
+     "Bronchial washing": 0,
+     "Bronchial aspirate / trap": 0,
+     "Bronchoalveolar lavage": 0,
+     "Bronchial brushing": 2
+    }
+   }
+  },
+  {
+   "$use": "lbc"
+  },
+  {
+   "id": "cytospin",
+   "label": "Cytospin slides",
+   "type": "number",
+   "default": 0,
+   "defaultByField": {
+    "field": "specimenType",
+    "map": {
+     "Sputum (spontaneous)": 0,
+     "Sputum (induced)": 0,
+     "Bronchial washing": 2,
+     "Bronchial aspirate / trap": 2,
+     "Bronchoalveolar lavage": 2,
+     "Bronchial brushing": 0
+    }
+   },
+   "group": "Preparations"
+  },
+  {
+   "$use": "cellBlock",
+   "default": 0,
+   "defaultByField": {
+    "field": "specimenType",
+    "map": {
+     "Sputum (spontaneous)": 0,
+     "Sputum (induced)": 0,
+     "Bronchial washing": 1,
+     "Bronchial aspirate / trap": 1,
+     "Bronchoalveolar lavage": 1,
+     "Bronchial brushing": 0
+    }
+   }
+  },
+  {
+   "id": "adequacy",
+   "label": "Adequacy",
+   "type": "select",
+   "options": [
+    "Adequate",
+    "Adequate, limited by low cellularity",
+    "Inadequate"
+   ],
+   "default": "Adequate",
+   "group": "Adequacy",
+   "help": "Sputum requires alveolar macrophages to be representative of the lower respiratory tract."
+  },
+  {
+   "id": "inadequacyReason",
+   "label": "Reason for inadequacy",
+   "type": "select",
+   "options": [
+    "Squamous cells only, no alveolar macrophages: not representative of the lower respiratory tract",
+    "Virtually acellular specimen",
+    "Obscuring blood or inflammation",
+    "Degenerate cells only",
+    "Poor preservation"
+   ],
+   "default": "Squamous cells only, no alveolar macrophages: not representative of the lower respiratory tract",
+   "group": "Adequacy",
+   "showIf": {
+    "field": "adequacy",
+    "is": "Inadequate"
+   }
+  },
+  {
+   "id": "category",
+   "label": "PSC respiratory category",
+   "type": "select",
+   "options": [
+    "Non-diagnostic",
+    "Negative for malignancy",
+    "Atypical",
+    "Neoplasm",
+    "Suspicious for malignancy",
+    "Malignant"
+   ],
+   "default": "Negative for malignancy",
+   "group": "Category",
+   "reference": {
+    "title": "Respiratory cytology diagnostic categories (PSC / WHO)",
+    "intro": "Diagnostic cytomorphology across benign lower respiratory tract elements, reactive mimics, specific benign granulomatous and infectious lesions, pulmonary neuroendocrine tumours and overt lung malignancies. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Negative for malignancy — benign respiratory epithelium and adequacy",
+      "points": [
+       "Sputum adequacy requires pulmonary alveolar macrophages (often bearing dark carbon/anthracotic granules) to confirm lower respiratory tract sampling; oral squamous cells alone are non-diagnostic",
+       "Benign bronchial epithelial cells are tall columnar cells with uniform basal round-to-oval nuclei, fine chromatin, a crisp apical terminal bar and a tuft of cilia",
+       "Ciliocytophthoria (degenerative pinching-off of the apical ciliated cytoplasmic tuft leaving an anucleate ciliated fragment and a pyknotic basal nuclear remnant) is a benign finding in viral infection and irritation — do not mistake for malignancy"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/benign_ciliated_bronchial.jpg",
+        "caption": "Benign ciliated columnar bronchial epithelial cells in a bronchial washing specimen showing uniform basal nuclei, crisp apical terminal bars and intact ciliary tufts (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bronchial_cells_-_bronchial_wash_-_2_cropped_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/alveolar_macrophages_dq.jpg",
+        "caption": "Pulmonary alveolar macrophages in a bronchial washing specimen with abundant foamy vacuolated cytoplasm, fine dust/anthracotic pigment and bland oval-to-reniform nuclei — the adequacy hallmark of lower respiratory tract sampling (Diff-Quik stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Macrophages_in_bronchial_wash_specimen_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Atypical and reactive mimics — bronchial atypia and Creola bodies",
+      "points": [
+       "Reactive or reparative bronchial epithelial atypia (infection, asthma, intubation, infarction, radiotherapy or chemotherapy) shows nuclear enlargement, mild anisonucleosis and prominent nucleoli, yet retains smooth nuclear contours, cohesive sheet polarity and focal cilia",
+       "Creola bodies are compact three-dimensional papillary-like balls of hyperplastic respiratory epithelial cells shed in asthma and chronic bronchitis; search the periphery for terminal bars and cilia to avoid overcalling pulmonary adenocarcinoma",
+       "Reserve cell hyperplasia yields tight small clusters of dark uniform cells with scant cytoplasm mimicking small cell carcinoma, but lacks prominent nuclear moulding, apoptotic debris, tumour diathesis and brisk mitotic activity"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/reactive_bronchial_cells.jpg",
+        "caption": "Reactive bronchial epithelial cells showing mild nuclear enlargement, overlapping and distinct nucleoli while retaining peripheral cilia and smooth nuclear membranes alongside single benign ciliated cells (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Reactive_bronchial_cells_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/creola_bodies.jpg",
+        "caption": "Creola bodies: compact three-dimensional clusters of hyperplastic respiratory epithelial cells suspended in airway mucus, distinguished from adenocarcinoma by uniform nuclei, crisp peripheral terminal bars and visible cilia (H&E).",
+        "credit": "Atlas of Pulmonary Pathology, Wikimedia Commons (cropped)",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Creola_Bodies_versus_Spread_Through_Air_Spaces_(STAS)_(52178034075).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Specific benign lesions — granulomatous inflammation and infections",
+      "points": [
+       "Epithelioid granulomas appear as cohesive syncytial aggregates of histiocytes with elongated, curved ('footprint-shaped') nuclei and pale cytoplasm; always perform Ziehl-Neelsen and GMS stains plus microbiological correlation to exclude mycobacterial and fungal disease before favouring sarcoidosis",
+       "Opportunistic respiratory pathogens including Pneumocystis jirovecii, Aspergillus species, cytomegalovirus (CMV) and herpes simplex virus (HSV) can be diagnosed directly on smears, cytospins and cell blocks"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/epithelioid_granuloma_cb.jpg",
+        "caption": "Non-necrotising epithelioid granuloma on a lung cytology cell block composed of tightly aggregated epithelioid histiocytes with elongated oval nuclei and abundant pink cytoplasm (H&E cell block).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_lung_FNA_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/pneumocystis_foamy_cast.jpg",
+        "caption": "Pneumocystis jirovecii in a bronchial washing smear: characteristic frothy, honeycomb-like acellular alveolar cast amidst scattered alveolar macrophages (Pap stain).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pneumocystis_jiroveci-Foamy_alveolar_cast_in_a_bronchial_washing_specimen_(5437258358).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/cmv_pneumocytes.jpg",
+        "caption": "Cytomegalovirus (CMV) viral cytopathic effect in lung pneumocytes: striking cytomegaly and karyomegaly with a large basophilic 'owl's eye' intranuclear inclusion surrounded by a clear halo and coarse basophilic intracytoplasmic inclusions (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytomegalovirus_infection_(3786798300).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Neoplastic (PSC low-grade / WHO malignant) — pulmonary carcinoid tumour",
+      "points": [
+       "Cellular smears of uniform round-to-oval or plasmacytoid neuroendocrine cells arranged singly, in loose sheets or rosette-like groups with finely stippled 'salt-and-pepper' chromatin and inconspicuous nucleoli",
+       "Minimal nuclear moulding, absence of extensive crush artefact or necrosis, and low Ki-67 distinguish carcinoid tumour from small cell carcinoma; typical versus atypical carcinoid requires biopsy or resection for formal mitotic count and necrosis assessment"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/carcinoid_lung_cytology.jpg",
+        "caption": "Pulmonary carcinoid tumour cytology: loose cluster of monotonous round-to-oval neuroendocrine cells with evenly dispersed 'salt-and-pepper' chromatin, inconspicuous nucleoli and absence of moulding or necrosis (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Carcinoid_Tumor_of_Lung,_FNA_(5551214532).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Suspicious for malignancy / Malignant — pulmonary carcinoma",
+      "points": [
+       "Reserve 'Suspicious for malignancy' for specimens with genuine malignant cytological features that fall short in cell quantity or preservation for a definitive diagnosis",
+       "Definitive malignancy displays overt architectural disorganisation, loss of polarity, nuclear pleomorphism, irregular chromatin clumping, aberrant nuclear contours and tumour diathesis, subtyped by morphology and cell-block IHC into squamous cell carcinoma, adenocarcinoma or small cell carcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/scc_bronchial_wash_pap.jpg",
+        "caption": "Keratinising squamous cell carcinoma in a bronchial washing specimen: intensely orangeophilic malignant caudate/tadpole cell with an angulated ink-black pyknotic nucleus amidst atypical squamous cells and acute inflammation (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma,_Bronchial_Washing,_Pap_Stain_(8695759125).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/adeno_lung_cytology.jpg",
+        "caption": "Pulmonary adenocarcinoma cytology: cohesive acinar clusters and sheets of malignant glandular cells with eccentric round-to-oval vesicular nuclei, prominent macronucleoli and delicate vacuolated cytoplasm (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_lung,_FNA_(5435902375).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/sclc_bronchial_brush_pap.jpg",
+        "caption": "Small cell carcinoma in a bronchial brushing specimen: tight cohesive clusters and dispersed small malignant cells with scant cytoplasm, finely granular 'salt-and-pepper' chromatin, prominent nuclear moulding and crush artefact (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_carcinoma_-_BRB_--_very_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "neoplasmType",
+   "label": "Neoplasm type",
+   "type": "select",
+   "options": [
+    "Carcinoid / neuroendocrine tumour",
+    "Pulmonary hamartoma",
+    "Salivary gland-type neoplasm",
+    "Neoplasm, not further classified"
+   ],
+   "default": "Carcinoid / neuroendocrine tumour",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "Neoplasm"
+   }
+  },
+  {
+   "id": "malignantType",
+   "label": "Malignant category",
+   "type": "select",
+   "options": [
+    "Squamous cell carcinoma",
+    "Adenocarcinoma",
+    "Small cell carcinoma",
+    "Non-small cell carcinoma, favour adenocarcinoma",
+    "Non-small cell carcinoma, favour squamous cell carcinoma",
+    "Non-small cell carcinoma, NOS",
+    "Metastatic carcinoma",
+    "Other malignancy"
+   ],
+   "default": "Adenocarcinoma",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": [
+     "Suspicious for malignancy",
+     "Malignant"
+    ]
+   },
+   "reference": {
+    "title": "Pulmonary malignancy subtypes and cell-block IHC",
+    "intro": "Cytomorphological and cell-block immunohistochemical comparison of pulmonary squamous cell carcinoma, adenocarcinoma, small cell neuroendocrine carcinoma and carcinoid tumour (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Squamous cell carcinoma",
+      "points": [
+       "Keratinising squamous cell carcinoma exhibits dense orangeophilic cytoplasm on Pap stain, caudate/tadpole and fibre cells, opaque pyknotic 'India-ink' angulated nuclei and necrotic keratinaceous debris",
+       "Non-keratinising squamous cell carcinoma forms cohesive sheets with dense sharp-bordered cyanophilic cytoplasm and coarse irregular chromatin; confirm on cell block with diffuse strong nuclear p40 positivity (TTF-1 and napsin A negative)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/scc_bronchial_wash_pap.jpg",
+        "caption": "Keratinising squamous cell carcinoma in a bronchial washing specimen: intensely orangeophilic malignant caudate/tadpole cell with an angulated ink-black pyknotic nucleus amidst atypical squamous cells and acute inflammation (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma,_Bronchial_Washing,_Pap_Stain_(8695759125).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/scc_p40_ihc.jpg",
+        "caption": "Pulmonary squamous cell carcinoma immunohistochemistry: strong, diffuse nuclear p40 positivity confirming squamous differentiation (p40 IHC).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_p40_immunostain_Case_275_Biopsy_(9574446976).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Adenocarcinoma",
+      "points": [
+       "Cohesive three-dimensional acinar, papillary or morular clusters with smooth outer community borders, eccentric vesicular nuclei, prominent cherry-red macronucleoli and intracytoplasmic mucin vacuoles",
+       "Confirm pulmonary adenocarcinoma on cell block with nuclear TTF-1 and granular cytoplasmic napsin A (p40 negative); apply CK7, CK20 and site-specific markers when metastasis is in the differential"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/adeno_lung_cytology.jpg",
+        "caption": "Pulmonary adenocarcinoma cytology: cohesive acinar clusters and sheets of malignant glandular cells with eccentric round-to-oval vesicular nuclei, prominent macronucleoli and delicate vacuolated cytoplasm (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_lung,_FNA_(5435902375).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/adeno_ttf1_ihc.jpg",
+        "caption": "Primary pulmonary adenocarcinoma immunohistochemistry: crisp diffuse nuclear TTF-1 positivity confirming pulmonary glandular lineage (TTF-1 IHC).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_-_TTF-1_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Small cell neuroendocrine carcinoma",
+      "points": [
+       "Cohesive clusters, single-file chains and dispersed fragile bare nuclei (~2–3× lymphocyte size) with virtually absent cytoplasm, finely dispersed 'salt-and-pepper' chromatin, inconspicuous nucleoli, marked nuclear moulding, apoptotic bodies and linear crush artefact",
+       "Confirm neuroendocrine differentiation on cell block with synaptophysin, chromogranin A, CD56 and/or INSM1; TTF-1 is positive in ~85–90% of pulmonary small cell carcinomas and Ki-67 is very high (typically >70–80%)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/sclc_bronchial_brush_pap.jpg",
+        "caption": "Small cell carcinoma in a bronchial brushing specimen: tight cohesive clusters and dispersed small malignant cells with scant cytoplasm, finely granular 'salt-and-pepper' chromatin, prominent nuclear moulding and crush artefact (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_carcinoma_-_BRB_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Carcinoid tumour (pulmonary neuroendocrine tumour)",
+      "points": [
+       "Monotonous round-to-oval or plasmacytoid cells with eccentric smooth nuclei, evenly stippled 'salt-and-pepper' chromatin, inconspicuous nucleoli and rosette-like clusters without overt moulding or necrosis",
+       "Strong diffuse synaptophysin and chromogranin A positivity with low Ki-67 proliferation index supports carcinoid tumour; avoid grading typical versus atypical carcinoid on cytology alone"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/carcinoid_lung_cytology.jpg",
+        "caption": "Pulmonary carcinoid tumour cytology: loose cluster of monotonous round-to-oval neuroendocrine cells with evenly dispersed 'salt-and-pepper' chromatin, inconspicuous nucleoli and absence of moulding or necrosis (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Carcinoid_Tumor_of_Lung,_FNA_(5551214532).jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "favourPrimary",
+   "label": "Favoured primary (metastatic)",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Consistent with breast primary",
+    "Consistent with colorectal primary",
+    "Consistent with gastric primary",
+    "Consistent with renal primary",
+    "Consistent with head and neck primary",
+    "Consistent with the known primary",
+    "Primary site undetermined"
+   ],
+   "default": "Not stated",
+   "group": "Category",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": [
+       "Suspicious for malignancy",
+       "Malignant"
+      ]
+     },
+     {
+      "field": "malignantType",
+      "is": "Metastatic carcinoma"
+     }
+    ]
+   }
+  },
+  {
+   "id": "otherMalignancy",
+   "label": "Other malignancy (specify)",
+   "type": "text",
+   "default": "",
+   "group": "Category",
+   "placeholder": "e.g. large cell neuroendocrine carcinoma / lymphoma / melanoma",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": [
+       "Suspicious for malignancy",
+       "Malignant"
+      ]
+     },
+     {
+      "field": "malignantType",
+      "is": "Other malignancy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "features",
+   "label": "Microscopic findings",
+   "type": "multiselect",
+   "options": [
+    "Alveolar macrophages",
+    "Benign bronchial epithelium",
+    "Ciliocytophthoria",
+    "Goblet-cell hyperplasia",
+    "Squamous metaplasia",
+    "Reactive / reparative atypia",
+    "Curschmann spirals",
+    "Charcot-Leyden crystals",
+    "Creola bodies",
+    "Ferruginous bodies",
+    "Haemosiderin-laden macrophages",
+    "Eosinophils",
+    "Acute inflammation",
+    "Granuloma",
+    "Fungal elements",
+    "Pneumocystis",
+    "Viral cytopathic effect",
+    "Three-dimensional glandular clusters",
+    "Keratinised atypical squamous cells",
+    "Small cells with nuclear moulding",
+    "Marked pleomorphism",
+    "Prominent nucleoli",
+    "Necrosis"
+   ],
+   "default": [
+    "Alveolar macrophages",
+    "Benign bronchial epithelium"
+   ],
+   "group": "Microscopy",
+   "reference": {
+    "title": "Respiratory cytological features, benign structures and organisms",
+    "intro": "Visual key to lower respiratory tract adequacy elements, reactive mimics, classic benign acellular structures, pigment-laden macrophages, opportunistic pathogens and granulomas (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Benign respiratory elements and reactive mimics",
+      "points": [
+       "Alveolar macrophages (with foamy cytoplasm and dusty anthracotic carbon pigment) establish lower respiratory tract adequacy in sputum and BAL",
+       "Verify cilia and terminal bars along the outer border of three-dimensional bronchial clusters (Creola bodies and reactive hyperplasia) before considering adenocarcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/benign_ciliated_bronchial.jpg",
+        "caption": "Benign ciliated columnar bronchial epithelial cells in a bronchial washing specimen showing uniform basal nuclei, crisp apical terminal bars and intact ciliary tufts (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bronchial_cells_-_bronchial_wash_-_2_cropped_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/alveolar_macrophages_dq.jpg",
+        "caption": "Pulmonary alveolar macrophages in a bronchial washing specimen with abundant foamy vacuolated cytoplasm, fine dust/anthracotic pigment and bland oval-to-reniform nuclei — the adequacy hallmark of lower respiratory tract sampling (Diff-Quik stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Macrophages_in_bronchial_wash_specimen_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/reactive_bronchial_cells.jpg",
+        "caption": "Reactive bronchial epithelial cells showing mild nuclear enlargement, overlapping and distinct nucleoli while retaining peripheral cilia and smooth nuclear membranes alongside single benign ciliated cells (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Reactive_bronchial_cells_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/creola_bodies.jpg",
+        "caption": "Creola bodies: compact three-dimensional clusters of hyperplastic respiratory epithelial cells suspended in airway mucus, distinguished from adenocarcinoma by uniform nuclei, crisp peripheral terminal bars and visible cilia (H&E).",
+        "credit": "Atlas of Pulmonary Pathology, Wikimedia Commons (cropped)",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Creola_Bodies_versus_Spread_Through_Air_Spaces_(STAS)_(52178034075).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Benign structures and pigment — Charcot-Leyden crystals, ferruginous bodies, siderophages and Curschmann spirals",
+      "points": [
+       "Charcot-Leyden crystals: slender hexagonal bipyramidal eosinophilic/orangeophilic crystals formed from eosinophil galectin-10 in asthma, allergic bronchopulmonary aspergillosis and eosinophilic pneumonia",
+       "Curschmann spirals: tightly coiled basophilic inspissated bronchiolar mucin casts with a dark axial core and paler translucent feathery outer sheath, common in smokers, chronic bronchitis and asthma",
+       "Ferruginous (asbestos) bodies: golden-brown iron-protein coated mineral fibres displaying characteristic beaded shafts and dumbbell-shaped terminal clubs, staining intensely blue on Perls Prussian blue",
+       "Haemosiderin-laden macrophages (siderophages): coarse refractile golden-brown intracytoplasmic granules (positive on Perls iron stain), indicating alveolar haemorrhage, pulmonary congestion or infarction"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/charcot_leyden_bal.jpg",
+        "caption": "Charcot-Leyden crystals in a BAL cell block: slender eosinophilic bipyramidal needle-like crystals surrounded by numerous bilobed eosinophils (H&E cell block).",
+        "credit": "Atlas of Medical Foreign Bodies, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Charcot-Leyden_crystals_in_a_BAL_specimen_(50946638048).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/ferruginous_bodies_wash.jpg",
+        "caption": "Ferruginous (asbestos) bodies in a bronchial washing specimen: golden-brown beaded mineral fibres with distinctive dumbbell-shaped bulbous ends (Pap stain).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Asbestosis_-_Asbestos_bodies_(7468457674).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/siderophages_bal.jpg",
+        "caption": "Haemosiderin-laden alveolar macrophages (siderophages) in a BAL specimen packed with coarse golden-brown intracytoplasmic haemosiderin granules (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Siderophages_in_BAL_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Infectious organisms — Pneumocystis jirovecii, Aspergillus and viral cytopathic effect",
+      "points": [
+       "Pneumocystis jirovecii: frothy, honeycomb-like acellular alveolar casts on Pap/Diff-Quik/H&E; GMS highlights clustered 5–7 µm cup-, helmet- or crescent-shaped collapsed cysts with dark central intracystic dots (non-budding)",
+       "Aspergillus species: uniform 3–6 µm septate hyphae with acute (~45°) dichotomous branching on Pap or GMS; fruiting conidial heads (vesicle with radiating phialides and conidia) appear when the fungus grows in air-exposed cavities or bronchi",
+       "Cytomegalovirus (CMV): enlarged cells with a prominent basophilic 'owl's eye' intranuclear inclusion surrounded by a clear halo and granular basophilic cytoplasmic inclusions; herpes simplex virus (HSV) displays multinucleation, nuclear moulding and marginated chromatin with ground-glass nuclei"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/pneumocystis_foamy_cast.jpg",
+        "caption": "Pneumocystis jirovecii in a bronchial washing smear: characteristic frothy, honeycomb-like acellular alveolar cast amidst scattered alveolar macrophages (Pap stain).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pneumocystis_jiroveci-Foamy_alveolar_cast_in_a_bronchial_washing_specimen_(5437258358).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/pneumocystis_gms.jpg",
+        "caption": "Pneumocystis jirovecii in a bronchial washing specimen on Grocott methenamine silver (GMS) stain: tight cluster of dark brown-black collapsed cup- and helmet-shaped cysts displaying characteristic central intracystic dots.",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pneumoycystis_in_bronchial_washing_specimen-GMS_stain_(4962473396).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/aspergillus_bronchial_wash.jpg",
+        "caption": "Aspergillus species in a bronchial washing specimen: diagnostic fruiting conidial head comprising a stalked conidiophore, swollen vesicle and radiating conidia (Pap stain).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Aspergillus_conidial_head_in_a_bronchial_washing_specimen_(5390385249).jpg"
+       },
+       {
+        "src": "assets/reference/respiratory_cytology/cmv_pneumocytes.jpg",
+        "caption": "Cytomegalovirus (CMV) viral cytopathic effect in lung pneumocytes: striking cytomegaly and karyomegaly with a large basophilic 'owl's eye' intranuclear inclusion surrounded by a clear halo and coarse basophilic intracytoplasmic inclusions (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytomegalovirus_infection_(3786798300).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Granulomatous inflammation",
+      "points": [
+       "Cohesive syncytial aggregates of epithelioid histiocytes with elongated, curved ('footprint-' or 'carrot-shaped') nuclei and indistinct cell borders, with or without multinucleated giant cells and background necrosis",
+       "Always perform Ziehl-Neelsen (acid-fast bacilli) and GMS (fungi) stains on cell block or smears and correlate with mycobacterial culture and PCR"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/respiratory_cytology/epithelioid_granuloma_cb.jpg",
+        "caption": "Non-necrotising epithelioid granuloma on a lung cytology cell block composed of tightly aggregated epithelioid histiocytes with elongated oval nuclei and abundant pink cytoplasm (H&E cell block).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_lung_FNA_--_intermed_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "additionalFindings",
+   "label": "Additional findings (free text, appended to microscopy)",
+   "type": "textarea",
+   "default": "",
+   "group": "Microscopy",
+   "placeholder": "e.g. Background mucoid exudate with occasional anthracotic pigment-laden macrophages"
+  },
+  {
+   "id": "ihcTtf1",
+   "label": "TTF-1 (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "ihcP40",
+   "label": "p40 (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "ihcNapsin",
+   "label": "Napsin A (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "ihcSyn",
+   "label": "Synaptophysin (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "ihcCg",
+   "label": "Chromogranin A (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "ihcInsm1",
+   "label": "INSM1 (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "ihcCk7",
+   "label": "CK7 (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "ihcCk20",
+   "label": "CK20 (cell block)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Positive",
+    "Focal positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "stainsPending",
+   "label": "Special stains / immunocytochemistry pending",
+   "type": "checkbox",
+   "default": false,
+   "group": "Ancillary"
+  },
+  {
+   "id": "ancillary",
+   "label": "Additional ancillary / special stains (same paragraph)",
+   "type": "textarea",
+   "default": "",
+   "group": "Ancillary",
+   "placeholder": "e.g. GMS stain highlights clustered cup- and helmet-shaped cysts consistent with Pneumocystis jirovecii"
+  }
+ ],
+ "snippets": [
+  {
+   "id": "resp_nd_sputum",
+   "label": "Non-diagnostic sputum: lower-respiratory sampling caveat",
+   "auto": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Non-diagnostic"
+     },
+     {
+      "field": "specimenType",
+      "is": [
+       "Sputum (spontaneous)",
+       "Sputum (induced)"
+      ]
+     }
+    ]
+   },
+   "text": "This sputum sample is not representative of the lower respiratory tract and does not exclude malignancy or infection. Repeat deep-cough or induced sputum collection, or bronchoscopic sampling, is recommended if clinically indicated."
+  },
+  {
+   "id": "resp_nd_other",
+   "label": "Non-diagnostic respiratory specimen: sampling caveat",
+   "auto": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Non-diagnostic"
+     },
+     {
+      "field": "specimenType",
+      "not": [
+       "Sputum (spontaneous)",
+       "Sputum (induced)"
+      ]
+     }
+    ]
+   },
+   "text": "A non-diagnostic respiratory cytology specimen does not exclude malignancy (estimated risk of malignancy approximately 40-43% in the Papanicolaou Society of Cytopathology system, varying by modality). Clinical and radiological correlation and repeat sampling are suggested."
+  },
+  {
+   "id": "resp_rom_atypical",
+   "label": "PSC Atypical: ROM and follow-up",
+   "auto": {
+    "field": "category",
+    "is": "Atypical"
+   },
+   "text": "In the Papanicolaou Society of Cytopathology respiratory system, the Atypical category carries an estimated risk of malignancy of approximately 44-54%. Clinical and radiological correlation and repeat sampling or tissue biopsy are recommended as clinically indicated."
+  },
+  {
+   "id": "resp_rom_neoplasm",
+   "label": "PSC Neoplasm: histological correlation",
+   "auto": {
+    "field": "category",
+    "is": "Neoplasm"
+   },
+   "text": "In the Papanicolaou Society of Cytopathology respiratory system, definitive subclassification of a neoplasm requires histological correlation and/or tissue biopsy as clinically indicated."
+  },
+  {
+   "id": "resp_rom_suspicious",
+   "label": "PSC Suspicious for malignancy: ROM and tissue confirmation",
+   "auto": {
+    "field": "category",
+    "is": "Suspicious for malignancy"
+   },
+   "text": "In the Papanicolaou Society of Cytopathology respiratory system, Suspicious for malignancy carries an estimated risk of malignancy of approximately 82-88%. Histological confirmation by tissue biopsy is advised before definitive therapy."
+  },
+  {
+   "id": "resp_stains_pending",
+   "label": "Special stains / immunocytochemistry pending",
+   "auto": {
+    "field": "stainsPending",
+    "truthy": true
+   },
+   "text": "Further special stains / immunocytochemistry are pending; a supplementary report will follow."
+  },
+  {
+   "id": "resp_gms_zn",
+   "label": "GMS / ZN pending on granuloma or fungal elements",
+   "auto": {
+    "field": "features",
+    "is": [
+     "Granuloma",
+     "Fungal elements"
+    ]
+   },
+   "text": "Ziehl-Neelsen (ZN) and Grocott methenamine silver (GMS) stains are pending to evaluate for mycobacterial and fungal organisms; a supplementary report will follow. Correlation with microbiological culture is advised."
+  },
+  {
+   "id": "resp_nscc_molecular",
+   "label": "Malignant NSCC: molecular / PD-L1 referral",
+   "auto": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Malignant"
+     },
+     {
+      "field": "malignantType",
+      "is": [
+       "Adenocarcinoma",
+       "Squamous cell carcinoma",
+       "Non-small cell carcinoma, favour adenocarcinoma",
+       "Non-small cell carcinoma, favour squamous cell carcinoma",
+       "Non-small cell carcinoma, NOS"
+      ]
+     }
+    ]
+   },
+   "text": "Cell block material may be evaluated for predictive biomarker testing (PD-L1 and molecular profiling including EGFR, ALK, ROS1, BRAF, KRAS, MET, RET and NTRK) as clinically indicated; please liaise with the laboratory if reflex testing is required."
+  },
+  {
+   "id": "resp_neg_caveat",
+   "label": "Negative respiratory cytology caveat",
+   "text": "A negative respiratory cytology result does not exclude malignancy; correlation with imaging and tissue sampling is advised if clinical suspicion persists."
+  }
+ ],
+ "example": {
+  "caseTitle": "",
+  "options": {
+   "includeHeader": false,
+   "macro": true
+  },
+  "parts": [
+   {
+    "label": "A",
+    "values": {
+     "specimenType": "Sputum (spontaneous)",
+     "specimenName": "",
+     "volume": "",
+     "appearance": "Mucoid",
+     "smearsAir": 0,
+     "smearsAlc": 2,
+     "lbc": false,
+     "cytospin": 0,
+     "cellBlock": 0,
+     "adequacy": "Adequate",
+     "inadequacyReason": "Squamous cells only, no alveolar macrophages: not representative of the lower respiratory tract",
+     "category": "Negative for malignancy",
+     "neoplasmType": "Carcinoid / neuroendocrine tumour",
+     "malignantType": "Adenocarcinoma",
+     "favourPrimary": "Not stated",
+     "otherMalignancy": "",
+     "features": [
+      "Alveolar macrophages",
+      "Benign bronchial epithelium"
+     ],
+     "additionalFindings": "",
+     "ihcTtf1": "Not performed",
+     "ihcP40": "Not performed",
+     "ihcNapsin": "Not performed",
+     "ihcSyn": "Not performed",
+     "ihcCg": "Not performed",
+     "ihcInsm1": "Not performed",
+     "ihcCk7": "Not performed",
+     "ihcCk20": "Not performed",
+     "stainsPending": false,
+     "ancillary": ""
+    }
+   }
+  ]
+ },
+ "macroExtract": {
+  "volume": {
+   "concept": "volume",
+   "unit": "ml"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "templateId": "csf_cytology",
+  "values": {
+    "specimenType": "Lumbar puncture",
+    "volume": "1",
+    "appearance": "Clear and colourless",
+    "cytospin": 2,
+    "cellCount": "1",
+    "adequacy": "Adequate",
+    "features": [
+      "Lymphocytes",
+      "Monocytes / macrophages"
+    ],
+    "interpretation": "Negative for malignancy"
+  },
+  "report": "Cerebrospinal fluid, lumbar puncture\n\nReceived is 1 ml of clear and colourless cerebrospinal fluid, processed as cytocentrifuge preparation (2 slides).\n\nThe cytocentrifuge preparation (2 slides) is adequate for evaluation and shows lymphocytes and monocytes / macrophages. The nucleated cell count is 1/mm3. There is no evidence of malignancy.\n\nCEREBROSPINAL FLUID, lumbar puncture - NEGATIVE FOR MALIGNANCY\n\nThe sensitivity of cerebrospinal fluid cytology for detecting malignancy is limited by the small sample volume received. Repeat sampling with a larger volume is recommended if leptomeningeal involvement remains clinically suspected."
+}

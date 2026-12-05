@@ -1,0 +1,13 @@
+{
+  "templateId": "respiratory_cytology",
+  "values": {
+    "specimenType": "Sputum (spontaneous)",
+    "appearance": "Mucoid",
+    "smearsAlc": 2,
+    "adequacy": "Inadequate",
+    "inadequacyReason": "Squamous cells only, no alveolar macrophages: not representative of the lower respiratory tract",
+    "category": "Non-diagnostic",
+    "features": []
+  },
+  "report": "Sputum\n\nReceived is a mucoid sputum specimen, processed as direct smears (2 slides).\n\nThe smears (2 slides) are inadequate for evaluation (squamous cells only, no alveolar macrophages: not representative of the lower respiratory tract).\n\nSPUTUM - NON-DIAGNOSTIC, SQUAMOUS CELLS ONLY, NO ALVEOLAR MACROPHAGES; NOT REPRESENTATIVE OF THE LOWER RESPIRATORY TRACT (PSC: Non-diagnostic)\n\nThis sputum sample is not representative of the lower respiratory tract and does not exclude malignancy or infection. Repeat deep-cough or induced sputum collection, or bronchoscopic sampling, is recommended if clinically indicated."
+}

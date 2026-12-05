@@ -1,10 +1,10 @@
 # Cytology suite — build record
 
-Shipped 2026-09-11. Six templates, kind `cytology`, system Cytology, one shared generator (`generators/cytology.js`). Schemas are written by `scripts/gen-cytology-schemas.py` (re-run it after editing; do not hand-edit the JSON). Exception: `cervical_cytology.json` is hand-edited since Phase 55 (2026-10-07) and the script skips it; see `docs/specs/cervical-cytology-descriptions.md`. No rapid on-site evaluation fields: the service does not offer ROSE, so adequacy is assessed on the final preparations only.
+Shipped 2026-09-11 (initial 6 templates) and extended 2026-12-05 (Cytology Completion Batch: `respiratory_cytology`, `joint_fluid_cytology`, `csf_cytology` — 9 cytology templates total, kind `cytology`, system `Cytology`, one shared generator `generators/cytology.js`). The three newer schemas (`respiratory_cytology.json`, `joint_fluid_cytology.json`, `csf_cytology.json`) and `cervical_cytology.json` are maintained directly as JSON; no rapid on-site evaluation fields are included (adequacy is assessed on the final preparations only).
 
 ## Templates
 
-| id | Classification | Category tag | ROM line |
+| id | Classification | Category tag | ROM / comment |
 | --- | --- | --- | --- |
 | `thyroid_fna` | Bethesda 2023 (I–VI) | `(Bethesda II: Benign)` | I 13% (5–20), II 4% (2–7), III 22% (13–30), IV 30% (23–34), V 74% (67–83), VI 97% (97–100) |
 | `salivary_fna` | Milan 2nd edition (I, II, III, IVa, IVb SUMP, V, VI) | `(Milan IVb: SUMP)` | I 15%, II 11%, III 30%, IVa < 3%, IVb 35%, V 83%, VI 98% |
@@ -12,6 +12,9 @@ Shipped 2026-09-11. Six templates, kind `cytology`, system Cytology, one shared 
 | `effusion_cytology` | International System (ND / NFM / AUS / SFM / MAL) | `(TIS: Malignant)` | ND 17%, NFM 21%, AUS 66%, SFM 82%, MAL 99% |
 | `urine_cytology` | Paris System 2.0 (ND / NHGUC / AUC / SHGUC / HGUC / Other); LGUN as a flag under NHGUC | `(Paris System: NHGUC)` | none by design — Paris 2.0 gives ranges, not point estimates; follow-up snippet for AUC instead |
 | `cervical_cytology` | Bethesda 2014; LBC or conventional; HPV result line | `(NILM)` / `(HSIL)` | none; colposcopy / co-test snippets |
+| `respiratory_cytology` | Papanicolaou Society of Cytopathology (PSC) respiratory system (ND / NFM / Atypical / Neoplasm / SFM / Malignant) | `(PSC: Malignant)` | ND sampling caveat (40–43%), Atypical 44–54%, SFM 82–88%; GMS/ZN pending on granuloma/fungi; NSCC molecular/PD-L1 referral; cell-block IHC in microscopy paragraph |
+| `joint_fluid_cytology` | None (no house reporting system) | none | First-class polarised-light crystal exam (MSU / CPPD / both / none / not assessed); auto snippets for crystals sought (negative) and culture correlation (purulent) |
+| `csf_cytology` | None (no house reporting system) | none | Cytocentrifuge preparation line; auto low-volume sampling caveat (< 2 ml, threshold in Checks only); cell-block / flow-cytometry correlation snippets on malignancy |
 
 ## Report shape
 
