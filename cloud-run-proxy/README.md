@@ -1,12 +1,16 @@
 # Han Sign-out — Vertex AI Cloud Run Proxy (`us-central1`)
 
-Thin HTTPS proxy connecting **`https://hanyangtan-beep.github.io/signout-app/`** to Google Cloud Vertex AI on project `han-signout-app`.
+Thin HTTPS + WebSocket proxy connecting **`https://hanyangtan-beep.github.io/signout-app/`** (and optional private PathExam origins via `EXTRA_ALLOWED_ORIGINS`) to Google Cloud Vertex AI on project `han-signout-app`.
 
-## Security & Routing
-- **CORS:** Allows only `https://hanyangtan-beep.github.io` (plus `localhost` when `ALLOW_LOCALHOST=true`).
-- **Auth:** Verifies the browser's Google OAuth token from `src/gauth.js` and checks its salted SHA-256 email digest against the 7 `BUILT_IN_ALLOWED` digests from `src/gate.js`.
-- **PHI guard:** Rejects HKIDs, patient honorifics, phone numbers, DOB mentions, and accession numbers with HTTP 400 before calling Vertex AI.
-- **Automatic fallback:** Escalates cancer resections/biomarkers to `gemini-4-neon` (`MEDIUM`, `maxOutputTokens: 8192`) and falls back automatically to `gemini-3.8-flash` (`MEDIUM`) and `gemini-4-hydrogen` (`MEDIUM`) on transient `403`/`429` errors.
+## Security & Routing (v2.0 — Han Bridge Protocol v2)
+- **CORS:** Allows `https://hanyangtan-beep.github.io`, optional comma-separated `EXTRA_ALLOWED_ORIGINS` (e.g. private PathExam Tailscale HTTPS origin set as a Cloud Run env var, never committed), and `localhost` when `ALLOW_LOCALHOST=true`.
+- **Auth:** Verifies the Google OAuth Bearer token and checks its salted SHA-256 email digest against the 7 `BUILT_IN_ALLOWED` digests from `src/gate.js`. WebSocket connections on `/v1/live/viva` accept either an HTTP Upgrade `Authorization: Bearer` header or a mandatory first JSON frame `{ "type": "auth", "token": "..." }` within 5 s (query-string tokens are rejected).
+- **PHI guard:** Rejects HKIDs, patient honorifics, phone numbers, DOB mentions, and accession numbers (both `S26-12345` and `26ZZ012345` formats) with HTTP 400 (or WS close `4400`) before calling Vertex AI. Clinical stems like `F42, thyroid nodule` pass cleanly.
+- **Clinical & Exam routing (env-overridable `MODEL_CARBON`, `MODEL_NEON`, `MODEL_HYDROGEN`, `MODEL_FLASH_38`, `MODEL_FLASH_LITE`, `MODEL_LIVE`, `MODEL_TTS`, `MODEL_EMBED`):**
+  - Clinical: cancer resections/biomarkers/audit → `gemini-4-neon` (`MEDIUM`), biopsies → `gemini-3.8-flash` (`LOW`), intake/macro/extract → `gemini-3.5-flash-lite` (`LOW`), label vision → `gemini-3.8-flash` (`LOW`).
+  - Exam REST (`POST /v1/ai`): `exam_essay` & `exam_viva_debrief` → `gemini-4-carbon` (`HIGH`) → `gemini-4-neon` (`HIGH`); `exam_mcq_emq` → `gemini-4-carbon` (`HIGH`) or `gemini-4-hydrogen` (`MEDIUM` via `modelTier: "fast"`); `exam_answer_diff` & `exam_note_draft` → `gemini-4-neon` (`MEDIUM`).
+  - Live Viva (`wss://…/v1/live/viva`): relays 16 kHz PCM audio and optional tissue-only JPEG viewport frames to `gemini-4-live` with a hard server-side station cutoff (`maxSessionSeconds`, default 480 s, ceiling 900 s).
+  - Audio & Embeddings: `POST /v1/tts` (`gemini-3.8-flash-tts`) and `POST /v1/embed` (`gemini-embedding-2`, 256–3072 dims).
 - **No static keys:** Cloud Run authenticates to Vertex AI using the attached `signout-ai-proxy` service account via ADC.
 
 ## Deploy via Google Cloud Shell (No local `gcloud` or Python 3.10+ required)
@@ -24,9 +28,13 @@ gcloud run deploy signout-vertex-proxy \
   --region us-central1 \
   --service-account signout-ai-proxy@han-signout-app.iam.gserviceaccount.com \
   --allow-unauthenticated \
+  --timeout 960 \
+  --session-affinity \
   --set-env-vars GOOGLE_CLOUD_PROJECT=han-signout-app,VERTEX_LOCATION=global,ALLOWED_ORIGIN=https://hanyangtan-beep.github.io \
   --max-instances 3 \
   --memory 512Mi
 ```
 
-3. Once deployed, delete your temporary local service-account key file and revoke it under **IAM & Admin → Service Accounts → `signout-ai-proxy` → Keys**.
+*(To allow PathExam over private Tailscale HTTPS, append `,EXTRA_ALLOWED_ORIGINS=https://<your-private-tailscale-host>` in Cloud Shell without committing that hostname to GitHub.)*
+
+3. Once deployed, delete any temporary local service-account key file and revoke it under **IAM & Admin → Service Accounts → `signout-ai-proxy` → Keys**.

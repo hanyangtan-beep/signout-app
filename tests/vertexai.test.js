@@ -135,3 +135,50 @@ describe('Batch 2.16 — Cloud Run proxy label vision & block_key routes', () =>
   });
 });
 
+describe('Han Bridge v2 — Exam REST routing, compact accession PHI guard & Live Viva helpers', () => {
+  it('routeChain routes exam_* tasks to Gemini 4 Carbon/Neon/Hydrogen with tier overrides', async () => {
+    const { routeChain } = await import('../cloud-run-proxy/server.mjs');
+    const essay = routeChain({ task: 'exam_essay' });
+    assert.equal(essay[0].model, 'gemini-4-carbon');
+    assert.equal(essay[0].thinkingLevel, 'HIGH');
+    assert.equal(essay[1].model, 'gemini-4-neon');
+
+    const debrief = routeChain({ task: 'exam_viva_debrief' });
+    assert.equal(debrief[0].model, 'gemini-4-carbon');
+    assert.equal(debrief[0].thinkingLevel, 'HIGH');
+
+    const mcqFast = routeChain({ task: 'exam_mcq_emq', modelTier: 'fast' });
+    assert.equal(mcqFast[0].model, 'gemini-4-hydrogen');
+
+    const diff = routeChain({ task: 'exam_answer_diff' });
+    assert.equal(diff[0].model, 'gemini-4-neon');
+    assert.equal(diff[0].thinkingLevel, 'MEDIUM');
+
+    const draftHighest = routeChain({ task: 'exam_note_draft', modelTier: 'highest' });
+    assert.equal(draftHighest[0].model, 'gemini-4-carbon');
+  });
+
+  it('checkPhi blocks compact HK accessions (26ZZ012345) while permitting F42 clinical stems', async () => {
+    const { checkPhi } = await import('../cloud-run-proxy/server.mjs');
+    assert.ok(checkPhi('Slide 26ZZ012345 F42 thyroid').some((h) => h.includes('accession')));
+    assert.equal(checkPhi('Slide 26ZZ012345 F42 thyroid', { allowAccession: true }).length, 0);
+    assert.equal(checkPhi('F42. Thyroid nodule, lobectomy. pT1bN0, BRAF V600E.').length, 0);
+  });
+
+  it('validateVivaSetup rejects PHI and enforces hard session timeout clamping', async () => {
+    const { checkPhi } = await import('../cloud-run-proxy/server.mjs');
+    const { validateVivaSetup, clampSessionSeconds } = await import('../cloud-run-proxy/live-viva.mjs');
+    assert.equal(clampSessionSeconds(9999), 900);
+    assert.equal(clampSessionSeconds(10), 30);
+    assert.equal(validateVivaSetup({ stem: 'Case 26ZZ012345 F42 liver' }, { checkPhi }).ok, false);
+    const valid = validateVivaSetup({
+      stationTitle: 'Liver medical biopsy',
+      stem: 'F42. Liver core biopsy.',
+      anchors: ['Interface hepatitis', 'Plasma cells']
+    }, { checkPhi });
+    assert.equal(valid.ok, true);
+    assert.equal(valid.setup.maxSessionSeconds, 480);
+  });
+});
+
+
