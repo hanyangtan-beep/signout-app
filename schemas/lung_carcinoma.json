@@ -476,7 +476,217 @@
         "Non-small cell carcinoma, subtype cannot be determined",
         "Other histologic type not listed (specify)"
       ],
-      "default": "Invasive adenocarcinoma (non-mucinous; predominant pattern from the percentages)"
+      "default": "Invasive adenocarcinoma (non-mucinous; predominant pattern from the percentages)",
+      "reference": {
+        "title": "WHO 5th edition lung carcinoma & neuroendocrine tumour types",
+        "intro": "Resection histology and confirmatory IHC for primary lung carcinomas (never printed).",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Invasive non-mucinous adenocarcinoma (and AIS / MIA)",
+            "points": [
+              "AIS: purely lepidic, <=30 mm, no stromal, vascular or pleural invasion, no STAS. MIA: predominantly lepidic, <=30 mm total with <=5 mm invasive focus.",
+              "Invasive non-mucinous adenocarcinoma: record all five patterns (lepidic, acinar, papillary, micropapillary, solid) plus complex glandular patterns in 5% increments; TTF-1 / Napsin A typically positive."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_lepidic.jpg",
+                "caption": "Lung adenocarcinoma, lepidic pattern: atypical non-mucinous pneumocytes lining intact alveolar septa without stromal invasion (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_lepidic,_non-mucinous_-_core_biopsy_Case_238_(7589292496).jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/adeno_acinar.jpg",
+                "caption": "Lung adenocarcinoma, acinar pattern: infiltrative neoplastic glands surrounded by fibroblastic stroma (H&E).",
+                "credit": "Chen CL et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lung_adenocarcinoma_with_acinar_pattern.png"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/adeno_solid.jpg",
+                "caption": "Solid-pattern poorly differentiated lung adenocarcinoma: cohesive sheets of pleomorphic cells with prominent nucleoli and mitoses lacking glandular architecture (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_poorly_differentiated_lung_adenocarcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/adeno_ttf1.jpg",
+                "caption": "TTF-1 immunohistochemistry in primary lung adenocarcinoma: crisp, diffuse nuclear brown positivity confirming pulmonary glandular lineage (TTF-1 IHC).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_-_TTF-1_-_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Lung Adenocarcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Invasive mucinous adenocarcinoma",
+            "points": [
+              "Tall columnar goblet/mucinous cells with small basally located nuclei and abundant intracytoplasmic and intra-alveolar mucin.",
+              "Frequently KRAS mutated and TTF-1 / Napsin A negative (CK7 positive, variable CK20/CDX2); IASLC 2020 grade does not apply."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_mucinous.jpg",
+                "caption": "Invasive mucinous lung adenocarcinoma: tall columnar goblet cells with small basal nuclei and abundant intracytoplasmic and alveolar mucin (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_lung_adenocarcinoma_--_intermed_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Invasive Mucinous Adenocarcinoma of Lung",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Squamous cell carcinoma (keratinising, non-keratinising, basaloid)",
+            "points": [
+              "Keratinising SCC shows definite keratin pearls or intercellular bridges; non-keratinising and basaloid SCC require diffuse strong nuclear p40 positivity (TTF-1 negative).",
+              "Basaloid SCC features lobules of small hyperchromatic cells with peripheral palisading, comedonecrosis and high mitotic rate (>50% basaloid morphology)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/scc_he.jpg",
+                "caption": "Keratinising pulmonary squamous cell carcinoma: polygonal tumour cells with dense eosinophilic cytoplasm and concentric keratin pearl formation (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_squamous_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/scc_basaloid.jpg",
+                "caption": "Basaloid squamous cell carcinoma of the lung: solid lobules of small hyperchromatic basaloid cells with peripheral palisading and minimal keratinisation (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_Case_275_Biopsy_(9571653005).jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/scc_p40.jpg",
+                "caption": "p40 immunohistochemistry in pulmonary squamous cell carcinoma: diffuse, strong nuclear reactivity (most specific squamous lineage marker) (p40 IHC).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_p40_immunostain_Case_275_Biopsy_(9574446976).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Pulmonary Squamous Cell Carcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Small cell carcinoma (SCLC) & large cell neuroendocrine carcinoma (LCNEC)",
+            "points": [
+              "SCLC: high N:C ratio, scant cytoplasm, finely granular salt-and-pepper chromatin, inconspicuous nucleoli, nuclear moulding and crush artefact; >10 mitoses/2 mm² (often >60) and extensive necrosis.",
+              "LCNEC: organoid/trabecular nesting with peripheral palisading, >10 mitoses/2 mm², abundant necrosis, large cells with moderate cytoplasm and prominent nucleoli, plus >=1 neuroendocrine marker (synaptophysin, chromogranin or INSM1)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/sclc_he.jpg",
+                "caption": "Small cell lung carcinoma: scant cytoplasm, finely granular chromatin, prominent nuclear moulding, brisk mitoses and crush artefact (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_small_cell_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/sclc_synaptophysin.jpg",
+                "caption": "Synaptophysin immunohistochemistry in small cell lung carcinoma: diffuse cytoplasmic positivity confirming neuroendocrine differentiation (synaptophysin IHC).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Small_cell_lung_carcinoma,_synaptophysin_immunostain_(4387632409).jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/lcnec_organoid.jpg",
+                "caption": "Large cell neuroendocrine carcinoma (LCNEC): organoid and insular tumour nests with prominent peripheral nuclear palisading and abundant mitoses (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Large_cell_neuroendocrine_carcinoma_(4387600667).jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/lcnec_cytology.jpg",
+                "caption": "Large cell neuroendocrine carcinoma (high power): large cells with moderate cytoplasm, vesicular chromatin and prominent nucleoli distinguishing LCNEC from SCLC (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Large_cell_neuroendocrine_carcinoma_(5020526910).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Large Cell Neuroendocrine Carcinoma of Lung",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Typical & atypical carcinoid (NET G1 / G2)",
+            "points": [
+              "Typical carcinoid (NET G1): <2 mitoses per 2 mm² and no necrosis.",
+              "Atypical carcinoid (NET G2): 2–10 mitoses per 2 mm² and/or punctate coagulative necrosis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/carcinoid_typical.jpg",
+                "caption": "Typical pulmonary carcinoid (NET G1): uniform organoid nests of neuroendocrine cells with stippled chromatin, <2 mitoses/2 mm² and absent necrosis (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_carcinoid_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/carcinoid_atypical.jpg",
+                "caption": "Atypical pulmonary carcinoid (NET G2): organoid neuroendocrine tumour nests showing focal central punctate necrosis (or 2–10 mitoses/2 mm²) (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Atypical_carcinoid_(4387540143).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Pulmonary Carcinoid Tumor",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Pleomorphic / sarcomatoid carcinoma & adenosquamous carcinoma",
+            "points": [
+              "Pleomorphic carcinoma: poorly differentiated NSCLC containing >=10% malignant spindle cells and/or giant cells (definitive diagnosis requires a resection specimen).",
+              "Adenosquamous carcinoma: distinct adenocarcinoma and squamous cell carcinoma components each comprising >=10% of the tumour on resection."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_carcinoma/pleomorphic_ca.jpg",
+                "caption": "Pleomorphic (sarcomatoid) carcinoma of the lung: sheets of malignant spindle and pleomorphic giant cells (>=10% sarcomatoid component required on resection) (H&E).",
+                "credit": "Atlas of Pulmonary Pathology, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_carcinoma_(52166222744).jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/adenosquamous_sarcomatoid.jpg",
+                "caption": "Adenosquamous lung carcinoma with sarcomatoid transformation: atypical malignant spindle cells directly bridging glandular (left) and squamous (right) epithelial elements (H&E).",
+                "credit": "Librepath, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenosquamous_carcinoma_with_sarcomatoid_change_of_lung_--_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Sarcomatoid Carcinoma of Lung",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeDetail",
@@ -507,7 +717,99 @@
           "Mixed invasive mucinous and non-mucinous adenocarcinoma"
         ]
       },
-      "placeholder": "acinar 60, papillary 25, solid 15"
+      "placeholder": "acinar 60, papillary 25, solid 15",
+      "reference": {
+        "title": "IASLC 2020 invasive non-mucinous adenocarcinoma patterns",
+        "intro": "Estimate every histologic pattern in 5% increments (summing to 100%); invasive size excludes the lepidic component for AJCC 9th pT sizing (never printed).",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Lepidic pattern (low-grade architecture)",
+            "points": [
+              "Atypical pneumocytes proliferating along pre-existing intact alveolar septa without architectural destruction or myofibroblastic desmoplasia.",
+              "Excluded from invasive tumour size measurement for pT staging; lepidic predominant with <20% high-grade patterns is IASLC Grade 1."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_lepidic.jpg",
+                "caption": "Lung adenocarcinoma, lepidic pattern: atypical non-mucinous pneumocytes lining intact alveolar septa without stromal invasion (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_lepidic,_non-mucinous_-_core_biopsy_Case_238_(7589292496).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Lung Adenocarcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Acinar & papillary patterns (intermediate-grade architecture)",
+            "points": [
+              "Acinar: round-to-angulated invasive neoplastic glands infiltrating myofibroblastic/desmoplastic stroma.",
+              "Papillary: true branching papillae containing central fibrovascular cores lined by atypical tumour cells."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_acinar.jpg",
+                "caption": "Lung adenocarcinoma, acinar pattern: infiltrative neoplastic glands surrounded by fibroblastic stroma (H&E).",
+                "credit": "Chen CL et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lung_adenocarcinoma_with_acinar_pattern.png"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/adeno_papillary.jpg",
+                "caption": "Lung adenocarcinoma, papillary pattern: branching true papillae with central fibrovascular cores lined by atypical columnar tumour cells (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Papillary_adenocarcinoma_of_the_lung_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Micropapillary pattern (high-grade; >=20% -> IASLC Grade 3)",
+            "points": [
+              "Small papillary tufts and rings of hobnail tumour cells lacking central fibrovascular cores, floating within alveolar spaces or stromal clefts.",
+              "Strong independent association with STAS, lymphovascular invasion and nodal metastasis; even 20% confers IASLC Grade 3."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_carcinoma/adeno_micropapillary.jpg",
+                "caption": "Lung adenocarcinoma, micropapillary pattern: small hobnail epithelial tufts lacking fibrovascular cores floating within alveolar spaces (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_micropapillary_(4563169592).jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/adeno_micropapillary_calc.jpg",
+                "caption": "Micropapillary lung adenocarcinoma: abundant detached papillary tufts without fibrovascular cores accompanied by psammomatous microcalcifications (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_micropapillary_(4562540667).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Solid & complex glandular patterns (high-grade; >=20% -> IASLC Grade 3)",
+            "points": [
+              "Solid: cohesive polygonal tumour sheets without lepidic, acinar or papillary architecture; confirm adenocarcinoma with TTF-1/Napsin A or >=5 mucin-positive cells in 2 HPF.",
+              "Complex glandular patterns (cribriform glands and fused/ragged irregular glands without intervening stroma) count towards the >=20% high-grade threshold in IASLC 2020."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_solid.jpg",
+                "caption": "Solid-pattern poorly differentiated lung adenocarcinoma: cohesive sheets of pleomorphic cells with prominent nucleoli and mitoses lacking glandular architecture (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_poorly_differentiated_lung_adenocarcinoma.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "grade",
@@ -525,7 +827,81 @@
         "Not applicable",
         "Other (specify)"
       ],
-      "default": "Derive (IASLC 2020 for invasive non-mucinous adenocarcinoma; Not applicable for in situ / minimally invasive / neuroendocrine)"
+      "default": "Derive (IASLC 2020 for invasive non-mucinous adenocarcinoma; Not applicable for in situ / minimally invasive / neuroendocrine)",
+      "reference": {
+        "title": "IASLC 2020 three-tier adenocarcinoma grade",
+        "intro": "IASLC 2020 grading applies to invasive non-mucinous lung adenocarcinoma based on predominant pattern and proportion of high-grade patterns (never printed).",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Grade 1 (Well differentiated): lepidic predominant, <20% high-grade",
+            "points": [
+              "Lepidic predominant invasive non-mucinous adenocarcinoma with less than 20% combined high-grade patterns (solid, micropapillary, cribriform/complex glandular)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_lepidic.jpg",
+                "caption": "Lung adenocarcinoma, lepidic pattern: atypical non-mucinous pneumocytes lining intact alveolar septa without stromal invasion (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_lepidic,_non-mucinous_-_core_biopsy_Case_238_(7589292496).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Lung Adenocarcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Grade 2 (Moderately differentiated): acinar or papillary predominant, <20% high-grade",
+            "points": [
+              "Acinar or papillary predominant adenocarcinoma with less than 20% combined high-grade patterns."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_biopsy/adeno_acinar.jpg",
+                "caption": "Lung adenocarcinoma, acinar pattern: infiltrative neoplastic glands surrounded by fibroblastic stroma (H&E).",
+                "credit": "Chen CL et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lung_adenocarcinoma_with_acinar_pattern.png"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/adeno_papillary.jpg",
+                "caption": "Lung adenocarcinoma, papillary pattern: branching true papillae with central fibrovascular cores lined by atypical columnar tumour cells (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Papillary_adenocarcinoma_of_the_lung_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Grade 3 (Poorly differentiated): >=20% high-grade patterns",
+            "points": [
+              "Any invasive non-mucinous adenocarcinoma with 20% or more solid, micropapillary or complex glandular (cribriform / fused-gland) patterns, regardless of the predominant pattern.",
+              "For non-adenocarcinoma NSCLC (e.g. SCC), assign traditional G1–G4; grading is Not applicable for AIS, MIA and neuroendocrine tumours."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_carcinoma/adeno_micropapillary.jpg",
+                "caption": "Lung adenocarcinoma, micropapillary pattern: small hobnail epithelial tufts lacking fibrovascular cores floating within alveolar spaces (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_micropapillary_(4563169592).jpg"
+              },
+              {
+                "src": "assets/reference/lung_biopsy/adeno_solid.jpg",
+                "caption": "Solid-pattern poorly differentiated lung adenocarcinoma: cohesive sheets of pleomorphic cells with prominent nucleoli and mitoses lacking glandular architecture (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_poorly_differentiated_lung_adenocarcinoma.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "gradeDetail",
@@ -588,7 +964,68 @@
         "Present",
         "Cannot be determined"
       ],
-      "default": "Not identified"
+      "default": "Not identified",
+      "reference": {
+        "title": "Spread through air spaces (STAS) vs mimics & artefacts",
+        "intro": "STAS is defined by micropapillary clusters, solid nests or single tumour cells within alveolar air spaces beyond the edge of the main tumour (never printed).",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "True STAS (present beyond main tumour border)",
+            "points": [
+              "Look for tumour cell clusters (micropapillary tufts, solid nests or discohesive single cells) in air spaces at least one alveolar space beyond the main tumour edge, typically continuous in distribution from the border.",
+              "True STAS is reproducible across multiple sections and mirrors the cytological atypia and immunophenotype of the primary tumour (independent predictor of recurrence after sublobar resection)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_carcinoma/stas_clusters.jpg",
+                "caption": "Spread through air spaces (STAS): micropapillary clusters and solid tumour nests (arrows) within alveolar air spaces beyond the main tumour border (black line) (H&E).",
+                "credit": "Atlas of Pulmonary Pathology, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Creola_Bodies_versus_Spread_Through_Air_Spaces_(STAS)_(52178034075).jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/adeno_micropapillary_calc.jpg",
+                "caption": "Micropapillary lung adenocarcinoma: abundant detached papillary tufts without fibrovascular cores accompanied by psammomatous microcalcifications (H&E).",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma,_micropapillary_(4562540667).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Lung Adenocarcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "Mimics & artefacts (Creola bodies, macrophages, floaters)",
+            "points": [
+              "Creola bodies: benign detached ciliated bronchial epithelial clusters showing terminal bars and cilia (avoid mistaking for micropapillary STAS).",
+              "Alveolar macrophages: loose histiocytes with abundant foamy/pigmented cytoplasm and bland oval nuclei (CD68 positive, cytokeratin/TTF-1 negative).",
+              "Knife-edge floaters / spread through a knife surface (STAKS): ragged torn strips of tumour randomly displaced at tissue edges, out of plane, or detached along linear blade tracks."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_carcinoma/stas_mimic_creola.jpg",
+                "caption": "STAS mimic — Creola bodies: detached clusters of benign ciliated respiratory epithelial cells with visible terminal bars and cilia (H&E).",
+                "credit": "Atlas of Pulmonary Pathology, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Creola_Bodies_versus_Spread_Through_Air_Spaces_(STAS)_(52178034075).jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/stas_mimic_macrophages.jpg",
+                "caption": "STAS mimic — intra-alveolar macrophages: loose collections of benign pigmented alveolar macrophages with bland uniform oval nuclei (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pulmonary_haemorrhage_-_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pleuralInvasion",
@@ -602,7 +1039,61 @@
         "PL2, extends on visceral pleura surface",
         "Cannot be determined"
       ],
-      "default": "Not identified"
+      "default": "Not identified",
+      "reference": {
+        "title": "Visceral pleural invasion (PL0–PL3) & elastic stains",
+        "intro": "Use an elastic stain (EVG, Verhoeff-van Gieson or Miller) whenever tumour closely approaches or puckers the visceral pleura; PL1/PL2 upstages <=30 mm tumours to pT2a (never printed).",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "PL0: Elastic lamina intact (no visceral pleural invasion)",
+            "points": [
+              "Tumour remains within subpleural lung parenchyma or invades superficially into pleural connective tissue without crossing beyond the main visceral pleural elastic lamina.",
+              "Does not upstage pT; document elastic stain confirmation when tumour abuts the pleura."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_carcinoma/pleura_pl0_miller.jpg",
+                "caption": "Visceral pleura elastic stain (PL0 landmark): intact dark-staining wavy visceral pleural elastic lamina separating alveolar parenchyma from pleural surface (Miller elastic stain).",
+                "credit": "Librepath, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Normal_visceral_pleura_of_lung_-_Miller_--_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Lung Carcinoma Staging",
+                "url": "https://app.expertpath.com/"
+              }
+            ]
+          },
+          {
+            "heading": "PL1 & PL2 (visceral pleural invasion) vs PL3 (parietal pleura)",
+            "points": [
+              "PL1: tumour invades beyond the visceral pleural elastic lamina into the submesothelial connective tissue without reaching the pleural surface (upstages <=30 mm tumour to pT2a).",
+              "PL2: tumour invades through to the visceral pleural mesothelial surface (also pT2a if <=30 mm).",
+              "PL3: direct invasion into the parietal pleura or chest wall (pT3 — record under Tumour extension)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lung_carcinoma/pleura_vpi_miller.jpg",
+                "caption": "Visceral pleural invasion (PL1/PL2) on elastic stain: invasive adenocarcinoma glands breaching across the disrupted black visceral pleural elastic layer (Miller elastic stain).",
+                "credit": "Librepath, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_visceral_pleural_invasion_-_Miller_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lung_carcinoma/pleura_vpi_he.jpg",
+                "caption": "Visceral pleural invasion on H&E: invasive lung adenocarcinoma infiltrating subpleural fibrous tissue beneath the mesothelial surface; confirm elastic lamina breach with EVG/Miller stain (H&E).",
+                "credit": "Librepath, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lung_adenocarcinoma_visceral_pleural_invasion_--_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "elasticStain",

@@ -303,7 +303,94 @@
         "Carcinoma, type cannot be determined",
         "Other"
       ],
-      "group": "Microscopic findings"
+      "group": "Microscopic findings",
+      "reference": {
+        "title": "Oesophageal carcinoma histological subtypes (WHO 5th)",
+        "intro": "Distinguishing oesophageal squamous cell carcinoma (SCC) from oesophageal/EGJ adenocarcinoma governs AJCC 8th/9th staging tables, biomarker panels and multidisciplinary management.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Oesophageal squamous cell carcinoma (SCC)",
+            "points": [
+              "Infiltrating nests, sheets and cords of polygonal squamous cells with dense eosinophilic cytoplasm, intercellular bridges, keratin pearls and/or individual cell keratinisation.",
+              "IHC when poorly differentiated: p40/p63 and CK5/6 diffusely positive; mucin negative. Predominantly mid/upper thoracic oesophagus."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oesophageal_carcinoma/oesophageal_scc_invasive.jpg",
+                "caption": "Invasive oesophageal squamous cell carcinoma (H&E, high power): infiltrating malignant squamous nests with eosinophilic cytoplasm and stromal desmoplasia.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Esophageal_squamous_cell_carcinoma_-_a2_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oesophageal_biopsy/oesophageal_scc_high.jpg",
+                "caption": "Oesophageal squamous cell carcinoma (H&E, high power): irregular infiltrating squamous nests with nuclear pleomorphism and keratinising cytoplasm.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Esophageal_squamous_cell_carcinoma_-_a1_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oesophageal_biopsy/oesophageal_scc_vhigh.jpg",
+                "caption": "Oesophageal squamous cell carcinoma (H&E, very high power): pronounced nuclear atypia, prominent nucleoli and intercellular bridges.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Esophageal_squamous_cell_carcinoma_-_a1_--_very_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Oesophageal squamous cell carcinoma",
+                "url": "https://www.pathologyoutlines.com/topic/esophagusscc.html"
+              }
+            ]
+          },
+          {
+            "heading": "Oesophageal & EGJ adenocarcinoma",
+            "points": [
+              "Infiltrating irregular, cribriform or solid neoplastic glands invading lamina propria, duplicated muscularis mucosae or submucosa; typically distal oesophagus / EGJ arising in Barrett oesophagus.",
+              "Always record Siewert / epicentre distance from the anatomical EGJ (tumours with epicentre >2 cm into proximal stomach are staged as gastric carcinoma in AJCC 8th/9th)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oesophageal_carcinoma/oesophageal_adeno_emr.jpg",
+                "caption": "Oesophageal adenocarcinoma (H&E, intermediate power): complex back-to-back and infiltrating malignant glands invading beneath residual surface epithelium.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Esophageal_adenocarcinoma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oesophageal_carcinoma/oesophageal_adeno_mod.jpg",
+                "caption": "Moderately differentiated oesophageal adenocarcinoma (H&E): irregular angulated glands with luminal necrotic debris invading desmoplastic stroma.",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_moderately_differentiated_esophageal_adenocarcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/oesophageal_biopsy/oesophageal_adeno_low.jpg",
+                "caption": "Oesophageal adenocarcinoma (H&E, low power): architectural complexity with invasive glandular proliferation infiltrating the oesophageal wall.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_the_esophagus,_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oesophageal_biopsy/oesophageal_adeno_high.jpg",
+                "caption": "Oesophageal adenocarcinoma (H&E, high power): markedly atypical glandular cells with loss of nuclear polarity and brisk mitoses.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_the_esophagus,_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Oesophageal adenocarcinoma",
+                "url": "https://www.pathologyoutlines.com/topic/esophagusadenocarcinoma.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -464,6 +551,37 @@
           "Mixed adenocarcinoma-neuroendocrine carcinoma",
           "Mixed adenocarcinoma-neuroendocrine tumour"
         ]
+      },
+      "reference": {
+        "title": "Tumour budding in oesophageal carcinoma (ITBCC tiers)",
+        "intro": "Single tumour cells or clusters of <=4 cells at the invasive front counted in one 0.785 mm² hotspot field (Bd1: 0–4; Bd2: 5–9; Bd3: >=10 buds).",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences (illustrated in GI adenocarcinoma); reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "ITBCC budding tiers (Bd1 / Bd2 / Bd3)",
+            "points": [
+              "High tumour budding (Bd3, >=10 buds per 0.785 mm²) correlates with lymph node metastasis and adverse survival in both oesophageal SCC and adenocarcinoma.",
+              "Count on H&E at the invasive front, avoiding areas of heavy inflammation, necrosis or post-neoadjuvant treatment fragmentation."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_budding_intermed.jpg",
+                "caption": "Tumour budding at the invasive front (H&E, intermediate power): numerous detached single cells and clusters (<5 cells) infiltrating desmoplastic stroma.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tumour_budding_in_colorectal_carcinoma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_budding_high.jpg",
+                "caption": "Tumour budding at high power (H&E): discrete single tumour cells and micro-clusters of up to 4 cells ahead of the main gland-forming tumour front.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Tumour_budding_in_colorectal_carcinoma_-_high_mag.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -486,7 +604,67 @@
         "Present",
         "Cannot be assessed"
       ],
-      "group": "Microscopic findings"
+      "group": "Microscopic findings",
+      "reference": {
+        "title": "Barrett oesophagus & glandular dysplasia precursor",
+        "intro": "Documenting background Barrett intestinal metaplasia and dysplasia at mucosal margins (especially in EMR/ESD and distal oesophagectomy specimens) guides surveillance and margin clearance.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Barrett intestinal metaplasia (goblet cells)",
+            "points": [
+              "Columnar-lined distal oesophagus containing true goblet cells with rounded pale-bluish acid mucin vacuoles (Alcian blue pH 2.5 positive) — distinguish from pseudogoblet foveolar cells.",
+              "Note duplicated muscularis mucosae in Barrett mucosa: invasion into the neomuscularis mucosae or intervening lamina propria remains pT1a (not submucosal pT1b)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oesophageal_biopsy/barrett_he.jpg",
+                "caption": "Barrett oesophagus (H&E, high power): metaplastic columnar epithelium studded with true goblet cells showing basophilic mucin vacuoles.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Barrett_esophagus_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oesophageal_biopsy/barrett_ab.jpg",
+                "caption": "Barrett oesophagus (Alcian blue pH 2.5): vivid bright-blue staining of acid mucin within true intestinal goblet cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Barretts_esophagus_alcian_blue_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Barrett low-grade vs high-grade dysplasia",
+            "points": [
+              "Low-grade dysplasia (LGD): hyperchromatic pencillate stratified nuclei extending to the mucosal surface without maturation, with preserved polarity and mild architectural crowding.",
+              "High-grade dysplasia (HGD): loss of nuclear polarity, rounded pleomorphic nuclei with prominent nucleoli, full-thickness stratification and complex cribriform/crowded glands without lamina propria invasion."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oesophageal_biopsy/barrett_lgd_high.jpg",
+                "caption": "Barrett low-grade glandular dysplasia (H&E, high power): elongated hyperchromatic pseudostratified nuclei reaching the surface with retained polarity.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_columnar_dysplasia_of_the_esophagus_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oesophageal_biopsy/barrett_hgd_high.jpg",
+                "caption": "Barrett high-grade glandular dysplasia (H&E, high power): marked cytological atypia, loss of polarity and complex crowded glandular architecture.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High-grade_columnar_dysplasia_of_the_esophagus_--_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Barrett oesophagus & dysplasia",
+                "url": "https://www.pathologyoutlines.com/topic/esophagusbarrettsgeneral.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "treatmentEffect",
@@ -522,7 +700,68 @@
           "Cannot be assessed (regression present but the type cannot be determined)"
         ]
       },
-      "group": "Microscopic findings"
+      "group": "Microscopic findings",
+      "reference": {
+        "title": "Mandard tumour regression grade (TRG 1–5)",
+        "intro": "Mandard (1994) 5-tier grading of neoadjuvant chemoradiotherapy response in oesophageal resection specimens based on residual viable tumour vs fibrosis.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Mandard TRG 1 (complete) & TRG 2 (rare residual cells)",
+            "points": [
+              "TRG 1 (complete regression): complete absence of residual viable cancer cells in the oesophageal wall, replaced by dense fibrosis extending through wall layers (submit entire tumour bed to confirm ypT0).",
+              "TRG 2: presence of rare residual single cancer cells or isolated small groups scattered through predominant fibrosis (<10% residual tumour)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oesophageal_carcinoma/oesophageal_trg1_complete.jpg",
+                "caption": "Mandard TRG 1 — complete pathological response (H&E): dense transmural fibrosis and scar tissue replacing the former tumour bed with no viable tumour cells.",
+                "credit": "Thies et al., Front Oncol 2013, Fig 3A (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              },
+              {
+                "src": "assets/reference/oesophageal_carcinoma/oesophageal_trg2_rare.jpg",
+                "caption": "Mandard TRG 2 — near-complete regression (H&E): predominant fibrotic scar containing only rare isolated nests of residual viable carcinoma.",
+                "credit": "Thies et al., Front Oncol 2013, Fig 3B (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              }
+            ]
+          },
+          {
+            "heading": "Mandard TRG 3 (fibrosis > tumour) & TRG 4–5 (tumour > fibrosis)",
+            "points": [
+              "TRG 3: increase in number of residual cancer cells/nests, but fibrosis still predominates over residual cancer (approx. 10–50% residual tumour).",
+              "TRG 4: residual cancer outgrowing fibrosis (>50% residual tumour); TRG 5: absence of any regressive changes.",
+              "Note CAP/Ryan equivalence: Mandard TRG 1 = Ryan 0; TRG 2 = Ryan 1; TRG 3 = Ryan 2; TRG 4–5 = Ryan 3."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oesophageal_carcinoma/oesophageal_trg3_fibrosis.jpg",
+                "caption": "Mandard TRG 3 — partial regression (H&E): multiple nests of residual carcinoma embedded within predominant fibrotic stroma (fibrosis outgrowing tumour).",
+                "credit": "Thies et al., Front Oncol 2013, Fig 3C (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              },
+              {
+                "src": "assets/reference/oesophageal_carcinoma/oesophageal_trg4_residual.jpg",
+                "caption": "Mandard TRG 4 — minimal regression (H&E): abundant residual invasive carcinoma outgrowing focal stromal fibrosis.",
+                "credit": "Thies et al., Front Oncol 2013, Fig 3D (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Oesophageal carcinoma staging & regression",
+                "url": "https://www.pathologyoutlines.com/topic/esophagustnm8th.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "her2",
@@ -536,13 +775,96 @@
         "Positive (IHC 2+, ISH amplified)",
         "Positive (IHC 3+)"
       ],
-      "group": "Microscopic findings"
+      "group": "Microscopic findings",
+      "reference": {
+        "title": "HER2 IHC & ISH scoring (oesophageal / EGJ adenocarcinoma)",
+        "intro": "Applies CAP/ASCO gastro-oesophageal adenocarcinoma criteria (strong basolateral/lateral or complete membranous staining in >=10% of resection tumour cells = 3+ positive).",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "IHC 2+ equivocal, 3+ positive & reflex ISH",
+            "points": [
+              "3+ positive: strong complete, basolateral or lateral membranous reactivity in >=10% of tumour cells (resection).",
+              "2+ equivocal: weak-to-moderate complete/basolateral/lateral membranous reactivity in >=10% -> reflex Dual ISH or FISH (amplified if HER2/CEP17 >=2.0 or average HER2 >=6.0)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_her2/her2_ihc_2plus.jpg",
+                "caption": "HER2 IHC 2+ (equivocal) reference: weak-to-moderate membranous staining requiring reflex ISH.",
+                "credit": "Nitta H, Kelly BD, Padilla M, Wick N, Brunhoeber P, Bai I",
+                "license": "CC BY 2.5",
+                "url": "https://commons.wikimedia.org/wiki/File:HER2_immunohistochemistry_with_2_plus_pattern.png"
+              },
+              {
+                "src": "assets/reference/stomach_biomarkers/her2_ihc_3plus.jpg",
+                "caption": "HER2 IHC 3+ (positive) reference: strong membranous reactivity (>=10% in gastro-oesophageal resections).",
+                "credit": "Sandi Shen et al., Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Positive_immunohistochemistry_of_HER2_in_invasive_breast_cancer.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/her2_sish_amp.jpg",
+                "caption": "HER2 Dual SISH amplified reference: dense clustered HER2 signals exceeding CEP17.",
+                "credit": "Siddhartha Deb et al., Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:HER2_SISH_demonstrating_HER2_amplification_in_male_breast_cancer.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/her2_fish_nonamp.jpg",
+                "caption": "HER2 FISH non-amplified reference: balanced HER2 and CEP17 signals without amplification.",
+                "credit": "Manuel Medina Pérez, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_del_gen_Her2_(no_amplificado).jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pdl1Cps",
       "type": "number",
       "label": "PD-L1 combined positive score (CPS)",
-      "group": "Microscopic findings"
+      "group": "Microscopic findings",
+      "reference": {
+        "title": "PD-L1 Combined Positive Score (CPS) in oesophageal carcinoma",
+        "intro": "PD-L1 CPS guides first-line immune checkpoint inhibitor eligibility in advanced oesophageal SCC and EGJ adenocarcinoma (key thresholds CPS >=1 and >=10).",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences (staining patterns illustrated in comparable carcinomas); reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "PD-L1 membranous tumour & immune-cell scoring",
+            "points": [
+              "CPS = (PD-L1-positive tumour cells [partial or complete membrane] + PD-L1-positive tumour-associated lymphocytes and macrophages) / total viable tumour cells x 100 (maximum 100).",
+              "Count at least 100 viable tumour cells; exclude neutrophils, plasma cells, necrosis and non-tumour-associated lymphoid follicles."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gastric/pdl1_positive.jpg",
+                "caption": "PD-L1 positive membranous staining reference (IHC): linear membranous staining of viable tumour cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/pdl1_positive_ln.jpg",
+                "caption": "PD-L1 positive tumour with immune-cell infiltrate reference (IHC): include only mononuclear immune cells within tumour nests or immediately adjacent stroma.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_in_lymph_node_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/pdl1_negative.jpg",
+                "caption": "PD-L1 negative reference (IHC): complete absence of membranous staining in viable tumour cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:PD-L1_negative_lung_adenocarcinoma_--_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mmr",
@@ -559,7 +881,45 @@
         "Other pattern (specify in additional notes)",
         "Cannot be interpreted"
       ],
-      "group": "Microscopic findings"
+      "group": "Microscopic findings",
+      "reference": {
+        "title": "Mismatch repair (MMR) immunohistochemistry",
+        "intro": "Four-antibody MMR IHC (MLH1, PMS2, MSH2, MSH6) screens oesophageal/EGJ adenocarcinomas for dMMR/MSI-H immunotherapy eligibility.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Intact (pMMR) vs Deficient (dMMR) nuclear staining",
+            "points": [
+              "Retained (pMMR): any convincing nuclear positivity in tumour cells with positive internal stromal/lymphoid controls.",
+              "Deficient (dMMR): complete loss of nuclear staining in tumour nuclei with strong nuclear staining in adjacent stromal lymphocytes or normal crypts."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_msh2_intact.jpg",
+                "caption": "Intact nuclear MSH2 expression in colorectal adenocarcinoma (IHC): uniform strong nuclear positivity across tumour nuclei matching stromal internal controls.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:MSI-H_colorectal_adenocarcinoma_-_MSH2.jpg"
+              },
+              {
+                "src": "assets/reference/mmr_msi/mlh1_loss.jpg",
+                "caption": "MLH1 nuclear loss reference (IHC): absent tumour nuclear staining contrasting with positive internal stromal lymphocytes.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_MMR_-_MLH1_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/mmr_msi/msh6_indeterminate.jpg",
+                "caption": "Equivocal / weak patchy MSH6 staining reference (IHC): repeat IHC or perform MSI molecular testing when expression is focal or weak.",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_indeterminate_expression_of_MSH-6.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "proximalMargin",

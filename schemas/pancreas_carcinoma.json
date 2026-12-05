@@ -588,7 +588,153 @@
         "Mixed neuroendocrine-non-neuroendocrine neoplasm (MiNEN) (specify components)",
         "Other histologic type not listed (specify)"
       ],
-      "default": "Ductal adenocarcinoma, NOS"
+      "default": "Ductal adenocarcinoma, NOS",
+      "reference": {
+        "title": "Pancreatic ductal adenocarcinoma & histologic variants (WHO 5th)",
+        "intro": "Conventional PDAC accounts for ~90% of exocrine pancreatic carcinomas; distinguish variants (colloid, adenosquamous, undifferentiated with osteoclast-like giant cells) and non-ductal tumours (acinar cell carcinoma, solid-pseudopapillary neoplasm) because prognosis and systemic therapy differ.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons and PMC open-access articles under CC0 / CC BY / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Conventional PDAC (infiltrating glands, desmoplasia & high-grade patterns)",
+            "points": [
+              "Haphazardly distributed, incomplete or angulated ductal glands embedded in cellular desmoplastic stroma; nuclear size variation >= 4:1 within a single gland and loss of polarity.",
+              "Invasive glands immediately adjacent to muscular arteries or within adipose tissue without intervening acinar lobules help separate well-differentiated PDAC from chronic pancreatitis.",
+              "G3 poorly differentiated PDAC forms sheets, cords, and solid nests with marked nuclear pleomorphism and frequent mitoses."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Pancreatic Ductal Adenocarcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_glands_desmoplasia.jpg",
+                "caption": "Pancreatic ductal adenocarcinoma: markedly atypical infiltrating ductal gland with nuclear pleomorphism, loss of polarity, and intraluminal necrotic debris surrounded by desmoplasia (H&E).",
+                "credit": "Singh et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatic_ductal_adenocarcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_infiltrating_high.jpg",
+                "caption": "Infiltrating PDAC glands: angulated neoplastic tubules lined by pleomorphic columnar cells with mucinous cytoplasm set in dense fibrous desmoplastic stroma (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(4)_Case_01.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_desmoplasia_he.jpg",
+                "caption": "Desmoplastic stromal reaction in PDAC: haphazard malignant ductal glands traversing cellular myofibroblastic stroma (H&E, cropped panel).",
+                "credit": "Wang et al., Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_loose,_moderate_and_dense_desmoplastic_stroma_in_pancreatic_ductal_adenocarcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_poorly_diff.jpg",
+                "caption": "Poorly differentiated (G3) PDAC: irregular cords, small clusters, and solid sheets of markedly pleomorphic carcinoma cells with minimal gland formation (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(2)_Case_01.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Colloid (mucinous) & poorly cohesive / signet-ring cell variants",
+            "points": [
+              "Colloid carcinoma requires >= 80% extracellular stromal mucin pools containing floating clusters of neoplastic epithelium; usually arises from intestinal-type IPMN (MUC2+, CDX2+) and carries a more favourable prognosis than conventional PDAC.",
+              "Signet-ring cell / poorly cohesive carcinoma (> 80% poorly cohesive cells with intracytoplasmic mucin) is rare in the pancreas — exclude metastatic gastric or breast carcinoma."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Colloid Carcinoma of the Pancreas",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/small_intestine_carcinoma/mucinous_adeno.jpg",
+                "caption": "Colloid / mucinous adenocarcinoma pattern (GI reference example): expansive pools of extracellular mucin dissecting stroma with floating neoplastic epithelial strips (H&E).",
+                "credit": "Patho",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_adenocarcinoma_of_the_colon,_HE_5.JPG"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/signet_ring.jpg",
+                "caption": "Signet-ring cell carcinoma pattern (GI reference example): discohesive malignant cells with intracytoplasmic mucin compressing hyperchromatic crescentic nuclei to the periphery (H&E).",
+                "credit": "Hammami MB et al.",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_signet_ring_cell_carcinoma_of_ileum.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Adenosquamous carcinoma & undifferentiated carcinoma with osteoclast-like giant cells",
+            "points": [
+              "Adenosquamous carcinoma requires >= 30% squamous differentiation (keratinisation, intercellular bridges, p40/p63/CK5/6+) admixed with glandular PDAC; aggressive clinical course.",
+              "Undifferentiated carcinoma with osteoclast-like giant cells (UCOGC) combines bland CD68+ multinucleated osteoclast-like giant cells with pleomorphic mononuclear/spindle neoplastic cells (KRAS-mutated); better prognosis when pure without conventional PDAC."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Adenosquamous & Undifferentiated Pancreatic Carcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_adenosquamous.jpg",
+                "caption": "Pancreatic adenosquamous carcinoma: sheets of malignant squamous cells with eosinophilic cytoplasm intimately admixed with invasive adenocarcinoma glands (H&E).",
+                "credit": "Yeung et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_adenosquamous_carcinoma_of_the_pancreas.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_osteoclast_giant_cell.jpg",
+                "caption": "Undifferentiated carcinoma with osteoclast-like giant cells: numerous large multinucleated bland osteoclast-like giant cells admixed with pleomorphic atypical mononuclear and spindle tumour cells (H&E).",
+                "credit": "Marginean et al., Cancers 2026, Fig 1B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13604581/"
+              }
+            ]
+          },
+          {
+            "heading": "Acinar cell carcinoma & solid-pseudopapillary neoplasm (non-ductal mimics)",
+            "points": [
+              "Acinar cell carcinoma: cellular lobules and acini with eosinophilic zymogen-rich cytoplasm, uniform nuclei with single prominent central nucleoli, minimal stroma; positive for trypsin, chymotrypsin, and BCL10.",
+              "Solid-pseudopapillary neoplasm (SPN): poorly cohesive monomorphic cells forming pseudopapillae around hyalinised fibrovascular cores with nuclear grooves and hyaline globules; diffuse nuclear and cytoplasmic beta-catenin, LEF1+, CD10+, PR+."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Acinar Cell Carcinoma & Solid-Pseudopapillary Neoplasm",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/acinar_cell_carcinoma.jpg",
+                "caption": "Pancreatic acinar cell carcinoma: solid and acinar sheets of cells with granular eosinophilic cytoplasm and prominent single central nucleoli (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Acinar_cell_carcinoma_of_the_pancreas_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/spn_he.jpg",
+                "caption": "Solid-pseudopapillary neoplasm: uniform ovoid cells with pale eosinophilic cytoplasm forming characteristic pseudopapillae around delicate fibrovascular stalks (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Solid_pseudopapillary_tumour_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/spn_beta_catenin.jpg",
+                "caption": "Beta-catenin IHC in solid-pseudopapillary neoplasm: aberrant diffuse nuclear and cytoplasmic positivity confirming CTNNB1 mutation.",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Beta-catenin_immunohistochemistry_in_solid_pseudopapillary_tumor.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -733,7 +879,44 @@
         "Present",
         "Cannot be determined"
       ],
-      "default": "Not identified"
+      "default": "Not identified",
+      "reference": {
+        "title": "Perineural & lymphovascular invasion in PDAC",
+        "intro": "Perineural invasion occurs in > 80% of resected PDACs and is a major pathway of retroperitoneal spread towards the uncinate (SMA) and posterior margins. Confirm true intraneural or perineural encasement rather than mere proximity.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Perineural invasion & small-vessel lymphovascular invasion",
+            "points": [
+              "Perineural invasion: malignant glands circumferentially wrapping a nerve fascicle within the perineural space or infiltrating the endoneurium; strongly favours invasive carcinoma over reactive pancreatitis.",
+              "Lymphovascular invasion: tumour cell clusters within an endothelium-lined space, often adherent to the wall or accompanied by thrombus; elastic stains help identify obliterated muscular veins (venous invasion)."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Pancreatic Ductal Adenocarcinoma Staging & Invasion",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_perineural_invasion.jpg",
+                "caption": "Perineural invasion in PDAC: malignant ductal glands encircling a peripheral nerve bundle within the perineural space (centre), with an adjacent vascular tumour embolus (bottom) (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(1)_Case_01.jpg"
+              },
+              {
+                "src": "assets/reference/gallbladder_carcinoma/gb_adeno_lvi.jpg",
+                "caption": "Lymphatic vascular invasion (pancreatobiliary adenocarcinoma example): cohesive malignant glandular embolus lodged inside a thin-walled endothelium-lined lymphatic channel (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_adenocarcinoma_(3)_lymphatic_invasion_histopathology.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "treatmentEffect",
@@ -749,7 +932,60 @@
         "Absent, with extensive residual cancer and no evident tumour regression (poor or no response, score 3)",
         "Cannot be determined"
       ],
-      "default": "No known presurgical therapy"
+      "default": "No known presurgical therapy",
+      "reference": {
+        "title": "Neoadjuvant treatment effect (CAP modified Ryan score 0–3)",
+        "intro": "Score only the primary pancreatic tumour bed (not lymph nodes) after neoadjuvant chemotherapy/chemoradiotherapy. Submit the entire macroscopic tumour bed before assigning CAP score 0 (complete response).",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC0 / CC BY licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "CAP Score 0–2 (complete, near-complete, or partial regression)",
+            "points": [
+              "Score 0 (complete response): no viable residual carcinoma cells anywhere in the thoroughly sampled tumour bed; acellular mucin pools alone do NOT count as viable tumour.",
+              "Score 1 (near-complete response): single residual tumour cells or rare small groups of cancer cells embedded in dense fibroelastotic/hyalinised stroma.",
+              "Score 2 (partial response): residual carcinoma outgrown by fibrosis, showing evident therapy-related regression (cytoplasmic vacuolation, nuclear smudging, foamy macrophages) but more than rare small clusters."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Neoadjuvant Therapy Effect in Pancreatic Carcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_treatment_effect.jpg",
+                "caption": "PDAC with marked neoadjuvant treatment effect (CAP score 1/2): sparse residual degenerated malignant ductal glands scattered within dense fibrous regression stroma (H&E).",
+                "credit": "Mikael Häggström, MD, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatic_adenocarcinoma_with_treatment_effect.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "CAP Score 3 (poor or no response)",
+            "points": [
+              "Extensive residual viable invasive carcinoma with no evident tumour regression; residual glands show brisk viability and typical desmoplastic stroma rather than paucicellular hyalinised scar.",
+              "Measure the greatest dimension of the largest single contiguous focus of viable tumour (or record individual foci) for ypT staging per CAP 4.3.0.0."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Neoadjuvant Therapy Effect in Pancreatic Carcinoma",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/pdac_desmoplasia_he.jpg",
+                "caption": "Extensive viable infiltrating PDAC (analogous to CAP score 3 when seen post-therapy): abundant viable malignant glands without significant fibroelastotic tumour regression (H&E, cropped panel).",
+                "credit": "Wang et al., Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_loose,_moderate_and_dense_desmoplastic_stroma_in_pancreatic_ductal_adenocarcinoma.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "precursor",
@@ -775,7 +1011,89 @@
       ],
       "default": [
         "None identified"
-      ]
+      ],
+      "reference": {
+        "title": "Pancreatic carcinoma precursors: PanIN, IPMN & MCN",
+        "intro": "WHO 5th edition applies a two-tier grading system (low-grade vs high-grade dysplasia) to PanIN, IPMN, and MCN. Record the highest grade of dysplasia and check pancreatic neck margins for high-grade PanIN/IPMN.",
+        "columns": 2,
+        "note": "Photomicrographs are from Wikimedia Commons under CC BY / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+        "groups": [
+          {
+            "heading": "Pancreatic intraepithelial neoplasia (PanIN, low-grade vs high-grade)",
+            "points": [
+              "Microscopic (< 5 mm) intraductal papillary or flat mucinous proliferations; low-grade PanIN (former PanIN-1A/1B/2) retains basal nuclear orientation with mild-to-moderate atypia.",
+              "High-grade PanIN (former PanIN-3 / carcinoma in situ) shows cribriforming, budding of small clusters into the lumen, marked pleomorphism, loss of polarity, and luminal mitoses — must be reported if present at a pancreatic transection margin."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Pancreatic Intraepithelial Neoplasia (PanIN)",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/panin_progression.jpg",
+                "caption": "PanIN spectrum (H&E, cropped): papillary mucinous epithelium with basally oriented nuclei (PanIN 1b, left) progressing to nuclear stratification, elongation, and hyperchromasia (PanIN 2, right; both classed as low-grade PanIN in the WHO two-tier system).",
+                "credit": "Hackeng, Hruban et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Progression_of_pancreatic_intraepithelial_neoplasia.png"
+              }
+            ]
+          },
+          {
+            "heading": "Intraductal papillary mucinous neoplasm (IPMN: gastric vs pancreatobiliary)",
+            "points": [
+              "Macroscopic (>= 10 mm) mucin-producing intraductal papillary lesion communicating with the main or branch pancreatic ducts; lacks ovarian-type stroma.",
+              "Gastric-type IPMN (most common branch-duct type, usually low-grade): foveolar columnar cells with abundant apical mucin, MUC5AC+, MUC6+, MUC1-, MUC2-.",
+              "Pancreatobiliary-type IPMN (often high-grade): complex arborising papillae with cuboidal atypical cells, MUC1+, MUC5AC+, MUC2-; frequently progresses to tubular PDAC."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Intraductal Papillary Mucinous Neoplasm (IPMN)",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/ipmn_gastric_type.jpg",
+                "caption": "Gastric-type IPMN (low-grade dysplasia): papillary fronds lined by tall foveolar-type columnar cells with abundant pale apical mucin and uniform basal nuclei (H&E, cropped panel).",
+                "credit": "Shibata et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intraductal_papillary_mucinous_neoplasm_types.jpg"
+              },
+              {
+                "src": "assets/reference/pancreas_carcinoma/ipmn_pancreatobiliary.jpg",
+                "caption": "Pancreatobiliary-type IPMN with high-grade dysplasia: complex branching micropapillae lined by stratified cuboidal cells with enlarged hyperchromatic nuclei and loss of polarity (H&E).",
+                "credit": "Shibata et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatobiliary_intraductal_papillary_mucinous_neoplasm_in_the_pancreas.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous cystic neoplasm (MCN)",
+            "points": [
+              "Typically arises in the pancreatic body/tail of perimenopausal women and does NOT communicate with the pancreatic duct system.",
+              "Defined by a mucin-producing columnar epithelial lining overlying cellular ovarian-type subepithelial stroma (ER+, PR+, inhibin+); sample the entire cyst wall to exclude focal invasive carcinoma."
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Mucinous Cystic Neoplasm of the Pancreas",
+                "url": "https://app.expertpath.com/"
+              }
+            ],
+            "images": [
+              {
+                "src": "assets/reference/pancreas_carcinoma/mcn_ovarian_stroma.jpg",
+                "caption": "Pancreatic mucinous cystic neoplasm: cyst lined by tall mucinous columnar epithelium overlying a distinctive band of densely cellular ovarian-type spindle stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Benign_pancreatic_mucinous_cystic_neoplasm_-_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "precursorOther",

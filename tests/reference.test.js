@@ -1,12 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAll } from '../src/registry.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const registry = await loadAll();
+
+function hasValidImageMagic(filePath) {
+  const fd = openSync(filePath, 'r');
+  try {
+    const buf = new Uint8Array(12);
+    const n = readSync(fd, buf, 0, 12, 0);
+    if (n < 12) return false;
+    const isJpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+    const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47
+      && buf[4] === 0x0d && buf[5] === 0x0a && buf[6] === 0x1a && buf[7] === 0x0a;
+    const isWebp = buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46
+      && buf[8] === 0x57 && buf[9] === 0x45 && buf[10] === 0x42 && buf[11] === 0x50;
+    return isJpeg || isPng || isWebp;
+  } finally {
+    closeSync(fd);
+  }
+}
 
 test('every field reference points at existing image files with captions and credits', () => {
   let count = 0;
@@ -167,4 +184,42 @@ test('IBD biopsy series carries illustrated galleries across chronicity, activit
   }
   assert.ok(placements >= 45, `IBD galleries hold ${placements} image placements`);
   assert.deepEqual([...files].sort(), readdirSync(path.join(root, dir)).sort(), 'every file in assets/reference/ibd_biopsy/ is referenced with no orphans');
+});
+
+test('breast_biomarkers.dishCounts carries its HER2 DISH reference gallery with valid images', () => {
+  const f = registry.breast_biomarkers.schema.fields.find((x) => x.id === 'dishCounts');
+  assert.ok(f && f.type === 'dishCounter' && f.reference, 'breast_biomarkers.dishCounts has a reference gallery');
+  assert.ok(Array.isArray(f.reference.groups) && f.reference.groups.length >= 1, 'dishCounts reference has at least one group');
+  const images = f.reference.groups.flatMap((g) => g.images || []);
+  assert.ok(images.length >= 3, `dishCounts gallery holds ${images.length} images, expected at least 3`);
+  for (const im of images) {
+    const fullPath = path.join(root, im.src);
+    assert.ok(existsSync(fullPath), `${im.src} exists`);
+    const size = statSync(fullPath).size;
+    assert.ok(size > 0 && size <= 150 * 1024, `${im.src} is non-empty and at most 150 kB (${size} bytes)`);
+    assert.ok(hasValidImageMagic(fullPath), `${im.src} has valid JPEG/PNG/WEBP magic bytes`);
+    assert.ok(im.caption && im.credit, `${im.src} has caption and credit`);
+    assert.match(im.license, /^(CC0|CC BY|Public domain|NIH|TCGA|Open access)/i, `${im.src} carries an open licence`);
+    assert.match(im.url, /^https:\/\//, `${im.src} carries an https source url`);
+  }
+});
+
+test('every referenced image file across all schemas is non-empty with valid JPEG, PNG, or WEBP magic bytes', () => {
+  const seen = new Set();
+  for (const { schema } of Object.values(registry)) {
+    for (const f of schema.fields) {
+      for (const g of f.reference?.groups || []) {
+        for (const im of g.images || []) {
+          if (seen.has(im.src)) continue;
+          seen.add(im.src);
+          const fullPath = path.join(root, im.src);
+          assert.ok(existsSync(fullPath), `${schema.id}.${f.id}: missing ${im.src}`);
+          const size = statSync(fullPath).size;
+          assert.ok(size > 0, `${schema.id}.${f.id}: ${im.src} is empty`);
+          assert.ok(hasValidImageMagic(fullPath), `${schema.id}.${f.id}: ${im.src} does not start with JPEG, PNG, or WEBP magic bytes`);
+        }
+      }
+    }
+  }
+  assert.ok(seen.size >= 2, `checked ${seen.size} unique referenced images`);
 });

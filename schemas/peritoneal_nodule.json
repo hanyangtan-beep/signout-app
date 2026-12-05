@@ -531,7 +531,166 @@
           ]
         }
       ],
-      "help": "Several nodules are entered as several parts: each part prints its own diagnosis line."
+      "help": "Several nodules are entered as several parts: each part prints its own diagnosis line.",
+      "reference": {
+        "title": "Peritoneal nodule biopsy — benign, mesothelial & malignant lesions",
+        "intro": "Morphological reference distinguishing reactive mesothelial proliferation, mesothelioma, metastatic carcinomas, endometriosis and endosalpingiosis (never printed).",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Reactive mesothelial hyperplasia",
+            "points": [
+              "Mesothelial proliferation remains confined to the serosal surface with maturation/zonation toward the base and no true invasion into underlying fat or muscularis.",
+              "Retained nuclear BAP1 and cytoplasmic MTAP expression supports a benign reactive process over mesothelioma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/reactive_mesothelial.jpg",
+                "caption": "Reactive mesothelial hyperplasia: plump cuboidal mesothelial cells confined strictly to the inflamed serosal surface without deeper invasion (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Reactive_mesothelial_cells,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/reactive_mesothelial_high.jpg",
+                "caption": "Reactive mesothelial cells on serosal surface with fibrin exudate: enlarged reactive nuclei maintaining uniform spacing without stromal invasion (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Reactive_mesothelial_cells,_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mesothelioma & WDPMT",
+            "points": [
+              "Malignant epithelioid mesothelioma forms invasive tubules, papillae, cords or sheets infiltrating adipose tissue or fibrous stroma; calretinin/WT1/D2-40+, Claudin-4/BerEP4-, frequent BAP1/MTAP loss.",
+              "Well-differentiated papillary mesothelial tumour (WDPMT): superficial broad myxoid/fibrous papillae lined by a single bland cuboidal layer with no stromal invasion."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/mesothelioma/meso_epithelioid.jpg",
+                "caption": "Malignant epithelioid mesothelioma: infiltrative cords and tubules of polygonal mesothelial cells invading subserosal stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File%3AMalignant_epithelioid_mesothelioma_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/mesothelioma_intermed.jpg",
+                "caption": "Invasive epithelioid mesothelioma: tubulopapillary proliferation extending deeply beneath the mesothelial surface (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_epithelioid_mesothelioma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/mesothelioma_calretinin.jpg",
+                "caption": "Calretinin immunohistochemistry in epithelioid mesothelioma: strong nuclear and cytoplasmic positivity highlighting invasive glands (calretinin IHC).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_epithelioid_mesothelioma_-_calretinin_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/wdpm.jpg",
+                "caption": "Well-differentiated papillary mesothelial tumour: broad oedematous fibrovascular papillae lined by a single layer of bland mesothelial cells without invasion (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Well-differentiated_papillary_mesothelioma_--_intermed._mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "High-grade serous carcinoma",
+            "points": [
+              "Branching papillae, slit-like fenestrated spaces and solid nests infiltrating omental fat with marked nuclear pleomorphism (>3x size variation), macronucleoli, brisk mitoses and frequent psammoma bodies.",
+              "Immunoprofile: PAX8+, WT1+, CK7+, Claudin-4/BerEP4+, aberrant (overexpression or null) p53; calretinin negative (separates from mesothelioma)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/hgsc_omentum.jpg",
+                "caption": "Omental high-grade serous carcinoma: sheets of markedly pleomorphic tumour cells with prominent nucleoli and concentric purple psammoma bodies (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_-_omentum_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/hgsc_papillary.jpg",
+                "caption": "High-grade serous carcinoma invading omental adipose tissue: irregular glandular/slit-like nests with bizarre pleomorphic nuclei (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_-_omentum_2_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous carcinoma peritonei / pseudomyxoma",
+            "points": [
+              "Dissecting pools of pale extracellular mucin containing floating strips, clusters or signet-ring cells of neoplastic mucinous epithelium.",
+              "CK20+/CDX2+/SATB2+ supports an appendiceal or colorectal primary; distinguish acellular mucin, low-grade mucinous carcinoma peritonei (DPAM) and high-grade mucinous carcinoma peritonei."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/mucinous_pools.jpg",
+                "caption": "Mucinous adenocarcinoma: abundant dissecting extracellular mucin pools containing floating strips and clusters of malignant epithelium (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_mucinous_differentiation,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/mucinous_lamn.jpg",
+                "caption": "Dissecting serosal mucin pool lined by low-grade neoplastic mucinous epithelium — classic pattern of appendiceal mucinous spread / pseudomyxoma peritonei (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_appendiceal_mucinous_neoplasm_(LAMN),_intermed._mag.1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Endometriosis",
+            "points": [
+              "Benign endometrial-type glands cuffed by cellular endometrial-type stroma (CD10+ stroma, ER/PAX8+ glands), typically with old haemorrhage, haemosiderin-laden macrophages and fibrosis.",
+              "Always examine glands closely for cytological atypia or clear cell/endometrioid carcinoma arising in endometriosis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/endometriosis_serosa.jpg",
+                "caption": "Endometriosis involving intestinal wall/serosa: benign endometrial-type glands surrounded by cellular endometrial stroma beneath unremarkable mucosa (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Intestine_with_endometriosis_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/endometriosis_glands.jpg",
+                "caption": "Endometriosis: benign tubular endometrial glands embedded within dense cellular basophilic endometrial stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometriosis_of_the_ovary.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Endosalpingiosis / Müllerian inclusions",
+            "points": [
+              "Benign simple tubal-type glands or small cysts lined by ciliated, secretory and intercalated cells embedded directly in peritoneal fibrous stroma without endometrial stroma.",
+              "Frequently accompanied by psammoma bodies; lacks architectural complexity, stromal desmoplasia and nuclear atypia of low-grade serous carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/endosalpingiosis_low.jpg",
+                "caption": "Endosalpingiosis: benign simple Müllerian/tubal-type gland embedded in bland fibrous stroma with no endometrial stroma or desmoplasia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endosalpingiosis_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/endosalpingiosis_high.jpg",
+                "caption": "Endosalpingiosis high power: single layer of bland tubal-type ciliated and intercalated columnar epithelium without cytological atypia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endosalpingiosis_-_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dxOther",
@@ -778,6 +937,91 @@
       "showIf": {
         "field": "dx",
         "is": "Metastatic carcinoma"
+      },
+      "reference": {
+        "title": "Peritoneal metastatic carcinoma subtypes",
+        "intro": "Comparative morphology of the major carcinoma patterns encountered in peritoneal and omental biopsies (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "High-grade serous carcinoma",
+            "points": [
+              "Complex papillary, slit-like or solid architecture with marked nuclear pleomorphism (>3x), macronucleoli, numerous mitoses and psammoma bodies.",
+              "PAX8+, WT1+, aberrant p53 (overexpression, null or cytoplasmic)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/hgsc_omentum.jpg",
+                "caption": "High-grade serous carcinoma in omentum: marked nuclear pleomorphism, prominent nucleoli and concentric psammoma bodies (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_-_omentum_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/hgsc_papillary.jpg",
+                "caption": "High-grade serous carcinoma infiltrating omental fat: slit-like nests with high-grade bizarre nuclei (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Serous_carcinoma_-_omentum_2_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Low-grade serous carcinoma",
+            "points": [
+              "Micropapillae and small nests surrounded by clear retraction spaces, uniform mild-to-moderate nuclear atypia (<3x variation), low mitotic rate and abundant psammoma bodies.",
+              "PAX8+, WT1+, ER/PR often positive, wild-type p53 staining pattern."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/lgsc_psammoma.jpg",
+                "caption": "Low-grade serous carcinoma: small papillae and micropapillae with uniform mild-to-moderate nuclear atypia and a large calcified psammoma body (H&E, cropped).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_low-grade_serous_carcinoma_of_ovary_(original).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mucinous adenocarcinoma / pseudomyxoma peritonei",
+            "points": [
+              "Extracellular mucin lakes dissecting fibroadipose stroma with floating strips or glands of atypical mucinous epithelium.",
+              "Use CK7, CK20, CDX2, SATB2 and PAX8 to distinguish appendiceal/colorectal from upper GI, pancreatobiliary and ovarian primaries."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/mucinous_pools.jpg",
+                "caption": "Mucinous adenocarcinoma: dissecting pools of pale mucin containing floating strips and clusters of malignant mucinous cells (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_mucinous_differentiation,_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/peritoneal_nodule/mucinous_lamn.jpg",
+                "caption": "Dissecting serosal mucin pool with strips of low-grade mucinous epithelium typical of pseudomyxoma peritonei (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low-grade_appendiceal_mucinous_neoplasm_(LAMN),_intermed._mag.1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Poorly cohesive (signet-ring cell) carcinoma",
+            "points": [
+              "Infiltrating single cells and loose cords containing large intracytoplasmic mucin vacuoles compressing hyperchromatic crescentic nuclei to the periphery.",
+              "Differential includes gastric, appendiceal/colorectal and lobular breast primaries; check CK7/CK20/CDX2/GATA3/ER and cytokeratin to avoid missing subtle infiltration."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/peritoneal_nodule/signet_ring.jpg",
+                "caption": "Signet-ring cell carcinoma: dyscohesive malignant cells with prominent intracytoplasmic mucin vacuoles displacing eccentric crescentic nuclei (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Signet_Ring_Cells_(4435095173).jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {

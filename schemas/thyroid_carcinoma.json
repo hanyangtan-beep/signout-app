@@ -381,10 +381,17 @@
       "images": [
        {
         "src": "assets/reference/thyroid_carcinoma/capsular_invasion.jpg",
-        "caption": "Unequivocal capsular invasion: full-thickness trans-capsular \"mushrooming\" protrusion (A, B) and separate satellite tumour nests beyond the fibrous capsule (C, D) (H&E).",
+        "caption": "Unequivocal trans-capsular invasion: mushroom-shaped neoplastic tongue breaching the entire thickness of the fibrous tumour capsule (H&E).",
         "credit": "Dioufa et al., Virchows Archiv 2025 (PMC12876452), Fig 1",
         "license": "CC BY 4.0",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12876452/"
+       },
+       {
+        "src": "assets/reference/thyroid_carcinoma/ftc_angioinvasion_low.jpg",
+        "caption": "Complete capsular penetration in follicular thyroid carcinoma with neoplastic follicles extending beyond the fibrous capsule into adjacent tissue (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Follicular_thyroid_carcinoma_2_--_low_mag.jpg"
        }
       ],
       "links": [
@@ -415,6 +422,22 @@
       "points": [
        "Reserved for encapsulated follicular-patterned tumours with questionable (incomplete or ambiguous) capsular or vascular invasion after thorough sampling and deeper levels.",
        "FT-UMP lacks papillary-like nuclear features; WDT-UMP has well- or partially developed papillary-like nuclear features. Neither is staged as carcinoma."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/ftc_capsular_bulge.jpg",
+        "caption": "Incomplete / questionable capsular protrusion: follicular neoplasm indenting into the fibrous capsule without unequivocal full-thickness breach — examine deeper levels before assigning FT-UMP vs carcinoma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Follicular_thyroid_carcinoma_--_very_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_carcinoma/follicular_capsule_intact.jpg",
+        "caption": "Intact fibrous capsule of an encapsulated follicular thyroid neoplasm: smooth inner and outer capsular contours without trans-capsular penetration (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Follicular_adenoma_--_low_mag.jpg"
+       }
       ]
      }
     ],
@@ -1015,8 +1038,15 @@
       "images": [
        {
         "src": "assets/reference/thyroid_carcinoma/angioinvasion.jpg",
-        "caption": "True angioinvasion: tumour thrombus attached to the wall of an intracapsular blood vessel (A, H&E), enveloped by endothelial cells (B, endothelial immunostain) and confirmed as thyroid tumour (C, immunostain).",
+        "caption": "True blood vessel invasion (angioinvasion): intravascular tumour plug adherent to the wall of a capsular blood vessel and partially occluding the lumen (H&E).",
         "credit": "Dioufa et al., Virchows Archiv 2025 (PMC12876452), Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12876452/"
+       },
+       {
+        "src": "assets/reference/thyroid_carcinoma/angioinvasion_endothelial_ihc.jpg",
+        "caption": "Endothelial-lined tumour thrombus (CD31/CD34 IHC): brown endothelial lining enveloping an intravascular thyroid tumour plug adherent to a thick-walled capsular blood vessel.",
+        "credit": "Dioufa et al. (2025), Virchows Archiv (PMC12876452)",
         "license": "CC BY 4.0",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12876452/"
        }
@@ -1033,6 +1063,22 @@
       "points": [
        "Count separate foci of blood vessel invasion across all submitted sections of the tumour capsule and peritumoural tissue.",
        "Focal angioinvasion: < 4 involved blood vessels. Extensive angioinvasion: >= 4 involved blood vessels (high-risk feature in ATA risk stratification)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/angioinvasion_endothelial_ihc.jpg",
+        "caption": "Count separate foci of endothelial-covered / thrombus-associated blood vessel invasion across all capsular blocks: < 4 foci = focal, >= 4 foci = extensive angioinvasion.",
+        "credit": "Dioufa et al. (2025), Virchows Archiv (PMC12876452)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12876452/"
+       },
+       {
+        "src": "assets/reference/thyroid_carcinoma/ftc_low.jpg",
+        "caption": "Encapsulated angioinvasive follicular thyroid carcinoma: submit the entire tumour capsule interface to accurately enumerate involved blood vessels (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Follicular_thyroid_carcinoma_--_low_mag.jpg"
+       }
       ]
      },
      {
@@ -1040,6 +1086,15 @@
       "points": [
        "Tumour plugs and/or psammoma bodies inside thin-walled, D2-40-positive lymphatic channels without a muscular wall or fibrin thrombus.",
        "Common in classic and diffuse sclerosing PTC; correlates with nodal spread rather than haematogenous metastasis and must NOT be counted towards the angioinvasion vessel count."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/ptc_psammoma_lymphatic.jpg",
+        "caption": "Concentric lamellated psammoma body in papillary thyroid carcinoma: intralymphatic psammoma bodies and tumour emboli reflect lymphatic spread and are reported separately from blood vessel angioinvasion (H&E).",
+        "credit": "Armed Forces Institute of Pathology (AFIP), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Psammoma.jpg"
+       }
       ]
      }
     ],
@@ -1101,6 +1156,15 @@
         "label": "ExpertPath: Papillary Thyroid Carcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/ftc_angioinvasion_low.jpg",
+        "caption": "Microscopic extrathyroidal extension into perithyroidal adipose tissue (top): note that microscopic ETE alone does NOT upstage under AJCC 8th edition (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Follicular_thyroid_carcinoma_2_--_low_mag.jpg"
+       }
       ]
      },
      {
@@ -1108,22 +1172,49 @@
       "points": [
        "Gross (macroscopically or intraoperatively evident) extension into strap muscles only (sternohyoid, sternothyroid, thyrohyoid or omohyoid) from a tumour of any size.",
        "Correlate histology with the operative note and gross examination before assigning pT3b."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/ptc_tall_cell.jpg",
+        "caption": "Tall cell subtype papillary thyroid carcinoma (classic subtype associated with strap muscle ETE): assign pT3b only when gross/intraoperative invasion into strap muscles (sternohyoid, sternothyroid, thyrohyoid or omohyoid) is confirmed (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_thyroid_carcinoma_tall_cell_var_intermed_mag.jpg"
+       }
       ]
      },
      {
       "heading": "Gross invasion of major neck structures (pT4a)",
       "points": [
        "Gross extension into subcutaneous soft tissues, larynx, trachea, oesophagus or recurrent laryngeal nerve from a tumour of any size."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/atc_scc.jpg",
+        "caption": "Anaplastic thyroid carcinoma (squamous pattern): frequently presents with gross extrathyroidal extension into subcutaneous soft tissue, trachea, larynx or oesophagus (pT4a) (H&E).",
+        "credit": "Cochand-Priollet et al., Current Oncology 2023 (PMC10453903), Fig 8",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10453903/"
+       }
       ]
      },
      {
       "heading": "Gross invasion of prevertebral fascia or great vessels (pT4b)",
       "points": [
        "Gross extension into prevertebral fascia or encasement of the carotid artery or mediastinal vessels from a tumour of any size."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/atc_low.jpg",
+        "caption": "Widely infiltrative anaplastic thyroid carcinoma: correlate with operative and imaging findings for gross prevertebral fascia invasion or carotid/mediastinal vessel encasement (pT4b) (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Anaplastic_thyroid_carcinoma_low_mag.jpg"
+       }
       ]
      }
     ],
-    "note": "No openly licensed thyroid extrathyroidal extension histopathology photograph was included; criteria follow AJCC 8th edition and CAP Thyroid 4.4.0.0. ExpertPath pages open with your own ExpertPath login; the app holds none of their images."
+    "note": "Open-licence reference photomicrographs illustrate microscopic fat extension and aggressive subtypes associated with gross extrathyroidal extension; correlate pT3b/pT4a/pT4b with gross and operative findings. ExpertPath pages open with your own ExpertPath login; the app holds none of their images."
    }
   },
   {
@@ -1321,6 +1412,15 @@
       "points": [
        "Includes unilateral, bilateral or contralateral lateral cervical nodes (levels I–V) or retropharyngeal lymph nodes.",
        "Involvement of any lateral neck or retropharyngeal node assigns pN1b regardless of central compartment status."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/ln_lateral_ptc_met.jpg",
+        "caption": "Lateral cervical lymph node metastasis of papillary thyroid carcinoma (pN1b): classic fibrovascular papillae with optically clear nuclei within a lateral neck node (H&E).",
+        "credit": "Ed Uthman, M.D., Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_the_Thyroid_Gland,_Metastatic_(50221445346).jpg"
+       }
       ]
      },
      {
@@ -1328,6 +1428,15 @@
       "points": [
        "ENE is defined as metastatic tumour extending through the lymph node capsule into perinodal adipose tissue or adjacent soft tissue, with or without a desmoplastic stromal reaction.",
        "Record the greatest dimension of the largest metastatic deposit (mm) — ATA 2015 uses > 2 mm, > 5 involved nodes, and >= 30 mm (3 cm) deposits to stratify recurrence risk."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_carcinoma/ln_ene_reference.jpg",
+        "caption": "Extranodal extension (ENE) histological benchmark: metastatic carcinoma breaching the fibrous lymph node capsule and extending directly into perinodal adipose tissue (upper left) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_carcinoma_in_a_lymph_node.jpg"
+       }
       ]
      }
     ],

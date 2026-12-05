@@ -499,7 +499,142 @@
     "Lymphoepithelioma-like carcinoma",
     "Other histologic type not listed (specify)"
    ],
-   "default": "Squamous cell carcinoma, not otherwise specified"
+   "default": "Squamous cell carcinoma, not otherwise specified",
+   "reference": {
+    "title": "Cutaneous SCC subtypes & in situ distinction",
+    "intro": "Morphological variants of primary cutaneous squamous cell carcinoma and key mimics (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "Conventional SCC (NOS)",
+      "points": [
+       "Infiltrative nests and tongues of malignant squamous epithelium breaching the dermo-epidermal basement membrane with variable keratin pearls, dyskeratosis and intercellular bridges.",
+       "Often arises on chronically sun-damaged skin with solar elastosis and adjacent actinic keratosis or Bowen disease."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_well_diff.jpg",
+        "caption": "Well-differentiated cutaneous squamous cell carcinoma (G1): infiltrating dermal nests with abundant eosinophilic cytoplasm and concentric keratin pearls (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_well-differentiated_and_invasive_squamous-cell_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/scc_keratin_pearl.jpg",
+        "caption": "Invasive well-differentiated cutaneous SCC on sun-damaged skin: keratinising epidermal proliferation invading dermis with prominent keratin pearls and solar elastosis (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma_of_Sun-Exposed_Skin_(4799549094).jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Cutaneous Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Keratoacanthoma-type SCC",
+      "points": [
+       "Symmetrical exo-endophytic crateriform architecture with overhanging collarettes, central keratin plug and large glassy pale eosinophilic keratinocytes.",
+       "Requires complete excision assessment to exclude infiltrating conventional SCC at the deep base."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/keratoacanthoma_low.jpg",
+        "caption": "Keratoacanthoma-type cutaneous SCC (low power): symmetrical exo-endophytic cup-shaped crater with overhanging epidermal lips and central keratin plug (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Keratoacanthoma_(1),_H%26E.jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/keratoacanthoma_high.jpg",
+        "caption": "Keratoacanthoma-type cutaneous SCC (higher power): lobules of large squamous cells with abundant pale glassy eosinophilic cytoplasm and concentric keratin cysts (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Keratoacanthoma_(3),_H%26E.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Keratoacanthoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Acantholytic & verrucous SCC",
+      "points": [
+       "Acantholytic (adenoid) SCC: loss of cellular cohesion within invasive nests producing pseudoglandular or pseudovascular spaces (negative for CD31/ERG and mucin).",
+       "Verrucous SCC: deeply pushing broad bulbous rete ridges with hyperkeratosis and bland cytology; biopsy must include deep base to assess invasion."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_acantholytic.jpg",
+        "caption": "Acantholytic (adenoid / pseudoglandular) cutaneous SCC: loss of intercellular cohesion within infiltrating nests producing pseudoluminal spaces containing acantholytic dyskeratotic cells (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acantholytic_squamous_cell_carcinoma_(3045604513).jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/scc_verrucous.jpg",
+        "caption": "Verrucous cutaneous SCC: exo-endophytic hyperkeratotic squamous proliferation with broad, blunt pushing rete pegs and minimal cytological atypia (H&E).",
+        "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:SkinTumors-P6120239.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Spindle cell / sarcomatoid SCC",
+      "points": [
+       "Fascicles of atypical pleomorphic spindle cells with minimal or absent keratinisation; automatically graded G3/poorly differentiated.",
+       "Confirm squamous lineage with p40, p63 and high-molecular-weight keratins (CK5/6, 34betaE12) while excluding desmoplastic/spindle melanoma (SOX10, S100) and AFX/PDS."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_spindle_he.jpg",
+        "caption": "Spindle cell (sarcomatoid) cutaneous SCC: fascicles of atypical pleomorphic spindle cells invading dermis beneath atypical epidermis without obvious keratinisation (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/scc_spindle_p63.jpg",
+        "caption": "p63 immunohistochemistry in spindle cell cutaneous SCC: strong nuclear positivity confirming squamous derivation and excluding melanoma (SOX10/S100-) and AFX/PDS (p63 IHC).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma_with_immunohistochemistry_for_p63.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Squamous cell carcinoma in situ (Bowen disease) distinction",
+      "points": [
+       "Full-thickness epidermal atypia with disorderly maturation, dyskeratosis and suprabasal mitoses confined above an intact basement membrane (anatomic level I; no invasive component).",
+       "Purely in situ lesions are reported on the benign/non-synoptic Skin excision template; here, note adjacent in situ margin status separately."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/bowen_insitu_low.jpg",
+        "caption": "Squamous cell carcinoma in situ (Bowen disease, low power): full-thickness epidermal disorganisation, parakeratosis and dyskeratosis confined above an intact basement membrane (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_-_100x.jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/bowen_insitu_high.jpg",
+        "caption": "Squamous cell carcinoma in situ (Bowen disease, high power): marked full-thickness nuclear pleomorphism, atypical mitotic figures and dyskeratotic cells without dermal invasion (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_-_400x.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "histTypeOther",
@@ -526,7 +661,81 @@
     "Other (specify)",
     "Not applicable"
    ],
-   "default": ""
+   "default": "",
+   "reference": {
+    "title": "Histologic grading of cutaneous SCC (least differentiated area)",
+    "intro": "Grade by the least differentiated area (RCPath / CAP); G3 (poorly differentiated) or G4 counts as a BWH high-risk factor (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "G1: Well differentiated",
+      "points": [
+       "Resembles normal stratified squamous epithelium with abundant eosinophilic cytoplasm, prominent intercellular bridges, minimal pleomorphism and plentiful keratin pearls."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_well_diff.jpg",
+        "caption": "Well-differentiated cutaneous squamous cell carcinoma (G1): infiltrating dermal nests with abundant eosinophilic cytoplasm and concentric keratin pearls (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_well-differentiated_and_invasive_squamous-cell_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/scc_keratin_pearl.jpg",
+        "caption": "Invasive well-differentiated cutaneous SCC on sun-damaged skin: keratinising epidermal proliferation invading dermis with prominent keratin pearls and solar elastosis (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma_of_Sun-Exposed_Skin_(4799549094).jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Cutaneous Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "G2: Moderately differentiated",
+      "points": [
+       "Less organised infiltrative nests and cords with moderate nuclear pleomorphism, more frequent mitoses and reduced keratinisation (focal individual-cell dyskeratosis rather than large pearls)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_mod_diff.jpg",
+        "caption": "Moderately differentiated cutaneous SCC (G2): irregular infiltrative cords and nests with increased nuclear pleomorphism and focal individual-cell dyskeratosis (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_moderately_differentiated_and_invasive_squamous-cell_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "G3: Poorly differentiated / spindle cell (BWH high-risk factor)",
+      "points": [
+       "Sheets or infiltrative single cells/cords of markedly pleomorphic, hyperchromatic or spindled cells with brisk mitotic activity and little or no recognisable keratinisation.",
+       "Counts as one of the four Brigham and Women's Hospital (BWH) high-risk factors (alongside diameter >=20 mm, PNI >=0.1 mm and invasion beyond subcutaneous fat)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_poor_diff.jpg",
+        "caption": "Poorly differentiated cutaneous SCC (G3): diffuse sheets of markedly pleomorphic atypical cells with scant keratinisation and brisk mitoses (BWH high-risk factor) (H&E).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_cell_carcinoma_skin,_Poorly_differentiated.jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/scc_spindle_he.jpg",
+        "caption": "Spindle cell (sarcomatoid) cutaneous SCC: fascicles of atypical pleomorphic spindle cells invading dermis beneath atypical epidermis without obvious keratinisation (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "gradeOther",
@@ -611,7 +820,60 @@
     "Present (specify)",
     "Cannot be determined"
    ],
-   "default": "Not identified"
+   "default": "Not identified",
+   "reference": {
+    "title": "Deep invasion beyond subcutaneous fat & depth of invasion (DOI)",
+    "intro": "Measure DOI in mm from the granular layer of adjacent normal epidermis to the deepest tumour cell; >6 mm DOI or invasion beyond subcutis upstages to pT3 (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "Invasion beyond subcutaneous fat (pT3 & BWH high-risk factor)",
+      "points": [
+       "Direct invasion through the subcutis into skeletal muscle, fascia, perichondrium, cartilage or periosteum upstages to pT3 (AJCC 8th H&N and UICC 9th trunk/limbs) and counts as a BWH high-risk factor.",
+       "Gross cortical bone/marrow invasion upstages to pT4a; skull base/axial skeleton or foraminal invasion is pT4b (bone invasion alone is BWH T3)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_deep_muscle.jpg",
+        "caption": "Deep invasion into skeletal muscle: infiltrative squamous cell carcinoma dissecting directly between striated skeletal muscle fibres — invasion beyond subcutaneous fat upstages to pT3 and counts as a BWH high-risk factor (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_in_muscle_--_intermed_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Cutaneous Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "In situ (level I) vs dermal / subcutaneous invasion (levels II–V)",
+      "points": [
+       "DOI >6 mm is a pT3 criterion in both AJCC 8th and UICC 9th, even if anatomically within thick dermis/subcutis, though DOI alone is not a BWH factor unless tumour extends beyond subcutaneous fat.",
+       "Measure from the granular layer (never from the surface of hyperkeratotic crust or ulcerated surface)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/bowen_insitu_low.jpg",
+        "caption": "Squamous cell carcinoma in situ (Bowen disease, low power): full-thickness epidermal disorganisation, parakeratosis and dyskeratosis confined above an intact basement membrane (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous_cell_carcinoma_in_situ_-_100x.jpg"
+       },
+       {
+        "src": "assets/reference/skin_scc/scc_keratin_pearl.jpg",
+        "caption": "Invasive well-differentiated cutaneous SCC on sun-damaged skin: keratinising epidermal proliferation invading dermis with prominent keratin pearls and solar elastosis (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma_of_Sun-Exposed_Skin_(4799549094).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "beyondFatDetail",
@@ -665,7 +927,52 @@
     "Present, in a nerve deeper than the dermis",
     "Cannot be determined"
    ],
-   "default": "Not identified"
+   "default": "Not identified",
+   "reference": {
+    "title": "Perineural invasion (PNI) calibre & depth criteria",
+    "intro": "Measure the greatest diameter (calibre) of the largest involved nerve trunk and record its anatomical level (never printed).",
+    "columns": 2,
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "High-risk PNI: nerve calibre >=0.1 mm or deeper than dermis (pT3 & BWH)",
+      "points": [
+       "Tumour cells within the perineural space (typically encircling >=33% of nerve circumference or invading intraneurally) of a nerve >=0.1 mm in calibre OR located deeper than the dermis upstages to pT3 and counts as a BWH high-risk factor.",
+       "On trunk and limb sites (UICC 9th edition), involvement of 5 or more nerves in a single histological section also confers pT3 regardless of nerve calibre."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_pni.jpg",
+        "caption": "Perineural invasion in cutaneous SCC: invasive malignant squamous nests tightly encircling a large peripheral nerve (arrow); measure nerve calibre (>=0.1 mm upstages to pT3 and BWH high-risk) (H&E).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Cutaneous Squamous Cell Carcinoma",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     },
+     {
+      "heading": "Confirming subtle or spindle-cell perineural spread",
+      "points": [
+       "When poorly differentiated or spindle-cell SCC infiltrates densely around fibrous dermal nerves, p40/p63 or pan-cytokeratin (with S100 highlighting nerve fibres) helps confirm true PNI and avoid reactive perineural fibrosis mimics."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/skin_scc/scc_spindle_p63.jpg",
+        "caption": "p63 immunohistochemistry in spindle cell cutaneous SCC: strong nuclear positivity confirming squamous derivation and excluding melanoma (SOX10/S100-) and AFX/PDS (p63 IHC).",
+        "credit": "Valerie R. Yanofsky, Stephen E. Mercer & Robert G. Phelps, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma_with_immunohistochemistry_for_p63.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "pniFiveNerves",

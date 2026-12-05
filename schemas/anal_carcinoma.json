@@ -281,10 +281,10 @@
       "images": [
        {
         "src": "assets/reference/anal_carcinoma/anal_scc.jpg",
-        "caption": "Anal epithelium progression from normal mucosa through LSIL and HSIL to invasive anal squamous cell carcinoma (H&E).",
-        "credit": "Cristina Rovelli et al.",
-        "license": "CC BY 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_anal_epithelium_with_normal_histology,_low-grade_dysplasia,_high-grade_dysplasia_and_squamous_cell_carcinoma.jpg"
+        "caption": "Invasive anal squamous cell carcinoma (H&E, high power): infiltrating irregular nests of atypical keratinising squamous cells with dense eosinophilic cytoplasm and stromal desmoplasia.",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Anal_squamous_cell_carcinoma_(biopsy),_high_mag.jpg"
        },
        {
         "src": "assets/reference/anal_carcinoma/hsil_ain.jpg",
@@ -441,7 +441,51 @@
     "Block-type positive",
     "Negative",
     "Patchy, non-block-type"
-   ]
+   ],
+   "reference": {
+    "title": "p16 immunohistochemistry in anal SCC & HSIL (LAST criteria)",
+    "intro": "Block-type p16 positivity is the standard surrogate marker for high-risk HPV-driven anal squamous intraepithelial lesions (HSIL / AIN 2–3) and invasive anal SCC.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access literature under Creative Commons licences (anogenital HPV-associated squamous lesions). ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Block-type positive vs patchy non-block (mosaic) p16",
+      "points": [
+       "Block-type positive (HPV-associated): strong, continuous nuclear AND cytoplasmic staining extending diffusely from the basal layer upward across at least one-third of epithelial thickness (or diffuse throughout invasive SCC nests).",
+       "Negative or patchy / mosaic (non-block-type): scattered focal or weak cytoplasmic-only staining does NOT support high-risk HPV-driven HSIL or HPV-associated SCC; correlate with morphology and p53 if HPV-independent squamous neoplasia is suspected."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Anal Squamous Cell Carcinoma & p16",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lower_genital/p16_block_hsil.jpg",
+        "caption": "p16 block-type positivity in anogenital HSIL (IHC, high power): strong continuous diffuse nuclear and cytoplasmic staining across the full neoplastic squamous thickness.",
+        "credit": "Nephron, Wikimedia Commons, full figure",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:High-grade_squamous_intraepithelial_lesion_-_p16_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/lower_genital/p16_block_boundary.jpg",
+        "caption": "p16 block-type sharp lesion boundary (IHC): abrupt transition from strongly positive block-type HSIL to completely p16-negative adjacent normal squamous epithelium.",
+        "credit": "Ed Uthman, Wikimedia Commons, full figure",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CIN_2_(HSIL),_p16_Immunostain_(7205728160).jpg"
+       },
+       {
+        "src": "assets/reference/lower_genital/p16_mosaic.jpg",
+        "caption": "p16 patchy / mosaic (non-block-type) staining (IHC): discontinuous scattered staining pattern interpreted as negative for high-risk HPV-driven block overexpression.",
+        "credit": "Haddad et al., Einstein (Sao Paulo) 2025, Fig 3, panel A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12539858/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ihcText",

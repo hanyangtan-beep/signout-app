@@ -2,7 +2,7 @@
  "id": "bile_duct_carcinoma",
  "version": "2026.11",
  "name": "Extrahepatic bile duct carcinoma resection (distal / perihilar)",
- "shortName": "Bile duct \u00b7 extrahepatic carcinoma resection",
+ "shortName": "Bile duct · extrahepatic carcinoma resection",
  "label": "Bile duct Ca",
  "organ": "EXTRAHEPATIC BILE DUCT",
  "system": "Hepatobiliary",
@@ -57,7 +57,7 @@
   }
  ],
  "source": {
-  "template": "CAP Perihilar & Distal Extrahepatic Bile Ducts 4.2.0.0; AJCC 8th edition Chapters 25\u201326; WHO 5th/6th edition",
+  "template": "CAP Perihilar & Distal Extrahepatic Bile Ducts 4.2.0.0; AJCC 8th edition Chapters 25–26; WHO 5th/6th edition",
   "staging": "Site-aware pTNM derived by src/staging/bile_duct.js (Perihilar Ch. 25 vs Distal Ch. 26)."
  },
  "match": {
@@ -148,29 +148,63 @@
    "reference": {
     "title": "Perihilar (Ch. 25) vs Distal (Ch. 26) extrahepatic bile duct landmarks",
     "intro": "The insertion of the cystic duct separates perihilar bile ducts (proximal: right/left hepatic ducts, confluence, common hepatic duct) from the distal extrahepatic bile duct (common bile duct down to the ampulla).",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons and open-access articles under CC BY / CC BY-SA licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
       "heading": "Perihilar bile ducts (AJCC 8th Chapter 25)",
       "points": [
-       "Staged by anatomic extent: pT1 confined to duct wall, pT2a periductal adipose tissue, pT2b adjacent hepatic parenchyma, pT3 unilateral portal vein/hepatic artery, pT4 main/bilateral vessels or bilateral 2nd-order biliary radicals."
+       "Staged by anatomic extent: pT1 confined to duct wall, pT2a periductal adipose tissue, pT2b adjacent hepatic parenchyma, pT3 unilateral portal vein/hepatic artery, pT4 main/bilateral vessels or bilateral 2nd-order biliary radicals.",
+       "Distinguish perihilar cholangiocarcinoma from fibrosing strictures of primary sclerosing cholangitis (PSC), which is also a major predisposing condition."
       ],
       "links": [
        {
         "label": "ExpertPath: Perihilar Cholangiocarcinoma",
         "url": "https://app.expertpath.com/"
        }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/intrahepatic_cholangiocarcinoma/icca_he_low.jpg",
+        "caption": "Cholangiocarcinoma invading hepatic parenchyma (low power): infiltrating biliary glands in dense desmoplasia extending into adjacent liver — direct hepatic parenchymal invasion in perihilar carcinoma assigns pT2b (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/liver_biopsy/psc_onion_skin.jpg",
+        "caption": "Primary sclerosing cholangitis (risk factor & benign stricture mimic): concentric periductal 'onion-skin' lamellar fibrosis encircling a damaged bile duct without desmoplastic invasive glands (H&E).",
+        "credit": "Worthington, Chapman, Orphanet J Rare Dis 2006, Fig 2 (cropped)",
+        "license": "CC BY 2.0",
+        "url": "https://ojrd.biomedcentral.com/articles/10.1186/1750-1172-1-41"
+       }
       ]
      },
      {
       "heading": "Distal extrahepatic bile duct (AJCC 8th Chapter 26)",
       "points": [
-       "Staged strictly by measured depth of invasion from the basement membrane of adjacent normal epithelium (or deepest invasive point if ulcerated): pT1 < 5 mm, pT2 5\u201312 mm, pT3 > 12 mm; pT4 involves coeliac axis, SMA, or common hepatic artery."
+       "Staged strictly by measured depth of invasion from the basement membrane of adjacent normal epithelium (or deepest invasive point if ulcerated): pT1 < 5 mm, pT2 5–12 mm, pT3 > 12 mm; pT4 involves coeliac axis, SMA, or common hepatic artery.",
+       "Distal bile duct carcinoma frequently infiltrates the adjacent pancreatic head and demonstrates prominent perineural invasion."
       ],
       "links": [
        {
         "label": "ExpertPath: Distal Extrahepatic Bile Duct Carcinoma",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_carcinoma/pdac_infiltrating_high.jpg",
+        "caption": "Pancreatobiliary-type infiltrating adenocarcinoma (reference): irregular malignant glands in desmoplastic stroma — measure maximum perpendicular depth of invasion in mm for distal bile duct pT1 (< 5 mm), pT2 (5–12 mm), and pT3 (> 12 mm) (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(4)_Case_01.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/pdac_perineural_invasion.jpg",
+        "caption": "Perineural invasion in pancreatobiliary adenocarcinoma: malignant glands circumferentially wrapping a peripheral nerve bundle — frequent in distal extrahepatic bile duct carcinoma and critical when measuring deepest invasion (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(1)_Case_01.jpg"
        }
       ]
      }
@@ -261,15 +295,15 @@
     "Other histologic type (specify)"
    ],
    "reference": {
-    "title": "Extrahepatic cholangiocarcinoma histology & mimics",
+    "title": "Extrahepatic cholangiocarcinoma histology, perineural invasion & IHC",
     "intro": "Most extrahepatic bile duct carcinomas are pancreatobiliary-type adenocarcinomas eliciting dense desmoplasia and extensive perineural invasion. Distinguish well-differentiated invasive glands from reactive peribiliary glands.",
     "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Pancreatobiliary-type adenocarcinoma",
+      "heading": "Pancreatobiliary-type adenocarcinoma, perineural invasion & CK19",
       "points": [
        "Widely spaced, angulated irregular glands and single cells in a desmoplastic stroma; nuclear size variation >= 4:1, loss of polarity, intraluminal necrotic debris, and frequent perineural invasion.",
-       "Benign peribiliary glands retain lobular architecture with uniform basal nuclei and lack desmoplasia."
+       "Benign peribiliary glands retain lobular architecture with uniform basal nuclei and lack desmoplasia; CK7, CK19, MUC1, and S100P are characteristically positive."
       ],
       "links": [
        {
@@ -287,10 +321,24 @@
        },
        {
         "src": "assets/reference/bile_duct_carcinoma/ebdc_mucinous_glands.jpg",
-        "caption": "Cholangiocarcinoma (high power): marked nuclear pleomorphism, hyperchromasia and loss of polarity in infiltrating biliary glands.",
+        "caption": "Cholangiocarcinoma (high power): marked nuclear pleomorphism, hyperchromasia, and loss of polarity in infiltrating biliary glands (H&E).",
         "credit": "Nephron",
         "license": "CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/pdac_perineural_invasion.jpg",
+        "caption": "Perineural invasion (pancreatobiliary adenocarcinoma reference): malignant ductal glands encasing a nerve fascicle within the perineural sheath — a hallmark of extrahepatic cholangiocarcinoma (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(1)_Case_01.jpg"
+       },
+       {
+        "src": "assets/reference/intrahepatic_cholangiocarcinoma/icca_ck19.jpg",
+        "caption": "CK19 IHC in cholangiocarcinoma: strong diffuse cytoplasmic staining confirming biliary epithelial differentiation.",
+        "credit": "Mikael Häggström, M.D.",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_CK19_in_metastatic_cholangiocarcinoma_to_the_liver.jpg"
        }
       ]
      }
@@ -339,15 +387,15 @@
     "Cannot be determined"
    ],
    "reference": {
-    "title": "Biliary intraepithelial neoplasia (BilIN) & bile duct margin dysplasia",
-    "intro": "WHO 5th edition uses a two-tier grading system for flat biliary dysplasia: low-grade BilIN vs high-grade BilIN (carcinoma in situ). Distinguishing high-grade BilIN from reactive stent atypia is critical at frozen section and final bile duct margins.",
-    "note": "Photomicrograph from Wikimedia Commons under an open Creative Commons licence. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "title": "Biliary intraepithelial neoplasia (BilIN 1–3) & IPNB",
+    "intro": "WHO 5th edition collapses the three-tier BilIN 1–3 scheme into a two-tier grading system for flat biliary dysplasia: low-grade BilIN (BilIN-1/2) vs high-grade BilIN (BilIN-3 / carcinoma in situ). Also recognise mass-forming intraductal papillary neoplasm of the bile ducts (IPNB).",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Low-grade vs High-grade BilIN",
+      "heading": "Low-grade (BilIN-1/2) vs High-grade BilIN (BilIN-3 / CIS)",
       "points": [
-       "Low-grade BilIN: pseudostratified nuclei with mild-to-moderate atypia confined to the basal two-thirds and preserved polarity.",
-       "High-grade BilIN (CIS): full-thickness loss of polarity, marked pleomorphism, complex micropapillary/cribriform tufting, and aberrant p53 / loss of SMAD4."
+       "Low-grade BilIN (former BilIN-1/2): pseudostratified columnar epithelium with mild-to-moderate atypia confined to the basal two-thirds and preserved polarity.",
+       "High-grade BilIN (former BilIN-3 / CIS): full-thickness loss of polarity, marked pleomorphism, complex micropapillary/cribriform tufting, and aberrant p53 / loss of SMAD4."
       ],
       "links": [
        {
@@ -358,10 +406,39 @@
       "images": [
        {
         "src": "assets/reference/bile_duct_carcinoma/ebdc_bilin_dysplasia.jpg",
-        "caption": "Low-grade biliary intraepithelial neoplasia (BilIN): pseudostratified columnar epithelium with mild-to-moderate atypia and retained polarity.",
+        "caption": "Low-grade biliary intraepithelial neoplasia (BilIN-1/2): pseudostratified columnar epithelium with mild-to-moderate nuclear atypia and retained polarity (H&E).",
         "credit": "Ed Uthman",
         "license": "CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Low-grade_Biliary_Intraepithelial_Neoplasia_of_the_Gallbladder_(51031106572).jpg"
+       },
+       {
+        "src": "assets/reference/gallbladder_carcinoma/gb_icpn_hgd.jpg",
+        "caption": "High-grade biliary epithelial dysplasia (biliary ICPN/BilIN-3 reference): complex crowded papillae and micropapillary tufting with full-thickness loss of nuclear polarity and severe hyperchromasia (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_IntracysticPapillaryNeoplasm_HighGradeDysplasia_MP_PA.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Intraductal papillary neoplasm of the bile ducts (IPNB)",
+      "points": [
+       "Macroscopically visible intraluminal papillary neoplasm with fibrovascular cores arising within dilated intrahepatic or extrahepatic bile ducts (biliary counterpart of pancreatic IPMN).",
+       "Subdivided into Type 1 (classic, regular papillae, lower invasion rate) and Type 2 (complex irregular architecture, frequently associated with invasive cholangiocarcinoma)."
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Intraductal Papillary Neoplasm of the Bile Ducts",
+        "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/gallbladder_carcinoma/biliary_ipn_papillary.jpg",
+        "caption": "Intraductal papillary neoplasm of the bile duct (IPNB): arborising fibrovascular papillae lined by atypical stratified biliary epithelium projecting into a dilated bile duct lumen (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:BileDuct_IntraductalPapillaryNeoplasm_MP_CTR.jpg"
        }
       ]
      }
@@ -446,21 +523,21 @@
    "label": "Distal bile duct extent (pT, Ch. 26)",
    "group": "Extension & Margins",
    "type": "select",
-   "default": "Invasive carcinoma (depth of invasion determines pT1\u2013pT3)",
+   "default": "Invasive carcinoma (depth of invasion determines pT1–pT3)",
    "showIf": {
     "field": "anatomicLocation",
     "is": "Distal extrahepatic bile duct"
    },
    "options": [
     "Carcinoma in situ / high-grade dysplasia (pTis)",
-    "Invasive carcinoma (depth of invasion determines pT1\u2013pT3)",
+    "Invasive carcinoma (depth of invasion determines pT1–pT3)",
     "Coeliac axis, superior mesenteric artery, and/or common hepatic artery (pT4)",
     "Cannot be assessed"
    ]
   },
   {
    "id": "invasionDepthMm",
-   "label": "Depth of invasion (mm, distal bile duct: <5 = pT1, 5\u201312 = pT2, >12 = pT3)",
+   "label": "Depth of invasion (mm, distal bile duct: <5 = pT1, 5–12 = pT2, >12 = pT3)",
    "group": "Extension & Margins",
    "type": "number",
    "showIf": {
@@ -483,20 +560,36 @@
     "Cannot be assessed"
    ],
    "reference": {
-    "title": "Extrahepatic bile duct resection margins",
+    "title": "Extrahepatic bile duct & radial soft tissue margins",
     "intro": "Evaluate proximal and distal bile duct mucosal margins separately for invasive carcinoma and high-grade BilIN (low-grade BilIN at a margin does not require re-resection), plus the radial periductal soft tissue and hepatic parenchymal margins.",
-    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "note": "Photomicrographs are from Wikimedia Commons under open Creative Commons licences. ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "Bile duct & radial soft tissue margins",
+      "heading": "Bile duct mucosal dysplasia & radial soft tissue margins",
       "points": [
-       "Proximal and distal bile duct margins: report invasive carcinoma and high-grade BilIN separately; note any intraoperative frozen-section revision.",
-       "Radial / periductal soft tissue margin: ink the entire periductal soft tissue and hepatic artery / portal vein groove; positive radial margin is the most common site of R1 resection."
+       "Proximal and distal bile duct margins: report invasive carcinoma and high-grade BilIN separately; distinguish high-grade BilIN from reactive biliary stent atypia (preserved surface maturation, acute inflammation, no abrupt transition).",
+       "Radial / periductal soft tissue margin: ink the entire periductal soft tissue and hepatic artery / portal vein groove; perineural invasion reaching ink is a common mechanism of R1 radial margin involvement."
       ],
       "links": [
        {
         "label": "ExpertPath: Extrahepatic Bile Duct Specimen Handling",
         "url": "https://app.expertpath.com/"
+       }
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bile_duct_carcinoma/ebdc_bilin_dysplasia.jpg",
+        "caption": "Low-grade BilIN at a biliary epithelial surface (margin reference): preserved basal nuclear orientation — does NOT constitute a positive margin for high-grade BilIN/CIS (H&E).",
+        "credit": "Ed Uthman",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_Biliary_Intraepithelial_Neoplasia_of_the_Gallbladder_(51031106572).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/pdac_perineural_invasion.jpg",
+        "caption": "Perineural invasion towards periductal soft tissue (pancreatobiliary reference): carefully examine inked radial soft tissue and vascular-groove margins for perineural tumour tracking (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_adenocarcinoma_(1)_Case_01.jpg"
        }
       ]
      }

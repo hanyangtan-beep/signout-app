@@ -1,7 +1,9 @@
 {
  "id": "nasopharyngeal_biopsy",
  "version": "2026.09",
- "style": { "british": true },
+ "style": {
+  "british": true
+ },
  "name": "Nasopharyngeal biopsy",
  "shortName": "Nasopharynx · biopsy",
  "label": "NPC",
@@ -141,7 +143,85 @@
     "Salivary gland-type carcinoma",
     "Other malignancy (describe in notes)"
    ],
-   "default": "Reactive lymphoid hyperplasia"
+   "default": "Reactive lymphoid hyperplasia",
+   "reference": {
+    "title": "Nasopharyngeal carcinoma subtypes & reactive mimics",
+    "intro": "WHO morphological patterns of nasopharyngeal carcinoma compared with reactive mucosal lymphoid hyperplasia (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Non-keratinising undifferentiated NPC",
+      "points": [
+       "Syncytial sheets (Regaud nests) or dispersed single cells/cords (Schmincke pattern) intimately admixed with a dense non-neoplastic lymphoplasmacytic stroma.",
+       "Indistinct cell borders, large round-to-oval vesicular nuclei and prominent central eosinophilic nucleoli; strongly associated with EBV (EBER ISH positive) and cytokeratin/p63/p40 positive."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_carcinoma/npc_nonkerat.jpg",
+        "caption": "Non-keratinising undifferentiated NPC: irregular syncytial carcinoma sheets permeating a dense lymphoid stroma (H&E, low magnification).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_undiff_high.jpg",
+        "caption": "Non-keratinising undifferentiated NPC high power: syncytial sheets with indistinct cell borders, vesicular chromatin, prominent nucleoli and admixed lymphocytes (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Non-keratinising differentiated NPC",
+      "points": [
+       "Stratified, pavemented cohesive nests with better-defined cell borders and mild squamous/transitional-like maturation, lacking definite keratin pearls.",
+       "Like the undifferentiated subtype, almost universally EBV-positive in endemic regions; subtyping has limited prognostic difference from undifferentiated NPC."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_intermed.jpg",
+        "caption": "Non-keratinising NPC with cohesive stratified/streaming nests and more defined architectural borders flanked by lymphoid stroma, lacking keratin pearls (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_--_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Keratinising squamous cell carcinoma",
+      "points": [
+       "Unequivocal squamous differentiation with keratin pearls, abundant eosinophilic intracellular keratinisation and intercellular bridges in desmoplastic stroma.",
+       "Less frequently EBV-associated than non-keratinising NPC (test EBER ISH nonetheless; consider smoking or prior radiotherapy association)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_keratinising_scc.jpg",
+        "caption": "Keratinising squamous cell carcinoma: invasive squamous nests with intracellular keratinisation and concentric keratin pearl formation (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Squamous_cell_carcinoma_2.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Reactive lymphoid hyperplasia (mimic)",
+      "points": [
+       "Benign mucosal lymphoid follicles with polarised germinal centres, tingible body macrophages, intact mantle zones and overlying respiratory or squamous epithelium.",
+       "Germinal centre centroblasts and follicular dendritic cells can mimic Schmincke-pattern NPC on crushed biopsies; confirm negative cytokeratin and EBER if in doubt."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/reactive_lymphoid_mucosa.jpg",
+        "caption": "Reactive mucosal lymphoid hyperplasia: well-defined reactive follicles with germinal centres containing tingible body macrophages beneath crypt epithelium (H&E).",
+        "credit": "Patho, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chronic_recurrent_Tonsillitis,_HE_1.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "tumourFragments",
@@ -246,6 +326,45 @@
      "Nasopharyngeal carcinoma, keratinising squamous cell carcinoma",
      "Nasopharyngeal carcinoma, basaloid squamous cell carcinoma",
      "Atypical lymphoid infiltrate (? lymphoma)"
+    ]
+   },
+   "reference": {
+    "title": "EBER in-situ hybridisation interpretation",
+    "intro": "Visual guide to confirming EBV-positive nasopharyngeal carcinoma and avoiding bystander-lymphocyte pitfalls on EBER ISH (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "EBER ISH positive — architectural extent",
+      "points": [
+       "Strong, diffuse blue-black nuclear positivity highlights syncytial tumour sheets, subtle subepithelial nests and single infiltrating cells obscured by lymphoid stroma.",
+       "Invaluable on small or crushed biopsies and post-radiotherapy surveillance specimens."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_biopsy/npc_eber_low.jpg",
+        "caption": "EBER ISH low magnification: intense diffuse nuclear positivity sharply delineating invasive nasopharyngeal carcinoma sheets against unstained stroma (EBER ISH).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_low_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "EBER ISH positive — high-power specificity & pitfalls",
+      "points": [
+       "Positivity must localise to the large atypical epithelial tumour nuclei (correlate with AE1/AE3 and p63/p40 on parallel sections).",
+       "Scattered rare small EBER-positive background lymphocytes are benign latent EBV carriers and do not indicate carcinoma; EBV-positive lymphoma also stains diffusely and must be excluded if cytokeratin is negative."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/nasopharyngeal_carcinoma/npc_eber.jpg",
+        "caption": "EBER ISH high magnification: strong diffuse nuclear staining restricted to the large atypical carcinoma cells with negative background stroma (EBER ISH).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_high_mag.jpg"
+       }
+      ]
+     }
     ]
    }
   },

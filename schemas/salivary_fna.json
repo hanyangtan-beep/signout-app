@@ -1,7 +1,9 @@
 {
  "id": "salivary_fna",
  "version": 1,
- "style": { "british": true },
+ "style": {
+  "british": true
+ },
  "name": "Salivary gland FNA (Milan)",
  "shortName": "Salivary gland · FNA",
  "label": "Salivary gland FNA",
@@ -139,7 +141,180 @@
     "VI. Malignant"
    ],
    "default": "IVa. Benign neoplasm",
-   "group": "Category"
+   "group": "Category",
+   "reference": {
+    "title": "Milan System for salivary gland cytopathology",
+    "intro": "Diagnostic patterns from The Milan System for Reporting Salivary Gland Cytopathology (2nd edition, 2023). Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "II. Non-neoplastic — sialadenitis and crystalloids",
+      "points": [
+       "Mixed inflammatory infiltrate, atrophic ductal groups or muciphages without a neoplastic epithelial population",
+       "Non-birefringent geometric amylase crystalloids occur in benign sialadenitis, sialolithiasis and benign cysts (never diagnostic of malignancy)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/amylase_crystals_parotid.jpg",
+        "caption": "Non-neoplastic parotid aspirate: geometric rectangular and rhomboid orangeophilic amylase crystalloids in a cystic/inflammatory background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Amylase_crystals_-_parotid_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "IVa. Pleomorphic adenoma",
+      "points": [
+       "Classic triad: fibrillary chondromyxoid matrix (bright magenta on Diff-Quik/MGG, pale cyanophilic on Pap), bland myoepithelial cells (plasmacytoid/spindle) and cohesive ductal sheets",
+       "Matrix has feathery, frayed edges with embedded cells — contrasting with the sharply punched-out acellular spheres of adenoid cystic carcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/pa_metachromatic_stroma.jpg",
+        "caption": "Pleomorphic adenoma: metachromatic fibrillary chondromyxoid matrix with feathery edges entrapping bland spindle and myoepithelial cells (Diff-Quik / Romanowsky stain).",
+        "credit": "Dblondhair, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/pa_pap_smear.jpg",
+        "caption": "Pleomorphic adenoma: cohesive epithelial/myoepithelial clusters and plasmacytoid cells embedded in delicate cyanophilic fibrillary myxoid matrix (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_adenoma_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/pa_pap_high.jpg",
+        "caption": "Pleomorphic adenoma: cellular epithelial and myoepithelial sheets closely associated with pale fibrillary chondromyxoid stroma and dispersed plasmacytoid cells (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_adenoma_-_cytology_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/pa_cell_block.jpg",
+        "caption": "Pleomorphic adenoma cell block: bland oval-to-plasmacytoid myoepithelial cells merging seamlessly into pale basophilic myxoid stroma (H&E cell block).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_adenoma_-_cell_block_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "IVa. Warthin tumour",
+      "points": [
+       "Classic triad: flat cohesive sheets of uniform polygonal oncocytes, a polymorphous background of mature lymphocytes and dirty granular cystic debris",
+       "Beware squamous or mucinous metaplasia mimicking mucoepidermoid carcinoma or cystic metastatic squamous cell carcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/warthin_oncocytes_pap.jpg",
+        "caption": "Warthin tumour: polygonal oncocytes with abundant finely granular cytoplasm, round nuclei and distinct nucleoli beside a small lymphocyte and granular cystic debris (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_Warthin%27s_tumor,_original.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/warthin_fna_1.jpg",
+        "caption": "Warthin tumour: flat cohesive monolayered sheet of uniform polygonal oncocytes with well-defined borders in a background of granular proteinaceous debris (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Warthin_Tumor_of_Parotid,_FNA_(8119581469).jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/warthin_fna_2.jpg",
+        "caption": "Warthin tumour: dense cohesive oncocytic epithelial sheet flanked by scattered mature lymphocytes and dirty granular cystic background (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Warthin_Tumor_of_Parotid,_FNA_(8119594882).jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/warthin_cell_block.jpg",
+        "caption": "Warthin tumour: cohesive group of oncocytes accompanied by small lymphocytes and amorphous granular debris (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_cystadenoma_lymphomatosum_cytology_high.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VI. Adenoid cystic carcinoma",
+      "points": [
+       "Sharply circumscribed, translucent or bright-magenta acellular hyaline basement-membrane globules and cylinders",
+       "Tightly surrounded by uniform small basaloid cells with scant cytoplasm, high N:C ratios and hyperchromatic angulated nuclei; MYB/MYBL1 or CD117/p63/SOX10 support diagnosis on cell block"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/adcc_touch_prep.jpg",
+        "caption": "Adenoid cystic carcinoma: sharply circumscribed spherical metachromatic/hyaline matrix globules surrounded by crowded small basaloid cells with hyperchromatic angulated nuclei (cytology imprint).",
+        "credit": "Naveed et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Touch_prep_cytology_of_adenoid_cystic_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/adcc_pap_globules.jpg",
+        "caption": "Adenoid cystic carcinoma: cohesive cribriform cluster of uniform hyperchromatic basaloid cells moulding around pale translucent basement-membrane globules (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_cystic_carcinoma_cytology.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VI. Mucoepidermoid carcinoma",
+      "points": [
+       "Triad of mucous (goblet/vacuolated) cells, intermediate cells and epidermoid/squamoid cells in a dirty mucinous background",
+       "Low-grade aspirates may be hypocellular and cyst-like, risking false-negative mucocele calls; high-grade tumours show marked nuclear atypia and necrosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/mec_fna_pap.jpg",
+        "caption": "Mucoepidermoid carcinoma: cohesive sheet of intermediate and epidermoid cells with round uniform nuclei and occasional mucin-containing cells in a mucoid background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_2_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/mec_fna_1.jpg",
+        "caption": "Mucoepidermoid carcinoma: clusters of intermediate cells and pale mucinous cells within a filmy mucinous background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/mec_touch_prep.jpg",
+        "caption": "Mucoepidermoid carcinoma: intermediate cells alongside large goblet-like mucin-vacuolated cells with eccentric nuclei (imprint cytology, H&E x400).",
+        "credit": "Naveed et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Touch_prep_cytology_of_mucoepidermoid_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VI. Acinic cell carcinoma",
+      "points": [
+       "Cellular aspirate of loose acinar clusters and naked nuclei with abundant foamy, finely granular basophilic cytoplasm and eccentric round bland nuclei",
+       "Lacks normal salivary adipose tissue and true intercalated ductal architecture; DOG1 (apical/canalicular) and NR4A3 confirm on cell block"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/acinic_cell_pap.jpg",
+        "caption": "Acinic cell carcinoma: crowded acinar clusters of polygonal cells with abundant finely vacuolated/granular cytoplasm, uniform round eccentric nuclei and transgressing capillary (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acinic_cell_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VI. High-grade salivary carcinoma",
+      "points": [
+       "Salivary duct carcinoma, high-grade mucoepidermoid carcinoma and carcinoma ex pleomorphic adenoma share overt malignant pleomorphism, macronucleoli, mitoses and necrosis",
+       "Salivary duct carcinoma exhibits three-dimensional cribriform/papillary clusters of large apocrine-type cells (AR and GATA3 positive, often HER2 amplified) on cell block"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "nonNeoplasticDx",
@@ -179,6 +354,85 @@
    "showIf": {
     "field": "category",
     "is": "IVa. Benign neoplasm"
+   },
+   "reference": {
+    "title": "Milan IVa benign salivary neoplasms",
+    "intro": "Pleomorphic adenoma versus Warthin tumour cytomorphology (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Pleomorphic adenoma",
+      "points": [
+       "Fibrillary metachromatic chondromyxoid matrix with frayed borders entrapping bland plasmacytoid and spindle myoepithelial cells"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/pa_metachromatic_stroma.jpg",
+        "caption": "Pleomorphic adenoma: metachromatic fibrillary chondromyxoid matrix with feathery edges entrapping bland spindle and myoepithelial cells (Diff-Quik / Romanowsky stain).",
+        "credit": "Dblondhair, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/pa_pap_smear.jpg",
+        "caption": "Pleomorphic adenoma: cohesive epithelial/myoepithelial clusters and plasmacytoid cells embedded in delicate cyanophilic fibrillary myxoid matrix (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_adenoma_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/pa_pap_high.jpg",
+        "caption": "Pleomorphic adenoma: cellular epithelial and myoepithelial sheets closely associated with pale fibrillary chondromyxoid stroma and dispersed plasmacytoid cells (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_adenoma_-_cytology_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/pa_cell_block.jpg",
+        "caption": "Pleomorphic adenoma cell block: bland oval-to-plasmacytoid myoepithelial cells merging seamlessly into pale basophilic myxoid stroma (H&E cell block).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_adenoma_-_cell_block_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Warthin tumour",
+      "points": [
+       "Cohesive flat sheets of uniform granular oncocytes, mature lymphocytes and dirty granular cystic debris"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/warthin_oncocytes_pap.jpg",
+        "caption": "Warthin tumour: polygonal oncocytes with abundant finely granular cytoplasm, round nuclei and distinct nucleoli beside a small lymphocyte and granular cystic debris (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_Warthin%27s_tumor,_original.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/warthin_fna_1.jpg",
+        "caption": "Warthin tumour: flat cohesive monolayered sheet of uniform polygonal oncocytes with well-defined borders in a background of granular proteinaceous debris (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Warthin_Tumor_of_Parotid,_FNA_(8119581469).jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/warthin_fna_2.jpg",
+        "caption": "Warthin tumour: dense cohesive oncocytic epithelial sheet flanked by scattered mature lymphocytes and dirty granular cystic background (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Warthin_Tumor_of_Parotid,_FNA_(8119594882).jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/warthin_cell_block.jpg",
+        "caption": "Warthin tumour: cohesive group of oncocytes accompanied by small lymphocytes and amorphous granular debris (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_cystadenoma_lymphomatosum_cytology_high.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -240,6 +494,85 @@
    "showIf": {
     "field": "category",
     "is": "VI. Malignant"
+   },
+   "reference": {
+    "title": "Milan VI malignant salivary neoplasms",
+    "intro": "Cytomorphological differentiation of primary malignant salivary gland tumours (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Adenoid cystic carcinoma",
+      "points": [
+       "Sharply bordered hyaline matrix globules and cylinders wrapped by hyperchromatic basaloid cells with scant cytoplasm"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/adcc_touch_prep.jpg",
+        "caption": "Adenoid cystic carcinoma: sharply circumscribed spherical metachromatic/hyaline matrix globules surrounded by crowded small basaloid cells with hyperchromatic angulated nuclei (cytology imprint).",
+        "credit": "Naveed et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Touch_prep_cytology_of_adenoid_cystic_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/adcc_pap_globules.jpg",
+        "caption": "Adenoid cystic carcinoma: cohesive cribriform cluster of uniform hyperchromatic basaloid cells moulding around pale translucent basement-membrane globules (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_cystic_carcinoma_cytology.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mucoepidermoid carcinoma",
+      "points": [
+       "Admixture of intermediate cells, epidermoid/squamous cells and intracytoplasmic mucin-containing cells in a mucoid background"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/mec_fna_pap.jpg",
+        "caption": "Mucoepidermoid carcinoma: cohesive sheet of intermediate and epidermoid cells with round uniform nuclei and occasional mucin-containing cells in a mucoid background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_2_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/mec_fna_1.jpg",
+        "caption": "Mucoepidermoid carcinoma: clusters of intermediate cells and pale mucinous cells within a filmy mucinous background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/mec_touch_prep.jpg",
+        "caption": "Mucoepidermoid carcinoma: intermediate cells alongside large goblet-like mucin-vacuolated cells with eccentric nuclei (imprint cytology, H&E x400).",
+        "credit": "Naveed et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Touch_prep_cytology_of_mucoepidermoid_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Acinic cell carcinoma",
+      "points": [
+       "Acinar clusters of polygonal cells with abundant granular/vacuolated cytoplasm, stippled chromatin and frequent naked nuclei, lacking adipose tissue"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/acinic_cell_pap.jpg",
+        "caption": "Acinic cell carcinoma: crowded acinar clusters of polygonal cells with abundant finely vacuolated/granular cytoplasm, uniform round eccentric nuclei and transgressing capillary (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acinic_cell_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "High-grade salivary carcinoma",
+      "points": [
+       "Marked pleomorphism, macronucleoli, mitoses and necrosis (salivary duct carcinoma, high-grade MEC, carcinoma ex PA); use cell-block IHC (AR, HER2, p63, DOG1, S100) for subtyping"
+      ]
+     }
+    ]
    }
   },
   {
@@ -268,7 +601,102 @@
     "Myoepithelial cells",
     "Plasmacytoid cells"
    ],
-   "group": "Microscopy"
+   "group": "Microscopy",
+   "reference": {
+    "title": "Salivary matrix and cellular patterns",
+    "intro": "Key matrix and cytoplasmic clues for Milan categorisation (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Chondromyxoid fibrillary matrix and myoepithelial cells",
+      "points": [
+       "Feathery metachromatic stroma with embedded spindle/plasmacytoid cells is classic for pleomorphic adenoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/pa_metachromatic_stroma.jpg",
+        "caption": "Pleomorphic adenoma: metachromatic fibrillary chondromyxoid matrix with feathery edges entrapping bland spindle and myoepithelial cells (Diff-Quik / Romanowsky stain).",
+        "credit": "Dblondhair, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/pa_pap_high.jpg",
+        "caption": "Pleomorphic adenoma: cellular epithelial and myoepithelial sheets closely associated with pale fibrillary chondromyxoid stroma and dispersed plasmacytoid cells (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleomorphic_adenoma_-_cytology_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Oncocytic sheets and lymphoid/cystic debris",
+      "points": [
+       "Well-defined granular oncocytes plus lymphocytes and dirty debris favour Warthin tumour"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/warthin_oncocytes_pap.jpg",
+        "caption": "Warthin tumour: polygonal oncocytes with abundant finely granular cytoplasm, round nuclei and distinct nucleoli beside a small lymphocyte and granular cystic debris (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_Warthin%27s_tumor,_original.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/warthin_fna_1.jpg",
+        "caption": "Warthin tumour: flat cohesive monolayered sheet of uniform polygonal oncocytes with well-defined borders in a background of granular proteinaceous debris (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Warthin_Tumor_of_Parotid,_FNA_(8119581469).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Basaloid cells with hyaline matrix globules",
+      "points": [
+       "Smooth, sharply demarcated acellular spheres distinguish adenoid cystic carcinoma from fibrillary PA stroma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/adcc_touch_prep.jpg",
+        "caption": "Adenoid cystic carcinoma: sharply circumscribed spherical metachromatic/hyaline matrix globules surrounded by crowded small basaloid cells with hyperchromatic angulated nuclei (cytology imprint).",
+        "credit": "Naveed et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Touch_prep_cytology_of_adenoid_cystic_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/adcc_pap_globules.jpg",
+        "caption": "Adenoid cystic carcinoma: cohesive cribriform cluster of uniform hyperchromatic basaloid cells moulding around pale translucent basement-membrane globules (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenoid_cystic_carcinoma_cytology.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mucous/intermediate cells and granular acinar cells",
+      "points": [
+       "Mucin vacuoles with intermediate cells point to mucoepidermoid carcinoma; abundant granular acinar cells point to acinic cell carcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/salivary_fna/mec_fna_pap.jpg",
+        "caption": "Mucoepidermoid carcinoma: cohesive sheet of intermediate and epidermoid cells with round uniform nuclei and occasional mucin-containing cells in a mucoid background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Mucoepidermoid_carcinoma_2_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/salivary_fna/acinic_cell_pap.jpg",
+        "caption": "Acinic cell carcinoma: crowded acinar clusters of polygonal cells with abundant finely vacuolated/granular cytoplasm, uniform round eccentric nuclei and transgressing capillary (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acinic_cell_carcinoma.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "additionalFindings",

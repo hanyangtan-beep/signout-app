@@ -1269,6 +1269,22 @@
       "points": [
        "Periportal PAS-D-positive globules: alpha-1 antitrypsin deficiency",
        "Bile duct loss: count the portal tracts without a duct"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/liver_explant/a1at_pasd.jpg",
+        "caption": "Alpha-1-antitrypsin deficiency (PAS with diastase): vivid magenta diastase-resistant cytoplasmic globules within periportal hepatocytes.",
+        "credit": "Jerad M Gardner, MD, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Alpha-1_antitrypsin_deficiency.PAS_Diastase.jpg"
+       },
+       {
+        "src": "assets/reference/liver_biopsy/chronic_rejection_duct_loss.jpg",
+        "caption": "Bile duct loss / ductopenia (H&E, x170): portal tract containing a hepatic artery and portal vein branch without an accompanying interlobular bile duct.",
+        "credit": "Kim et al., J Clin Med 2023, Fig 2",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9917672/"
+       }
       ]
      }
     ]
@@ -1485,6 +1501,15 @@
       "heading": "Submassive necrosis",
       "points": [
        "Necrosis spanning several adjacent acini (multiacinar), with surviving parenchyma between"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/liver_explant/submassive_necrosis.jpg",
+        "caption": "Submassive hepatic necrosis in liver explant (H&E): multiacinar parenchymal collapse and bile ductular reaction adjacent to residual surviving hepatocyte islands (right).",
+        "credit": "Nissim et al., PLOS ONE 2012, Fig 1C (cropped)",
+        "license": "CC0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3504149/"
+       }
       ]
      }
     ]

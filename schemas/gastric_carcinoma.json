@@ -291,7 +291,132 @@
       "id": "histologyNotes",
       "label": "Tumour histology and immunohistochemical studies (free text; blank derives the descriptive sentence)",
       "type": "textarea",
-      "group": "Histology and immunohistochemistry"
+      "group": "Histology and immunohistochemistry",
+      "reference": {
+        "title": "Gastric predictive biomarkers: HER2, PD-L1 CPS, EBER & MMR",
+        "intro": "Standard predictive biomarker scoring reference (ToGA/CAP HER2 resection criteria, PD-L1 CPS, EBER ISH and universal MMR IHC) for gastric/GEJ adenocarcinoma.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences (some IHC/ISH staining patterns illustrated in comparable carcinomas); reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "HER2 IHC (resection >=10% rule) & ISH",
+            "points": [
+              "Gastric HER2 staining is characteristically basolateral or lateral (U-shaped, incomplete at the luminal border) — complete circumferential staining is NOT required.",
+              "Resection thresholds: 3+ = strong complete/basolateral/lateral membranous staining in >=10% of tumour cells (positive); 2+ = weak-to-moderate in >=10% (equivocal -> reflex Dual ISH/FISH, amplified if HER2/CEP17 >=2.0 or average HER2 >=6.0); 0/1+ = negative."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_her2/her2_ihc_2plus.jpg",
+                "caption": "HER2 IHC 2+ (equivocal) reference: weak-to-moderate membranous staining requiring reflex Dual ISH/FISH testing for amplification.",
+                "credit": "Nitta H, Kelly BD, Padilla M, Wick N, Brunhoeber P, Bai I",
+                "license": "CC BY 2.5",
+                "url": "https://commons.wikimedia.org/wiki/File:HER2_immunohistochemistry_with_2_plus_pattern.png"
+              },
+              {
+                "src": "assets/reference/stomach_biomarkers/her2_ihc_3plus.jpg",
+                "caption": "HER2 IHC 3+ (positive) reference: intense membranous staining (in gastric resections, >=10% strong complete, basolateral or lateral staining is 3+ positive).",
+                "credit": "Sandi Shen et al., Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Positive_immunohistochemistry_of_HER2_in_invasive_breast_cancer.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/her2_sish_amp.jpg",
+                "caption": "HER2 Dual SISH amplified reference: dense dark HER2 gene clusters (ratio >=2.0) contrasting with paired CEP17 centromeric signals.",
+                "credit": "Siddhartha Deb et al., Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:HER2_SISH_demonstrating_HER2_amplification_in_male_breast_cancer.jpg"
+              },
+              {
+                "src": "assets/reference/breast_biomarkers/her2_fish_amp.jpg",
+                "caption": "HER2 FISH amplified reference: marked excess of HER2 probe clusters over centromere 17 control signals.",
+                "credit": "Anistalista, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:HER2_FISH.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/her2_fish_nonamp.jpg",
+                "caption": "HER2 FISH non-amplified reference: balanced 1:1 to low-copy HER2/CEP17 signal pairs without gene amplification.",
+                "credit": "Manuel Medina Pérez, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hibridaci%C3%B3n_in_situ_del_gen_Her2_(no_amplificado).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Gastric HER2 scoring (CAP/ASCO)",
+                "url": "https://www.pathologyoutlines.com/topic/stomachher2.html"
+              }
+            ]
+          },
+          {
+            "heading": "PD-L1 Combined Positive Score (CPS)",
+            "points": [
+              "CPS = (PD-L1-positive viable tumour cells [partial or complete membranous staining] + PD-L1-positive mononuclear immune cells [lymphocytes & macrophages within tumour nests or immediately adjacent stroma]) / total viable tumour cells x 100 (capped at 100).",
+              "Exclude neutrophils, eosinophils, plasma cells, necrotic debris and distant uninvolved lymphoid aggregates; evaluate >=100 viable tumour cells (key clinical cut-offs: CPS >=1, >=5, >=10)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gastric/pdl1_positive.jpg",
+                "caption": "PD-L1 membranous positivity reference (IHC): strong partial-to-complete linear membranous staining on tumour cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/pdl1_positive_ln.jpg",
+                "caption": "PD-L1 staining with tumour-associated immune cells reference (IHC): distinguish tumour-associated mononuclear cells (counted in CPS numerator) from distant non-associated lymphoid tissue.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:PD-L1_positive_lung_adenocarcinoma_in_lymph_node_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/gastric/pdl1_negative.jpg",
+                "caption": "PD-L1 negative reference (IHC): absence of specific membranous tumour cell staining.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:PD-L1_negative_lung_adenocarcinoma_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "EBER ISH (EBV-associated) & MMR IHC (MSI-H)",
+            "points": [
+              "EBV-associated gastric carcinoma (~8–10% of cases): strong diffuse nuclear EBER ISH positivity in virtually all tumour nuclei (stromal lymphocytes negative); often proximal stomach with dense lymphoid stroma and high PD-L1 expression.",
+              "dMMR / MSI-H gastric carcinoma (~10–20%): complete nuclear loss of MLH1/PMS2 (most frequent, usually sporadic MLH1 promoter hypermethylation) or MSH2/MSH6 with intact stromal internal control."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/nasopharyngeal_carcinoma/npc_eber.jpg",
+                "caption": "EBER in situ hybridisation positive reference: strong, diffuse dark nuclear positivity throughout malignant epithelial cells with negative background lymphocytes.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nasopharyngeal_carcinoma_-_EBER_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_msh2_intact.jpg",
+                "caption": "Intact nuclear MSH2 expression in colorectal adenocarcinoma (IHC): uniform strong nuclear positivity across tumour nuclei matching stromal internal controls.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:MSI-H_colorectal_adenocarcinoma_-_MSH2.jpg"
+              },
+              {
+                "src": "assets/reference/mmr_msi/mlh1_loss.jpg",
+                "caption": "MMR-deficient (MLH1 loss) reference (IHC): complete loss of tumour nuclear staining with retained nuclear positivity in internal stromal lymphocytes.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_MMR_-_MLH1_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/mmr_msi/msh6_indeterminate.jpg",
+                "caption": "Indeterminate / focal weak MSH6 staining reference (IHC): trigger for repeat IHC or orthogonal MSI PCR/NGS confirmation.",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_indeterminate_expression_of_MSH-6.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histType",
@@ -320,7 +445,103 @@
         "Mixed adenocarcinoma-neuroendocrine tumour",
         "Other"
       ],
-      "default": "Tubular adenocarcinoma"
+      "default": "Tubular adenocarcinoma",
+      "reference": {
+        "title": "Gastric carcinoma histological subtypes (WHO 5th)",
+        "intro": "WHO 5th-edition classification separates tubular, papillary, poorly cohesive (including signet-ring cell), mucinous and mixed gastric adenocarcinomas.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Tubular / intestinal-type adenocarcinoma",
+            "points": [
+              "Irregular branching, anastomosing or dilated tubules with intraluminal debris; well-differentiated (G1) tumours may mimic intestinal metaplasia on superficial biopsy.",
+              "Often arises on a background of chronic atrophic gastritis and intestinal metaplasia; more frequently HER2-amplified than diffuse-type carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_intestinal.jpg",
+                "caption": "Gastric adenocarcinoma, intestinal / tubular type (H&E): infiltrating angulated and branching neoplastic glands with stratified hyperchromatic nuclei.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_adenocarcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_tubular_wd.jpg",
+                "caption": "Well-differentiated tubular gastric adenocarcinoma (H&E): closely packed irregular tubules lined by columnar malignant epithelium with back-to-back architecture.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_adenocarcinoma_(1)_well_differentiated.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Gastric adenocarcinoma (WHO)",
+                "url": "https://www.pathologyoutlines.com/topic/stomachadenocarcinoma.html"
+              }
+            ]
+          },
+          {
+            "heading": "Poorly cohesive carcinoma (including signet-ring cell)",
+            "points": [
+              "Discohesive single cells and small cords infiltrating lamina propria and muscular wall (often producing linitis plastica); WHO subclassifies as signet-ring cell type (>90% signet-ring cells) vs poorly cohesive NOS.",
+              "Cytokeratin IHC (AE1/AE3) and PAS/AB mucin stains aid identification of subtle discohesive tumour cells at margins and in lymph nodes; consider CDH1 / hereditary diffuse gastric cancer in young patients."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_diffuse_cohesive.jpg",
+                "caption": "Poorly cohesive (diffuse-type) gastric carcinoma (H&E, high power): discohesive infiltrating tumour cells and small cords permeating fibrous stroma without gland formation.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Poorly_cohesive_gastric_adenocarcinoma,_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_signet_ring.jpg",
+                "caption": "Signet-ring cell gastric carcinoma (H&E, high power): sheets of classic signet-ring cells with abundant pale intracytoplasmic mucin displacing crescentic nuclei to the cell periphery.",
+                "credit": "Nominoraspis, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Poorly_cohesive_gastric_carcinoma_(X400).jpg"
+              },
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_signet_ring_pas.jpg",
+                "caption": "Gastric signet-ring cell carcinoma on PAS stain: bright magenta intracytoplasmic mucin droplets highlighting discohesive signet-ring cells.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_signet_ring_cell_carcinoma_histopatholgy_(2)_PAS_stain.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Poorly cohesive / signet-ring gastric carcinoma",
+                "url": "https://www.pathologyoutlines.com/topic/stomachsignetring.html"
+              }
+            ]
+          },
+          {
+            "heading": "Poorly differentiated & mucinous adenocarcinoma",
+            "points": [
+              "Poorly differentiated tubular/solid adenocarcinoma forms sheets and irregular nests with minimal gland formation and marked nuclear pleomorphism (check EBER for EBV-associated gastric carcinoma with lymphoid stroma and MMR for MSI-H).",
+              "Mucinous adenocarcinoma requires >50% extracellular mucin pools containing malignant strips, glands or signet-ring cells."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_poorly_diff.jpg",
+                "caption": "Poorly differentiated gastric adenocarcinoma (H&E, intermediate power): irregular solid nests and sheets with scant abortive lumen formation and brisk mitotic activity.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Poorly_differentiated_gastric_adenocarcinoma,_intermed._mag.2.jpg"
+              },
+              {
+                "src": "assets/reference/small_intestine_carcinoma/mucinous_adeno.jpg",
+                "caption": "Mucinous GI adenocarcinoma reference (H&E): abundant lakes of pale extracellular mucin containing floating clusters of neoplastic glandular epithelium.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Mucinous_adenocarcinoma_of_the_colon,_HE_5.JPG"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -342,7 +563,53 @@
         "Mixed (approximately equal intestinal and diffuse)",
         "Not applicable (not an adenocarcinoma)"
       ],
-      "default": "Intestinal type"
+      "default": "Intestinal type",
+      "reference": {
+        "title": "Lauren classification: Intestinal vs Diffuse vs Mixed",
+        "intro": "Lauren subtype guides surgical margin planning (diffuse type carries wider submucosal spread and higher recurrence risk) and biomarker probability.",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Intestinal type vs Diffuse type (and Mixed)",
+            "points": [
+              "Intestinal type: cohesive gland-forming adenocarcinoma (tubular/papillary) with relatively pushing border; typically older patients with chronic atrophic gastritis and intestinal metaplasia.",
+              "Diffuse type: poorly cohesive cells and/or signet-ring cells infiltrating widely as single cells without discrete glands; associated with CDH1/RHOA alterations and transcoelomic peritoneal spread.",
+              "Mixed type: roughly equal or distinct recognisable components of both intestinal (glandular) and diffuse (poorly cohesive) patterns — behaves clinically closer to diffuse type."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_intestinal.jpg",
+                "caption": "Gastric adenocarcinoma, intestinal / tubular type (H&E): infiltrating angulated and branching neoplastic glands with stratified hyperchromatic nuclei.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_adenocarcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_diffuse_cohesive.jpg",
+                "caption": "Poorly cohesive (diffuse-type) gastric carcinoma (H&E, high power): discohesive infiltrating tumour cells and small cords permeating fibrous stroma without gland formation.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Poorly_cohesive_gastric_adenocarcinoma,_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_signet_ring.jpg",
+                "caption": "Signet-ring cell gastric carcinoma (H&E, high power): sheets of classic signet-ring cells with abundant pale intracytoplasmic mucin displacing crescentic nuclei to the cell periphery.",
+                "credit": "Nominoraspis, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Poorly_cohesive_gastric_carcinoma_(X400).jpg"
+              },
+              {
+                "src": "assets/reference/gastric_carcinoma/gastric_tubular_wd.jpg",
+                "caption": "Well-differentiated tubular gastric adenocarcinoma (H&E): closely packed irregular tubules lined by columnar malignant epithelium with back-to-back architecture.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Gastric_adenocarcinoma_(1)_well_differentiated.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "grade",
@@ -537,7 +804,44 @@
         "Absent (poor or no response, score 3)",
         "Cannot be determined"
       ],
-      "default": "No known presurgical therapy"
+      "default": "No known presurgical therapy",
+      "reference": {
+        "title": "Gastric neoadjuvant treatment effect (Modified Ryan)",
+        "intro": "CAP / Modified Ryan 4-tier regression scoring (0–3) for gastric carcinoma after perioperative chemotherapy (e.g. FLOT).",
+        "columns": 2,
+        "note": "Reference photomicrographs under open Creative Commons licences; reference content never prints in reports.",
+        "groups": [
+          {
+            "heading": "Fibrotic regression & post-therapy acellular mucin",
+            "points": [
+              "Score 0 (complete): no viable cancer cells; Score 1 (near-complete): single cells or rare small groups; Score 2 (partial): evident regression with more than rare small groups; Score 3 (poor/none): extensive residual cancer.",
+              "Submit the entire macroscopically scarred/ulcerated tumour bed before assigning ypT0; acellular mucin pools and foamy macrophages without viable tumour cells are treatment effect, not residual carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/colon_resection/crc_trg_fibrosis.jpg",
+                "caption": "Neoadjuvant treatment effect with prominent mural fibrosis and residual rare neoplastic glands (H&E): dense eosinophilic scar tissue replacing prior tumour bed.",
+                "credit": "Thies et al., Front Oncol 2013, Fig 2A (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              },
+              {
+                "src": "assets/reference/colon_resection/crc_trg_acellular_mucin.jpg",
+                "caption": "Post-therapy acellular mucin pools in the bowel wall (H&E): lakes of mucin devoid of viable tumour cells represent treatment response and do not upstage ypT or ypN.",
+                "credit": "Thies et al., Front Oncol 2013, Fig 2C (cropped)",
+                "license": "CC BY 3.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791673/"
+              }
+            ],
+            "links": [
+              {
+                "label": "PathologyOutlines — Gastric carcinoma treatment response",
+                "url": "https://www.pathologyoutlines.com/topic/stomachadenocarcinoma.html"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ecuraLy",

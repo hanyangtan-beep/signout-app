@@ -1049,13 +1049,16 @@ function referenceToggle(field, part) {
   if (!ref) return null;
   const key = `${part.label}:${field.id}`;
   // A panel without images (the gastric polyp and biomarker criteria) is labelled for what it holds.
-  const photos = (ref.groups || []).some((g) => g.images?.length);
+  const photoCount = (ref.groups || []).reduce((n, g) => n + (g.images?.length || 0), 0);
   const open = openReferences.has(key);
+  const label = photoCount > 0
+    ? (open ? `Hide photos (${photoCount})` : `Compare photos (${photoCount})`)
+    : (open ? 'Hide criteria' : 'Show criteria');
   return el('button', {
     type: 'button', class: 'ref-toggle', 'aria-expanded': String(open),
-    title: ref.title || (photos ? 'Show reference images' : 'Show reference criteria'),
+    title: ref.title || (photoCount > 0 ? 'Show reference images' : 'Show reference criteria'),
     onclick: () => { openReferences.has(key) ? openReferences.delete(key) : openReferences.add(key); render(); }
-  }, el('span', { 'aria-hidden': 'true', text: '◧' }), document.createTextNode(photos ? (open ? 'Hide photos' : 'Compare photos') : (open ? 'Hide criteria' : 'Show criteria')));
+  }, el('span', { 'aria-hidden': 'true', text: '◧' }), document.createTextNode(label));
 }
 function referencePanel(field, part) {
   const ref = field.reference;
@@ -1065,46 +1068,193 @@ function referencePanel(field, part) {
   if (ref.intro) panel.append(el('p', { class: 'ref-intro', text: ref.intro }));
   // `noteTop` is for a summary the reader needs before the criteria (the Gleason Grade Group key); `note` stays a footnote.
   if (ref.noteTop) panel.append(el('p', { class: 'ref-note ref-note-top', text: ref.noteTop }));
-  panel.append(el('div', { class: 'ref-groups', style: `--ref-cols:${Math.min((ref.groups || []).length || 1, ref.columns || 3)}` },
-    ...(ref.groups || []).map((g) => el('section', { class: 'ref-group' },
-      el('h4', { text: g.heading }),
-      g.points?.length ? el('ul', { class: 'ref-points' }, ...g.points.map((t) => el('li', { text: t }))) : null,
-      ...(g.images || []).map((im) => el('figure', { class: 'ref-figure' },
-        el('img', { src: im.src, alt: im.caption || g.heading, loading: 'lazy', decoding: 'async', tabindex: '0', role: 'button',
-          title: 'Enlarge', onclick: () => openLightbox(im, g.heading),
-          onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(im, g.heading); } } }),
-        el('figcaption', {},
-          im.caption ? el('span', { class: 'ref-caption', text: im.caption }) : null,
-          im.credit ? el('span', { class: 'ref-credit' },
-            im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit),
-            im.license ? document.createTextNode(` · ${im.license}`) : null) : null))),
-      // `links` lead to further pages outside the app (the vulval carcinoma ExpertPath topics, which open
-      // with the reader's own subscription); the app shows their titles only, never their images.
-      g.links?.length ? el('ul', { class: 'ref-links' }, ...g.links.map((l) => el('li', {},
-        el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.label })))) : null))));
+  const groups = ref.groups || [];
+  const items = [];
+  for (const g of groups) {
+    for (const im of g.images || []) items.push({ im, heading: g.heading });
+  }
+  const hasPhotos = items.length > 0;
+  let imgCursor = 0;
+  panel.append(el('div', { class: 'ref-groups', style: `--ref-cols:${Math.min(groups.length || 1, ref.columns || 3)}` },
+    ...groups.map((g) => {
+      const textOnly = hasPhotos && !(g.images?.length);
+      return el('section', { class: `ref-group${textOnly ? ' ref-group-text-only' : ''}` },
+        textOnly
+          ? el('div', { class: 'ref-group-head' }, el('h4', { text: g.heading }), el('span', { class: 'ref-group-tag', text: 'Criteria only' }))
+          : el('h4', { text: g.heading }),
+        g.points?.length ? el('ul', { class: 'ref-points' }, ...g.points.map((t) => el('li', { text: t }))) : null,
+        ...(g.images || []).map((im) => {
+          const idx = imgCursor++;
+          return el('figure', { class: 'ref-figure' },
+            el('img', { src: im.src, alt: im.caption || g.heading, loading: 'lazy', decoding: 'async', tabindex: '0', role: 'button',
+              title: 'Enlarge', onclick: () => openLightbox(items, idx),
+              onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(items, idx); } } }),
+            el('figcaption', {},
+              im.caption ? el('span', { class: 'ref-caption', text: im.caption }) : null,
+              im.credit ? el('span', { class: 'ref-credit' },
+                im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit),
+                im.license ? document.createTextNode(` · ${im.license}`) : null) : null));
+        }),
+        // `links` lead to further pages outside the app (the vulval carcinoma ExpertPath topics, which open
+        // with the reader's own subscription); the app shows their titles only, never their images.
+        g.links?.length ? el('ul', { class: 'ref-links' }, ...g.links.map((l) => el('li', {},
+          el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.label })))) : null);
+    })));
   if (ref.note) panel.append(el('p', { class: 'ref-note', text: ref.note }));
   return panel;
 }
 
 // Full-size view of a reference image; Esc, the close button or a click outside the figure dismisses it.
-function openLightbox(im, heading) {
+// Accepts either `(items, startIdx)` from a gallery panel or a single `(im, heading)` pair for compatibility.
+let lightboxKeyHandler = null;
+function openLightbox(itemsOrIm, startIdxOrHeading = 0) {
+  const list = Array.isArray(itemsOrIm)
+    ? itemsOrIm.filter((entry) => entry && entry.im)
+    : (itemsOrIm ? [{ im: itemsOrIm, heading: typeof startIdxOrHeading === 'string' ? startIdxOrHeading : '' }] : []);
+  if (!list.length) return;
+  let idx = Array.isArray(itemsOrIm)
+    ? Math.max(0, Math.min(Number(startIdxOrHeading) || 0, list.length - 1))
+    : 0;
+  let zoomed = false;
+
   let dlg = document.getElementById('ref-lightbox');
   if (!dlg) {
     dlg = el('dialog', { id: 'ref-lightbox', class: 'ref-lightbox', 'aria-label': 'Reference image' });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      dlg.classList.remove('is-zoomed');
+      if (lightboxKeyHandler) {
+        document.removeEventListener('keydown', lightboxKeyHandler);
+        lightboxKeyHandler = null;
+      }
+    });
     document.body.append(dlg);
   }
-  dlg.replaceChildren(
-    el('button', { type: 'button', class: 'ref-lightbox-close', 'aria-label': 'Close', text: '\u00d7', onclick: () => dlg.close() }),
-    el('figure', {},
-      el('img', { src: im.src, alt: im.caption || heading }),
-      el('figcaption', {},
-        el('span', { class: 'ref-lightbox-heading', text: heading }),
-        im.caption ? el('span', { class: 'ref-caption', text: im.caption }) : null,
-        im.credit ? el('span', { class: 'ref-credit' },
-          im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit),
-          im.license ? document.createTextNode(` \u00b7 ${im.license}`) : null) : null)));
-  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  if (lightboxKeyHandler) {
+    document.removeEventListener('keydown', lightboxKeyHandler);
+    lightboxKeyHandler = null;
+  }
+
+  const multi = list.length > 1;
+  const zoomBtn = el('button', {
+    type: 'button', class: 'ref-lightbox-btn ref-lightbox-zoom', 'aria-pressed': 'false',
+    title: 'Zoom in (2\u00d7)', text: 'Zoom in'
+  });
+  const closeBtn = el('button', {
+    type: 'button', class: 'ref-lightbox-btn ref-lightbox-close', 'aria-label': 'Close',
+    text: '\u00d7', onclick: () => dlg.close()
+  });
+  const prevBtn = el('button', {
+    type: 'button', class: 'ref-lightbox-nav ref-lightbox-prev', 'aria-label': 'Previous photo',
+    title: 'Previous photo (Left arrow)', text: '\u2039', hidden: !multi, disabled: !multi
+  });
+  const nextBtn = el('button', {
+    type: 'button', class: 'ref-lightbox-nav ref-lightbox-next', 'aria-label': 'Next photo',
+    title: 'Next photo (Right arrow)', text: '\u203a', hidden: !multi, disabled: !multi
+  });
+  const img = el('img', { class: 'ref-lightbox-img', title: 'Click to zoom in (2\u00d7)' });
+  const stage = el('div', { class: 'ref-lightbox-stage' }, img);
+  const headingEl = el('span', { class: 'ref-lightbox-heading' });
+  const counterEl = el('span', { class: 'ref-lightbox-counter', 'aria-live': 'polite' });
+  const captionEl = el('span', { class: 'ref-caption' });
+  const creditEl = el('span', { class: 'ref-credit' });
+
+  const setZoom = (next, clickEvent = null) => {
+    if (next) {
+      const rect = img.getBoundingClientRect();
+      const rx = clickEvent && typeof clickEvent.clientX === 'number' && rect.width > 0
+        ? Math.max(0, Math.min(1, (clickEvent.clientX - rect.left) / rect.width))
+        : 0.5;
+      const ry = clickEvent && typeof clickEvent.clientY === 'number' && rect.height > 0
+        ? Math.max(0, Math.min(1, (clickEvent.clientY - rect.top) / rect.height))
+        : 0.5;
+      zoomed = true;
+      dlg.classList.add('is-zoomed');
+      stage.classList.add('is-zoomed');
+      img.classList.add('is-zoomed');
+      img.style.width = rect.width > 0 ? `${Math.round(rect.width * 2)}px` : '200%';
+      zoomBtn.textContent = 'Zoom out';
+      zoomBtn.setAttribute('aria-pressed', 'true');
+      zoomBtn.title = 'Reset zoom (1\u00d7)';
+      img.title = 'Click to zoom out (1\u00d7)';
+      requestAnimationFrame(() => {
+        if (!zoomed) return;
+        stage.scrollLeft = Math.max(0, img.offsetWidth * rx - stage.clientWidth / 2);
+        stage.scrollTop = Math.max(0, img.offsetHeight * ry - stage.clientHeight / 2);
+      });
+    } else {
+      zoomed = false;
+      dlg.classList.remove('is-zoomed');
+      stage.classList.remove('is-zoomed');
+      img.classList.remove('is-zoomed');
+      img.style.width = '';
+      stage.scrollLeft = 0;
+      stage.scrollTop = 0;
+      zoomBtn.textContent = 'Zoom in';
+      zoomBtn.setAttribute('aria-pressed', 'false');
+      zoomBtn.title = 'Zoom in (2\u00d7)';
+      img.title = 'Click to zoom in (2\u00d7)';
+    }
+  };
+
+  const paint = () => {
+    const { im, heading = '' } = list[idx];
+    img.src = im.src;
+    img.alt = im.caption || heading || 'Reference image';
+    headingEl.textContent = heading;
+    headingEl.hidden = !heading;
+    counterEl.textContent = `${idx + 1} / ${list.length}`;
+    captionEl.textContent = im.caption || '';
+    captionEl.hidden = !im.caption;
+    creditEl.replaceChildren();
+    if (im.credit) {
+      creditEl.hidden = false;
+      creditEl.append(
+        im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit),
+        ...(im.license ? [document.createTextNode(` \u00b7 ${im.license}`)] : [])
+      );
+    } else {
+      creditEl.hidden = true;
+    }
+  };
+
+  const step = (delta) => {
+    if (!multi) return;
+    idx = (idx + delta + list.length) % list.length;
+    setZoom(false);
+    paint();
+  };
+
+  zoomBtn.onclick = () => setZoom(!zoomed);
+  img.onclick = (e) => setZoom(!zoomed, e);
+  prevBtn.onclick = () => step(-1);
+  nextBtn.onclick = () => step(1);
+
+  const shell = el('div', { class: 'ref-lightbox-shell' },
+    el('div', { class: 'ref-lightbox-bar' }, zoomBtn, closeBtn),
+    el('figure', { class: 'ref-lightbox-figure' },
+      el('div', { class: 'ref-lightbox-body' }, prevBtn, stage, nextBtn),
+      el('figcaption', { class: 'ref-lightbox-caption' },
+        el('div', { class: 'ref-lightbox-caphead' }, headingEl, counterEl),
+        captionEl,
+        creditEl)));
+
+  dlg.classList.remove('is-zoomed');
+  dlg.replaceChildren(shell);
+  paint();
+
+  lightboxKeyHandler = (e) => {
+    if (!dlg.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft' && multi) { e.preventDefault(); e.stopPropagation(); step(-1); }
+    else if (e.key === 'ArrowRight' && multi) { e.preventDefault(); e.stopPropagation(); step(1); }
+  };
+  document.addEventListener('keydown', lightboxKeyHandler);
+
+  if (typeof dlg.showModal === 'function') {
+    if (!dlg.open) dlg.showModal();
+  } else {
+    dlg.setAttribute('open', '');
+  }
 }
 
 // Consecutive fields sharing a `group` render inside one collapsible fieldset
@@ -1260,14 +1410,22 @@ function renderField(field, part, index, idPrefix = 'f') {
     if (field.type === 'number') { input.type = 'number'; input.min = field.min ?? 0; input.step = field.step ?? 1; input.inputMode = 'decimal'; }
     if (field.suffix) input.dataset.suffix = field.suffix;
     input.value = value ?? '';
-    wrap.append(el('label', { for: id, text: field.label }), input);
+    wrap.append(el('label', { for: id, text: field.label }),
+      field.reference ? el('div', { class: 'field-control' }, input, referenceToggle(field, part)) : input);
+    const refPanel = referencePanel(field, part);
+    if (refPanel) wrap.append(refPanel);
     return wrap;
   }
 
   if (field.type === 'checkbox') {
     const input = el('input', { type: 'checkbox', id, onchange: (e) => setValue(field.id, e.target.checked) });
     input.checked = !!value;
-    wrap.append(el('label', { for: id, text: field.label }), el('div', {}, input));
+    const control = field.reference
+      ? el('div', { class: 'field-control' }, input, referenceToggle(field, part))
+      : el('div', {}, input);
+    wrap.append(el('label', { for: id, text: field.label }), control);
+    const refPanel = referencePanel(field, part);
+    if (refPanel) wrap.append(refPanel);
     return wrap;
   }
 
@@ -1400,6 +1558,7 @@ function dishCounterField(field, part) {
   }
   showClear(stored);
   const actions = el('div', { class: 'dish-actions' },
+    field.reference ? referenceToggle(field, part) : null,
     el('button', {
       type: 'button', class: 'btn ghost small', text: 'Add 10 nuclei', title: 'Extend the grid for a longer count or a second population',
       onclick: () => {
@@ -1411,9 +1570,11 @@ function dishCounterField(field, part) {
     }),
     clear);
   paintDishSummary(summary, part.values);
-  const wrap = el('div', { class: 'field dish-calc', 'data-field': field.id },
+  const wrap = el('div', { class: `field dish-calc${field.reference ? ' has-ref' : ''}`, 'data-field': field.id },
     el('div', { class: 'dish-head' }, el('div', { class: 'field-label', id: `${id}-label`, text: field.label }), actions));
   if (field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
+  const refPanel = referencePanel(field, part);
+  if (refPanel) wrap.append(refPanel);
   wrap.append(el('div', { class: 'dish-grid', role: 'group', 'aria-labelledby': `${id}-label` }, ...columns), summary);
   return wrap;
 }

@@ -826,7 +826,247 @@
             "Other (type the diagnosis)"
           ]
         }
-      ]
+      ],
+      "reference": {
+        "title": "WHO-HAEM5 nodal lymphoma & reactive lymphadenopathy atlas",
+        "intro": "Histological and immunohistochemical benchmarks across major nodal B-cell, Hodgkin, T-cell lymphomas and reactive mimics (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Reactive follicular hyperplasia & benign lymphadenopathies",
+            "points": [
+              "Reactive follicular hyperplasia: variably sized, well-spaced follicles with intact mantles, polarised dark/light zones, tingible-body macrophages and BCL2-negative germinal centres.",
+              "Benign mimics: Kikuchi–Fujimoto disease (paracortical karyorrhectic necrosis with crescentic histiocytes and NO neutrophils), hyaline-vascular Castleman disease (onion-skin mantles and lollipop vessels), and granulomatous lymphadenitis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/reactive_follicular_he.jpg",
+                "caption": "Reactive follicular hyperplasia: polarised germinal centre with tingible-body macrophages and distinct mantle cuff (H&E).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_HE.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/kikuchi_lymphadenitis.jpg",
+                "caption": "Kikuchi–Fujimoto histiocytic necrotising lymphadenitis: paracortical necrosis with abundant karyorrhectic debris and histiocytes lacking neutrophils (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histiocytic_necrotizing_lymphadenitis_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/castleman_hyaline_vascular.jpg",
+                "caption": "Hyaline-vascular Castleman disease: regressed germinal centres with concentric 'onion-skin' mantle zones and penetrating hyalinised vessels (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Castleman_disease_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymph_node_fna/granuloma_cell_block.jpg",
+                "caption": "Granulomatous lymphadenitis: discrete collection of epithelioid histiocytes with abundant pink cytoplasm (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_lung_FNA_--_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Diffuse large B-cell lymphoma, NOS (DLBCL)",
+            "points": [
+              "Diffuse effacement by sheets of large lymphoid cells (nuclei >= normal macrophage or > 2x small lymphocyte) with centroblastic, immunoblastic or anaplastic morphology.",
+              "Strong pan-B markers (CD20, PAX5, CD79a); apply Hans algorithm (CD10, BCL6, MUM1) and screen MYC / BCL2 for double-expressor status and FISH triggers."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/dlbcl_he_high.jpg",
+                "caption": "Diffuse large B-cell lymphoma, NOS: confluent sheets of large centroblastic and immunoblastic lymphoid cells with vesicular nuclei and prominent nucleoli (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diffuse_large_B-cell_lymphoma_(DLBCL),_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/dlbcl_cd20.jpg",
+                "caption": "DLBCL — CD20 IHC: strong, uniform diffuse membranous CD20 positivity across neoplastic large B cells.",
+                "credit": "Takashi Fujisawa, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:131518CD20.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Follicular lymphoma (FL)",
+            "points": [
+              "Back-to-back monotonous neoplastic follicles with attenuated mantle zones, loss of polarity and paucity of tingible-body macrophages.",
+              "Co-expression of germinal centre markers (CD10, BCL6) with aberrant intrafollicular BCL2 positivity distinguishes FL from reactive follicular hyperplasia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/fl_nodular_he_low.jpg",
+                "caption": "Follicular lymphoma (low power): closely packed monotonous neoplastic follicles effacing nodal architecture with attenuated mantles (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/fl_bcl2_positive.jpg",
+                "caption": "Follicular lymphoma — BCL2 IHC: aberrant BCL2 positivity within neoplastic germinal centres (contrast with BCL2-negative reactive germinal centres).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma,_Bcl-2.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/fl_cd10_positive.jpg",
+                "caption": "Follicular lymphoma — CD10 IHC: strong intrafollicular CD10 positivity confirming germinal centre B-cell origin.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma,_CD10.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mantle cell lymphoma (MCL)",
+            "points": [
+              "Nodular, mantle-zone or diffuse proliferation of monotonous small-to-medium lymphoid cells with irregular notched nuclei, pink histiocytes and hyalinised small vessels; lacks true proliferation centres.",
+              "CD20+, CD5+, Cyclin D1+ (nuclear) and SOX11+ (usually CD23-negative); screen Ki-67 and p53 (TP53 mutation) and exclude blastoid/pleomorphic variants."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/mcl_nodular_low.jpg",
+                "caption": "Nodular mantle cell lymphoma (low power): vague expanded lymphoid nodules effacing lymph node architecture (H&E).",
+                "credit": "Gabriel Caponetti, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodular_Mantle_Cell_Lymphoma_-_low_power_view_-_by_Gabriel_Caponetti.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/mcl_nodal_he.jpg",
+                "caption": "Mantle cell lymphoma (high power): monotonous small-to-medium lymphoid cells with irregular cleaved nuclei and inconspicuous nucleoli (H&E).",
+                "credit": "Gabriel Caponetti, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Nodular_Mantle_Cell_Lymphoma_-_high_power_view_-_by_Gabriel_Caponetti.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/mcl_nodal_cyclin_d1.jpg",
+                "caption": "Mantle cell lymphoma — Cyclin D1 IHC: strong diffuse nuclear Cyclin D1 positivity driven by t(11;14) CCND1 rearrangement.",
+                "credit": "Takashi Fujisawa, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:MCL_CyD1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Chronic lymphocytic leukaemia / small lymphocytic lymphoma (CLL/SLL)",
+            "points": [
+              "Diffuse effacement by small round mature lymphocytes with clumped ('soccer-ball') chromatin punctuated by paler pseudofollicles (proliferation centres) rich in prolymphocytes and paraimmunoblasts.",
+              "CD20 (dim), CD5+, CD23+, LEF1+, Cyclin D1-negative; exclude Richter transformation (confluent sheets of large cells)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/sll_proliferation_centres.jpg",
+                "caption": "CLL/SLL (low power): diffuse dark background of small lymphocytes punctuated by paler vague proliferation centres (pseudofollicles) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_lymphocytic_leukemia_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/sll_cll_high.jpg",
+                "caption": "CLL/SLL (high power): small round lymphocytes with clumped chromatin adjacent to slightly larger prolymphocytes/paraimmunoblasts in a proliferation centre (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chronic_lymphocytic_leukemia_-_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Burkitt lymphoma",
+            "points": [
+              "Diffuse monotonous sheets of medium-sized lymphoid cells with squared-off cell borders, deeply basophilic cytoplasm, multiple small nucleoli and prominent 'starry-sky' tingible-body macrophages.",
+              "CD20+, CD10+, BCL6+, BCL2-negative, Ki-67 ~100% and MYC rearrangement (without BCL2/BCL6 double-hit)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/burkitt_starry_sky.jpg",
+                "caption": "Burkitt lymphoma: monotonous medium-sized lymphoid cells with squared-off borders, brisk mitoses and interspersed pale tingible-body macrophages ('starry-sky' pattern) (H&E).",
+                "credit": "Wikimedia Commons contributor",
+                "license": "Public domain",
+                "url": "https://commons.wikimedia.org/wiki/File:Burkitt%27s_lymphoma_Histopathology.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Classic Hodgkin lymphoma (cHL) vs NLPHL",
+            "points": [
+              "Classic Hodgkin lymphoma: scattered binucleate/multinucleate Reed–Sternberg and Hodgkin cells with huge eosinophilic macronucleoli in a polymorphous inflammatory background; CD30+, CD15+/-, dim PAX5+, CD45-negative.",
+              "NLPHL: large multilobated 'popcorn' (LP) cells within B-cell-rich nodules; strongly CD20+, OCT2+, BOB1+, BCL6+, CD30/CD15-negative, rosetted by PD-1+ T cells."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/chl_reed_sternberg.jpg",
+                "caption": "Classic Hodgkin lymphoma: large multinucleate Reed–Sternberg / Hodgkin cells with prominent inclusion-like nucleoli in a mixed inflammatory background (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:16S14098_cHL_multinucleate_HRS_cell_x40c.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/chl_cd30.jpg",
+                "caption": "Classic Hodgkin lymphoma — CD30 IHC: strong membranous and paranuclear Golgi-dot CD30 positivity highlighting HRS cells.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_lymphoma_(4)_CD30_immunostain.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/chl_cd15.jpg",
+                "caption": "Classic Hodgkin lymphoma — CD15 IHC: crisp paranuclear Golgi-zone and membranous CD15 positivity on HRS cells.",
+                "credit": "Bosch-Schips et al. (2022), Cancers (PMC8833496)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8833496/"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/nlphl_lp_cells.jpg",
+                "caption": "Nodular lymphocyte predominant Hodgkin lymphoma (NLPHL): large lobated 'popcorn' (LP) cell with vesicular chromatin and small nucleoli surrounded by small lymphocytes (H&E).",
+                "credit": "Gabriel Caponetti, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_lymphoma,_nodular_lymphocyte_predominant_-_high_power_view_-_H%26E_-_by_Gabriel_Caponetti.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Nodal T-cell lymphomas: AITL & ALCL",
+            "points": [
+              "Nodal TFH cell lymphoma, angioimmunoblastic type (AITL): effaced node with arborising high endothelial venules, clear lymphoid cells, expanded CD21+ FDC meshworks and TFH markers (PD-1, ICOS, CXCL13, CD10, BCL6).",
+              "Anaplastic large cell lymphoma (ALCL, ALK+ or ALK-): sinusoidal and diffuse sheets of large pleomorphic 'hallmark' cells with horseshoe/kidney-shaped nuclei and uniform strong CD30 positivity."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/aitl_he.jpg",
+                "caption": "Angioimmunoblastic T-cell lymphoma (AITL): polymorphous infiltrate containing medium-sized atypical lymphoid cells with pale-to-clear cytoplasm (H&E).",
+                "credit": "Ondrejka et al. (2023), Virchows Archiv (PMC10541838)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10541838/"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/aitl_pd1_ihc.jpg",
+                "caption": "AITL — PD-1 IHC: membranous PD-1 positivity on neoplastic T-follicular helper cells.",
+                "credit": "Ondrejka et al. (2023), Virchows Archiv (PMC10541838)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10541838/"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/alcl_hallmark_he.jpg",
+                "caption": "Anaplastic large cell lymphoma (ALCL): cohesive sheets of large pleomorphic lymphoid cells including eccentric horseshoe-shaped hallmark nuclei (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Anaplastic_large_cell_lymphoma_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/alcl_cd30.jpg",
+                "caption": "ALCL — CD30 IHC: uniform, intense membranous and Golgi-zone CD30 staining across essentially all tumour cells.",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Anaplastic_Large_Cell_Lymphoma_CD30.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "dxOther",
@@ -965,7 +1205,97 @@
         "field": "dx",
         "is": "Follicular lymphoma"
       },
-      "help": "Optional in WHO-HAEM5; retained by the ICC. Follicular large B-cell lymphoma (formerly grade 3B) is its own entity."
+      "help": "Optional in WHO-HAEM5; retained by the ICC. Follicular large B-cell lymphoma (formerly grade 3B) is its own entity.",
+      "reference": {
+        "title": "Follicular lymphoma grading (Grades 1–3A) vs reactive hyperplasia",
+        "intro": "Centrocyte vs centroblast enumeration and BCL2/Ki-67 distinction from reactive follicular hyperplasia (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Reactive follicular hyperplasia (BCL2-negative GCs, polarised Ki-67)",
+            "points": [
+              "Reactive germinal centres are sharply polarised into dark (centroblast/mitosis-rich) and light zones with tingible-body macrophages.",
+              "BCL2 is NEGATIVE within reactive germinal centres (positive in surrounding mantle zones), and Ki-67 shows crisp dark-zone polarisation."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/reactive_follicular_he.jpg",
+                "caption": "Reactive follicular hyperplasia: distinct germinal centre with tingible-body macrophages and sharp mantle cuff (H&E).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_HE.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/reactive_follicular_bcl2.jpg",
+                "caption": "Reactive follicular hyperplasia — BCL2 IHC: completely BCL2-negative germinal centre framed by BCL2-positive mantle lymphocytes.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_Bcl-2.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/reactive_follicular_ki67.jpg",
+                "caption": "Reactive follicular hyperplasia — Ki-67 IHC: high proliferation with clear polarisation inside reactive germinal centres.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_Mib-1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Follicular lymphoma Grades 1–2 (classic FL)",
+            "points": [
+              "Grade 1: 0–5 centroblasts/HPF; Grade 2: 6–15 centroblasts/HPF (0.159 mm^2 HPF) — predominantly small cleaved centrocytes.",
+              "WHO-HAEM5 groups Grades 1–3A as classic follicular lymphoma, while QMH and clinicians often continue to note traditional grades."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/fl_nodular_he_low.jpg",
+                "caption": "Follicular lymphoma (low power): back-to-back monotonous neoplastic follicles lacking polarity or tingible-body macrophages (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/fl_centrocytes_centroblasts.jpg",
+                "caption": "Follicular lymphoma Grades 1–2: predominance of small angulated cleaved centrocytes with scattered centroblasts (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/fl_bcl2_positive.jpg",
+                "caption": "Follicular lymphoma — BCL2 IHC: strong aberrant intrafollicular BCL2 expression.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma,_Bcl-2.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Follicular lymphoma Grade 3A (> 15 centroblasts/HPF with centrocytes)",
+            "points": [
+              "Grade 3A: > 15 centroblasts/HPF with residual centrocytes present; solid sheets of centroblasts without centrocytes = follicular large B-cell lymphoma (former Grade 3B).",
+              "Diffuse areas of large cells with absent FDC meshworks should be reported as coexistent DLBCL."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/fl_grade3_centroblasts.jpg",
+                "caption": "Follicular lymphoma (very high power): large vesicular centroblasts with peripheral nucleoli admixed with cleaved centrocytes (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma_--_very_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/fl_cd10_positive.jpg",
+                "caption": "Follicular lymphoma — CD10 IHC: uniform germinal centre CD10 positivity.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma,_CD10.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "flPattern",
@@ -1011,6 +1341,75 @@
       "showIf": {
         "field": "dx",
         "is": "Classic Hodgkin lymphoma"
+      },
+      "reference": {
+        "title": "Classic Hodgkin lymphoma subtypes vs NLPHL",
+        "intro": "Architectural and cytological distinctions between nodular sclerosis cHL, mixed cellularity cHL and NLPHL (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Nodular sclerosis cHL (collagen bands & lacunar cells)",
+            "points": [
+              "Broad birefringent collagen bands dividing the lymph node into cellular nodules containing lacunar-type HRS cells (cytoplasmic retraction artefact in formalin).",
+              "Check for syncytial sheets of HRS cells and eosinophilic microabscesses (BNLI Grade 2 features)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/chl_nodular_sclerosis.jpg",
+                "caption": "Nodular sclerosis cHL (low power): broad bands of dense pink collagen encircling cellular lymphoid nodules (H&E).",
+                "credit": "Yale Rosen, M.D., Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_disease,_nodular_sclerosis_type_Case_236_(7493492208).jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/chl_lacunar_cell.jpg",
+                "caption": "Lacunar-type HRS cell: multilobated nucleus sitting within a pale retracted cytoplasmic space amidst eosinophils and small lymphocytes (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:CHL_lacunar_cell_x40.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Mixed cellularity cHL (diffuse background, classic RS cells)",
+            "points": [
+              "Diffuse or interfollicular effacement WITHOUT broad sclerotic bands, containing classic binucleate 'owl's-eye' Reed–Sternberg cells in a mixed background of lymphocytes, eosinophils, histiocytes and plasma cells.",
+              "Frequently EBER-positive."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/chl_mixed_cellularity.jpg",
+                "caption": "Mixed cellularity cHL: classic binucleate mirror-image Reed–Sternberg cell with prominent inclusion-like nucleoli amidst small lymphocytes (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_lymphoma_(1)_mixed_cellulary_type.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/chl_reed_sternberg.jpg",
+                "caption": "Classic Hodgkin lymphoma: multinucleate HRS cells in a polymorphous inflammatory infiltrate (H&E).",
+                "credit": "Mark ong, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:16S14098_cHL_multinucleate_HRS_cell_x40c.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Nodular lymphocyte predominant Hodgkin lymphoma (NLPHL)",
+            "points": [
+              "Vague large B-cell-rich nodules containing LP ('popcorn') cells with folded multilobated nuclei and smaller nucleoli than classic RS cells.",
+              "Immunophenotype: strongly CD20+, PAX5+, OCT2+, BOB1+, BCL6+, EMA+/-, CD30/CD15-negative, with PD-1+ T-cell rosettes."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/nlphl_lp_cells.jpg",
+                "caption": "NLPHL: characteristic lobated 'popcorn' (LP) cell surrounded by small lymphocytes (H&E).",
+                "credit": "Gabriel Caponetti, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_lymphoma,_nodular_lymphocyte_predominant_-_high_power_view_-_H%26E_-_by_Gabriel_Caponetti.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1121,7 +1520,119 @@
         "Cytokeratin (AE1/AE3)",
         "S100"
       ],
-      "help": "Pick the markers done, then set a result for each. The panel prints in this order."
+      "help": "Pick the markers done, then set a result for each. The panel prints in this order.",
+      "reference": {
+        "title": "Nodal lymphoma immunohistochemistry — key diagnostic patterns",
+        "intro": "Reference staining patterns for BCL2, Cyclin D1, CD30, CD15, PD-1, CD21 and Ki-67 in lymph node pathology (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "BCL2: reactive germinal centre (negative) vs follicular lymphoma (positive)",
+            "points": [
+              "BCL2 is physiologically downregulated in reactive germinal centres (positive in mantle cuffs and T cells) and aberrantly expressed in ~85% of Grade 1–2 follicular lymphomas due to t(14;18)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/reactive_follicular_bcl2.jpg",
+                "caption": "Reactive lymph node — BCL2 IHC: sharply negative germinal centre surrounded by BCL2-positive mantle cuff.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_Bcl-2.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/fl_bcl2_positive.jpg",
+                "caption": "Follicular lymphoma — BCL2 IHC: aberrant diffuse intrafollicular BCL2 positivity.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma,_Bcl-2.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Cyclin D1 in mantle cell lymphoma",
+            "points": [
+              "Diffuse nuclear Cyclin D1 positivity distinguishes MCL from CLL/SLL, MZL and FL (note endothelial and histiocyte nuclei serve as positive internal controls)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/mcl_nodal_cyclin_d1.jpg",
+                "caption": "Mantle cell lymphoma — Cyclin D1 IHC: intense nuclear positivity across neoplastic small-to-medium lymphoid cells.",
+                "credit": "Takashi Fujisawa, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:MCL_CyD1.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "CD30 & CD15 in classic Hodgkin lymphoma and ALCL",
+            "points": [
+              "Classic Hodgkin lymphoma: strong membranous + paranuclear Golgi-dot CD30 (nearly 100%) and CD15 (~75–85%) on scattered HRS cells.",
+              "ALCL: uniform strong membranous + Golgi CD30 across virtually 100% of large hallmark tumour cells (evaluate ALK to separate ALK+ vs ALK- ALCL)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/chl_cd30.jpg",
+                "caption": "Classic Hodgkin lymphoma — CD30 IHC: membranous and Golgi-zone positivity on scattered HRS cells.",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Hodgkin_lymphoma_(4)_CD30_immunostain.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/chl_cd15.jpg",
+                "caption": "Classic Hodgkin lymphoma — CD15 IHC: crisp paranuclear Golgi-dot CD15 positivity on HRS cells.",
+                "credit": "Bosch-Schips et al. (2022), Cancers (PMC8833496)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8833496/"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/alcl_cd30.jpg",
+                "caption": "ALCL — CD30 IHC: uniform strong sheet-like membranous CD30 expression.",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Anaplastic_Large_Cell_Lymphoma_CD30.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "TFH & FDC markers in AITL (PD-1 & CD21)",
+            "points": [
+              "Nodal TFH lymphoma requires >= 2 TFH markers (PD-1, ICOS, CXCL13, CD10, BCL6) on the neoplastic CD4+ T cells.",
+              "CD21 / CD23 highlights characteristic expanded, irregular extrafollicular FDC meshworks wrapping around high endothelial venules."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/aitl_pd1_ihc.jpg",
+                "caption": "AITL — PD-1 IHC: membranous PD-1 positivity on neoplastic T-follicular helper cells.",
+                "credit": "Ondrejka et al. (2023), Virchows Archiv (PMC10541838)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10541838/"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/aitl_cd21_fdc.jpg",
+                "caption": "AITL — CD21 IHC: markedly expanded, distorted follicular dendritic cell meshworks proliferating around venules.",
+                "credit": "Ondrejka et al. (2023), Virchows Archiv (PMC10541838)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10541838/"
+              }
+            ]
+          },
+          {
+            "heading": "Ki-67 proliferation pattern (reactive polarisation vs lymphoma)",
+            "points": [
+              "Reactive germinal centres display polarised dark-zone Ki-67 proliferation; low-grade FL shows low non-polarised intrafollicular Ki-67; Burkitt shows ~100% Ki-67."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/reactive_follicular_ki67.jpg",
+                "caption": "Reactive follicular hyperplasia — Ki-67 IHC: crisp germinal centre polarisation with sparse interfollicular staining.",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_Mib-1.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "r_CD20",
@@ -2002,7 +2513,60 @@
         "field": "dx",
         "is": "Diffuse large B-cell lymphoma, NOS"
       },
-      "help": "Auto reads CD10, BCL6 and MUM1 from the panel by the Hans algorithm."
+      "help": "Auto reads CD10, BCL6 and MUM1 from the panel by the Hans algorithm.",
+      "reference": {
+        "title": "DLBCL Hans cell-of-origin algorithm & large B-cell work-up",
+        "intro": "Immunohistochemical classification of GCB vs non-GCB DLBCL (Hans algorithm) and high-grade B-cell differential (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Hans algorithm (CD10, BCL6, MUM1 — >= 30% cut-off)",
+            "points": [
+              "GCB type: CD10+ (>= 30% of tumour cells), OR CD10- / BCL6+ / MUM1-.",
+              "Non-GCB type: CD10- / BCL6-, OR CD10- / BCL6+ / MUM1+.",
+              "Also assess MYC (>= 40%) and BCL2 (>= 50%) for double-expressor phenotype and trigger FISH for MYC, BCL2 and BCL6 rearrangements."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/dlbcl_he_high.jpg",
+                "caption": "DLBCL, NOS: diffuse sheets of large centroblastic/immunoblastic lymphoid cells (H&E).",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diffuse_large_B-cell_lymphoma_(DLBCL),_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/dlbcl_cd20.jpg",
+                "caption": "DLBCL — CD20 IHC: strong diffuse membranous CD20 positivity confirming mature B-cell lineage.",
+                "credit": "Takashi Fujisawa, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:131518CD20.jpg"
+              },
+              {
+                "src": "assets/reference/lymphoma_node/fl_cd10_positive.jpg",
+                "caption": "CD10 IHC benchmark: membranous CD10 positivity (>= 30% in DLBCL assigns GCB cell of origin under the Hans algorithm).",
+                "credit": "Patho, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma,_CD10.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "High-grade B-cell / Burkitt differential",
+            "points": [
+              "Monomorphic medium-sized cells with starry-sky pattern, CD10+, BCL6+, BCL2-negative and Ki-67 ~100% point to Burkitt lymphoma (confirm isolated MYC rearrangement by FISH)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lymphoma_node/burkitt_starry_sky.jpg",
+                "caption": "Burkitt lymphoma: monotonous medium-sized lymphoid sheets with starry-sky tingible-body macrophages (H&E).",
+                "credit": "Wikimedia Commons contributor",
+                "license": "Public domain",
+                "url": "https://commons.wikimedia.org/wiki/File:Burkitt%27s_lymphoma_Histopathology.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fishMYC",

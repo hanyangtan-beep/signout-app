@@ -240,7 +240,137 @@
         "Gliosis, no tumour identified",
         "Other (free text)"
       ],
-      "default": "Meningioma"
+      "default": "Meningioma",
+      "reference": {
+        "title": "CNS biopsy & intraoperative smear — diagnostic atlas",
+        "intro": "Overview of the major neuropathological tumour families and non-neoplastic mimics encountered on stereotactic biopsy and smear preparations (never printed).",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Adult-type diffuse gliomas",
+            "points": [
+              "Astrocytoma, IDH-mutant (CNS WHO grades 2–4): fibrillary or gemistocytic infiltrating astrocytes; IDH1 R132H+ / ATRX lost / p53 mutant; 1p/19q intact",
+              "Oligodendroglioma, IDH-mutant and 1p/19q-codeleted (grades 2–3): uniform round nuclei with perinuclear haloes (\"fried-egg\"), chicken-wire capillaries, microcalcification; ATRX retained",
+              "Glioblastoma, IDH-wildtype (grade 4): pseudopalisading necrosis and/or glomeruloid microvascular proliferation (or TERT promoter mutation, EGFR amplification, or +7/-10)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/diffuse_astrocytoma.jpg",
+                "caption": "Diffuse astrocytoma: mildly hypercellular fibrillary glial neoplasm with elongated, mildly irregular hyperchromatic nuclei infiltrating neuropil without necrosis or microvascular proliferation (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diffuse_astrocytoma_HE_stain.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/oligodendroglioma.jpg",
+                "caption": "Oligodendroglioma: uniform round nuclei with clear perinuclear haloes (\"fried-egg\" artefact) and delicate branching \"chicken-wire\" capillaries (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Oligodendroglioma1_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/gbm_pseudopalisading.jpg",
+                "caption": "Glioblastoma, IDH-wildtype: serpentine zones of geographic necrosis rimmed by densely packed pseudopalisading tumour nuclei (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:GBM_pseudopalisading_necrosis.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Circumscribed astrocytic & ependymal tumours",
+            "points": [
+              "Pilocytic astrocytoma (grade 1): biphasic compact/microcystic architecture, Rosenthal fibres, eosinophilic granular bodies, long hair-like piloid processes on smear; MAPK/BRAF altered",
+              "Ependymoma: perivascular pseudorosettes (anuclear fibrillary zones around vessels), true ependymal rosettes and perinuclear dot-like EMA positivity"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/pilocytic_rosenthal.jpg",
+                "caption": "Pilocytic astrocytoma: bright eosinophilic, elongated corkscrew Rosenthal fibres within a compact piloid fibrillary background (H&E).",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Rosenthal_HE_40x.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/pilocytic_smear.jpg",
+                "caption": "Pilocytic astrocytoma intraoperative smear: characteristic bipolar piloid astrocytes with long, delicate hair-like fibrillary processes and bland elongated nuclei (H&E smear).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pilocytic_astrocytoma_-_smear_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/ependymoma_pseudorosettes.jpg",
+                "caption": "Ependymoma: classic perivascular pseudorosette with an anuclear pink fibrillary zone radiating around a central blood vessel and uniform round-to-oval speckled nuclei (H&E).",
+                "credit": "Sbrandner, Wikimedia Commons",
+                "license": "Public domain",
+                "url": "https://commons.wikimedia.org/wiki/File:Ependymoma_H%26E.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Meningeal & nerve sheath tumours",
+            "points": [
+              "Meningioma (grades 1–3): syncytial whorls, psammoma bodies and intranuclear pseudoinclusions; SSTR2A and EMA positive, STAT6 negative",
+              "Schwannoma: biphasic cellular Antoni A (Verocay bodies) and loose myxoid Antoni B regions; diffuse S100 and SOX10 positive",
+              "Solitary fibrous tumour (grades 1–3): patternless spindle cells with staghorn vessels and strong diffuse nuclear STAT6 positivity"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/meningioma_whorls.jpg",
+                "caption": "Meningothelial meningioma: syncytial lobules and concentric cellular whorls of uniform epithelioid cells with delicate chromatin (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Meningeotheliomatous_meningeoma_whorl_formations.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/schwannoma_verocay.jpg",
+                "caption": "Schwannoma (Antoni A area): nuclear palisading of wavy spindle cells flanking acellular eosinophilic fibrillary Verocay bodies (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Akn_t4_antoni_a.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/sft_stat6.jpg",
+                "caption": "STAT6 immunohistochemistry in CNS solitary fibrous tumour: strong, diffuse nuclear STAT6 positivity (surrogate for NAB2::STAT6 fusion) framing branching vessels.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Neuropathology_case_VI_01.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Haematolymphoid, metastatic & non-neoplastic mimics",
+            "points": [
+              "Primary CNS lymphoma (DLBCL): angiocentric perivascular cuffing by atypical large CD20+ B-cells; prior corticosteroids may cause rapid apoptosis and vanishing lesion",
+              "Metastatic carcinoma: sharply demarcated cohesive epithelial nests/glands contrasting with diffusely infiltrating glioma; cytokeratin positive, GFAP/OLIG2 negative",
+              "Demyelination & radiation gliosis mimics: LFB myelin loss with axonal preservation on neurofilament, CD68+ foamy macrophages and thick hyalinised vessels in radiation necrosis"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/pcnsl_angiocentric.jpg",
+                "caption": "Primary CNS diffuse large B-cell lymphoma on stereotactic biopsy: dense hypercellular lymphoid infiltrate with characteristic perivascular (angiocentric) cuffing (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Primary_CNS_lymphoma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/metastatic_carcinoma.jpg",
+                "caption": "Metastatic carcinoma to brain: sharply demarcated cohesive malignant epithelial nests (right) abutting reactive gliotic cerebral parenchyma (left) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Brain_metastasis_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/demyelination_lfb.jpg",
+                "caption": "Demyelinating lesion (Luxol fast blue): sharp perivenous sleeve of pale myelin loss with lymphocytic cuffing surrounded by intact blue myelinated white matter.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:ADEM_perivenous_demyelinisation_LFB.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "findingOther",
@@ -279,6 +409,44 @@
       "showIf": {
         "field": "finding",
         "is": "Meningioma"
+      },
+      "reference": {
+        "title": "Meningioma histopathology & intraoperative smear cytology",
+        "intro": "Classic meningioma morphology on paraffin sections and squash smears (never printed).",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Meningothelial whorls, psammoma bodies & smear cytology",
+            "points": [
+              "Meningothelial and transitional subtypes show syncytial lobules, tight cellular whorls and uniform oval nuclei with delicate chromatin and intranuclear pseudoinclusions",
+              "Psammomatous meningioma contains abundant concentrically laminated calcified psammoma bodies",
+              "Grade 2 criteria: 4–19 mitoses/1.6 mm², brain invasion into GFAP+ parenchyma, >=3/5 atypical features, or chordoid/clear cell subtype; grade 3: >=20 mitoses/1.6 mm², frank anaplasia, TERT promoter mutation or CDKN2A/B homozygous deletion"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/meningioma_whorls.jpg",
+                "caption": "Meningothelial meningioma: syncytial lobules and concentric cellular whorls of uniform epithelioid cells with delicate chromatin (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Meningeotheliomatous_meningeoma_whorl_formations.jpg"
+              },
+              {
+                "src": "assets/reference/meningioma/mng_psammomatous.jpg",
+                "caption": "Psammomatous meningioma: abundant concentrically laminated calcified psammoma bodies within meningothelial whorls (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File%3ANP_psammomatous_meningioma_0002.jpg"
+              },
+              {
+                "src": "assets/reference/meningioma/mng_atypical.jpg",
+                "caption": "Meningioma intraoperative cytology smear: cohesive syncytial whorls and uniform oval nuclei with delicate chromatin and intranuclear pseudoinclusions (H&E smear).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File%3AMeningioma_cytologie.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -427,7 +595,38 @@
       "options": [
         "Classic (collagenous)",
         "Cellular"
-      ]
+      ],
+      "reference": {
+        "title": "CNS solitary fibrous tumour (formerly haemangiopericytoma)",
+        "intro": "Morphology and diagnostic nuclear STAT6 immunohistochemistry for dural/CNS solitary fibrous tumour (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Patternless spindle cells, staghorn vessels & nuclear STAT6",
+            "points": [
+              "Classic (collagenous) and cellular patterns share haphazard ovoid-to-spindle cells, variable intercellular collagen and branching thin-walled \"staghorn\" vessels",
+              "Strong diffuse nuclear STAT6 positivity is the sensitive and specific immunohistochemical surrogate for NAB2::STAT6 fusion; EMA and SSTR2A are typically negative (excluding meningioma)",
+              "WHO CNS5 grading: <5 mitoses/10 HPF = grade 1; >=5 mitoses/10 HPF without necrosis = grade 2; >=5 mitoses/10 HPF with necrosis = grade 3"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/sft_staghorn.jpg",
+                "caption": "CNS solitary fibrous tumour: densely cellular patternless proliferation of ovoid-to-spindle cells punctuated by thin-walled, branching \"staghorn\" haemangiopericytoma-like vessels (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Neuropathology_case_VI_03.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/sft_stat6.jpg",
+                "caption": "STAT6 immunohistochemistry in CNS solitary fibrous tumour: strong, diffuse nuclear STAT6 positivity (surrogate for NAB2::STAT6 fusion) framing branching vessels.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Neuropathology_case_VI_01.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sftMitoses",
@@ -737,6 +936,128 @@
           "Pilocytic astrocytoma",
           "Ependymoma"
         ]
+      },
+      "reference": {
+        "title": "Glioma histological features & WHO CNS5 grading hallmarks",
+        "intro": "Key architectural and cytological features across adult diffuse, circumscribed and ependymal gliomas (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Astrocytoma, IDH-mutant (fibrillary & gemistocytic)",
+            "points": [
+              "Infiltrating hyperchromatic, mildly irregular elongated astrocytic nuclei in a fibrillary neuropil background; gemistocytic variant shows plump glassy pink cells with eccentric nuclei",
+              "Microvascular proliferation, necrosis or CDKN2A/B homozygous deletion upgrades IDH-mutant astrocytoma to CNS WHO grade 4"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/diffuse_astrocytoma.jpg",
+                "caption": "Diffuse astrocytoma: mildly hypercellular fibrillary glial neoplasm with elongated, mildly irregular hyperchromatic nuclei infiltrating neuropil without necrosis or microvascular proliferation (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Diffuse_astrocytoma_HE_stain.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/gemistocytic_astrocytoma.jpg",
+                "caption": "Gemistocytic astrocytoma: plump angular neoplastic astrocytes with abundant glassy eosinophilic cytoplasm and eccentric nuclei (H&E).",
+                "credit": "Brandon C. Gabel et al., Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_gemistocytic_astrocytoma,_original.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Oligodendroglioma, IDH-mutant and 1p/19q-codeleted",
+            "points": [
+              "Monotonous round nuclei with crisp perinuclear clear haloes (\"fried-egg\" appearance on formalin-fixed paraffin sections), delicate branching chicken-wire capillaries and frequent microcalcification",
+              "Brisk mitotic activity (>=6/10 HPF), microvascular proliferation or necrosis defines CNS WHO grade 3"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/oligodendroglioma.jpg",
+                "caption": "Oligodendroglioma: uniform round nuclei with clear perinuclear haloes (\"fried-egg\" artefact) and delicate branching \"chicken-wire\" capillaries (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Oligodendroglioma1_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/oligodendroglioma_minigemistocytes.jpg",
+                "caption": "Higher-grade oligodendroglioma (CNS WHO grade 3): brisk mitotic activity (lower right) and minigemistocytes admixed with round cells showing perinuclear haloes (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Anaplastic_oligodendroglioma_minigemistocytes.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Glioblastoma, IDH-wildtype (CNS WHO grade 4)",
+            "points": [
+              "Microvascular proliferation (multilayered glomeruloid endothelial tufts) and/or geographic necrosis with pseudopalisading of tumour nuclei",
+              "IDH-wildtype diffuse astrocytic glioma lacking necrosis or MVP still qualifies as glioblastoma if TERT promoter mutation, EGFR amplification or +7/-10 is present"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/gbm_pseudopalisading.jpg",
+                "caption": "Glioblastoma, IDH-wildtype: serpentine zones of geographic necrosis rimmed by densely packed pseudopalisading tumour nuclei (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:GBM_pseudopalisading_necrosis.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/gbm_microvascular.jpg",
+                "caption": "Glioblastoma, IDH-wildtype: prominent multilayered glomeruloid microvascular proliferation amid pleomorphic hypercellular glial tumour (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Glioblastoma_endothelial_proliferations.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Pilocytic astrocytoma (CNS WHO grade 1)",
+            "points": [
+              "Biphasic compact fibrillary and loose microcystic architecture with brightly eosinophilic corkscrew Rosenthal fibres and eosinophilic granular bodies",
+              "Intraoperative smear shows pathognomonic bipolar piloid cells with very long hair-like processes; focal vascular proliferation or degenerative nuclear atypia does not indicate high grade"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/pilocytic_rosenthal.jpg",
+                "caption": "Pilocytic astrocytoma: bright eosinophilic, elongated corkscrew Rosenthal fibres within a compact piloid fibrillary background (H&E).",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Rosenthal_HE_40x.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/pilocytic_smear.jpg",
+                "caption": "Pilocytic astrocytoma intraoperative smear: characteristic bipolar piloid astrocytes with long, delicate hair-like fibrillary processes and bland elongated nuclei (H&E smear).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pilocytic_astrocytoma_-_smear_-_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Ependymoma",
+            "points": [
+              "Perivascular pseudorosettes (anuclear eosinophilic fibrillary zones around vessels) and less common true ependymal rosettes with central lumina",
+              "Uniform round-to-oval nuclei with speckled chromatin; dot-like/ring-like EMA staining supports ependymal differentiation"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/ependymoma_pseudorosettes.jpg",
+                "caption": "Ependymoma: classic perivascular pseudorosette with an anuclear pink fibrillary zone radiating around a central blood vessel and uniform round-to-oval speckled nuclei (H&E).",
+                "credit": "Sbrandner, Wikimedia Commons",
+                "license": "Public domain",
+                "url": "https://commons.wikimedia.org/wiki/File:Ependymoma_H%26E.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/ependymoma_ema.jpg",
+                "caption": "EMA immunohistochemistry in ependymoma: characteristic perinuclear dot-like and ring-like positivity highlighting intracellular microlumina.",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ependymoma_EMA.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -794,6 +1115,68 @@
           "Diffuse midline glioma, H3 K27-altered",
           "Pilocytic astrocytoma",
           "Ependymoma"
+        ]
+      },
+      "reference": {
+        "title": "Glioma immunohistochemistry & molecular surrogates",
+        "intro": "Immunohistochemical patterns guiding integrated WHO CNS5 glioma classification (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "IDH1 R132H mutant positivity",
+            "points": [
+              "Strong diffuse cytoplasmic and nuclear staining in tumour cells while sparing native endothelial cells (internal negative control)",
+              "Detects ~90% of IDH-mutant adult diffuse gliomas; negative staining in patients under 55 years requires IDH1/IDH2 sequencing to exclude non-canonical mutations"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/glioma_idh1_r132h.jpg",
+                "caption": "IDH1 R132H immunohistochemistry: strong diffuse cytoplasmic and nuclear positivity in infiltrating glioma cells while sparing vascular endothelial walls (internal negative control).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:IDH1R132H_oligoastrocytoma.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "ATRX nuclear loss & p53 mutant overexpression",
+            "points": [
+              "Loss of nuclear ATRX in tumour cells with retained staining in vascular endothelium/microglia strongly favours IDH-mutant astrocytoma (or H3-altered glioma) over oligodendroglioma",
+              "Strong diffuse nuclear p53 overexpression (>90% of tumour nuclei) accompanies TP53 mutation in most IDH-mutant astrocytomas"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/glioma_atrx_loss.jpg",
+                "caption": "ATRX immunohistochemistry: complete nuclear loss in neoplastic astrocytoma cells with retained brown nuclear staining in vascular endothelium and entrapped non-neoplastic cells (internal positive control).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Neuropathology_case_II_ATRX_immunohistochemistry.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/glioma_p53_mutant.jpg",
+                "caption": "p53 immunohistochemistry (mutant overexpression pattern): strong diffuse nuclear accumulation in neoplastic glial nuclei, sparing non-neoplastic endothelial cells.",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 3.0 de",
+                "url": "https://commons.wikimedia.org/wiki/File:Glioblastoma_P53.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Ependymoma dot-like EMA staining",
+            "points": [
+              "Perinuclear dot-like and ring-like EMA immunoreactivity highlights intracellular microlumina and confirms ependymal differentiation",
+              "Pair with compartment-specific surrogates (L1CAM/p65 for supratentorial ZFTA, H3 K27me3/EZHIP for posterior fossa PFA/PFB)"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/ependymoma_ema.jpg",
+                "caption": "EMA immunohistochemistry in ependymoma: characteristic perinuclear dot-like and ring-like positivity highlighting intracellular microlumina.",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Ependymoma_EMA.jpg"
+              }
+            ]
+          }
         ]
       }
     },
@@ -2246,7 +2629,37 @@
         "SOX10 positive",
         "EMA highlights the capsule",
         "GFAP negative"
-      ]
+      ],
+      "reference": {
+        "title": "Schwannoma — Antoni A/B & Verocay bodies",
+        "intro": "Classic biphasic morphology of vestibular and spinal nerve sheath schwannomas (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Antoni A, Verocay bodies & Antoni B transition",
+            "points": [
+              "Compact cellular Antoni A fascicles of wavy spindle cells with nuclear palisading around acellular pink Verocay bodies",
+              "Hypocellular microcystic/myxoid Antoni B zones often contain thick hyalinised blood vessels and haemosiderin-laden macrophages; diffuse strong S100 and SOX10 positivity"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/schwannoma_verocay.jpg",
+                "caption": "Schwannoma (Antoni A area): nuclear palisading of wavy spindle cells flanking acellular eosinophilic fibrillary Verocay bodies (H&E).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Akn_t4_antoni_a.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/schwannoma_antoni_ab.jpg",
+                "caption": "Schwannoma biphasic architecture: cellular fascicular Antoni A region (right) transitioning into hypocellular, loose myxoid Antoni B stroma with thick hyalinised vessels (left) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Schwannoma_-_Antoni_A_and_B_-_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "metType",
@@ -2265,7 +2678,37 @@
         "Melanoma",
         "Renal cell carcinoma",
         "Carcinoma, not further classifiable"
-      ]
+      ],
+      "reference": {
+        "title": "Metastatic carcinoma in CNS biopsy",
+        "intro": "Morphological interface and lineage immunohistochemistry distinguishing CNS metastases from high-grade glioma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Sharply demarcated cohesive nests & lineage IHC",
+            "points": [
+              "Cohesive epithelial nests, glands or sheets with a sharp pushing border against adjacent gliotic brain parenchyma (unlike diffuse single-cell infiltration in glioma)",
+              "Pan-cytokeratin (AE1/AE3) positive and GFAP/OLIG2 negative; targeted panel (TTF-1, napsin A, CK7, CK20, GATA3, CDX2, PAX8, SOX10) directs the favoured primary site"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/metastatic_carcinoma.jpg",
+                "caption": "Metastatic carcinoma to brain: sharply demarcated cohesive malignant epithelial nests (right) abutting reactive gliotic cerebral parenchyma (left) (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Brain_metastasis_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/metastatic_adenoca_ttf1.jpg",
+                "caption": "TTF-1 immunohistochemistry in brain metastasis: strong nuclear positivity in poorly differentiated adenocarcinoma cells confirming pulmonary origin.",
+                "credit": "Yale Rosen, Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Brain_-_Metastatic_poorly_differentiated_pulmonary_adenocarcinoma_-TTF_1_immunostain_Case_239_(7603359456).jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "metPrimary",
@@ -2327,7 +2770,37 @@
         "CD10 positive",
         "CD3 positive in scattered background T cells",
         "CD3 negative"
-      ]
+      ],
+      "reference": {
+        "title": "Primary CNS diffuse large B-cell lymphoma",
+        "intro": "Histological hallmarks of primary CNS lymphoma on stereotactic biopsy (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Angiocentric cuffing & sheets of large B-cells",
+            "points": [
+              "Dense sheets and classic perivascular (angiocentric) sleeves of discohesive atypical large lymphoid cells with vesicular nuclei, prominent nucleoli and high Ki-67 index",
+              "Strong diffuse CD20 and CD79a positivity (usually non-GCB MUM1+ phenotype); beware corticosteroid-induced apoptosis and macrophages mimicking demyelination"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/pcnsl_angiocentric.jpg",
+                "caption": "Primary CNS diffuse large B-cell lymphoma on stereotactic biopsy: dense hypercellular lymphoid infiltrate with characteristic perivascular (angiocentric) cuffing (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Primary_CNS_lymphoma_-_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/pcnsl_highmag.jpg",
+                "caption": "Primary CNS lymphoma at high power: discohesive sheets of large atypical lymphoid cells with vesicular nuclei, prominent nucleoli, mitoses and perivascular clustering (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Primary_CNS_lymphoma_-_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "lyFresh",
@@ -2382,7 +2855,44 @@
       "options": [
         "Not performed",
         "Luxol fast blue shows myelin loss with axonal preservation on neurofilament"
-      ]
+      ],
+      "reference": {
+        "title": "Demyelination & non-neoplastic CNS mimics",
+        "intro": "Special stains and mimics that prevent misdiagnosing demyelination or radiation necrosis as infiltrating glioma (never printed).",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Active demyelination (LFB & CD68) and radiation gliosis",
+            "points": [
+              "Tumefactive demyelination: sharp myelin loss on Luxol fast blue with relative axonal preservation on neurofilament, perivascular lymphocytes, Creutzfeldt-Peters astrocytes and confluent CD68+ foamy macrophages",
+              "Post-radiation necrosis & reactive gliosis: geographic coagulative necrosis, markedly thickened hyalinised/fibrinoid vessels and evenly spaced reactive gemistocytic astrocytes without infiltrative crowding"
+            ],
+            "images": [
+              {
+                "src": "assets/reference/cns_biopsy/demyelination_lfb.jpg",
+                "caption": "Demyelinating lesion (Luxol fast blue): sharp perivenous sleeve of pale myelin loss with lymphocytic cuffing surrounded by intact blue myelinated white matter.",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:ADEM_perivenous_demyelinisation_LFB.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/demyelination_cd68.jpg",
+                "caption": "CD68 immunohistochemistry in active demyelinating plaque: confluent sheets of foamy macrophages clearing myelin debris within the plaque (left), mimicking hypercellular glioma on H&E.",
+                "credit": "Marvin 101, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:MS_Demyelinisation_CD68_10xv2.jpg"
+              },
+              {
+                "src": "assets/reference/cns_biopsy/radiation_necrosis_gliosis.jpg",
+                "caption": "Post-radiation gliosis and vascular hyalinisation: evenly spaced reactive gemistocytic astrocytes and markedly thickened hyalinised vessel walls mimicking recurrent glioma (H&E).",
+                "credit": "Tdvorak, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Pathology_Brain_Radiation_Necrosis_3.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ki67",

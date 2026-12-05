@@ -581,7 +581,115 @@
             "Other histologic type not listed (specify)"
           ]
         }
-      ]
+      ],
+      "reference": {
+        "title": "Oral & oropharyngeal squamous cell carcinoma subtypes (WHO 5th)",
+        "intro": "Histological variants of oral cavity and oropharyngeal squamous cell carcinoma (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Conventional keratinising squamous cell carcinoma",
+            "points": [
+              "Most common oral cavity carcinoma: irregular infiltrative nests and cords of polygonal squamous cells with eosinophilic cytoplasm, intercellular bridges and keratin pearls.",
+              "Associated with desmoplastic stroma and adjacent surface epithelial dysplasia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/oral_scc_well_diff.jpg",
+                "caption": "Conventional oral squamous cell carcinoma: infiltrating nests of atypical polygonal squamous cells with central keratinisation and inflammatory stroma (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Oral_cancer_(1)_squamous_cell_carcinoma_histopathology.jpg"
+              },
+              {
+                "src": "assets/reference/oral/scc_invasive.jpg",
+                "caption": "Invasive oral squamous cell carcinoma: irregular jagged nests breaching the basement membrane into inflamed lamina propria (H&E).",
+                "credit": "Lorini et al., Cancers 2021, Fig 2E (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+              }
+            ]
+          },
+          {
+            "heading": "Non-keratinising / HPV-associated oropharyngeal SCC",
+            "points": [
+              "Characteristic of tonsillar crypts and base of tongue: pushing lobules and syncytial sheets of basaloid non-keratinising cells with scant cytoplasm, high mitotic rate and comedo-like necrosis.",
+              "Confirm HPV association with diffuse block-type p16 immunohistochemistry (>= 70% nuclear and cytoplasmic staining)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/oropharyngeal_hpv_scc_he.jpg",
+                "caption": "HPV-associated non-keratinising squamous cell carcinoma: syncytial sheets of high-N:C basaloid tumour cells in a lymphoid-rich background (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oral_carcinoma/oropharyngeal_hpv_scc_p16.jpg",
+                "caption": "HPV-associated SCC — p16 IHC: strong diffuse continuous nuclear and cytoplasmic (block-type) reactivity.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_-_p16_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Verrucous carcinoma",
+            "points": [
+              "Extremely well-differentiated exophytic variant with church-spire hyperkeratosis, parakeratin plugging and broad bulbous pushing rete ridges lacking cytological atypia.",
+              "Rule out hybrid conventional SCC by submitting the entire deep interface."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/verrucous_carcinoma.jpg",
+                "caption": "Verrucous carcinoma: hyperkeratotic papillary surface and broad-based, pushing bulbous epithelial tongues without infiltrative stromal invasion (H&E).",
+                "credit": "Philippou et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_penile_verrucous_carcinoma_-_20x.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Basaloid squamous cell carcinoma",
+            "points": [
+              "Aggressive variant composed of solid lobules of closely packed hyperchromatic basaloid cells with peripheral palisading, comedonecrosis and stromal hyalinisation.",
+              "Look for focal squamous differentiation or surface CIS and confirm with p40 / p63."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/basaloid_scc.jpg",
+                "caption": "Basaloid squamous cell carcinoma: lobules of hyperchromatic basaloid tumour cells with high N:C ratios and focal peripheral palisading (H&E).",
+                "credit": "Yale Rosen, M.D., Wikimedia Commons",
+                "license": "CC BY-SA 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Basaloid_squamous_cell_carcinoma_Case_247_(8204425344).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Spindle cell (sarcomatoid) squamous cell carcinoma",
+            "points": [
+              "Biphasic or monophasic proliferation of pleomorphic malignant spindle cells mimicking sarcoma; often polypoid and ulcerated.",
+              "Surface dysplasia/CIS and nuclear p63 / p40 or high-molecular-weight cytokeratin positivity support squamous lineage."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/spindle_cell_scc_he.jpg",
+                "caption": "Spindle cell (sarcomatoid) squamous cell carcinoma: fascicles of pleomorphic malignant spindle cells beneath dysplastic surface squamous epithelium (H&E).",
+                "credit": "Yanofsky et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma.jpg"
+              },
+              {
+                "src": "assets/reference/oral_carcinoma/spindle_cell_scc_p63.jpg",
+                "caption": "Spindle cell SCC — p63 IHC: strong nuclear p63 positivity confirming squamous lineage in the sarcomatoid spindle cells.",
+                "credit": "Yanofsky et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_spindle_cell_(sarcomatoid)_squamous_cell_carcinoma_with_immunohistochemistry_for_p63.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "histTypeOther",
@@ -631,6 +739,65 @@
           "Combined neuroendocrine carcinoma (specify the components)",
           "Verrucous carcinoma",
           "Carcinoma cuniculatum"
+        ]
+      },
+      "reference": {
+        "title": "Histological grading of conventional SCC (G1–G3)",
+        "intro": "Conventional three-tier differentiation grading for HPV-independent oral and oropharyngeal SCC; HPV-positive oropharyngeal SCC is NOT graded (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "G1 — Well differentiated",
+            "points": [
+              "Closely resembles stratified squamous epithelium with abundant keratin pearls, prominent intercellular bridges and minimal-to-moderate nuclear pleomorphism."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/oral_scc_well_diff.jpg",
+                "caption": "G1 well-differentiated oral SCC: cohesive squamous islands with obvious squamous maturation and keratinisation (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Oral_cancer_(1)_squamous_cell_carcinoma_histopathology.jpg"
+              },
+              {
+                "src": "assets/reference/oral_carcinoma/scc_keratin_pearls.jpg",
+                "caption": "Concentric keratin pearls and abundant pink keratinising cytoplasm typical of well-differentiated SCC (H&E).",
+                "credit": "Ed Uthman, M.D., Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Keratin_Pearls_in_Squamous_Cell_Carcinoma_of_the_Larynx_(35398275972).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "G2 — Moderately differentiated",
+            "points": [
+              "Intermediate nuclear pleomorphism, more frequent mitoses and less prominent keratinisation with smaller irregular infiltrating nests."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral/scc_invasive.jpg",
+                "caption": "G2 moderately differentiated oral SCC: irregular infiltrative cords and nests with evident nuclear atypia and focal keratinisation (H&E).",
+                "credit": "Lorini et al., Cancers 2021, Fig 2E (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+              }
+            ]
+          },
+          {
+            "heading": "G3 — Poorly differentiated",
+            "points": [
+              "Sheets of markedly pleomorphic hyperchromatic cells with minimal or absent keratinisation and brisk mitotic activity; confirm squamous differentiation with p40 / p63 / CK5/6."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/scc_poorly_diff.jpg",
+                "caption": "G3 poorly differentiated SCC: solid sheets of pleomorphic high-grade cells with scant keratinisation and frequent mitoses (H&E).",
+                "credit": "Cantley et al., Wikimedia Commons",
+                "license": "CC BY 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_poorly_differentiated_squamous_cell_carcinoma.jpg"
+              }
+            ]
+          }
         ]
       }
     },
@@ -1084,7 +1251,30 @@
         "Present, extratumoural",
         "Present, intraneural (size of nerve)",
         "Cannot be determined"
-      ]
+      ],
+      "reference": {
+        "title": "Perineural invasion (PNI) in oral & head-and-neck SCC",
+        "intro": "Histological recognition of intratumoural vs extratumoural perineural invasion (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Perineural & intraneural invasion",
+            "points": [
+              "Defined as malignant squamous cells within the perineural space (wrapping >= 33% of nerve circumference or invading any layer of the nerve sheath).",
+              "Extratumoural PNI (nerves beyond the main tumour boundary) and involvement of larger named nerves (>= 1 mm) carry higher recurrence risk and qualify as WPOI 5."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/scc_perineural_invasion.jpg",
+                "caption": "Perineural invasion by squamous cell carcinoma: malignant squamous nests closely encasing and infiltrating around a peripheral nerve bundle (arrow) (H&E).",
+                "credit": "Yanofsky et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_squamous-cell_carcinoma_with_perineural_invasion.jpg"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pniNerveMm",
@@ -1139,6 +1329,52 @@
             ]
           }
         ]
+      },
+      "reference": {
+        "title": "Worst pattern of invasion (WPOI) & depth of invasion (DOI)",
+        "intro": "Invasive front assessment for oral cavity SCC under AJCC 8th edition and CAP Oral Cavity guidelines (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "WPOI 1–3 — Cohesive / pushing to large tumour islands",
+            "points": [
+              "WPOI 1: broad pushing borders; WPOI 2: broad pushing finger-like projections; WPOI 3: cohesive tumour islands containing > 15 cells.",
+              "Depth of invasion (DOI) is measured as a plumb line from the basement membrane horizon of the nearest intact normal mucosa to the deepest point of invasion — NOT tumour thickness."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/oral_scc_wpoi_cohesive.jpg",
+                "caption": "Cohesive invasive front (WPOI 1–3) in oral SCC: broad rounded nests and large cohesive tumour islands advancing into underlying skeletal muscle (H&E).",
+                "credit": "Narayanan et al. (2025), Turk Patoloji Derg (PMC12206397)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12206397/"
+              },
+              {
+                "src": "assets/reference/oral_carcinoma/verrucous_carcinoma.jpg",
+                "caption": "Broad pushing invasion front (WPOI 1 benchmark): cohesive bulbous borders without small detached infiltrative clusters (H&E).",
+                "credit": "Philippou et al., Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Micrograph_of_penile_verrucous_carcinoma_-_20x.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "WPOI 4–5 — Small cords, single cells & dispersed satellites (>= 1 mm)",
+            "points": [
+              "WPOI 4: small tumour islands (< 15 cells), thin cords or single-cell infiltration at the advancing front.",
+              "WPOI 5: tumour satellites dispersed >= 1 mm from the main tumour mass (or extratumoural PNI / LVI); independently predicts locoregional recurrence."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/oral_scc_wpoi_infiltrative.jpg",
+                "caption": "Non-cohesive high-risk invasive front (WPOI 4–5) in oral SCC: small irregular cords, tumour buds and detached satellites dissecting through desmoplastic stroma (H&E).",
+                "credit": "Narayanan et al. (2025), Turk Patoloji Derg (PMC12206397)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12206397/"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1177,6 +1413,59 @@
               {
                 "field": "siteRegion",
                 "is": "Oropharynx"
+              }
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "p16 IHC interpretation for HPV-associated oropharyngeal SCC",
+        "intro": "CAP / AJCC 8th p16 scoring threshold (>= 70% strong diffuse nuclear and cytoplasmic positivity) for oropharyngeal primary carcinomas (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "p16 positive — block-type diffuse nuclear & cytoplasmic (>= 70%)",
+            "points": [
+              "Positive surrogate for transcriptionally active high-risk HPV in oropharyngeal SCC requires strong, diffuse nuclear AND cytoplasmic staining in >= 70% of tumour cells.",
+              "Do NOT use p16 alone to assign HPV-mediated staging in oral cavity primaries (oral cavity SCC uses DOI-based AJCC staging regardless of p16)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral_carcinoma/oropharyngeal_hpv_scc_p16.jpg",
+                "caption": "p16-positive HPV-associated SCC: continuous strong nuclear and cytoplasmic (block-type) reactivity across virtually 100% of tumour cells.",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Consistent_with_HPV-associated_SCC_-_p16_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/oral_carcinoma/hpv_scc_p16_block.jpg",
+                "caption": "Diffuse block-type p16 positivity across invasive HPV-associated squamous cell carcinoma nests.",
+                "credit": "CoRus13, Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Anal_squamous_cell_carcinoma_(p16),_intermed._mag.jpg"
+              },
+              {
+                "src": "assets/reference/lower_genital/p16_block_hsil.jpg",
+                "caption": "Block-type p16 benchmark in HPV-driven squamous neoplasia: strong continuous nuclear and cytoplasmic positivity from basal layer upwards.",
+                "credit": "Nephron, Wikimedia Commons, full figure",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:High-grade_squamous_intraepithelial_lesion_-_p16_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "p16 negative — patchy / mosaic or absent staining",
+            "points": [
+              "Patchy, focal, cytoplasmic-only or weak mosaic staining (< 70% nuclear and cytoplasmic) is scored NEGATIVE for high-risk HPV.",
+              "Borderline staining (50–70% or equivocal intensity) warrants direct HPV testing (HPV RNA ISH or PCR)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/lower_genital/p16_mosaic.jpg",
+                "caption": "Negative p16 pattern: patchy, non-confluent mosaic staining lacking diffuse block-type nuclear and cytoplasmic reactivity.",
+                "credit": "Haddad et al., Einstein (Sao Paulo) 2025, Fig 3, panel A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12539858/"
               }
             ]
           }
@@ -1396,6 +1685,59 @@
               {
                 "field": "siteRegion",
                 "is": "Oral cavity"
+              }
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "Mucosal margin dysplasia (high-grade dysplasia / CIS vs mimics)",
+        "intro": "Grading oral epithelial dysplasia at resection margins and distinguishing reactive lichenoid mimics (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "High-grade oral epithelial dysplasia / carcinoma in situ",
+            "points": [
+              "Severe architectural disarray and marked cytological atypia involving the upper half to full thickness of the squamous epithelium, with suprabasal mitoses and abnormal keratinisation.",
+              "Involvement of mucosal resection margins by high-grade dysplasia / CIS must be reported explicitly."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral/dysplasia_high_grade.jpg",
+                "caption": "High-grade oral epithelial dysplasia / CIS: full-thickness loss of stratification, nuclear hyperchromasia and pleomorphism above an intact basement membrane (H&E).",
+                "credit": "Lorini et al., Cancers 2021, Fig 2D (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+              }
+            ]
+          },
+          {
+            "heading": "Low-grade oral epithelial dysplasia",
+            "points": [
+              "Mild cytological atypia and architectural disturbance restricted to the lower third of the epithelium with preserved upper-layer maturation."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral/dysplasia_low_grade.jpg",
+                "caption": "Low-grade oral epithelial dysplasia: basal crowding and mild nuclear atypia confined to the lower epithelial third (H&E).",
+                "credit": "Lorini et al., Cancers 2021, Fig 2C (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://www.mdpi.com/2072-6694/13/15/3696"
+              }
+            ]
+          },
+          {
+            "heading": "Lichenoid interface mucositis (reactive mimic)",
+            "points": [
+              "Band-like lymphocytic infiltrate hugging the dermo-epidermal junction with saw-toothed rete ridges and apoptotic Civatte bodies can induce reactive atypia mimicking dysplasia."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/oral/lichen_planus.jpg",
+                "caption": "Oral lichen planus (mimic): dense band-like subepithelial lymphocytic infiltrate and basal vacuolar degeneration without genuine high-grade dysplasia (H&E).",
+                "credit": "Lorini et al., Cancers 2021, Fig 2A (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://www.mdpi.com/2072-6694/13/15/3696"
               }
             ]
           }

@@ -416,6 +416,137 @@
             ]
           }
         ]
+      },
+      "reference": {
+        "title": "Endometrial dating & background patterns",
+        "intro": "Representative histological patterns for dating and background assessment on endometrial biopsy or curettings (never printed).",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Proliferative endometrium",
+            "points": [
+              "Uniformly spaced tubular to gently coiled glands embedded in dense, cellular stroma.",
+              "Pseudostratified columnar epithelium with oval basophilic nuclei and readily identified mitotic figures in glands and stroma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/proliferative.jpg",
+                "caption": "Proliferative endometrium: tubular glands lined by pseudostratified columnar epithelium with mitotic activity in cellular stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Proliferative_phase_endometrium_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Early & mid-secretory endometrium",
+            "points": [
+              "Early secretory (days 17–18): uniform subnuclear glycogen vacuoles lining >50% of glands, pushing nuclei to a uniform mid-cell band.",
+              "Mid-secretory (days 19–22): vacuoles shift supranuclear and discharge into dilated tortuous lumina; stromal oedema peaks around day 22."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/early_secretory.jpg",
+                "caption": "Early secretory endometrium: uniform subnuclear glycogen vacuoles aligning epithelial nuclei away from the basement membrane (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Early_secretory_phase_endometrium_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/mid_secretory.jpg",
+                "caption": "Mid-secretory endometrium: dilated tortuous glands with intraluminal eosinophilic secretions and oedematous stroma (H&E).",
+                "credit": "KGH, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Secretory_phase_endometrium.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Late secretory & progestogen effect",
+            "points": [
+              "Late secretory (days 23–27): sawtooth exhausted glands with serrated luminal borders, prominent spiral arterioles and cuffing predecidualised stroma.",
+              "Exogenous progestogen effect: broad sheets of plump decidualised stroma with small, widely spaced inactive glands."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/late_secretory_glands.jpg",
+                "caption": "Late secretory endometrium: sawtooth serrated glands containing luminal secretions with adjacent spiral arterioles and predecidualising stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Secretory_phase_endometrium_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/progestogen_decidua.jpg",
+                "caption": "Decidualised endometrial stroma with plump eosinophilic epithelioid stromal cells and inactive glands under progestogen effect (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometrium_with_hormone_effect_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Menstrual / breakdown endometrium",
+            "points": [
+              "Fragmented collapsed glands, dense rounded stromal aggregates ('blue balls'), nuclear debris and fibrin thrombi in haemorrhage.",
+              "Commonly accompanied by benign eosinophilic and papillary syncytial change on the surface; avoid overcalling as carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/menstrual_breakdown.jpg",
+                "caption": "Endometrial stromal breakdown: condensed basophilic stromal clusters, fragmented glands, fibrin and fresh haemorrhage (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometrial_stromal_condensation_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Atrophic & disordered proliferative",
+            "points": [
+              "Inactive / atrophic: scanty strips or widely spaced small tubular/cystic glands lined by low cuboidal mitotically inactive epithelium.",
+              "Disordered proliferative: focal dilated or gently branching proliferative glands interspersed among normal tubular glands; overall gland-to-stroma ratio remains <1:1."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/atrophic_inactive.jpg",
+                "caption": "Inactive atrophic endometrial epithelium: fragmented strips of low columnar to cuboidal glands without mitotic activity (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Inactive_endometrial_epithelium_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/disordered_proliferative.jpg",
+                "caption": "Disordered proliferative endometrium: irregularly contoured dilated proliferative glands without architectural crowding or atypia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Disordered_proliferative_endometrium_--_intermed_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Gestational (Arias-Stella & chorionic villi)",
+            "points": [
+              "Arias-Stella reaction: hypersecretory clear/vacuolated glands with enlarged smudgy hobnail nuclei, negligible mitoses — classic mimic of clear cell carcinoma.",
+              "Products of gestation: immature chorionic villi with myxoid cores and cytotrophoblast/syncytiotrophoblast bilayer confirm intrauterine pregnancy."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/gestational_arias_stella.jpg",
+                "caption": "Arias-Stella reaction: hypersecretory vacuolated glands with enlarged hyperchromatic hobnail nuclei and abundant clear cytoplasm (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Arias-Stella_Reaction_in_Endometrium_(45966643982).jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/gestational_villi.jpg",
+                "caption": "First-trimester chorionic villi: loose myxoid villous stroma rimmed by inner cytotrophoblast and outer syncytiotrophoblast (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chorionic_villi_-_intermed_mag.jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -443,6 +574,59 @@
               "Tissue mass, per vaginam",
               "Uterus, suction evacuation",
               "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "Endometrial polyp & key mimics",
+        "intro": "Diagnostic triad for benign endometrial polyps and common metaplastic or neoplastic pitfalls within polyps (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Endometrial polyp",
+            "points": [
+              "Classic triad: fibrous collagenised stroma, clusters of thick-walled muscular blood vessels, and irregularly spaced or cystically dilated glands.",
+              "Intact polyps show surface epithelium on three sides; fragmented samples with fibrous stroma and thick-walled vessels support 'fragments suggestive of polyp'."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/polyp_low.jpg",
+                "caption": "Benign endometrial polyp: prominent thick-walled muscular vessels at the core adjacent to fibrous stroma and dilated glands (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Benign_endometrial_polyp_--_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/polyp_vessels.jpg",
+                "caption": "Non-complex endometrial polyp: irregularly distributed dilated glands in fibrous stroma containing thick-walled stromal vessels (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_non-complex_endometrial_polyp_without_atypia.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Benign metaplasia vs serous neoplasia in polyps",
+            "points": [
+              "Tubal (ciliated) metaplasia is frequent in polyps and benign; apical cilia, terminal bars and uniform bland nuclei exclude atypia.",
+              "Always examine postmenopausal polyps closely for serous endometrial intraepithelial carcinoma (SEIC) — stark high-grade nuclear atypia with aberrant p53."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/diff_ciliated_highpower.jpg",
+                "caption": "Ciliated (tubal-type) epithelium with distinct apical cilia and bland oval nuclei — common benign finding in endometrial polyps (H&E).",
+                "credit": "Rashid & Akhtar, Cureus 2021, Fig 4",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.7759/cureus.16148"
+              },
+              {
+                "src": "assets/reference/endometrium/type_serous_intraepithelial.jpg",
+                "caption": "Serous endometrial intraepithelial carcinoma (SEIC): markedly pleomorphic hobnail nuclei coating gland profiles without invasion (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 5G (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              }
             ]
           }
         ]
@@ -568,6 +752,59 @@
             ]
           }
         ]
+      },
+      "reference": {
+        "title": "Endometrial hyperplasia without atypia vs atypical hyperplasia / EIN",
+        "intro": "WHO 2020 two-tier criteria distinguishing benign hyperplasia from atypical hyperplasia / endometrioid intraepithelial neoplasia (EIN) (never printed).",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Hyperplasia without atypia",
+            "points": [
+              "Increased gland-to-stroma ratio with cystically dilated, irregular or variably crowded glands driven by unopposed oestrogen.",
+              "No cytological demarcation from background proliferative endometrium: nuclei remain elongated, pencillate and uniform with smooth contours."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/hyperplasia_simple.jpg",
+                "caption": "Hyperplasia without atypia: diffuse architectural irregularity with variably dilated glands and preserved intervening stroma (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Simple_endometrial_hyperplasia_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/hyperplasia_complex.jpg",
+                "caption": "Crowded hyperplasia without atypia: back-to-back branching glands retaining uniform elongated proliferative-type nuclei without cytological atypia (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Complex_Hyperplasia_of_the_Endometrium_(no_atypia)_(4745672105).jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Atypical hyperplasia / EIN",
+            "points": [
+              "Architectural crowding with gland-to-stroma ratio >1:1 (stroma <50% of lesion area) forming a discrete clonal focus (typically >1 mm).",
+              "Cytological demarcation from adjacent native glands: rounded vesicular nuclei, loss of polarity, prominent nucleoli and often pale eosinophilic cytoplasm; PAX2/PTEN loss supports EIN."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrial_biopsy/ein_demarcation.jpg",
+                "caption": "Atypical hyperplasia / EIN: abrupt cytological demarcation between benign native glands (lower left) and crowded atypical EIN glands (upper right) (H&E).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Endometrial_Intraepithelial_Neoplasia_(EIN)_(46262991251).jpg"
+              },
+              {
+                "src": "assets/reference/endometrial_biopsy/ein_crowding.jpg",
+                "caption": "EIN high power: enlarged rounded vesicular nuclei with nucleoli and pale cytoplasm (left) sharply contrasting with adjacent benign pencillate gland (right) (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_endometrial_intraepithelial_neoplasia_(EIN).jpg"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -628,6 +865,121 @@
               "Tissue mass, per vaginam",
               "Uterus, suction evacuation",
               "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "title": "Endometrial carcinoma histotypes on biopsy",
+        "intro": "Core morphological patterns of endometrial carcinoma on biopsy and curettings; correlate with p53, MMR and ER/PR immunohistochemistry (never printed).",
+        "columns": 3,
+        "groups": [
+          {
+            "heading": "Endometrioid carcinoma (FIGO 1–3)",
+            "points": [
+              "Confluent back-to-back, cribriform or villoglandular glands lacking intervening stroma, with smooth luminal borders; often ER/PR positive and p53 wild type.",
+              "FIGO architectural grade: grade 1 (≤5% solid), grade 2 (6–50% solid), grade 3 (>50% solid); exclude squamous morules from the solid percentage."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/grade1_glands_40x.jpg",
+                "caption": "Endometrioid carcinoma, FIGO grade 1: confluent branching and back-to-back glands with ≤5% non-squamous solid growth (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 2B (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              },
+              {
+                "src": "assets/reference/endometrium/grade2_100x.jpg",
+                "caption": "Endometrioid carcinoma, FIGO grade 2: fused neoplastic glands interspersed with 6–50% solid nests (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 3C (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              },
+              {
+                "src": "assets/reference/endometrium/grade3_solid_100x.jpg",
+                "caption": "Endometrioid carcinoma, FIGO grade 3: >50% confluent solid sheets with brisk mitotic activity and moderate-to-marked nuclear atypia (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 4D (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              }
+            ]
+          },
+          {
+            "heading": "Serous carcinoma & SEIC",
+            "points": [
+              "Complex papillae, slit-like spaces or glandular architecture with striking nuclear pleomorphism, macronucleoli, exfoliation and frequent atypical mitoses.",
+              "Mutation-type (aberrant) p53 staining (diffuse strong overexpression or complete null) and diffuse block-like p16 support serous carcinoma / SEIC."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/type_serous_highpower.jpg",
+                "caption": "Uterine serous carcinoma: markedly pleomorphic nuclei, macronucleoli, cellular budding and mitotic figures (H&E).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_serous_carcinoma_of_uterus.jpg"
+              },
+              {
+                "src": "assets/reference/endometrium/type_serous_intraepithelial.jpg",
+                "caption": "Serous endometrial intraepithelial carcinoma (SEIC): high-grade serous cytology replacing surface/glandular lining without definite invasion (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 5G (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              }
+            ]
+          },
+          {
+            "heading": "Clear cell carcinoma",
+            "points": [
+              "Papillary, tubulocystic or solid architecture with clear glycogen-rich or eosinophilic cytoplasm and hobnail cells; stromal hyalinisation is characteristic.",
+              "Typically Napsin A and HNF1beta positive with negative or weak ER/PR; distinguish from Arias-Stella reaction and secretory endometrioid carcinoma."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/type_clearcell_he.jpg",
+                "caption": "Endometrial clear cell carcinoma: papillary and glandular tumour cells with abundant clear cytoplasm, hobnail nuclei and marked atypia (H&E).",
+                "credit": "Weiss et al., J Med Case Rep 2023, Fig 2 (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.1186/s13256-023-03994-y"
+              }
+            ]
+          },
+          {
+            "heading": "Carcinosarcoma",
+            "points": [
+              "Biphasic high-grade malignant epithelial component (most often serous or high-grade endometrioid) intimately admixed with malignant homologous or heterologous sarcoma.",
+              "Small biopsies may sample only one component; note spindle/pleomorphic stroma if suspected."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/type_cs_glands_pleomorphic.jpg",
+                "caption": "Carcinosarcoma: high-grade carcinomatous glands juxtaposed with pleomorphic sarcomatous stroma (H&E).",
+                "credit": "Muraru et al., Diagnostics 2025, Scheme 5D (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/diagnostics15202645"
+              },
+              {
+                "src": "assets/reference/endometrium/type_cs_homologous_spindle.jpg",
+                "caption": "Carcinosarcoma sarcomatous component: fascicles of markedly atypical hyperchromatic spindle cells with high mitotic rate (H&E).",
+                "credit": "Efared et al., Medicine 2024, Fig 2",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.1097/MD.0000000000039773"
+              }
+            ]
+          },
+          {
+            "heading": "Undifferentiated / dedifferentiated carcinoma",
+            "points": [
+              "Monomorphic dyscohesive sheets of round-to-rhabdoid undifferentiated tumour cells with brisk mitoses and geographic necrosis, often sharply juxtaposed with low-grade endometrioid carcinoma.",
+              "Undifferentiated component shows focal/absent cytokeratin and EMA, loss of PAX8/ER/PR, and frequent MMR deficiency or SWI/SNF (SMARCA4/ARID1B) loss."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/endometrium/type_dediff_saglam.jpg",
+                "caption": "Dedifferentiated endometrial carcinoma: abrupt interface between FIGO grade 1 endometrioid glands (left) and dyscohesive undifferentiated sheets (right) (H&E).",
+                "credit": "Saglam, Life 2024, Fig 4c (cropped)",
+                "license": "CC BY 4.0",
+                "url": "https://doi.org/10.3390/life14030387"
+              }
             ]
           }
         ]

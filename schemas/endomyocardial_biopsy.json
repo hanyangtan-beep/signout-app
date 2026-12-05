@@ -152,16 +152,88 @@
     "Inadequate for grading"
    ],
    "reference": {
-    "title": "ISHLT 2004 ACR & 2013 pAMR grading and native EMB criteria",
-    "intro": "ISHLT allograft adequacy requires at least 3 evaluable myocardial fragments (>= 50% myocardium, excluding prior biopsy site, scar, or adipose tissue). Report ACR (0R–3R), pAMR (0–3), Quilty lesions, and ischaemic injury.",
+    "title": "ISHLT 2004 ACR, Quilty effect & 2013 pAMR reference gallery",
+    "intro": "ISHLT allograft adequacy requires at least 3 evaluable myocardial fragments (>= 50% myocardium, excluding prior biopsy site, scar or adipose tissue). Report ACR (0R–3R), pAMR (0–3), Quilty lesions and ischaemic injury (never printed).",
+    "columns": 2,
     "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
     "groups": [
      {
-      "heading": "ISHLT rejection grading & native myocardial differentials",
+      "heading": "Grade 0R: Normal endomyocardium (no ACR)",
       "points": [
-       "ACR (2004): 0R = none; 1R = mild (interstitial/perivascular lymphocytes +/- 1 focus of myocyte damage); 2R = moderate (>= 2 foci with myocyte damage); 3R = severe (diffuse infiltrate, multifocal damage, oedema/haemorrhage/vasculitis).",
-       "pAMR (2013): pAMR 0 (H-/I-); pAMR 1(H+) (histologic microvascular inflammation only); pAMR 1(I+) (immunopathologic C4d/CD68 only); pAMR 2 (both H+ and I+); pAMR 3 (severe AMR with haemorrhage, capillary fragmentation, necrosis).",
-       "Native EMB: Dallas criteria for active myocarditis (inflammatory infiltrate + myocyte necrosis); Congo red apple-green birefringence + AL/ATTR typing for cardiac amyloidosis."
+       "No interstitial or perivascular mononuclear lymphocytic infiltrate and no myocyte injury.",
+       "Exclude previous biopsy sites (granulation tissue, organised fibrin, haemosiderin-laden macrophages) and contraction band artefact."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/normal_myocardium.jpg",
+        "caption": "Normal myocardium (H&E): uniform striated cardiomyocytes with regular centrally placed nuclei and minimal interstitium, without lymphocytic infiltration or myocyte injury (ISHLT Grade 0R baseline).",
+        "credit": "Kakimoto et al., Sci Rep 2018, via Wikimedia Commons (panel a, cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_myocardial_hypertrophy.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Grade 1R vs 2R–3R: Acute cellular rejection",
+      "points": [
+       "Grade 1R (mild): interstitial and/or perivascular lymphocytic infiltrate with up to 1 focus of myocyte damage.",
+       "Grade 2R (moderate): >= 2 discrete foci of lymphocytic infiltration with associated myocyte damage (architectural encroachment, clearing or dropout).",
+       "Grade 3R (severe): diffuse inflammatory infiltrate with multifocal myocyte damage, +/- oedema, haemorrhage or vasculitis."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/acr_2r_focal.jpg",
+        "caption": "Acute cellular rejection, ISHLT Grade 2R (H&E): interstitial mononuclear lymphocytic infiltrate encroaching upon cardiomyocytes with associated myocyte injury.",
+        "credit": "Kakuda et al., Front Immunol 2021, Fig 1A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7937951/"
+       },
+       {
+        "src": "assets/reference/endomyocardial_biopsy/acr_2r_multifocal.jpg",
+        "caption": "Acute cellular rejection, ISHLT Grade 2R (H&E): dense nodular interstitial lymphocytic focus displacing and replacing damaged cardiomyocytes.",
+        "credit": "Kakuda et al., Front Immunol 2021, Fig 1B (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7937951/"
+       }
+      ]
+     },
+     {
+      "heading": "Quilty effect (endocardial lymphocytic infiltrate)",
+      "points": [
+       "Dense endocardial lymphoid aggregate (mixed T and B cells with prominent vascularity and fibrous stroma) that does not represent ACR.",
+       "Quilty A is confined to the endocardium; Quilty B extends into the underlying myocardium and can mimic Grade 2R on tangential cuts — check serial levels."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/quilty_low_mag.jpg",
+        "caption": "Quilty lesion, low power (H&E, x100): well-circumscribed basophilic endocardial lymphoid aggregate resting along the endocardial surface (Quilty A) with uninvolved underlying myocardium.",
+        "credit": "Mozaffari et al., Res Cardiovasc Med 2014, Fig 1",
+        "license": "CC BY 3.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4253744/"
+       },
+       {
+        "src": "assets/reference/endomyocardial_biopsy/quilty_high_mag.jpg",
+        "caption": "Quilty effect, high power (H&E, x400): dense endocardial band of small lymphocytes sharply demarcated from subjacent pink cardiomyocytes; avoid misgrading as ACR.",
+        "credit": "Huma et al., Cureus 2025, Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12645422/"
+       }
+      ]
+     },
+     {
+      "heading": "Antibody-mediated rejection (pAMR / C4d)",
+      "points": [
+       "ISHLT 2013: pAMR 0 (H-/I-), pAMR 1(H+) (histological microvascular inflammation only), pAMR 1(I+) (immunopathological C4d/CD68 only), pAMR 2 (both H+ and I+), pAMR 3 (severe AMR with haemorrhage, capillary fragmentation and necrosis).",
+       "Diffuse C4d positivity (> 50% capillaries by IHC or > 50% by IF) or > 10% capillaries containing CD68+ intravascular macrophages meets I+ criteria."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/pamr_c4d_capillaries.jpg",
+        "caption": "Cardiac antibody-mediated rejection, pAMR2 (C4d IHC): diffuse linear capillary endothelial C4d positivity (> 50% of myocardial capillaries).",
+        "credit": "Lindley et al., Case Rep Cardiol 2012, Fig 2",
+        "license": "CC BY 3.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008538/"
+       }
       ],
       "links": [
        {
@@ -190,7 +262,45 @@
     "pAMR 2: Pathologic antibody-mediated rejection (both H+ and I+)",
     "pAMR 3: Severe pathologic antibody-mediated rejection",
     "Not assessed (immunopathology not performed)"
-   ]
+   ],
+   "reference": {
+    "title": "ISHLT 2013 pAMR immunopathology & mimics",
+    "intro": "Evaluate both light microscopy (endothelial swelling, intravascular macrophages) and capillary immunopathology (C4d and CD68) (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Capillary C4d immunostaining (I+)",
+      "points": [
+       "Positive C4d IHC requires crisp linear capillary endothelial staining in > 50% of myocardial capillaries (diffuse) or 10–50% (focal, note clinical context).",
+       "Avoid over-interpreting nonspecific staining of necrotic cardiomyocytes, endocardium or interstitial collagen."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/pamr_c4d_capillaries.jpg",
+        "caption": "Cardiac antibody-mediated rejection, pAMR2 (C4d IHC): diffuse linear capillary endothelial C4d positivity (> 50% of myocardial capillaries).",
+        "credit": "Lindley et al., Case Rep Cardiol 2012, Fig 2",
+        "license": "CC BY 3.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008538/"
+       }
+      ]
+     },
+     {
+      "heading": "Quilty lesion vs rejection mimic",
+      "points": [
+       "Nodular endocardial lymphocytic infiltrates (Quilty lesions) may harbour small capillaries and B-cell-rich zones; do not score as interstitial ACR or capillary AMR."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/quilty_low_mag.jpg",
+        "caption": "Quilty lesion, low power (H&E, x100): well-circumscribed basophilic endocardial lymphoid aggregate resting along the endocardial surface (Quilty A) with uninvolved underlying myocardium.",
+        "credit": "Mozaffari et al., Res Cardiovasc Med 2014, Fig 1",
+        "license": "CC BY 3.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4253744/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "c4dIhc",
@@ -246,7 +356,107 @@
     "Cardiac amyloidosis (Congo red positive — specify AL / ATTR)",
     "Non-specific myocyte hypertrophy and interstitial fibrosis (cardiomyopathy pattern)",
     "Other native myocardial pathology (specify)"
-   ]
+   ],
+   "reference": {
+    "title": "Native endomyocardial biopsy atlas: myocarditis & cardiac amyloidosis",
+    "intro": "Apply Dallas criteria for myocarditis and perform Congo red + typing for infiltrative myocardial disease (never printed).",
+    "columns": 2,
+    "note": "ExpertPath pages open with your own ExpertPath login; the app holds none of their images.",
+    "groups": [
+     {
+      "heading": "Unremarkable myocardium (baseline)",
+      "points": [
+       "Regular cardiomyocyte calibre and striation with scant interstitial collagen and no inflammatory necrosis.",
+       "Sampling error is high in focal myocarditis and cardiac sarcoidosis; negative biopsy does not exclude patchy disease."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/normal_myocardium.jpg",
+        "caption": "Normal myocardium (H&E): uniform striated cardiomyocytes with regular centrally placed nuclei and minimal interstitium, without lymphocytic infiltration or myocyte injury (ISHLT Grade 0R baseline).",
+        "credit": "Kakimoto et al., Sci Rep 2018, via Wikimedia Commons (panel a, cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_myocardial_hypertrophy.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lymphocytic & eosinophilic myocarditis",
+      "points": [
+       "Dallas criteria for active myocarditis: inflammatory infiltrate (typically >= 14 leucocytes/mm2 including >= 7 CD3+ T cells/mm2) WITH non-ischaemic myocyte necrosis.",
+       "Borderline myocarditis: inflammatory infiltrate without myocyte necrosis.",
+       "Eosinophilic myocarditis: prominent eosinophilic infiltrate with degranulation — consider hypersensitivity drug reaction, EGPA or hypereosinophilic syndrome."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/lymphocytic_myocarditis.jpg",
+        "caption": "Active lymphocytic myocarditis (H&E): interstitial lymphocytes (white arrow) adjacent to hypereosinophilic necrotic cardiomyocyte with loss of striations (black arrow; Dallas criteria).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lymphocytic_myocarditis_with_myocyte_necrosis,_annotated.jpg"
+       },
+       {
+        "src": "assets/reference/endomyocardial_biopsy/eosinophilic_myocarditis.jpg",
+        "caption": "Eosinophilic myocarditis on endomyocardial biopsy (H&E): abundant infiltrating eosinophils involving the endocardium and subendocardial myocardium.",
+        "credit": "Deb et al., J Med Case Rep 2008, via Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Eosinophilic_myocarditis_HE_stain.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Giant cell myocarditis",
+      "points": [
+       "Diffuse mixed infiltrate (lymphocytes, macrophages, eosinophils) with prominent multinucleated giant cells and extensive myocyte necrosis, without well-formed epithelioid granulomas.",
+       "Urgent diagnosis with high mortality: alert the clinical team promptly and distinguish from cardiac sarcoidosis (well-formed non-necrotising granulomas with fibrosis)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/giant_cell_myocarditis.jpg",
+        "caption": "Giant cell myocarditis (H&E): diffuse mixed inflammatory infiltrate with multinucleated giant cells (dashed outline) and extensive myocyte necrosis.",
+        "credit": "Takei et al., JA Clin Rep 2016, via Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_giant-cell_myocarditis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Cardiac amyloidosis (AL / ATTR)",
+      "points": [
+       "Fluffy pale-eosinophilic pericellular and nodular interstitial deposits compressing cardiomyocytes on H&E.",
+       "Congo red shows salmon-pink deposits on brightfield and apple-green birefringence under crossed polarisers; always specify AL vs ATTR typing (IHC / mass spectrometry)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/endomyocardial_biopsy/cardiac_amyloid_he.jpg",
+        "caption": "Cardiac amyloidosis (H&E): extracellular fluffy pale-eosinophilic amyloid expanding the interstitium and encasing atrophic cardiomyocytes with lipofuscin.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cardiac_amyloidosis_high_mag_he.jpg"
+       },
+       {
+        "src": "assets/reference/endomyocardial_biopsy/cardiac_amyloid_congo.jpg",
+        "caption": "Cardiac amyloidosis (Congo red, brightfield): salmon-pink interstitial amyloid deposits separating myocardial fibres.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cardiac_amyloidosis_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/amyloid_congo_polarized.jpg",
+        "caption": "Congo red under crossed polarisers: diagnostic apple-green birefringence confirming beta-pleated amyloid fibrils.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Amyloidosis,_Node,_Congo_Red_(377559857).jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "ExpertPath: Heart Transplant Rejection & Myocarditis",
+        "url": "https://app.expertpath.com/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "nativeDxOther",

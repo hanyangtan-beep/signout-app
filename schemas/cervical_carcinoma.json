@@ -516,7 +516,143 @@
     "Mixed neuroendocrine non-neuroendocrine carcinoma",
     "Carcinoma, type cannot be determined",
     "Other histologic type (specify)"
-   ]
+   ],
+   "reference": {
+    "title": "Cervical carcinoma — WHO 5th edition HPV-associated vs HPV-independent types",
+    "intro": "Classify both squamous cell carcinoma and adenocarcinoma by HPV status (p16 block positivity or HPV testing) per WHO 5th edition (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Squamous cell carcinoma, HPV-associated",
+      "points": [
+       "Accounts for >90% of cervical SCC; usually non-keratinising or basaloid with frequent adjacent HSIL (CIN 2–3)",
+       "Confirmed by diffuse block-positive p16 immunohistochemistry (strong continuous nuclear and cytoplasmic staining) or high-risk HPV detection"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/scc_invasive_stroma.jpg",
+        "caption": "Invasive cervical squamous cell carcinoma: irregular jagged nests of neoplastic squamous cells infiltrating cervical stroma with characteristic oedematous desmoplastic and chronic inflammatory reaction (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Invasive_Squamous_Carcinoma_of_the_Cervix,_Cold_Knife_Cone_(6076727168).jpg"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/scc_poorly_diff.jpg",
+        "caption": "Poorly differentiated non-keratinising cervical squamous cell carcinoma (typically HPV-associated): infiltrating sheets and nests of atypical squamous cells without keratin pearls (H&E).",
+        "credit": "Li H, Jing X, Yu J, Liu J, Zhang T, Chen S, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_cervix.png"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/scc_p16_block.jpg",
+        "caption": "Block-positive p16 immunohistochemistry in HPV-associated cervical squamous cell carcinoma: strong, continuous diffuse nuclear and cytoplasmic staining across infiltrating tumour sheets.",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_p16_in_cervical_squamous_cell_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Squamous cell carcinoma, HPV-independent",
+      "points": [
+       "Rare (<5–10% of cervical SCC); often keratinising with eosinophilic cytoplasm and keratin pearls, carrying a worse stage-matched prognosis",
+       "p16 is negative or patchy non-block ('mosaic') and high-risk HPV testing is negative"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lower_genital/vulva_scc_keratinising.jpg",
+        "caption": "Keratinising squamous cell carcinoma (HPV-independent prototype): invasive nests with abundant eosinophilic cytoplasm and concentric keratin pearls; confirm HPV-independent status with negative/patchy p16 (H&E).",
+        "credit": "Léonard et al., Biomed Res Int 2014, Fig 6, full figure",
+        "license": "CC BY 3.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3956289/"
+       },
+       {
+        "src": "assets/reference/vulval_carcinoma/hpvi_scc_p16_negative.jpg",
+        "caption": "Completely negative p16 immunohistochemistry in HPV-independent squamous cell carcinoma: absence of nuclear/cytoplasmic staining supports an HPV-independent pathway.",
+        "credit": "Alsolami et al., Cancers 2026, Fig 1, panel N (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13204309/"
+       }
+      ]
+     },
+     {
+      "heading": "Adenocarcinoma, HPV-associated (usual & subtypes)",
+      "points": [
+       "Usual type (~75% of endocervical adenocarcinomas): mucin-depleted pseudostratified glands with easily found floating apical mitotic figures and basal apoptotic bodies at low-to-medium power",
+       "Block-positive p16, typically ER/PR-negative and wild-type p53; includes usual, mucinous NOS, intestinal, villoglandular and iSMC subtypes — report Silva invasion pattern"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/adeno_hpva_usual.jpg",
+        "caption": "HPV-associated endocervical adenocarcinoma (medium power): crowded infiltrative malignant glands lined by pseudostratified columnar cells with mucin depletion and inflammatory stroma (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Endocervical_adenocarcinoma_(1).jpg"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/adeno_hpva_high.jpg",
+        "caption": "HPV-associated endocervical adenocarcinoma (high power): elongated hyperchromatic pseudostratified nuclei with apical mitotic figures and basal apoptotic bodies (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Endocervical_adenocarcinoma_(2).jpg"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/adeno_villoglandular.jpg",
+        "caption": "HPV-associated endocervical adenocarcinoma, villoglandular pattern: elongated delicate papillary fronds covered by stratified hyperchromatic columnar cells with readily identifiable floating apical mitoses and apoptotic debris (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Villoglandular_adenocarcinoma_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Adenocarcinoma, HPV-independent, gastric type",
+      "points": [
+       "Most common HPV-independent cervical adenocarcinoma (encompasses adenoma malignum / minimal deviation adenocarcinoma); aggressive behaviour with deep stromal, parametrial and peritoneal spread",
+       "Voluminous clear-to-pale eosinophilic mucinous cytoplasm, distinct cell borders and scant apical mitoses; p16-negative/patchy, ER/PR-negative, MUC6+/HIK1083+ and frequently mutant p53"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/adeno_gastric_low.jpg",
+        "caption": "HPV-independent gastric-type endocervical adenocarcinoma (low power): irregular angulated and variably dilated mucinous glands infiltrating deeply into cervical stroma with desmoplastic response (H&E).",
+        "credit": "Lu et al., Front Cell Infect Microbiol 2022, Fig 4A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9608851/"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/adeno_gastric_high.jpg",
+        "caption": "HPV-independent gastric-type endocervical adenocarcinoma (high power): voluminous clear-to-pale eosinophilic frothy mucinous cytoplasm, distinct cell borders and basally situated atypical nuclei; p16-negative / MUC6+ (H&E).",
+        "credit": "Lu et al., Front Cell Infect Microbiol 2022, Fig 4B (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9608851/"
+       }
+      ]
+     },
+     {
+      "heading": "Clear cell & mesonephric adenocarcinoma (HPV-independent)",
+      "points": [
+       "Clear cell adenocarcinoma shows tubulocystic, papillary or solid clear/hobnail cells (Napsin A+, HNF1B+, p16 negative/patchy)",
+       "Mesonephric adenocarcinoma arises in lateral cervical wall from mesonephric remnants with small colloid-filled tubules (GATA3+, TTF-1+, CD10 luminal+, ER/PR-negative, p16 negative/patchy)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/vaginal_carcinoma/clear_cell_adeno.jpg",
+        "caption": "HPV-independent clear cell adenocarcinoma: solid and tubulocystic malignant glands with clear glycogen-rich cytoplasm and hobnail atypia (Napsin A+, HNF1B+, p16 negative/patchy; H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_with_focal_clear_cell_change_(5765883962).jpg"
+       },
+       {
+        "src": "assets/reference/endometrium/type_mla_glands.jpg",
+        "caption": "Mesonephric-like adenocarcinoma: tightly packed small tubules and papillary/retiform architecture with bright eosinophilic intraluminal colloid-like secretions (GATA3+/TTF-1+/ER-/PR-; H&E).",
+        "credit": "Ogunmuyiwa et al., Case Rep Obstet Gynecol 2026, Fig 3A",
+        "license": "CC BY 4.0",
+        "url": "https://doi.org/10.1155/crog/9935815"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "histTypeOther",
@@ -603,7 +739,65 @@
     "Negative",
     "Not determined"
    ],
-   "help": "Leave blank when not performed. Positive means diffuse block-type staining."
+   "help": "Leave blank when not performed. Positive means diffuse block-type staining.",
+   "reference": {
+    "title": "p16 immunohistochemistry — Block-positive vs negative / patchy",
+    "intro": "Block-type p16 staining serves as the WHO 5th edition surrogate marker for high-risk HPV-associated cervical carcinoma (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Positive (diffuse block-type)",
+      "points": [
+       "Strong, continuous nuclear and cytoplasmic staining across all contiguous tumour nests or full-thickness dysplastic epithelium (sharp boundary with benign mucosa)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/scc_p16_block.jpg",
+        "caption": "Block-positive p16 immunohistochemistry in HPV-associated cervical squamous cell carcinoma: strong, continuous diffuse nuclear and cytoplasmic staining across infiltrating tumour sheets.",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_for_p16_in_cervical_squamous_cell_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/lower_genital/p16_block_hsil.jpg",
+        "caption": "Block-positive p16 in HSIL (CIN 3): strong continuous nuclear and cytoplasmic positivity extending from the basal layer upward through the dysplastic squamous epithelium.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:High-grade_squamous_intraepithelial_lesion_-_p16_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/lower_genital/p16_block_boundary.jpg",
+        "caption": "Abrupt block-positive p16 boundary: sharp transition between unstained benign squamous mucosa (left) and diffuse full-thickness block-positive HPV-driven HSIL (right).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CIN_2_(HSIL),_p16_Immunostain_(7205728160).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Negative / patchy non-block ('mosaic')",
+      "points": [
+       "Complete absence or discontinuous, patchy/focal weak-to-moderate staining counts as NEGATIVE for HPV association; prompts consideration of HPV-independent SCC or gastric-type / clear cell / mesonephric adenocarcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/vulval_carcinoma/vavin_p16_patchy.jpg",
+        "caption": "Negative / patchy non-block ('mosaic') p16 pattern: discontinuous focal staining that does NOT qualify as block-positive and argues against high-risk HPV-driven neoplasia.",
+        "credit": "Thuijs et al., Cancers 2024, Fig 3, panel B (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11640302/"
+       },
+       {
+        "src": "assets/reference/vulval_carcinoma/hpvi_scc_p16_negative.jpg",
+        "caption": "Completely negative p16 immunohistochemistry in HPV-independent squamous cell carcinoma: absence of nuclear/cytoplasmic staining supports an HPV-independent pathway.",
+        "credit": "Alsolami et al., Cancers 2026, Fig 1, panel N (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13204309/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ihcOther",
@@ -749,7 +943,62 @@
     "field": "histType",
     "is": "Adenocarcinoma, HPV-associated"
    },
-   "help": "HPV-associated adenocarcinoma only. A: well-demarcated glands with rounded contours, no destructive invasion or lymphovascular invasion. B: localised, limited destructive invasion arising from pattern A glands. C: diffuse destructive stromal invasion."
+   "help": "HPV-associated adenocarcinoma only. A: well-demarcated glands with rounded contours, no destructive invasion or lymphovascular invasion. B: localised, limited destructive invasion arising from pattern A glands. C: diffuse destructive stromal invasion.",
+   "reference": {
+    "title": "Silva pattern of invasion (HPV-associated endocervical adenocarcinoma)",
+    "intro": "Applies exclusively to HPV-associated invasive endocervical adenocarcinoma on excision/resection specimens; classify by the worst (highest) pattern present (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Pattern A (non-destructive)",
+      "points": [
+       "Well-demarcated glands with smooth rounded contours preserving lobular architecture; NO destructive stromal invasion, NO single infiltrating cells, NO solid growth and NO LVI",
+       "Virtually zero risk (<1%) of lymph node metastasis in stage I disease"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/silva_pattern_a.jpg",
+        "caption": "Silva Pattern A (non-destructive): well-demarcated glands with smooth rounded contours preserving lobular architecture, lacking destructive desmoplasia, single-cell invasion, solid growth or LVI (H&E).",
+        "credit": "Li et al., BMC Women's Health 2022, Fig 1A (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9717540/"
+       }
+      ]
+     },
+     {
+      "heading": "Pattern B (early / focal destructive)",
+      "points": [
+       "Localised destructive stromal invasion (small angulated glands, individual cells or clusters in desmoplastic/inflammatory stroma) arising from Pattern A glands; LVI may be present or absent",
+       "Low-to-intermediate nodal metastasis risk (~5–6%, primarily when LVI is present)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/silva_pattern_b.jpg",
+        "caption": "Silva Pattern B (early / focal destructive): localised focus of destructive stromal invasion (small angulated glands or clusters in desmoplastic/inflammatory stroma) budding from otherwise Pattern A glands (H&E).",
+        "credit": "Li et al., BMC Women's Health 2022, Fig 1D (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9717540/"
+       }
+      ]
+     },
+     {
+      "heading": "Pattern C (diffuse destructive)",
+      "points": [
+       "Diffuse destructive stromal invasion with widespread desmoplasia, confluent labyrinthine/cribriform glands (>5 mm) or solid/poorly differentiated growth; frequent LVI",
+       "Highest risk (~22%) of pelvic/para-aortic lymph node metastasis and recurrence"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/silva_pattern_c.jpg",
+        "caption": "Silva Pattern C (diffuse destructive): diffusely infiltrative angulated glands or confluent labyrinthine growth (>5 mm) eliciting widespread stromal desmoplasia; highest risk of LVI and nodal metastasis (H&E).",
+        "credit": "Li et al., BMC Women's Health 2022, Fig 1E (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9717540/"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "lvi",
@@ -762,7 +1011,52 @@
     "Present",
     "Equivocal",
     "Cannot be determined"
-   ]
+   ],
+   "reference": {
+    "title": "Lymphovascular invasion & stromal invasion assessment",
+    "intro": "Distinguish true endothelial-lined LVI from stromal retraction clefts, and distinguish genuine early stromal invasion from endocervical gland involvement by HSIL (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Lymphovascular invasion (LVI) present",
+      "points": [
+       "Cohesive tumour embolus within an unequivocal endothelium-lined lymphatic or vascular space; confirm equivocal foci with D2-40 / CD31 (critical for fertility-sparing eligibility in stage IA1)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/cervix_lvi.jpg",
+        "caption": "Lymphovascular invasion (LVI) by squamous cell carcinoma: cohesive rounded tumour embolus within a true endothelium-lined vascular channel surrounded by a smooth-muscle wall (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Neoplastic_vascular_invasion,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Early stromal invasion vs endocervical gland extension by HSIL",
+      "points": [
+       "Invasive squamous nests show jagged irregular outlines, paradoxical eosinophilic maturation and oedematous/desmoplastic inflammatory stroma, unlike smooth rounded crypt contours of HSIL gland involvement",
+       "Measure depth of invasion from the basement membrane of the surface or glandular epithelium from which invasion originates"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/scc_cin3_invasion.jpg",
+        "caption": "Surface HSIL (CIN 3) with endocervical gland extension and underlying invasive squamous cell carcinoma: measure depth of invasion from the basement membrane of the nearest dysplastic epithelium (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CIN_3_with_Glandular_Involvement_and_Underlying_Invasive_Squamous_Carcinoma_(6076189889).jpg"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/scc_invasive_stroma.jpg",
+        "caption": "Invasive cervical squamous cell carcinoma: irregular jagged nests of neoplastic squamous cells infiltrating cervical stroma with characteristic oedematous desmoplastic and chronic inflammatory reaction (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Invasive_Squamous_Carcinoma_of_the_Cervix,_Cold_Knife_Cone_(6076727168).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "pni",
@@ -1274,7 +1568,73 @@
    "exclusive": [
     "None identified"
    ],
-   "help": "HSIL or adenocarcinoma in situ also opens the intraepithelial neoplasia line of each margin."
+   "help": "HSIL or adenocarcinoma in situ also opens the intraepithelial neoplasia line of each margin.",
+   "reference": {
+    "title": "Precursor lesions — HSIL (CIN 2–3) & Endocervical AIS",
+    "intro": "Document coexisting squamous and glandular intraepithelial neoplasia and report their status at ectocervical, endocervical and vaginal cuff margins (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "High-grade squamous intraepithelial lesion (HSIL / CIN 2–3)",
+      "points": [
+       "Full-thickness or >2/3 basaloid proliferation with nuclear crowding, hyperchromasia, loss of polarity and suprabasal mitoses; block-positive for p16"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/hsil_cin3.jpg",
+        "caption": "High-grade squamous intraepithelial lesion (HSIL / CIN 3): full-thickness loss of squamous maturation with high nuclear-to-cytoplasmic ratio and mitotic figures sharply abutting benign endocervical epithelium (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cervical_squamous_cell_carcinoma_in_situ.jpg"
+       },
+       {
+        "src": "assets/reference/lower_genital/p16_block_hsil.jpg",
+        "caption": "Block-positive p16 in HSIL (CIN 3): strong continuous nuclear and cytoplasmic positivity extending from the basal layer upward through the dysplastic squamous epithelium.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:High-grade_squamous_intraepithelial_lesion_-_p16_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/scc_cin3_invasion.jpg",
+        "caption": "Surface HSIL (CIN 3) with endocervical gland extension and underlying invasive squamous cell carcinoma: measure depth of invasion from the basement membrane of the nearest dysplastic epithelium (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CIN_3_with_Glandular_Involvement_and_Underlying_Invasive_Squamous_Carcinoma_(6076189889).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Endocervical adenocarcinoma in situ (AIS)",
+      "points": [
+       "Preserved normal lobular crypt architecture with abrupt epithelial transition to hyperchromatic pseudostratified columnar cells, apical mitoses and basal apoptotic bodies; diffuse block-positive p16 and high Ki-67",
+       "Frequently multifocal ('skip lesions') and coexists with HSIL in up to 50% of cases"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/cervical_carcinoma/ais_intermed.jpg",
+        "caption": "Endocervical adenocarcinoma in situ (AIS, medium power): abrupt epithelial transition from pale mucinous benign endocervical mucosa (left) to dark, hyperchromatic pseudostratified AIS preserving normal crypt contours (right; H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Endocervical_adenocarcinoma_in_situ_---_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/ais_high.jpg",
+        "caption": "Endocervical adenocarcinoma in situ (AIS, high power): elongated hyperchromatic pseudostratified nuclei with mucin depletion, apoptotic nuclear debris and apical mitoses directly facing benign mucinous epithelium (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Endocervical_adenocarcinoma_in_situ_---_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/cervical_carcinoma/ais_hsil.jpg",
+        "caption": "Coexisting HSIL (left) and endocervical AIS (right) in the same cervical specimen — common dual HPV-driven precursor finding; assess ectocervical and endocervical margins separately for both.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cervix_Adenocarcinoma_in_situ_%26_HSIL_(1799755393).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "additionalFindings",

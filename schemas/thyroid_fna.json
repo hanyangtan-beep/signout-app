@@ -1,7 +1,9 @@
 {
  "id": "thyroid_fna",
  "version": 1,
- "style": { "british": true },
+ "style": {
+  "british": true
+ },
  "name": "Thyroid FNA (Bethesda 2023)",
  "shortName": "Thyroid · FNA",
  "label": "Thyroid FNA",
@@ -140,7 +142,218 @@
     "VI. Malignant"
    ],
    "default": "II. Benign",
-   "group": "Category"
+   "group": "Category",
+   "reference": {
+    "title": "Bethesda 2023 thyroid FNA categories",
+    "intro": "Cytomorphological criteria from The Bethesda System for Reporting Thyroid Cytopathology (3rd edition, 2023). Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "II. Benign — follicular nodule and colloid",
+      "points": [
+       "Abundant watery or thin cracking colloid with flat, cohesive macrofollicular (honeycomb) sheets of uniform follicular cells",
+       "Small, evenly spaced round nuclei (similar to a red blood cell) with dark, evenly granular chromatin; haemosiderin-laden macrophages in cystic degeneration"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/benign_follicular_giemsa.jpg",
+        "caption": "Benign follicular nodule: flat honeycomb sheet of evenly spaced follicular cells with uniform round nuclei and indistinct cell borders (Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_FNA,_Benign,_Consistent_with_Adenomatoid_Nodule_(8116076205).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/benign_follicular_sheet.jpg",
+        "caption": "Benign macrofollicular sheet: cohesive monolayer of bland follicular cells with evenly distributed, uniform nuclei (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_thyroid_-_FNA_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/benign_colloid.jpg",
+        "caption": "Abundant watery-to-thin colloid forming a translucent orangeophilic film with cracking artefact in a benign colloid nodule (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_colloid_-_FNA_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "II. Benign — lymphocytic (Hashimoto) thyroiditis",
+      "points": [
+       "Polymorphous lymphoid population (small lymphocytes, germinal centre cells, plasma cells) intimately admixed with flat sheets of oncocytic (Hürthle) cells",
+       "Scant colloid; avoid overcalling reactive nuclear clearing or Hürthle cell predominance as papillary carcinoma or oncocytic neoplasm when lymphocytes are abundant"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/benign_hurthle_fna.jpg",
+        "caption": "Benign oncocytic (Hürthle) cells in a flat cohesive sheet with abundant granular cytoplasm, regular round nuclei and scattered background lymphocytes, as seen in lymphocytic (Hashimoto) thyroiditis (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hurthle_cells_-_thyroid_FNA_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/benign_hurthle_high.jpg",
+        "caption": "High-power view of benign Hürthle (oncocytic) cells showing granular eosinophilic cytoplasm, smooth round nuclei and intermingled small lymphocytes (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hurthle_cells_-_thyroid_FNA_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "III. Atypia of undetermined significance (AUS)",
+      "points": [
+       "Subdivided in Bethesda 2023 into AUS–Nuclear atypia (focal or mild PTC-like nuclear changes) and AUS–Other (architectural atypia, oncocytic atypia, atypical lymphoid or cyst-lining cells, or clotting/air-drying artefact obscuring atypia)",
+       "Atypia is insufficient in quality or quantity for categories IV, V or VI"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/aus_bethesda_iii.jpg",
+        "caption": "Bethesda III (AUS): crowded follicular cell clusters within obscuring blood clot limiting definitive architectural and nuclear assessment (MGG stain).",
+        "credit": "Bakiarathana Anand et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_cytopathology_of_Bethesda_category_III_with_clotting_artifact.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "IV. Follicular neoplasm",
+      "points": [
+       "Moderately to markedly cellular aspirate showing architectural crowding with predominant repetitive microfollicles and/or trabeculae",
+       "Scant or absent background colloid; cytomorphology cannot distinguish follicular adenoma, follicular carcinoma or NIFTP without capsular/vascular assessment on resection"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/fn_microfollicles_mgg.jpg",
+        "caption": "Bethesda IV (Follicular neoplasm): cellular aspirate composed predominantly of repetitive, crowded microfollicles in a background with scant colloid (MGG stain).",
+        "credit": "Bakiarathana Anand et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_cytopathology_of_Bethesda_category_IV.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/fn_microfollicles_pap.jpg",
+        "caption": "Microfollicular follicular lesion: uniform small rosettes and microfollicles with focal dense intraluminal colloid droplets and scant background colloid (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Microfollicular_Thyroid_Lesion,_FNA_(3633026658).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/fn_microfollicles_cluster.jpg",
+        "caption": "Crowded microfollicular groups of uniform follicular cells lacking nuclear features of papillary thyroid carcinoma (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Microfollicular_Thyroid_Lesion,_FNA_(3633026540).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "IV. Oncocytic (Hürthle cell) follicular neoplasm",
+      "points": [
+       "Cellular aspirate composed almost exclusively (>75%) of dyscohesive single oncocytes and crowded three-dimensional oncocytic clusters",
+       "Abundant finely granular cytoplasm, round eccentric nuclei with prominent cherry-red nucleoli, scant colloid and virtually no background lymphocytes"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/oncocytic_neoplasm_pap.jpg",
+        "caption": "Oncocytic (Hürthle cell) follicular neoplasm: polygonal oncocytes with abundant finely granular cytoplasm, eccentric round nuclei and prominent macronucleoli (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_suspicious_for_H%C3%BCrthle_cell_neoplasm.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/oncocytic_neoplasm_cluster.jpg",
+        "caption": "Oncocytic (Hürthle cell) neoplasm: crowded three-dimensional cluster of neoplastic oncocytes with abundant granular cytoplasm and transgressing vessels, without background lymphocytes or colloid (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hurthle_cell_neoplasm.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "V. Suspicious for malignancy (papillary thyroid carcinoma)",
+      "points": [
+       "Unequivocal nuclear features of papillary thyroid carcinoma (enlargement, pallor, grooves, occasional pseudoinclusions) present only focally or in a sparsely cellular sample",
+       "Insufficient cellularity or completeness of features for a definitive Bethesda VI diagnosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/ptc_suspicious_groove.jpg",
+        "caption": "Bethesda V (Suspicious for papillary thyroid carcinoma): follicular cells with focal longitudinal nuclear groove (arrow) and haemosiderin-laden macrophages (H&E smear, x400).",
+        "credit": "Bakiarathana Anand et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_cytopathology_of_Bethesda_category_V_with_nuclear_groove.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_suspicious_inclusion.jpg",
+        "caption": "Bethesda V (Suspicious for papillary thyroid carcinoma): crowded follicular group showing a well-defined intranuclear cytoplasmic pseudoinclusion (arrow) (H&E smear, x400).",
+        "credit": "Bakiarathana Anand et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_cytopathology_of_Bethesda_category_V_with_intranuclear_cytoplasmic_inclusion.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VI. Papillary thyroid carcinoma",
+      "points": [
+       "Monolayered syncytial sheets and branching papillary fragments with sharp anatomical borders; occasional psammoma bodies and dense chewing-gum colloid",
+       "Enlarged, elongated, overlapping nuclei with powdery/ground-glass chromatin, longitudinal nuclear grooves and crisp intranuclear cytoplasmic pseudoinclusions"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/ptc_papillary_cluster.jpg",
+        "caption": "Papillary thyroid carcinoma: branching three-dimensional papillary fragments with central fibrovascular cores and crowded lining cells (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_Thyroid,_FNA_(3154633502).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_papillary_edges.jpg",
+        "caption": "Papillary thyroid carcinoma: complex papillary fronds with sharp anatomical outer borders and crowded, overlapping nuclei (Rapid Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Thyroid_Carcinoma,_FNA,_Rapid_Pap_Stain_(7782080350).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_grooves_inclusions_pap.jpg",
+        "caption": "Papillary thyroid carcinoma: syncytial sheet of oval, overlapping nuclei with powdery chromatin, prominent longitudinal nuclear grooves and an intranuclear pseudoinclusion (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_the_Thyroid_(481523439).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_pseudoinclusions_giemsa.jpg",
+        "caption": "Papillary thyroid carcinoma: cohesive group of enlarged oval nuclei demonstrating multiple sharply punched-out intranuclear pseudoinclusions (Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_Thyroid,_FNA_(3153794407).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_pseudoinclusions_pap.jpg",
+        "caption": "Papillary thyroid carcinoma: high-power view highlighting crisp intranuclear pseudoinclusions with sharply demarcated nuclear borders and powdery pale chromatin (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_thyroid_carcinoma_-_pi_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VI. Medullary thyroid carcinoma",
+      "points": [
+       "Cellular aspirate of predominantly dispersed plasmacytoid, polygonal or spindle cells with eccentric nuclei, bi-/multinucleation and stippled salt-and-pepper neuroendocrine chromatin",
+       "Extracellular wispy/dense metachromatic amyloid can mimic colloid; rare intranuclear pseudoinclusions may mimic papillary carcinoma",
+       "Confirm with calcitonin, CEA and synaptophysin/chromogranin positivity (and negative thyroglobulin) on cell block, or elevated needle-wash calcitonin"
+      ]
+     },
+     {
+      "heading": "VI. Anaplastic thyroid carcinoma",
+      "points": [
+       "High-grade markedly pleomorphic epithelioid, spindle or osteoclast-like giant tumour cells with coarse chromatin, macronucleoli, atypical mitoses and abundant necrosis",
+       "Cell-block immunohistochemistry typically loses TTF-1 and thyroglobulin while PAX8 is retained in a subset; exclude metastatic carcinoma, melanoma and sarcoma"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "benignDx",
@@ -159,6 +372,66 @@
    "showIf": {
     "field": "category",
     "is": "II. Benign"
+   },
+   "reference": {
+    "title": "Bethesda II benign thyroid entities",
+    "intro": "Key cytological distinctions among benign thyroid aspirates (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Benign follicular / colloid nodule",
+      "points": [
+       "Flat honeycomb macrofollicular sheets of evenly spaced uniform follicular cells",
+       "Abundant watery or thin cracking colloid; haemosiderin-laden macrophages when cystic degeneration is present"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/benign_follicular_giemsa.jpg",
+        "caption": "Benign follicular nodule: flat honeycomb sheet of evenly spaced follicular cells with uniform round nuclei and indistinct cell borders (Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_FNA,_Benign,_Consistent_with_Adenomatoid_Nodule_(8116076205).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/benign_follicular_sheet.jpg",
+        "caption": "Benign macrofollicular sheet: cohesive monolayer of bland follicular cells with evenly distributed, uniform nuclei (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_thyroid_-_FNA_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/benign_colloid.jpg",
+        "caption": "Abundant watery-to-thin colloid forming a translucent orangeophilic film with cracking artefact in a benign colloid nodule (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_colloid_-_FNA_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lymphocytic (Hashimoto) thyroiditis",
+      "points": [
+       "Cohesive flat sheets of benign oncocytic (Hürthle) cells admixed with polymorphous lymphocytes and plasma cells",
+       "Look for lymphocytes impinging directly on follicular/oncocytic groups and scanty background colloid"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/benign_hurthle_fna.jpg",
+        "caption": "Benign oncocytic (Hürthle) cells in a flat cohesive sheet with abundant granular cytoplasm, regular round nuclei and scattered background lymphocytes, as seen in lymphocytic (Hashimoto) thyroiditis (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hurthle_cells_-_thyroid_FNA_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/benign_hurthle_high.jpg",
+        "caption": "High-power view of benign Hürthle (oncocytic) cells showing granular eosinophilic cytoplasm, smooth round nuclei and intermingled small lymphocytes (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hurthle_cells_-_thyroid_FNA_--_very_high_mag.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -193,6 +466,66 @@
    "showIf": {
     "field": "category",
     "is": "IV. Follicular neoplasm"
+   },
+   "reference": {
+    "title": "Bethesda IV follicular vs oncocytic neoplasm",
+    "intro": "Architectural and cytoplasmic features distinguishing classic and oncocytic follicular neoplasms (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Follicular neoplasm",
+      "points": [
+       "Predominantly microfollicular or trabecular architecture with nuclear crowding and overlapping",
+       "Scant or absent colloid; absence of florid nuclear features of papillary carcinoma (note NIFTP caveat if subtle nuclear atypia is present)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/fn_microfollicles_mgg.jpg",
+        "caption": "Bethesda IV (Follicular neoplasm): cellular aspirate composed predominantly of repetitive, crowded microfollicles in a background with scant colloid (MGG stain).",
+        "credit": "Bakiarathana Anand et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_cytopathology_of_Bethesda_category_IV.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/fn_microfollicles_pap.jpg",
+        "caption": "Microfollicular follicular lesion: uniform small rosettes and microfollicles with focal dense intraluminal colloid droplets and scant background colloid (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Microfollicular_Thyroid_Lesion,_FNA_(3633026658).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/fn_microfollicles_cluster.jpg",
+        "caption": "Crowded microfollicular groups of uniform follicular cells lacking nuclear features of papillary thyroid carcinoma (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Microfollicular_Thyroid_Lesion,_FNA_(3633026540).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Oncocytic follicular neoplasm",
+      "points": [
+       "Exclusively (>75%) oncocytic (Hürthle) cells in dyscohesive single cells and crowded three-dimensional clusters",
+       "Abundant granular cytoplasm, prominent nucleoli, transgressing vessels and absence of a polymorphous lymphocytic background"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/oncocytic_neoplasm_pap.jpg",
+        "caption": "Oncocytic (Hürthle cell) follicular neoplasm: polygonal oncocytes with abundant finely granular cytoplasm, eccentric round nuclei and prominent macronucleoli (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_suspicious_for_H%C3%BCrthle_cell_neoplasm.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/oncocytic_neoplasm_cluster.jpg",
+        "caption": "Oncocytic (Hürthle cell) neoplasm: crowded three-dimensional cluster of neoplastic oncocytes with abundant granular cytoplasm and transgressing vessels, without background lymphocytes or colloid (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hurthle_cell_neoplasm.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -232,6 +565,63 @@
    "showIf": {
     "field": "category",
     "is": "VI. Malignant"
+   },
+   "reference": {
+    "title": "Bethesda VI malignant thyroid diagnoses",
+    "intro": "Cytomorphological comparison of papillary, medullary and anaplastic thyroid carcinomas (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Papillary thyroid carcinoma",
+      "points": [
+       "Papillary fragments with anatomical edges, monolayered syncytial sheets, oval crowded nuclei with powdery chromatin, nuclear grooves and intranuclear pseudoinclusions"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/ptc_papillary_cluster.jpg",
+        "caption": "Papillary thyroid carcinoma: branching three-dimensional papillary fragments with central fibrovascular cores and crowded lining cells (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_Thyroid,_FNA_(3154633502).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_grooves_inclusions_pap.jpg",
+        "caption": "Papillary thyroid carcinoma: syncytial sheet of oval, overlapping nuclei with powdery chromatin, prominent longitudinal nuclear grooves and an intranuclear pseudoinclusion (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_the_Thyroid_(481523439).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_pseudoinclusions_giemsa.jpg",
+        "caption": "Papillary thyroid carcinoma: cohesive group of enlarged oval nuclei demonstrating multiple sharply punched-out intranuclear pseudoinclusions (Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_Thyroid,_FNA_(3153794407).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_pseudoinclusions_pap.jpg",
+        "caption": "Papillary thyroid carcinoma: high-power view highlighting crisp intranuclear pseudoinclusions with sharply demarcated nuclear borders and powdery pale chromatin (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_thyroid_carcinoma_-_pi_--_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Medullary thyroid carcinoma",
+      "points": [
+       "Dispersed plasmacytoid or spindle cells with eccentric nuclei, salt-and-pepper chromatin, binucleation and background amyloid",
+       "Confirm with calcitonin and CEA positivity (thyroglobulin negative) on cell block or needle-wash calcitonin assay"
+      ]
+     },
+     {
+      "heading": "Anaplastic thyroid carcinoma",
+      "points": [
+       "Bizarre pleomorphic giant, epithelioid or spindle cells with brisk mitotic activity and tumour necrosis",
+       "TTF-1 and thyroglobulin are usually lost; PAX8 may support thyroid origin alongside clinical/imaging correlation"
+      ]
+     }
+    ]
    }
   },
   {
@@ -264,7 +654,87 @@
     "Follicular cells in flat sheets",
     "Haemosiderin-laden macrophages"
    ],
-   "group": "Microscopy"
+   "group": "Microscopy",
+   "reference": {
+    "title": "Thyroid cytological features reference",
+    "intro": "Visual key to colloid, architectural patterns, oncocytes and papillary nuclear criteria (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Colloid and macrofollicular sheets",
+      "points": [
+       "Thin watery or cracking colloid with evenly spaced honeycomb sheets favours a benign follicular nodule"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/benign_follicular_giemsa.jpg",
+        "caption": "Benign follicular nodule: flat honeycomb sheet of evenly spaced follicular cells with uniform round nuclei and indistinct cell borders (Giemsa stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_FNA,_Benign,_Consistent_with_Adenomatoid_Nodule_(8116076205).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/benign_colloid.jpg",
+        "caption": "Abundant watery-to-thin colloid forming a translucent orangeophilic film with cracking artefact in a benign colloid nodule (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Thyroid_colloid_-_FNA_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Microfollicles and oncocytic (Hürthle) cells",
+      "points": [
+       "Predominant microfollicles indicate follicular neoplasm; granular cytoplasm with prominent nucleoli identifies Hürthle cells"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/fn_microfollicles_pap.jpg",
+        "caption": "Microfollicular follicular lesion: uniform small rosettes and microfollicles with focal dense intraluminal colloid droplets and scant background colloid (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Microfollicular_Thyroid_Lesion,_FNA_(3633026658).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/oncocytic_neoplasm_pap.jpg",
+        "caption": "Oncocytic (Hürthle cell) follicular neoplasm: polygonal oncocytes with abundant finely granular cytoplasm, eccentric round nuclei and prominent macronucleoli (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_suspicious_for_H%C3%BCrthle_cell_neoplasm.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Nuclear grooves, pseudoinclusions and papillary architecture",
+      "points": [
+       "True intranuclear pseudoinclusions have a sharp dark rim and match cytoplasmic tinctorial quality; pair with nuclear grooves and chromatin clearing"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/thyroid_fna/ptc_grooves_inclusions_pap.jpg",
+        "caption": "Papillary thyroid carcinoma: syncytial sheet of oval, overlapping nuclei with powdery chromatin, prominent longitudinal nuclear grooves and an intranuclear pseudoinclusion (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Carcinoma_of_the_Thyroid_(481523439).jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_pseudoinclusions_pap.jpg",
+        "caption": "Papillary thyroid carcinoma: high-power view highlighting crisp intranuclear pseudoinclusions with sharply demarcated nuclear borders and powdery pale chromatin (Pap stain).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_thyroid_carcinoma_-_pi_--_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/thyroid_fna/ptc_papillary_edges.jpg",
+        "caption": "Papillary thyroid carcinoma: complex papillary fronds with sharp anatomical outer borders and crowded, overlapping nuclei (Rapid Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_Thyroid_Carcinoma,_FNA,_Rapid_Pap_Stain_(7782080350).jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "additionalFindings",

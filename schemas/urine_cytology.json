@@ -1,7 +1,9 @@
 {
  "id": "urine_cytology",
  "version": 1,
- "style": { "british": true },
+ "style": {
+  "british": true
+ },
  "name": "Urine cytology (Paris System 2.0)",
  "shortName": "Urine · cytology",
  "label": "Urine cytology",
@@ -157,7 +159,153 @@
     "Other malignancy"
    ],
    "default": "Negative for high grade urothelial carcinoma",
-   "group": "Category"
+   "group": "Category",
+   "reference": {
+    "title": "The Paris System 2.0 for urinary cytology",
+    "intro": "Diagnostic categories and quantitative nuclear criteria from The Paris System for Reporting Urinary Cytology (2nd edition, 2022). Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "NHGUC — benign urothelial, umbrella and reactive cells",
+      "points": [
+       "Benign superficial (umbrella), intermediate and basal urothelial cells with low N:C ratio (<0.5), smooth nuclear contours and finely granular chromatin",
+       "Umbrella cells may be large, binucleated or multinucleated with scalloped apical borders and vacuolated cytoplasm; reactive enlargement retains low N:C ratio and smooth membranes",
+       "Benign urothelial tissue fragments (e.g. instrumentation/catheterisation) show smooth peripheral cytoplasmic collars without fibrovascular cores or high-grade atypia"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/nhguc_normal_urothelial.jpg",
+        "caption": "NHGUC: benign intermediate urothelial cells with abundant dense cyanophilic cytoplasm, low N:C ratio (<0.5) and smooth round-to-oval nuclei (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_normal_urothelial_cells,_Pap_stain.jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/nhguc_benign_2.jpg",
+        "caption": "NHGUC: benign superficial squamous/urothelial cells alongside a cohesive benign urothelial tissue fragment with a smooth peripheral border and uniform nuclei (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_urine_cytology_-_2_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/nhguc_reactive_urothelial.jpg",
+        "caption": "NHGUC (reactive/umbrella-type urothelial cells): abundant vacuolated cytoplasm, binucleation and mild nuclear enlargement while maintaining a low N:C ratio (<0.5) and smooth nuclear contours (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_reactive_urothelial_changes_(original).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "AUC — atypical urothelial cells",
+      "points": [
+       "Required major criterion: non-superficial, non-degenerated urothelial cells with elevated N:C ratio (>0.5)",
+       "Plus one minor criterion: mild-to-moderate hyperchromasia, irregular nuclear membrane contour or irregular coarse/clumped chromatin"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/auc_atypical_urothelial.jpg",
+        "caption": "Atypical urothelial cells (AUC): non-superficial urothelial cells with N:C ratio >0.5 and mild chromatin/contour atypia, falling short of SHGUC/HGUC; neutrophil at upper right for scale (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_atypical_urothelial_cells_(AUC).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "SHGUC — suspicious for high-grade urothelial carcinoma",
+      "points": [
+       "Non-superficial urothelial cells with N:C ratio ≥0.7 (or ≥0.5–0.7 with marked atypia) and moderate-to-severe hyperchromasia plus irregular contours and/or coarse chromatin",
+       "Quantitative threshold below HGUC (typically fewer than 5–10 well-preserved malignant cells) or partial degenerative limitation"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/shguc_suspicious.jpg",
+        "caption": "Suspicious for high-grade urothelial carcinoma (SHGUC): severely atypical urothelial cells with N:C ratio ≥0.7, hyperchromasia and irregular nuclear membrane, insufficient in cell number for definitive HGUC (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_suspicious_for_high-grade_urothelial_carcinoma_(suspicious_HGUC).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "HGUC — high-grade urothelial carcinoma",
+      "points": [
+       "At least 5–10 well-preserved abnormal urothelial cells showing N:C ratio ≥0.7 and moderate-to-severe hyperchromasia",
+       "Plus at least one of: markedly irregular nuclear contours or coarsely clumped/irregularly distributed chromatin; compare against benign urothelial or inflammatory cells in the same field"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/hguc_pap_high_nc.jpg",
+        "caption": "High-grade urothelial carcinoma (HGUC): malignant urothelial cells showing N:C ratio ≥0.7, marked hyperchromasia, irregular nuclear contours and coarsely clumped chromatin (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_high-grade_urothelial_carcinoma_(HGUC).jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/hguc_thinprep.jpg",
+        "caption": "High-grade urothelial carcinoma in voided urine: tight group of hyperchromatic malignant cells with high N:C ratios compared with benign superficial and squamous cells (ThinPrep, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HIgh-Grade_Urothelial_Carcinoma_(28263697589).jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/hguc_pap_cluster.jpg",
+        "caption": "High-grade urothelial carcinoma: numerous dispersed malignant urothelial cells with high N:C ratios, eccentric hyperchromatic irregular nuclei and acute inflammatory background (Pap stain, x400).",
+        "credit": "Alex_brollo, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urine_citology_urothelial_carcinoma_2.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "LGUN — low-grade urothelial neoplasia (reported under NHGUC in TPS 2.0)",
+      "points": [
+       "Requires genuine three-dimensional papillary urothelial clusters with demonstrable fibrovascular cores and bland, uniform urothelial cells",
+       "In TPS 2.0, LGUN is folded into NHGUC with an explanatory note advising cystoscopic and histological correlation"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/lgun_fibrovascular_core.jpg",
+        "caption": "Low-grade urothelial neoplasia (LGUN): true three-dimensional papillary urothelial fragment containing a visible central fibrovascular core lined by uniform cells without high-grade atypia (Pap stain).",
+        "credit": "Patrick J. McIntire, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_low-grade_urothelial_neoplasia_(LGUN).png"
+       }
+      ]
+     },
+     {
+      "heading": "Polyomavirus (BK virus) decoy cells — key mimic of HGUC",
+      "points": [
+       "Large homogeneous glassy/ground-glass basophilic intranuclear viral inclusion with marginated chromatin rim and eccentric comet-tail cytoplasm",
+       "Despite high N:C ratio and dark nucleus, the nuclear outline remains characteristically smooth and rounded; report as NHGUC with a note on polyomavirus cytopathic effect"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/decoy_inclusion_pap.jpg",
+        "caption": "Polyomavirus (BK virus) decoy cell: single urothelial cell with a large homogeneous ground-glass intranuclear viral inclusion, smooth chromatin margination and eccentric comet-like cytoplasm (Pap stain).",
+        "credit": "Huang et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Decoy_cell_cytology,_original.jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/decoy_polyomavirus_1.jpg",
+        "caption": "Polyomavirus decoy cell (centre) showing an enlarged dark intranuclear viral inclusion and cytoplasmic tail beside three benign urothelial cells (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus.jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/decoy_polyomavirus_2.jpg",
+        "caption": "Polyomavirus decoy cell (upper right) mimicking high-grade atypia by high N:C ratio and dark nucleus, distinguished by its smooth round nuclear contour and glassy inclusion (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus_2.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "lgun",
@@ -216,7 +364,123 @@
     "Squamous cells",
     "Inflammatory cells"
    ],
-   "group": "Microscopy"
+   "group": "Microscopy",
+   "reference": {
+    "title": "Urine cytological features and mimics",
+    "intro": "Side-by-side morphology of benign cells, papillary cores, high-grade atypia and BK virus decoy cells (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Benign urothelial, umbrella and reactive cells",
+      "points": [
+       "Low N:C ratio (<0.5), smooth nuclear contours and abundant cytoplasm distinguish benign and reactive umbrella/intermediate cells from AUC/HGUC"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/nhguc_normal_urothelial.jpg",
+        "caption": "NHGUC: benign intermediate urothelial cells with abundant dense cyanophilic cytoplasm, low N:C ratio (<0.5) and smooth round-to-oval nuclei (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_normal_urothelial_cells,_Pap_stain.jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/nhguc_reactive_urothelial.jpg",
+        "caption": "NHGUC (reactive/umbrella-type urothelial cells): abundant vacuolated cytoplasm, binucleation and mild nuclear enlargement while maintaining a low N:C ratio (<0.5) and smooth nuclear contours (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_reactive_urothelial_changes_(original).jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/nhguc_benign_2.jpg",
+        "caption": "NHGUC: benign superficial squamous/urothelial cells alongside a cohesive benign urothelial tissue fragment with a smooth peripheral border and uniform nuclei (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_urine_cytology_-_2_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Fibrovascular cores (LGUN)",
+      "points": [
+       "Central capillary/stromal fibrovascular core distinguishes true papillary LGUN fragments from benign instrumented urothelial clusters"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/lgun_fibrovascular_core.jpg",
+        "caption": "Low-grade urothelial neoplasia (LGUN): true three-dimensional papillary urothelial fragment containing a visible central fibrovascular core lined by uniform cells without high-grade atypia (Pap stain).",
+        "credit": "Patrick J. McIntire, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_low-grade_urothelial_neoplasia_(LGUN).png"
+       }
+      ]
+     },
+     {
+      "heading": "High-grade nuclear criteria (N:C ≥ 0.7, hyperchromasia, irregular contours)",
+      "points": [
+       "Assess well-preserved non-superficial urothelial cells for N:C ≥0.7, hyperchromasia, irregular membranes and coarse clumped chromatin"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/auc_atypical_urothelial.jpg",
+        "caption": "Atypical urothelial cells (AUC): non-superficial urothelial cells with N:C ratio >0.5 and mild chromatin/contour atypia, falling short of SHGUC/HGUC; neutrophil at upper right for scale (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_atypical_urothelial_cells_(AUC).jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/shguc_suspicious.jpg",
+        "caption": "Suspicious for high-grade urothelial carcinoma (SHGUC): severely atypical urothelial cells with N:C ratio ≥0.7, hyperchromasia and irregular nuclear membrane, insufficient in cell number for definitive HGUC (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_suspicious_for_high-grade_urothelial_carcinoma_(suspicious_HGUC).jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/hguc_pap_high_nc.jpg",
+        "caption": "High-grade urothelial carcinoma (HGUC): malignant urothelial cells showing N:C ratio ≥0.7, marked hyperchromasia, irregular nuclear contours and coarsely clumped chromatin (Pap stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_high-grade_urothelial_carcinoma_(HGUC).jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/hguc_thinprep.jpg",
+        "caption": "High-grade urothelial carcinoma in voided urine: tight group of hyperchromatic malignant cells with high N:C ratios compared with benign superficial and squamous cells (ThinPrep, Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HIgh-Grade_Urothelial_Carcinoma_(28263697589).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Polyomavirus (decoy) cells",
+      "points": [
+       "Smooth nuclear contour with a homogeneous glassy viral inclusion and peripheral chromatin rim avoids false-positive HGUC calls"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/urine_cytology/decoy_inclusion_pap.jpg",
+        "caption": "Polyomavirus (BK virus) decoy cell: single urothelial cell with a large homogeneous ground-glass intranuclear viral inclusion, smooth chromatin margination and eccentric comet-like cytoplasm (Pap stain).",
+        "credit": "Huang et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Decoy_cell_cytology,_original.jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/decoy_polyomavirus_1.jpg",
+        "caption": "Polyomavirus decoy cell (centre) showing an enlarged dark intranuclear viral inclusion and cytoplasmic tail beside three benign urothelial cells (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus.jpg"
+       },
+       {
+        "src": "assets/reference/urine_cytology/decoy_polyomavirus_2.jpg",
+        "caption": "Polyomavirus decoy cell (upper right) mimicking high-grade atypia by high N:C ratio and dark nucleus, distinguished by its smooth round nuclear contour and glassy inclusion (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus_2.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "additionalFindings",

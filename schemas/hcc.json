@@ -534,7 +534,15 @@
        "Rarely used: no hepatocellular or other differentiation on morphology or immunohistochemistry",
        "CAP: better classed as undifferentiated carcinoma than as HCC"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_lesion_biopsy/hcc_poor_biopsy_he.jpg",
+        "caption": "Poorly differentiated-to-undifferentiated high-grade HCC spectrum: solid sheets of markedly pleomorphic, multinucleated giant cells and necrosis — confirm complete absence of hepatocellular (HepPar-1, arginase-1, glypican-3) and biliary markers before assigning G4 undifferentiated (H&E).",
+        "credit": "Singh, Cureus 2025, Fig 3",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12825689/"
+       }
+      ]
      }
     ]
    }
@@ -658,7 +666,22 @@
        "Attachment to the vessel wall, or smooth muscle or elastic lamina, helps confirm it",
        "Suspicious but short of these criteria: indeterminate (ICCR), not counted for staging"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/hcc/hcc_macrotrabecular.jpg",
+        "caption": "Vessels encapsulating tumour clusters (VETC) and sinusoidal vascular invasion in macrotrabecular-massive HCC: thick tumour trabeculae surrounded by vascular spaces (b, H&E x100) and CD34-highlighted endothelial wrapping (c); confirm true microvascular invasion in capsule, fibrous septa, or adjacent liver.",
+        "credit": "Choi and Thung, Biomedicines 2023, Fig 4",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10526317/"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/adeno_lvi.jpg",
+        "caption": "Small-vessel lymphovascular invasion criterion (GI carcinoma reference): cohesive malignant tumour cluster lying inside an endothelium-lined vascular channel — distinguish true intravascular embolus from retraction artefact (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_colorectal_adenocarcinoma_with_lymphatic_invasion.jpg"
+       }
+      ]
      },
      {
       "heading": "Large vessel (macroscopic)",
@@ -667,7 +690,15 @@
        "CAP also counts the right or left hepatic artery as major vascular invasion",
        "Report a portal vein tumour thrombus (CAP)"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/hcc/hcc_gross_patterns.jpg",
+        "caption": "Macroscopic major vascular invasion in HCC (panel f, blue box): tumour thrombus distending a major portal/hepatic vein branch — confirms large-vessel invasion and assigns pT4 (AJCC 8th edition).",
+        "credit": "Sweed, World J Surg Oncol 2022, Fig 2",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9484175/"
+       }
+      ]
      }
     ]
    }
@@ -739,7 +770,22 @@
        "Incomplete: viable tumour present; give the percentage of necrosis",
        "ICCR uses response terms: complete, partial or no response"
       ],
-      "images": []
+      "images": [
+       {
+        "src": "assets/reference/liver_explant/submassive_necrosis.jpg",
+        "caption": "Confluent hepatic necrosis bordered by surviving parenchyma (necrosis interface reference): after TACE or ablation, delineate sharply demarcated coagulative necrosis from residual viable tumour islands and estimate percentage necrosis (H&E).",
+        "credit": "Nissim et al., PLOS ONE 2012, Fig 1C (cropped)",
+        "license": "CC0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3504149/"
+       },
+       {
+        "src": "assets/reference/liver_lesion_biopsy/hcc_moderate_biopsy_he.jpg",
+        "caption": "Viable residual moderately differentiated HCC: intact pleomorphic tumour hepatocytes with crisp nuclear chromatin and prominent nucleoli — measure only the largest contiguous viable tumour focus for ypT staging (H&E, x400).",
+        "credit": "Lukoo, Case Rep Radiol 2026, Fig 1",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13389434/"
+       }
+      ]
      }
     ]
    }

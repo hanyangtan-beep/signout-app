@@ -538,7 +538,129 @@
      ]
     }
    ],
-   "help": "WHO 2022 (5th edition) types, as CAP Ureter, Renal Pelvis 2.4.0.0 lists them."
+   "help": "WHO 2022 (5th edition) types, as CAP Ureter, Renal Pelvis 2.4.0.0 lists them.",
+   "reference": {
+    "title": "Upper tract urothelial carcinoma subtypes & divergent differentiation (WHO 5th)",
+    "intro": "Key morphological subtypes and divergent differentiations of renal pelvis and ureteric carcinoma (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Papillary & conventional invasive urothelial carcinoma",
+      "points": [
+       "Papillary urothelial carcinoma accounts for the majority of upper urinary tract urothelial carcinomas (UTUC).",
+       "Conventional invasive urothelial carcinoma forms irregular nests, cords and single cells with eosinophilic cytoplasm and desmoplastic stroma.",
+       "Always report the presence and estimated percentage of any subtype or divergent differentiation."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/renal_pelvis_gross.jpg",
+        "caption": "Papillary urothelial carcinoma of the renal pelvis (macroscopic): friable exophytic papillary mass obstructing a dilated pelvicalyceal system.",
+        "credit": "Narraburra, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_transitional_cell_carcinoma,_renal_pelvis,_urinary_obstruction,.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_low_grade_papillary.jpg",
+        "caption": "Low-grade papillary urothelial carcinoma: delicate fibrovascular cores lined by orderly urothelium with minimal cytological atypia (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_papillary_urothelial_carcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_high_grade.jpg",
+        "caption": "High-grade urothelial carcinoma: marked nuclear pleomorphism, loss of polarity and conspicuous mitoses (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high_grade_urothelial_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Micropapillary & plasmacytoid subtypes",
+      "points": [
+       "Micropapillary UC: small tight tumour clusters within retraction lacunae mimicking lymphovascular invasion; aggressive behaviour even as a minor component.",
+       "Plasmacytoid (signet-ring-like) UC: discohesive single cells with eccentric nuclei and frequent CDH1 (E-cadherin) loss; prone to insidious subepithelial and margin spread."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_micropapillary.jpg",
+        "caption": "Micropapillary urothelial carcinoma: tight clusters of malignant cells within artefactual retraction spaces (H&E).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Micropapillary_urothelial_carcinoma,_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_plasmacytoid.jpg",
+        "caption": "Plasmacytoid urothelial carcinoma: discohesive infiltrating cells with eccentric nuclei and eosinophilic cytoplasm mimicking plasma cells (H&E).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Plasmacytoid_urothelial_carcinoma,_very_high_mag.1.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Nested, sarcomatoid & clear cell subtypes",
+      "points": [
+       "Nested UC: deceptively bland infiltrating nests mimicking von Brunn nests; deep invasion into ureteric muscularis confirms malignancy.",
+       "Sarcomatoid UC: biphasic malignant spindle cell and urothelial components; report percentage of sarcomatoid differentiation.",
+       "Clear cell (glycogen-rich) UC: abundant optically clear cytoplasm; exclude clear cell renal cell carcinoma with GATA3 / p63 / PAX8."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_nested.jpg",
+        "caption": "Nested urothelial carcinoma: confluent deceptively bland nests infiltrating deep stroma (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nested_variant_of_urothelial_carcinoma_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_sarcomatoid.jpg",
+        "caption": "Sarcomatoid urothelial carcinoma: high-grade malignant spindle cells transitioning from epithelial nests (H&E).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarcomatoid_carcinoma_of_the_urinary_bladder,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_clear_cell.jpg",
+        "caption": "Clear cell (glycogen-rich) urothelial carcinoma: nests of tumour cells with abundant clear cytoplasm mimicking clear cell RCC (H&E).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Clear_cell_urothelial_carcinoma,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Non-urothelial & divergent carcinomas (squamous, glandular, neuroendocrine)",
+      "points": [
+       "Pure squamous cell carcinoma of the renal pelvis is often associated with chronic nephrolithiasis and infection; diagnose pure SCC only when no urothelial component or UCIS is present.",
+       "Pure adenocarcinoma and small cell neuroendocrine carcinoma are rare in the upper tract; always exclude secondary extension from renal parenchyma or adjacent organs."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_scc.jpg",
+        "caption": "Keratinising squamous cell carcinoma: infiltrative squamous nests with keratin pearls (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_urinary_bladder,_low_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_adeno.jpg",
+        "caption": "Enteric-type adenocarcinoma: malignant stratified mucinous glands (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_the_urinary_bladder_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_small_cell.jpg",
+        "caption": "Small cell neuroendocrine carcinoma: sheets of small hyperchromatic cells with nuclear moulding and scant cytoplasm (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_carcinoma_of_the_urinary_bladder_--_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "histTypeOther",
@@ -681,7 +803,68 @@
      ]
     }
    ],
-   "help": "Urothelial carcinoma: low or high grade, on the highest-grade component; with up to 5% high grade the tumour is graded low grade, and all subtypes are high grade (WHO 2022, ICCR). Squamous cell carcinoma and adenocarcinoma: G1 to G3 (CAP). With several tumours, the highest grade."
+   "help": "Urothelial carcinoma: low or high grade, on the highest-grade component; with up to 5% high grade the tumour is graded low grade, and all subtypes are high grade (WHO 2022, ICCR). Squamous cell carcinoma and adenocarcinoma: G1 to G3 (CAP). With several tumours, the highest grade.",
+   "reference": {
+    "title": "WHO 5th grading of upper tract urothelial carcinoma",
+    "intro": "Two-tier (low-grade vs high-grade) urothelial grading versus three-tier (G1–G3) grading for pure non-urothelial carcinomas (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "PUNLMP & Low-grade vs High-grade urothelial carcinoma",
+      "points": [
+       "PUNLMP: thickened orderly urothelium with minimal or absent cytological atypia and basally restricted rare mitoses.",
+       "Low-grade UC: mild architectural and nuclear variation easily recognised at low-to-medium power; rare mitoses.",
+       "High-grade UC: marked pleomorphism, prominent nucleoli, disordered polarity and frequent mitoses; tumours with >= 5% high-grade component are graded high-grade (specify high-grade % if mixed)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/utuc_punlmp.jpg",
+        "caption": "PUNLMP: thick orderly papillary urothelium with uniform elongated nuclei and absent pleomorphism (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Punlmp2.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_low_grade_papillary.jpg",
+        "caption": "Low-grade papillary urothelial carcinoma: mild nuclear variation with preserved polarity (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_papillary_urothelial_carcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_high_grade.jpg",
+        "caption": "High-grade urothelial carcinoma: pronounced nuclear pleomorphism, disordered maturation and mitoses (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high_grade_urothelial_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Non-urothelial upper tract carcinomas (G1–G3)",
+      "points": [
+       "Pure squamous cell carcinoma and pure adenocarcinoma use three-tier grading (G1 well, G2 moderately, G3 poorly differentiated).",
+       "Small cell and large cell neuroendocrine carcinomas are high-grade by definition."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_scc.jpg",
+        "caption": "Pure squamous cell carcinoma: grade G1–G3 based on keratinisation, intercellular bridges and pleomorphism (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_urinary_bladder,_low_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/bladder_small_cell.jpg",
+        "caption": "Small cell neuroendocrine carcinoma: inherently high-grade (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Small_cell_carcinoma_of_the_urinary_bladder_--_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "highGradePct",
@@ -774,7 +957,90 @@
     "No evidence of primary tumour",
     "Cannot be assessed"
    ],
-   "help": "Tick the deepest invasion and any carcinoma in situ. Peripelvic fat and renal parenchyma: renal pelvis tumours; periureteric fat: ureteric tumours (AJCC 8th edition)."
+   "help": "Tick the deepest invasion and any carcinoma in situ. Peripelvic fat and renal parenchyma: renal pelvis tumours; periureteric fat: ureteric tumours (AJCC 8th edition).",
+   "reference": {
+    "title": "Upper urinary tract staging landmarks (pTa, pTis, pT1, pT2, pT3)",
+    "intro": "Anatomical invasion landmarks for renal pelvis and ureteric carcinoma under AJCC 8th edition (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Non-invasive papillary (pTa) & carcinoma in situ (pTis)",
+      "points": [
+       "pTa: non-invasive papillary urothelial carcinoma confined above an intact basement membrane.",
+       "pTis: flat high-grade urothelial carcinoma in situ (UCIS); confirm difficult flat atypia with full-thickness CK20 and aberrant p53."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_low_grade_papillary.jpg",
+        "caption": "Non-invasive papillary urothelial carcinoma (pTa): fibrovascular stalks without subepithelial invasion (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_papillary_urothelial_carcinoma_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_he.jpg",
+        "caption": "Flat urothelial carcinoma in situ (pTis): full-thickness severe nuclear pleomorphism and discohesion along flat mucosa (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Subepithelial connective tissue (pT1) vs muscularis (pT2)",
+      "points": [
+       "pT1: invasion into subepithelial connective tissue (lamina propria) without involving the muscularis coat.",
+       "pT2: invasion into the muscularis of the renal pelvis or ureter (note: the ureteric wall is much thinner than bladder detrusor)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_pt1_lamina_propria.jpg",
+        "caption": "Subepithelial connective tissue invasion (pT1): irregular malignant urothelial nests invading lamina propria stroma (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_urothelial_carcinoma_with_early_invasion,_intermed._mag.jpg"
+       },
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/ureter_pt2_low.jpg",
+        "caption": "Ureteric muscularis invasion (pT2, low power): invasive urothelial carcinoma infiltrating the smooth muscle wall of the ureter (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_of_the_ureter,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/ureter_pt2_muscularis.jpg",
+        "caption": "Ureteric muscularis invasion (pT2, intermediate power): malignant cords and nests dissecting between ureteric smooth muscle bundles (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_of_the_ureter,_intermed._mag.1.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Peripelvic / periureteric fat & renal parenchyma invasion (pT3)",
+      "points": [
+       "Renal pelvis pT3: invasion beyond muscularis into peripelvic fat OR direct invasion into the renal parenchyma (distinguish true stromal renal parenchymal invasion from pagetoid/in-situ retrograde spread along collecting ducts, which does NOT upstage to pT3!).",
+       "Ureter pT3: invasion beyond the ureteric muscularis into periureteric adipose tissue."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/utuc_pt3_renal_parenchyma.jpg",
+        "caption": "Renal parenchymal invasion by renal pelvis urothelial carcinoma (pT3): malignant urothelial nests (top) directly infiltrating renal cortex with tubules and glomeruli (H&E).",
+        "credit": "Loughraieb et al. (2026), Cureus (PMC13265082)",
+        "license": "CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13265082/"
+       },
+       {
+        "src": "assets/reference/ureter_renal_pelvis_carcinoma/renal_pelvis_gross.jpg",
+        "caption": "Renal pelvis carcinoma gross examination: section perpendicularly through the tumour base into renal parenchyma and peripelvic sinus fat to stage pT3 accurately.",
+        "credit": "Narraburra, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Papillary_transitional_cell_carcinoma,_renal_pelvis,_urinary_obstruction,.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "extensionOther",
@@ -808,6 +1074,59 @@
       "is": "Urothelial carcinoma in situ"
      }
     ]
+   },
+   "reference": {
+    "title": "Urothelial carcinoma in situ (UCIS) vs reactive / benign urothelium",
+    "intro": "Histological and immunohistochemical benchmarks for flat urothelial lesions in upper tract specimens (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Urothelial carcinoma in situ (H&E, CK20, p53)",
+      "points": [
+       "Large pleomorphic hyperchromatic nuclei with high N:C ratio, loss of polarity and clinging / denuding pattern.",
+       "Supportive IHC: diffuse full-thickness cytoplasmic CK20 positivity and aberrant p53 (strong diffuse overexpression or complete null phenotype)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_he.jpg",
+        "caption": "Urothelial carcinoma in situ: severe full-thickness cytological atypia and loss of polarity (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_ck20.jpg",
+        "caption": "UCIS — CK20 IHC: strong diffuse full-thickness cytoplasmic reactivity throughout all epithelial layers.",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_-_CK20,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_p53.jpg",
+        "caption": "UCIS — p53 IHC: diffuse intense nuclear overexpression (mutant-type pattern).",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_-_p53,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Benign & reactive urothelium (mimic)",
+      "points": [
+       "Normal umbrella cells can be large, multinucleated and hyperchromatic but retain abundant eosinophilic cytoplasm and orderly maturation.",
+       "Benign urothelium restricts CK20 to superficial umbrella cells and shows wild-type (patchy, weak-to-moderate) p53."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_benign_umbrella.jpg",
+        "caption": "Benign urothelium with prominent superficial umbrella cells: preserved polarity and uniform basal-to-intermediate maturation (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_urothelium_with_large_superficial_cells_--_high_mag.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -830,6 +1149,59 @@
     "not": [
      "Nephroureterectomy, partial",
      "Nephroureterectomy, complete"
+    ]
+   },
+   "reference": {
+    "title": "Upper tract surgical margins (ureteric, bladder cuff & radial soft tissue)",
+    "intro": "Criteria for evaluating en-face mucosal margins and inked periureteric / perirenal soft tissue margins (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Invasive carcinoma at inked surgical margin",
+      "points": [
+       "Tumour cells directly touching surgical ink at radial (periureteric / perirenal) or mucosal margins define margin involvement.",
+       "If uninvolved, record the clearance distance in mm to the closest inked margin."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_positive_margin.jpg",
+        "caption": "Positive surgical margin: invasive urothelial carcinoma directly contacting surgical ink (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_positive_margin_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_positive_margin_high.jpg",
+        "caption": "Positive surgical margin (high power): malignant urothelial cells coated by turquoise surgical ink (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_positive_margin_--_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Flat UCIS at ureteric or bladder cuff margins",
+      "points": [
+       "Clearly distinguish margin involvement by invasive carcinoma from flat UCIS, high-grade non-invasive papillary carcinoma or low-grade dysplasia.",
+       "Because UCIS can be patchy and denuded, submit complete en-face cross-sections of proximal/distal ureteric margins and bladder cuff."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_he.jpg",
+        "caption": "Flat UCIS at mucosal margin: full-thickness nuclear pleomorphism and discohesion (H&E).",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bladder_carcinoma/uc_cis_ck20.jpg",
+        "caption": "CK20 full-thickness positivity confirming flat UCIS when mucosal atypia is subtle or partially denuded.",
+        "credit": "CoRus13",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_in_situ_-_CK20,_high_mag.jpg"
+       }
+      ]
+     }
     ]
    }
   },

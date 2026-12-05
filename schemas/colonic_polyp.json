@@ -159,7 +159,174 @@
     "traditionalSerrated": "Traditional serrated adenoma",
     "perineurioma": "Perineurioma"
    },
-   "default": "tubularAdenoma"
+   "default": "tubularAdenoma",
+   "reference": {
+    "title": "Colonic polyp types and non-neoplastic mimics",
+    "intro": "Histological reference for conventional adenomas, serrated polyps, mucosal perineurioma and non-neoplastic mimics (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Hyperplastic polyp",
+      "points": [
+       "Sawtooth serration restricted to the superficial half of crypts",
+       "Straight, narrow crypt bases with uniform proliferative zones and no basal dilatation",
+       "Subtypes: microvesicular (commonest), goblet-cell rich and mucin-poor; no dysplasia"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/hyperplastic_polyp_low.jpg",
+        "caption": "Colonic hyperplastic polyp (low power): elongated straight crypts with luminal serration confined to the upper mucosa and narrow bases (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hyperplastic_polyp,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/hyperplastic_polyp_high.jpg",
+        "caption": "Colonic hyperplastic polyp (intermediate power): superficial sawtooth serrations lined by bland microvesicular cells with small basal nuclei (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hyperplastic_polyp,_intermed._mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Sessile serrated lesion (SSL)",
+      "points": [
+       "WHO 2019: a single unequivocal architecturally distorted serrated crypt is diagnostic",
+       "Hallmarks: basal crypt dilatation, horizontal growth along the muscularis mucosae (boot, L or inverted-T shapes) and serration extending into the crypt base",
+       "Commonly right-sided; assess carefully for focal intestinal-type or serrated dysplasia"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/ssl_low.jpg",
+        "caption": "Sessile serrated lesion (low power): broad, basally dilated serrated crypts with horizontal lateral branching along the muscularis mucosae (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_3_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/ssl_intermed.jpg",
+        "caption": "Sessile serrated lesion (intermediate power): sawtooth serration reaching the crypt base with characteristic boot-shaped basal dilatation (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_2_intermed_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Traditional serrated adenoma (TSA)",
+      "points": [
+       "Typically left-sided, protuberant or villiform polyp",
+       "Slit-like serrations and ectopic crypt foci budding perpendicularly from villous sides",
+       "Tall columnar cells with abundant eosinophilic cytoplasm and centrally placed pencillate nuclei"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/tsa_low.jpg",
+        "caption": "Traditional serrated adenoma (low power): complex villiform fronds with slit-like serrations and perpendicular ectopic crypt foci (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Traditional_serrated_adenoma,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/tsa_high.jpg",
+        "caption": "Traditional serrated adenoma (high power): tall eosinophilic columnar cells with pencillate nuclei, slit-like serrations and ectopic crypt buds (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Traditional_serrated_adenoma,_high_mag.2.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Tubular adenoma",
+      "points": [
+       "Less than 25% villous architecture; crowded branching tubular glands",
+       "Basophilic cytoplasm with mucin depletion and elongated, hyperchromatic, pseudostratified pencillate nuclei",
+       "Dysplastic change extends to the surface epithelium without maturation"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/tubular_adenoma_low.jpg",
+        "caption": "Colonic tubular adenoma (low power): closely packed dysplastic tubular crypts sharply demarcated from adjacent normal colonic mucosa (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tubular_adenoma_-_colon,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/ibd_biopsy/conventional_lgd_high.jpg",
+        "caption": "Colonic tubular adenoma (high power): elongated hyperchromatic pencillate nuclei extending to the surface with preserved basal polarity (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tubular_adenoma_-_colon,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Tubulovillous and villous adenoma",
+      "points": [
+       "Tubulovillous adenoma: 25% to 75% villous component; villous adenoma: more than 75% villous",
+       "Long finger-like projections lined by dysplastic columnar epithelium over thin fibrovascular cores",
+       "Higher incidence of high-grade dysplasia and invasive adenocarcinoma; sample extensively"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/tubulovillous_adenoma.jpg",
+        "caption": "Colonic tubulovillous adenoma (low power): admixed tubular crypts and broad finger-like villous projections lined by dysplastic epithelium (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tubulovillous_adenoma.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/villous_adenoma.jpg",
+        "caption": "Colorectal villous adenoma (whole-mount low power): exuberant slender villiform fronds (>75% villous architecture) overlying intact muscularis propria (H&E).",
+        "credit": "The Juan Rosai Collection, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Villous_adenoma_of_the_colorectum_(low_power_view).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mucosal perineurioma",
+      "points": [
+       "Benign whorled proliferation of bland spindle cells expanding the lamina propria and separating colonic crypts",
+       "Often associated with serrated (hyperplastic-like) crypt change; minimal cytological atypia and no mitoses",
+       "IHC: EMA, GLUT1 and claudin-1 positive; S100 negative (separates from mucosal Schwann cell hamartoma and ganglioneuroma)"
+      ]
+     },
+     {
+      "heading": "Non-neoplastic mimics (inflammatory, juvenile and Peutz–Jeghers polyps)",
+      "points": [
+       "Inflammatory polyp: ulcerated or eroded mucosa with granulation tissue, inflamed oedematous lamina propria and regenerative (non-dysplastic) crypts",
+       "Juvenile polyp: cystically dilated mucin-filled glands embedded in abundant inflamed oedematous lamina propria with surface erosion",
+       "Peutz–Jeghers polyp: arborising core of smooth muscle bundles derived from the muscularis mucosae supporting lobules of native-type colonic epithelium"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/inflammatory_polyp.jpg",
+        "caption": "Colonic inflammatory polyp (low power): polypoid expansion of inflamed oedematous lamina propria with distorted regenerative crypts and no dysplasia (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Inflammatory_polyp_--_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/juvenile_polyp.jpg",
+        "caption": "Juvenile (retention) polyp (low power): cystically dilated mucin-distended glands within abundant inflamed oedematous lamina propria (H&E).",
+        "credit": "DRdoubleB, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:JuvenilePolyp.JPG"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/peutz_jeghers_polyp.jpg",
+        "caption": "Peutz–Jeghers hamartomatous polyp (low power): characteristic branching (arborising) smooth muscle bands subdividing lobules of benign intestinal mucosa (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Peutz-Jeghers_syndrome_polyp.jpg"
+       }
+      ]
+     }
+    ],
+    "note": "No open-licence Wikimedia Commons micrograph is available for colonic mucosal perineurioma; IHC confirmation (EMA/GLUT1/claudin-1 positive, S100 negative) is summarised above."
+   }
   },
   {
    "id": "dysplasia",
@@ -219,6 +386,115 @@
    "optionLabels": {
     "At least high grade dysplasia": "At least HGD (invasion not excluded)",
     "Invasive adenocarcinoma": "Invasive adenocarcinoma"
+   },
+   "reference": {
+    "title": "Dysplasia grading, pseudoinvasion and true submucosal invasion",
+    "intro": "Architectural and cytological criteria separating low-grade dysplasia, high-grade dysplasia, epithelial misplacement (pseudoinvasion) and pT1 invasive adenocarcinoma (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Low-grade dysplasia (LGD)",
+      "points": [
+       "Simple tubular or villous architecture without cribriforming or back-to-back crowding",
+       "Elongated, hyperchromatic pencillate nuclei confined to the basal half of the cell with preserved polarity",
+       "In SSL with dysplasia, transition to conventional adenomatous or serrated dysplasia is typically abrupt"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ibd_biopsy/conventional_lgd_high.jpg",
+        "caption": "Low-grade dysplasia in a colonic tubular adenoma: crowded elongated hyperchromatic nuclei remaining basally oriented without cribriform architecture (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tubular_adenoma_-_colon,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/ssl_lgd.jpg",
+        "caption": "Sessile serrated lesion with low-grade dysplasia: serrated architecture showing overt cytological dysplasia with hyperchromatic pseudostratified nuclei (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_with_low-grade_dysplasia,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "High-grade dysplasia (HGD)",
+      "points": [
+       "Architectural complexity leads: cribriform / back-to-back glands, intraluminal bridging, papillary tufting or luminal necrosis",
+       "Cytology: loss of nuclear polarity, rounded vesicular nuclei with prominent nucleoli, marked pleomorphism and atypical mitoses",
+       "Confined to the mucosa (no breach through the muscularis mucosae into the submucosa); intramucosal carcinoma in the colon is classified with HGD for pT staging"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/ibd_biopsy/conventional_hgd_high.jpg",
+        "caption": "High-grade dysplasia in a colonic adenoma: cribriform glandular crowding, full-thickness nuclear stratification and loss of cellular polarity (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:High-grade_tubular_adenoma,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/tva_hgd.jpg",
+        "caption": "High-grade dysplasia in a tubulovillous adenoma: rounded pleomorphic nuclei with prominent nucleoli, loss of polarity and complex budding architecture (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_high-grade_dysplasia_in_a_tubulovillous_adenoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Pseudoinvasion (epithelial misplacement)",
+      "points": [
+       "Herniation of benign or adenomatous epithelium into the submucosa, commonest in large pedunculated sigmoid polyps due to stalk torsion",
+       "Smooth, lobular contours with misplaced glands cytologically identical to the overlying surface lesion",
+       "Accompanied by a rim of normal lamina propria, haemosiderin-laden macrophages, haemorrhage or acellular mucin pools — NO desmoplastic stroma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/pseudoinvasion_low.jpg",
+        "caption": "Pseudoinvasion (epithelial misplacement, low power): rounded lobules of serrated crypts herniated beneath the muscularis mucosae without desmoplasia (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_with_pseudoinvasion,_low_mag.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/pseudoinvasion_high.jpg",
+        "caption": "Pseudoinvasion (high power): misplaced crypts retain bland cytology, a cuff of loose lamina propria and adjacent brown haemosiderin-laden macrophages (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sessile_serrated_adenoma_with_pseudoinvasion,_high_mag.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "PMC: Malignant Colorectal Polyps — Pseudoinvasion vs True Invasion (PMC5938718)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5938718/"
+       }
+      ]
+     },
+     {
+      "heading": "True submucosal invasion (pT1 malignant polyp)",
+      "points": [
+       "Infiltrating, angulated or jagged malignant glands breaching the muscularis mucosae into the submucosa",
+       "Classic desmoplastic stromal reaction (pale myofibroblastic stroma), luminal dirty necrosis and single-cell / budding infiltration",
+       "Cytological grade in the submucosa is typically higher than the overlying adenoma, with no surrounding lamina propria cuff"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/adeno_ex_villous.jpg",
+        "caption": "Invasive adenocarcinoma arising in a villous adenoma (whole-mount): malignant glands breach the muscularis mucosae to infiltrate the submucosa and bowel wall (H&E).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Colonic_Adenocarcinoma_ex_Villous_Adenoma.jpg"
+       },
+       {
+        "src": "assets/reference/colonic_polyp/invasive_adeno_colon.jpg",
+        "caption": "Invasive colorectal adenocarcinoma (high power): irregular angulated glands containing luminal necrotic debris infiltrating desmoplastic stroma (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_colorectal_adenocarcinoma,_high_mag.jpg"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -522,7 +798,54 @@
     "field": "dysplasia",
     "is": "Invasive adenocarcinoma"
    },
-   "group": "Carcinoma"
+   "group": "Carcinoma",
+   "reference": {
+    "title": "Submucosal invasion staging (Haggitt and Kikuchi levels) and risk features",
+    "intro": "Criteria for substaging pT1 malignant colorectal polyps, measuring submucosal invasion and assessing margins and lymphovascular invasion (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Pedunculated polyps (Haggitt levels 1–4) and lymphovascular invasion",
+      "points": [
+       "Level 1: invasive carcinoma confined to the polyp head; Level 2: invasion reaching the neck (junction of head and stalk)",
+       "Level 3: invasion into any part of the stalk; Level 4: invasion into the submucosa of the bowel wall below the stalk (higher nodal risk)",
+       "Document lymphovascular invasion (tumour cells within endothelial-lined channels), differentiation, tumour budding (Bd1–Bd3) and margin clearance"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/adeno_lvi.jpg",
+        "caption": "Lymphatic invasion in colorectal adenocarcinoma: cohesive cluster of malignant cells within a thin-walled endothelial-lined lymphatic channel (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_colorectal_adenocarcinoma_with_lymphatic_invasion.jpg"
+       }
+      ],
+      "links": [
+       {
+        "label": "PMC: European QA Guidelines — Haggitt and Kikuchi Substaging (PMC3016207)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3016207/"
+       }
+      ]
+     },
+     {
+      "heading": "Sessile polyps (Kikuchi sm1–sm3) and diathermy margins",
+      "points": [
+       "Kikuchi levels apply only when muscularis propria is visible: sm1 (upper third), sm2 (middle third), sm3 (lower third of submucosa)",
+       "When muscularis propria is absent (polypectomy / EMR / ESD), measure absolute submucosal depth and width in mm (depth ≥1 mm carries increased nodal risk)",
+       "Measure closest distance from invasive carcinoma to the cauterised diathermy resection margin; <1 mm or diathermy-zone involvement is adverse"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/colonic_polyp/positive_margin_cautery.jpg",
+        "caption": "Positive cauterised resection margin in invasive adenocarcinoma: malignant glands extending directly into the coagulated diathermy zone (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Positive_margin_with_cautery_artefact_-_adenocarcinoma_-_intermed_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "lvi",
@@ -726,7 +1049,38 @@
     "field": "dysplasia",
     "is": "Invasive adenocarcinoma"
    },
-   "group": "Carcinoma"
+   "group": "Carcinoma",
+   "reference": {
+    "title": "Mismatch repair (MMR) immunohistochemistry",
+    "intro": "Universal MMR screening reference for colorectal adenocarcinoma: nuclear staining in tumour cells compared with internal stromal/lymphoid controls (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Loss of nuclear expression vs indeterminate staining",
+      "points": [
+       "Retained (intact): unequivocal nuclear positivity in tumour cells alongside positive internal stromal, lymphocytic or crypt controls",
+       "Deficient (loss): complete absence of nuclear staining in tumour cells with strong internal control (commonly paired MLH1/PMS2 or MSH2/MSH6 loss)",
+       "Isolated MLH1/PMS2 loss in sporadic colonic cancer warrants BRAF V600E / MLH1 promoter hypermethylation testing to exclude Lynch syndrome"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/mmr_msi/mlh1_loss.jpg",
+        "caption": "MLH1 IHC loss in colorectal adenocarcinoma: complete absence of nuclear staining in tumour glands with crisp positive internal control in stroma and lymphocytes.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_with_MMR_-_MLH1_--_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/mmr_msi/msh6_indeterminate.jpg",
+        "caption": "Indeterminate MSH6 IHC (>0% and <10% weak/focal tumour nuclear staining) in colonic adenocarcinoma — correlate with MSI PCR or NGS.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_indeterminate_expression_of_MSH-6.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "molecularPending",
