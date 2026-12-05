@@ -53,27 +53,28 @@ export const FESTIVE_THEMES = [
   {
     id: 'new_year',
     month: 1,
-    name: 'New Year Frost',
-    shortName: 'New Year',
+    name: 'Winter Toboggan',
+    shortName: 'Winter Toboggan',
     windowLabel: 'Jan',
-    tagline: 'Victoria Harbour fireworks, champagne starlight and midnight indigo',
-    swatches: ['#354a8a', '#d7b25c', '#f4f6fb', '#1d2236'],
-    previewGrad: 'linear-gradient(125deg, #273873 0%, #4b63ad 62%, #e6c675 100%)',
-    particleStyle: 'sparkles',
-    burstStyle: 'fireworks',
+    tagline: 'Watercolour snowy hills, mischievous snowmen, red toboggan and cobalt winter skies',
+    swatches: ['#2b5499', '#d1382e', '#f8f5ef', '#1b2238'],
+    previewGrad: 'linear-gradient(125deg, #244a8c 0%, #5b89cc 48%, #e8893a 76%, #cf342b 100%)',
+    particleStyle: 'watercolour_snow',
+    burstStyle: 'toboggan',
     charm: {
-      label: 'Launch fireworks',
+      label: 'Go sledding',
       fortunes: [
-        'New Year resolution: zero unlabelled pots and crisp 4-micron sections.',
-        'Champagne fireworks over the harbour — may every turnaround stay ahead of target.',
-        'Fresh year, sharp blades, spotless H&E ribbons all year round.'
+        'It’s a magical world, old buddy — let’s go reporting.',
+        'There’s treasure everywhere… mostly hiding on level 3.',
+        'Clear margins build character — though a straightforward benign polyp is nice too.',
+        'Days are just packed — let’s zip right down this winter tray.'
       ]
     },
     toasts: {
-      copyLis: ['Clean margins for the new year.', 'Fresh year, crisp sections.'],
-      save: ['Filed cleanly for the new year.', 'Another case off to a bright start.'],
-      saveNew: ['Onward to the next slide.', 'Fresh start — next tray ready.'],
-      signed: ['Signed cleanly for the new year.']
+      copyLis: ['It’s a magical world, old buddy — copied cleanly.', 'Down the snow hill and straight into the LIS.'],
+      save: ['Clear margins build character — saved cleanly.', 'Another snowy case tucked safely into Drive.'],
+      saveNew: ['Days are just packed — onward to the next slide.', 'Back up the hill — next case ready.'],
+      signed: ['Signed cleanly — let’s go exploring the next tray.']
     }
   },
   {
@@ -314,27 +315,28 @@ export const FESTIVE_THEMES = [
   {
     id: 'autumn_maple',
     month: 11,
-    name: 'Autumn Maple',
-    shortName: 'Autumn Maple',
+    name: 'Autumn Woods',
+    shortName: 'Autumn Woods',
     windowLabel: 'Nov',
-    tagline: 'Tai Tong crimson maple boughs, ginkgo ochre and swirling autumn leaves',
-    swatches: ['#8c3c28', '#d49d3a', '#fbf6f1', '#271e19'],
-    previewGrad: 'linear-gradient(125deg, #752c1b 0%, #b85332 56%, #e6b44c 100%)',
+    tagline: 'Blazing watercolour woods, crooked maple treehouse, red wagon and log bridge',
+    swatches: ['#9e381e', '#e3962b', '#fbf5ea', '#271c15'],
+    previewGrad: 'linear-gradient(125deg, #8c2618 0%, #cf5023 42%, #e89228 74%, #f2c84b 100%)',
     particleStyle: 'maple',
-    burstStyle: 'maple',
+    burstStyle: 'leafpile',
     charm: {
-      label: 'Autumn gust',
+      label: 'Jump in leaves',
       fortunes: [
-        'Tai Tong maple breeze: warm russet leaves outside, cool precision at the bench.',
-        'Golden ginkgo fortune: trays clearing steadily before sunset.',
-        'Crisp November harvest — neat margins and zero recuts required.'
+        'Scientific progress goes ‘boink’ — immunohistochemistry confirms the diagnosis.',
+        'Crossing the log bridge one crisp section at a time.',
+        'A quiet autumn wood, a red wagon and every staging parameter ticked.',
+        'Treehouse view: blazing scarlet maples outside, spotless margins on stage.'
       ]
     },
     toasts: {
-      copyLis: ['Golden harvest — copied cleanly for the LIS.', 'Crisp autumn turnaround — neatly formatted.'],
-      save: ['Tray clearing nicely — saved to Drive.', 'Autumn maple calm — archived safely.'],
-      saveNew: ['Turning over a fresh leaf — next case ready.', 'Steady November rhythm — onward.'],
-      signed: ['Signed with crisp autumn clarity.']
+      copyLis: ['Scientific progress goes ‘boink’ — copied cleanly for the LIS.', 'Over the log bridge and straight into the LIS.'],
+      save: ['A quiet autumn wood and a cleanly saved case.', 'Red wagon loaded — archived safely to Drive.'],
+      saveNew: ['Leaping into the next pile of slides.', 'Down the woodland trail — next case ready.'],
+      signed: ['Signed cleanly beneath the autumn canopy.']
     }
   },
   {

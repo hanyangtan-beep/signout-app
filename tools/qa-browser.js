@@ -3912,7 +3912,7 @@ await check('Festive Mode: 12 themes, Christmas & CNY layers, single-row top bar
   const xmasReport = (await page.locator('#report-blocks .block .block-body').allInnerTexts()).join('\n');
   assert(xmasReport === baselineReport, 'Festive Mode altered report text');
 
-  // 3. Switch to Lunar New Year (cny) + launch spectacle + check fortune toast + Dark mode
+  // 3. Switch to Lunar New Year (cny) + launch spectacle + check fortune toast
   await page.click('#festive-popover .festive-card[data-theme-id="cny"]');
   await page.waitForTimeout(200);
   await page.click('#btn-festive-burst');
@@ -3927,9 +3927,67 @@ await check('Festive Mode: 12 themes, Christmas & CNY layers, single-row top bar
   assert(cny.festive === 'cny' && cny.lanterns === 2 && /Year of the/.test(cny.occasion) && /Open Lai See/.test(cny.charm) && cny.toastText.length > 10, `CNY state unexpected: ${JSON.stringify(cny)}`);
   await shot('festive-cny-light');
 
-  // Verify Dark mode compatibility with Festive CNY, Christmas & Mid-Autumn, then restore Light mode
+  // 4. Verify Winter Toboggan (Jan) & Autumn Woods (Nov) watercolour storybook scenes in Light + Dark modes
+  await page.click('#festive-popover .festive-card[data-theme-id="new_year"]');
+  await page.waitForTimeout(240);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(160);
+  await page.click('#festive-charm');
+  await page.waitForTimeout(260);
+  const winter = await page.evaluate(() => ({
+    festive: document.documentElement.dataset.festive,
+    storybook: !!document.querySelector('#festive-horizon .fh-storybook'),
+    snowmen: document.querySelectorAll('#festive-horizon .fh-snowman').length,
+    wash: !!document.querySelector('#festive-garland .fg-winter-wash'),
+    charm: document.getElementById('festive-charm')?.textContent || '',
+    toastText: document.getElementById('toast')?.textContent || ''
+  }));
+  assert(winter.festive === 'new_year' && winter.storybook && winter.snowmen >= 2 && winter.wash && /Go sledding/.test(winter.charm) && winter.toastText.length > 10, `Winter Toboggan state unexpected: ${JSON.stringify(winter)}`);
+  await shot('festive-winter-toboggan-light');
+
+  await page.click('#btn-festive');
+  await page.waitForSelector('#festive-popover:not([hidden])', { timeout: 5000 });
+  await page.click('#festive-popover .festive-card[data-theme-id="autumn_maple"]');
+  await page.waitForTimeout(240);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(160);
+  await page.click('#festive-charm');
+  await page.waitForTimeout(260);
+  const autumn = await page.evaluate(() => ({
+    festive: document.documentElement.dataset.festive,
+    storybook: !!document.querySelector('#festive-horizon .fh-storybook'),
+    wash: !!document.querySelector('#festive-garland .fg-autumn-wash'),
+    charm: document.getElementById('festive-charm')?.textContent || '',
+    toastText: document.getElementById('toast')?.textContent || ''
+  }));
+  assert(autumn.festive === 'autumn_maple' && autumn.storybook && autumn.wash && /Jump in leaves/.test(autumn.charm) && autumn.toastText.length > 10, `Autumn Woods state unexpected: ${JSON.stringify(autumn)}`);
+  await shot('festive-autumn-woods-light');
+
+  // Verify report text remains 100% untouched after storybook theme switches & charm triggers
+  const storybookReport = (await page.locator('#report-blocks .block .block-body').allInnerTexts()).join('\n');
+  assert(storybookReport === baselineReport, 'Storybook festive themes altered report text');
+
+  // Verify Dark mode compatibility with Autumn Woods, Winter Toboggan, CNY, Christmas & Mid-Autumn, then restore Light mode
   await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
   await page.waitForTimeout(350);
+  await page.click('#festive-charm');
+  await page.waitForTimeout(240);
+  await shot('festive-autumn-woods-dark');
+
+  await page.click('#btn-festive');
+  await page.waitForSelector('#festive-popover:not([hidden])', { timeout: 5000 });
+  await page.click('#festive-popover .festive-card[data-theme-id="new_year"]');
+  await page.waitForTimeout(240);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(160);
+  await page.click('#festive-charm');
+  await page.waitForTimeout(240);
+  await shot('festive-winter-toboggan-dark');
+
+  await page.click('#btn-festive');
+  await page.waitForSelector('#festive-popover:not([hidden])', { timeout: 5000 });
+  await page.click('#festive-popover .festive-card[data-theme-id="cny"]');
+  await page.waitForTimeout(260);
   await shot('festive-cny-dark');
   await page.click('#festive-popover .festive-card[data-theme-id="christmas"]');
   await page.waitForTimeout(260);
@@ -3980,7 +4038,7 @@ await check('Festive Mode: 12 themes, Christmas & CNY layers, single-row top bar
     garlandHidden: document.getElementById('festive-garland').hidden
   }));
   assert(!offState.festive && !offState.mode && !offState.canvas && !offState.horizon && !offState.charm && !offState.wm && offState.garlandHidden, `Festive Mode failed to turn off cleanly: ${JSON.stringify(offState)}`);
-  return '12 themes, Christmas lights/chalets, CNY lanterns/fireworks/charm, Mid-Autumn moon, Subtle/Off, single-row 1440/1360px, Settings sync, 0 report impact';
+  return '12 themes, Winter Toboggan & Autumn Woods storybook scenes, Christmas, CNY, Mid-Autumn, Subtle/Off, single-row 1440/1360px, Settings sync, 0 report impact';
 });
 
 await check('no console error accumulated across the whole run', async () => {
