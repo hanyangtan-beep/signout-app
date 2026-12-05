@@ -1,0 +1,23 @@
+{
+  "templateId": "joint_fluid_cytology",
+  "values": {
+    "joint": "Knee",
+    "side": "Right",
+    "volume": "15",
+    "appearance": "Turbid yellow",
+    "cytospin": 2,
+    "wbcCount": "18500",
+    "neutrophilsPct": "80",
+    "lymphocytesPct": "15",
+    "monocytesPct": "5",
+    "crystals": "Calcium pyrophosphate dihydrate (positively birefringent rhomboids)",
+    "adequacy": "Adequate",
+    "features": [
+      "Acute inflammation (neutrophils)",
+      "Histiocytes / macrophages",
+      "Synovial lining cells"
+    ],
+    "interpretation": "No malignant cells"
+  },
+  "report": "Joint fluid, right knee\n\nReceived is 15 ml of turbid yellow fluid, processed as cytospin (2 slides).\n\nThe cytospin (2 slides) is adequate for evaluation and shows numerous neutrophils, histiocytes / macrophages and benign synovial lining cells. The total nucleated cell count is 18500/mm3 (80% neutrophils, 15% lymphocytes and 5% monocytes / macrophages). Polarised-light microscopy shows rhomboid, weakly positively birefringent crystals consistent with calcium pyrophosphate dihydrate (CPPD). There is no evidence of malignancy.\n\nJOINT FLUID, right knee - CALCIUM PYROPHOSPHATE DIHYDRATE CRYSTALS IDENTIFIED (consistent with pseudogout / CPPD); NO MALIGNANT CELLS"
+}

@@ -1,0 +1,17 @@
+{
+  "templateId": "csf_cytology",
+  "values": {
+    "specimenType": "Lumbar puncture",
+    "volume": "3",
+    "appearance": "Clear and colourless",
+    "cytospin": 2,
+    "cellCount": "2",
+    "adequacy": "Adequate",
+    "features": [
+      "Lymphocytes",
+      "Monocytes / macrophages"
+    ],
+    "interpretation": "Negative for malignancy"
+  },
+  "report": "Cerebrospinal fluid, lumbar puncture\n\nReceived is 3 ml of clear and colourless cerebrospinal fluid, processed as cytocentrifuge preparation (2 slides).\n\nThe cytocentrifuge preparation (2 slides) is adequate for evaluation and shows lymphocytes and monocytes / macrophages. The nucleated cell count is 2/mm3. There is no evidence of malignancy.\n\nCEREBROSPINAL FLUID, lumbar puncture - NEGATIVE FOR MALIGNANCY"
+}

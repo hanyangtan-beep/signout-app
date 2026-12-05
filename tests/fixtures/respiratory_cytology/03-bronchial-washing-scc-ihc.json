@@ -1,0 +1,25 @@
+{
+  "templateId": "respiratory_cytology",
+  "values": {
+    "specimenType": "Bronchial washing",
+    "specimenName": "RUL",
+    "volume": "15",
+    "appearance": "Blood-stained",
+    "smearsAlc": 0,
+    "cytospin": 2,
+    "cellBlock": 1,
+    "adequacy": "Adequate",
+    "category": "Malignant",
+    "malignantType": "Squamous cell carcinoma",
+    "features": [
+      "Benign bronchial epithelium",
+      "Keratinised atypical squamous cells",
+      "Marked pleomorphism",
+      "Necrosis"
+    ],
+    "ihcP40": "Positive",
+    "ihcTtf1": "Negative",
+    "ihcNapsin": "Negative"
+  },
+  "report": "Bronchial washing, RUL\n\nReceived is 15 ml of blood-stained fluid, processed as cytospin (2 slides) and cell block (1 block).\n\nThe cytospin (2 slides) and cell block (1 slide) are adequate for evaluation and show benign ciliated bronchial epithelial cells, keratinised atypical squamous cells with dense orangeophilic cytoplasm, necrosis and atypical cells with marked nuclear pleomorphism. Immunostaining on the cell block shows the tumour cells to be positive for p40 and negative for TTF-1 and napsin A. Features are those of squamous cell carcinoma.\n\nBRONCHIAL WASHING, RUL - SQUAMOUS CELL CARCINOMA (PSC: Malignant)\n\nCell block material may be evaluated for predictive biomarker testing (PD-L1 and molecular profiling including EGFR, ALK, ROS1, BRAF, KRAS, MET, RET and NTRK) as clinically indicated; please liaise with the laboratory if reflex testing is required."
+}

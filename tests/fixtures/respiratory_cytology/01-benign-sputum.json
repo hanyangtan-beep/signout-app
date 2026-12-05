@@ -1,0 +1,15 @@
+{
+  "templateId": "respiratory_cytology",
+  "values": {
+    "specimenType": "Sputum (spontaneous)",
+    "appearance": "Mucoid",
+    "smearsAlc": 2,
+    "adequacy": "Adequate",
+    "category": "Negative for malignancy",
+    "features": [
+      "Alveolar macrophages",
+      "Benign bronchial epithelium"
+    ]
+  },
+  "report": "Sputum\n\nReceived is a mucoid sputum specimen, processed as direct smears (2 slides).\n\nThe smears (2 slides) are adequate for evaluation and show alveolar macrophages and benign ciliated bronchial epithelial cells. There is no evidence of malignancy.\n\nSPUTUM - NEGATIVE FOR MALIGNANCY (PSC: Negative for malignancy)"
+}

@@ -1,0 +1,22 @@
+{
+  "templateId": "joint_fluid_cytology",
+  "values": {
+    "joint": "Ankle",
+    "side": "Left",
+    "volume": "8",
+    "appearance": "Turbid",
+    "cytospin": 2,
+    "wbcCount": "24000",
+    "neutrophilsPct": "85",
+    "lymphocytesPct": "10",
+    "monocytesPct": "5",
+    "crystals": "Monosodium urate (negatively birefringent needles)",
+    "adequacy": "Adequate",
+    "features": [
+      "Acute inflammation (neutrophils)",
+      "Histiocytes / macrophages"
+    ],
+    "interpretation": "No malignant cells"
+  },
+  "report": "Joint fluid, left ankle\n\nReceived is 8 ml of turbid fluid, processed as cytospin (2 slides).\n\nThe cytospin (2 slides) is adequate for evaluation and shows numerous neutrophils and histiocytes / macrophages. The total nucleated cell count is 24000/mm3 (85% neutrophils, 10% lymphocytes and 5% monocytes / macrophages). Polarised-light microscopy shows needle-shaped, strongly negatively birefringent crystals consistent with monosodium urate. There is no evidence of malignancy.\n\nJOINT FLUID, left ankle - MONOSODIUM URATE CRYSTALS IDENTIFIED (consistent with gout); NO MALIGNANT CELLS"
+}

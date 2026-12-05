@@ -1,0 +1,21 @@
+{
+  "templateId": "respiratory_cytology",
+  "values": {
+    "specimenType": "Bronchoalveolar lavage",
+    "specimenName": "RML",
+    "volume": "25",
+    "appearance": "Turbid",
+    "smearsAlc": 0,
+    "cytospin": 2,
+    "cellBlock": 1,
+    "adequacy": "Adequate",
+    "category": "Negative for malignancy",
+    "features": [
+      "Alveolar macrophages",
+      "Benign bronchial epithelium",
+      "Pneumocystis"
+    ],
+    "ancillary": "GMS stain highlights clustered cup- and helmet-shaped cysts consistent with Pneumocystis jirovecii"
+  },
+  "report": "Bronchoalveolar lavage, RML\n\nReceived is 25 ml of turbid fluid, processed as cytospin (2 slides) and cell block (1 block).\n\nThe cytospin (2 slides) and cell block (1 slide) are adequate for evaluation and show alveolar macrophages, benign ciliated bronchial epithelial cells and frothy eosinophilic exudates containing cysts morphologically consistent with Pneumocystis jirovecii. GMS stain highlights clustered cup- and helmet-shaped cysts consistent with Pneumocystis jirovecii. There is no evidence of malignancy.\n\nBRONCHOALVEOLAR LAVAGE, RML - NEGATIVE FOR MALIGNANCY; Pneumocystis jirovecii identified (PSC: Negative for malignancy)"
+}

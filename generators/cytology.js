@@ -32,12 +32,15 @@ const withArticle = (s) => {
 // ---------------------------------------------------------------------------
 
 const FLUID_IDS = new Set(['urine_cytology', 'effusion_cytology']);
+const NO_SYSTEM_IDS = new Set(['joint_fluid_cytology', 'csf_cytology']);
+const CSF_LOW_VOLUME_ML = 2;
 
 function templateId(ctx) { return ctx?.schema?.id || ''; }
 
 function procedureText(v, id) {
   if (id === 'urine_cytology') return '';
   if (id === 'effusion_cytology') return '';
+  if (id === 'respiratory_cytology' || id === 'joint_fluid_cytology' || id === 'csf_cytology') return '';
   if (id === 'cervical_cytology') return v.preparation === 'Conventional smear' ? 'conventional smear' : 'liquid-based cytology';
   const p = v.procedure || 'Fine needle aspiration';
   if (p === 'EBUS-TBNA') return 'EBUS-TBNA';
@@ -61,6 +64,13 @@ function organLead(v, id) {
       const t = v.specimenType || 'Pleural fluid';
       return t.replace(/\s*\(ascitic\)/i, '');
     }
+    case 'respiratory_cytology': {
+      const t = v.specimenType || 'Sputum (spontaneous)';
+      if (/^sputum/i.test(t)) return 'Sputum';
+      return t;
+    }
+    case 'joint_fluid_cytology': return 'Joint fluid';
+    case 'csf_cytology': return 'Cerebrospinal fluid';
     default: return 'Specimen';
   }
 }
@@ -79,6 +89,20 @@ function siteText(v, id) {
     const t = v.specimenType || '';
     if (/ascitic/i.test(t)) return s ? `ascitic, ${s}` : 'ascitic';
     return s;
+  }
+  if (id === 'respiratory_cytology') {
+    const t = v.specimenType || 'Sputum (spontaneous)';
+    if (t === 'Sputum (induced)') return s ? `induced, ${s}` : 'induced';
+    return s;
+  }
+  if (id === 'joint_fluid_cytology') {
+    const side = v.side && v.side !== 'Not stated' ? lower1(stripDot(v.side)) : '';
+    const joint = v.joint === 'Other' ? lower1(stripDot(v.jointOther) || 'joint') : lower1(stripDot(v.joint || 'Knee'));
+    return [side, joint].filter(Boolean).join(' ');
+  }
+  if (id === 'csf_cytology') {
+    const t = v.specimenType && v.specimenType !== 'Not specified' ? lower1(stripDot(v.specimenType)) : '';
+    return [t, s].filter(Boolean).join(', ');
   }
   return s;
 }
@@ -112,7 +136,10 @@ function prepSubject(v, id) {
   }
   if (c.smears) parts.push(`smears (${c.smears} ${plural(c.smears, 'slide')})`);
   if (c.lbc) parts.push('liquid-based preparation (1 slide)');
-  if (c.cs) parts.push(`cytospin (${c.cs} ${plural(c.cs, 'slide')})`);
+  if (c.cs) {
+    const csLabel = id === 'csf_cytology' ? 'cytocentrifuge preparation' : 'cytospin';
+    parts.push(`${csLabel} (${c.cs} ${plural(c.cs, 'slide')})`);
+  }
   if (c.cb) parts.push(`cell block (${c.cb} ${plural(c.cb, 'slide')})`);
   if (!parts.length) return 'The preparations';
   return `The ${joinList(parts)}`;
@@ -123,6 +150,9 @@ function prepVerb(v, id) {
   if (id === 'cervical_cytology') return { is: 'is', shows: 'shows', are: 'is' };
   const c = prepCounts(v);
   const n = (c.smears ? 1 : 0) + (c.lbc ? 1 : 0) + (c.cs ? 1 : 0) + (c.cb ? 1 : 0);
+  if ((id === 'respiratory_cytology' || id === 'joint_fluid_cytology') && n === 1 && c.smears > 0) {
+    return { is: 'are', shows: 'show', are: 'are' };
+  }
   return n === 1 ? { is: 'is', shows: 'shows', are: 'is' } : { is: 'are', shows: 'show', are: 'are' };
 }
 
@@ -140,7 +170,7 @@ export function macro(part, ctx) {
   const c = prepCounts(v);
   const processed = [];
   if (c.lbc) processed.push('one liquid-based slide');
-  if (c.cs) processed.push(`cytospin (${c.cs} ${plural(c.cs, 'slide')})`);
+  if (c.cs) processed.push(`${id === 'csf_cytology' ? 'cytocentrifuge preparation' : 'cytospin'} (${c.cs} ${plural(c.cs, 'slide')})`);
   if (c.cb) processed.push(`cell block (${c.cb} ${plural(c.cb, 'block')})`);
   const processedText = processed.length ? `, processed as ${joinList(processed)}` : '';
 
@@ -152,6 +182,47 @@ export function macro(part, ctx) {
   }
   if (FLUID_IDS.has(id)) {
     return `(${part.label}) ${receivedFluid(v)}${processedText}.`;
+  }
+  if (id === 'joint_fluid_cytology') {
+    const proc = [];
+    if (c.smears) proc.push(`direct smears (${c.smears} ${plural(c.smears, 'slide')})`);
+    if (c.lbc) proc.push('one liquid-based slide');
+    if (c.cs) proc.push(`cytospin (${c.cs} ${plural(c.cs, 'slide')})`);
+    if (c.cb) proc.push(`cell block (${c.cb} ${plural(c.cb, 'block')})`);
+    const procText = proc.length ? `, processed as ${joinList(proc)}` : '';
+    return `(${part.label}) ${receivedFluid(v)}${procText}.`;
+  }
+  if (id === 'csf_cytology') {
+    const vol = stripDot(v.volume);
+    const app = lower1(stripDot(v.appearance) || '');
+    const noun = app ? `${app} cerebrospinal fluid` : 'cerebrospinal fluid';
+    const recv = vol ? `Received is ${/ml|mL/.test(vol) ? vol : `${vol} ml`} of ${noun}` : `Received is a sample of ${noun}`;
+    return `(${part.label}) ${recv}${processedText}.`;
+  }
+  if (id === 'respiratory_cytology') {
+    const t = v.specimenType || 'Sputum (spontaneous)';
+    const vol = stripDot(v.volume);
+    const app = v.appearance && v.appearance !== 'Not stated' ? lower1(stripDot(v.appearance)) : '';
+    if (t === 'Bronchial brushing' && !vol && c.smears) {
+      const recv = [];
+      if (c.air) recv.push(`${words(c.air)} air-dried`);
+      if (c.alc) recv.push(`${words(c.alc)} alcohol-fixed`);
+      return `(${part.label}) Received are ${joinList(recv)} ${plural(c.smears, 'smear')}${processedText}.`;
+    }
+    const proc = [];
+    if (c.smears) proc.push(`direct smears (${c.smears} ${plural(c.smears, 'slide')})`);
+    if (c.lbc) proc.push('one liquid-based slide');
+    if (c.cs) proc.push(`cytospin (${c.cs} ${plural(c.cs, 'slide')})`);
+    if (c.cb) proc.push(`cell block (${c.cb} ${plural(c.cb, 'block')})`);
+    const procText = proc.length ? `, processed as ${joinList(proc)}` : '';
+    if (/^sputum/i.test(t)) {
+      const noun = app ? `${app} sputum` : 'sputum';
+      const recv = vol ? `Received is ${/ml|mL/.test(vol) ? vol : `${vol} ml`} of ${noun}` : `Received is a ${noun} specimen`;
+      return `(${part.label}) ${recv}${procText}.`;
+    }
+    const noun = app ? `${app} fluid` : 'fluid';
+    const recv = vol ? `Received is ${/ml|mL/.test(vol) ? vol : `${vol} ml`} of ${noun}` : `Received is a sample of ${noun}`;
+    return `(${part.label}) ${recv}${procText}.`;
   }
   // FNA-type specimens
   const received = [];
@@ -187,6 +258,9 @@ function adequacyClause(v, id) {
   if (a.startsWith('Inadequate') || a.startsWith('Unsatisfactory') || a.startsWith('Non-diagnostic')) {
     const r = lower1(stripDot(v.inadequacyReason));
     return r ? `${'%V'} inadequate for evaluation (${r})` : `${'%V'} inadequate for evaluation`;
+  }
+  if (a === 'Adequate, limited by low volume / low cellularity') {
+    return '%V adequate for evaluation, although limited by low volume and low cellularity,';
   }
   if (a === 'Adequate, limited by low cellularity' || a === 'Satisfactory, limited by low cellularity') {
     return '%V adequate for evaluation, although limited by low cellularity,';
@@ -291,12 +365,46 @@ const FEATURE_TEXT = {
   'Endometrial cells (45 or older)': 'endometrial cells in a woman aged 45 or older',
   'Glandular cells post hysterectomy': 'benign glandular cells following hysterectomy',
   'Koilocytes': 'koilocytes',
+  // respiratory
+  'Alveolar macrophages': 'alveolar macrophages',
+  'Benign bronchial epithelium': 'benign ciliated bronchial epithelial cells',
+  'Ciliocytophthoria': 'ciliocytophthoria',
+  'Goblet-cell hyperplasia': 'goblet-cell hyperplasia',
+  'Squamous metaplasia': 'benign squamous metaplastic cells',
+  'Reactive / reparative atypia': 'reactive / reparative bronchial epithelial atypia',
+  'Curschmann spirals': 'Curschmann spirals',
+  'Charcot-Leyden crystals': 'Charcot-Leyden crystals',
+  'Creola bodies': 'Creola bodies',
+  'Ferruginous bodies': 'ferruginous bodies',
+  'Acute inflammation': 'numerous neutrophils (acute inflammatory exudate)',
+  'Granuloma': 'epithelioid granulomas',
+  'Fungal elements': 'fungal elements',
+  'Pneumocystis': 'frothy eosinophilic exudates containing cysts morphologically consistent with Pneumocystis jirovecii',
+  'Viral cytopathic effect': 'viral cytopathic changes',
+  'Three-dimensional glandular clusters': 'three-dimensional clusters of atypical glandular cells',
+  'Keratinised atypical squamous cells': 'keratinised atypical squamous cells with dense orangeophilic cytoplasm',
+  'Small cells with nuclear moulding': 'cohesive clusters of small hyperchromatic cells with nuclear moulding and scant cytoplasm',
+  // joint fluid
+  'Acute inflammation (neutrophils)': 'numerous neutrophils',
+  'Histiocytes / macrophages': 'histiocytes / macrophages',
+  'Synovial lining cells': 'benign synovial lining cells',
+  'Fibrin': 'fibrin',
+  'Foreign-body / multinucleated giant cells': 'multinucleated giant cells',
+  'Atypical cells': 'atypical cells',
+  'Malignant cells': 'malignant cells',
+  // CSF
+  'Monocytes / macrophages': 'monocytes / macrophages',
+  'Haemosiderin-laden macrophages / erythrophagocytosis': 'haemosiderin-laden macrophages with erythrophagocytosis',
+  'Ependymal / choroid plexus cells': 'benign ependymal / choroid plexus cells',
+  'Clusters of malignant epithelial cells': 'cohesive clusters of malignant epithelial cells',
+  'Discohesive atypical lymphoid / blast cells': 'a discohesive population of atypical lymphoid / blast-like cells',
+  'Mitotic figures': 'mitotic figures',
 };
 
 // Nuclear / cytoplasmic features are grouped as "<cells> showing X, Y and Z" after the
 // background and architectural features, so the sentence reads as a description of cells.
 const NUCLEAR_FEATS = new Set(['Nuclear enlargement and pallor', 'Nuclear grooves', 'Intranuclear pseudoinclusions', 'Marked pleomorphism', 'Mitoses', 'N:C ratio 0.7 or more', 'Hyperchromasia', 'Irregular nuclear membranes', 'Coarse chromatin', 'Prominent nucleoli', 'Vacuolated cytoplasm', 'Plasmacytoid cells with salt-and-pepper chromatin']);
-const CELL_NOUN = { thyroid_fna: 'follicular cells', urine_cytology: 'atypical urothelial cells', effusion_cytology: 'atypical cells', lymph_node_fna: 'atypical cells', salivary_fna: 'epithelial cells' };
+const CELL_NOUN = { thyroid_fna: 'follicular cells', urine_cytology: 'atypical urothelial cells', effusion_cytology: 'atypical cells', lymph_node_fna: 'atypical cells', salivary_fna: 'epithelial cells', respiratory_cytology: 'atypical cells', joint_fluid_cytology: 'atypical cells', csf_cytology: 'atypical cells' };
 
 function featureClause(v, id) {
   const all = arr(v.features);
@@ -356,6 +464,15 @@ export const SYDNEY = {
   'L3. Atypical cells of undetermined significance': { code: 'L3', name: 'Atypical cells of undetermined significance' },
   'L4. Suspicious for malignancy': { code: 'L4', name: 'Suspicious for malignancy' },
   'L5. Malignant': { code: 'L5', name: 'Malignant' },
+};
+
+export const PSC_RESPIRATORY = {
+  'Non-diagnostic': { roman: 'I', name: 'Non-diagnostic', rom: '40-43%' },
+  'Negative for malignancy': { roman: 'II', name: 'Negative for malignancy', rom: '20-38%' },
+  'Atypical': { roman: 'III', name: 'Atypical', rom: '44-54%' },
+  'Neoplasm': { roman: 'IV', name: 'Neoplasm' },
+  'Suspicious for malignancy': { roman: 'V', name: 'Suspicious for malignancy', rom: '82-88%' },
+  'Malignant': { roman: 'VI', name: 'Malignant', rom: '87-98%' },
 };
 
 export const CERVICAL = [
@@ -640,9 +757,80 @@ function cervicalFindings(v) {
   return [...known, ...other];
 }
 
+function respiratoryMalignantLabel(v) {
+  if (v.malignantType === 'Other malignancy') return stripDot(v.otherMalignancy) || 'malignancy';
+  return stripDot(v.malignantType) || 'malignancy';
+}
+
+function respiratoryIhcSentence(v) {
+  const markers = [
+    ['TTF-1', v.ihcTtf1],
+    ['p40', v.ihcP40],
+    ['napsin A', v.ihcNapsin],
+    ['synaptophysin', v.ihcSyn],
+    ['chromogranin A', v.ihcCg],
+    ['INSM1', v.ihcInsm1],
+    ['CK7', v.ihcCk7],
+    ['CK20', v.ihcCk20],
+  ];
+  const pos = [];
+  const focal = [];
+  const neg = [];
+  for (const [name, val] of markers) {
+    if (val === 'Positive') pos.push(name);
+    else if (val === 'Focal positive') focal.push(name);
+    else if (val === 'Negative') neg.push(name);
+  }
+  const bits = [];
+  if (pos.length) bits.push(`positive for ${joinList(pos)}`);
+  if (focal.length) bits.push(`focally positive for ${joinList(focal)}`);
+  if (neg.length) bits.push(`negative for ${joinList(neg)}`);
+  if (!bits.length) return '';
+  const cell = v.category === 'Malignant' || v.category === 'Neoplasm' ? 'tumour cells' : 'atypical cells';
+  return `Immunostaining on the cell block shows the ${cell} to be ${joinList(bits)}.`;
+}
+
+function jointCellCountSentence(v) {
+  const total = num(v.wbcCount);
+  const diff = [];
+  if (num(v.neutrophilsPct) !== null) diff.push(`${num(v.neutrophilsPct)}% neutrophils`);
+  if (num(v.lymphocytesPct) !== null) diff.push(`${num(v.lymphocytesPct)}% lymphocytes`);
+  if (num(v.monocytesPct) !== null) diff.push(`${num(v.monocytesPct)}% monocytes / macrophages`);
+  if (total !== null && diff.length) return `The total nucleated cell count is ${total}/mm3 (${joinList(diff)}).`;
+  if (total !== null) return `The total nucleated cell count is ${total}/mm3.`;
+  if (diff.length) return `The differential cell count comprises ${joinList(diff)}.`;
+  return '';
+}
+
+const JOINT_CRYSTAL_TEXT = {
+  'None seen': 'Polarised-light microscopy shows no birefringent crystals.',
+  'Monosodium urate (negatively birefringent needles)': 'Polarised-light microscopy shows needle-shaped, strongly negatively birefringent crystals consistent with monosodium urate.',
+  'Calcium pyrophosphate dihydrate (positively birefringent rhomboids)': 'Polarised-light microscopy shows rhomboid, weakly positively birefringent crystals consistent with calcium pyrophosphate dihydrate (CPPD).',
+  'Both monosodium urate and calcium pyrophosphate': 'Polarised-light microscopy shows both needle-shaped, strongly negatively birefringent crystals (monosodium urate) and rhomboid, weakly positively birefringent crystals (calcium pyrophosphate dihydrate).',
+  'Not assessed': '',
+};
+
+function csfCellCountSentence(v) {
+  const wbc = num(v.cellCount);
+  const rbc = num(v.rbcCount);
+  if (wbc !== null && rbc !== null) return `The nucleated cell count is ${wbc}/mm3 with ${rbc} red blood ${plural(rbc, 'cell')}/mm3.`;
+  if (wbc !== null) return `The nucleated cell count is ${wbc}/mm3.`;
+  if (rbc !== null) return `The red blood cell count is ${rbc}/mm3.`;
+  return '';
+}
+
+function csfMalignantLabel(v) {
+  const m = stripDot(v.malignantType) || 'malignancy';
+  if (m === 'Primary CNS tumour' && stripDot(v.primaryCnsDetail)) {
+    return `primary CNS tumour (${stripDot(v.primaryCnsDetail)})`;
+  }
+  return m;
+}
+
 function isNonDiagnostic(v, id) {
   const c = v.category || '';
   if (id === 'cervical_cytology') return (v.adequacy || '').startsWith('Unsatisfactory');
+  if (NO_SYSTEM_IDS.has(id)) return v.interpretation === 'Non-diagnostic';
   return /^I\.\s|^L1\.|^Non-diagnostic/.test(c);
 }
 
@@ -655,6 +843,7 @@ function categoryTag(v, id) {
     case 'effusion_cytology': { const e = TIS[c]; return e ? `TIS: ${e.name}` : ''; }
     case 'lymph_node_fna': { const e = SYDNEY[c]; return e ? `Sydney System ${e.code}: ${e.name}` : ''; }
     case 'cervical_cytology': { const a = CERVICAL_ABBR[v.interpretation]; return a ? `Bethesda 2014: ${a}` : ''; }
+    case 'respiratory_cytology': { const e = PSC_RESPIRATORY[c]; return e ? `PSC: ${e.name}` : ''; }
     default: return '';
   }
 }
@@ -728,6 +917,36 @@ function interpretation(v, id) {
       if (i === 'Adenocarcinoma') return `Features are those of ${o ? `${lower1(o)} ` : ''}adenocarcinoma.`;
       return 'Features are those of a malignant neoplasm.';
     }
+    case 'respiratory_cytology': {
+      if (c === 'Negative for malignancy') return 'There is no evidence of malignancy.';
+      if (c === 'Atypical') return 'The atypical cells are insufficient in number or degree for a more definitive interpretation.';
+      if (c === 'Neoplasm') return `Features are those of ${sub('neoplasmType') || 'a neoplasm'}.`;
+      if (c === 'Suspicious for malignancy') return `Features are suspicious for ${withArticle(respiratoryMalignantLabel(v))}, but fall short of a definitive diagnosis.`;
+      if (c === 'Malignant') {
+        const fav = v.malignantType === 'Metastatic carcinoma' && v.favourPrimary && v.favourPrimary !== 'Not stated' ? `, ${lower1(v.favourPrimary)}` : '';
+        return `Features are those of ${withArticle(respiratoryMalignantLabel(v))}${fav}.`;
+      }
+      return '';
+    }
+    case 'joint_fluid_cytology': {
+      const i = v.interpretation || 'No malignant cells';
+      if (i === 'No malignant cells') return 'There is no evidence of malignancy.';
+      if (i === 'Acute inflammatory exudate; no malignant cells') return 'The features are those of an acute inflammatory exudate; there is no evidence of malignancy.';
+      if (i === 'Atypical cells present') return 'Atypical cells are present; clinical and histological correlation is advised.';
+      if (i === 'Malignant cells present') return `Malignant cells are present${stripDot(v.malignantDetail) ? `, consistent with ${withArticle(v.malignantDetail)}` : ''}.`;
+      return '';
+    }
+    case 'csf_cytology': {
+      const i = v.interpretation || 'Negative for malignancy';
+      if (i === 'Negative for malignancy') return 'There is no evidence of malignancy.';
+      if (i === 'Atypical cells present') return 'Atypical cells are present, insufficient for a definitive diagnosis of malignancy.';
+      if (i === 'Suspicious for malignancy') return `Features are suspicious for ${withArticle(csfMalignantLabel(v))}, but fall short of a definitive diagnosis.`;
+      if (i === 'Malignant') {
+        const fav = v.malignantType === 'Metastatic carcinoma' && v.favourPrimary && v.favourPrimary !== 'Not stated' ? `, ${lower1(v.favourPrimary)}` : '';
+        return `Features are those of ${withArticle(csfMalignantLabel(v))}${fav}.`;
+      }
+      return '';
+    }
     default: return '';
   }
 }
@@ -758,8 +977,22 @@ export function microscopy(part, ctx) {
     if (feats) first += ` and ${verb.shows} ${feats}`;
     sentences.push(`${first.replace(/,$/, '')}.`);
   }
+  if (id === 'joint_fluid_cytology') {
+    const cc = jointCellCountSentence(v);
+    if (cc) sentences.push(cc);
+    const cr = JOINT_CRYSTAL_TEXT[v.crystals];
+    if (cr) sentences.push(cr);
+  }
+  if (id === 'csf_cytology') {
+    const cc = csfCellCountSentence(v);
+    if (cc) sentences.push(cc);
+  }
   const extra = stripDot(v.additionalFindings);
   if (extra) sentences.push(`${extra}.`);
+  if (id === 'respiratory_cytology' && !nd) {
+    const ihc = respiratoryIhcSentence(v);
+    if (ihc) sentences.push(ihc);
+  }
   const anc = stripDot(v.ancillary);
   if (anc) sentences.push(`${anc}.`);
   if (!nd) {
@@ -784,6 +1017,7 @@ function diagnosisText(v, id) {
   const up = (s) => stripDot(s).toUpperCase();
   const tag = categoryTag(v, id);
   const withTag = (t) => (tag ? `${stripDot(t).toUpperCase()} (${tag})` : stripDot(t).toUpperCase());
+  const withTagRaw = (t) => (tag ? `${stripDot(t)} (${tag})` : stripDot(t));
   const ndReason = lower1(stripDot(v.inadequacyReason));
   switch (id) {
     case 'thyroid_fna': {
@@ -844,6 +1078,69 @@ function diagnosisText(v, id) {
       if (i === CERVICAL[0] && orgs.length) text += `; ${joinList(orgs.map((o) => FEATURE_TEXT[o]))}`;
       return abbr && abbr !== text ? `${text} (${abbr})` : text;
     }
+    case 'respiratory_cytology': {
+      if (c === 'Non-diagnostic') {
+        if (/^squamous cells only/i.test(ndReason)) {
+          return withTag('NON-DIAGNOSTIC, SQUAMOUS CELLS ONLY, NO ALVEOLAR MACROPHAGES; NOT REPRESENTATIVE OF THE LOWER RESPIRATORY TRACT');
+        }
+        return withTag(`NON-DIAGNOSTIC${ndReason ? `, ${ndReason}` : ''}`);
+      }
+      if (c === 'Negative for malignancy') {
+        const feats = arr(v.features);
+        const extras = [];
+        if (feats.includes('Pneumocystis')) extras.push('Pneumocystis jirovecii identified');
+        if (feats.includes('Fungal elements')) extras.push('FUNGAL ELEMENTS PRESENT');
+        if (feats.includes('Granuloma')) extras.push('GRANULOMATOUS INFLAMMATION');
+        if (feats.includes('Viral cytopathic effect')) extras.push('VIRAL CYTOPATHIC EFFECT');
+        return withTagRaw(`NEGATIVE FOR MALIGNANCY${extras.length ? `; ${extras.join('; ')}` : ''}`);
+      }
+      if (c === 'Atypical') return withTag('ATYPICAL CELLS PRESENT');
+      if (c === 'Neoplasm') return withTag(v.neoplasmType || 'Neoplasm');
+      if (c === 'Suspicious for malignancy') return withTag(`SUSPICIOUS FOR ${up(respiratoryMalignantLabel(v))}`);
+      if (c === 'Malignant') {
+        const fav = v.malignantType === 'Metastatic carcinoma' && v.favourPrimary && v.favourPrimary !== 'Not stated' ? `, ${lower1(v.favourPrimary)}` : '';
+        return withTag(`${respiratoryMalignantLabel(v)}${fav}`);
+      }
+      return 'SEE MICROSCOPY';
+    }
+    case 'joint_fluid_cytology': {
+      const i = v.interpretation || 'No malignant cells';
+      if (i === 'Non-diagnostic') return `NON-DIAGNOSTIC${ndReason ? `, ${ndReason.toUpperCase()}` : ''}`;
+      const crystalDxMap = {
+        'Monosodium urate (negatively birefringent needles)': 'MONOSODIUM URATE CRYSTALS IDENTIFIED (consistent with gout)',
+        'Calcium pyrophosphate dihydrate (positively birefringent rhomboids)': 'CALCIUM PYROPHOSPHATE DIHYDRATE CRYSTALS IDENTIFIED (consistent with pseudogout / CPPD)',
+        'Both monosodium urate and calcium pyrophosphate': 'MONOSODIUM URATE AND CALCIUM PYROPHOSPHATE DIHYDRATE CRYSTALS IDENTIFIED',
+        'None seen': 'NO CRYSTALS IDENTIFIED',
+        'Not assessed': '',
+      };
+      const crDx = crystalDxMap[v.crystals] ?? '';
+      const hasCrystal = v.crystals && v.crystals !== 'None seen' && v.crystals !== 'Not assessed';
+      if (i === 'Malignant cells present') {
+        const m = `MALIGNANT CELLS PRESENT${stripDot(v.malignantDetail) ? ` (${up(v.malignantDetail)})` : ''}`;
+        return hasCrystal ? `${m}; ${crDx}` : m;
+      }
+      if (i === 'Atypical cells present') {
+        const a = `ATYPICAL CELLS PRESENT${stripDot(v.malignantDetail) ? ` (${stripDot(v.malignantDetail)})` : ''}`;
+        return hasCrystal ? `${a}; ${crDx}` : a;
+      }
+      if (i === 'Acute inflammatory exudate; no malignant cells') {
+        if (hasCrystal) return `${crDx}; ACUTE INFLAMMATORY EXUDATE; NO MALIGNANT CELLS`;
+        return crDx ? `ACUTE INFLAMMATORY EXUDATE; ${crDx}; NO MALIGNANT CELLS` : 'ACUTE INFLAMMATORY EXUDATE; NO MALIGNANT CELLS';
+      }
+      return crDx ? `${crDx}; NO MALIGNANT CELLS` : 'NO MALIGNANT CELLS';
+    }
+    case 'csf_cytology': {
+      const i = v.interpretation || 'Negative for malignancy';
+      if (i === 'Non-diagnostic') return `NON-DIAGNOSTIC${ndReason ? `, ${ndReason.toUpperCase()}` : ''}`;
+      if (i === 'Negative for malignancy') return 'NEGATIVE FOR MALIGNANCY';
+      if (i === 'Atypical cells present') return 'ATYPICAL CELLS PRESENT';
+      if (i === 'Suspicious for malignancy') return `SUSPICIOUS FOR ${up(csfMalignantLabel(v))}`;
+      if (i === 'Malignant') {
+        const fav = v.malignantType === 'Metastatic carcinoma' && v.favourPrimary && v.favourPrimary !== 'Not stated' ? `, ${lower1(v.favourPrimary)}` : '';
+        return up(`${csfMalignantLabel(v)}${fav}`);
+      }
+      return 'SEE MICROSCOPY';
+    }
     default: return 'SEE MICROSCOPY';
   }
 }
@@ -866,20 +1163,26 @@ export function validate(part, ctx) {
   const out = [];
   const err = (m) => out.push({ level: 'error', message: m });
   const warn = (m) => out.push({ level: 'warn', message: m });
+  const info = (m) => out.push({ level: 'info', message: m });
   const c = v.category || '';
   const a = v.adequacy || '';
   const nd = isNonDiagnostic(v, id);
   const inadequate = /^Inadequate|^Unsatisfactory|^Non-diagnostic/.test(a);
 
-  if (id !== 'cervical_cytology') {
+  if (id !== 'cervical_cytology' && !NO_SYSTEM_IDS.has(id)) {
     if (inadequate && !nd) err('Adequacy is inadequate but the category is not the non-diagnostic category.');
     if (nd && !inadequate) warn('Non-diagnostic category selected but adequacy is marked adequate. Confirm the category.');
     if (nd && !stripDot(v.inadequacyReason)) warn('State the reason for inadequacy.');
     if (!c) err('Select a diagnostic category.');
   }
+  if (NO_SYSTEM_IDS.has(id)) {
+    if (inadequate && !nd) err('Adequacy is inadequate but the interpretation is not Non-diagnostic.');
+    if (nd && !inadequate) warn('Non-diagnostic interpretation selected but adequacy is marked adequate. Confirm adequacy.');
+    if (nd && !stripDot(v.inadequacyReason)) warn('State the reason for inadequacy.');
+  }
   const c2 = prepCounts(v);
   if (id !== 'cervical_cytology' && !c2.smears && !c2.lbc && !c2.cs && !c2.cb) warn('No preparations counted; the microscopy will read "The preparations".');
-  if (FLUID_IDS.has(id) && !stripDot(v.volume)) warn('Fluid volume not stated.');
+  if ((FLUID_IDS.has(id) || NO_SYSTEM_IDS.has(id)) && !stripDot(v.volume)) warn('Fluid volume not stated.');
 
   const feats = arr(v.features);
   const has = (f) => feats.includes(f);
@@ -919,7 +1222,67 @@ export function validate(part, ctx) {
     if ([CERVICAL[2], CERVICAL[4], CERVICAL[5], CERVICAL[6]].includes(i) && v.hpv === 'Negative for high-risk HPV') warn('A high grade squamous interpretation with a negative high-risk HPV result: confirm both.');
     if (has('Glandular cells post hysterectomy') && a === 'Satisfactory') warn('Glandular cells post hysterectomy are ticked, but the adequacy states that a transformation zone component is present; a vault sample has none.');
   }
+  if (id === 'respiratory_cytology') {
+    const isSputum = /^sputum/i.test(v.specimenType || 'Sputum (spontaneous)');
+    if (isSputum && !inadequate && c === 'Negative for malignancy' && !has('Alveolar macrophages') && !has('Haemosiderin-laden macrophages')) {
+      warn('Sputum is marked adequate and negative without alveolar macrophages ticked; alveolar macrophages are required to confirm lower respiratory tract sampling.');
+    }
+    if (nd && /^Squamous cells only/i.test(v.inadequacyReason || '') && (has('Alveolar macrophages') || has('Haemosiderin-laden macrophages'))) {
+      warn('Inadequacy reason states no alveolar macrophages, but alveolar or haemosiderin-laden macrophages are ticked.');
+    }
+    if (c === 'Negative for malignancy' && (has('Three-dimensional glandular clusters') || has('Keratinised atypical squamous cells') || has('Small cells with nuclear moulding') || has('Marked pleomorphism'))) {
+      warn('Malignant cytomorphological features are ticked while the category is Negative for malignancy.');
+    }
+    if ((c === 'Malignant' || c === 'Suspicious for malignancy') && !stripDot(v.malignantType)) warn('Select the malignant category.');
+    if (c === 'Malignant' && v.malignantType === 'Squamous cell carcinoma' && v.ihcTtf1 === 'Positive' && v.ihcP40 === 'Negative') {
+      warn('Squamous cell carcinoma selected with TTF-1 positive and p40 negative cell-block IHC; confirm classification.');
+    }
+    if (c === 'Malignant' && v.malignantType === 'Adenocarcinoma' && v.ihcP40 === 'Positive' && v.ihcTtf1 === 'Negative') {
+      warn('Adenocarcinoma selected with p40 positive and TTF-1 negative cell-block IHC; confirm classification.');
+    }
+    if (has('Pneumocystis') && !/GMS|silver|Giemsa|Toluidine|immunofluorescence/i.test(v.ancillary || '') && !v.stainsPending) {
+      info('Pneumocystis ticked: record confirmatory GMS / special stain findings in ancillary studies or tick stains pending.');
+    }
+  }
+  if (id === 'joint_fluid_cytology') {
+    const i = v.interpretation || 'No malignant cells';
+    if (v.crystals === 'Not assessed') warn('Crystal examination under polarised light is marked Not assessed; confirm whether polarised-light microscopy was performed.');
+    const pctSum = (num(v.neutrophilsPct) || 0) + (num(v.lymphocytesPct) || 0) + (num(v.monocytesPct) || 0);
+    if (pctSum > 100) warn(`Differential cell count percentages sum to ${pctSum}% (exceeds 100%).`);
+    if (v.appearance === 'Purulent' && !has('Acute inflammation (neutrophils)')) warn('Appearance is purulent but acute inflammation (neutrophils) is not ticked.');
+    if (num(v.wbcCount) !== null && num(v.wbcCount) >= 50000) {
+      info('Total nucleated cell count is >= 50,000/mm3; strongly correlate with Gram stain and microbiological culture to exclude septic arthritis.');
+    }
+    if (i === 'No malignant cells' && has('Malignant cells')) warn('Malignant cells are ticked while interpretation is No malignant cells.');
+  }
+  if (id === 'csf_cytology') {
+    const i = v.interpretation || 'Negative for malignancy';
+    const vol = num(v.volume);
+    if (vol !== null && vol < CSF_LOW_VOLUME_ML) {
+      info(`Low CSF sample volume (${vol} ml; below the ${CSF_LOW_VOLUME_ML} ml adequacy threshold): sensitivity for leptomeningeal malignancy is reduced; low-volume sampling caveat auto-activated.`);
+    }
+    if (i === 'Negative for malignancy' && (has('Malignant cells') || has('Clusters of malignant epithelial cells') || has('Discohesive atypical lymphoid / blast cells'))) {
+      warn('Malignant cytomorphological features are ticked while interpretation is Negative for malignancy.');
+    }
+    if ((i === 'Malignant' || i === 'Suspicious for malignancy') && v.malignantType === 'Lymphoma / leukaemic infiltrate' && !/flow|immunophenotyp|CD\d+/i.test(v.ancillary || '')) {
+      info('Lymphoma / leukaemic infiltrate selected: ensure flow cytometry immunophenotyping correlation is recorded or requested.');
+    }
+  }
   return out;
 }
 
-export default { specimenName, macro, microscopy, diagnosis, validate };
+export function flags(parts, ctx) {
+  const id = templateId(ctx);
+  const out = [];
+  if (id === 'csf_cytology') {
+    const lowVol = (parts || []).some((p) => {
+      const v = p.values || {};
+      const vol = num(v.volume);
+      return (vol !== null && vol < CSF_LOW_VOLUME_ML) || v.adequacy === 'Adequate, limited by low volume / low cellularity';
+    });
+    if (lowVol) out.push('csf_low_volume');
+  }
+  return out;
+}
+
+export default { specimenName, macro, microscopy, diagnosis, validate, flags };

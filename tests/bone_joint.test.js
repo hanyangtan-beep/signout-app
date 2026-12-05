@@ -408,7 +408,7 @@ test('intake: specimen, procedure and site are pre-filled from the line', () => 
 });
 
 test('intake: fluid, nodes, jaws, marrow, digits, ossicles and vessels keep their own route', () => {
-  assert.equal(route('Joint fluid, right knee').templateId, 'effusion_cytology');
+  assert.equal(route('Joint fluid, right knee').templateId, 'joint_fluid_cytology');
   assert.equal(route('Iliac lymph node, excision').templateId, 'lymph_node');
   assert.equal(route('Stomach, body, biopsy').templateId, 'gastric_biopsy');
   for (const line of ['Mandible, biopsy', 'Bone marrow trephine', 'Right thumb, bone, excision', 'Left malleus', 'Left femoral artery, endarterectomy', 'Right below knee amputation', 'Skin, right knee, excision']) {

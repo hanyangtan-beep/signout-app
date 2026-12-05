@@ -1,0 +1,804 @@
+{
+ "id": "csf_cytology",
+ "version": 1,
+ "style": {
+  "british": true
+ },
+ "name": "CSF cytology",
+ "shortName": "CSF · cytology",
+ "label": "CSF cytology",
+ "organ": "Cerebrospinal fluid",
+ "system": "Cytology",
+ "kind": "cytology",
+ "rank": 690,
+ "aliases": [
+  "csf",
+  "cerebrospinal fluid",
+  "lumbar puncture",
+  "lp",
+  "ventricular fluid",
+  "shunt fluid",
+  "cisternal",
+  "leptomeningeal"
+ ],
+ "match": {
+  "site": [
+   "CSF",
+   "cerebrospinal fluid",
+   "cerebrospinal",
+   "lumbar puncture",
+   "ventricular fluid",
+   "cisternal fluid",
+   "shunt fluid",
+   "Ommaya"
+  ],
+  "procedure": [
+   "CSF",
+   "cerebrospinal fluid",
+   "lumbar puncture",
+   "LP",
+   "fluid",
+   "cytology",
+   "tap",
+   "shunt",
+   "aspirate",
+   "aspiration"
+  ],
+  "clinical": [
+   "leptomeningeal",
+   "meningitis",
+   "CNS lymphoma",
+   "leukaemia",
+   "leukemia",
+   "meningeal",
+   "carcinomatosis",
+   "medulloblastoma"
+  ],
+  "exclude": [
+   "pleural",
+   "peritoneal",
+   "ascitic",
+   "pericardial",
+   "joint",
+   "synovial",
+   "sputum",
+   "bronchial",
+   "BAL",
+   "biopsy",
+   "biopsies",
+   "bx",
+   "resection",
+   "excision",
+   "craniotomy",
+   "frozen",
+   "FS",
+   "skin",
+   "punch"
+  ],
+  "bare": true,
+  "bias": 2,
+  "fill": [
+   {
+    "field": "specimenType",
+    "from": "map",
+    "map": [
+     [
+      "\\blumbar\\s+puncture\\b|\\bLP\\b",
+      "Lumbar puncture"
+     ],
+     [
+      "\\bventricular\\b|\\bEVD\\b|\\bventriculostomy\\b",
+      "Ventricular"
+     ],
+     [
+      "\\bcisternal\\b",
+      "Cisternal"
+     ],
+     [
+      "\\bshunt\\b|\\breservoir\\b|\\bOmmaya\\b|\\bVP\\s+shunt\\b",
+      "Shunt / reservoir"
+     ]
+    ]
+   }
+  ]
+ },
+ "specimenNoun": "CSF specimen",
+ "maxParts": 4,
+ "generator": "cytology",
+ "source": "Cerebrospinal fluid (CSF) cytology with cytocentrifuge preparation, optional cell count, malignant category guidance (metastatic carcinoma, lymphoma / leukaemic infiltrate, primary CNS tumour) and low-volume sampling caveat. No reporting-system category line is used in house practice.",
+ "caseFields": [],
+ "options": [
+  {
+   "$use": "includeHeader"
+  },
+  {
+   "id": "macro",
+   "label": "Generate the preparations line (received / processed as)",
+   "type": "checkbox",
+   "default": true
+  }
+ ],
+ "fields": [
+  {
+   "id": "specimenType",
+   "label": "Specimen",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Lumbar puncture",
+    "Ventricular",
+    "Cisternal",
+    "Shunt / reservoir"
+   ],
+   "default": "Not specified"
+  },
+  {
+   "id": "specimenName",
+   "label": "Further site / route detail (optional)",
+   "type": "text",
+   "default": "",
+   "placeholder": "e.g. Ommaya reservoir / external ventricular drain"
+  },
+  {
+   "id": "volume",
+   "label": "Volume (ml)",
+   "type": "text",
+   "default": "3",
+   "group": "Preparations",
+   "placeholder": "5",
+   "help": "Volumes below 2 ml reduce sensitivity for leptomeningeal malignancy and trigger the low-volume sampling caveat."
+  },
+  {
+   "id": "appearance",
+   "label": "Appearance",
+   "type": "select",
+   "options": [
+    "Clear and colourless",
+    "Slightly turbid",
+    "Turbid",
+    "Xanthochromic",
+    "Blood-stained",
+    "Haemorrhagic"
+   ],
+   "default": "Clear and colourless",
+   "group": "Preparations"
+  },
+  {
+   "id": "cytospin",
+   "label": "Cytocentrifuge (cytospin) slides",
+   "type": "number",
+   "default": 2,
+   "group": "Preparations"
+  },
+  {
+   "$use": "lbc"
+  },
+  {
+   "$use": "cellBlock",
+   "default": 0
+  },
+  {
+   "id": "cellCount",
+   "label": "Nucleated cell count (/mm³)",
+   "type": "number",
+   "default": "",
+   "group": "Cell count (optional)",
+   "placeholder": "e.g. 4"
+  },
+  {
+   "id": "rbcCount",
+   "label": "Red blood cell count (/mm³)",
+   "type": "number",
+   "default": "",
+   "group": "Cell count (optional)",
+   "placeholder": "e.g. 0"
+  },
+  {
+   "id": "adequacy",
+   "label": "Adequacy",
+   "type": "select",
+   "options": [
+    "Adequate",
+    "Adequate, limited by low volume / low cellularity",
+    "Inadequate"
+   ],
+   "default": "Adequate",
+   "group": "Adequacy"
+  },
+  {
+   "id": "inadequacyReason",
+   "label": "Reason for inadequacy",
+   "type": "select",
+   "options": [
+    "Acellular specimen",
+    "Scant volume / virtually acellular",
+    "Degenerate cells only",
+    "Obscuring blood"
+   ],
+   "default": "Acellular specimen",
+   "group": "Adequacy",
+   "showIf": {
+    "field": "adequacy",
+    "is": "Inadequate"
+   }
+  },
+  {
+   "id": "features",
+   "label": "Microscopic findings",
+   "type": "multiselect",
+   "options": [
+    "Lymphocytes",
+    "Neutrophils",
+    "Monocytes / macrophages",
+    "Eosinophils",
+    "Red blood cells",
+    "Haemosiderin-laden macrophages / erythrophagocytosis",
+    "Ependymal / choroid plexus cells",
+    "Atypical cells",
+    "Malignant cells",
+    "Clusters of malignant epithelial cells",
+    "Discohesive atypical lymphoid / blast cells",
+    "Mitotic figures"
+   ],
+   "default": [
+    "Lymphocytes",
+    "Monocytes / macrophages"
+   ],
+   "group": "Microscopy",
+   "reference": {
+    "title": "CSF cytological features, contaminants and organisms",
+    "intro": "Visual guide to normal CSF cellular elements, macrophage mimics, haemosiderin-laden macrophages, choroid plexus contaminants, inflammatory pleocytosis, Cryptococcus and malignant cells. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Normal lymphocytes, monocytes and benign macrophage mimics",
+      "points": [
+       "Normal CSF displays a paucicellular background of small mature lymphocytes and benign monocytes/macrophages with reniform nuclei and moderate pale grey-blue cytoplasm",
+       "Foamy signet-ring-like macrophages are common after CNS injury, stroke or shunt placement and are separated from signet-ring carcinoma by bland smooth nuclear outlines and uniform fine chromatin"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/normal_csf_cells.jpg",
+        "caption": "Normal paucicellular CSF cytospin: two benign monocytes with reniform nuclei and moderate pale cytoplasm alongside one small mature lymphocyte at upper right in a clean background (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CSF_normal_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/macrophage_signet_mimic.jpg",
+        "caption": "Benign CSF macrophage mimic: large vacuolated signet-ring-like foamy macrophage with an eccentric bland nucleus beside a normal monocyte/macrophage (lower left) and segmented neutrophils (Wright stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Signet-ring-cell-like_foamy_macrophage_and_normal_macrophage.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Erythrophagocytosis and haemosiderin-laden macrophages (siderophages)",
+      "points": [
+       "Macrophages containing intact or ghost red blood cells (erythrophages) appear within hours of CNS haemorrhage, followed by coarse haemosiderin granules (siderophages) within 2–3 days",
+       "Strong blue cytoplasmic staining on Prussian blue (Perls) confirms true prior subarachnoid or intraventricular haemorrhage rather than fresh blood from a traumatic lumbar puncture"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/siderophage_csf_pappenheim.jpg",
+        "caption": "Subarachnoid haemorrhage in CSF: haemosiderin-laden macrophage (siderophage) containing coarse dark blue-black pigment granules and an engulfed ghost erythrocyte vacuole amidst abundant background red blood cells (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Siderophage_CSF_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/siderophage_csf_prussian_blue.jpg",
+        "caption": "Subarachnoid haemorrhage confirmed on iron stain: CSF macrophage packed with intense Prussian blue-positive intracytoplasmic haemosiderin amidst erythrocytes, supporting prior haemorrhage over a traumatic tap (Prussian blue stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Siderophage_iron_stain_CSF.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Procedural contaminants — choroid plexus and ependymal cells",
+      "points": [
+       "Benign choroid plexus and ependymal cells appear as tight uniform clusters or small papillary sheets of cuboidal cells with round bland nuclei, chiefly in ventricular, shunt/reservoir or cisternal CSF",
+       "Lumbar puncture may rarely introduce skin squames, chondrocytes from intervertebral disc cartilage or bone marrow precursors (blasts/megakaryocytes) if the needle enters a vertebral body"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/choroid_plexus_epithelium.jpg",
+        "caption": "Normal human choroid plexus tissue reference: uniform cuboidal epithelial monolayer with bland round nuclei over fibrovascular cores — the anatomical source of benign cohesive epithelial contaminant clusters in ventricular or shunt CSF (H&E).",
+        "credit": "Tulemo, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Choroid_plexus_(human).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Inflammatory pleocytosis and opportunistic fungal organisms",
+      "points": [
+       "Neutrophilic pleocytosis indicates acute bacterial (or early viral/chemical) meningitis; polymorphous lymphocytic pleocytosis with activated lymphocytes and monocytes suggests viral, tuberculous or fungal meningitis",
+       "Screen carefully for Cryptococcus neoformans: variably sized (5–15 µm) round-to-oval yeasts showing narrow-based budding and wide clear mucopolysaccharide capsules on Pap/Romanowsky stains, mucicarmine or India ink; correlate with cryptococcal antigen and microbiology culture"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/neutrophilic_pleocytosis_csf.jpg",
+        "caption": "Acute purulent meningitis in CSF: marked neutrophilic pleocytosis comprising dense sheets of segmented polymorphonuclear leucocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CSF_pleocytosis_neutrophils.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/viral_lymphocytic_pleocytosis_csf.jpg",
+        "caption": "Viral meningitis/encephalitis (HSV-1) in CSF: polymorphous reactive lymphocytic pleocytosis combining small mature lymphocytes, larger activated lymphocytes with basophilic cytoplasm and benign monocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HSV1_encephalitis_CSF_specimen.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/cryptococcus_csf_pap.jpg",
+        "caption": "Cryptococcus neoformans in CSF: variably sized round-to-oval yeasts exhibiting classic narrow-based teardrop budding and pale refractile gelatinous polysaccharide capsules (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningeal_Cryptococcosis,_CSF,_Pap_stain_(4409648108).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant features — foreign clusters, discohesive blasts and glial immunoreactivity",
+      "points": [
+       "Compare cohesive three-dimensional vacuolated carcinoma clusters and atypical mitoses against background benign lymphocytes, and distinguish discohesive basophilic lymphoma/leukaemic blasts from reactive viral lymphocytes with flow cytometry",
+       "Immunocytochemistry on supplementary cytospin slides or cell blocks (such as GFAP for meningeosis gliomatosa or epithelial markers for metastatic carcinoma) establishes definitive lineage"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/metastatic_carcinoma_csf.jpg",
+        "caption": "Leptomeningeal carcinomatosis in CSF: cohesive three-dimensional cluster of pleomorphic metastatic adenocarcinoma cells with prominent intracytoplasmic mucin vacuoles, eccentric hyperchromatic nuclei and a mitotic figure (lower right), contrasted against tiny mature lymphocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningiosis_carcinomatosa.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/dlbcl_csf_pappenheim.jpg",
+        "caption": "Diffuse large B-cell lymphoma involving CSF: dispersed discohesive large atypical lymphoid cells (>2.5 times small lymphocyte size) with irregular nuclei, prominent nucleoli and deeply basophilic cytoplasm amidst small benign lymphocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:NHL_b-cell_meningiosis.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/meningeosis_gliomatosa_gfap.jpg",
+        "caption": "Meningeosis gliomatosa in CSF cytospin: binucleated primary glial tumour cell highlighted by strong brown cytoplasmic GFAP immunoreactivity against a negative background of benign CSF leucocytes (GFAP immunohistochemistry).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bild_01Meningeosis_gliomatosa_20x_GFAP.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "interpretation",
+   "label": "Interpretation",
+   "type": "select",
+   "options": [
+    "Negative for malignancy",
+    "Atypical cells present",
+    "Suspicious for malignancy",
+    "Malignant",
+    "Non-diagnostic"
+   ],
+   "default": "Negative for malignancy",
+   "group": "Interpretation",
+   "reference": {
+    "title": "Cerebrospinal fluid (CSF) cytopathology — diagnostic categories",
+    "intro": "Cytomorphological benchmarks distinguishing normal CSF cells, reactive pleocytosis, haemorrhage and benign mimics from metastatic carcinoma, lymphoma/leukaemia and primary CNS tumours. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Negative for malignancy — normal CSF cells and benign mimics",
+      "points": [
+       "Normal adult CSF is paucicellular (typically 0–5 nucleated cells/µl) with sparse small mature lymphocytes and monocytes/macrophages",
+       "Vacuolated foamy macrophages can displace the nucleus eccentrically to mimic signet-ring carcinoma, but retain bland kidney-shaped nuclei, fine even chromatin and inconspicuous nucleoli",
+       "Ventricular, shunt/reservoir and paediatric cisternal samples may shed tight cohesive clusters of benign cuboidal choroid plexus or ependymal cells that should not be overcalled as metastatic adenocarcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/normal_csf_cells.jpg",
+        "caption": "Normal paucicellular CSF cytospin: two benign monocytes with reniform nuclei and moderate pale cytoplasm alongside one small mature lymphocyte at upper right in a clean background (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CSF_normal_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/macrophage_signet_mimic.jpg",
+        "caption": "Benign CSF macrophage mimic: large vacuolated signet-ring-like foamy macrophage with an eccentric bland nucleus beside a normal monocyte/macrophage (lower left) and segmented neutrophils (Wright stain).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Signet-ring-cell-like_foamy_macrophage_and_normal_macrophage.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/choroid_plexus_epithelium.jpg",
+        "caption": "Normal human choroid plexus tissue reference: uniform cuboidal epithelial monolayer with bland round nuclei over fibrovascular cores — the anatomical source of benign cohesive epithelial contaminant clusters in ventricular or shunt CSF (H&E).",
+        "credit": "Tulemo, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Choroid_plexus_(human).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Negative for malignancy — subarachnoid haemorrhage and meningitis",
+      "points": [
+       "Erythrophagocytosis and haemosiderin-laden macrophages (siderophages, confirmed with Prussian blue) establish true prior subarachnoid or intraventricular haemorrhage rather than fresh blood contamination from a traumatic lumbar puncture",
+       "Acute purulent meningitis produces dense neutrophilic pleocytosis; viral meningitis produces a polymorphous lymphocytic pleocytosis with activated immunoblast-like lymphocytes that can mimic lymphoma — correlate with flow cytometry whenever lymphoid atypia is prominent"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/siderophage_csf_pappenheim.jpg",
+        "caption": "Subarachnoid haemorrhage in CSF: haemosiderin-laden macrophage (siderophage) containing coarse dark blue-black pigment granules and an engulfed ghost erythrocyte vacuole amidst abundant background red blood cells (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Siderophage_CSF_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/siderophage_csf_prussian_blue.jpg",
+        "caption": "Subarachnoid haemorrhage confirmed on iron stain: CSF macrophage packed with intense Prussian blue-positive intracytoplasmic haemosiderin amidst erythrocytes, supporting prior haemorrhage over a traumatic tap (Prussian blue stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Siderophage_iron_stain_CSF.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/neutrophilic_pleocytosis_csf.jpg",
+        "caption": "Acute purulent meningitis in CSF: marked neutrophilic pleocytosis comprising dense sheets of segmented polymorphonuclear leucocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CSF_pleocytosis_neutrophils.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/viral_lymphocytic_pleocytosis_csf.jpg",
+        "caption": "Viral meningitis/encephalitis (HSV-1) in CSF: polymorphous reactive lymphocytic pleocytosis combining small mature lymphocytes, larger activated lymphocytes with basophilic cytoplasm and benign monocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:HSV1_encephalitis_CSF_specimen.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant — metastatic carcinoma (leptomeningeal carcinomatosis)",
+      "points": [
+       "Distinct foreign epithelial population forming cohesive three-dimensional clusters, acinar groups or large isolated cells with high N:C ratios, eccentric pleomorphic nuclei, macronucleoli, mucin vacuoles and mitotic figures",
+       "Breast carcinoma, lung adenocarcinoma and melanoma are the most frequent solid primaries; prepare a cell block for lineage and site-of-origin immunohistochemistry where cellularity allows"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/metastatic_carcinoma_csf.jpg",
+        "caption": "Leptomeningeal carcinomatosis in CSF: cohesive three-dimensional cluster of pleomorphic metastatic adenocarcinoma cells with prominent intracytoplasmic mucin vacuoles, eccentric hyperchromatic nuclei and a mitotic figure (lower right), contrasted against tiny mature lymphocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningiosis_carcinomatosa.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/metastatic_lung_carcinoma_csf.jpg",
+        "caption": "Metastatic bronchial/lung carcinoma in CSF sediment: cohesive cluster of large malignant epithelial cells displaying high N:C ratios, coarse chromatin, prominent nucleoli and deeply basophilic cytoplasm with peripheral blebbing amidst erythrocytes (Pappenheim stain).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 2.0 de",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningeosis_carcinomatosa.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant — lymphoma and leukaemic infiltrate",
+      "points": [
+       "Monotonous, predominantly discohesive population of atypical lymphoid cells (commonly >2.5 times a small mature lymphocyte) or immature blasts with irregular/clefted nuclei, prominent nucleoli and deeply basophilic cytoplasm",
+       "Because reactive viral pleocytosis and low-grade lymphomas overlap morphologically, always correlate with concurrent CSF flow cytometry immunophenotyping (or a cell-block lymphoid/myeloid panel)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/dlbcl_csf_pappenheim.jpg",
+        "caption": "Diffuse large B-cell lymphoma involving CSF: dispersed discohesive large atypical lymphoid cells (>2.5 times small lymphocyte size) with irregular nuclei, prominent nucleoli and deeply basophilic cytoplasm amidst small benign lymphocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:NHL_b-cell_meningiosis.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/lymphoma_blastoid_csf.jpg",
+        "caption": "Blastoid lymphoma / leukaemic infiltrate on CSF cytospin: crowded immature blastoid cells showing finely dispersed chromatin, irregular nuclear contours, nucleoli and scant cytoplasm (cytospin compression can impart artefactual clustering; Romanowsky stain).",
+        "credit": "Prof. Erhabor Osaro, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CSF_Lymphoma_on_CSF_cytospin_cluster_of_blastoid_cells_3.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Malignant — primary CNS tumour",
+      "points": [
+       "High-grade gliomas (meningeosis gliomatosa) shed pleomorphic glial or epithelioid tumour cells confirmed by GFAP and OLIG2 immunopositivity on cytospin or cell block",
+       "Embryonal CNS tumours (medulloblastoma, ATRT, pineoblastoma) shed densely packed small round blue cells with scant cytoplasm, karyorrhexis and nuclear moulding; correlate with neuroimaging, patient age and surgical history"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/meningeosis_gliomatosa_gfap.jpg",
+        "caption": "Meningeosis gliomatosa in CSF cytospin: binucleated primary glial tumour cell highlighted by strong brown cytoplasmic GFAP immunoreactivity against a negative background of benign CSF leucocytes (GFAP immunohistochemistry).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bild_01Meningeosis_gliomatosa_20x_GFAP.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/medulloblastoma_smear.jpg",
+        "caption": "Medulloblastoma cytomorphology (intraoperative smear reference): hypercellular small round blue embryonal tumour cells with scant cytoplasm, hyperchromatic angular nuclei and prominent nuclear moulding — the prototype primary CNS embryonal neoplasm shedding into CSF (H&E smear).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Medulloblastoma_HE_x200.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "malignantType",
+   "label": "Malignant category",
+   "type": "select",
+   "options": [
+    "Metastatic carcinoma",
+    "Lymphoma / leukaemic infiltrate",
+    "Primary CNS tumour",
+    "Metastatic melanoma",
+    "Other malignancy"
+   ],
+   "default": "Metastatic carcinoma",
+   "group": "Interpretation",
+   "showIf": {
+    "field": "interpretation",
+    "is": [
+     "Suspicious for malignancy",
+     "Malignant"
+    ]
+   },
+   "reference": {
+    "title": "Malignant CSF subtypes — cytomorphological comparison",
+    "intro": "Comparative reference for metastatic carcinoma, lymphoma/leukaemic infiltrate and primary CNS tumour in CSF, with key immunophenotypic triage. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Metastatic carcinoma",
+      "points": [
+       "Cohesive three-dimensional clusters, acini or giant dispersed foreign epithelial cells with sharp cell borders, vacuolated/mucinous or dense basophilic cytoplasm, eccentric pleomorphic nuclei, macronucleoli and atypical mitoses",
+       "Lobular breast carcinoma and gastric signet-ring carcinoma may present as single discohesive cells mimicking macrophages or lymphoma; confirm with epithelial and site markers (AE1/AE3, BerEP4, TTF-1, GATA3, PAX8, CDX2) on cell block where available"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/metastatic_carcinoma_csf.jpg",
+        "caption": "Leptomeningeal carcinomatosis in CSF: cohesive three-dimensional cluster of pleomorphic metastatic adenocarcinoma cells with prominent intracytoplasmic mucin vacuoles, eccentric hyperchromatic nuclei and a mitotic figure (lower right), contrasted against tiny mature lymphocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningiosis_carcinomatosa.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/metastatic_lung_carcinoma_csf.jpg",
+        "caption": "Metastatic bronchial/lung carcinoma in CSF sediment: cohesive cluster of large malignant epithelial cells displaying high N:C ratios, coarse chromatin, prominent nucleoli and deeply basophilic cytoplasm with peripheral blebbing amidst erythrocytes (Pappenheim stain).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 2.0 de",
+        "url": "https://commons.wikimedia.org/wiki/File:Meningeosis_carcinomatosa.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Lymphoma / leukaemic infiltrate",
+      "points": [
+       "Discohesive monotonous population of large atypical lymphoid cells (e.g. DLBCL), medium vacuolated blasts (Burkitt) or immature lymphoblasts/myeloblasts (ALL/AML) with irregular nuclei, prominent nucleoli and deeply basophilic cytoplasm",
+       "Always correlate with concurrent CSF flow cytometry immunophenotyping (which substantially improves sensitivity over cytology alone) and beware cytospin crowding creating pseudo-cohesive clusters or peripheral blood contamination in leukaemic patients"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/dlbcl_csf_pappenheim.jpg",
+        "caption": "Diffuse large B-cell lymphoma involving CSF: dispersed discohesive large atypical lymphoid cells (>2.5 times small lymphocyte size) with irregular nuclei, prominent nucleoli and deeply basophilic cytoplasm amidst small benign lymphocytes (Pappenheim stain).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:NHL_b-cell_meningiosis.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/lymphoma_blastoid_csf.jpg",
+        "caption": "Blastoid lymphoma / leukaemic infiltrate on CSF cytospin: crowded immature blastoid cells showing finely dispersed chromatin, irregular nuclear contours, nucleoli and scant cytoplasm (cytospin compression can impart artefactual clustering; Romanowsky stain).",
+        "credit": "Prof. Erhabor Osaro, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CSF_Lymphoma_on_CSF_cytospin_cluster_of_blastoid_cells_3.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Primary CNS tumour",
+      "points": [
+       "Disseminated gliomas (glioblastoma, high-grade astrocytoma, ependymoma): single or loosely clustered pleomorphic/epithelioid tumour cells confirmed with GFAP and OLIG2 on cytospin or cell block",
+       "Embryonal tumours (medulloblastoma, ATRT, pineoblastoma): dense small round blue cells with nuclear moulding, high N:C ratios and apoptosis; distinguish from small cell neuroendocrine carcinoma and acute leukaemia using clinical context, neuroimaging and synaptophysin/INSM1/INI1/CD45"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/csf_cytology/meningeosis_gliomatosa_gfap.jpg",
+        "caption": "Meningeosis gliomatosa in CSF cytospin: binucleated primary glial tumour cell highlighted by strong brown cytoplasmic GFAP immunoreactivity against a negative background of benign CSF leucocytes (GFAP immunohistochemistry).",
+        "credit": "Marvin 101, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Bild_01Meningeosis_gliomatosa_20x_GFAP.jpg"
+       },
+       {
+        "src": "assets/reference/csf_cytology/medulloblastoma_smear.jpg",
+        "caption": "Medulloblastoma cytomorphology (intraoperative smear reference): hypercellular small round blue embryonal tumour cells with scant cytoplasm, hyperchromatic angular nuclei and prominent nuclear moulding — the prototype primary CNS embryonal neoplasm shedding into CSF (H&E smear).",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Medulloblastoma_HE_x200.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "favourPrimary",
+   "label": "Favoured primary (metastatic carcinoma)",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Consistent with lung primary",
+    "Consistent with breast primary",
+    "Consistent with gastrointestinal primary",
+    "Consistent with the known primary",
+    "Primary site undetermined"
+   ],
+   "default": "Not stated",
+   "group": "Interpretation",
+   "showIf": {
+    "all": [
+     {
+      "field": "interpretation",
+      "is": [
+       "Suspicious for malignancy",
+       "Malignant"
+      ]
+     },
+     {
+      "field": "malignantType",
+      "is": "Metastatic carcinoma"
+     }
+    ]
+   }
+  },
+  {
+   "id": "primaryCnsDetail",
+   "label": "Primary CNS tumour subtype (optional)",
+   "type": "text",
+   "default": "",
+   "group": "Interpretation",
+   "placeholder": "e.g. medulloblastoma / ependymoma / high-grade glioma",
+   "showIf": {
+    "all": [
+     {
+      "field": "interpretation",
+      "is": [
+       "Suspicious for malignancy",
+       "Malignant"
+      ]
+     },
+     {
+      "field": "malignantType",
+      "is": "Primary CNS tumour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "additionalFindings",
+   "label": "Additional findings (free text, appended to microscopy)",
+   "type": "textarea",
+   "default": "",
+   "group": "Microscopy",
+   "placeholder": "e.g. No encapsulated yeast forms or fungal elements are identified"
+  },
+  {
+   "id": "ancillary",
+   "label": "Ancillary studies (same paragraph)",
+   "type": "textarea",
+   "default": "",
+   "group": "Ancillary",
+   "placeholder": "e.g. Immunostaining on the cell block shows the malignant cells to be positive for TTF-1 and BerEP4"
+  }
+ ],
+ "snippets": [
+  {
+   "id": "csf_low_volume",
+   "label": "Low-volume CSF sampling caveat",
+   "auto": {
+    "flag": "csf_low_volume"
+   },
+   "text": "The sensitivity of cerebrospinal fluid cytology for detecting malignancy is limited by the small sample volume received. Repeat sampling with a larger volume is recommended if leptomeningeal involvement remains clinically suspected."
+  },
+  {
+   "id": "csf_carcinoma_cellblock",
+   "label": "Malignant CSF (solid / CNS tumour): cell-block and imaging correlation",
+   "auto": {
+    "all": [
+     {
+      "field": "interpretation",
+      "is": [
+       "Suspicious for malignancy",
+       "Malignant"
+      ]
+     },
+     {
+      "field": "malignantType",
+      "is": [
+       "Metastatic carcinoma",
+       "Primary CNS tumour",
+       "Metastatic melanoma",
+       "Other malignancy"
+      ]
+     }
+    ]
+   },
+   "text": "Correlation with cell-block immunocytochemistry (if sufficient material is available) and the clinical and neuroimaging findings is recommended."
+  },
+  {
+   "id": "csf_lymphoma_flow",
+   "label": "Lymphoma / leukaemia in CSF: flow-cytometry correlation",
+   "auto": {
+    "all": [
+     {
+      "field": "interpretation",
+      "is": [
+       "Suspicious for malignancy",
+       "Malignant"
+      ]
+     },
+     {
+      "field": "malignantType",
+      "is": "Lymphoma / leukaemic infiltrate"
+     }
+    ]
+   },
+   "text": "Correlation with flow cytometry immunophenotyping, haematological studies and the clinical and neuroimaging findings is recommended."
+  },
+  {
+   "id": "csf_neg_repeat",
+   "label": "Negative CSF: repeat-sampling caveat",
+   "text": "A single negative cerebrospinal fluid sample does not exclude leptomeningeal malignancy; repeat sampling is advised if clinical or radiological suspicion persists."
+  }
+ ],
+ "example": {
+  "caseTitle": "",
+  "options": {
+   "includeHeader": false,
+   "macro": true
+  },
+  "parts": [
+   {
+    "label": "A",
+    "values": {
+     "specimenType": "Lumbar puncture",
+     "specimenName": "",
+     "volume": "3",
+     "appearance": "Clear and colourless",
+     "cytospin": 2,
+     "lbc": false,
+     "cellBlock": 0,
+     "cellCount": "",
+     "rbcCount": "",
+     "adequacy": "Adequate",
+     "inadequacyReason": "Acellular specimen",
+     "features": [
+      "Lymphocytes",
+      "Monocytes / macrophages"
+     ],
+     "interpretation": "Negative for malignancy",
+     "malignantType": "Metastatic carcinoma",
+     "favourPrimary": "Not stated",
+     "primaryCnsDetail": "",
+     "additionalFindings": "",
+     "ancillary": ""
+    }
+   }
+  ]
+ },
+ "macroExtract": {
+  "volume": {
+   "concept": "volume",
+   "unit": "ml"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "templateId": "csf_cytology",
+  "values": {
+    "specimenType": "Lumbar puncture",
+    "volume": "5",
+    "appearance": "Slightly turbid",
+    "cytospin": 2,
+    "cellBlock": 1,
+    "cellCount": "24",
+    "adequacy": "Adequate",
+    "features": [
+      "Lymphocytes",
+      "Clusters of malignant epithelial cells",
+      "Mitotic figures"
+    ],
+    "interpretation": "Malignant",
+    "malignantType": "Metastatic carcinoma",
+    "favourPrimary": "Consistent with lung primary",
+    "ancillary": "Immunostaining on the cell block shows the malignant cells to be positive for TTF-1 and BerEP4"
+  },
+  "report": "Cerebrospinal fluid, lumbar puncture\n\nReceived is 5 ml of slightly turbid cerebrospinal fluid, processed as cytocentrifuge preparation (2 slides) and cell block (1 block).\n\nThe cytocentrifuge preparation (2 slides) and cell block (1 slide) are adequate for evaluation and show lymphocytes, cohesive clusters of malignant epithelial cells and mitotic figures. The nucleated cell count is 24/mm3. Immunostaining on the cell block shows the malignant cells to be positive for TTF-1 and BerEP4. Features are those of metastatic carcinoma, consistent with lung primary.\n\nCEREBROSPINAL FLUID, lumbar puncture - METASTATIC CARCINOMA, consistent with LUNG PRIMARY\n\nCorrelation with cell-block immunocytochemistry (if sufficient material is available) and the clinical and neuroimaging findings is recommended."
+}

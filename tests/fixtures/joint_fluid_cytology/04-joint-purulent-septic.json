@@ -1,0 +1,22 @@
+{
+  "templateId": "joint_fluid_cytology",
+  "values": {
+    "joint": "Knee",
+    "side": "Left",
+    "volume": "20",
+    "appearance": "Purulent",
+    "cytospin": 2,
+    "wbcCount": "65000",
+    "neutrophilsPct": "92",
+    "lymphocytesPct": "5",
+    "monocytesPct": "3",
+    "crystals": "None seen",
+    "adequacy": "Adequate",
+    "features": [
+      "Acute inflammation (neutrophils)",
+      "Fibrin"
+    ],
+    "interpretation": "Acute inflammatory exudate; no malignant cells"
+  },
+  "report": "Joint fluid, left knee\n\nReceived is 20 ml of purulent fluid, processed as cytospin (2 slides).\n\nThe cytospin (2 slides) is adequate for evaluation and shows numerous neutrophils and fibrin. The total nucleated cell count is 65000/mm3 (92% neutrophils, 5% lymphocytes and 3% monocytes / macrophages). Polarised-light microscopy shows no birefringent crystals. The features are those of an acute inflammatory exudate; there is no evidence of malignancy.\n\nJOINT FLUID, left knee - ACUTE INFLAMMATORY EXUDATE; NO CRYSTALS IDENTIFIED; NO MALIGNANT CELLS\n\nCrystals were sought under polarised light and none were identified.\n\nIn view of the purulent appearance, correlation with Gram stain and microbiological culture is recommended to exclude septic arthritis. Note that crystal-associated arthropathy and septic arthritis may coexist."
+}

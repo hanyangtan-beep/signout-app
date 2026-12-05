@@ -1,0 +1,20 @@
+{
+  "templateId": "respiratory_cytology",
+  "values": {
+    "specimenType": "Bronchial aspirate / trap",
+    "specimenName": "LLL",
+    "volume": "10",
+    "appearance": "Mucoid",
+    "smearsAlc": 0,
+    "cytospin": 2,
+    "cellBlock": 1,
+    "adequacy": "Adequate",
+    "category": "Negative for malignancy",
+    "features": [
+      "Alveolar macrophages",
+      "Benign bronchial epithelium",
+      "Granuloma"
+    ]
+  },
+  "report": "Bronchial aspirate / trap, LLL\n\nReceived is 10 ml of mucoid fluid, processed as cytospin (2 slides) and cell block (1 block).\n\nThe cytospin (2 slides) and cell block (1 slide) are adequate for evaluation and show alveolar macrophages, benign ciliated bronchial epithelial cells and epithelioid granulomas. There is no evidence of malignancy.\n\nBRONCHIAL ASPIRATE / TRAP, LLL - NEGATIVE FOR MALIGNANCY; GRANULOMATOUS INFLAMMATION (PSC: Negative for malignancy)\n\nZiehl-Neelsen (ZN) and Grocott methenamine silver (GMS) stains are pending to evaluate for mycobacterial and fungal organisms; a supplementary report will follow. Correlation with microbiological culture is advised."
+}

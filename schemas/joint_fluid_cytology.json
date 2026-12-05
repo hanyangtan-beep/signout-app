@@ -1,0 +1,590 @@
+{
+ "id": "joint_fluid_cytology",
+ "version": 1,
+ "style": {
+  "british": true
+ },
+ "name": "Joint fluid cytology (synovial fluid)",
+ "shortName": "Joint fluid · cytology",
+ "label": "Joint fluid",
+ "organ": "Joint fluid",
+ "system": "Cytology",
+ "kind": "cytology",
+ "rank": 680,
+ "aliases": [
+  "joint fluid",
+  "synovial fluid",
+  "arthrocentesis",
+  "knee aspirate",
+  "knee fluid",
+  "gout",
+  "cppd",
+  "pseudogout",
+  "crystals",
+  "polarised light"
+ ],
+ "match": {
+  "site": [
+   "joint fluid",
+   "synovial fluid",
+   "arthrocentesis",
+   "joint",
+   "synovial",
+   "knee",
+   "hip",
+   "elbow",
+   "shoulder",
+   "wrist",
+   "ankle"
+  ],
+  "gate": "\\b(?:fluid|aspirate|aspiration|arthrocentesis|cytology|crystal|crystals|effusion)\\b",
+  "procedure": [
+   "joint fluid",
+   "synovial fluid",
+   "fluid",
+   "aspirate",
+   "aspiration",
+   "arthrocentesis",
+   "cytology"
+  ],
+  "clinical": [
+   "gout",
+   "pseudogout",
+   "CPPD",
+   "crystal",
+   "arthritis",
+   "septic arthritis",
+   "joint effusion",
+   "knee effusion",
+   "synovitis",
+   "haemarthrosis"
+  ],
+  "exclude": [
+   "pleural",
+   "peritoneal",
+   "ascitic",
+   "pericardial",
+   "CSF",
+   "cerebrospinal",
+   "biopsy",
+   "biopsies",
+   "bx",
+   "resection",
+   "excision",
+   "replacement",
+   "TKR",
+   "THR",
+   "arthroplasty",
+   "synovectomy",
+   "synovium",
+   "frozen",
+   "FS",
+   "skin",
+   "sarcoma",
+   "bursa",
+   "ganglion",
+   "sputum",
+   "bronchial",
+   "BAL"
+  ],
+  "sideFromText": true,
+  "bare": true,
+  "bias": 2,
+  "fill": [
+   {
+    "field": "joint",
+    "from": "options"
+   }
+  ]
+ },
+ "specimenNoun": "joint fluid specimen",
+ "maxParts": 4,
+ "generator": "cytology",
+ "source": "Joint / synovial fluid cytology with compensated polarised-light crystal examination (MSU vs CPPD). No reporting-system category line is used in house practice.",
+ "caseFields": [],
+ "options": [
+  {
+   "$use": "includeHeader"
+  },
+  {
+   "id": "macro",
+   "label": "Generate the preparations line (received / processed as)",
+   "type": "checkbox",
+   "default": true
+  }
+ ],
+ "fields": [
+  {
+   "id": "joint",
+   "label": "Joint",
+   "type": "select",
+   "options": [
+    "Knee",
+    "Hip",
+    "Elbow",
+    "Shoulder",
+    "Wrist",
+    "Ankle",
+    "Other"
+   ],
+   "default": "Knee"
+  },
+  {
+   "id": "jointOther",
+   "label": "Joint (specify)",
+   "type": "text",
+   "default": "",
+   "placeholder": "e.g. first metatarsophalangeal joint",
+   "showIf": {
+    "field": "joint",
+    "is": "Other"
+   }
+  },
+  {
+   "id": "side",
+   "label": "Side",
+   "type": "select",
+   "options": [
+    "Right",
+    "Left",
+    "Bilateral",
+    "Not stated"
+   ],
+   "default": "Right"
+  },
+  {
+   "id": "volume",
+   "label": "Volume (ml)",
+   "type": "text",
+   "default": "10",
+   "group": "Preparations",
+   "placeholder": "15"
+  },
+  {
+   "id": "appearance",
+   "label": "Appearance",
+   "type": "select",
+   "options": [
+    "Clear yellow",
+    "Turbid yellow",
+    "Turbid",
+    "Blood-stained",
+    "Haemorrhagic",
+    "Purulent",
+    "Clear",
+    "Xanthochromic"
+   ],
+   "default": "Turbid yellow",
+   "group": "Preparations"
+  },
+  {
+   "$use": "smearsAir",
+   "default": 0
+  },
+  {
+   "$use": "smearsAlc",
+   "default": 0
+  },
+  {
+   "$use": "lbc"
+  },
+  {
+   "id": "cytospin",
+   "label": "Cytospin slides",
+   "type": "number",
+   "default": 2,
+   "group": "Preparations"
+  },
+  {
+   "$use": "cellBlock",
+   "default": 0
+  },
+  {
+   "id": "wbcCount",
+   "label": "Total nucleated cell count (/mm³)",
+   "type": "number",
+   "default": "",
+   "group": "Cell count (optional)",
+   "placeholder": "e.g. 12500"
+  },
+  {
+   "id": "neutrophilsPct",
+   "label": "Neutrophils (%)",
+   "type": "number",
+   "default": "",
+   "group": "Cell count (optional)",
+   "placeholder": "e.g. 80"
+  },
+  {
+   "id": "lymphocytesPct",
+   "label": "Lymphocytes (%)",
+   "type": "number",
+   "default": "",
+   "group": "Cell count (optional)",
+   "placeholder": "e.g. 15"
+  },
+  {
+   "id": "monocytesPct",
+   "label": "Monocytes / macrophages (%)",
+   "type": "number",
+   "default": "",
+   "group": "Cell count (optional)",
+   "placeholder": "e.g. 5"
+  },
+  {
+   "id": "crystals",
+   "label": "Crystal examination under polarised light",
+   "type": "select",
+   "options": [
+    "None seen",
+    "Monosodium urate (negatively birefringent needles)",
+    "Calcium pyrophosphate dihydrate (positively birefringent rhomboids)",
+    "Both monosodium urate and calcium pyrophosphate",
+    "Not assessed"
+   ],
+   "default": "None seen",
+   "group": "Crystal examination",
+   "reference": {
+    "title": "Synovial fluid crystals & compensated polarised-light optics",
+    "intro": "Compensated polarised-light morphology distinguishing monosodium urate (MSU) from calcium pyrophosphate dihydrate (CPPD) crystals and common birefringent mimics. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Monosodium urate (MSU) crystals — gout",
+      "points": [
+       "Long, slender, sharply pointed needle-shaped crystals (typically 2–20 µm), occurring intracellularly within neutrophils during acute flares and extracellularly in aggregates or tophaceous aspirates",
+       "Strong negative birefringence with a first-order red compensator: bright yellow when the crystal long axis is parallel to the compensator slow axis, and bright blue when perpendicular",
+       "Water-soluble: MSU crystals dissolve in routine aqueous formalin fixation (leaving feathery eosinophilic clefts in tissue); assess on fresh wet mounts, air-dried unstained/Romanowsky cytospins or alcohol-fixed preparations",
+       "Identification of MSU crystals does not exclude coexistent septic arthritis — always correlate with Gram stain and microbiological culture in markedly neutrophilic effusions"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/joint_fluid_cytology/msu_intracellular_neutrophils.jpg",
+        "caption": "Gouty synovial fluid cytospin under compensated polarised light (red compensator, x200): abundant segmented neutrophils containing intracellular and extracellular needle-shaped MSU crystals displaying strong negative birefringence (bright yellow parallel and bright blue perpendicular to the slow axis).",
+        "credit": "Gabriel Caponetti, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gout_-_monosodium_urate_crystals_(20X,_polarized,_red_compensator).jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/msu_wet_mount_neutrophil.jpg",
+        "caption": "Unstained wet mount of acute gouty knee joint fluid under compensated polarised light (x400): sharp, strongly negatively birefringent yellow needle-shaped MSU crystal phagocytosed by a neutrophil against background leucocytes.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gout_-_monosodium_urate_crystals_in_joint_fluid_(1).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Calcium pyrophosphate dihydrate (CPPD) crystals — pseudogout",
+      "points": [
+       "Short, pleomorphic rhomboid, parallelogram, square or blunt-ended rod-shaped crystals (typically 2–10 µm), intracellular within neutrophils/macrophages or extracellular",
+       "Weak positive birefringence with a first-order red compensator: faint blue when the crystal long axis is parallel to the compensator slow axis, and yellow when perpendicular; many crystals appear faintly birefringent or non-birefringent",
+       "Because birefringence is weak, screen wet mounts and smears on brightfield microscopy with enhanced contrast (lowered/closed condenser) first, then confirm the optical sign under compensated polarised light",
+       "Unlike MSU, CPPD crystals are poorly water-soluble and generally survive routine formalin fixation as basophilic rhomboid aggregates on H&E cell blocks or exfoliated synovial tissue fragments"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/joint_fluid_cytology/cppd_polarised_rhomboid.jpg",
+        "caption": "CPPD crystals under compensated polarised light with slow-axis orientation indicated: short, blunt-ended rhomboid and rectangular crystals exhibiting weak positive birefringence (faint blue when parallel, yellow-orange when perpendicular to the slow axis; periarticular tissue reference).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Birefringence_microscopy_of_pseudogout,_annotated.jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/cppd_brightfield_condenser.jpg",
+        "caption": "Brightfield contrast pearl for CPPD crystals (H&E reference): faintly visible translucent rhomboid and square crystals under standard illumination (left) become sharply refractile and unmistakable with enhanced condenser contrast (right).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Calcium_pyrophosphate_dihydrate_crystals_without_and_with_condenser.jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/cppd_cellblock_he.jpg",
+        "caption": "Basophilic rhomboid and rectangular CPPD crystal aggregates on routine H&E (fibrocartilage tissue reference, very high magnification): demonstrates formalin-resistant basophilic morphology relevant to synovial fluid cell blocks and tissue fragments.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pseudogout_-_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Crystal mimics & non-diagnostic birefringent inclusions",
+      "points": [
+       "Cholesterol crystals: large (10–80 µm), flat, stacked rectangular to rhomboid plates with characteristic notched ('stair-step') corners, seen in chronic rheumatoid or osteoarthritic effusions and chronic bursitis — much larger and flatter than CPPD rhomboids",
+       "Lipid droplets ('Maltese cross' / liquid lipid crystals): birefringent spherical inclusions displaying a symmetrical dark cross with alternating blue and yellow quadrants, seen in traumatic lipohaemarthrosis, fat necrosis and chronic effusions",
+       "Exogenous artefacts: depot corticosteroid suspensions (pleomorphic, variably birefringent rods and plates persisting weeks after intra-articular injection), starch glove powder (larger asymmetrical Maltese crosses with dark centres), glass dust, fibrin strands and anticoagulant oxalate crystals"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/joint_fluid_cytology/cholesterol_plates_synovial.jpg",
+        "caption": "Fresh synovial fluid under compensated polarised light: abundant large, flat, stacked rectangular to rhomboid cholesterol plates with characteristic notched corners, a classic non-urate/non-CPPD finding in chronic joint effusions.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholesterol_Crystals_Synovial_Fluid_Polarized_Light.jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/lipid_maltese_cross_synovial.jpg",
+        "caption": "Fresh synovial fluid under compensated polarised light: spherical birefringent lipid droplets displaying classic symmetrical Maltese-cross birefringence (centre) alongside flat notched cholesterol plates.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholesterol_Crystals_in_Synovial_Fluid_(compensated_polariscopy)_(5204447651).jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "adequacy",
+   "label": "Adequacy",
+   "type": "select",
+   "options": [
+    "Adequate",
+    "Adequate, limited by low cellularity",
+    "Inadequate"
+   ],
+   "default": "Adequate",
+   "group": "Adequacy"
+  },
+  {
+   "id": "inadequacyReason",
+   "label": "Reason for inadequacy",
+   "type": "select",
+   "options": [
+    "Virtually acellular specimen",
+    "Degenerate cells only",
+    "Obscuring blood",
+    "Clotted specimen"
+   ],
+   "default": "Virtually acellular specimen",
+   "group": "Adequacy",
+   "showIf": {
+    "field": "adequacy",
+    "is": "Inadequate"
+   }
+  },
+  {
+   "id": "features",
+   "label": "Microscopic findings",
+   "type": "multiselect",
+   "options": [
+    "Acute inflammation (neutrophils)",
+    "Lymphocytes",
+    "Histiocytes / macrophages",
+    "Synovial lining cells",
+    "Fibrin",
+    "Red blood cells",
+    "Haemosiderin-laden macrophages",
+    "Foreign-body / multinucleated giant cells",
+    "Atypical cells",
+    "Malignant cells"
+   ],
+   "default": [
+    "Histiocytes / macrophages",
+    "Synovial lining cells"
+   ],
+   "group": "Microscopy",
+   "reference": {
+    "title": "Synovial fluid cytological features & inflammatory patterns",
+    "intro": "Visual key to acute neutrophilic/septic exudates, reactive macrophages, benign synovial lining cells, haemosiderin-laden macrophages and lipid inclusions. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Acute neutrophilic exudate — septic arthritis & crystal synovitis",
+      "points": [
+       "Marked neutrophilic predominance (dense sheets of segmented polymorphonuclear leucocytes, often with karyorrhexis and fibrinous debris) occurs in both bacterial septic arthritis and acute crystal-induced synovitis (gout or CPPD)",
+       "Inspect intracellular and extracellular backgrounds closely on Romanowsky and Gram-stained smears for cocci or bacilli, and always examine under compensated polarised light — crystal arthropathy and septic arthritis can coexist in the same joint",
+       "Inflammatory joint fluids may also show ragocytes (neutrophils with refractile cytoplasmic immune-complex inclusions) and occasional LE cells in autoimmune synovitis, neither of which is specific alone"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/joint_fluid_cytology/neutrophils_purulent_cytology.jpg",
+        "caption": "Body-fluid cytospin reference (CSF, Pappenheim stain): dense sheets of segmented neutrophils with scattered macrophages, mirroring the purulent neutrophilic exudate seen in septic arthritis and severe acute crystal synovitis.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:CSF_pleocytosis_neutrophils.jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/neutrophils_bacteria_cytospin.jpg",
+        "caption": "Body-fluid cytospin reference (CSF, Wright-Giemsa stain): numerous neutrophils amidst abundant intracellular and extracellular bacteria, illustrating septic fluid cytology; always correlate synovial fluid with Gram stain and culture.",
+        "credit": "Spicy, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cerebrospinal_fluid_differential_in_bacterial_meningitis_-_Wright-Giemsa_stain.jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/msu_intracellular_neutrophils.jpg",
+        "caption": "Acute gouty synovial fluid under compensated polarised light (x200): dense neutrophilic exudate with phagocytosed intracellular and extracellular MSU needles — demonstrates why crystal search is essential in every neutrophil-rich joint aspirate.",
+        "credit": "Gabriel Caponetti, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gout_-_monosodium_urate_crystals_(20X,_polarized,_red_compensator).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Macrophages, benign synovial lining cells & non-inflammatory background",
+      "points": [
+       "Non-inflammatory and chronic mechanical effusions (e.g. osteoarthritis, internal derangement) are paucicellular and dominated by mononuclear cells: macrophages/histiocytes, mature lymphocytes and scattered benign synovial lining cells",
+       "Reactive macrophages frequently show prominent cytoplasmic vacuolation ('foamy' or benign signet-ring-like forms) or phagocytosed neutrophils ('Reiter cells') — do not mistake vacuolated histiocytes for mucinous adenocarcinoma",
+       "Benign synovial lining cells (synoviocytes) exfoliate singly or in small loose sheets with uniform oval nuclei, fine chromatin and moderate cytoplasm, resembling reactive mesothelial cells or histiocytes"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/joint_fluid_cytology/macrophages_vacuolated_wright.jpg",
+        "caption": "Body-fluid cytospin reference (CSF, Wright stain): large foamy vacuolated macrophage compressing its nucleus eccentrically (upper left, a benign signet-ring mimic), unremarkable monocyte/macrophage (lower left) and segmented neutrophils.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Signet-ring-cell-like_foamy_macrophage_and_normal_macrophage.jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/synovial_lining_cells.jpg",
+        "caption": "Benign synovial lining (intimal synoviocytes, H&E histology reference): bland 1–2 cell surface layer of oval-to-cuboidal synoviocytes over loose fibrovascular subintima, providing morphological correlation for exfoliated lining cells and cell blocks.",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histology_of_synovial_membrane.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Haemarthrosis, siderophages & lipohaemarthrosis",
+      "points": [
+       "True haemarthrosis shows uniform blood-staining throughout aspiration together with erythrophagocytosis and haemosiderin-laden macrophages (siderophages), separating prior intra-articular bleeding from a traumatic tap",
+       "Abundant siderophages (coarse golden-brown pigment on H&E/Pap, dark blue-black granules on Romanowsky stains, confirmed by Perl's Prussian blue iron stain) occur in recurrent haemarthrosis, trauma, haemophilia and diffuse-type tenosynovial giant cell tumour (PVNS)",
+       "Extracellular fat globules and birefringent Maltese-cross lipid droplets in a blood-stained effusion point to lipohaemarthrosis from an occult intra-articular fracture (correlate with imaging)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/joint_fluid_cytology/siderophage_haemarthrosis.jpg",
+        "caption": "Body-fluid cytospin reference (CSF, Pappenheim stain): haemosiderin-laden macrophage (siderophage) containing coarse dark cytoplasmic pigment and phagocytic vacuoles amidst abundant red blood cells, analogous to true haemarthrosis and PVNS.",
+        "credit": "Jensflorian, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Siderophage_CSF_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/joint_fluid_cytology/lipid_maltese_cross_synovial.jpg",
+        "caption": "Fresh synovial fluid under compensated polarised light: birefringent Maltese-cross lipid droplets (centre) with notched cholesterol plates, relevant to lipohaemarthrosis, fat necrosis and chronic degenerative effusions.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholesterol_Crystals_in_Synovial_Fluid_(compensated_polariscopy)_(5204447651).jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "interpretation",
+   "label": "Interpretation",
+   "type": "select",
+   "options": [
+    "No malignant cells",
+    "Acute inflammatory exudate; no malignant cells",
+    "Atypical cells present",
+    "Malignant cells present",
+    "Non-diagnostic"
+   ],
+   "default": "No malignant cells",
+   "group": "Interpretation"
+  },
+  {
+   "id": "malignantDetail",
+   "label": "Atypical / malignant cell type (optional)",
+   "type": "text",
+   "default": "",
+   "group": "Interpretation",
+   "placeholder": "e.g. metastatic adenocarcinoma / lymphoma",
+   "showIf": {
+    "field": "interpretation",
+    "is": [
+     "Atypical cells present",
+     "Malignant cells present"
+    ]
+   }
+  },
+  {
+   "id": "additionalFindings",
+   "label": "Additional findings (free text, appended to microscopy)",
+   "type": "textarea",
+   "default": "",
+   "group": "Microscopy",
+   "placeholder": "e.g. Occasional intracellular crystals are seen within neutrophils"
+  },
+  {
+   "id": "ancillary",
+   "label": "Ancillary studies (same paragraph)",
+   "type": "textarea",
+   "default": "",
+   "group": "Ancillary",
+   "placeholder": "e.g. Gram stain shows no microorganisms"
+  }
+ ],
+ "snippets": [
+  {
+   "id": "joint_polarised_sought",
+   "label": "Crystals sought under polarised light (none seen)",
+   "auto": {
+    "field": "crystals",
+    "is": "None seen"
+   },
+   "text": "Crystals were sought under polarised light and none were identified."
+  },
+  {
+   "id": "joint_purulent_culture",
+   "label": "Purulent aspirate: microbiological culture correlation",
+   "auto": {
+    "field": "appearance",
+    "is": "Purulent"
+   },
+   "text": "In view of the purulent appearance, correlation with Gram stain and microbiological culture is recommended to exclude septic arthritis. Note that crystal-associated arthropathy and septic arthritis may coexist."
+  },
+  {
+   "id": "joint_crystal_sepsis_caveat",
+   "label": "Crystal arthropathy: exclude coexisting septic arthritis",
+   "text": "Note that crystal-associated arthropathy and septic arthritis may coexist; correlation with microbiological culture is advised if clinically indicated."
+  }
+ ],
+ "example": {
+  "caseTitle": "",
+  "options": {
+   "includeHeader": false,
+   "macro": true
+  },
+  "parts": [
+   {
+    "label": "A",
+    "values": {
+     "joint": "Knee",
+     "jointOther": "",
+     "side": "Right",
+     "volume": "15",
+     "appearance": "Turbid yellow",
+     "smearsAir": 0,
+     "smearsAlc": 0,
+     "lbc": false,
+     "cytospin": 2,
+     "cellBlock": 0,
+     "wbcCount": "",
+     "neutrophilsPct": "",
+     "lymphocytesPct": "",
+     "monocytesPct": "",
+     "crystals": "Calcium pyrophosphate dihydrate (positively birefringent rhomboids)",
+     "adequacy": "Adequate",
+     "inadequacyReason": "Virtually acellular specimen",
+     "features": [
+      "Acute inflammation (neutrophils)",
+      "Histiocytes / macrophages",
+      "Synovial lining cells"
+     ],
+     "interpretation": "No malignant cells",
+     "malignantDetail": "",
+     "additionalFindings": "",
+     "ancillary": ""
+    }
+   }
+  ]
+ },
+ "macroExtract": {
+  "volume": {
+   "concept": "volume",
+   "unit": "ml"
+  }
+ }
+}
