@@ -1,0 +1,884 @@
+{
+  "schema": "han-criteria/v1",
+  "source": "signout-app",
+  "mitoses": {
+    "breastNottingham": {
+      "source": [
+        "schemas/breast_carcinoma.json",
+        "generators/breast_carcinoma.js"
+      ],
+      "label": "Mitotic rate (22 mm eyepiece, 40x)",
+      "eyepieceMm": 22,
+      "objective": "40x",
+      "fieldDiameterMm": 0.55,
+      "hpfCount": 10,
+      "areaMm2": 2.38,
+      "unit": "per 10 hpf",
+      "scores": [
+        {
+          "score": 1,
+          "value": "Score 1",
+          "label": "Score 1 (< or = 8 mitoses per 10 hpf)",
+          "min": 0,
+          "max": 8
+        },
+        {
+          "score": 2,
+          "value": "Score 2",
+          "label": "Score 2 (9-17 mitoses per 10 hpf)",
+          "min": 9,
+          "max": 17
+        },
+        {
+          "score": 3,
+          "value": "Score 3",
+          "label": "Score 3 (> or = 18 mitoses per 10 hpf)",
+          "min": 18,
+          "max": null
+        }
+      ],
+      "nottinghamGrades": [
+        {
+          "grade": 1,
+          "minSum": 3,
+          "maxSum": 5,
+          "label": "Grade 1 (scores of 3, 4, or 5)"
+        },
+        {
+          "grade": 2,
+          "minSum": 6,
+          "maxSum": 7,
+          "label": "Grade 2 (scores of 6 or 7)"
+        },
+        {
+          "grade": 3,
+          "minSum": 8,
+          "maxSum": 9,
+          "label": "Grade 3 (scores of 8 or 9)"
+        }
+      ],
+      "referencePoints": [
+        "Count only definite mitoses (absence of nuclear membrane with clear hairy/condensed chromosomes, including metaphase plates, anaphase and atypical multipolar figures)",
+        "For a standard 0.55 mm field diameter (22 mm eyepiece, 40x objective, 10 HPF = 2.38 mm2): Score 1 is <= 8, Score 2 is 9–17, Score 3 is >= 18 mitoses per 10 HPF"
+      ]
+    },
+    "phyllodes": {
+      "source": [
+        "schemas/phyllodes.json",
+        "generators/phyllodes.js"
+      ],
+      "modes": [
+        "None identified",
+        "Mitoses per 10 high power fields",
+        "Mitoses per square millimeter (mm2)",
+        "Cannot be determined"
+      ],
+      "help": "WHO: benign < 5 per 10 hpf, borderline 5-9, malignant 10 or more (about 2.5 / 5 per mm2). The Check compares the count with the selected type.",
+      "histTypes": [
+        "Phyllodes tumor, benign",
+        "Phyllodes tumor, borderline",
+        "Phyllodes tumor, malignant"
+      ],
+      "per10Hpf": {
+        "benign": {
+          "lt": 5
+        },
+        "borderline": {
+          "min": 5,
+          "max": 9
+        },
+        "malignant": {
+          "gte": 10
+        }
+      },
+      "perMm2": {
+        "benign": {
+          "lt": 2.5
+        },
+        "borderline": {
+          "gte": 2.5,
+          "lt": 5
+        },
+        "malignant": {
+          "gte": 5
+        }
+      }
+    },
+    "fnclccSarcoma": {
+      "source": [
+        "schemas/soft_tissue_sarcoma.json",
+        "src/staging/softtissue.js"
+      ],
+      "units": [
+        "per 10 HPF (22 mm eyepiece, 40x objective)",
+        "per mm²"
+      ],
+      "help": "In the most mitotically active area. Per 10 HPF: score 1 under 14, score 2 14 to 28, score 3 over 28 (QMH, 22 mm eyepiece). Per mm2: 0 to 5, 6 to 11, over 11 (CAP).",
+      "per10Hpf": {
+        "unit": "per 10 HPF (22 mm eyepiece, 40x objective)",
+        "scores": [
+          {
+            "score": 1,
+            "min": 0,
+            "max": 13,
+            "rule": "< 14"
+          },
+          {
+            "score": 2,
+            "min": 14,
+            "max": 28,
+            "rule": "14-28"
+          },
+          {
+            "score": 3,
+            "min": 29,
+            "max": null,
+            "rule": "> 28"
+          }
+        ]
+      },
+      "perMm2": {
+        "unit": "per mm²",
+        "scores": [
+          {
+            "score": 1,
+            "min": 0,
+            "max": 5,
+            "rule": "0-5"
+          },
+          {
+            "score": 2,
+            "min": 6,
+            "max": 11,
+            "rule": "6-11"
+          },
+          {
+            "score": 3,
+            "min": 12,
+            "max": null,
+            "rule": "> 11"
+          }
+        ]
+      },
+      "grades": [
+        {
+          "grade": 1,
+          "minSum": 2,
+          "maxSum": 3,
+          "label": "Grade 1 (score 2 or 3, low grade)"
+        },
+        {
+          "grade": 2,
+          "minSum": 4,
+          "maxSum": 5,
+          "label": "Grade 2 (score 4 or 5, high grade)"
+        },
+        {
+          "grade": 3,
+          "minSum": 6,
+          "maxSum": 8,
+          "label": "Grade 3 (score 6 to 8, high grade)"
+        }
+      ],
+      "necrosisScores": [
+        {
+          "score": 0,
+          "label": "No tumour necrosis"
+        },
+        {
+          "score": 1,
+          "label": "Less than 50% tumour necrosis"
+        },
+        {
+          "score": 2,
+          "label": "50% or more tumour necrosis"
+        }
+      ]
+    },
+    "gist": {
+      "source": [
+        "schemas/gist_resection.json",
+        "src/staging/gist.js"
+      ],
+      "label": "Mitoses per 5 mm2 (22 mm eyepiece at 40x: count 42 fields = 10 mm2 and divide by 2)",
+      "areaMm2": 5,
+      "eyepieceMm": 22,
+      "objective": "40x",
+      "hpfFor10Mm2": 42,
+      "cutoff": 5,
+      "bands": {
+        "low": {
+          "grade": "G1",
+          "max": 5,
+          "rule": "<= 5 per 5 mm2",
+          "label": "G1: Low grade; mitotic rate 5 or fewer per 5 mm2"
+        },
+        "high": {
+          "grade": "G2",
+          "gt": 5,
+          "rule": "> 5 per 5 mm2",
+          "label": "G2: High grade; mitotic rate more than 5 per 5 mm2"
+        }
+      }
+    },
+    "net": {
+      "source": [
+        "schemas/pancreas_net.json",
+        "generators/pancreas_net.js"
+      ],
+      "mitoticLabel": "Mitotic rate (per 2 mm2)",
+      "ki67Label": "Ki-67 labelling index (%)",
+      "countingProtocol": {
+        "areaMm2": 2,
+        "scanAreaMm2": 10,
+        "hpfFor10Mm2": 42,
+        "eyepieceMm": 22,
+        "objective": "40x",
+        "ki67MinCells": 500,
+        "discrepancyRule": "Assign the higher grade whenever mitotic rate and Ki-67 labelling index fall into different tiers."
+      },
+      "tiers": [
+        {
+          "grade": "G1",
+          "label": "G1: Well-differentiated neuroendocrine tumour",
+          "combinator": "AND",
+          "mitosesPer2Mm2": {
+            "lt": 2
+          },
+          "ki67Pct": {
+            "lt": 3
+          },
+          "rule": "G1: < 2 mitoses / 2 mm2 AND Ki-67 < 3%."
+        },
+        {
+          "grade": "G2",
+          "label": "G2: Well-differentiated neuroendocrine tumour",
+          "combinator": "OR",
+          "mitosesPer2Mm2": {
+            "min": 2,
+            "max": 20
+          },
+          "ki67Pct": {
+            "min": 3,
+            "max": 20
+          },
+          "rule": "G2: 2–20 mitoses / 2 mm2 OR Ki-67 3–20%."
+        },
+        {
+          "grade": "G3",
+          "label": "G3: Well-differentiated neuroendocrine tumour",
+          "combinator": "OR",
+          "mitosesPer2Mm2": {
+            "gt": 20
+          },
+          "ki67Pct": {
+            "gt": 20
+          },
+          "rule": "G3: > 20 mitoses / 2 mm2 OR Ki-67 > 20% (retains well-differentiated organoid/trabecular architecture, uniform salt-and-pepper chromatin, DAXX/ATRX loss, preserved Rb, and wild-type p53)."
+        }
+      ]
+    }
+  },
+  "allred": {
+    "source": [
+      "schemas/breast_carcinoma.json",
+      "generators/breast_biomarkers.js",
+      "generators/breast_shared.js"
+    ],
+    "intensity": [
+      {
+        "score": 0,
+        "label": "Negative (0)"
+      },
+      {
+        "score": 1,
+        "label": "Weak staining (1)"
+      },
+      {
+        "score": 2,
+        "label": "Moderate staining (2)"
+      },
+      {
+        "score": 3,
+        "label": "Strong staining (3)"
+      }
+    ],
+    "proportion": [
+      {
+        "score": 0,
+        "label": "None (0)",
+        "minPct": 0,
+        "maxPct": 0
+      },
+      {
+        "score": 1,
+        "label": "< 1% (1)",
+        "gtPct": 0,
+        "ltPct": 1
+      },
+      {
+        "score": 2,
+        "label": "1-10% (2)",
+        "minPct": 1,
+        "maxPct": 10
+      },
+      {
+        "score": 3,
+        "label": "11-33% (3)",
+        "minPct": 11,
+        "maxPct": 33
+      },
+      {
+        "score": 4,
+        "label": "34-65% (4)",
+        "minPct": 34,
+        "maxPct": 65
+      },
+      {
+        "score": 5,
+        "label": "66-100% (5)",
+        "minPct": 66,
+        "maxPct": 100
+      }
+    ],
+    "totalScoreRange": [
+      0,
+      8
+    ],
+    "positiveThreshold": {
+      "gt": 2,
+      "minPositiveTotal": 3,
+      "option": "Positive (Allred score >2)"
+    },
+    "erLowPositive": {
+      "minPct": 1,
+      "maxPct": 10,
+      "option": "Low Positive (1-10% positive nuclei)"
+    },
+    "erOptions": [
+      "Cannot be determined",
+      "Negative",
+      "Positive (Allred score >2)",
+      "Negative, Internal control cells present and stain as expected",
+      "Negative, Internal control cells absent",
+      "Negative, other (specify):",
+      "Positive (>10% positive nuclei)",
+      "Low Positive (1-10% positive nuclei)"
+    ],
+    "prOptions": [
+      "Cannot be determined",
+      "Negative",
+      "Positive (Allred score >2)",
+      "Negative, Internal control cells present and stain as expected",
+      "Negative, Internal control cells absent",
+      "Negative, other (specify):",
+      "Positive (>10% positive nuclei)"
+    ],
+    "preAnalytic": {
+      "coldIschemiaOptimalMaxMin": 60,
+      "coldIschemiaHelp": "Optimal <= 60 min; > 60 min prolonged. Leave blank if unknown.",
+      "fixationOptimalMinHours": 6,
+      "fixationOptimalMaxHours": 72,
+      "fixationHelp": "Inadequate < 6 h; optimal 6-72 h; > 72 h prolonged. Leave blank if unknown."
+    }
+  },
+  "her2Ihc": {
+    "breast": {
+      "source": [
+        "schemas/breast_carcinoma.json",
+        "generators/breast_biomarkers.js"
+      ],
+      "statusOptions": [
+        "Cannot be determined",
+        "Negative for over-expression",
+        "Equivocal for over-expression",
+        "Positive for over-expression",
+        "HER2-low (IHC 1+ or IHC 2+ & DISH-)",
+        "HER2-ultra-low (faint/barely perceptible and incomplete staining in <10% of tumor cells without amplification on FISH)"
+      ],
+      "scoreOptions": [
+        "No membrane staining detected (0 / absent membrane staining)",
+        "Membrane staining that is incomplete and is faint / barely perceptible and in less than or equal to 10% of tumor cells (0+ / with membrane staining)",
+        "Incomplete membrane staining that is faint / barely perceptible and in greater than 10% of tumor cells (Score 1+)",
+        "Weak to moderate complete membrane staining observed in greater than 10% of tumor cells (Score 2+)",
+        "Less than or equal to 10% of the cancer has circumferential staining that is complete and intense (3+) (heterogeneous, but very limited in extent; consider results of additional samples) (Score 2+)",
+        "Abundant cytoplasmic staining present, obscuring evaluation of membrane stain intensity (Score 2+)",
+        "Circumferential membrane staining that is complete, intense, and in greater than 10% of tumor cells (Score 3+)"
+      ],
+      "patterns": [
+        {
+          "code": "0",
+          "category": "Negative",
+          "option": "No membrane staining detected (0 / absent membrane staining)"
+        },
+        {
+          "code": "0+",
+          "category": "Negative / HER2-ultra-low",
+          "option": "Membrane staining that is incomplete and is faint / barely perceptible and in less than or equal to 10% of tumor cells (0+ / with membrane staining)"
+        },
+        {
+          "code": "1+",
+          "category": "Negative / HER2-low",
+          "option": "Incomplete membrane staining that is faint / barely perceptible and in greater than 10% of tumor cells (Score 1+)"
+        },
+        {
+          "code": "2+",
+          "category": "Equivocal",
+          "option": "Weak to moderate complete membrane staining observed in greater than 10% of tumor cells (Score 2+)"
+        },
+        {
+          "code": "2+",
+          "category": "Equivocal",
+          "option": "Less than or equal to 10% of the cancer has circumferential staining that is complete and intense (3+) (heterogeneous, but very limited in extent; consider results of additional samples) (Score 2+)"
+        },
+        {
+          "code": "2+",
+          "category": "Equivocal",
+          "option": "Abundant cytoplasmic staining present, obscuring evaluation of membrane stain intensity (Score 2+)"
+        },
+        {
+          "code": "3+",
+          "category": "Positive",
+          "option": "Circumferential membrane staining that is complete, intense, and in greater than 10% of tumor cells (Score 3+)"
+        }
+      ]
+    },
+    "gastric": {
+      "source": [
+        "schemas/stomach_biomarkers.json"
+      ],
+      "label": "HER2 IHC (ToGA / CAP gastric criteria)",
+      "options": [
+        "Score 0 (Negative)",
+        "Score 1+ (Negative)",
+        "Score 2+ (Equivocal — reflex ISH recommended)",
+        "Score 3+ (Positive — strong complete/basolateral/lateral in >= 10% resection or >= 5-cell cluster biopsy)",
+        "Not performed"
+      ],
+      "scores": [
+        {
+          "code": "0",
+          "option": "Score 0 (Negative)"
+        },
+        {
+          "code": "1+",
+          "option": "Score 1+ (Negative)"
+        },
+        {
+          "code": "2+",
+          "option": "Score 2+ (Equivocal — reflex ISH recommended)"
+        },
+        {
+          "code": "3+",
+          "option": "Score 3+ (Positive — strong complete/basolateral/lateral in >= 10% resection or >= 5-cell cluster biopsy)"
+        }
+      ],
+      "ishOptions": [
+        "Not performed",
+        "Amplified (HER2/CEP17 >= 2.0)",
+        "Not amplified (HER2/CEP17 < 2.0)"
+      ],
+      "criteria": {
+        "biopsyMinCohesiveCells": 5,
+        "resectionMinPct": 10,
+        "acceptsBasolateralLateral": true,
+        "ishRatioAmplifiedGte": 2
+      }
+    },
+    "colorectal": {
+      "source": [
+        "schemas/colon_her2.json"
+      ],
+      "label": "HER2 IHC result (colorectal criteria)",
+      "options": [
+        "Score 0 (Negative: no staining or faint/incomplete in < 10%)",
+        "Score 1+ (Negative: faint/barely perceptible incomplete staining in >= 10%)",
+        "Score 2+ (Equivocal: weak-to-moderate complete/basolateral/lateral staining in >= 10% — reflex ISH)",
+        "Score 3+ (Positive: intense complete/basolateral/lateral staining in > 50% [HERACLES] / >= 10% [CAP])",
+        "Cannot be determined"
+      ],
+      "scores": [
+        {
+          "code": "0",
+          "option": "Score 0 (Negative: no staining or faint/incomplete in < 10%)"
+        },
+        {
+          "code": "1+",
+          "option": "Score 1+ (Negative: faint/barely perceptible incomplete staining in >= 10%)"
+        },
+        {
+          "code": "2+",
+          "option": "Score 2+ (Equivocal: weak-to-moderate complete/basolateral/lateral staining in >= 10% — reflex ISH)"
+        },
+        {
+          "code": "3+",
+          "option": "Score 3+ (Positive: intense complete/basolateral/lateral staining in > 50% [HERACLES] / >= 10% [CAP])"
+        }
+      ],
+      "ishOptions": [
+        "Not performed",
+        "Amplified (HER2/CEP17 >= 2.0)",
+        "Not amplified (HER2/CEP17 < 2.0)",
+        "Cannot be determined"
+      ],
+      "criteria": {
+        "heraclesMinPctGt": 50,
+        "capMinPctGte": 10,
+        "acceptsBasolateralLateral": true,
+        "ishRatioAmplifiedGte": 2
+      }
+    }
+  },
+  "her2DualIsh": {
+    "source": [
+      "generators/breast_biomarkers.js",
+      "generators/dish_calculator.js",
+      "schemas/breast_biomarkers.json"
+    ],
+    "minNuclei": 20,
+    "concurrentIhcScores": [
+      "0",
+      "1+",
+      "2+",
+      "3+"
+    ],
+    "dishOptions": [
+      "Cannot be determined",
+      "Negative (HER2 gene is not amplified)",
+      "Positive (HER2 gene is amplified)",
+      "Negative (not amplified, Group 5 result)",
+      "Negative, Group 2 ISH result (with IHC 0-2+)",
+      "Negative, Group 3 ISH result (with IHC 0-1+)",
+      "Negative, Group 4 ISH result (with IHC 0-2+)",
+      "Positive (amplified, Group 1 result in greater than 10% of cell population)",
+      "Positive, Group 2 ISH result (with IHC 3+)",
+      "Positive, Group 3 ISH result (with IHC 2-3+)",
+      "Positive, Group 4 ISH result (with IHC 3+)"
+    ],
+    "thresholds": {
+      "ratioPositiveGte": 2,
+      "her2SignalsLowLt": 4,
+      "her2SignalsIntermediateGte": 4,
+      "her2SignalsIntermediateLt": 6,
+      "her2SignalsHighGte": 6
+    },
+    "groups": [
+      {
+        "group": 1,
+        "rule": "ratio ≥ 2.0, ≥ 4.0 HER2 signals per cell",
+        "ratio": {
+          "gte": 2
+        },
+        "her2PerCell": {
+          "gte": 4
+        },
+        "needsConcurrentIhc": false,
+        "result": "Positive (amplified, Group 1 result in greater than 10% of cell population)",
+        "status": "Positive"
+      },
+      {
+        "group": 2,
+        "rule": "ratio ≥ 2.0, < 4.0 HER2 signals per cell",
+        "ratio": {
+          "gte": 2
+        },
+        "her2PerCell": {
+          "lt": 4
+        },
+        "needsConcurrentIhc": true,
+        "byIhc": {
+          "0": "Negative, Group 2 ISH result (with IHC 0-2+)",
+          "1+": "Negative, Group 2 ISH result (with IHC 0-2+)",
+          "2+": "Negative, Group 2 ISH result (with IHC 0-2+)",
+          "3+": "Positive, Group 2 ISH result (with IHC 3+)"
+        },
+        "positiveIhcScores": [
+          "3+"
+        ],
+        "recountRequiredOnIhc": [
+          "2+"
+        ]
+      },
+      {
+        "group": 3,
+        "rule": "ratio < 2.0, ≥ 6.0 HER2 signals per cell",
+        "ratio": {
+          "lt": 2
+        },
+        "her2PerCell": {
+          "gte": 6
+        },
+        "needsConcurrentIhc": true,
+        "byIhc": {
+          "0": "Negative, Group 3 ISH result (with IHC 0-1+)",
+          "1+": "Negative, Group 3 ISH result (with IHC 0-1+)",
+          "2+": "Positive, Group 3 ISH result (with IHC 2-3+)",
+          "3+": "Positive, Group 3 ISH result (with IHC 2-3+)"
+        },
+        "positiveIhcScores": [
+          "2+",
+          "3+"
+        ],
+        "recountRequiredOnIhc": [
+          "2+"
+        ]
+      },
+      {
+        "group": 4,
+        "rule": "ratio < 2.0, 4.0 to < 6.0 HER2 signals per cell",
+        "ratio": {
+          "lt": 2
+        },
+        "her2PerCell": {
+          "gte": 4,
+          "lt": 6
+        },
+        "needsConcurrentIhc": true,
+        "byIhc": {
+          "0": "Negative, Group 4 ISH result (with IHC 0-2+)",
+          "1+": "Negative, Group 4 ISH result (with IHC 0-2+)",
+          "2+": "Negative, Group 4 ISH result (with IHC 0-2+)",
+          "3+": "Positive, Group 4 ISH result (with IHC 3+)"
+        },
+        "positiveIhcScores": [
+          "3+"
+        ],
+        "recountRequiredOnIhc": [
+          "2+"
+        ]
+      },
+      {
+        "group": 5,
+        "rule": "ratio < 2.0, < 4.0 HER2 signals per cell",
+        "ratio": {
+          "lt": 2
+        },
+        "her2PerCell": {
+          "lt": 4
+        },
+        "needsConcurrentIhc": false,
+        "result": "Negative (not amplified, Group 5 result)",
+        "status": "Negative"
+      }
+    ]
+  },
+  "pdl1": {
+    "source": [
+      "schemas/pdl1_ihc.json",
+      "schemas/stomach_biomarkers.json"
+    ],
+    "clones": {
+      "standalone": [
+        "22C3 pharmDx (Dako)",
+        "SP263 (Ventana)",
+        "SP142 (Ventana)",
+        "28-8 pharmDx (Dako)",
+        "Laboratory-developed test (specify in notes)"
+      ],
+      "gastric": [
+        "22C3 pharmDx",
+        "28-8",
+        "SP263"
+      ]
+    },
+    "tumourTypes": [
+      "Non-small cell lung carcinoma (NSCLC)",
+      "Head and neck squamous cell carcinoma (HNSCC)",
+      "Gastric / GEJ adenocarcinoma",
+      "Oesophageal squamous cell carcinoma",
+      "Urothelial carcinoma",
+      "Triple-negative breast carcinoma (TNBC)",
+      "Cervical carcinoma",
+      "Other"
+    ],
+    "adequacy": {
+      "minViableTumourCells": 100,
+      "options": [
+        "Adequate (>= 100 viable tumour cells)",
+        "Inadequate (< 100 viable tumour cells)"
+      ]
+    },
+    "interpretations": [
+      "No PD-L1 expression (TPS < 1% / CPS < 1)",
+      "Low / positive PD-L1 expression (TPS 1–49%)",
+      "High PD-L1 expression (TPS >= 50%)",
+      "Positive (CPS >= 1)",
+      "Positive (CPS >= 10)",
+      "Cannot be determined"
+    ],
+    "tps": {
+      "label": "Tumour Proportion Score (TPS, %)",
+      "definition": "TPS = (% of viable invasive tumour cells showing partial or complete linear membrane staining at any intensity).",
+      "bands": [
+        {
+          "id": "negative",
+          "lt": 1,
+          "label": "No PD-L1 expression (TPS < 1% / CPS < 1)"
+        },
+        {
+          "id": "low",
+          "min": 1,
+          "max": 49,
+          "label": "Low / positive PD-L1 expression (TPS 1–49%)"
+        },
+        {
+          "id": "high",
+          "gte": 50,
+          "label": "High PD-L1 expression (TPS >= 50%)"
+        }
+      ]
+    },
+    "cps": {
+      "label": "Combined Positive Score (CPS, 0–100)",
+      "range": [
+        0,
+        100
+      ],
+      "definition": "CPS (HNSCC, gastric/GEJ, oesophageal, cervical, TNBC, urothelial) = ([PD-L1+ tumour cells + mononuclear immune cells (lymphocytes and macrophages)] / total viable tumour cells) x 100, capped at 100.",
+      "standaloneThresholds": [
+        1,
+        10
+      ],
+      "gastricThresholds": [
+        1,
+        5,
+        10
+      ]
+    },
+    "ic": {
+      "label": "Immune Cell score (IC, %)",
+      "definition": "IC score (Ventana SP142): percentage of tumour area occupied by PD-L1+ tumour-infiltrating immune cells."
+    }
+  },
+  "nodal": {
+    "source": [
+      "schemas/lymph_node.json",
+      "generators/lymphnode.js",
+      "schemas/breast_carcinoma.json",
+      "schemas/vulval_carcinoma.json"
+    ],
+    "ajcc": {
+      "itc": {
+        "name": "Isolated tumour cells",
+        "lteMm": 0.2,
+        "lteCellsPerSection": 200,
+        "pN": "pN0(i+)",
+        "countedAsPositive": false,
+        "breastFieldLabel": "Number of lymph nodes with isolated tumour cells (0.2 mm or less and 200 cells or fewer)",
+        "rule": "Isolated tumour cells: single cells or clusters 0.2 mm or less, or fewer than 200 cells in a single cross-section, on H&E or immunohistochemistry; pN0(i+), counted as examined but not as positive."
+      },
+      "micrometastasis": {
+        "name": "Micrometastasis",
+        "gtMm": 0.2,
+        "lteMm": 2,
+        "gtCellsPerSection": 200,
+        "pN": "pN1mi",
+        "countedAsPositive": true,
+        "breastFieldLabel": "Number of lymph nodes with micrometastasis (> 0.2 to 2 mm and/or > 200 cells)",
+        "optionLabel": "Micrometastasis (more than 0.2 mm to 2 mm, or more than 200 cells)",
+        "rule": "Micrometastasis: more than 0.2 mm and up to 2 mm, or more than 200 cells in a single cross-section; pN1mi when none is larger."
+      },
+      "macrometastasis": {
+        "name": "Macrometastasis",
+        "gtMm": 2,
+        "countedAsPositive": true,
+        "breastFieldLabel": "Number of lymph nodes with macrometastasis (>2 mm)",
+        "optionLabel": "Macrometastasis (more than 2 mm)",
+        "rule": "Macrometastasis: more than 2 mm."
+      }
+    },
+    "ene": {
+      "statusOptions": [
+        "Not identified",
+        "Present",
+        "Cannot be determined"
+      ],
+      "lymphNodeStatusOptions": [
+        "Absent",
+        "Present",
+        "Cannot be determined"
+      ],
+      "extentThresholdMm": 2,
+      "extentOptions": [
+        "2 mm or less",
+        "More than 2 mm"
+      ],
+      "rules": [
+        "Tumour extending through the lymph node capsule into the adjacent tissue.",
+        "Extent beyond the capsule: 2 mm or less, or more than 2 mm; measured perpendicular to the capsule or in another dimension, the larger measurement preferred.",
+        "The part outside the node is included in the size of the deposit."
+      ]
+    },
+    "breast": {
+      "edition": "AJCC 8th edition",
+      "sentinelModifierMaxNodes": 5,
+      "treatmentEffectOptions": [
+        "No known presurgical therapy",
+        "Presurgical therapy, no definite response",
+        "Presurgical therapy, metastasis with treatment effect",
+        "Presurgical therapy, fibrous scarring and no metastasis",
+        "Presurgical therapy, no metastasis and no scarring"
+      ]
+    },
+    "melanoma": {
+      "edition": "AJCC 8th edition",
+      "hasItcCategory": false,
+      "depositPrecisionMm": 0.1,
+      "locationOptions": [
+        "Subcapsular",
+        "Intraparenchymal",
+        "Subcapsular and intraparenchymal"
+      ],
+      "rules": [
+        "Any metastatic tumour cells, however few, on H&E or immunohistochemistry make the node positive; there is no isolated tumour cell category.",
+        "Record the largest discrete deposit (cells in direct continuity) to the nearest 0.1 mm: the largest single deposit, not the area the deposits are scattered over.",
+        "Location: subcapsular sinus, nodal parenchyma, or both.",
+        "Nodal naevus: bland cells in the capsule and trabeculae, no mitoses, minimal HMB45 and Ki-67 below 2%; isolated Melan-A-positive cells are not overinterpreted."
+      ]
+    },
+    "vulva": {
+      "edition": "AJCC 9th edition",
+      "regionalNodes": "Regional nodes are inguinal and femoral; an involved iliac node is a distant metastasis (pM1).",
+      "minNegativeLymphadenectomyNodes": 6,
+      "categories": [
+        {
+          "category": "pN0(i+)",
+          "label": "Nodes with isolated tumour cells only (0.2 mm or less)",
+          "lteMm": 0.2,
+          "lteCellsPerSection": 200
+        },
+        {
+          "category": "pN1mi",
+          "label": "Nodes with micrometastasis (more than 0.2 mm to 2 mm)",
+          "gtMm": 0.2,
+          "lteMm": 2
+        },
+        {
+          "category": "pN1a",
+          "label": "Nodes with metastasis more than 2 mm to 5 mm",
+          "gtMm": 2,
+          "lteMm": 5
+        },
+        {
+          "category": "pN1b",
+          "label": "Nodes with metastasis more than 5 mm",
+          "gtMm": 5
+        },
+        {
+          "category": "pN1c",
+          "trigger": "Extranodal extension"
+        },
+        {
+          "category": "pN2",
+          "trigger": "Fixed or ulcerated nodes"
+        }
+      ],
+      "nodeFindingsOptions": [
+        "None identified",
+        "Extranodal extension",
+        "Fixed or ulcerated nodes",
+        "Cannot be determined"
+      ]
+    }
+  }
+}

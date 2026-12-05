@@ -7,7 +7,7 @@ import {
   createCase, createPart, defaultValues, relabel, isVisible, optionsFor, normalisePart, generateCase, caseOptions, templateIdOf, templatesInUse, snippetsFor, toggleOption, applyPreset,
   applyLinkedDefaults, applyDerived
 } from './engine.js';
-import { loadDraft, setDraftOwner, saveCase as cacheCase, clearCase, copyText } from './store.js';
+import { loadDraft, setDraftOwner, saveCase as storeSaveCase, clearCase, copyText } from './store.js';
 import { loadConfig, saveConfig, accountConfig, rememberForAccount } from './config.js';
 import { getToken, fetchUserInfo, isSignedIn, currentUser, signOut, consumeRedirect, setActiveAction, renewalDue, renewSignIn } from './gauth.js';
 import { gateEnabled, gateState, parseAllowList, formatAllowList, BUILT_IN_ALLOWED, emailDigest, canonicalEmail } from './gate.js';
@@ -29,7 +29,18 @@ import {
   fingerprint, sectionOf, KIND_LABEL as PROOF_KIND, MODEL_NAME, formTerms, factChange, rewriteChanges, checkTicked, tickedText
 } from './proofread.js';
 import { writeBack, carryPatches, carryText, blockText, showValue, patchFor } from './writeback.js';
-import { loadSettings as loadProofSettings, saveSettings as saveProofSettings, status as hanSlideStatus, proofread as hanSlideProofread, describeStatus, normaliseCode } from './hanslide.js';
+import {
+  loadSettings as loadProofSettings, saveSettings as saveProofSettings, loadBridgeSync, saveBridgeSync,
+  status as hanSlideStatus, proofread as hanSlideProofread, describeStatus, normaliseCode,
+  isBridgeV2, hasCapability, clinicalFocus, clinicalScores, clinicalCompleteness, clinicalJump, teachingExport
+} from './hanslide.js';
+import { planScoreUpdates, applyScorePlan, formatCompletenessChecks } from './bridgescores.js';
+import { loadWishlist, matchWishlist } from './wishlist.js';
+import { buildTeachingExportBundle, validateTeachingExportBundle } from './teachingexport.js';
+import {
+  createPracticeSession, tickPracticeSession, togglePracticePause, resetPracticeTimer,
+  finishPracticeSession, formatClock, assertDriveAllowed, buildPracticeDebrief
+} from './exampractice.js';
 import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, vertexExtract, vertexAudit, vertexDraft, vertexIhc, describeVertexStatus, VERTEX_PROOFREAD_SYSTEM_PROMPT } from './vertexai.js';
 import { DRAFT_RESPONSE_SCHEMA, buildDraftPrompt, parseDraftReply, vetDraftReply, applyDraftToPart, FORM_FILL_RESPONSE_SCHEMA, buildFormFillPrompt, parseFormFillReply, vetFormFillReply, applyFormFillToPart } from './aidraft.js';
 import { isAuditEligible, hasCpcContext, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
@@ -150,8 +161,17 @@ const state = {
   reconcileUndo: null,
   ihc: { busy: false, error: '', caseState: null, startedAt: 0, notes: '', result: null, undo: null, note: '' },
   blockCheck: { busy: false, error: '', caseState: null, startedAt: 0, result: null, dismissed: new Set(), undo: null, note: '' },
+  bridge: { status: null, checkedAt: 0, testedCode: '', scoresPayload: null, scoresAccession: '', completeness: null, completenessAccession: '', dismissedScores: new Set(), lastFocusKey: '', focusTimer: null },
+  wishlist: { loaded: false, loading: false, data: null },
+  practice: null,
   hiddenCols: { case: false, histo: false, report: false }
 };
+
+/** Never overwrite the clinical draft in localStorage while Exam Practice Mode is active. */
+function cacheCase(cs) {
+  if (state.practice?.active) return;
+  storeSaveCase(cs);
+}
 
 const META_FIELDS = ['accession', 'status', 'specimen', 'clinical', 'imaging', 'macro', 'blockKey'];
 function ensureMeta(caseState) {
@@ -172,6 +192,19 @@ const nodes = {
   modeTop: $('#mode-top'),
   modeBottom: $('#mode-bottom'),
   caseId: $('#case-id'),
+  wishlistPill: $('#wishlist-pill'),
+  bridgeScoresBar: $('#bridge-scores-bar'),
+  practiceBar: $('#practice-bar'),
+  practicePreset: $('#practice-preset'),
+  practiceClock: $('#practice-clock'),
+  btnPracticePause: $('#btn-practice-pause'),
+  btnPracticeReset: $('#btn-practice-reset'),
+  btnPracticeFinish: $('#btn-practice-finish'),
+  btnPracticeExit: $('#btn-practice-exit'),
+  btnSendPearl: $('#btn-send-pearl'),
+  btnExamPractice: $('#btn-exam-practice'),
+  dlgPearl: $('#dlg-pearl'),
+  dlgPracticeDebrief: $('#dlg-practice-debrief'),
   caseMenuBtn: $('#btn-case-menu'),
   caseMenuList: $('#case-menu-list'),
   paletteBtn: $('#btn-palette'),
@@ -694,6 +727,8 @@ function render() {
   renderMeta();
   renderIntake();
   renderSaveStatus();
+  renderBridgeScoresBar();
+  scheduleBridgeSync();
   if (nodes.dlgPathway?.open && cns && state.caseState?.parts?.[algo.partIndex] && pathwaySupported(schemaOf(state.caseState.parts[algo.partIndex]))) {
     renderAlgoModal();
   }
@@ -1371,6 +1406,26 @@ function focusFieldNode(node) {
   setTimeout(() => fieldEl.classList.remove('flash'), 900);
 }
 
+function bridgeBookmarkFor(part, fieldId) {
+  const bms = state.caseState?.bridgeBookmarks;
+  if (!bms || !part || state.practice?.active) return null;
+  return bms[`${part.label}:${fieldId}`] || bms[fieldId] || null;
+}
+
+function appendSlideJump(labelEl, part, fieldId) {
+  const bm = bridgeBookmarkFor(part, fieldId);
+  if (bm?.slideID) {
+    labelEl.append(el('button', {
+      type: 'button',
+      class: 'bridge-jump-btn',
+      text: 'Slide',
+      title: `Jump in Han Slide${bm.stain ? ` (${bm.stain})` : ''}${bm.zoom ? ` at ${bm.zoom}\u00d7` : ''}`,
+      onclick: (e) => { e.preventDefault(); e.stopPropagation(); jumpToBookmark(bm); }
+    }));
+  }
+  return labelEl;
+}
+
 function renderField(field, part, index, idPrefix = 'f') {
   if (field.type === 'dishCounter') return dishCounterField(field, part);
   if (field.type === 'prostateCoreCalc') return prostateCoreCalcField(field, part);
@@ -1410,7 +1465,7 @@ function renderField(field, part, index, idPrefix = 'f') {
     if (field.type === 'number') { input.type = 'number'; input.min = field.min ?? 0; input.step = field.step ?? 1; input.inputMode = 'decimal'; }
     if (field.suffix) input.dataset.suffix = field.suffix;
     input.value = value ?? '';
-    wrap.append(el('label', { for: id, text: field.label }),
+    wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id),
       field.reference ? el('div', { class: 'field-control' }, input, referenceToggle(field, part)) : input);
     const refPanel = referencePanel(field, part);
     if (refPanel) wrap.append(refPanel);
@@ -1423,7 +1478,7 @@ function renderField(field, part, index, idPrefix = 'f') {
     const control = field.reference
       ? el('div', { class: 'field-control' }, input, referenceToggle(field, part))
       : el('div', {}, input);
-    wrap.append(el('label', { for: id, text: field.label }), control);
+    wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id), control);
     const refPanel = referencePanel(field, part);
     if (refPanel) wrap.append(refPanel);
     return wrap;
@@ -1441,8 +1496,8 @@ function renderField(field, part, index, idPrefix = 'f') {
     }, ...options.map((opt, i) => el('button', {
       type: 'button', class: 'chip', 'aria-pressed': String(chosen.includes(opt)), onclick: () => setValue(field.id, toggleOption(field, chosen, opt))
     }, el('span', { class: 'key', text: String(i + 1) }), document.createTextNode(labelFor(field, opt)))));
-    wrap.append(el('div', { class: 'field-label', id: `${id}-label`, text: field.label },
-      el('span', { class: 'field-hint', text: ' (tick all that apply)' })),
+    wrap.append(appendSlideJump(el('div', { class: 'field-label', id: `${id}-label`, text: field.label },
+      el('span', { class: 'field-hint', text: ' (tick all that apply)' })), part, field.id),
       field.reference ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
     if (field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
     const refPanel = referencePanel(field, part);
@@ -1459,7 +1514,7 @@ function renderField(field, part, index, idPrefix = 'f') {
     }, ...options.map((opt, i) => el('button', {
       type: 'button', class: 'chip', 'aria-pressed': String(opt === value), onclick: () => setValue(field.id, opt)
     }, el('span', { class: 'key', text: String(i + 1) }), document.createTextNode(labelFor(field, opt)))));
-    wrap.append(el('div', { class: 'field-label', id: `${id}-label`, text: field.label }),
+    wrap.append(appendSlideJump(el('div', { class: 'field-label', id: `${id}-label`, text: field.label }), part, field.id),
       field.reference ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
     const refPanel = referencePanel(field, part);
     if (refPanel) wrap.append(refPanel);
@@ -1487,7 +1542,7 @@ function renderField(field, part, index, idPrefix = 'f') {
     ...blank,
     ...(grouped || options.map(optionNode)));
   syncSelectTitle(select);
-  wrap.append(el('label', { for: id, text: field.label }),
+  wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id),
     field.reference ? el('div', { class: 'field-control' }, select, referenceToggle(field, part)) : select);
   // Help prints under a grouped list only: the boundary between the groups is what it explains, and the
   // older selects keep their help as schema notes.
@@ -3438,7 +3493,8 @@ function renderReport() {
   state.caseState.readiness = makeReadinessRecord(readiness);
   state.lastReadiness = readiness;
   renderCaseId();
-  const checks = [renderReadinessBox(readiness), checksBox, renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
+  renderWishlistBadge(out);
+  const checks = [renderReadinessBox(readiness), checksBox, renderBridgeCompletenessBox(), renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
   const footerBoxes = [renderIhcBox(out)].filter(Boolean);
   nodes.blocks.replaceChildren(
     ...checks,
@@ -4176,7 +4232,15 @@ async function testHanSlide() {
   const proxyUrl = $('#cfg-proofProxyUrl')?.value;
   if (backend === 'hanslide') {
     line.textContent = 'Asking Han Slide\u2026';
-    try { line.textContent = describeStatus(await hanSlideStatus({ code: $('#cfg-proofCode').value })); } catch (err) { line.textContent = err.message; }
+    try {
+      const codeVal = normaliseCode($('#cfg-proofCode').value);
+      const st = await hanSlideStatus({ code: codeVal });
+      state.bridge.status = st;
+      state.bridge.checkedAt = Date.now();
+      state.bridge.testedCode = codeVal;
+      line.textContent = describeStatus(st);
+      if (isBridgeV2(st)) syncBridgeForCase({ forceStatus: false, fetchCompleteness: true });
+    } catch (err) { line.textContent = err.message; }
     return;
   }
   const testVertex = async () => {
@@ -4190,12 +4254,479 @@ async function testHanSlide() {
     return;
   }
   line.textContent = 'Testing Han Slide and Vertex AI proxy\u2026';
+  const codeVal = normaliseCode($('#cfg-proofCode').value);
   const [hs, vx] = await Promise.allSettled([
-    hanSlideStatus({ code: $('#cfg-proofCode').value }).then(describeStatus),
+    hanSlideStatus({ code: codeVal }).then((st) => {
+      state.bridge.status = st;
+      state.bridge.checkedAt = Date.now();
+      state.bridge.testedCode = codeVal;
+      if (isBridgeV2(st)) syncBridgeForCase({ forceStatus: false, fetchCompleteness: true });
+      return describeStatus(st);
+    }),
     testVertex()
   ]);
   const fmt = (r) => (r.status === 'fulfilled' ? r.value : r.reason?.message || 'failed');
   line.textContent = `Han Slide: ${fmt(hs)} | Vertex AI: ${fmt(vx)}`;
+}
+
+// ---------- Han Bridge v2: Part Focus Sync, Calibrated Score Transfer, Completeness, Wish-List, Send Pearl & Exam Practice ----------
+
+function bridgeConfig() {
+  const ps = loadProofSettings();
+  return { on: ps.on && !!ps.code && loadBridgeSync() && !state.practice?.active, code: ps.code };
+}
+
+async function ensureBridgeStatus(force = false) {
+  const cfg = bridgeConfig();
+  if (!cfg.on) return null;
+  if (!force && state.bridge.status && state.bridge.testedCode === cfg.code && Date.now() - state.bridge.checkedAt < 30000) {
+    return state.bridge.status;
+  }
+  try {
+    const st = await hanSlideStatus({ code: cfg.code });
+    state.bridge.status = st;
+    state.bridge.checkedAt = Date.now();
+    state.bridge.testedCode = cfg.code;
+    return st;
+  } catch {
+    state.bridge.status = null;
+    state.bridge.checkedAt = Date.now();
+    state.bridge.testedCode = cfg.code;
+    return null;
+  }
+}
+
+function scheduleBridgeSync(opts = {}) {
+  clearTimeout(state.bridge.focusTimer);
+  if (!bridgeConfig().on) return;
+  const acc = normaliseAccession(state.caseState?.meta?.accession);
+  if (!acc) return;
+  state.bridge.focusTimer = setTimeout(() => { syncBridgeForCase(opts); }, 220);
+}
+
+async function syncBridgeForCase({ forceStatus = false, fetchCompleteness = false, forceScores = false } = {}) {
+  const cfg = bridgeConfig();
+  if (!cfg.on) {
+    if (nodes.bridgeScoresBar) nodes.bridgeScoresBar.hidden = true;
+    return;
+  }
+  const acc = normaliseAccession(state.caseState?.meta?.accession);
+  const part = activePart();
+  if (!acc || !part) {
+    if (nodes.bridgeScoresBar) nodes.bridgeScoresBar.hidden = true;
+    return;
+  }
+  const st = await ensureBridgeStatus(forceStatus);
+  if (!isBridgeV2(st)) return;
+
+  if (hasCapability(st, 'clinical_part_sync')) {
+    const focusKey = `${acc}:${part.label}`;
+    if (focusKey !== state.bridge.lastFocusKey) {
+      state.bridge.lastFocusKey = focusKey;
+      clinicalFocus({ accession: acc, part: part.label, activate: false }, { code: cfg.code }).catch(() => {});
+    }
+  }
+
+  if (hasCapability(st, 'clinical_scores') && (forceScores || state.bridge.scoresAccession !== acc)) {
+    try {
+      const payload = await clinicalScores(acc, { code: cfg.code });
+      if (normaliseAccession(state.caseState?.meta?.accession) === acc) {
+        state.bridge.scoresPayload = payload;
+        state.bridge.scoresAccession = acc;
+        state.bridge.dismissedScores = new Set();
+        renderBridgeScoresBar();
+      }
+    } catch { /* Han Slide offline or no matching case */ }
+  }
+
+  const shouldCheckCompleteness = fetchCompleteness
+    || (state.caseState?.meta?.status === 'ready' && state.bridge.completenessAccession !== acc);
+  if (hasCapability(st, 'clinical_completeness') && shouldCheckCompleteness) {
+    try {
+      const comp = await clinicalCompleteness(acc, { code: cfg.code });
+      if (normaliseAccession(state.caseState?.meta?.accession) === acc) {
+        state.bridge.completeness = comp;
+        state.bridge.completenessAccession = acc;
+        renderReport();
+      }
+    } catch { /* Han Slide offline or no matching case */ }
+  }
+}
+
+async function jumpToBookmark(bm) {
+  const ps = loadProofSettings();
+  if (!ps.on || !ps.code) return toast('Enable Han Slide in Settings first to jump to a slide bookmark');
+  const acc = bm.accession || normaliseAccession(state.caseState?.meta?.accession);
+  try {
+    await clinicalJump({ accession: acc, slideID: bm.slideID, x: bm.x, y: bm.y, zoom: bm.zoom, angle: bm.angle || 0 }, { code: ps.code });
+    toast(`Jumped to ${bm.stain || 'slide'} in Han Slide`);
+  } catch (err) {
+    toast(err.message || 'Could not jump to bookmark in Han Slide');
+  }
+}
+
+function renderBridgeScoresBar() {
+  const host = nodes.bridgeScoresBar;
+  if (!host) return;
+  const acc = normaliseAccession(state.caseState?.meta?.accession);
+  const part = activePart();
+  if (!part || !acc || state.practice?.active || state.bridge.scoresAccession !== acc || !state.bridge.scoresPayload) {
+    host.hidden = true;
+    host.replaceChildren();
+    return;
+  }
+  const fullPlan = planScoreUpdates(part, schemaOf(part), state.bridge.scoresPayload);
+  const items = (fullPlan?.items || []).filter((it) => !state.bridge.dismissedScores.has(it.scoreId) && it.changes.some((c) => c.changed));
+  if (!items.length) {
+    host.hidden = true;
+    host.replaceChildren();
+    return;
+  }
+  const plan = { ...fullPlan, items };
+  const selected = new Set(items.map((it) => it.scoreId));
+  const list = el('div', { class: 'bridge-scores-list' }, ...items.map((it) => {
+    const cb = el('input', {
+      type: 'checkbox',
+      onchange: (e) => { if (e.target.checked) selected.add(it.scoreId); else selected.delete(it.scoreId); }
+    });
+    cb.checked = true;
+    const diffSummary = it.changes
+      .filter((c) => c.changed)
+      .map((c) => `${c.label}: ${c.currentValue === '' || c.currentValue === undefined ? '\u2014' : c.currentValue} \u2192 ${c.proposedValue}`)
+      .join(' \u00b7 ');
+    const headerText = [it.kind.replace(/_/g, ' '), it.block ? `block ${it.block}` : '', it.stain || ''].filter(Boolean).join(' \u00b7 ');
+    return el('div', { class: 'bridge-score-item', 'data-score-id': it.scoreId },
+      el('label', { class: 'bridge-score-check' },
+        cb,
+        el('span', { class: 'bridge-score-meta' },
+          el('strong', { text: headerText }),
+          el('span', { class: 'bridge-score-diff', text: diffSummary })
+        )
+      ),
+      el('div', { class: 'bridge-score-actions' },
+        it.bookmark?.slideID
+          ? el('button', {
+            type: 'button', class: 'btn ghost small', text: 'Jump to slide',
+            onclick: () => jumpToBookmark({ ...it.bookmark, accession: acc, stain: it.stain })
+          })
+          : null
+      )
+    );
+  }));
+
+  host.replaceChildren(
+    el('div', { class: 'bridge-scores-head' },
+      el('span', { class: 'bridge-scores-title', text: `Apply from Han Slide (${items.length})` }),
+      el('div', { class: 'bridge-score-actions' },
+        el('button', {
+          type: 'button', class: 'btn primary small', id: 'btn-bridge-apply', text: 'Apply selected',
+          onclick: () => {
+            if (!selected.size) return toast('Tick at least one score to apply');
+            const { appliedFields, bookmarks } = applyScorePlan(part, plan, [...selected]);
+            const keys = Object.keys(appliedFields);
+            if (!keys.length) return toast('Selected scores already match the form');
+            markDirty();
+            for (const [fid, val] of Object.entries(appliedFields)) {
+              part.values[fid] = val;
+              markFieldTouched(part, fid);
+              applyDerived(templateOf(part).generator, part, fid);
+            }
+            if (Object.keys(bookmarks).length) {
+              state.caseState.bridgeBookmarks = { ...(state.caseState.bridgeBookmarks || {}) };
+              for (const [fid, bm] of Object.entries(bookmarks)) {
+                state.caseState.bridgeBookmarks[`${part.label}:${fid}`] = bm;
+              }
+            }
+            for (const sid of selected) state.bridge.dismissedScores.add(sid);
+            render();
+            toast(`Applied ${keys.length} field${keys.length === 1 ? '' : 's'} from Han Slide`);
+          }
+        }),
+        el('button', {
+          type: 'button', class: 'btn ghost small', text: 'Dismiss',
+          onclick: () => { for (const it of items) state.bridge.dismissedScores.add(it.scoreId); renderBridgeScoresBar(); }
+        })
+      )
+    ),
+    plan.disclaimer ? el('p', { class: 'bridge-scores-disclaimer', text: plan.disclaimer }) : null,
+    list
+  );
+  host.hidden = false;
+}
+
+function renderBridgeCompletenessBox() {
+  if (state.practice?.active) return null;
+  const acc = normaliseAccession(state.caseState?.meta?.accession);
+  if (!acc || !state.bridge.completeness || state.bridge.completenessAccession !== acc) return null;
+  const checks = formatCompletenessChecks(state.bridge.completeness);
+  if (!checks.length) return null;
+  const hasWarn = checks.some((c) => c.level === 'warn');
+  const box = el('details', { class: `checks bridge-completeness ${hasWarn ? 'has-warn' : 'info-only'}` },
+    el('summary', {},
+      el('div', { class: 'checks-head' },
+        el('h3', { text: 'Han Slide completeness' }),
+        el('span', { class: 'muted', text: `${checks.length} advisory \u00b7 0 pts` })
+      )
+    ),
+    el('ul', {}, ...checks.map((c) => el('li', { class: `issue ${c.level}`, text: c.text })))
+  );
+  box.open = true;
+  return box;
+}
+
+async function ensureWishlistLoaded() {
+  if (state.wishlist.loaded || state.wishlist.loading) return state.wishlist.data;
+  state.wishlist.loading = true;
+  try {
+    state.wishlist.data = await loadWishlist();
+    state.wishlist.loaded = true;
+    if (state.lastOut) renderWishlistBadge(state.lastOut);
+  } finally {
+    state.wishlist.loading = false;
+  }
+  return state.wishlist.data;
+}
+
+function renderWishlistBadge(out) {
+  const pill = nodes.wishlistPill;
+  if (!pill) return;
+  if (state.practice?.active || !state.wishlist.data?.entities?.length || !state.caseState) {
+    pill.hidden = true;
+    return;
+  }
+  const hits = matchWishlist(state.caseState, out, state.wishlist.data);
+  if (!hits.length) {
+    pill.hidden = true;
+    return;
+  }
+  const top = hits[0];
+  pill.textContent = `\u2605 ${top.name}`;
+  pill.classList.toggle('is-high', top.priority === 'high');
+  pill.dataset.entityId = top.id;
+  pill.title = `PathExam wish list (${top.priority || 'normal'}): ${top.name} — click to prepare a local teaching pearl`;
+  pill.hidden = false;
+}
+
+function readPearlBundleFromForm() {
+  const ddxRaw = ($('#pearl-ddx')?.value || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  return buildTeachingExportBundle({
+    caseState: state.caseState,
+    out: state.lastOut,
+    partIndex: state.activePart,
+    wishlistEntityID: $('#pearl-wishlist')?.value || '',
+    age: $('#pearl-age')?.value || '',
+    sex: $('#pearl-sex')?.value || '',
+    site: $('#pearl-site')?.value || '',
+    diagnosis: $('#pearl-diagnosis')?.value || '',
+    pearl: {
+      histology: $('#pearl-histology')?.value || '',
+      ihcMolecular: $('#pearl-ihc')?.value || '',
+      ddx: ddxRaw,
+      examPearl: $('#pearl-exam')?.value || ''
+    },
+    includeLabelImageLocally: !!$('#pearl-include-label')?.checked,
+    includeMacroImageLocally: !!$('#pearl-include-macro')?.checked
+  });
+}
+
+function refreshPearlPreview() {
+  const bundle = readPearlBundleFromForm();
+  const check = validateTeachingExportBundle(bundle);
+  const fn = $('#pearl-filename');
+  const st = $('#pearl-status');
+  const btn = $('#btn-pearl-send');
+  if (fn) fn.textContent = bundle.suggestedFileName ? `Suggested local bank name: ${bundle.suggestedFileName}` : '';
+  if (st) {
+    st.classList.remove('is-err', 'is-ok');
+    if (!check.ok) {
+      st.classList.add('is-err');
+      st.textContent = check.errors.join(' ');
+    } else {
+      st.textContent = 'Airlock check passed: patient identifiers and clinical report prose excluded.';
+    }
+  }
+  if (btn) btn.disabled = !check.ok;
+  return { bundle, check };
+}
+
+function openPearlDialog(wishlistEntityID = '') {
+  if (!nodes.dlgPearl) return;
+  const initial = buildTeachingExportBundle({
+    caseState: state.caseState,
+    out: state.lastOut,
+    partIndex: state.activePart,
+    wishlistEntityID
+  });
+  $('#pearl-accession').value = initial.accession;
+  $('#pearl-age').value = initial.age;
+  $('#pearl-sex').value = initial.sex;
+  $('#pearl-wishlist').value = initial.wishlistEntityID;
+  $('#pearl-site').value = initial.site;
+  $('#pearl-diagnosis').value = initial.diagnosis;
+  $('#pearl-histology').value = '';
+  $('#pearl-ihc').value = '';
+  $('#pearl-ddx').value = '';
+  $('#pearl-exam').value = '';
+  $('#pearl-include-label').checked = false;
+  $('#pearl-include-macro').checked = false;
+  refreshPearlPreview();
+  nodes.dlgPearl.showModal();
+}
+
+async function sendPearlToHanSlide() {
+  const { bundle, check } = refreshPearlPreview();
+  const st = $('#pearl-status');
+  if (!check.ok) return;
+  const ps = loadProofSettings();
+  if (!ps.on || !ps.code) {
+    if (st) { st.classList.add('is-err'); st.textContent = 'Enable Han Slide and enter the pairing code in Settings first.'; }
+    return;
+  }
+  const btn = $('#btn-pearl-send');
+  if (btn) btn.disabled = true;
+  if (st) { st.classList.remove('is-err', 'is-ok'); st.textContent = 'Sending to Han Slide (local Mac only)\u2026'; }
+  try {
+    await teachingExport(bundle, { code: ps.code });
+    if (st) { st.classList.add('is-ok'); st.textContent = 'Teaching pearl transferred to Han Slide local PathExam bank.'; }
+    toast('Teaching pearl sent to Han Slide (local only)');
+    setTimeout(() => { if (nodes.dlgPearl?.open) nodes.dlgPearl.close(); }, 600);
+  } catch (err) {
+    if (st) { st.classList.add('is-err'); st.textContent = err.message || 'Could not transfer teaching pearl to Han Slide.'; }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+let practiceInterval = null;
+
+function renderPracticeBar() {
+  const bar = nodes.practiceBar;
+  if (!bar) return;
+  const p = state.practice;
+  if (!p?.active) {
+    bar.hidden = true;
+    return;
+  }
+  bar.hidden = false;
+  if (nodes.practiceClock) {
+    nodes.practiceClock.textContent = formatClock(p.remainingSeconds);
+    nodes.practiceClock.classList.toggle('is-timeup', !!p.timeUp);
+  }
+  if (nodes.btnPracticePause) {
+    nodes.btnPracticePause.textContent = p.paused ? 'Resume' : 'Pause';
+  }
+}
+
+function stopPracticeTimer() {
+  if (practiceInterval) { clearInterval(practiceInterval); practiceInterval = null; }
+}
+
+function startPracticeTicker() {
+  stopPracticeTimer();
+  practiceInterval = setInterval(() => {
+    if (!state.practice?.active) { stopPracticeTimer(); return; }
+    state.practice = tickPracticeSession(state.practice, Date.now());
+    renderPracticeBar();
+    if (state.practice.timeUp && !state.practice.notifiedTimeUp) {
+      state.practice = { ...state.practice, notifiedTimeUp: true };
+      toast('Exam practice station time is up — click Finish & review');
+    }
+  }, 1000);
+}
+
+function startExamPractice(durationMinutes = Number(nodes.practicePreset?.value) || 8) {
+  const snapshot = state.practice?.savedClinicalSnapshot || {
+    caseState: state.caseState,
+    activePart: state.activePart,
+    dirty: state.dirty
+  };
+  state.practice = createPracticeSession({ durationMinutes, savedClinicalSnapshot: snapshot, now: Date.now() });
+  const fresh = createCase(schema());
+  state.dirty = false;
+  setCase(fresh, 0);
+  renderPracticeBar();
+  startPracticeTicker();
+  toast(`Exam Practice Mode started (${durationMinutes} min · Drive save disabled)`);
+}
+
+function exitExamPractice() {
+  stopPracticeTimer();
+  const snap = state.practice?.savedClinicalSnapshot;
+  state.practice = null;
+  renderPracticeBar();
+  if (snap?.caseState) {
+    state.dirty = !!snap.dirty;
+    setCase(snap.caseState, snap.activePart || 0);
+  } else {
+    render();
+  }
+  if (nodes.dlgPracticeDebrief?.open) nodes.dlgPracticeDebrief.close();
+  toast('Exited Exam Practice Mode — clinical draft restored');
+}
+
+function openPracticeDebrief() {
+  if (!state.practice?.active) return;
+  stopPracticeTimer();
+  state.practice = finishPracticeSession(state.practice, Date.now());
+  renderPracticeBar();
+  const debrief = buildPracticeDebrief({
+    session: state.practice,
+    out: state.lastOut,
+    readiness: state.lastReadiness,
+    templateLabel: schema()?.name || ''
+  });
+  const body = $('#practice-debrief-body');
+  if (body) {
+    body.replaceChildren(
+      el('p', { text: debrief.headline }),
+      el('div', { class: 'practice-debrief-stats' },
+        el('span', { class: 'tag', text: `Template: ${debrief.templateLabel}` }),
+        el('span', { class: 'tag', text: `Elapsed: ${debrief.elapsedFormatted}` }),
+        debrief.score !== null ? el('span', { class: 'tag', text: `Readiness: ${debrief.score}/100 (${debrief.bandLabel})` }) : null
+      ),
+      debrief.checks.length
+        ? el('ul', { class: 'practice-debrief-list' }, ...debrief.checks.map((c) => el('li', { text: c })))
+        : el('p', { class: 'muted', text: 'No open engine checks — clean synoptic completion.' })
+    );
+  }
+  nodes.dlgPracticeDebrief?.showModal();
+}
+
+function initBridgeV2Ui() {
+  nodes.wishlistPill?.addEventListener('click', () => openPearlDialog(nodes.wishlistPill.dataset.entityId || ''));
+  nodes.btnSendPearl?.addEventListener('click', () => { ensureWishlistLoaded(); openPearlDialog(nodes.wishlistPill?.hidden ? '' : (nodes.wishlistPill?.dataset.entityId || '')); });
+  nodes.btnExamPractice?.addEventListener('click', () => {
+    if (state.practice?.active) exitExamPractice();
+    else startExamPractice();
+  });
+  nodes.practicePreset?.addEventListener('change', (e) => {
+    if (!state.practice?.active) return;
+    state.practice = resetPracticeTimer(state.practice, Number(e.target.value) || 8, Date.now());
+    renderPracticeBar();
+  });
+  nodes.btnPracticePause?.addEventListener('click', () => {
+    if (!state.practice?.active) return;
+    state.practice = togglePracticePause(state.practice, Date.now());
+    renderPracticeBar();
+  });
+  nodes.btnPracticeReset?.addEventListener('click', () => {
+    if (!state.practice?.active) return;
+    state.practice = resetPracticeTimer(state.practice, Number(nodes.practicePreset?.value) || 8, Date.now());
+    renderPracticeBar();
+    startPracticeTicker();
+  });
+  nodes.btnPracticeFinish?.addEventListener('click', openPracticeDebrief);
+  nodes.btnPracticeExit?.addEventListener('click', exitExamPractice);
+  $('#btn-practice-again')?.addEventListener('click', () => {
+    nodes.dlgPracticeDebrief?.close();
+    startExamPractice(Number(nodes.practicePreset?.value) || 8);
+  });
+  $('#btn-practice-return')?.addEventListener('click', exitExamPractice);
+  $('#btn-pearl-send')?.addEventListener('click', sendPearlToHanSlide);
+  for (const id of ['pearl-age', 'pearl-sex', 'pearl-wishlist', 'pearl-site', 'pearl-diagnosis', 'pearl-histology', 'pearl-ihc', 'pearl-ddx', 'pearl-exam', 'pearl-include-label', 'pearl-include-macro']) {
+    $(`#${id}`)?.addEventListener('input', refreshPearlPreview);
+    $(`#${id}`)?.addEventListener('change', refreshPearlPreview);
+  }
 }
 
 // ---------- Cancer synoptic staging & clinical QA audit (src/aiaudit.js) ----------
@@ -5461,25 +5992,28 @@ function renderSaveStatus() {
     el('span', { class: 'save-dot', 'aria-hidden': 'true' }),
     el('span', { text: state.saving ? 'Saving…' : (d?.savedAt && !state.dirty ? 'Saved' : 'Save') })
   );
-  nodes.save.disabled = state.saving;
-  nodes.saveNew.disabled = state.saving;
+  const practiceOn = !!state.practice?.active;
+  nodes.save.disabled = state.saving || practiceOn;
+  nodes.saveNew.disabled = state.saving || practiceOn;
   if (nodes.openDoc) {
     const acc = normaliseAccession(state.caseState?.meta?.accession);
-    nodes.openDoc.disabled = state.saving || (!d?.docUrl && !acc);
-    nodes.openDoc.title = d?.docUrl
-      ? (state.dirty ? `Open Google Doc (edited since save · ${relTime(d.savedAt)})` : `Open Google Doc (saved ${relTime(d.savedAt)})`)
-      : (acc ? `Look up saved Google Doc for ${acc} in Drive` : 'Save case to Drive first');
+    nodes.openDoc.disabled = state.saving || practiceOn || (!d?.docUrl && !acc);
+    nodes.openDoc.title = practiceOn
+      ? 'Drive is disabled during Exam Practice Mode'
+      : d?.docUrl
+        ? (state.dirty ? `Open Google Doc (edited since save · ${relTime(d.savedAt)})` : `Open Google Doc (saved ${relTime(d.savedAt)})`)
+        : (acc ? `Look up saved Google Doc for ${acc} in Drive` : 'Save case to Drive first');
   }
-  const saveLabel = state.saving ? 'Saving…' : (d?.savedAt && !state.dirty ? 'Saved' : 'Save');
-  const savePrimary = state.dirty && !!state.caseState?.meta?.accession;
+  const saveLabel = practiceOn ? 'Practice' : (state.saving ? 'Saving…' : (d?.savedAt && !state.dirty ? 'Saved' : 'Save'));
+  const savePrimary = !practiceOn && state.dirty && !!state.caseState?.meta?.accession;
   nodes.save.classList.toggle('primary', savePrimary);
-  nodes.save.classList.toggle('is-dirty', state.dirty);
-  nodes.save.classList.toggle('is-saved', !state.dirty && !!d?.savedAt);
-  nodes.save.title = text;
+  nodes.save.classList.toggle('is-dirty', !practiceOn && state.dirty);
+  nodes.save.classList.toggle('is-saved', !practiceOn && !state.dirty && !!d?.savedAt);
+  nodes.save.title = practiceOn ? 'Drive saving is disabled during Exam Practice Mode' : text;
   const mSave = $('#m-save');
   if (mSave) {
     mSave.textContent = saveLabel;
-    mSave.disabled = state.saving;
+    mSave.disabled = state.saving || practiceOn;
     mSave.classList.toggle('primary', savePrimary);
   }
   renderCaseId();
@@ -5573,6 +6107,8 @@ async function ensureSignedIn(interactive = true, action = 'signin') {
  * resumes on the way back (see boot); `quiet` leaves the toast to the caller.
  */
 async function doSave({ action = 'save', quiet = false } = {}) {
+  const driveGate = assertDriveAllowed(state.practice);
+  if (!driveGate.allowed) { toast(driveGate.reason); return false; }
   if (state.saving) return false;
   const meta = state.caseState.meta;
   if (!normaliseAccession(meta.accession)) { nodes.meta.accession.focus(); toast('Enter an accession number first'); return false; }
@@ -5642,6 +6178,8 @@ async function startNewCase(note) {
  * case on screen; a case already in Drive and unchanged since is not written again.
  */
 async function openCurrentDoc() {
+  const driveGate = assertDriveAllowed(state.practice);
+  if (!driveGate.allowed) { toast(driveGate.reason); return; }
   const d = state.caseState?.drive;
   if (d?.docUrl) { window.open(d.docUrl, '_blank', 'noopener'); return; }
   const acc = normaliseAccession(state.caseState?.meta?.accession);
@@ -5660,6 +6198,8 @@ async function openCurrentDoc() {
 }
 
 async function saveAndNew() {
+  const driveGate = assertDriveAllowed(state.practice);
+  if (!driveGate.allowed) { toast(driveGate.reason); return; }
   if (state.saving) return;
   const accession = normaliseAccession(state.caseState.meta?.accession);
   const inDrive = !state.dirty && !!state.caseState.drive?.savedAt;
@@ -6073,8 +6613,16 @@ function applySettingsForm() {
   const resetFolder = patch.folderId !== (state.config.folderId || '');
   if (resetSheet || resetFolder) patch.sheetId = '';
   const hadClientId = state.config.clientId;
-  saveProofSettings({ on: $('#cfg-proofOn').checked, code: $('#cfg-proofCode').value }); // this browser only
+  const nextCode = normaliseCode($('#cfg-proofCode').value);
+  const nextOn = !!$('#cfg-proofOn').checked;
+  const nextSync = $('#cfg-bridgeSync') ? !!$('#cfg-bridgeSync').checked : loadBridgeSync();
+  saveProofSettings({ on: nextOn, code: nextCode }); // this browser only
   if ($('#cfg-proofAutoReady')) saveAutoProofread($('#cfg-proofAutoReady').checked);
+  if ($('#cfg-bridgeSync')) saveBridgeSync(nextSync);
+  if (!nextOn || !nextSync || nextCode !== state.bridge.testedCode) {
+    state.bridge.checkedAt = 0;
+    state.bridge.scoresAccession = '';
+  }
   if ($('#cfg-proofBackend')) {
     saveVertexSettings({ backend: $('#cfg-proofBackend').value, proxyUrl: $('#cfg-proofProxyUrl')?.value });
   }
@@ -6094,6 +6642,7 @@ function syncAiSettingsUi() {
   const on = !!$('#cfg-proofOn')?.checked;
   const backend = $('#cfg-proofBackend')?.value || 'hanslide';
   if ($('#cfg-proofAutoReady')) $('#cfg-proofAutoReady').disabled = !on;
+  if ($('#cfg-bridgeSync')) $('#cfg-bridgeSync').disabled = !on || backend === 'vertex';
   if ($('#cfg-proofCode')) $('#cfg-proofCode').hidden = backend === 'vertex';
   if ($('#cfg-proofProxyUrl')) $('#cfg-proofProxyUrl').hidden = backend === 'hanslide';
 }
@@ -6108,6 +6657,7 @@ function openSettings() {
   const proof = loadProofSettings();
   $('#cfg-proofOn').checked = proof.on;
   if ($('#cfg-proofAutoReady')) $('#cfg-proofAutoReady').checked = autoProofreadOn();
+  if ($('#cfg-bridgeSync')) $('#cfg-bridgeSync').checked = loadBridgeSync();
   $('#cfg-proofCode').value = proof.code;
   const vertex = loadVertexSettings();
   if ($('#cfg-proofBackend')) $('#cfg-proofBackend').value = vertex.backend;
@@ -6137,6 +6687,7 @@ function initDrive() {
       }
       cacheCase(state.caseState);
       if (k === 'accession' || k === 'status') renderSaveStatus();
+      if (k === 'accession') scheduleBridgeSync();
       if (k === 'imaging' || k === 'macro' || k === 'blockKey') autoSizeMetaTextareas();
       if (k === 'macro') { applyMacro(); render(); }
       else if (k === 'blockKey' || k === 'imaging') renderReport();
@@ -6158,7 +6709,10 @@ function initDrive() {
   });
   initLis();
   initIntake();
-  nodes.meta.status.addEventListener('change', proofreadIfChanged); // after 'input' has stored it
+  nodes.meta.status.addEventListener('change', () => {
+    proofreadIfChanged();
+    if (state.caseState?.meta?.status === 'ready') syncBridgeForCase({ fetchCompleteness: true });
+  }); // after 'input' has stored it
   $('#cfg-proofOn')?.addEventListener('change', syncAiSettingsUi);
   $('#cfg-proofBackend')?.addEventListener('change', syncAiSettingsUi);
   $('#btn-proof-test').addEventListener('click', testHanSlide);
@@ -6174,6 +6728,7 @@ function initDrive() {
   nodes.meta.accession.addEventListener('blur', (e) => {
     const n = normaliseAccession(e.target.value);
     if (n !== e.target.value) { e.target.value = n; state.caseState.meta.accession = n; cacheCase(state.caseState); }
+    scheduleBridgeSync({ forceScores: true });
   });
   nodes.save.addEventListener('click', () => doSave());
   nodes.saveNew.addEventListener('click', saveAndNew);
@@ -6340,8 +6895,10 @@ async function boot() {
   nodes.copyLis?.addEventListener('click', copyForLis);
   nodes.lisCapture?.addEventListener('click', captureFromLis);
   nodes.revertAll.addEventListener('click', revertAllEdits);
+  initBridgeV2Ui();
   initKeys();
   scheduleOffline();
+  setTimeout(ensureWishlistLoaded, 4000); // deferred past initial report & SW install so start-up request count stays unchanged
 }
 
 boot().catch((err) => {

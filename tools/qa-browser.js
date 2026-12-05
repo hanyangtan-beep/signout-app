@@ -3630,6 +3630,172 @@ await check('breast biomarkers HER2 DISH reference gallery renders and lightbox 
   }
 });
 
+await check('Han Bridge v2: part sync, Apply from Han Slide scores, Slide bookmark jump, advisory completeness & Send Pearl airlock', async () => {
+  const CODE = 'ABCD-EFGH-JKLM-NPQR';
+  const calls = [];
+  const standIn = createServer(async (req, res) => {
+    const origin = req.headers.origin || '*';
+    const cors = {
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+      'Access-Control-Allow-Private-Network': 'true',
+      'Cache-Control': 'no-store',
+      Vary: 'Origin'
+    };
+    if (req.method === 'OPTIONS') { res.writeHead(204, cors).end(); return; }
+    if (req.headers.authorization !== `Bearer ${CODE}`) { res.writeHead(401, { ...cors, 'Content-Type': 'application/json' }).end(JSON.stringify({ error: 'bad code' })); return; }
+    let body = {};
+    if (req.method === 'POST') {
+      let raw = '';
+      for await (const c of req) raw += c;
+      try { body = JSON.parse(raw || '{}'); } catch { body = {}; }
+    }
+    const u = new URL(req.url || '/', 'http://127.0.0.1:47321');
+    calls.push({ method: req.method, path: u.pathname, query: u.search, body });
+    const ok = (data) => res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }).end(JSON.stringify(data));
+    if (u.pathname === '/v1/status') {
+      return ok({
+        app: 'Han Slide', version: '1.19.0', api: 2, paired: true, model: 'PPLX 27B', ready: true, why: '',
+        capabilities: ['proofread', 'clinical_scores', 'clinical_part_sync', 'clinical_completeness', 'teaching_export']
+      });
+    }
+    if (u.pathname === '/v2/clinical/focus') return ok({ ok: true });
+    if (u.pathname === '/v2/clinical/jump') return ok({ ok: true });
+    if (u.pathname === '/v2/teaching/export') return ok({ ok: true, saved: true });
+    if (u.pathname === '/v2/clinical/scores') {
+      return ok({
+        accession: '26ZZ012345',
+        disclaimer: 'Personal review and teaching aid — not validated for primary diagnosis.',
+        scores: [{
+          id: 'score-mit-1', kind: 'mitoses', part: 'A', block: '2', stain: 'H&E', updatedAt: '2026-12-05T08:14:00Z',
+          fields: { preset: 'breast_nottingham_10hpf', count: 11, nottinghamScore: 2 },
+          bookmark: { slideID: 'slide-uuid-1', x: 41200, y: 29850, zoom: 40, angle: 0 }
+        }]
+      });
+    }
+    if (u.pathname === '/v2/clinical/completeness') {
+      return ok({
+        accession: '26ZZ012345', slidesTotal: 14, slidesReviewed: 12,
+        unreviewedParts: ['B'], missingFromBlockKeyCount: 0, missingRequestedStains: ['PAS-D'], unresolvedFlagAnnotations: 1
+      });
+    }
+    if (u.pathname === '/v1/proofread') return ok({ text: '{"edits":[],"flags":[],"rewrites":[]}', seconds: 0.1, model: 'PPLX 27B', version: '1.19.0' });
+    res.writeHead(404, cors).end();
+  });
+  await new Promise((resolve) => standIn.listen(47321, '127.0.0.1', resolve));
+  const agree = (d) => d.accept();
+  page.on('dialog', agree);
+  try {
+    await page.setViewportSize({ width: 1440, height: 950 });
+    await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    await newCase(page);
+    await page.locator('select.part-template').first().selectOption('breast_carcinoma');
+    await page.waitForTimeout(450);
+
+    // Enable Han Slide Bridge v2 in Settings.
+    await page.click('#btn-case-menu');
+    await page.click('#btn-settings');
+    await page.waitForSelector('#dlg-settings[open]', { timeout: 3000 });
+    await page.check('#cfg-proofOn');
+    await page.selectOption('#cfg-proofBackend', 'hanslide');
+    await page.fill('#cfg-proofCode', CODE);
+    await page.check('#cfg-bridgeSync');
+    await page.click('#btn-proof-test');
+    await page.waitForFunction(() => /Bridge v2/i.test(document.querySelector('#cfg-proofStatus')?.textContent || ''), null, { timeout: 5000 });
+    await page.click('#dlg-settings button[value="save"]');
+    await page.waitForTimeout(250);
+
+    // Enter accession and trigger Bridge v2 sync -> Apply from Han Slide bar appears.
+    await page.fill('#meta-accession', '26ZZ012345');
+    await page.locator('#meta-accession').blur();
+    await page.waitForSelector('#bridge-scores-bar:not([hidden])', { timeout: 6000 });
+    const barText = await page.locator('#bridge-scores-bar').innerText();
+    assert(barText.includes('Apply from Han Slide (1)') && barText.includes('Score 2'), `unexpected score bar: ${barText}`);
+
+    // Apply selected score -> updates mitotic & mitoticCount + renders inline Slide jump button.
+    await page.click('#btn-bridge-apply');
+    await page.waitForTimeout(250);
+    assert((await page.locator('#f-A-mitoticCount').inputValue()) === '11', 'mitoticCount was not applied');
+    const jumpBtn = page.locator('.field[data-field="mitotic"] .bridge-jump-btn').first();
+    assert(await jumpBtn.isVisible(), 'Slide jump button missing on mitotic field');
+    await jumpBtn.click();
+    await page.waitForTimeout(250);
+    assert(calls.some((c) => c.path === '/v2/clinical/focus' && c.body.part === 'A'), 'clinical/focus not called');
+    assert(calls.some((c) => c.path === '/v2/clinical/jump' && c.body.slideID === 'slide-uuid-1'), 'clinical/jump not called');
+
+    // Mark Ready -> advisory Han Slide completeness box appears in Checks.
+    await page.selectOption('#meta-status', 'ready');
+    await page.waitForSelector('.checks.bridge-completeness', { timeout: 6000 });
+    const compText = await page.locator('.checks.bridge-completeness').innerText();
+    assert(compText.includes('PAS-D') && compText.includes('0 pts'), `completeness box text wrong: ${compText}`);
+
+    // Open Send Pearl airlock -> blocks HKID, then sends clean local bundle.
+    await page.click('#btn-case-menu');
+    await page.click('#btn-send-pearl');
+    await page.waitForSelector('#dlg-pearl[open]', { timeout: 3000 });
+    await page.fill('#pearl-diagnosis', 'Invasive breast carcinoma, NST');
+    await page.fill('#pearl-exam', 'Patient A123456(7) example');
+    await page.waitForTimeout(100);
+    assert(await page.locator('#btn-pearl-send').isDisabled(), 'Send pearl stayed enabled with HKID');
+    await page.fill('#pearl-exam', 'Grade by 22 mm / 0.55 mm eyepiece threshold.');
+    await page.waitForTimeout(100);
+    assert(!(await page.locator('#btn-pearl-send').isDisabled()), 'Send pearl stayed disabled after clearing PHI');
+    await page.click('#btn-pearl-send');
+    await page.waitForTimeout(300);
+    const exp = calls.find((c) => c.path === '/v2/teaching/export');
+    assert(exp && exp.body.schema === 'han-teaching-export/v1' && exp.body.transferChecks?.destination === 'local_pathexam_only', 'teaching/export payload invalid');
+
+    // Turn off Han Slide in Settings so later checks stay clean.
+    await page.click('#btn-case-menu');
+    await page.click('#btn-settings');
+    await page.waitForSelector('#dlg-settings[open]', { timeout: 3000 });
+    await page.uncheck('#cfg-proofOn');
+    await page.click('#dlg-settings button[value="save"]');
+    await page.waitForTimeout(200);
+    return 'Bridge v2 focus sync, Apply from Han Slide (mitoses -> Score 2 / 11), Slide bookmark jump, advisory completeness (0 pts), and Send Pearl PHI airlock verified';
+  } finally {
+    page.off('dialog', agree);
+    standIn.close();
+  }
+});
+
+await check('Exam Practice Mode isolates clinical draft, disables Drive Save, and shows debrief review', async () => {
+  const agree = (d) => d.accept();
+  page.on('dialog', agree);
+  try {
+    await page.setViewportSize({ width: 1440, height: 950 });
+    await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    await newCase(page);
+    await page.fill('#meta-accession', '26ZZ099999');
+    await page.waitForTimeout(150);
+
+    // Start Exam Practice from overflow menu.
+    await page.click('#btn-case-menu');
+    await page.click('#btn-exam-practice');
+    await page.waitForSelector('#practice-bar:not([hidden])', { timeout: 3000 });
+    assert((await page.locator('#meta-accession').inputValue()) === '', 'practice mode did not open a clean sandbox case');
+    assert(await page.locator('#btn-save').isDisabled(), 'Save button not disabled in Exam Practice Mode');
+    assert(await page.locator('#btn-save-new').isDisabled(), 'Save & new not disabled in Exam Practice Mode');
+
+    // Finish & review opens debrief modal; Return restores clinical draft untouched.
+    await page.click('#btn-practice-finish');
+    await page.waitForSelector('#dlg-practice-debrief[open]', { timeout: 3000 });
+    const debriefText = await page.locator('#practice-debrief-body').innerText();
+    assert(debriefText.includes('Template:') && debriefText.includes('Elapsed:'), `debrief body wrong: ${debriefText}`);
+    await page.click('#btn-practice-return');
+    await page.waitForTimeout(250);
+    assert(await page.locator('#practice-bar').isHidden(), 'practice bar did not hide on exit');
+    assert((await page.locator('#meta-accession').inputValue()) === '26ZZ099999', 'clinical accession was not restored on exit');
+    assert(!(await page.locator('#btn-save').isDisabled()), 'Save button stayed disabled after exiting Practice Mode');
+    return 'sandboxed practice form, disabled Drive Save buttons, debrief modal, and clinical draft restoration verified';
+  } finally {
+    page.off('dialog', agree);
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

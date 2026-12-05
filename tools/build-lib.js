@@ -32,7 +32,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 const STATIC = ['styles.css', 'favicon.svg', 'schemas', 'snippets', 'assets', 'templates', 'manifest.webmanifest'];
 const OWN = new Set(['index.html', 'sw.js', 'sw-files.json']); // written by finalise(), from everything else
-const LAZY = ['assets/reference/']; // stored by the worker only once viewed
+const LAZY = ['assets/reference/', 'assets/shared/']; // stored by the worker only once viewed
 const TARGET = ['es2022'];
 
 export const sha12 = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 12);

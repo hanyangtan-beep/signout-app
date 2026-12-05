@@ -79,6 +79,8 @@
             <button class="menu-item" id="btn-open-doc" type="button" role="menuitem" title="Open saved Google Doc" disabled>Open Doc</button>
             <button class="menu-item" id="btn-frozen-batch" type="button" role="menuitem" title="Batch create multiple frozen section cases from a dictated transcript">Batch FS&#8230;</button>
             <button class="menu-item" id="btn-example" type="button" role="menuitem" title="Load example">Load example</button>
+            <button class="menu-item" id="btn-send-pearl" type="button" role="menuitem" title="Send a local-only teaching pearl to Han Slide / PathExam (excludes patient identifiers and report prose)">Send pearl&#8230;</button>
+            <button class="menu-item" id="btn-exam-practice" type="button" role="menuitem" title="Start a timed synoptic practice drill with Google Drive saving disabled">Exam practice</button>
             <hr class="menu-sep" />
             <button class="menu-item" id="btn-settings" type="button" role="menuitem">Settings</button>
             <button class="menu-item" id="btn-roadmap" type="button" role="menuitem" aria-haspopup="dialog">Roadmap</button>
@@ -90,6 +92,26 @@
       </div>
     </div>
   </header>
+
+  <div class="practice-bar" id="practice-bar" role="region" aria-label="Exam Practice Mode" hidden>
+    <div class="practice-bar-left">
+      <span class="practice-badge">Exam practice</span>
+      <span class="practice-note">Drive save disabled &middot; clinical draft preserved</span>
+    </div>
+    <div class="practice-bar-controls">
+      <select class="input practice-preset" id="practice-preset" aria-label="Station timer minutes">
+        <option value="6">6 min</option>
+        <option value="8" selected>8 min</option>
+        <option value="10">10 min</option>
+        <option value="15">15 min</option>
+      </select>
+      <span class="practice-clock mono" id="practice-clock" aria-live="off">08:00</span>
+      <button class="btn ghost small" id="btn-practice-pause" type="button">Pause</button>
+      <button class="btn ghost small" id="btn-practice-reset" type="button">Reset</button>
+      <button class="btn primary small" id="btn-practice-finish" type="button">Finish &amp; review</button>
+      <button class="btn ghost small" id="btn-practice-exit" type="button">Exit</button>
+    </div>
+  </div>
 
   <!-- Compact layout only (<= 700 px): the form and the report as two tabs, since side by side does
        not fit a phone and stacked means the report is never seen. docs/specs/iphone-layout.md -->
@@ -108,6 +130,7 @@
       <div class="col-head case-head">
         <h2 id="case-heading">Case</h2>
         <button class="case-id" id="case-id" type="button" title="Go to the accession field"></button>
+        <button class="wishlist-pill" id="wishlist-pill" type="button" hidden title="Matches a PathExam scanning wish-list entity — click to prepare a local teaching pearl"></button>
         <button class="btn ghost small col-collapse" id="collapse-case" type="button" aria-label="Collapse Case column" title="Collapse Case column (Alt+1)">&laquo;</button>
       </div>
       <div class="case-card">
@@ -178,6 +201,7 @@
         <button class="btn ghost small" id="btn-add-part" type="button">+ Part</button>
         <button class="btn ghost small col-collapse" id="collapse-histo" type="button" aria-label="Collapse Histology column" title="Collapse Histology column (Alt+2)">&laquo;</button>
       </div>
+      <div id="bridge-scores-bar" class="bridge-scores-bar" hidden></div>
       <div id="part-panel" class="part-panel" role="tabpanel"></div>
       <div id="case-options" class="case-options"></div>
     </section>
@@ -317,6 +341,7 @@
         <span class="field-label">AI assistants &amp; proofreading</span>
         <label class="check"><input type="checkbox" id="cfg-proofOn" /> Enable AI assistants on this computer</label>
         <label class="check"><input type="checkbox" id="cfg-proofAutoReady" /> Auto-proofread when marking a case Ready</label>
+        <label class="check"><input type="checkbox" id="cfg-bridgeSync" /> Sync active part, calibrated scores &amp; completeness with Han Slide (Bridge v2)</label>
         <select class="input" id="cfg-proofBackend" aria-label="AI proofreading backend">
           <option value="hanslide">Han Slide (local Mac, PPLX 27B)</option>
           <option value="vertex">Vertex AI Cloud Run (Gemini Neon / 3.8 Flash)</option>
@@ -378,6 +403,52 @@
         <button class="btn primary small" value="close" type="submit">Done</button>
       </div>
       <textarea class="input macro-expand-text" id="macro-expand-text" placeholder="Paste or edit the LIS macroscopic description here"></textarea>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-pearl" class="dialog pearl-dialog" aria-labelledby="pearl-title">
+    <form method="dialog" class="dialog-body" id="pearl-form">
+      <div class="dialog-head">
+        <h2 id="pearl-title">Send teaching pearl (local only)</h2>
+        <button class="btn ghost small" value="cancel" type="submit">Close</button>
+      </div>
+      <p class="pearl-airlock-note">Transfers only the structured fields below to Han Slide on this Mac (<code>127.0.0.1:47321</code>) for your private local PathExam bank. Patient names, HKIDs, DOBs, phone numbers and clinical report prose are strictly excluded.</p>
+      <div class="pearl-grid">
+        <div class="field"><label for="pearl-accession">Accession (local bank only)</label><input class="input mono" id="pearl-accession" type="text" readonly /></div>
+        <div class="field"><label for="pearl-age">Age</label><input class="input" id="pearl-age" type="text" placeholder="e.g. 42" /></div>
+        <div class="field"><label for="pearl-sex">Sex</label><select class="input" id="pearl-sex"><option value="">—</option><option value="F">F</option><option value="M">M</option></select></div>
+        <div class="field"><label for="pearl-wishlist">Wish-List Entity ID</label><input class="input mono" id="pearl-wishlist" type="text" placeholder="optional" /></div>
+      </div>
+      <div class="field"><label for="pearl-site">Site</label><input class="input" id="pearl-site" type="text" placeholder="e.g. Liver core biopsy" /></div>
+      <div class="field"><label for="pearl-diagnosis">Diagnosis</label><input class="input" id="pearl-diagnosis" type="text" placeholder="e.g. Autoimmune hepatitis" /></div>
+      <div class="field"><label for="pearl-histology">Histology pearl</label><textarea class="input" id="pearl-histology" rows="2" placeholder="Key morphological features (no patient identifiers)"></textarea></div>
+      <div class="field"><label for="pearl-ihc">IHC / Molecular</label><textarea class="input" id="pearl-ihc" rows="2" placeholder="Confirmatory stain or molecular profile"></textarea></div>
+      <div class="field"><label for="pearl-ddx">Differential diagnoses (one per line)</label><textarea class="input" id="pearl-ddx" rows="2" placeholder="Entity [key discriminator]"></textarea></div>
+      <div class="field"><label for="pearl-exam">Exam pearl</label><textarea class="input" id="pearl-exam" rows="2" placeholder="Grading/staging pitfall or viva anchor"></textarea></div>
+      <div class="pearl-checks">
+        <label class="check"><input type="checkbox" id="pearl-include-label" /> Keep slide label image locally in PathExam bank (off by default)</label>
+        <label class="check"><input type="checkbox" id="pearl-include-macro" /> Keep macro image locally in PathExam bank (off by default)</label>
+      </div>
+      <p class="field-note mono" id="pearl-filename"></p>
+      <p class="field-note pearl-status" id="pearl-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost small" value="cancel" type="submit">Cancel</button>
+        <button class="btn primary" id="btn-pearl-send" type="button">Send to Han Slide (local)</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-practice-debrief" class="dialog practice-debrief" aria-labelledby="practice-debrief-title">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="practice-debrief-title">Exam practice review</h2>
+        <button class="btn ghost small" value="close" type="submit">Close</button>
+      </div>
+      <div id="practice-debrief-body" class="practice-debrief-body"></div>
+      <div class="dialog-actions">
+        <button class="btn ghost small" id="btn-practice-again" type="button">Start fresh drill</button>
+        <button class="btn primary" id="btn-practice-return" type="button">Return to clinical case</button>
+      </div>
     </form>
   </dialog>
 
