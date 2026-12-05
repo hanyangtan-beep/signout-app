@@ -46,6 +46,18 @@
     "clinical": [
       "appendicitis"
     ],
+    "exclude": [
+      "testis",
+      "testes",
+      "testicle",
+      "testicular",
+      "epididymis",
+      "epididymal",
+      "scrotum",
+      "scrotal",
+      "morgagni",
+      "epiploica"
+    ],
     "bare": true
   },
   "macroExtract": {

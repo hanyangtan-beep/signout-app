@@ -53,6 +53,7 @@ export const BIOPSY = 'Testicular biopsy';
 export const HYDROCELE = 'Hydrocele sac';
 export const EPIDIDYMAL = 'Epididymal cyst or spermatocele';
 export const VAS = 'Vas deferens';
+export const APPENDAGE = 'Appendage (appendix testis / epididymis)';
 export const GCNIS = 'Present – see comment';
 export const NOT_FULL = 'Not in full cross-section – see comment';
 
@@ -62,7 +63,8 @@ const SPEC = {
   [BIOPSY]: { head: 'TESTIS', procedure: 'Biopsy', what: 'are fragments of testicular tissue', key: 'Testicular tissue', aggregate: true },
   [HYDROCELE]: { head: 'TUNICA VAGINALIS', procedure: 'Excision', what: 'is a piece of membranous tissue', key: 'Hydrocele sac' },
   [EPIDIDYMAL]: { head: 'EPIDIDYMIS', procedure: 'Excision', what: 'is a thin-walled cyst', key: 'Cyst' },
-  [VAS]: { head: 'VAS DEFERENS', procedure: 'Vasectomy', what: 'is a segment of vas deferens', key: 'Vas deferens' }
+  [VAS]: { head: 'VAS DEFERENS', procedure: 'Vasectomy', what: 'is a segment of vas deferens', key: 'Vas deferens' },
+  [APPENDAGE]: { head: 'TESTICULAR APPENDAGE', procedure: 'Excision', what: 'is a polypoid fragment of tissue', key: 'Appendage' }
 };
 const kind = (v) => (SPEC[v.specimen] ? v.specimen : PREPUCE);
 /** Heads that fit each specimen; any other chosen head is flagged (an epididymal line left on the prepuce form). */
@@ -72,7 +74,8 @@ const HEADS = {
   [BIOPSY]: ['TESTIS'],
   [HYDROCELE]: ['TUNICA VAGINALIS', 'TESTIS', 'SPERMATIC CORD'],
   [EPIDIDYMAL]: ['EPIDIDYMIS', 'TESTIS', 'SPERMATIC CORD'],
-  [VAS]: ['VAS DEFERENS', 'SPERMATIC CORD']
+  [VAS]: ['VAS DEFERENS', 'SPERMATIC CORD'],
+  [APPENDAGE]: ['TESTICULAR APPENDAGE', 'EPIDIDYMAL APPENDAGE', 'TESTIS', 'EPIDIDYMIS']
 };
 const spec = (v) => SPEC[kind(v)];
 const head = (v) => v.organ || spec(v).head;
@@ -103,7 +106,12 @@ const blockCount = (v) => Math.max(1, Math.round(num(v.blocks) ?? 1));
 const representative = (v) => v.blockScheme !== 'All embedded';
 
 /** What the label names once a side is given: "labelled left testis", "labelled right spermatocele". */
-const labelNoun = (v) => ({ [BIOPSY]: 'testis', [HYDROCELE]: 'hydrocele sac', [EPIDIDYMAL]: lc1(v.cystType || 'Epididymal cyst') }[kind(v)] || '');
+const labelNoun = (v) => ({
+  [BIOPSY]: 'testis',
+  [HYDROCELE]: 'hydrocele sac',
+  [EPIDIDYMAL]: lc1(v.cystType || 'Epididymal cyst'),
+  [APPENDAGE]: head(v) === 'EPIDIDYMAL APPENDAGE' ? 'epididymal appendage' : 'testicular appendage'
+}[kind(v)] || '');
 
 /** "is a right testis"; "are two segments of vas deferens (left and right)"; other specimens are labelled. */
 function what(v) {
@@ -218,6 +226,17 @@ function micro(v) {
       if (f.has('Vasitis nodosa')) s.push('There is vasitis nodosa, with small ductular structures in the muscular wall.');
       return [...s, NEM];
     }
+    case APPENDAGE: {
+      const appName = head(v) === 'EPIDIDYMAL APPENDAGE' ? 'an epididymal appendage' : 'a testicular appendage';
+      if (v.appendageDx === 'Unremarkable appendage') {
+        return [`Sections show a benign polypoid fibrovascular appendage lined by a single layer of bland cuboidal to columnar epithelium, consistent with ${appName}.`, NEM];
+      }
+      return [
+        'Sections show a polypoid fragment of fibrovascular tissue with marked vascular congestion, haemorrhage and ischaemic infarction, lined by attenuated cuboidal to columnar epithelium.',
+        `Features are consistent with torsion and infarction of ${appName}.`,
+        NEM
+      ];
+    }
     default:
       return ['Sections of the prepuce show stratified squamous epithelium.', ...(PREPUCE_MICRO[v.prepuceDx] || PREPUCE_MICRO['No specific abnormality']),
         'There is no evidence of penile intraepithelial neoplasia or malignancy.'];
@@ -268,6 +287,11 @@ export function mainLine(v) {
       const extra = [f.has('Sperm granuloma') ? 'SPERM GRANULOMA' : '', f.has('Vasitis nodosa') ? 'VASITIS NODOSA' : ''].filter(Boolean);
       const main = bilateralVas(v) ? 'VAS DEFERENS, full cross-section of both segments' : 'VAS DEFERENS, full cross-section';
       return [main, ...extra].join('; ');
+    }
+    case APPENDAGE: {
+      const isEpid = head(v) === 'EPIDIDYMAL APPENDAGE';
+      if (v.appendageDx === 'Unremarkable appendage') return isEpid ? 'BENIGN EPIDIDYMAL APPENDAGE' : 'BENIGN TESTICULAR APPENDAGE (appendix testis)';
+      return isEpid ? 'INFARCTED EPIDIDYMAL APPENDAGE, consistent with torsion' : 'INFARCTED TESTICULAR APPENDAGE (appendix testis), consistent with torsion';
     }
     default: return PREPUCE_DX[v.prepuceDx] || PREPUCE_DX['No specific abnormality'];
   }

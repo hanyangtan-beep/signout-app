@@ -287,7 +287,7 @@ f(id='idhSeq', label='IDH1 / IDH2 sequencing', type='select', group=G4, default=
 f(id='idhSeqDetail', label='IDH mutation (specify)', type='text', group=G4, default='',
   placeholder='IDH1 p.R132C', showIf={'field': 'idhSeq', 'is': 'Mutation detected (specify)'})
 # IDH-mutant branch
-MUT = {'field': 'idhBranch', 'is': 'IDH-mutant'}
+MUT = {'all': [{'field': 'molStatus', 'is': 'Reported'}, {'field': 'idhBranch', 'is': 'IDH-mutant'}]}
 f(id='atrx', label='ATRX (immunohistochemistry)', type='select', group=G4, default=NP,
   options=[NP, 'Intact nuclear expression', 'Loss of nuclear expression', CBD], showIf=MUT)
 f(id='p53', label='p53 (immunohistochemistry)', type='select', group=G4, default=NP, options=[
@@ -315,7 +315,7 @@ f(id='molHigher', label='Other higher-grade alterations', type='multiselect', gr
        'interface. Any one of them carries the proposal to grade 3 where microvascular '
        'proliferation, necrosis, CDKN2A/B homozygous deletion and PDGFRA amplification are absent.')
 # IDH-wildtype branch
-WT = {'field': 'idhBranch', 'is': 'IDH-wildtype'}
+WT = {'all': [{'field': 'molStatus', 'is': 'Reported'}, {'field': 'idhBranch', 'is': 'IDH-wildtype'}]}
 # H3 K27me3 is not a branch B question. Loss of nuclear expression is the essential criterion for a
 # posterior fossa group A ependymoma (cIMPACT-NOW update 11), and it is read in a spinal tumour to
 # exclude a drop metastasis from PFA, neither of which sets idhBranch. Shown whenever molecular or

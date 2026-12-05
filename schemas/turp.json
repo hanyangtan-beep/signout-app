@@ -418,7 +418,7 @@
       "default": "Absent",
       "reference": {
         "title": "Incidental prostatic adenocarcinoma (Gleason patterns 3–5) & HGPIN",
-        "intro": "Histological grading reference for incidental adenocarcinoma discovered in TURP chips (<= 5% tissue = pT1a; > 5% = pT1b; never printed).",
+        "intro": "Histological grading reference for incidental adenocarcinoma discovered in TURP chips (≤ 5% tissue = pT1a; > 5% = pT1b; never printed).",
         "columns": 2,
         "groups": [
           {

@@ -12,7 +12,7 @@ import { parseIntake, matchParts, presetValues } from '../src/intake.js';
 import { extractMacro } from '../src/macroparse.js';
 import { rowGroups } from '../src/picker.js';
 import { loadAll, loadManifest } from '../src/registry.js';
-import { PREPUCE, ORCHIDECTOMY, BIOPSY, HYDROCELE, EPIDIDYMAL, VAS, GCNIS, NOT_FULL } from '../generators/testis_benign.js';
+import { PREPUCE, ORCHIDECTOMY, BIOPSY, HYDROCELE, EPIDIDYMAL, VAS, APPENDAGE, GCNIS, NOT_FULL } from '../generators/testis_benign.js';
 
 const registry = await loadAll();
 const manifest = await loadManifest();
@@ -217,8 +217,24 @@ test('intake: prepuce, testis, hydrocele, epididymal and vas lines land on this 
   assert.equal(run(preset('Left testis, resection')).diagnosis, 'TESTIS, left, resection - TESTICULAR ATROPHY');
 });
 
-test('intake: lesions, infections, appendages and cord lipomas stay off this form', () => {
-  for (const line of ['Testicular appendage, scrotal exploration', 'Hydatid of Morgagni', 'Penis, circumcision glans margin', 'Left testicular lesion', 'Left orchitis, orchidectomy', 'Right epididymitis', 'Lipoma, right spermatic cord']) {
+test('intake: testicular and epididymal appendages route confidently to testis_benign and never to ovarian_cyst', () => {
+  for (const line of ['Testicular appendage, scrotal exploration', 'Testicular appendage(s), scrotal exploration', 'Left epididymal appendage, excision', 'Hydatid of Morgagni']) {
+    const m = route(line);
+    assert.deepEqual([m.templateId, m.tier], ['testis_benign', 'confident'], line);
+  }
+  assert.deepEqual(preset('Testicular appendage, scrotal exploration'), { side: 'Not stated', specimen: APPENDAGE, organ: 'TESTICULAR APPENDAGE', procedure: '' });
+  assert.deepEqual(preset('Left epididymal appendage, excision'), { side: 'Left', specimen: APPENDAGE, organ: 'EPIDIDYMAL APPENDAGE', procedure: 'Excision' });
+  const torted = run({ specimen: APPENDAGE, side: 'Right', organ: 'TESTICULAR APPENDAGE', procedure: 'Excision', dimensions: '0.5 x 0.4 x 0.3', blockScheme: 'All embedded' });
+  assert.equal(torted.specimens, 'Testicular appendage, right, excision');
+  assert.equal(torted.diagnosis, 'TESTICULAR APPENDAGE, right, excision - INFARCTED TESTICULAR APPENDAGE (appendix testis), consistent with torsion');
+  assert.match(torted.microscopy, /torsion and infarction of a testicular appendage/);
+  const benignEpid = run({ specimen: APPENDAGE, side: 'Left', organ: 'EPIDIDYMAL APPENDAGE', appendageDx: 'Unremarkable appendage' });
+  assert.equal(benignEpid.diagnosis, 'EPIDIDYMAL APPENDAGE, left, excision - BENIGN EPIDIDYMAL APPENDAGE');
+  assert.match(benignEpid.microscopy, /consistent with an epididymal appendage/);
+});
+
+test('intake: lesions, infections and cord lipomas stay off this form', () => {
+  for (const line of ['Penis, circumcision glans margin', 'Left testicular lesion', 'Left orchitis, orchidectomy', 'Right epididymitis', 'Lipoma, right spermatic cord']) {
     assert.notEqual(route(line).templateId, 'testis_benign', line);
   }
   assert.equal(route('Scrotal abscess').templateId, 'abscess_granulation');

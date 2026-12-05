@@ -92,6 +92,23 @@
         "face"
       ]
     },
+    "exclude": [
+      "nasal cavity",
+      "nasal polyp",
+      "nasal septum",
+      "sinonasal",
+      "inverted papilloma",
+      "sinonasal papilloma",
+      "oncocytic papilloma",
+      "ethmoid",
+      "maxillary sinus",
+      "sphenoid sinus",
+      "frontal sinus",
+      "turbinate",
+      "middle meatus",
+      "FESS",
+      "antrochoanal"
+    ],
     "clinical": [
       "BCC",
       "basal cell",

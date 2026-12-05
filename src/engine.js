@@ -191,7 +191,16 @@ export function snippetsFor(templates, caseState) {
       // peritoneal sampling caveat: a history naming malignancy, printed for the benign parts only).
       if (sn.auto && 'flag' in sn.auto) {
         const { flag, ...partRule } = sn.auto;
-        matched = flags.includes(flag) ? own.filter((p) => !Object.keys(partRule).length || matches(partRule, p.values)).map((p) => p.label) : [];
+        if (flags.includes(flag)) {
+          if (Object.keys(partRule).length) {
+            matched = own.filter((p) => matches(partRule, p.values)).map((p) => p.label);
+          } else if (own.length > 1 && t.generator && t.generator.flags) {
+            const perPart = own.filter((p) => (t.generator.flags([p], { schema: t.schema, case: caseState }) || []).includes(flag));
+            matched = (perPart.length ? perPart : own).map((p) => p.label);
+          } else {
+            matched = own.map((p) => p.label);
+          }
+        }
       } else if (sn.auto) matched = own.filter((p) => matches(sn.auto, p.values)).map((p) => p.label);
       const suggested = matched.length > 0;
       const active = chosen[sn.id] === true || (suggested && chosen[sn.id] !== false);

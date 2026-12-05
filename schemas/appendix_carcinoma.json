@@ -48,6 +48,18 @@
       "goblet cell adenocarcinoma",
       "pseudomyxoma peritonei"
     ],
+    "exclude": [
+      "testis",
+      "testes",
+      "testicle",
+      "testicular",
+      "epididymis",
+      "epididymal",
+      "scrotum",
+      "scrotal",
+      "morgagni",
+      "epiploica"
+    ],
     "fill": [
       {
         "field": "specimenName",

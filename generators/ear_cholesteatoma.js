@@ -42,6 +42,7 @@ export const CHOLESTEATOMA = 'Cholesteatoma';
 export const KERATIN = 'Keratin only';
 export const AURAL_POLYP = 'Aural polyp';
 export const GRANULATION = 'Granulation tissue';
+export const OSSICLE = 'Ossicle (no cholesteatoma)';
 
 const head = (v) => v.organ || 'EAR';
 const sideWord = (v) => (v.side === 'Left' || v.side === 'Right' ? v.side.toLowerCase() : '');
@@ -93,7 +94,8 @@ export function sizePhrase(raw) {
 const DESCRIPTION = {
   'Fragments of tan-white tissue': { what: 'are fragments of tan-white tissue', key: 'Tissue fragments', aggregate: true },
   'Fragments of keratinous material': { what: 'are fragments of white keratinous material', key: 'Keratinous material', aggregate: true },
-  'A polypoid piece of tissue': { what: 'is a polypoid piece of tissue', key: 'Polyp' }
+  'A polypoid piece of tissue': { what: 'is a polypoid piece of tissue', key: 'Polyp' },
+  'An ossicle / fragment of bone': { what: 'is a fragment of bony tissue', key: 'Ossicle' }
 };
 const desc = (v) => DESCRIPTION[v.description] || DESCRIPTION['Fragments of tan-white tissue'];
 const blockCount = (v) => Math.max(1, Math.round(num(v.blocks) ?? 1));
@@ -124,7 +126,7 @@ export function blockKey(part, ctx) {
 
 // ---------- microscopy ----------
 
-const dx = (v) => ([CHOLESTEATOMA, KERATIN, AURAL_POLYP, GRANULATION].includes(v.diagnosis) ? v.diagnosis : CHOLESTEATOMA);
+const dx = (v) => ([CHOLESTEATOMA, KERATIN, AURAL_POLYP, GRANULATION, OSSICLE].includes(v.diagnosis) ? v.diagnosis : CHOLESTEATOMA);
 const acute = (v) => v.inflammation === 'Acute and chronic';
 const infiltrate = (v) => (acute(v) ? 'a mixed acute and chronic' : 'a chronic');
 
@@ -133,6 +135,7 @@ function opening(v) {
     case KERATIN: return ['Sections show lamellated keratinous debris.', 'No intact squamous epithelium is identified.'];
     case AURAL_POLYP: return [`Sections show a polypoid fragment of granulation tissue with numerous small blood vessels and ${infiltrate(v)} inflammatory infiltrate of lymphocytes, plasma cells and histiocytes.`];
     case GRANULATION: return [`Sections show granulation tissue with ${infiltrate(v)} inflammatory infiltrate.`];
+    case OSSICLE: return ['Sections show mature lamellar bone of a middle-ear ossicle with focal chronic inflammatory change and remodelling.'];
     default: return ['Sections show lamellated keratinous debris and fragments of benign keratinising squamous epithelium.'];
   }
 }
@@ -155,10 +158,13 @@ export function microscopy(part) {
   const f = features(v);
   const s = opening(v);
   // Granulation tissue is the lesion itself on a polyp or a granulation-tissue diagnosis, not an extra finding.
-  for (const [key, sentence] of FEATURE_MICRO) if (f.has(key) && !(key === 'Granulation tissue' && !keratinising(v))) s.push(sentence);
+  for (const [key, sentence] of FEATURE_MICRO) {
+    if (f.has(key) && !(key === 'Granulation tissue' && !keratinising(v) && dx(v) !== OSSICLE) && !(key === 'Bone fragments' && dx(v) === OSSICLE)) s.push(sentence);
+  }
   if (v.granulomas === 'Not present') s.push('Granulomas are not present.');
   if (CONCLUSION[dx(v)]) s.push(CONCLUSION[dx(v)]);
-  s.push(dx(v) === CHOLESTEATOMA ? 'There is no evidence of dysplasia or malignancy.' : 'There is no evidence of malignancy.');
+  if (dx(v) === OSSICLE) s.push('There is no evidence of cholesteatoma or malignancy.');
+  else s.push(dx(v) === CHOLESTEATOMA ? 'There is no evidence of dysplasia or malignancy.' : 'There is no evidence of malignancy.');
   const notes = stripDot(v.additionalNotes);
   if (notes) s.push(`${notes}.`);
   return `(${part.label}) ${s.join(' ')}`;
@@ -171,6 +177,7 @@ export function mainLine(v) {
     case KERATIN: return 'Consistent with CHOLESTEATOMA';
     case AURAL_POLYP: return 'AURAL POLYP';
     case GRANULATION: return `GRANULATION TISSUE with ${acute(v) ? 'ACUTE AND CHRONIC' : 'CHRONIC'} INFLAMMATION`;
+    case OSSICLE: return 'BENIGN OSSICLE, no evidence of cholesteatoma or malignancy';
     default: return features(v).has('Granulation tissue') ? 'CHOLESTEATOMA with GRANULATION TISSUE' : 'CHOLESTEATOMA';
   }
 }

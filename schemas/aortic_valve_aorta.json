@@ -291,10 +291,21 @@
    "placeholder": "1.5",
    "default": "",
    "showIf": {
-    "field": "intimaMacro",
-    "is": [
-     "Intimal tear with false lumen",
-     "Intimal tear"
+    "all": [
+     {
+      "field": "specimenName",
+      "is": [
+       "Ascending aorta, resection",
+       "Aortic root, resection"
+      ]
+     },
+     {
+      "field": "intimaMacro",
+      "is": [
+       "Intimal tear with false lumen",
+       "Intimal tear"
+      ]
+     }
     ]
    }
   },
@@ -457,8 +468,19 @@
    ],
    "default": "Identified",
    "showIf": {
-    "field": "dissection",
-    "not": "None"
+    "all": [
+     {
+      "field": "specimenName",
+      "is": [
+       "Ascending aorta, resection",
+       "Aortic root, resection"
+      ]
+     },
+     {
+      "field": "dissection",
+      "not": "None"
+     }
+    ]
    }
   },
   {
@@ -471,8 +493,19 @@
    ],
    "default": "False lumen with outer-media haemorrhage",
    "showIf": {
-    "field": "dissection",
-    "not": "None"
+    "all": [
+     {
+      "field": "specimenName",
+      "is": [
+       "Ascending aorta, resection",
+       "Aortic root, resection"
+      ]
+     },
+     {
+      "field": "dissection",
+      "not": "None"
+     }
+    ]
    }
   },
   {
