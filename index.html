@@ -69,6 +69,9 @@
         </div>
         <button class="btn save-btn" id="btn-save" type="button" title="Save to Drive (Cmd/Ctrl + S)">Save</button>
         <button class="btn ghost save-new-btn" id="btn-save-new" type="button" title="Save to Drive, then start a new case">Save &amp; new</button>
+        <button class="icon-btn festive-top-btn" id="btn-festive" type="button" title="Festive mode (Off) — seasonal themes" aria-label="Festive mode" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>
+        </button>
         <button class="icon-btn account" id="btn-google" type="button" title="Google account" aria-label="Google account">
           <svg class="anon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span class="initial" aria-hidden="true"></span>
@@ -85,13 +88,16 @@
             <button class="menu-item" id="btn-settings" type="button" role="menuitem">Settings</button>
             <button class="menu-item" id="btn-roadmap" type="button" role="menuitem" aria-haspopup="dialog">Roadmap</button>
             <button class="menu-item" id="btn-suggest" type="button" role="menuitem" aria-haspopup="dialog">Suggest a change</button>
+            <button class="menu-item" id="btn-festive-menu" type="button" role="menuitem" aria-haspopup="dialog">Festive mode&#8230;</button>
             <button class="menu-item" id="theme-toggle" type="button" role="menuitem">Toggle dark mode</button>
           </div>
         </div>
       </div>
       </div>
     </div>
+    <div class="festive-garland" id="festive-garland" aria-hidden="true" hidden></div>
   </header>
+  <div class="festive-popover" id="festive-popover" role="dialog" aria-label="Festive mode" hidden></div>
 
   <div class="practice-bar" id="practice-bar" role="region" aria-label="Exam Practice Mode" hidden>
     <div class="practice-bar-left">
@@ -328,6 +334,31 @@
           <option value="comfortable">Comfortable — default spacing</option>
           <option value="compact">Compact — about a fifth more fields per screen</option>
         </select>
+      </div>
+      <div class="field"><label for="cfg-festiveMode">Festive mode</label>
+        <div class="festive-settings-row">
+          <select class="input" id="cfg-festiveMode" aria-label="Festive mode intensity">
+            <option value="off">Off — standard clinical palette</option>
+            <option value="subtle">Subtle — seasonal palette &amp; emblem</option>
+            <option value="full">Full — garland, margin particles &amp; bursts</option>
+          </select>
+          <select class="input" id="cfg-festiveTheme" aria-label="Seasonal theme">
+            <option value="auto">Auto (Hong Kong Lunar &amp; monthly calendar)</option>
+            <option value="new_year">Jan — New Year Frost</option>
+            <option value="cny">Lunar 1/1–15 — Lunar New Year</option>
+            <option value="spring_blossom">Late Feb–Mar — Bauhinia &amp; Sakura</option>
+            <option value="easter_spring">Apr — Spring Botanical</option>
+            <option value="wisteria">May — Wisteria Bloom</option>
+            <option value="dragon_boat">Lunar 5/5 · Jun — Dragon Boat</option>
+            <option value="summer_harbour">Jul — Summer Harbour</option>
+            <option value="starry_summer">Aug — Starry Observatory</option>
+            <option value="mid_autumn">Lunar 8/15 · Sep — Mid-Autumn Moon</option>
+            <option value="halloween">Oct — Autumn Gothic</option>
+            <option value="autumn_maple">Nov — Autumn Maple</option>
+            <option value="christmas">Dec — Christmas Wonderland</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="cfg-festiveToasts" /> Playful pathology seasonal toasts (notifications only)</label>
       </div>
       <div class="field"><label for="cfg-allowedEmails">Allowed Google accounts</label><textarea class="input mono" id="cfg-allowedEmails" rows="3" placeholder="one address per line — leave empty to allow any Google account" autocomplete="off" spellcheck="false"></textarea></div>
       <div class="field"><label for="cfg-scopeMode">Drive scope</label>

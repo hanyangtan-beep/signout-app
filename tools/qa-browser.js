@@ -3851,6 +3851,138 @@ await check('Cytology completion suite: respiratory, joint fluid and CSF intake 
   return 'respiratory SCC + IHC + gallery, joint fluid CPPD + gallery, CSF low-volume caveat + Checks + gallery verified';
 });
 
+await check('Festive Mode: 12 themes, Christmas & CNY layers, single-row top bar, Settings sync, zero report impact', async () => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.waitForTimeout(150);
+
+  // 1. Default state is Off; desktop top bar remains single-row at 1440px and 1360px
+  const initState = await page.evaluate(() => ({
+    festive: document.documentElement.dataset.festive || '',
+    mode: document.documentElement.dataset.festiveMode || '',
+    canvas: !!document.getElementById('festive-canvas'),
+    wm: !!document.getElementById('festive-watermark'),
+    topbarH: Math.round(document.querySelector('header.topbar').getBoundingClientRect().height)
+  }));
+  assert(!initState.festive && !initState.mode && !initState.canvas && !initState.wm, `unexpected default festive state: ${JSON.stringify(initState)}`);
+
+  for (const width of [1440, 1360]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.waitForTimeout(150);
+    const bar = await page.evaluate(() => {
+      const row = document.querySelector('.topbar-row');
+      const ids = ['#btn-new', '#btn-open', '#btn-save', '#btn-save-new', '#btn-festive', '#btn-google', '#btn-case-menu'];
+      const tops = new Set(ids.map((s) => Math.round(document.querySelector(s).getBoundingClientRect().top)));
+      return {
+        rowH: Math.round(row.getBoundingClientRect().height),
+        actionRows: tops.size,
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1
+      };
+    });
+    assert(bar.rowH <= 46 && bar.actionRows === 1 && !bar.overflow, `top bar wrapped at ${width}px: ${JSON.stringify(bar)}`);
+  }
+  await page.setViewportSize({ width: 1440, height: 950 });
+
+  // Capture baseline report text before turning Festive Mode on
+  const baselineReport = (await page.locator('#report-blocks .block .block-body').allInnerTexts()).join('\n');
+
+  // 2. Open Festive popover and activate Christmas (Full)
+  await page.click('#btn-festive');
+  await page.waitForSelector('#festive-popover:not([hidden])', { timeout: 5000 });
+  const cardCount = await page.locator('#festive-popover .festive-card').count();
+  assert(cardCount === 12, `expected 12 festive theme cards, got ${cardCount}`);
+
+  await page.click('#festive-popover .festive-card[data-theme-id="christmas"]');
+  await page.waitForTimeout(200);
+  const xmas = await page.evaluate(() => ({
+    festive: document.documentElement.dataset.festive,
+    mode: document.documentElement.dataset.festiveMode,
+    bulbs: document.querySelectorAll('#festive-garland .fg-bulb').length,
+    canvas: !!document.getElementById('festive-canvas'),
+    horizon: !!document.getElementById('festive-horizon'),
+    charm: document.getElementById('festive-charm')?.textContent || '',
+    wmOutsideBlocks: !!document.getElementById('festive-watermark') && !document.getElementById('report-blocks').contains(document.getElementById('festive-watermark')),
+    topbarH: Math.round(document.querySelector('header.topbar').getBoundingClientRect().height)
+  }));
+  assert(xmas.festive === 'christmas' && xmas.mode === 'full', `christmas not active: ${JSON.stringify(xmas)}`);
+  assert(xmas.bulbs >= 12 && xmas.canvas && xmas.horizon && /Shake snowglobe/.test(xmas.charm) && xmas.wmOutsideBlocks, `christmas layers missing: ${JSON.stringify(xmas)}`);
+  assert(Math.abs(xmas.topbarH - initState.topbarH) <= 2, `garland shifted topbar height from ${initState.topbarH} to ${xmas.topbarH}`);
+  await shot('festive-christmas-light');
+
+  // Report text must be 100% identical
+  const xmasReport = (await page.locator('#report-blocks .block .block-body').allInnerTexts()).join('\n');
+  assert(xmasReport === baselineReport, 'Festive Mode altered report text');
+
+  // 3. Switch to Lunar New Year (cny) + launch spectacle + check fortune toast + Dark mode
+  await page.click('#festive-popover .festive-card[data-theme-id="cny"]');
+  await page.waitForTimeout(200);
+  await page.click('#btn-festive-burst');
+  await page.waitForTimeout(220);
+  const cny = await page.evaluate(() => ({
+    festive: document.documentElement.dataset.festive,
+    lanterns: document.querySelectorAll('#festive-garland .fg-lantern').length,
+    occasion: document.querySelector('.festive-pop-occasion')?.textContent || '',
+    charm: document.getElementById('festive-charm')?.textContent || '',
+    toastText: document.getElementById('toast')?.textContent || ''
+  }));
+  assert(cny.festive === 'cny' && cny.lanterns === 2 && /Year of the/.test(cny.occasion) && /Open Lai See/.test(cny.charm) && cny.toastText.length > 10, `CNY state unexpected: ${JSON.stringify(cny)}`);
+  await shot('festive-cny-light');
+
+  // Verify Dark mode compatibility with Festive CNY, Christmas & Mid-Autumn, then restore Light mode
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  await page.waitForTimeout(350);
+  await shot('festive-cny-dark');
+  await page.click('#festive-popover .festive-card[data-theme-id="christmas"]');
+  await page.waitForTimeout(260);
+  await page.click('#btn-festive-burst');
+  await page.waitForTimeout(180);
+  await shot('festive-christmas-dark');
+  await page.click('#festive-popover .festive-card[data-theme-id="mid_autumn"]');
+  await page.waitForTimeout(260);
+  await shot('festive-mid-autumn-dark');
+  await page.click('#festive-popover .festive-card[data-theme-id="cny"]');
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+  await page.waitForTimeout(120);
+
+  // Switch to Subtle -> canvas, horizon & charm unmount, hairline stays
+  await page.click('#festive-popover .festive-dial-btn[data-mode="subtle"]');
+  await page.waitForTimeout(150);
+  const subtleState = await page.evaluate(() => ({
+    mode: document.documentElement.dataset.festiveMode,
+    canvas: !!document.getElementById('festive-canvas'),
+    horizon: !!document.getElementById('festive-horizon'),
+    charm: !!document.getElementById('festive-charm'),
+    hairline: !!document.querySelector('#festive-garland .festive-hairline')
+  }));
+  assert(subtleState.mode === 'subtle' && !subtleState.canvas && !subtleState.horizon && !subtleState.charm && subtleState.hairline, `Subtle mode unexpected: ${JSON.stringify(subtleState)}`);
+
+  // Close popover & verify Settings dialog mirrors and can reset to Off cleanly
+  await page.keyboard.press('Escape');
+  await page.click('#btn-case-menu');
+  await page.click('#btn-settings');
+  await page.waitForSelector('#dlg-settings[open]', { timeout: 5000 });
+  const cfgVals = await page.evaluate(() => ({
+    mode: document.getElementById('cfg-festiveMode').value,
+    theme: document.getElementById('cfg-festiveTheme').value
+  }));
+  assert(cfgVals.mode === 'subtle' && cfgVals.theme === 'cny', `Settings out of sync: ${JSON.stringify(cfgVals)}`);
+  await page.selectOption('#cfg-festiveMode', 'off');
+  await page.selectOption('#cfg-festiveTheme', 'auto');
+  await page.click('#dlg-settings button[value="save"]');
+  await page.waitForTimeout(150);
+
+  const offState = await page.evaluate(() => ({
+    festive: document.documentElement.dataset.festive || '',
+    mode: document.documentElement.dataset.festiveMode || '',
+    canvas: !!document.getElementById('festive-canvas'),
+    horizon: !!document.getElementById('festive-horizon'),
+    charm: !!document.getElementById('festive-charm'),
+    wm: !!document.getElementById('festive-watermark'),
+    garlandHidden: document.getElementById('festive-garland').hidden
+  }));
+  assert(!offState.festive && !offState.mode && !offState.canvas && !offState.horizon && !offState.charm && !offState.wm && offState.garlandHidden, `Festive Mode failed to turn off cleanly: ${JSON.stringify(offState)}`);
+  return '12 themes, Christmas lights/chalets, CNY lanterns/fireworks/charm, Mid-Autumn moon, Subtle/Off, single-row 1440/1360px, Settings sync, 0 report impact';
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));
