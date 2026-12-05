@@ -5137,7 +5137,7 @@ function warnOnCapture(fields) {
 // markers when the paste has them and otherwise from the lines and spaceless commas the LIS writes,
 // so a single specimen ("Antrum") is a part without needing a letter. "Build parts"
 // replaces the case's parts, pre-fills what the LIS line tells us and derives the case title.
-const intake = { key: '', raw: '', rows: [], picks: {}, userPicks: new Set(), built: false, aiBusy: false, aiNote: '' };   // picks: label -> template id in the strip; userPicks: labels the user changed; built: collapsed after Build
+const intake = { key: '', raw: '', rows: [], picks: {}, userPicks: new Set(), allFrozen: false, savedPicks: null, built: false, aiBusy: false, aiNote: '' };   // picks: label -> template id in the strip; userPicks: labels the user changed; built: collapsed after Build
 
 function intakeNodes() { return { box: nodes.meta.specimen, strip: $('#intake-preview') }; }
 
@@ -5181,6 +5181,8 @@ async function parseIntakeWithAi() {
     intake.parsed = parsed;
     intake.rows = rows;
     intake.userPicks = new Set();
+    intake.allFrozen = false;
+    intake.savedPicks = null;
     intake.picks = Object.fromEntries(rows.map((r) => [r.label, r.templateId]));
     intake.built = false;
     intake.aiNote = `AI parsed ${rows.length} part${rows.length === 1 ? '' : 's'} (${ans.seconds || 0}s) — review and click Build parts.`;
@@ -5199,14 +5201,14 @@ function renderIntake() {
   if (!strip) return;
   const meta = state.caseState?.meta || {};
   const raw = meta.specimen || '';
-  if (!raw.trim()) { strip.hidden = true; strip.replaceChildren(); intake.key = ''; intake.raw = ''; intake.rows = []; intake.picks = {}; intake.userPicks = new Set(); intake.built = false; intake.aiNote = ''; return; }
+  if (!raw.trim()) { strip.hidden = true; strip.replaceChildren(); intake.key = ''; intake.raw = ''; intake.rows = []; intake.picks = {}; intake.userPicks = new Set(); intake.allFrozen = false; intake.savedPicks = null; intake.built = false; intake.aiNote = ''; return; }
   const key = `${raw}\u0000${meta.clinical || ''}`;
   if (key !== intake.key) {
     const parsed = parseIntake(raw);
     const history = [parsed.history, meta.clinical || ''].filter(Boolean).join('\n');
     intake.parsed = parsed;
     intake.rows = matchParts(parsed, history, state.manifest);
-    if (raw !== intake.raw) { intake.userPicks = new Set(); intake.built = false; intake.aiNote = ''; }   // a new list: forget manual picks and re-expand
+    if (raw !== intake.raw) { intake.userPicks = new Set(); intake.allFrozen = false; intake.savedPicks = null; intake.built = false; intake.aiNote = ''; }   // a new list: forget manual picks and re-expand
     intake.picks = Object.fromEntries(intake.rows.map((r) => [r.label, intake.userPicks.has(r.label) && entryOf(intake.picks[r.label]) ? intake.picks[r.label] : r.templateId]));
     intake.key = key;
     intake.raw = raw;
@@ -5283,10 +5285,44 @@ function renderIntake() {
     q ? el('button', { type: 'button', class: 'btn ghost small', text: 'Clear', onclick: () => { intake.filter = ''; renderIntake(); } }) : null) : null;
   const replacing = partsTouched();
   const build = el('button', { type: 'button', class: 'btn primary small', id: 'btn-build-parts', text: replacing ? 'Replace parts' : 'Build parts', disabled: !hasParts || intake.aiBusy, onclick: () => buildPartsFromIntake().catch((e) => toast(e.message)) });
+  const allFrozen = hasParts && rows.every((r) => intake.picks[r.label] === 'frozen_section');
+  intake.allFrozen = allFrozen;
+  const allFrozenBtn = hasParts && entryOf('frozen_section')
+    ? el('button', {
+      type: 'button',
+      id: 'btn-intake-all-frozen',
+      class: 'btn small' + (allFrozen ? ' intake-frozen-on' : ' ghost'),
+      'aria-pressed': String(allFrozen),
+      disabled: intake.aiBusy,
+      text: 'All rows frozen',
+      title: 'Switch every specimen row to Frozen section (FS requests rarely say "frozen"); click again to restore auto-matched templates',
+      onclick: () => {
+        if (!allFrozen) {
+          intake.savedPicks = { picks: { ...intake.picks }, userPicks: new Set(intake.userPicks) };
+          for (const r of rows) {
+            intake.picks[r.label] = 'frozen_section';
+            intake.userPicks.add(r.label);
+          }
+          intake.allFrozen = true;
+        } else {
+          if (intake.savedPicks) {
+            intake.picks = Object.fromEntries(rows.map((r) => [r.label, intake.savedPicks.picks[r.label] ?? r.templateId]));
+            intake.userPicks = new Set(intake.savedPicks.userPicks);
+          } else {
+            intake.picks = Object.fromEntries(rows.map((r) => [r.label, r.templateId]));
+            intake.userPicks = new Set();
+          }
+          intake.savedPicks = null;
+          intake.allFrozen = false;
+        }
+        renderIntake();
+      }
+    })
+    : null;
   const aiBtn = aiEnabled() ? el('button', { type: 'button', class: 'btn small ai-btn', id: 'btn-intake-ai', text: intake.aiBusy ? 'Parsing\u2026' : 'Parse with AI', disabled: intake.aiBusy, title: 'Use Gemini (Vertex AI) to split messy multi-part lists and pick the best template for each part', onclick: () => parseIntakeWithAi() }) : null;
   const summary = intake.aiNote || (hasParts ? `${rows.length} part${rows.length === 1 ? '' : 's'} · ${rows.filter((r) => r.tier === 'confident').length} confident · ${rows.filter((r) => intake.picks[r.label] === GENERIC_ID).length} generic` : '');
   const warns = [...(parsed?.warnings || [])];
-  const foot = el('div', { class: 'intake-foot' }, build, aiBtn, el('span', { class: 'muted', text: summary }),
+  const foot = el('div', { class: 'intake-foot' }, build, allFrozenBtn, aiBtn, el('span', { class: 'muted', text: summary }),
     ...warns.map((w) => el('span', { class: 'intake-warn', text: w })));
   strip.replaceChildren(...(hasParts ? [filterBar, buildTable()] : []), foot);
   strip.hidden = false;

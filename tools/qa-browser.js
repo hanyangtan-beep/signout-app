@@ -205,6 +205,75 @@ await check('LIS specimen text previews, matches and builds lettered parts', asy
   return `3 rows, 3 confident, tabs ${letters}`;
 });
 
+await check('All rows frozen toggle switches intake rows to frozen_section, restores originals, and builds scenario-prefilled parts', async () => {
+  const accept = (d) => d.accept();
+  page.on('dialog', accept);
+  try {
+    await newCase(page);
+    const box = page.locator('#meta-specimen');
+    await box.fill('(A) Left SLN 1\n(B) Right ovarian mass');
+    await page.waitForSelector('#intake-preview table tr', { timeout: 5000 });
+    await page.waitForSelector('#btn-intake-all-frozen', { timeout: 5000 });
+
+    const readPicks = () => page.locator('#intake-preview table select').evaluateAll((sels) => sels.map((s) => s.value));
+    const toggle = page.locator('#btn-intake-all-frozen');
+
+    const initial = await readPicks();
+    assert(initial.length === 2, `expected 2 intake rows, got ${initial.length}`);
+    assert(!initial.every((v) => v === 'frozen_section'), `unlabelled FS rows auto-matched all frozen_section unexpectedly: ${initial.join(', ')}`);
+    assert((await toggle.getAttribute('aria-pressed')) === 'false', `expected aria-pressed="false" initially, got ${await toggle.getAttribute('aria-pressed')}`);
+
+    // Toggle ON: every row switches to frozen_section
+    await toggle.click();
+    await page.waitForTimeout(150);
+    assert((await toggle.getAttribute('aria-pressed')) === 'true', `expected aria-pressed="true" after toggle ON, got ${await toggle.getAttribute('aria-pressed')}`);
+    const frozenOn = await readPicks();
+    assert(frozenOn.length === 2 && frozenOn.every((v) => v === 'frozen_section'), `expected all selects to be frozen_section, got ${frozenOn.join(', ')}`);
+
+    // Toggle OFF: original non-frozen auto-matched picks are restored
+    await toggle.click();
+    await page.waitForTimeout(150);
+    assert((await toggle.getAttribute('aria-pressed')) === 'false', `expected aria-pressed="false" after toggle OFF, got ${await toggle.getAttribute('aria-pressed')}`);
+    const restored = await readPicks();
+    assert(JSON.stringify(restored) === JSON.stringify(initial), `picks not restored: got ${restored.join(', ')}, expected ${initial.join(', ')}`);
+
+    // Toggle back ON and Build parts
+    await toggle.click();
+    await page.waitForTimeout(150);
+    assert((await toggle.getAttribute('aria-pressed')) === 'true', 'expected aria-pressed="true" after re-enabling');
+    await page.click('#btn-build-parts');
+    await page.waitForTimeout(700);
+
+    const letters = (await page.locator('#part-tabs .tab-label').allTextContents()).join('');
+    assert(letters === 'AB', `part letters were "${letters}", expected AB`);
+
+    // Verify Part A opens as frozen_section with Sentinel lymph node scenario
+    const tplA = await page.locator('#part-panel select.part-template').first().inputValue();
+    assert(tplA === 'frozen_section', `Part A template was "${tplA}", expected frozen_section`);
+    const scenA = await page.locator('#part-panel [data-field="scenario"] select').first().inputValue();
+    assert(scenA === 'Sentinel lymph node', `Part A scenario was "${scenA}", expected Sentinel lymph node`);
+
+    // Verify Part B opens as frozen_section with Ovarian / adnexal mass scenario
+    await page.locator('#part-tabs .tab').nth(1).click();
+    await page.waitForTimeout(300);
+    const tplB = await page.locator('#part-panel select.part-template').first().inputValue();
+    assert(tplB === 'frozen_section', `Part B template was "${tplB}", expected frozen_section`);
+    const scenB = await page.locator('#part-panel [data-field="scenario"] select').first().inputValue();
+    assert(scenB === 'Ovarian / adnexal mass', `Part B scenario was "${scenB}", expected Ovarian / adnexal mass`);
+
+    // Verify Show list preserves frozen picks and toggle state after building
+    await page.locator('#intake-preview .intake-foot.built button', { hasText: 'Show list' }).click();
+    await page.waitForTimeout(150);
+    assert((await toggle.getAttribute('aria-pressed')) === 'true', 'Show list lost aria-pressed="true" after build');
+    const afterShow = await readPicks();
+    assert(afterShow.length === 2 && afterShow.every((v) => v === 'frozen_section'), `Show list lost frozen picks: ${afterShow.join(', ')}`);
+
+    return `initial [${initial.join(', ')}] -> frozen_section -> restored -> built A (${scenA}) & B (${scenB})`;
+  } finally {
+    page.off('dialog', accept);
+  }
+});
+
 await check('prose microscopy opens with the house phrase', async () => {
   await page.click('#btn-palette');
   await page.waitForSelector('#dlg-palette[open]');

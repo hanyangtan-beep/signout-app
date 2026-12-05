@@ -461,11 +461,17 @@ export function sharedChecks(v, template, { err, warn }) {
 export function prefillFromFrozenMargin(fv, template) {
   if (!fv || fv.scenario !== 'Pancreatic / bile duct margin') return {};
   const site = fv.pdSite || 'Pancreatic neck (transection)';
-  const m = marginsFor(template).find((x) => x.id === FROZEN_MARGIN_FIELD[site]);
+  const distal = template === 'pancreas'
+    && (site === 'Pancreatic transection (distal pancreatectomy)' || /distal\s+pancreatect/i.test(fv.specimenName || ''));
+  const procedure = distal ? 'Distal pancreatectomy' : 'Pancreaticoduodenectomy (Whipple resection)';
+  const fieldId = distal && (site === 'Pancreatic neck (transection)' || site === 'Pancreatic transection (distal pancreatectomy)')
+    ? 'proxPancMargin'
+    : FROZEN_MARGIN_FIELD[site];
+  const m = marginsFor(template, { procedure }).find((x) => x.id === fieldId);
   const out = {};
   const origin = FROZEN_ORIGIN[fv.pdOrigin || 'Pancreatic'];
-  if (origin) out.origin = origin;
-  out.procedure = 'Pancreaticoduodenectomy (Whipple resection)';
+  if (!distal && origin) out.origin = origin;
+  out.procedure = procedure;
   if (!m) return out;
   const result = fv.pdResult || 'Negative';
   if (result === 'Carcinoma present at margin') out[m.id] = 'Involved by invasive carcinoma';
@@ -486,7 +492,12 @@ export function prefillFromFrozenMargin(fv, template) {
 /** Frozen margin name -> the synoptic margin field it fills. */
 export const FROZEN_MARGIN_FIELD = {
   'Pancreatic neck (transection)': 'neckMargin',
+  'Pancreatic transection (distal pancreatectomy)': 'proxPancMargin',
   'Bile duct': 'bileDuctMargin',
+  'Common bile duct': 'bileDuctMargin',
+  'Common hepatic duct': 'bileDuctMargin',
+  'Proximal bile duct': 'bileDuctMargin',
+  'Distal bile duct': 'bileDuctMargin',
   'Uncinate (superior mesenteric artery)': 'uncinateMargin',
   'Pancreatic duct': 'pancDuctMargin',
   'Proximal (gastric or duodenal)': 'proximalMargin',

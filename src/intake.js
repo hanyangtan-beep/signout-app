@@ -489,13 +489,23 @@ export function her2IshValues(schema, text) {
 const SENTINEL_LINE = /sentinel|\bSLN/i; // "SLN", "SLNB", "SLN1", "SLNs"
 const MELANOMA_CUE = /melanoma/i;
 // \baxill, not axill: "maxillary" would match.
-const BREAST_CUE = /\bbreast|\baxill|\bmastectom|\blumpectom/i;
+const BREAST_CUE = /\bbreast|\baxill|\bintramammary\b|\bmastectom|\blumpectom/i;
 const NODE_REGION = /\b(?:pelvic|obturator|iliac|para[- ]?aortic|groin|inguinal|neck|levels?\b|cervical|submandibular|submental|parotid)/i;
 const OTHER_PRIMARY = /\b(?:uter|endometr|corpus\b|cervi[cx]|vulv|ovar|salping|fallopian|hysterectom|TAH|vagin|tongue|oral\b|buccal|floor of (?:the )?mouth|penis|penile)/i;
 // Vulval carcinoma (Phase 77): the inguinal and femoral nodes are its regional nodes; pelvic nodes are pM1,
 // so a pelvic line keeps no criteria.
 const VULVA_CUE = /\bvulv|\bclitor|\bbartholin|\blabi(?:a|um)\s+(?:majora|minora|majus|minus)/i;
 const GROIN = /\b(?:groin|inguin|femoral)/i;
+// Frozen sentinel node site cues (Win 3a): keep cervical lymph nodes / neck distinct from uterine cervix.
+const PENIS_CUE = /\bpeni(?:s|le)\b|\bpenectom|\bglans\s+penis\b/i;
+const CERVIX_CUE = /\bcervix\b|\b(?:endo|ecto)cervic|\btrachelectom|\bwertheim|\bcervical\s+(?:ca\b|cancer|carcinoma|scc\b|adenocarcinoma|adenosquamous|malignan|tumou?r|neoplasm|cone\b|leep\b|lletz\b|stump)/i;
+const ENDOMETRIUM_CUE = /\bendometr|\buter(?:us|ine)\b|\bcorpus\b|\bEEC\b|\bhysterectom|\bTAH\b|\bTLH\b|\bLAVH\b/i;
+const HEAD_NECK_CUE = /\boral\b(?!\s+(?:contraceptive|hormone|medication|therapy|steroid|letrozole|tamoxifen|anastrozole|aromatase|iron|intake|chemotherapy|antibiotic))|\btongue\b|\bbuccal\b|\bfloor of (?:the )?mouth\b|(?<!(?:pancreatic|femoral|bladder|gallbladder|uterine|humeral)\s)\bneck\b|\bsubmandibular\b|\bsubmental\b|\bparotid\b|\bhead\s*(?:and|&|\/)\s*neck\b|\bcervical\s+(?:lymph\s*nodes?|nodes?|LNs?|SLNs?|sentinel|levels?\b|chain|dissection)|\b(?:hemigloss|gloss)ectom|\bmandibl|\bpalate\b|\bgingiv|\blip\b|\bcheek\b|\blaryn|\bpharyn|\btonsil/i;
+const PELVIC = /\b(?:pelvic|pelvis|obturator|iliac|para[- ]?aortic|presacral|parametrial)\b/i;
+const BARE_SLN = /^(?:sentinel\s+(?:lymph\s*)?nodes?|SLNs?|SLNB)$/i;
+const SLN_LEAD_ORGAN = /^(?:lymph\s*nodes?|nodes?|breast|vulva|cervix|endometrium|uterus|penis|skin)$/i;
+const SLN_DROP_PIECE = /^(?:(?:for|x)\s+)?(?:frozen(?:\s+section)?|FS|intra-?operative(?:\s+consultation)?|excision|biopsy|biopsies|resection|sampling|dissection)$/i;
+const SLN_TAIL = /\s*(?:\((?:frozen(?:\s+section)?|FS)\)|(?:for|x)\s+(?:frozen(?:\s+section)?|FS)|frozen(?:\s+section)?|\bFS\b|\b(?:excision|biopsy|biopsies|resection|sampling)\b)\s*$/i;
 
 /**
  * Staging criteria for a sentinel node line: 'Melanoma' when the request names melanoma anywhere,
@@ -523,15 +533,90 @@ export function sentinelCriteria(line, history = '', caseText = '') {
 }
 
 /**
- * Staging criteria for any node line: the sentinel rules, and for a groin line that is not a sentinel
- * node (an inguinofemoral lymphadenectomy) 'Vulva' when the line, the request or the history names the
- * vulva and none names melanoma. `undefined` otherwise, so the form keeps its default.
+ * Staging criteria for any node line: the sentinel rules, and for non-sentinel nodes:
+ *  - an axillary, breast or intramammary node line opens on 'Breast' unless melanoma is named anywhere;
+ *  - a groin line (an inguinofemoral lymphadenectomy) opens on 'Vulva' when the line, the request or
+ *    the history names the vulva and none names melanoma.
+ * `undefined` otherwise, so the form keeps its default.
  */
 export function nodeCriteria(line, history = '', caseText = '') {
   const s = sentinelCriteria(line, history, caseText);
   if (s !== undefined) return s;
-  if (!GROIN.test(line || '') || MELANOMA_CUE.test(`${line}\n${history}\n${caseText}`)) return undefined;
-  return VULVA_CUE.test(`${line}\n${caseText}\n${history}`) ? 'Vulva' : undefined;
+  if (MELANOMA_CUE.test(`${line}\n${history}\n${caseText}`)) return undefined;
+  if (BREAST_CUE.test(line || '')) return 'Breast';
+  if (GROIN.test(line || '') && VULVA_CUE.test(`${line}\n${caseText}\n${history}`)) return 'Vulva';
+  return undefined;
+}
+
+/**
+ * Sentinel node site for the frozen section form: `{ site, other }`. Non-breast sites never stay on
+ * the form's default 'Breast': melanoma anywhere gives 'Skin (melanoma)'; an anatomical primary or
+ * region on the line sets its site (groin + vulva/penis -> Vulva/Penis else Other/'Groin'; pelvic +
+ * cervix/endometrium -> Cervix/Endometrium else Other/'Pelvic'; cervical lymph node / neck / oral ->
+ * 'Oral cavity / head and neck'); an unqualified SLN then reads the request and history, falling back
+ * to 'Breast' when nothing else is named.
+ */
+export function frozenSlnSite(line, history = '', caseText = '') {
+  const ln = String(line || '');
+  const cs = String(caseText || '');
+  const hi = String(history || '');
+  const all = `${ln}\n${cs}\n${hi}`;
+  const ctx = `${cs}\n${hi}`;
+  if (MELANOMA_CUE.test(all)) return { site: 'Skin (melanoma)', other: '' };
+  if (BREAST_CUE.test(ln)) return { site: 'Breast', other: '' };
+  if (VULVA_CUE.test(ln)) return { site: 'Vulva', other: '' };
+  if (PENIS_CUE.test(ln)) return { site: 'Penis', other: '' };
+  if (CERVIX_CUE.test(ln)) return { site: 'Cervix', other: '' };
+  if (ENDOMETRIUM_CUE.test(ln)) return { site: 'Endometrium', other: '' };
+  if (HEAD_NECK_CUE.test(ln)) return { site: 'Oral cavity / head and neck', other: '' };
+  if (GROIN.test(ln)) {
+    if (VULVA_CUE.test(ctx)) return { site: 'Vulva', other: '' };
+    if (PENIS_CUE.test(ctx)) return { site: 'Penis', other: '' };
+    return { site: 'Other', other: 'Groin' };
+  }
+  if (PELVIC.test(ln)) {
+    if (CERVIX_CUE.test(ctx)) return { site: 'Cervix', other: '' };
+    if (ENDOMETRIUM_CUE.test(ctx)) return { site: 'Endometrium', other: '' };
+    return { site: 'Other', other: 'Pelvic' };
+  }
+  for (const hay of [cs, hi]) {
+    const breast = BREAST_CUE.test(hay);
+    const nonBreast = VULVA_CUE.test(hay) || PENIS_CUE.test(hay) || CERVIX_CUE.test(hay) || ENDOMETRIUM_CUE.test(hay) || HEAD_NECK_CUE.test(hay);
+    if (breast && !nonBreast) return { site: 'Breast', other: '' };
+    if (!breast) {
+      if (VULVA_CUE.test(hay)) return { site: 'Vulva', other: '' };
+      if (PENIS_CUE.test(hay)) return { site: 'Penis', other: '' };
+      if (CERVIX_CUE.test(hay)) return { site: 'Cervix', other: '' };
+      if (ENDOMETRIUM_CUE.test(hay)) {
+        if (hay === cs && CERVIX_CUE.test(hi)) return { site: 'Cervix', other: '' };
+        return { site: 'Endometrium', other: '' };
+      }
+      if (HEAD_NECK_CUE.test(hay)) return { site: 'Oral cavity / head and neck', other: '' };
+    }
+  }
+  return { site: 'Breast', other: '' };
+}
+
+/**
+ * Node label for a frozen sentinel node line when it names a site ("axillary", "groin") or a number
+ * ("SLN 2"), with the organ prefix, frozen/procedure words and already-captured side removed. Returns
+ * '' for a bare unqualified phrase ("Sentinel lymph node") so the form keeps its default.
+ */
+export function frozenSlnLabel(text, side = '') {
+  let bits = clean(text).split(/\s*,\s*/).filter(Boolean);
+  if (bits.length > 1 && SLN_LEAD_ORGAN.test(bits[0])) bits = bits.slice(1);
+  const kept = [];
+  for (let bit of bits) {
+    if (SLN_DROP_PIECE.test(bit)) continue;
+    while (SLN_TAIL.test(bit)) bit = bit.replace(SLN_TAIL, '').trim();
+    if (side) bit = bit.replace(SIDE_WORDS, ' ');
+    bit = bit.replace(/\s+/g, ' ').replace(/^[\s-]+|[\s,;:.-]+$/g, '').trim();
+    if (bit && /[a-z0-9]/i.test(bit)) kept.push(bit);
+  }
+  let label = kept.join(', ');
+  if (!label || BARE_SLN.test(label)) return '';
+  label = label.replace(/^[A-Za-z]+/, (w) => (/[a-z]/.test(w) ? w.toLowerCase() : w));
+  return label;
 }
 
 /** Values to pre-fill on the new part; conservative — only fields whose meaning is certain. */
@@ -594,6 +679,15 @@ export function presetValues(schema, part, match = {}) {
     const sc = frozenScenario(text);
     if (sc && field('scenario')?.options?.includes(sc)) values.scenario = sc;
     applyFill(schema, part, values, match.history);
+    if (values.scenario === 'Sentinel lymph node') {
+      const sln = frozenSlnSite(text, match.history || '', match.caseText || '');
+      if (sln.site && (field('slnSite')?.options || []).includes(sln.site)) {
+        values.slnSite = sln.site;
+        if (sln.site === 'Other' && fieldIds.has('slnSiteOther')) values.slnSiteOther = sln.other;
+      }
+      const label = frozenSlnLabel(text, values.slnSide || '');
+      if (label && fieldIds.has('slnLabel')) values.slnLabel = label;
+    }
     // The margin pick-lists carry the organ, so the typed specimen name would say it twice.
     if (values.scenario === 'Margin' && values.mgOrgan) delete values.specimenName;
     else if (!values.specimenName && fieldIds.has('specimenName')) values.specimenName = part.detail || part.text;
@@ -770,8 +864,10 @@ export function frozenScenario(text) {
 }
 
 /**
- * `match.fill`: `{field, from: "detail" | "text" | "options" | "side" | "map", fallback?, strip?, unless?, clock?,
- * noGuess?, scenario?, alone?, history?, when?}` rules (a single object is accepted too). `alone` applies the rule only on a line
+ * `match.fill`: `{field, from: "detail" | "siteDetail" | "triple" | "text" | "options" | "side" | "map", fallback?, strip?, unless?, clock?,
+ * noGuess?, scenario?, alone?, history?, when?}` rules (a single object is accepted too). `siteDetail` copies
+ * "Site, detail" from a parsed LIS triple (keeping the organ; blank when not a triple), and `triple` copies the
+ * whole tidied triple when a detail parsed. `alone` applies the rule only on a line
  * that `match.alone` reads (see aloneFor). `clock` writes a breast site the house way
  * (see clockSite) and, when the line is not an LIS triple, still takes its clock position and distance from
  * the whole line. `noGuess` empties an options field the line names nothing on, so the form's default site
@@ -829,7 +925,10 @@ function applyFill(schema, part, values, history = '') {
       if (ok) values[rule.field] = hit[1];
       else if (rule.noGuess) values[rule.field] = '';
     } else if (f.type === 'text') {
-      let v = rule.from === 'detail' ? part.detail : part.text;
+      let v = rule.from === 'detail' ? part.detail
+        : rule.from === 'siteDetail' ? (part.detail ? [part.site, part.detail].filter(Boolean).join(', ') : '')
+        : rule.from === 'triple' ? (part.detail ? part.text : '')
+        : part.text;
       // `fallback` — the LIS triple did not parse ("Prostate biopsy, left apex" has no trailing
       // procedure word), so copy the pasted part itself rather than leaving the field empty. 'site' copies
       // only the first piece of a triple that parsed without a detail ("Right thigh lipoma, excision").

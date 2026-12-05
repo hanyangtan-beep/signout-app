@@ -71,7 +71,7 @@ test('specific negatives stay', () => {
   assert.equal(body('lung_biopsy', { benign: 'Squamous metaplasia', squamousDysplasia: 'Low grade' }), 'SQUAMOUS METAPLASIA with LOW GRADE DYSPLASIA; no evidence of malignancy');
   const cis = option('lung_biopsy', 'squamousDysplasia', /situ|high/i);
   assert.equal(body('lung_biopsy', { benign: 'Squamous metaplasia', squamousDysplasia: cis }), 'SQUAMOUS CELL CARCINOMA IN SITU; no evidence of invasive malignancy');
-  assert.equal(body('oesophageal_biopsy', { mucosa: 'Columnar' }), 'COLUMNAR (CARDIAC-TYPE) MUCOSA WITHOUT INTESTINAL METAPLASIA; no evidence of dysplasia or malignancy');
+  assert.equal(body('oesophageal_biopsy', { mucosa: 'Columnar' }), 'COLUMNAR (CARDIAC-TYPE) MUCOSA without intestinal metaplasia; no evidence of dysplasia or malignancy');
   assert.equal(body('ovarian_cyst', { cystType: 'Serous cystadenoma' }), 'SEROUS CYSTADENOMA; no evidence of borderline features or malignancy');
   assert.match(body('thyroid_benign', { diagnosis: option('thyroid_benign', 'diagnosis', /^Non-invasive/) }), /; no capsular or vascular invasion identified$/);
   assert.equal(body('cns_biopsy', { finding: option('cns_biopsy', 'finding', /^Gliosis/) }), 'REACTIVE GLIOSIS; no tumour identified');

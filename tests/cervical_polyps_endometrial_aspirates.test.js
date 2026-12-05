@@ -107,7 +107,7 @@ test('an endometrial sample is an aspirate by default and the line says so', () 
 
 test('no trailing negative after a benign diagnosis; the atypia and gestational caveats stay', () => {
   assert.equal(aspirate({ amount: 'Scanty (limited assessment)' }).diagnosis, 'ENDOMETRIUM, aspirate - PROLIFERATIVE ENDOMETRIUM (scanty sample)');
-  assert.equal(aspirate({ hyperplasia: 'Hyperplasia without atypia' }).diagnosis, 'ENDOMETRIUM, aspirate - ENDOMETRIAL HYPERPLASIA WITHOUT ATYPIA');
+  assert.equal(aspirate({ hyperplasia: 'Hyperplasia without atypia' }).diagnosis, 'ENDOMETRIUM, aspirate - ENDOMETRIAL HYPERPLASIA without atypia');
   assert.equal(aspirate({ hyperplasia: 'Atypical hyperplasia / EIN' }).diagnosis, 'ENDOMETRIUM, aspirate - ATYPICAL HYPERPLASIA / ENDOMETRIOID INTRAEPITHELIAL NEOPLASIA; no evidence of invasive carcinoma in the fragments examined');
   assert.equal(aspirate({ specimenType: 'Endometrial polypectomy', polyp: 'Present' }).diagnosis, 'ENDOMETRIUM, polypectomy - ENDOMETRIAL POLYP; background proliferative endometrium');
   assert.equal(aspirate({ phase: 'Gestational (decidua and hypersecretory glands)' }).diagnosis, 'ENDOMETRIUM, aspirate - DECIDUA AND HYPERSECRETORY ENDOMETRIUM; no evidence of gestational trophoblastic disease');

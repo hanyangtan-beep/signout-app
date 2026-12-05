@@ -293,7 +293,7 @@ test('typed block count and block key override', () => {
 
 test('hyperplasia and HSIL options give a short diagnosis line and the QMH cancer template comment', () => {
   const h = run(one({ endometrium: 'Hyperplasia without atypia – see comment', adenomyosis: 'Present' }));
-  assert.equal(h.diagnosis, `${TAH} - ENDOMETRIAL HYPERPLASIA WITHOUT ATYPIA; LEIOMYOMAS; ADENOMYOSIS; see comment`);
+  assert.equal(h.diagnosis, `${TAH} - ENDOMETRIAL HYPERPLASIA without atypia; LEIOMYOMAS; ADENOMYOSIS; see comment`);
   assert.ok(h.microscopy.includes('in keeping with endometrial hyperplasia without atypia; see comment.'));
   assert.ok(!h.microscopy.includes('There is no evidence of malignancy'));
   assert.equal(h.comment, 'Endometrial hyperplasia is identified. This benign template does not classify or stage endometrial neoplasia; the QMH endometrial cancer template should be used for the final synoptic report if carcinoma is identified on further sampling.');
