@@ -170,4 +170,29 @@ test('festive UI contracts: all 12 Light + Dark OKLCH themes exist in styles.css
   for (const id of ['btn-festive', 'btn-festive-menu', 'festive-garland', 'festive-popover', 'cfg-festiveMode', 'cfg-festiveTheme', 'cfg-festiveToasts']) {
     assert.ok(html.includes(`id="${id}"`), `missing #${id} in index.html`);
   }
+
+  // Winter Toboggan (Jan) & Autumn Woods (Nov) Watterson-inspired storybook contracts
+  const winter = FESTIVE_THEME_MAP.new_year;
+  assert.equal(winter.name, 'Winter Toboggan');
+  assert.equal(winter.shortName, 'Winter Toboggan');
+  assert.equal(winter.particleStyle, 'watercolour_snow');
+  assert.equal(winter.burstStyle, 'toboggan');
+  assert.equal(winter.charm.label, 'Go sledding');
+  assert.ok(html.includes('Jan — Winter Toboggan'), 'missing Winter Toboggan label in Settings');
+
+  const autumn = FESTIVE_THEME_MAP.autumn_maple;
+  assert.equal(autumn.name, 'Autumn Woods');
+  assert.equal(autumn.shortName, 'Autumn Woods');
+  assert.equal(autumn.particleStyle, 'maple');
+  assert.equal(autumn.burstStyle, 'leafpile');
+  assert.equal(autumn.charm.label, 'Jump in leaves');
+  assert.ok(html.includes('Nov — Autumn Woods'), 'missing Autumn Woods label in Settings');
+
+  const runtime = readFileSync(path.join(ROOT, 'src', 'festive.js'), 'utf8');
+  for (const token of ['fh-storybook', 'fh-snowman', 'fg-winter-wash', 'fg-autumn-wash', 'watercolour_snow']) {
+    assert.ok(runtime.includes(token), `missing ${token} in src/festive.js`);
+  }
+  assert.ok(css.includes('.fh-storybook'), 'missing .fh-storybook rule in styles.css');
+  assert.ok(css.includes('.fg-winter-wash') && css.includes('.fg-autumn-wash'), 'missing storybook hairline wash rules in styles.css');
 });
+
