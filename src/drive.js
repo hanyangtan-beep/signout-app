@@ -3,7 +3,7 @@
 
 import { gfetch } from './gauth.js';
 import { rememberForAccount } from './config.js';
-import { SHEET_HEADER, normaliseAccession, accessionsMatch, buildDocText, toSheetRow, fromSheetRow, docUrlFor, statusOf, withDocStatus } from './docformat.js';
+import { SHEET_HEADER, normaliseAccession, accessionsMatch, buildDocText, toSheetRow, fromSheetRow, docUrlFor, statusOf, withDocStatus, phiWarnings } from './docformat.js';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3';
@@ -446,3 +446,103 @@ export async function saveDriveAiRules(config, rules = [], api = gfetch) {
   const created = await res.json();
   return { fileId: created?.id || '', updatedAt, count: rules.length };
 }
+
+// ---------- PathExam zero-PHI catalog store (pathexam-catalog.v1.json in account's Drive folder) ----------
+
+const PATHEXAM_FILE = 'pathexam-catalog.v1.json';
+
+async function findFolderJsonFileId(config, folderId, fileName, api) {
+  const res = await api(config, `${DRIVE}/files?${q({
+    q: `name='${esc(fileName)}' and '${esc(folderId)}' in parents and trashed=false`,
+    fields: 'files(id,modifiedTime)',
+    pageSize: '5'
+  })}`);
+  const data = await res.json();
+  return data?.files?.[0]?.id || '';
+}
+
+/**
+ * Load the zero-PHI PathExam catalog, manual overrides, and queued scan-gap flags
+ * from `pathexam-catalog.v1.json` in this account's Drive folder.
+ */
+export async function loadDrivePathExamState(config, api = gfetch) {
+  const folderId = await ensureFolder(config, api);
+  const fileId = await findFolderJsonFileId(config, folderId, PATHEXAM_FILE, api);
+  if (!fileId) return { found: false, fileId: '', state: null };
+  const res = await api(config, `${DRIVE}/files/${fileId}?alt=media`);
+  const data = await res.json().catch(() => null);
+  return { found: Boolean(data), fileId, state: data };
+}
+
+/**
+ * Save the zero-PHI PathExam catalog, manual overrides, and queued scan-gap flags
+ * to `pathexam-catalog.v1.json` in this account's Drive folder (enforcing phiWarnings).
+ */
+export async function saveDrivePathExamState(config, stateObj, api = gfetch) {
+  const updatedAt = new Date().toISOString();
+  const bodyObj = {
+    version: 1,
+    updatedAt,
+    catalog: stateObj?.catalog || null,
+    overrides: stateObj?.overrides || {},
+    pendingScanFlags: Array.isArray(stateObj?.pendingScanFlags) ? stateObj.pendingScanFlags : []
+  };
+  const payload = JSON.stringify(bodyObj);
+  const phi = phiWarnings({ pathexamCatalog: payload });
+  if (phi.length > 0) {
+    throw new Error(`PathExam Drive cache blocked by privacy guard: ${phi.join('; ')}`);
+  }
+
+  const folderId = await ensureFolder(config, api);
+  const existingId = await findFolderJsonFileId(config, folderId, PATHEXAM_FILE, api);
+  if (existingId) {
+    await api(config, `${UPLOAD}/files/${existingId}?uploadType=media`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload
+    });
+    return { fileId: existingId, updatedAt };
+  }
+
+  const boundary = `signout_pe_${Date.now()}`;
+  const meta = JSON.stringify({ name: PATHEXAM_FILE, mimeType: 'application/json', parents: [folderId] });
+  const body = [
+    `--${boundary}`,
+    'Content-Type: application/json; charset=UTF-8',
+    '',
+    meta,
+    `--${boundary}`,
+    'Content-Type: application/json',
+    '',
+    payload,
+    `--${boundary}--`
+  ].join('\r\n');
+  const res = await api(config, `${UPLOAD}/files?${q({ uploadType: 'multipart', fields: 'id' })}`, {
+    method: 'POST',
+    headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
+    body
+  });
+  const created = await res.json();
+  return { fileId: created?.id || '', updatedAt };
+}
+
+// ---------- Observatory lazy cohort loader (never called during Open listCases) ----------
+
+/**
+ * On-demand read of saved Sign-out cases including `case_json` (column H) for the
+ * Clinical Observatory analytics and retrospective stage-migration views.
+ * Leaves `listCases()` strictly on `A2:G` + `I2:K`.
+ */
+export async function fetchCohortRows(config, api = gfetch) {
+  const id = await ensureSheet(config, api);
+  const res = await api(config, `${SHEETS}/${id}/values/A2:${LAST_COL}2000?majorDimension=ROWS`);
+  const raw = (await res.json())?.values || [];
+  const rows = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    const parsed = fromSheetRow(raw[i] || []);
+    if (!parsed.accession) continue;
+    rows.push({ rowNumber: i + 2, ...parsed });
+  }
+  return rows;
+}
+

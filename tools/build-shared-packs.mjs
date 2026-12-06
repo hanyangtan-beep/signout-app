@@ -860,24 +860,29 @@ export async function buildCriteria({ root = ROOT } = {}) {
 export async function writeSharedPacks({ root = ROOT } = {}) {
   const outDir = path.join(root, 'assets', 'shared');
   await mkdir(outDir, { recursive: true });
-  const [tokens, criteria] = await Promise.all([
+  const { buildEntityCatalog } = await import('./build-entity-catalog.mjs');
+  const [tokens, criteria, entities] = await Promise.all([
     buildDesignTokens({ root }),
-    buildCriteria({ root })
+    buildCriteria({ root }),
+    buildEntityCatalog({ root })
   ]);
   const tokensPath = path.join(outDir, 'design-tokens.v1.json');
   const criteriaPath = path.join(outDir, 'criteria.v1.json');
+  const entitiesPath = path.join(outDir, 'entities.v1.json');
   await Promise.all([
     writeFile(tokensPath, JSON.stringify(tokens, null, 2) + '\n', 'utf8'),
-    writeFile(criteriaPath, JSON.stringify(criteria, null, 2) + '\n', 'utf8')
+    writeFile(criteriaPath, JSON.stringify(criteria, null, 2) + '\n', 'utf8'),
+    writeFile(entitiesPath, JSON.stringify(entities, null, 2) + '\n', 'utf8')
   ]);
-  return { tokensPath, criteriaPath, tokens, criteria };
+  return { tokensPath, criteriaPath, entitiesPath, tokens, criteria, entities };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { tokensPath, criteriaPath, tokens, criteria } = await writeSharedPacks();
+  const { tokensPath, criteriaPath, entitiesPath, tokens, criteria, entities } = await writeSharedPacks();
   const lightCount = Object.keys(tokens.light).length;
   const darkCount = Object.keys(tokens.dark).length;
   const criteriaKeys = Object.keys(criteria).filter((k) => k !== 'schema' && k !== 'source');
   console.log(`${tokensPath} written (${lightCount} light, ${darkCount} dark, ${tokens.organIcons.ids.length} organ icons)`);
   console.log(`${criteriaPath} written (${criteriaKeys.join(', ')})`);
+  console.log(`${entitiesPath} written (${entities.templateCount} templates, ${entities.coveredTemplateCount} diagnostic, ${entities.totalEntities} entities)`);
 }
