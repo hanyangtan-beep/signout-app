@@ -4041,6 +4041,95 @@ await check('Festive Mode: 12 themes, Christmas & CNY layers, single-row top bar
   return '12 themes, Winter Toboggan & Autumn Woods storybook scenes, Christmas, CNY, Mid-Autumn, Subtle/Off, single-row 1440/1360px, Settings sync, 0 report impact';
 });
 
+await check('PathExam Reference Bridge, offline QR, Living Guidelines toggle & 4-tab Clinical Observatory', async () => {
+  // Seed a synthetic zero-PHI PathExam catalog & Tailscale URL in localStorage so drawers & Observatory exercise full matching
+  await page.evaluate(() => {
+    localStorage.setItem('signout.pathexam.settings.v1', JSON.stringify({
+      baseUrl: 'https://mac.tail-example.ts.net',
+      token: ''
+    }));
+    localStorage.setItem('signout.pathexam.state.v1', JSON.stringify({
+      version: 1,
+      updatedAt: '2026-12-05T12:00:00Z',
+      catalog: {
+        schema: 'pathexam-catalog/v1',
+        generatedAt: '2026-12-05T12:00:00Z',
+        totalSlides: 5,
+        totalEntities: 3,
+        systems: { Gastrointestinal: 3, Skin: 2 },
+        entities: [
+          { key: 'gastrointestinal:sessile serrated lesion', label: 'Sessile serrated lesion', system: 'Gastrointestinal', isCytology: false, isMedical: false, count: 3, caseIds: [11, 12, 13], lessonSlugs: ['gi-polyps'] },
+          { key: 'skin:epidermoid cyst', label: 'Epidermoid cyst', system: 'Skin', isCytology: false, isMedical: false, count: 2, caseIds: [21, 22], lessonSlugs: [] },
+          { key: 'gastrointestinal:tubular adenoma', label: 'Tubular adenoma', system: 'Gastrointestinal', isCytology: false, isMedical: false, count: 1, caseIds: [14], lessonSlugs: [] }
+        ],
+        wishlist: { schema: 'pathexam-wishlist/v1', updatedAt: '2026-12-05T12:00:00Z', entities: [] },
+        signoutFlags: [],
+        lessons: [{ slug: 'gi-polyps', title: 'Colonic Polyps', system: 'Gastrointestinal' }]
+      },
+      overrides: {},
+      pendingScanFlags: []
+    }));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('#part-panel', { state: 'visible', timeout: 10000 });
+
+  // 1. Template WITHOUT open-licence gallery (skin_cyst) gets compact "My slides" drawer toggle
+  await newCase(page);
+  await page.locator('select.part-template').first().selectOption('skin_cyst');
+  await page.waitForTimeout(300);
+  const mySlidesBtn = page.locator('#part-panel .ref-toggle.pathexam-only').first();
+  assert(await mySlidesBtn.count() === 1, 'skin_cyst missing My slides toggle on primary diagnosis field');
+  await mySlidesBtn.click();
+  await page.waitForSelector('#part-panel .pathexam-strip', { timeout: 5000 });
+  const stripTxt = await page.locator('#part-panel .pathexam-strip').first().innerText();
+  assert(/PathExam/i.test(stripTxt), `PathExam strip missing expected text: ${stripTxt}`);
+
+  // 2. Offline SVG QR modal opens cleanly from PathExam strip
+  const qrBtn = page.locator('#part-panel .pathexam-strip button', { hasText: 'QR for iPad' }).first();
+  assert(await qrBtn.count() === 1, 'missing QR for iPad button in PathExam strip');
+  await qrBtn.click();
+  await page.waitForSelector('#dlg-pathexam-qr[open] .obs-qr-svg svg', { timeout: 5000 });
+  const svgPaths = await page.locator('#dlg-pathexam-qr .obs-qr-svg svg path').count();
+  assert(svgPaths >= 1, 'offline QR SVG did not render path modules');
+  await page.locator('#dlg-pathexam-qr button[value="close"]').click();
+  await page.waitForTimeout(150);
+
+  // 3. Endometrial carcinoma shows live Checks-only Living Guidelines card (FIGO 2009 <-> FIGO 2023) without changing printed report
+  await newCase(page);
+  await page.locator('select.part-template').first().selectOption('endometrial_carcinoma');
+  await page.waitForSelector('#report-blocks .checks-guideline-card', { timeout: 5000 });
+  const beforeReport = await page.locator('#report-blocks .block-dx pre').innerText();
+  const guideToggle = page.locator('#report-blocks .checks-guideline-card button', { hasText: /Show FIGO/ }).first();
+  assert(await guideToggle.count() === 1, 'missing Living Guidelines edition toggle button in Checks');
+  await guideToggle.click();
+  await page.waitForTimeout(150);
+  const afterReport = await page.locator('#report-blocks .block-dx pre').innerText();
+  assert(beforeReport === afterReport, 'Living Guidelines Checks toggle altered printed Diagnosis text');
+
+  // 4. Open 4-tab Clinical Observatory from overflow menu
+  await caseMenu(page, 'Observatory');
+  await page.waitForSelector('#dlg-observatory[open] .obs-kpi-grid', { timeout: 5000 });
+  const kpiText = await page.locator('#dlg-observatory .obs-kpi-grid').innerText();
+  assert(/Template entities/i.test(kpiText) && /Covered/i.test(kpiText), `Observatory Tab 1 KPIs unexpected: ${kpiText}`);
+  const barCount = await page.locator('#dlg-observatory .obs-bar-row').count();
+  assert(barCount >= 10, `expected >=10 organ bars in Coverage Matrix, got ${barCount}`);
+
+  // Switch across Tabs 2, 3, 4 cleanly
+  for (const tabId of ['guidelines', 'qa', 'readiness', 'coverage']) {
+    await page.locator(`#dlg-observatory .obs-tab[data-tab="${tabId}"]`).click();
+    await page.waitForTimeout(150);
+  }
+  await page.locator('#dlg-observatory button[value="close"]').click();
+  await page.waitForTimeout(150);
+
+  // Clean up test localStorage keys so later checks remain pristine
+  await page.evaluate(() => {
+    localStorage.removeItem('signout.pathexam.settings.v1');
+    localStorage.removeItem('signout.pathexam.state.v1');
+  });
+  return `My slides drawer, offline SVG QR, FIGO 2009/2023 Checks toggle, and 4-tab Observatory (${barCount} organ bars) verified`;
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

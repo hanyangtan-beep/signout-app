@@ -84,6 +84,7 @@
             <button class="menu-item" id="btn-example" type="button" role="menuitem" title="Load example">Load example</button>
             <button class="menu-item" id="btn-send-pearl" type="button" role="menuitem" title="Send a local-only teaching pearl to Han Slide / PathExam (excludes patient identifiers and report prose)">Send pearl&#8230;</button>
             <button class="menu-item" id="btn-exam-practice" type="button" role="menuitem" title="Start a timed synoptic practice drill with Google Drive saving disabled">Exam practice</button>
+            <button class="menu-item" id="btn-observatory" type="button" role="menuitem" aria-haspopup="dialog" title="PathExam slide coverage, scan gaps, cohort stage migration and clinical QA">Observatory&#8230;</button>
             <hr class="menu-sep" />
             <button class="menu-item" id="btn-settings" type="button" role="menuitem">Settings</button>
             <button class="menu-item" id="btn-roadmap" type="button" role="menuitem" aria-haspopup="dialog">Roadmap</button>
@@ -397,6 +398,19 @@
         </div>
         <p class="field-note" id="cfg-aiLogSummary" role="status" aria-live="polite"></p>
       </div>
+      <div class="field proof-settings">
+        <span class="field-label">PathExam reference slide bank</span>
+        <input class="input mono" id="cfg-pathexamUrl" type="url" placeholder="https://your-mac.tailnet.ts.net" aria-label="PathExam private Tailscale HTTPS URL" autocomplete="off" spellcheck="false" />
+        <input class="input mono" id="cfg-pathexamToken" type="password" placeholder="Optional scoped sync token (from python app/security.py catalog-token)" aria-label="Optional PathExam read-only catalog sync token" autocomplete="off" spellcheck="false" />
+        <div class="lis-row ai-row">
+          <button class="btn ghost small" id="btn-pathexam-sync" type="button" title="Fetch zero-PHI catalog over Tailscale and cache to Google Drive">Sync now</button>
+          <button class="btn ghost small" id="btn-pathexam-import" type="button" title="Import pathexam-catalog.v1.json downloaded from PathExam Dashboard">Import catalog JSON&#8230;</button>
+          <button class="btn ghost small" id="btn-pathexam-export-flags" type="button" title="Export queued scan-gap flags for PathExam Dashboard import">Export scan flags</button>
+          <input type="file" id="inp-pathexam-import" accept=".json,application/json" hidden />
+        </div>
+        <p class="field-note" id="cfg-pathexamStatus" role="status" aria-live="polite"></p>
+        <p class="field-note">URL and token stay strictly in this browser (never sent to GitHub or Google Drive). The zero-PHI slide catalog and your manual entity pins cache automatically to Google Drive (<code>pathexam-catalog.v1.json</code>) so hospital workstations off Tailscale still see counts, scan gaps and offline iPad QR codes.</p>
+      </div>
       <p class="field-note">Case data never leaves your browser except to Google Drive under your own account and, with proofreading on, to your chosen AI backend (local Han Slide or your private Vertex AI Cloud Run proxy). The client id is public and safe to store here.</p>
       <div class="dialog-actions">
         <button class="btn ghost small danger" id="btn-signout" type="button">Sign out of Google</button>
@@ -480,6 +494,45 @@
         <button class="btn ghost small" id="btn-practice-again" type="button">Start fresh drill</button>
         <button class="btn primary" id="btn-practice-return" type="button">Return to clinical case</button>
       </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-observatory" class="dialog observatory-dialog" aria-labelledby="obs-title">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-head">
+        <div>
+          <h2 id="obs-title">Clinical Observatory</h2>
+          <p class="field-note" id="obs-status" role="status" aria-live="polite"></p>
+        </div>
+        <button class="btn ghost small" value="close" type="submit">Close</button>
+      </div>
+      <div class="obs-tabs" role="tablist" aria-label="Observatory views">
+        <button type="button" class="obs-tab is-active" role="tab" aria-selected="true" data-tab="coverage">PathExam Coverage &amp; Scan Gaps</button>
+        <button type="button" class="obs-tab" role="tab" aria-selected="false" data-tab="guidelines">Living Guidelines &amp; Stage Migration</button>
+        <button type="button" class="obs-tab" role="tab" aria-selected="false" data-tab="qa">Clinical QA &amp; Calibration</button>
+        <button type="button" class="obs-tab" role="tab" aria-selected="false" data-tab="readiness">Readiness &amp; Blind Spots</button>
+      </div>
+      <div id="obs-body" class="obs-body"></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-pathexam-qr" class="dialog pathexam-qr-dialog" aria-labelledby="obs-qr-title">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="obs-qr-title">Open on iPad / iPhone</h2>
+        <button class="btn ghost small" value="close" type="submit">Close</button>
+      </div>
+      <div class="obs-qr-body"></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-pathexam-pin" class="dialog pathexam-pin-dialog" aria-labelledby="obs-pin-title">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="obs-pin-title">Pin / relink PathExam entity</h2>
+        <button class="btn ghost small" value="close" type="submit">Close</button>
+      </div>
+      <div class="obs-pin-body"></div>
     </form>
   </dialog>
 

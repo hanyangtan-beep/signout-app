@@ -169,8 +169,18 @@ describe('shared data packs — wishlist.v1.json', () => {
   });
 });
 
+describe('shared data packs — entities.v1.json', () => {
+  it('matches fresh buildEntityCatalog() output byte-for-byte (zero drift)', async () => {
+    const { buildEntityCatalog } = await import('../tools/build-entity-catalog.mjs');
+    const { raw, data } = await readShared('entities.v1.json');
+    const fresh = await buildEntityCatalog({ root: ROOT });
+    assert.deepEqual(data, fresh);
+    assert.equal(raw, JSON.stringify(fresh, null, 2) + '\n');
+  });
+});
+
 describe('shared data packs — privacy & PHI guard', () => {
-  for (const file of ['design-tokens.v1.json', 'criteria.v1.json', 'wishlist.v1.json']) {
+  for (const file of ['design-tokens.v1.json', 'criteria.v1.json', 'wishlist.v1.json', 'entities.v1.json']) {
     it(`${file} contains zero PHI or accession patterns (checkPhi)`, async () => {
       const { raw } = await readShared(file);
       const hits = checkPhi(raw, { allowAccession: false });

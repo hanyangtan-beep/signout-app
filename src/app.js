@@ -11,7 +11,7 @@ import { loadDraft, setDraftOwner, saveCase as storeSaveCase, clearCase, copyTex
 import { loadConfig, saveConfig, accountConfig, rememberForAccount } from './config.js';
 import { getToken, fetchUserInfo, isSignedIn, currentUser, signOut, consumeRedirect, setActiveAction, renewalDue, renewSignIn } from './gauth.js';
 import { gateEnabled, gateState, parseAllowList, formatAllowList, BUILT_IN_ALLOWED, emailDigest, canonicalEmail } from './gate.js';
-import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules } from './drive.js';
+import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules, loadDrivePathExamState, saveDrivePathExamState, fetchCohortRows } from './drive.js';
 import { normaliseAccession, accessionsMatch, phiWarnings, STATUSES, statusOf } from './docformat.js';
 import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget } from './lisbridge.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
@@ -36,7 +36,12 @@ import {
   stashPendingCase, clearPendingCase, takePendingCase, stripCaseParam
 } from './hanslide.js';
 import { planScoreUpdates, applyScorePlan, formatCompletenessChecks } from './bridgescores.js';
-import { loadWishlist, matchWishlist } from './wishlist.js';
+import { loadWishlist, matchWishlist, normaliseWishlist } from './wishlist.js';
+import {
+  loadPathExamSettings, savePathExamSettings, loadLocalPathExamState, saveLocalPathExamState,
+  normalisePathExamCatalog, normalisePathExamState, indexPathExamCatalog, matchEntityToCatalog,
+  overrideKeyFor, fetchLiveCatalog, pushScanFlag, loadEntityCatalog
+} from './pathexam.js';
 import { buildTeachingExportBundle, validateTeachingExportBundle } from './teachingexport.js';
 import {
   createPracticeSession, tickPracticeSession, togglePracticePause, resetPracticeTimer,
@@ -52,6 +57,19 @@ import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vet
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
 import { EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields, CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields, INTAKE_RESPONSE_SCHEMA, isComplexIntake, buildIntakePrompt, parseIntakeReply, vetIntakeParts } from './aiextract.js';
 import { loadFestivePrefs, saveFestivePrefs, getFestiveTheme, formatFestiveToast } from './festive-data.js';
+
+// Lazy-loaded Observatory & PathExam UI + cohort analytics (never loaded on initial startup).
+let obsUiMod = null;
+let obsEngineMod = null;
+let obsController = null;
+async function loadObservatoryUi() {
+  if (!obsUiMod) obsUiMod = await import('./observatoryui.js');
+  return obsUiMod;
+}
+async function loadObservatoryEngine() {
+  if (!obsEngineMod) obsEngineMod = await import('./observatory.js');
+  return obsEngineMod;
+}
 
 // Festive / Seasonal Mode visual engine (src/festive.js) loads lazily only when enabled or opened,
 // keeping startup request count unchanged when Festive Mode is off (the default).
@@ -178,6 +196,18 @@ const state = {
   blockCheck: { busy: false, error: '', caseState: null, startedAt: 0, result: null, dismissed: new Set(), undo: null, note: '' },
   bridge: { status: null, checkedAt: 0, testedCode: '', scoresPayload: null, scoresAccession: '', completeness: null, completenessAccession: '', dismissedScores: new Set(), lastFocusKey: '', focusTimer: null },
   wishlist: { loaded: false, loading: false, data: null },
+  pathexam: (() => {
+    const local = loadLocalPathExamState();
+    return {
+      state: local,
+      index: local.catalog ? indexPathExamCatalog(local.catalog) : null,
+      entityCatalog: null,
+      driveSynced: false,
+      driveBusy: false,
+      syncStatus: '',
+      guidelineFocus: 'B' // 'A' (prior edition) or 'B' (latest edition) in Checks toggle
+    };
+  })(),
   practice: null,
   hiddenCols: { case: false, histo: false, report: false }
 };
@@ -218,6 +248,7 @@ const nodes = {
   btnPracticeExit: $('#btn-practice-exit'),
   btnSendPearl: $('#btn-send-pearl'),
   btnExamPractice: $('#btn-exam-practice'),
+  btnObservatory: $('#btn-observatory'),
   dlgPearl: $('#dlg-pearl'),
   dlgPracticeDebrief: $('#dlg-practice-debrief'),
   caseMenuBtn: $('#btn-case-menu'),
@@ -1147,30 +1178,119 @@ function labelFor(field, value) {
   return schema()?.style?.british ? britishise(value) : value;
 }
 
-// Optional per-field visual reference (schema `field.reference`): a collapsible comparison panel of
-// annotated photomicrographs with morphological criteria and licence credits. Open state is kept per
-// field so it survives re-renders while the user works through the part.
+// Optional per-field visual reference (schema `field.reference`) and PathExam Reference Bridge:
+// a collapsible comparison panel showing your own PathExam reference slides + annotated open-licence
+// photomicrographs with morphological criteria and licence credits. Open state is kept per field.
 const openReferences = new Set();
+const PATHEXAM_PRIMARY_IDS = /^(histType|histologicType|dx|diagnosis|primaryDx|mainDx|whoType|tumourType|tumorType|lesionType|polypType|adenomaType|cystType|entity|lesion|bethesda|milan|paris|tis|psc|category|interpretation|cytologyDx|histology|finding|findings|pattern|disease|pathology|condition|leiomyomaType|inflammation|gtd|dxFamily)$/i;
+
+function templateSystemInfo(part) {
+  const tplId = templateIdOf(state.caseState, part);
+  const meta = entryOf(tplId);
+  const kind = String(meta?.kind || '').toLowerCase();
+  const isCytology = kind === 'cytology' || /cytology|_fna$/i.test(tplId);
+  const system = isCytology ? 'Cytology' : (meta?.system || meta?.organ || '');
+  return { tplId, tplName: meta?.name || tplId, system, isCytology };
+}
+
+function selectedOptionForField(field, part) {
+  const val = part?.values?.[field.id];
+  if (typeof val === 'string' && val.trim()) return val.trim();
+  if (Array.isArray(val) && val.length) return String(val[0] || '').trim();
+  return '';
+}
+
+function hasReferenceDrawer(field, part) {
+  if (field.reference) return true;
+  if (!Array.isArray(field.options) || field.options.length === 0) return false;
+  const sc = schemaOf(part);
+  if (!sc || !Array.isArray(sc.fields)) return false;
+  if (sc.fields.some((f) => f.reference && PATHEXAM_PRIMARY_IDS.test(f.id))) return false;
+  const firstDx = sc.fields.find((f) => Array.isArray(f.options) && f.options.length > 0 && PATHEXAM_PRIMARY_IDS.test(f.id));
+  return firstDx ? firstDx.id === field.id : false;
+}
+
 function referenceToggle(field, part) {
+  if (!hasReferenceDrawer(field, part)) return null;
   const ref = field.reference;
-  if (!ref) return null;
   const key = `${part.label}:${field.id}`;
+  const open = openReferences.has(key);
+  if (!ref) {
+    // Primary diagnosis field without an open-licence photo gallery yet: show compact My slides toggle.
+    let slideSuffix = '';
+    if (state.pathexam.index) {
+      const info = templateSystemInfo(part);
+      const opt = selectedOptionForField(field, part) || info.tplName;
+      const m = matchEntityToCatalog(
+        { templateId: info.tplId, option: opt, system: info.system, isCytology: info.isCytology },
+        state.pathexam.index,
+        state.pathexam.state.overrides
+      );
+      slideSuffix = ` (${m.count})`;
+    }
+    const label = open ? `Hide slides${slideSuffix}` : `My slides${slideSuffix}`;
+    return el('button', {
+      type: 'button', class: 'ref-toggle pathexam-only', 'aria-expanded': String(open),
+      title: 'Open your matched PathExam reference slides, QR for iPad, or flag as a scan gap',
+      onclick: () => {
+        if (openReferences.has(key)) openReferences.delete(key);
+        else openReferences.add(key);
+        render();
+      }
+    }, el('span', { 'aria-hidden': 'true', text: '◧' }), document.createTextNode(label));
+  }
   // A panel without images (the gastric polyp and biomarker criteria) is labelled for what it holds.
   const photoCount = (ref.groups || []).reduce((n, g) => n + (g.images?.length || 0), 0);
-  const open = openReferences.has(key);
   const label = photoCount > 0
     ? (open ? `Hide photos (${photoCount})` : `Compare photos (${photoCount})`)
     : (open ? 'Hide criteria' : 'Show criteria');
   return el('button', {
     type: 'button', class: 'ref-toggle', 'aria-expanded': String(open),
     title: ref.title || (photoCount > 0 ? 'Show reference images' : 'Show reference criteria'),
-    onclick: () => { openReferences.has(key) ? openReferences.delete(key) : openReferences.add(key); render(); }
+    onclick: () => {
+      if (openReferences.has(key)) openReferences.delete(key);
+      else openReferences.add(key);
+      render();
+    }
   }, el('span', { 'aria-hidden': 'true', text: '◧' }), document.createTextNode(label));
 }
+
 function referencePanel(field, part) {
+  if (!hasReferenceDrawer(field, part) || !openReferences.has(`${part.label}:${field.id}`)) return null;
   const ref = field.reference;
-  if (!ref || !openReferences.has(`${part.label}:${field.id}`)) return null;
-  const panel = el('div', { class: 'ref-panel', role: 'region', 'aria-label': ref.title || field.label });
+  const panel = el('div', { class: 'ref-panel', role: 'region', 'aria-label': ref?.title || `${field.label} reference` });
+
+  // Top PathExam Reference Strip (hydrated in-place once observatoryui.js loads so gallery images stay mounted)
+  const info = templateSystemInfo(part);
+  const selectedOpt = selectedOptionForField(field, part);
+  const isDiagField = PATHEXAM_PRIMARY_IDS.test(field.id) || !ref;
+  if (isDiagField) {
+    const stripArgs = {
+      templateId: info.tplId,
+      templateName: info.tplName,
+      option: selectedOpt,
+      system: info.system,
+      isCytology: info.isCytology,
+      pathExamState: state.pathexam.state,
+      pathExamIndex: state.pathexam.index,
+      settings: loadPathExamSettings(),
+      onFlag: (flag) => flagEntityToScan(flag),
+      onPin: (pinArgs) => openPathExamPinModal(pinArgs),
+      onOpenSettings: () => openSettings(),
+      onOpenObservatory: (tab) => openObservatory(tab)
+    };
+    if (obsUiMod) {
+      panel.append(obsUiMod.buildPathExamDrawerStrip(stripArgs));
+    } else {
+      const slot = el('div', { class: 'pathexam-strip' }, el('span', { class: 'pathexam-strip-meta', text: 'Loading PathExam reference strip…' }));
+      panel.append(slot);
+      loadObservatoryUi().then((mod) => {
+        if (slot.isConnected) slot.replaceWith(mod.buildPathExamDrawerStrip(stripArgs));
+      }).catch(() => {});
+    }
+  }
+
+  if (!ref) return panel;
   if (ref.title) panel.append(el('div', { class: 'ref-title', text: ref.title }));
   if (ref.intro) panel.append(el('p', { class: 'ref-intro', text: ref.intro }));
   // `noteTop` is for a summary the reader needs before the criteria (the Gleason Grade Group key); `note` stays a footnote.
@@ -1570,7 +1690,7 @@ function renderField(field, part, index, idPrefix = 'f') {
     }, el('span', { class: 'key', text: String(i + 1) }), document.createTextNode(labelFor(field, opt)))));
     wrap.append(appendSlideJump(el('div', { class: 'field-label', id: `${id}-label`, text: field.label },
       el('span', { class: 'field-hint', text: ' (tick all that apply)' })), part, field.id),
-      field.reference ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
+      hasReferenceDrawer(field, part) ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
     if (field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
     const refPanel = referencePanel(field, part);
     if (refPanel) wrap.append(refPanel);
@@ -1587,7 +1707,7 @@ function renderField(field, part, index, idPrefix = 'f') {
       type: 'button', class: 'chip', 'aria-pressed': String(opt === value), onclick: () => setValue(field.id, opt)
     }, el('span', { class: 'key', text: String(i + 1) }), document.createTextNode(labelFor(field, opt)))));
     wrap.append(appendSlideJump(el('div', { class: 'field-label', id: `${id}-label`, text: field.label }), part, field.id),
-      field.reference ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
+      hasReferenceDrawer(field, part) ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
     const refPanel = referencePanel(field, part);
     if (refPanel) wrap.append(refPanel);
     return wrap;
@@ -1615,7 +1735,7 @@ function renderField(field, part, index, idPrefix = 'f') {
     ...(grouped || options.map(optionNode)));
   syncSelectTitle(select);
   wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id),
-    field.reference ? el('div', { class: 'field-control' }, select, referenceToggle(field, part)) : select);
+    hasReferenceDrawer(field, part) ? el('div', { class: 'field-control' }, select, referenceToggle(field, part)) : select);
   // Help prints under a grouped list only: the boundary between the groups is what it explains, and the
   // older selects keep their help as schema notes.
   if (grouped && field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
@@ -3073,6 +3193,348 @@ async function pushAiRulesToDrive(rules) {
   }
 }
 
+// ---------- PathExam Reference Bridge & Clinical Observatory ----------
+
+function setPathExamStatus(msg) {
+  state.pathexam.syncStatus = msg;
+  if ($('#cfg-pathexamStatus')) $('#cfg-pathexamStatus').textContent = msg;
+}
+
+function hydrateWishlistFromPathExam(catalog) {
+  if (!catalog?.wishlist) return;
+  const wl = normaliseWishlist(catalog.wishlist);
+  if (wl.entities.length > 0) {
+    state.wishlist.data = wl;
+    state.wishlist.loaded = true;
+  }
+}
+
+// Hydrate Wish-List Radar immediately if a PathExam catalog is already cached locally.
+if (state.pathexam.state?.catalog?.wishlist) {
+  hydrateWishlistFromPathExam(state.pathexam.state.catalog);
+}
+
+async function persistPathExamState(nextState, { pushDrive = true } = {}) {
+  const clean = saveLocalPathExamState(nextState);
+  state.pathexam.state = clean;
+  state.pathexam.index = clean.catalog ? indexPathExamCatalog(clean.catalog) : null;
+  hydrateWishlistFromPathExam(clean.catalog);
+  if (state.caseState) render();
+  if (pushDrive && isSignedIn() && state.config?.clientId) {
+    try {
+      await saveDrivePathExamState(state.config, clean);
+      state.pathexam.driveSynced = true;
+      setPathExamStatus(clean.catalog
+        ? `Synced with Google Drive (${clean.catalog.totalSlides} slides · ${clean.catalog.totalEntities} entities)`
+        : 'Saved to Google Drive');
+    } catch {
+      setPathExamStatus('Saved locally on this browser (Google Drive sync unavailable right now).');
+    }
+  }
+}
+
+async function syncPathExamFromDrive() {
+  if (!isSignedIn() || !state.config?.clientId || state.pathexam.driveBusy) return;
+  state.pathexam.driveBusy = true;
+  try {
+    const remote = await loadDrivePathExamState(state.config);
+    const local = state.pathexam.state;
+    if (remote.found && remote.state) {
+      const rem = normalisePathExamState(remote.state);
+      const useRemoteCat = rem.catalog && (!local.catalog || String(rem.catalog.generatedAt || '') >= String(local.catalog.generatedAt || ''));
+      const mergedOverrides = { ...rem.overrides, ...local.overrides };
+      const flagMap = new Map();
+      for (const f of [...rem.pendingScanFlags, ...local.pendingScanFlags]) {
+        const k = `${f.system}|${f.entity}`.toLowerCase();
+        if (!flagMap.has(k)) flagMap.set(k, f);
+      }
+      const merged = {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        catalog: useRemoteCat ? rem.catalog : local.catalog,
+        overrides: mergedOverrides,
+        pendingScanFlags: [...flagMap.values()]
+      };
+      state.pathexam.state = saveLocalPathExamState(merged);
+      state.pathexam.index = state.pathexam.state.catalog ? indexPathExamCatalog(state.pathexam.state.catalog) : null;
+      hydrateWishlistFromPathExam(state.pathexam.state.catalog);
+      state.pathexam.driveSynced = true;
+      if (state.pathexam.state.catalog) {
+        setPathExamStatus(`Loaded from Google Drive (${state.pathexam.state.catalog.totalSlides} slides · ${state.pathexam.state.catalog.totalEntities} entities)`);
+      }
+      if (state.caseState) render();
+      obsController?.render();
+    } else if (local.catalog || Object.keys(local.overrides).length || local.pendingScanFlags.length) {
+      await saveDrivePathExamState(state.config, local);
+      state.pathexam.driveSynced = true;
+    }
+  } catch { /* silent background sync */ }
+  finally { state.pathexam.driveBusy = false; }
+}
+
+async function syncPathExamLive() {
+  const settings = loadPathExamSettings();
+  if (!settings.baseUrl) {
+    toast('Enter your private PathExam URL in Settings first.');
+    openSettings();
+    return false;
+  }
+  setPathExamStatus('Syncing zero-PHI catalog from PathExam…');
+  try {
+    // Flush any queued scan-gap flags first if we have a scoped token
+    let remainingFlags = [...(state.pathexam.state.pendingScanFlags || [])];
+    if (settings.token && remainingFlags.length > 0) {
+      const stillQueued = [];
+      for (const fl of remainingFlags) {
+        const res = await pushScanFlag({ baseUrl: settings.baseUrl, token: settings.token, flag: fl });
+        if (!res.sent) stillQueued.push(fl);
+      }
+      remainingFlags = stillQueued;
+    }
+    const catalog = await fetchLiveCatalog({ baseUrl: settings.baseUrl, token: settings.token });
+    await persistPathExamState({
+      ...state.pathexam.state,
+      updatedAt: new Date().toISOString(),
+      catalog,
+      pendingScanFlags: remainingFlags
+    });
+    const msg = `Synced PathExam: ${catalog.totalSlides} slides (${catalog.totalEntities} entities)`;
+    setPathExamStatus(msg);
+    toast(msg);
+    return true;
+  } catch (err) {
+    const msg = err?.message || 'Could not reach PathExam.';
+    setPathExamStatus(msg);
+    toast(msg);
+    return false;
+  }
+}
+
+async function importPathExamCatalogFile(file, onDone = null) {
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const catalog = normalisePathExamCatalog(parsed);
+    if (!catalog) {
+      toast('Invalid file: expected pathexam-catalog/v1 JSON downloaded from PathExam.');
+      return;
+    }
+    await persistPathExamState({
+      ...state.pathexam.state,
+      updatedAt: new Date().toISOString(),
+      catalog
+    });
+    const msg = `Imported PathExam catalog: ${catalog.totalSlides} slides (${catalog.totalEntities} entities)`;
+    setPathExamStatus(msg);
+    toast(msg);
+    if (onDone) onDone();
+  } catch (err) {
+    toast(`Could not read catalog JSON: ${err?.message || 'invalid JSON'}`);
+  }
+}
+
+function exportPendingScanFlags() {
+  const flags = state.pathexam.state?.pendingScanFlags || [];
+  if (flags.length === 0) {
+    toast('No queued scan-gap flags to export.');
+    return;
+  }
+  const blob = new Blob([JSON.stringify({ schema: 'signout-scan-flags/v1', exportedAt: new Date().toISOString(), flags }, null, 2)], { type: 'application/json' });
+  const a = el('a', { href: URL.createObjectURL(blob), download: 'signout-scan-flags.json' });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast(`Exported ${flags.length} scan-gap flag${flags.length === 1 ? '' : 's'} — import on PathExam Dashboard.`);
+}
+
+async function flagEntityToScan(flag) {
+  const settings = loadPathExamSettings();
+  try {
+    const res = await pushScanFlag({ baseUrl: settings.baseUrl, token: settings.token, flag });
+    const nextFlags = [...(state.pathexam.state.pendingScanFlags || [])];
+    const nextCatalog = state.pathexam.state.catalog ? { ...state.pathexam.state.catalog } : null;
+    if (res.sent) {
+      if (nextCatalog) {
+        nextCatalog.signoutFlags = [...(nextCatalog.signoutFlags || []), res.flag];
+      }
+      await persistPathExamState({ ...state.pathexam.state, catalog: nextCatalog, updatedAt: new Date().toISOString() });
+      toast(`Flagged "${flag.entity}" in PathExam scan wish list.`);
+    } else {
+      const k = `${flag.system || ''}|${flag.entity}`.toLowerCase();
+      if (!nextFlags.some((f) => `${f.system || ''}|${f.entity}`.toLowerCase() === k)) {
+        nextFlags.push(res.flag);
+      }
+      await persistPathExamState({ ...state.pathexam.state, pendingScanFlags: nextFlags, updatedAt: new Date().toISOString() });
+      toast(`Queued "${flag.entity}" to scan (saved to Drive — syncs on Mac or export JSON).`);
+    }
+  } catch (err) {
+    toast(err?.message || 'Could not flag entity.');
+  }
+}
+
+async function openPathExamPinModal(pinArgs) {
+  const ui = await loadObservatoryUi();
+  ui.openPinModal({
+    ...pinArgs,
+    catalog: state.pathexam.state.catalog,
+    onSave: async (overrideObj) => {
+      const key = overrideKeyFor(pinArgs.templateId, pinArgs.option);
+      const nextOverrides = { ...(state.pathexam.state.overrides || {}) };
+      if (!overrideObj) delete nextOverrides[key];
+      else nextOverrides[key] = overrideObj;
+      await persistPathExamState({ ...state.pathexam.state, overrides: nextOverrides, updatedAt: new Date().toISOString() });
+      toast(overrideObj ? `Pinned PathExam mapping for "${pinArgs.option}"` : `Reset automatic mapping for "${pinArgs.option}"`);
+      obsController?.render();
+    }
+  });
+}
+
+async function ensureEntityCatalogLoaded() {
+  if (state.pathexam.entityCatalog) return state.pathexam.entityCatalog;
+  state.pathexam.entityCatalog = await loadEntityCatalog();
+  return state.pathexam.entityCatalog;
+}
+
+async function openObservatory(initialTab = 'coverage') {
+  const [ui] = await Promise.all([
+    loadObservatoryUi(),
+    ensureEntityCatalogLoaded().catch(() => null)
+  ]);
+  if (!obsController) {
+    obsController = ui.createObservatoryController({
+      getEntityCatalog: () => state.pathexam.entityCatalog,
+      getPathExamState: () => state.pathexam.state,
+      getPathExamSettings: () => loadPathExamSettings(),
+      getAiLog: () => loadAiLog(),
+      isSignedIn: () => isSignedIn(),
+      toast: (msg) => toast(msg),
+      openSettings: () => openSettings(),
+      syncPathExamLive: () => syncPathExamLive(),
+      exportPendingFlags: () => exportPendingScanFlags(),
+      promptImportCatalog: (onDone) => {
+        const inp = $('#inp-pathexam-import');
+        if (!inp) return;
+        inp.onchange = async () => {
+          const f = inp.files?.[0];
+          inp.value = '';
+          if (f) await importPathExamCatalogFile(f, onDone);
+        };
+        inp.click();
+      },
+      flagEntityToScan: (flag) => flagEntityToScan(flag),
+      saveOverride: async (templateId, option, ov) => {
+        const key = overrideKeyFor(templateId, option);
+        const nextOverrides = { ...(state.pathexam.state.overrides || {}) };
+        if (!ov) delete nextOverrides[key];
+        else nextOverrides[key] = ov;
+        await persistPathExamState({ ...state.pathexam.state, overrides: nextOverrides, updatedAt: new Date().toISOString() });
+        toast(ov ? `Pinned mapping for "${option}"` : `Reset mapping for "${option}"`);
+      },
+      saveOverridesBatch: async (patch) => {
+        const nextOverrides = { ...(state.pathexam.state.overrides || {}), ...patch };
+        await persistPathExamState({ ...state.pathexam.state, overrides: nextOverrides, updatedAt: new Date().toISOString() });
+        toast(`Saved ${Object.keys(patch).length} AI-suggested mapping${Object.keys(patch).length === 1 ? '' : 's'}.`);
+      },
+      loadCohort: async ({ force = false } = {}) => {
+        const eng = await loadObservatoryEngine();
+        if (!force) {
+          const cached = eng.loadCohortCache();
+          if (cached && Array.isArray(cached.rows) && cached.rows.length > 0) return cached;
+        }
+        const rows = await fetchCohortRows(state.config);
+        return eng.saveCohortCache(rows);
+      },
+      signInAndRefresh: async () => {
+        await ensureSignedIn(true, 'signin');
+        renderAccount();
+        syncAiRulesFromDrive();
+        syncPathExamFromDrive();
+      },
+      openCaseByAccession: async (accession) => {
+        try {
+          const cs = await driveOpen(state.config, accession);
+          await ensureTemplates(templatesInUse(cs));
+          markAllPopulatedTouched(cs);
+          setCase(cs, 0);
+          toast(`Opened ${accession}`);
+        } catch (err) {
+          toast(err?.message || `Could not open ${accession}`);
+        }
+      },
+      callAiRaw: async (promptText) => {
+        const vertex = loadVertexSettings();
+        const token = isSignedIn() ? await getToken(state.config, { interactive: false }).catch(() => '') : '';
+        const res = await vertexDraft({
+          proxyUrl: vertex.proxyUrl,
+          token,
+          system: 'Return strict JSON only. Never invent keys outside the provided catalog.',
+          prompt: promptText,
+          maxOutputTokens: 2048,
+          thinkingLevel: 'LOW'
+        });
+        return res.text;
+      }
+    });
+  }
+  obsController.open(initialTab);
+}
+
+const LIVING_GUIDELINE_SET = new Set(['endometrial_carcinoma', 'lung_carcinoma', 'cervical_carcinoma']);
+
+/** Checks-only live edition comparison card for Endometrial (FIGO 2009/2023), Lung (AJCC 8/9), Cervix (FIGO 2018/AJCC 9). */
+function renderLivingGuidelineBox() {
+  const parts = state.caseState?.parts || [];
+  const eligible = parts.filter((p) => LIVING_GUIDELINE_SET.has(templateIdOf(state.caseState, p)));
+  if (eligible.length === 0) return null;
+  if (!obsEngineMod) {
+    loadObservatoryEngine().then(() => { if (state.caseState) renderReport(); }).catch(() => {});
+    return null;
+  }
+  const diffs = eligible
+    .map((p) => ({ part: p, diff: obsEngineMod.compareStageEditionsForPart(templateIdOf(state.caseState, p), p.values || {}) }))
+    .filter((x) => x.diff.supported);
+  if (diffs.length === 0) return null;
+
+  const focusB = state.pathexam.guidelineFocus !== 'A';
+  const wrap = el('div', { class: 'checks-guideline-card', role: 'region', 'aria-label': 'Living guidelines staging comparison' });
+  for (const { part, diff } of diffs) {
+    const prefix = parts.length > 1 ? `(${part.label}) ` : '';
+    wrap.append(
+      el('div', { class: 'checks-guideline-head' },
+        el('span', { class: 'checks-guideline-title', text: `${prefix}${diff.title} (Checks reference only)` }),
+        el('div', { class: 'pathexam-strip-actions' },
+          el('button', {
+            type: 'button',
+            class: 'btn ghost small',
+            text: focusB ? `Show ${diff.editionA} detail` : `Show ${diff.editionB} detail`,
+            onclick: () => { state.pathexam.guidelineFocus = focusB ? 'A' : 'B'; renderReport(); }
+          }),
+          el('button', {
+            type: 'button',
+            class: 'btn ghost small',
+            text: 'Cohort migration\u2026',
+            onclick: () => openObservatory('guidelines')
+          })
+        )
+      ),
+      el('div', { class: 'checks-guideline-stages' },
+        el('span', { class: 'obs-pill-muted mono', text: `${diff.editionA}: ${diff.stageA || 'unassigned'}` }),
+        document.createTextNode('\u2192'),
+        el('span', {
+          class: `pathexam-badge ${diff.changed ? (diff.direction === 'up' ? 'pathexam-badge-gap' : 'pathexam-badge-covered') : 'pathexam-badge-muted'} mono`,
+          text: `${diff.editionB}: ${diff.stageB || 'unassigned'}`
+        }),
+        diff.changed ? el('span', { class: 'pathexam-chip', text: diff.direction === 'up' ? 'Upstaged' : 'Downstaged' }) : null
+      ),
+      el('p', {
+        class: 'checks-guideline-note',
+        text: focusB ? diff.explanation : `${diff.editionA} basis: ${diff.detailA || diff.stageA || 'unassigned'}. ${diff.explanation}`
+      })
+    );
+  }
+  return wrap;
+}
+
 function promptAddAiRule(suggested = '') {
   const raw = window.prompt('Add a personal AI preference rule (applied to all AI workflows immediately):', suggested);
   if (raw === null) return;
@@ -3576,7 +4038,7 @@ function renderReport() {
   }
   renderCaseId();
   renderWishlistBadge(out);
-  const checks = [renderReadinessBox(readiness), checksBox, renderBridgeCompletenessBox(), renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
+  const checks = [renderReadinessBox(readiness), checksBox, renderLivingGuidelineBox(), renderBridgeCompletenessBox(), renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
   const footerBoxes = [renderIhcBox(out)].filter(Boolean);
   nodes.blocks.replaceChildren(
     ...checks,
@@ -6722,6 +7184,9 @@ function applySettingsForm() {
     const savedRules = saveAiRules($('#cfg-aiRules').value);
     pushAiRulesToDrive(savedRules);
   }
+  if ($('#cfg-pathexamUrl')) {
+    savePathExamSettings({ baseUrl: $('#cfg-pathexamUrl').value, token: $('#cfg-pathexamToken')?.value || '' });
+  }
   saveConfig(patch);
   useAccount(); // the account's own folder and sheet ids survive a Settings save
   if (resetFolder) rememberForAccount(state.config, { folderId: patch.folderId, sheetId: '' });
@@ -6760,6 +7225,15 @@ function openSettings() {
   if ($('#cfg-aiRules')) $('#cfg-aiRules').value = formatAiRules(loadAiRules());
   if ($('#cfg-aiRulesStatus')) $('#cfg-aiRulesStatus').textContent = aiRulesSync.status || (isSignedIn() ? 'Syncing with Google Drive…' : 'Saved locally on this browser (sign in to Google Drive to sync across computers).');
   if ($('#cfg-aiLogSummary')) $('#cfg-aiLogSummary').textContent = formatAiLogSummary(loadAiLog());
+  const peSet = loadPathExamSettings();
+  if ($('#cfg-pathexamUrl')) $('#cfg-pathexamUrl').value = peSet.baseUrl;
+  if ($('#cfg-pathexamToken')) $('#cfg-pathexamToken').value = peSet.token;
+  if ($('#cfg-pathexamStatus')) {
+    const cat = state.pathexam.state?.catalog;
+    $('#cfg-pathexamStatus').textContent = state.pathexam.syncStatus || (cat
+      ? `Catalog ready: ${cat.totalSlides} slides · ${cat.totalEntities} entities`
+      : 'No PathExam catalog synced yet.');
+  }
   $('#cfg-proofStatus').textContent = '';
   syncAiSettingsUi();
   nodes.signout.hidden = !isSignedIn();
@@ -6767,6 +7241,7 @@ function openSettings() {
   const body = nodes.dlgSettings.querySelector('.dialog-body');
   if (body) body.scrollTop = 0;
   if (isSignedIn() && !aiRulesSync.synced) syncAiRulesFromDrive();
+  if (isSignedIn() && !state.pathexam.driveSynced) syncPathExamFromDrive();
 }
 
 function initDrive() {
@@ -6822,6 +7297,22 @@ function initDrive() {
     if ($('#cfg-aiLogSummary')) $('#cfg-aiLogSummary').textContent = formatAiLogSummary([]);
     toast('AI log cleared');
   });
+  $('#btn-pathexam-sync')?.addEventListener('click', () => {
+    savePathExamSettings({ baseUrl: $('#cfg-pathexamUrl')?.value || '', token: $('#cfg-pathexamToken')?.value || '' });
+    syncPathExamLive();
+  });
+  $('#btn-pathexam-import')?.addEventListener('click', () => {
+    const inp = $('#inp-pathexam-import');
+    if (!inp) return;
+    inp.onchange = async () => {
+      const f = inp.files?.[0];
+      inp.value = '';
+      if (f) await importPathExamCatalogFile(f);
+    };
+    inp.click();
+  });
+  $('#btn-pathexam-export-flags')?.addEventListener('click', exportPendingScanFlags);
+  nodes.btnObservatory?.addEventListener('click', () => openObservatory('coverage'));
   $('#cfg-proofCode').addEventListener('blur', (e) => { e.target.value = normaliseCode(e.target.value); });
   nodes.meta.accession.addEventListener('blur', (e) => {
     const n = normaliseAccession(e.target.value);
@@ -6836,7 +7327,7 @@ function initDrive() {
   nodes.openSearch.addEventListener('input', (e) => renderCaseList(e.target.value));
   nodes.google.addEventListener('click', async () => {
     if (!state.config.clientId) { openSettings(); return toast('Paste the Google OAuth client id first'); }
-    try { await ensureSignedIn(true, 'signin'); syncAiRulesFromDrive(); toast(`Signed in as ${currentUser() || 'Google user'}`); } catch (err) { toast(err.message); }
+    try { await ensureSignedIn(true, 'signin'); syncAiRulesFromDrive(); syncPathExamFromDrive(); toast(`Signed in as ${currentUser() || 'Google user'}`); } catch (err) { toast(err.message); }
   });
   nodes.settings.addEventListener('click', openSettings);
   nodes.roadmap.addEventListener('click', () => openRoadmap());
@@ -7024,8 +7515,8 @@ async function boot() {
     if (cleaned) try { history.replaceState(null, '', cleaned); } catch { /* ignore */ }
     await openLinkedCase(wantedCase, defaultId);
   }
-  if (isSignedIn() && !currentUser()) fetchUserInfo(await getToken(state.config, { interactive: false })).then(() => { useAccount(); renderAccount(); syncAiRulesFromDrive(); }).catch(() => {});
-  else if (isSignedIn()) syncAiRulesFromDrive();
+  if (isSignedIn() && !currentUser()) fetchUserInfo(await getToken(state.config, { interactive: false })).then(() => { useAccount(); renderAccount(); syncAiRulesFromDrive(); syncPathExamFromDrive(); }).catch(() => {});
+  else if (isSignedIn()) { syncAiRulesFromDrive(); syncPathExamFromDrive(); }
   const note = takeNote(); // what New case or Save & new said before a release or a renewed sign-in reloaded the page
   if (back?.error) toast(back.error === 'access_denied' ? 'Google sign-in was cancelled' : `Google sign-in failed: ${back.error}`);
   // A resumed Save or Open belonged to the draft that was cleared, so it is not carried out.
