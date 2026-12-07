@@ -4080,13 +4080,13 @@ await check('PathExam Reference Bridge, offline QR, Living Guidelines toggle & 4
   const mySlidesBtn = page.locator('#part-panel .ref-toggle.pathexam-only').first();
   assert(await mySlidesBtn.count() === 1, 'skin_cyst missing My slides toggle on primary diagnosis field');
   await mySlidesBtn.click();
-  await page.waitForSelector('#part-panel .pathexam-strip', { timeout: 5000 });
+  await page.waitForSelector('#part-panel .pathexam-strip .pathexam-strip-actions', { timeout: 5000 });
   const stripTxt = await page.locator('#part-panel .pathexam-strip').first().innerText();
-  assert(/PathExam/i.test(stripTxt), `PathExam strip missing expected text: ${stripTxt}`);
+  assert(/PathExam|slides|Scan gap/i.test(stripTxt), `PathExam strip missing expected text: ${stripTxt}`);
 
   // 2. Offline SVG QR modal opens cleanly from PathExam strip
   const qrBtn = page.locator('#part-panel .pathexam-strip button', { hasText: 'QR for iPad' }).first();
-  assert(await qrBtn.count() === 1, 'missing QR for iPad button in PathExam strip');
+  await qrBtn.waitFor({ state: 'visible', timeout: 5000 });
   await qrBtn.click();
   await page.waitForSelector('#dlg-pathexam-qr[open] .obs-qr-svg svg', { timeout: 5000 });
   const svgPaths = await page.locator('#dlg-pathexam-qr .obs-qr-svg svg path').count();

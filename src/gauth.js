@@ -136,13 +136,22 @@ export function renewSignIn(config) {
  */
 export async function fetchUserInfo(accessToken) {
   const headers = { Authorization: `Bearer ${accessToken}` };
+  let unauthorized = false;
   const read = async (url, pick) => {
     const r = await fetch(url, { headers }).catch(() => null);
+    if (r?.status === 401) { unauthorized = true; return null; }
     if (!r?.ok) return null;
     return pick(await r.json().catch(() => ({}))) || null;
   };
-  const email = await read('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', (j) => j?.user?.emailAddress)
-    || await read('https://www.googleapis.com/oauth2/v3/userinfo', (j) => j?.email);
+  const attempt = async () => (
+    await read('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', (j) => j?.user?.emailAddress)
+    || await read('https://www.googleapis.com/oauth2/v3/userinfo', (j) => j?.email)
+  );
+  let email = await attempt();
+  if (!email && !unauthorized) {
+    await new Promise((r) => setTimeout(r, 350));
+    email = await attempt();
+  }
   if (token && email) writeToken({ ...token, email });
   return currentUser();
 }
@@ -176,3 +185,28 @@ export async function gfetch(config, url, init = {}) {
   }
   return res;
 }
+
+/**
+ * Non-interactive authenticated fetch for background Drive syncs (AI rules, PathExam catalog).
+ * Never navigates the window away to Google OAuth when a token expires or is revoked mid-session;
+ * drops a revoked 401 token cleanly so the account indicator reflects signed-out state.
+ */
+export async function gfetchQuiet(config, url, init = {}) {
+  const accessToken = await getToken(config, { interactive: false });
+  const res = await fetch(url, { ...init, headers: { ...(init.headers || {}), Authorization: `Bearer ${accessToken}` } });
+  if (res.status === 401) {
+    writeToken(null);
+    const err = new Error('Not signed in');
+    err.status = 401;
+    throw err;
+  }
+  if (!res.ok) {
+    let detail = '';
+    try { detail = (await res.json()).error?.message || ''; } catch { /* ignore */ }
+    const err = new Error(`Google API ${res.status}${detail ? `: ${detail}` : ''}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res;
+}
+

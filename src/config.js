@@ -38,7 +38,15 @@ export function loadConfig() {
 
 export function saveConfig(patch) {
   const next = { ...loadConfig(), ...patch };
-  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* preview iframe */ }
+  const raw = JSON.stringify(next);
+  try {
+    localStorage.setItem(KEY, raw);
+  } catch {
+    try {
+      localStorage.removeItem?.('signout.observatory.cohort.v1');
+      localStorage.setItem(KEY, raw);
+    } catch { /* preview iframe or disabled storage */ }
+  }
   return next;
 }
 
