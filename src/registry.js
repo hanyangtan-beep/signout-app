@@ -32,14 +32,25 @@ export function buildId() {
   return isNode ? '' : (document.documentElement?.dataset.build || '');
 }
 
+let onAssetError = null;
+/** Register a browser recovery hook (src/offline.js) invoked when a built-site schema or generator fails to load. */
+export function setAssetErrorRecovery(fn) {
+  onAssetError = typeof fn === 'function' ? fn : null;
+}
+
 async function readJson(relPath, baseUrl) {
   if (isNode) {
     const { readFile } = await import('node:fs/promises');
     return JSON.parse(await readFile(new URL(`../${relPath}`, import.meta.url), 'utf8'));
   }
-  const res = await fetch(new URL(versioned(relPath), baseUrl || document.baseURI));
-  if (!res.ok) throw new Error(`Cannot load ${relPath}: ${res.status}`);
-  return res.json();
+  try {
+    const res = await fetch(new URL(versioned(relPath), baseUrl || document.baseURI));
+    if (!res.ok) throw new Error(`Cannot load ${relPath}: ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    if (!baseUrl && onAssetError) await onAssetError(err);
+    throw err;
+  }
 }
 
 /** The manifest's template list (cached after the first call). */
@@ -94,8 +105,13 @@ export async function loadSchema(id, baseUrl) {
 export async function loadGenerator(name) {
   // From src/ in a checkout, from src/ or chunks/ in a build: one level below generators/ either way.
   const url = new URL(`../${isNode ? `generators/${name}.js` : versioned(`generators/${name}.js`)}`, import.meta.url);
-  const mod = await import(url.href);
-  return mod.default;
+  try {
+    const mod = await import(url.href);
+    return mod.default;
+  } catch (err) {
+    if (!isNode && onAssetError) await onAssetError(err);
+    throw err;
+  }
 }
 
 /** Schema + generator for one template id, loaded once and cached. */

@@ -437,6 +437,47 @@ await check('offline copy: no console errors across the offline checks', async (
 });
 
 await stageCtx.close();
+
+await check('offline copy: an uncached template superseded by a newer deploy auto-recovers and keeps the draft', async () => {
+  const recDir = await mkdtemp(join(tmpdir(), 'signout-rec-'));
+  await cp(DIST, recDir, { recursive: true });
+  const recSrv = await serve(recDir, 8744);
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+  await ctx.route((url) => url.hostname !== 'localhost', (route) => route.abort());
+  try {
+    const oldSwList = JSON.parse(await readFile(join(recDir, 'sw-files.json'), 'utf8'));
+    const cnsChunk = Object.keys(oldSwList.files).find((p) => /^chunks\/cnswizard-/.test(p));
+    assert(cnsChunk, 'expected a lazy cnswizard chunk in sw-files.json');
+    // Remove cnsChunk before warm() fetches it (core install does not need cnsChunk), simulating a tab whose background warm-up did not finish before a deploy deleted old chunks:
+    await rm(join(recDir, cnsChunk), { force: true });
+
+    const page = await ctx.newPage();
+    await page.goto('http://localhost:8744/');
+    await ready(page);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 15000 });
+    const priorBuild = await page.evaluate(() => document.documentElement.dataset.build);
+
+    // Stage the new release without the old chunk (just as a real deploy deletes superseded old chunk hashes):
+    await writeFile(join(recDir, 'schemas/cns_tumour.json'), (await readFile(join(recDir, 'schemas/cns_tumour.json'), 'utf8')) + '\n');
+    const { release: nextRelease } = await finalise(recDir, { root: ROOT });
+    assert(nextRelease !== priorBuild, 'expected a distinct release id');
+
+    await page.fill('#meta-accession', '26ZZ8888');
+    await page.locator('select.part-template').first().selectOption('cns_tumour');
+    await page.waitForFunction((b) => document.documentElement.dataset.build === b, nextRelease, { timeout: 15000 });
+    await ready(page);
+    const accAfter = await page.inputValue('#meta-accession');
+    assert(accAfter === '26ZZ8888', `expected draft accession 26ZZ8888 preserved across recovery, got "${accAfter}"`);
+    const toastText = await page.locator('#toast').innerText();
+    assert(/Updated to the latest release/i.test(toastText), `expected release recovery toast, got "${toastText}"`);
+    return `${priorBuild} → ${nextRelease} automatically on deleted old chunk; draft accession 26ZZ8888 preserved`;
+  } finally {
+    await ctx.close();
+    recSrv.server.close();
+    await rm(recDir, { recursive: true, force: true });
+  }
+});
+
 await browser.close();
 for (const s of [source, dist, stage]) s.server.close();
 await rm(stageDir, { recursive: true, force: true });

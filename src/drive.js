@@ -21,38 +21,70 @@ const esc = (s) => String(s).replace(/'/g, "\\'");
 // configured id is probed first, and an account that cannot add children to it gets a folder of
 // its own named after `folderName`, remembered under its address.
 
-/** Can this account actually file reports in `id`? A refusal of any kind means no. */
+/** True only when Drive explicitly refuses or cannot find `id` (403/404), never on transient network/5xx/429 errors. */
+export function isFolderInaccessibleError(err) {
+  const status = Number(err?.status) || 0;
+  if (status === 403 || status === 404) return true;
+  if (status > 0) return false;
+  return /\bGoogle API (?:403|404)\b/i.test(String(err?.message || ''));
+}
+
+/** Can this account actually file reports in `id`? 403/404/trashed/read-only means no; transient errors rethrow. */
 async function folderUsable(config, id, api) {
   try {
     const res = await api(config, `${DRIVE}/files/${id}?${q({ fields: 'id,trashed,mimeType,capabilities(canAddChildren)' })}`);
     const f = await res.json();
     return !!f?.id && f.trashed !== true && f.mimeType === FOLDER_MIME && f.capabilities?.canAddChildren !== false;
-  } catch { return false; }
+  } catch (err) {
+    if (isFolderInaccessibleError(err)) return false;
+    throw err;
+  }
+}
+
+const folderInFlight = new Map();
+const sheetInFlight = new Map();
+
+function inFlightKey(api, parts) {
+  let slot = folderInFlight.get(api);
+  if (!slot) { slot = new Map(); folderInFlight.set(api, slot); }
+  return { slot, key: parts.join('|') };
+}
+
+function sheetFlightKey(api, parts) {
+  let slot = sheetInFlight.get(api);
+  if (!slot) { slot = new Map(); sheetInFlight.set(api, slot); }
+  return { slot, key: parts.join('|') };
 }
 
 /**
  * The folder this account files reports in, created on first use. `api` is injected so the
- * resolution can be tested without a Google session.
+ * resolution can be tested without a Google session. Concurrent calls share one in-flight lookup.
  */
 export async function ensureFolder(config, api = gfetch) {
-  if (config.folderId && await folderUsable(config, config.folderId, api)) return config.folderId;
-  const name = config.folderName || 'Pathology reports';
-  const search = await api(config, `${DRIVE}/files?${q({
-    q: `name='${esc(name)}' and mimeType='${FOLDER_MIME}' and trashed=false`,
-    fields: 'files(id,name)', pageSize: '5'
-  })}`);
-  let id = (await search.json())?.files?.[0]?.id;
-  if (!id) {
-    const created = await api(config, `${DRIVE}/files?${q({ fields: 'id' })}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, mimeType: FOLDER_MIME })
-    });
-    id = (await created.json()).id;
-  }
-  // A folder that is not the configured one is a different account's workspace: the cached Sheet
-  // id belongs to the old folder, so it is dropped and looked up again inside the new one.
-  if (id !== config.folderId) rememberForAccount(config, { folderId: id, sheetId: '' });
-  return id;
+  const { slot, key } = inFlightKey(api, [config?.account || '', config?.folderId || '', config?.folderName || '']);
+  if (slot.has(key)) return slot.get(key);
+  const p = (async () => {
+    if (config.folderId && await folderUsable(config, config.folderId, api)) return config.folderId;
+    const name = config.folderName || 'Pathology reports';
+    const search = await api(config, `${DRIVE}/files?${q({
+      q: `name='${esc(name)}' and mimeType='${FOLDER_MIME}' and trashed=false`,
+      fields: 'files(id,name)', pageSize: '5'
+    })}`);
+    let id = (await search.json())?.files?.[0]?.id;
+    if (!id) {
+      const created = await api(config, `${DRIVE}/files?${q({ fields: 'id' })}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, mimeType: FOLDER_MIME })
+      });
+      id = (await created.json()).id;
+    }
+    // A folder that is not the configured one is a different account's workspace: the cached Sheet
+    // id belongs to the old folder, so it is dropped and looked up again inside the new one.
+    if (id !== config.folderId) rememberForAccount(config, { folderId: id, sheetId: '' });
+    return id;
+  })().finally(() => { slot.delete(key); });
+  slot.set(key, p);
+  return p;
 }
 
 // ---------- Sheet ----------
@@ -60,27 +92,34 @@ export async function ensureFolder(config, api = gfetch) {
 /** Find (or create) the case Sheet in this account's folder; caches its id for that account. */
 export async function ensureSheet(config, api = gfetch) {
   if (config.sheetId) return config.sheetId;
-  const folderId = await ensureFolder(config, api);
-  const search = await api(config, `${DRIVE}/files?${q({
-    q: `name='${esc(config.sheetName)}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`
-      + (folderId ? ` and '${esc(folderId)}' in parents` : ''),
-    fields: 'files(id,name)', pageSize: '5'
-  })}`);
-  const { files } = await search.json();
-  let id = files?.[0]?.id;
-  if (!id) {
-    const created = await api(config, `${DRIVE}/files?${q({ fields: 'id' })}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: config.sheetName, mimeType: 'application/vnd.google-apps.spreadsheet', parents: folderId ? [folderId] : undefined })
-    });
-    id = (await created.json()).id;
-    await api(config, `${SHEETS}/${id}/values/A1:${colLetter(SHEET_HEADER.length)}1?valueInputOption=RAW`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ values: [SHEET_HEADER] })
-    });
-  }
-  rememberForAccount(config, { sheetId: id });
-  return id;
+  const { slot, key } = sheetFlightKey(api, [config?.account || '', config?.folderId || '', config?.sheetName || '']);
+  if (slot.has(key)) return slot.get(key);
+  const p = (async () => {
+    if (config.sheetId) return config.sheetId;
+    const folderId = await ensureFolder(config, api);
+    const search = await api(config, `${DRIVE}/files?${q({
+      q: `name='${esc(config.sheetName)}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`
+        + (folderId ? ` and '${esc(folderId)}' in parents` : ''),
+      fields: 'files(id,name)', pageSize: '5'
+    })}`);
+    const { files } = await search.json();
+    let id = files?.[0]?.id;
+    if (!id) {
+      const created = await api(config, `${DRIVE}/files?${q({ fields: 'id' })}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: config.sheetName, mimeType: 'application/vnd.google-apps.spreadsheet', parents: folderId ? [folderId] : undefined })
+      });
+      id = (await created.json()).id;
+      await api(config, `${SHEETS}/${id}/values/A1:${colLetter(SHEET_HEADER.length)}1?valueInputOption=RAW`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ values: [SHEET_HEADER] })
+      });
+    }
+    rememberForAccount(config, { sheetId: id });
+    return id;
+  })().finally(() => { slot.delete(key); });
+  slot.set(key, p);
+  return p;
 }
 
 function colLetter(n) { return String.fromCharCode(64 + n); }
@@ -169,22 +208,42 @@ async function readCaseRow(config, sheetId, accession, api) {
   return rowNumber ? readRow(rowNumber) : null;
 }
 
+/**
+ * Run `fn(sheetId)`; if a pre-cached `config.sheetId` returns 404 (e.g. Sheet trashed or replaced),
+ * drop the stale id once and re-resolve the account's `Sign-out cases` Sheet automatically.
+ */
+async function withResolvedSheet(config, api, fn) {
+  const hadCached = Boolean(config?.sheetId);
+  const id = await ensureSheet(config, api);
+  try {
+    return await fn(id);
+  } catch (err) {
+    const is404 = err?.status === 404 || /\bGoogle API 404\b/i.test(String(err?.message || ''));
+    if (!hadCached || !is404) throw err;
+    rememberForAccount(config, { sheetId: '' });
+    const freshId = await ensureSheet(config, api);
+    if (!freshId || freshId === id) throw err;
+    return fn(freshId);
+  }
+}
+
 /** Every saved case for the Open list: columns A to G and trailing review columns I to K, without case_json (H). */
 export async function listCases(config, api = gfetch) {
-  const id = await ensureSheet(config, api);
-  const ranges = q([['ranges', `A2:${LIST_COL}`], ['ranges', `${REVIEW_START_COL}2:${LAST_COL}`], ['majorDimension', 'ROWS']]);
-  const res = await api(config, `${SHEETS}/${id}/values:batchGet?${ranges}`);
-  const { valueRanges = [] } = await res.json();
-  const ag = valueRanges[0]?.values || [];
-  const ik = valueRanges[1]?.values || [];
-  const rows = ag.map((row, i) => {
-    const padded = Array.from({ length: 7 }, (_, idx) => row?.[idx] ?? '');
-    const rev = ik[i] || [];
-    const merged = [...padded, '', rev[0] ?? '', rev[1] ?? '', rev[2] ?? ''];
-    return { rowNumber: i + 2, ...fromSheetRow(merged) };
-  }).filter((r) => r.accession);
-  for (const r of rows) rowHints.set(hintKey(id, normaliseAccession(r.accession)), r.rowNumber);
-  return rows;
+  return withResolvedSheet(config, api, async (id) => {
+    const ranges = q([['ranges', `A2:${LIST_COL}`], ['ranges', `${REVIEW_START_COL}2:${LAST_COL}`], ['majorDimension', 'ROWS']]);
+    const res = await api(config, `${SHEETS}/${id}/values:batchGet?${ranges}`);
+    const { valueRanges = [] } = await res.json();
+    const ag = valueRanges[0]?.values || [];
+    const ik = valueRanges[1]?.values || [];
+    const rows = ag.map((row, i) => {
+      const padded = Array.from({ length: 7 }, (_, idx) => row?.[idx] ?? '');
+      const rev = ik[i] || [];
+      const merged = [...padded, '', rev[0] ?? '', rev[1] ?? '', rev[2] ?? ''];
+      return { rowNumber: i + 2, ...fromSheetRow(merged) };
+    }).filter((r) => r.accession);
+    for (const r of rows) rowHints.set(hintKey(id, normaliseAccession(r.accession)), r.rowNumber);
+    return rows;
+  });
 }
 
 // ---------- Doc ----------
@@ -270,17 +329,18 @@ export async function saveCase(config, caseState, out, api = gfetch) {
  * column, which the Open list shows and changes, when it holds one (docs/specs/open-status.md).
  */
 export async function openCase(config, accession, api = gfetch) {
-  const sheetId = await ensureSheet(config, api);
-  const row = await readCaseRow(config, sheetId, normaliseAccession(accession), api);
-  if (!row?.caseState) {
-    const err = new Error(`No saved case for ${accession}`);
-    err.notFound = true;
-    throw err;
-  }
-  const status = statusOf(row.status);
-  if (status) row.caseState.meta = { ...(row.caseState.meta || {}), status };
-  row.caseState.drive = { docId: row.doc_id, docUrl: row.doc_url, savedAt: row.updated };
-  return row.caseState;
+  return withResolvedSheet(config, api, async (sheetId) => {
+    const row = await readCaseRow(config, sheetId, normaliseAccession(accession), api);
+    if (!row?.caseState) {
+      const err = new Error(`No saved case for ${accession}`);
+      err.notFound = true;
+      throw err;
+    }
+    const status = statusOf(row.status);
+    if (status) row.caseState.meta = { ...(row.caseState.meta || {}), status };
+    row.caseState.drive = { docId: row.doc_id, docUrl: row.doc_url, savedAt: row.updated };
+    return row.caseState;
+  });
 }
 
 /** A Google Doc's text (files.export as text/plain), or null when it cannot be read. */
@@ -373,9 +433,10 @@ export async function deleteCase(config, accession, docId = '', api = gfetch) {
 export async function lookupDocUrl(config, accession, api = gfetch) {
   const acc = normaliseAccession(accession);
   if (!acc) return null;
-  const sheetId = await ensureSheet(config, api);
-  const { docId } = await lookupRow(config, sheetId, acc, api);
-  return docId ? docUrlFor(docId) : null;
+  return withResolvedSheet(config, api, async (sheetId) => {
+    const { docId } = await lookupRow(config, sheetId, acc, api);
+    return docId ? docUrlFor(docId) : null;
+  });
 }
 
 // ---------- Personal AI rules (ai-rules.json in the account's Drive folder) ----------
@@ -534,15 +595,16 @@ export async function saveDrivePathExamState(config, stateObj, api = gfetch) {
  * Leaves `listCases()` strictly on `A2:G` + `I2:K`.
  */
 export async function fetchCohortRows(config, api = gfetch) {
-  const id = await ensureSheet(config, api);
-  const res = await api(config, `${SHEETS}/${id}/values/A2:${LAST_COL}2000?majorDimension=ROWS`);
-  const raw = (await res.json())?.values || [];
-  const rows = [];
-  for (let i = 0; i < raw.length; i += 1) {
-    const parsed = fromSheetRow(raw[i] || []);
-    if (!parsed.accession) continue;
-    rows.push({ rowNumber: i + 2, ...parsed });
-  }
-  return rows;
+  return withResolvedSheet(config, api, async (id) => {
+    const res = await api(config, `${SHEETS}/${id}/values/A2:${LAST_COL}2000?majorDimension=ROWS`);
+    const raw = (await res.json())?.values || [];
+    const rows = [];
+    for (let i = 0; i < raw.length; i += 1) {
+      const parsed = fromSheetRow(raw[i] || []);
+      if (!parsed.accession) continue;
+      rows.push({ rowNumber: i + 2, ...parsed });
+    }
+    return rows;
+  });
 }
 

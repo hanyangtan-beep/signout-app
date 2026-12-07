@@ -80,3 +80,94 @@ export async function handOver() {
     waiting.postMessage({ type: 'activate' });
   });
 }
+
+const RECOVER_KEY = 'signout.sw.recover.v1';
+const RECOVER_COOLDOWN_MS = 60 * 1000;
+let recovering = null;
+
+/** Pure loop-guard check (exported for unit tests): allow at most one automatic reload per build id per minute. */
+export function canAttemptReleaseRecovery(currentBuild, rawRecord, now = Date.now()) {
+  if (!currentBuild) return false;
+  try {
+    const prev = rawRecord ? (typeof rawRecord === 'string' ? JSON.parse(rawRecord) : rawRecord) : null;
+    if (prev && prev.build === currentBuild && Number.isFinite(prev.at) && now - prev.at < RECOVER_COOLDOWN_MS) {
+      return false;
+    }
+  } catch { /* ignore malformed session entry */ }
+  return true;
+}
+
+function waitForInstalled(reg, timeoutMs = 4000) {
+  if (reg?.waiting) return Promise.resolve(true);
+  const installing = reg?.installing;
+  if (!installing) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(!!reg.waiting), timeoutMs);
+    installing.addEventListener('statechange', () => {
+      if (installing.state === 'installed' || reg.waiting) {
+        clearTimeout(timer);
+        resolve(true);
+      } else if (installing.state === 'redundant') {
+        clearTimeout(timer);
+        resolve(false);
+      }
+    });
+  });
+}
+
+/**
+ * When a versioned schema, generator, or lazy chunk fails to load on a built site (e.g. a new
+ * GitHub Pages deploy deleted old esbuild chunks before background warm-up stored them), check
+ * whether a newer release is waiting or live on the origin, preserve the draft, hand over, and
+ * reload once. Returns false when offline, in a source checkout, or already attempted for this build.
+ */
+export function recoverFromStaleRelease({ beforeReload } = {}) {
+  const current = buildId();
+  if (!current) return Promise.resolve(false);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false && !releaseReady()) return Promise.resolve(false);
+  if (recovering) return recovering;
+
+  recovering = (async () => {
+    let raw = null;
+    try { raw = window.sessionStorage.getItem(RECOVER_KEY); } catch { /* ignore */ }
+    if (!canAttemptReleaseRecovery(current, raw)) return false;
+
+    const sw = workers();
+    if (sw && !turnedOff()) {
+      const reg = registration || await sw.getRegistration().catch(() => null);
+      if (reg) registration = reg;
+      if (!releaseReady() && reg) {
+        await reg.update().catch(() => {});
+        await waitForInstalled(reg);
+      }
+      if (releaseReady()) {
+        try { window.sessionStorage.setItem(RECOVER_KEY, JSON.stringify({ build: current, at: Date.now() })); } catch { /* ignore */ }
+        try { beforeReload?.(); } catch { /* ignore */ }
+        await handOver();
+        window.location.reload();
+        return new Promise(() => {});
+      }
+    }
+
+    // Fallback when no Service Worker controls this tab (?nosw or first open before SW claimed):
+    // probe index.html with no-store to see if the host already moved to a newer build id.
+    try {
+      const res = await fetch(new URL('index.html', document.baseURI), { cache: 'no-store' });
+      if (res.ok) {
+        const html = await res.text();
+        const remoteBuild = /\bdata-build="([^"]+)"/.exec(html)?.[1] || '';
+        if (remoteBuild && remoteBuild !== current) {
+          try { window.sessionStorage.setItem(RECOVER_KEY, JSON.stringify({ build: current, at: Date.now() })); } catch { /* ignore */ }
+          try { beforeReload?.(); } catch { /* ignore */ }
+          window.location.reload();
+          return new Promise(() => {});
+        }
+      }
+    } catch { /* offline or unreachable */ }
+
+    return false;
+  })().finally(() => { recovering = null; });
+
+  return recovering;
+}
+

@@ -592,7 +592,7 @@ export function computeReadinessBlindSpots(rows, aiLogEntries = []) {
       bands.unreviewed += 1;
     }
 
-    // Collect persisted review/check issues if present in saved caseState
+    // Collect persisted review/check issues and clinical AI audit findings if present in saved caseState
     const items = Array.isArray(row?.caseState?.review?.items) ? row.caseState.review.items : [];
     for (const it of items) {
       const text = String(it?.summary || it?.message || it?.title || it || '').trim();
@@ -604,13 +604,24 @@ export function computeReadinessBlindSpots(rows, aiLogEntries = []) {
       if (rec.accessions.length < 5) rec.accessions.push(row.accession);
       blindSpots.set(key, rec);
     }
+    const auditFindings = Array.isArray(row?.caseState?.audit?.findings) ? row.caseState.audit.findings : [];
+    for (const af of auditFindings) {
+      const text = String(af?.summary || af?.title || '').trim();
+      if (!text) continue;
+      const cat = String(af?.category || 'audit').trim();
+      const key = `${tpl}::${cat}::${text.slice(0, 90).toLowerCase()}`;
+      const rec = blindSpots.get(key) || { template: tpl, source: cat, label: text.slice(0, 120), count: 0, accessions: [] };
+      rec.count += 1;
+      if (rec.accessions.length < 5) rec.accessions.push(row.accession);
+      blindSpots.set(key, rec);
+    }
   }
 
-  // Incorporate local AI telemetry events (src/ailog.js) for accepted/recurring audit & proofread findings
+  // Incorporate local AI telemetry events (src/aifeedback.js) for accepted/recurring audit & proofread findings
   for (const ev of aiLogEntries || []) {
     if (!ev || typeof ev !== 'object') continue;
-    const task = String(ev.task || ev.kind || '').trim();
-    const tpl = String(ev.template || ev.templateId || '').trim() || 'general';
+    const task = String(ev.workflow || ev.task || ev.kind || '').trim();
+    const tpl = String(ev.templateId || ev.template || '').trim() || 'general';
     const findings = Array.isArray(ev.findings) ? ev.findings : [];
     for (const f of findings) {
       const label = String(f?.summary || f?.title || f?.rule || f || '').trim();
@@ -620,11 +631,15 @@ export function computeReadinessBlindSpots(rows, aiLogEntries = []) {
       rec.count += 1;
       blindSpots.set(key, rec);
     }
-    if (!findings.length && Number(ev.accepted) > 0) {
-      const label = `${task || 'AI check'} edits accepted (${tpl})`;
-      const key = `${tpl}::${task || 'ai'}::accepted`;
+    const acceptedCount = Number(ev.accepted) > 0
+      ? Number(ev.accepted)
+      : ((ev.action === 'accepted' || ev.action === 'applied') ? (Number(ev.count) || 1) : 0);
+    if (!findings.length && acceptedCount > 0) {
+      const tagSuffix = ev.tag ? `: ${ev.tag}` : '';
+      const label = `${task || 'AI check'}${tagSuffix} edits accepted (${tpl})`;
+      const key = `${tpl}::${task || 'ai'}::${String(ev.tag || 'accepted').toLowerCase()}`;
       const rec = blindSpots.get(key) || { template: tpl, source: task || 'ai', label, count: 0, accessions: [] };
-      rec.count += Number(ev.accepted) || 1;
+      rec.count += acceptedCount;
       blindSpots.set(key, rec);
     }
   }
@@ -656,6 +671,47 @@ export function computeReadinessBlindSpots(rows, aiLogEntries = []) {
 
 // ---------- Local Cohort Cache (fast repeat opens < 100ms, never leaves browser) ----------
 
+/**
+ * Strip clinical/imaging/macro/blockKey free text and report edits before caching cohort rows in
+ * localStorage: keeps only structured part values and review/audit summaries needed by Tabs 2-4,
+ * preventing clinical notes from persisting in localStorage and shrinking cache size ~15x so it
+ * never exhausts the 5 MB origin quota shared with signout.config.v1.
+ */
+export function slimCohortRowsForCache(rows) {
+  return (Array.isArray(rows) ? rows : []).map((r) => {
+    if (!r || typeof r !== 'object') return null;
+    const cs = r.caseState;
+    let slimCase = null;
+    if (cs && typeof cs === 'object') {
+      const parts = Array.isArray(cs.parts)
+        ? cs.parts.map((p) => ({
+          label: p?.label || 'A',
+          templateId: p?.templateId || cs.schemaId || '',
+          values: p?.values && typeof p.values === 'object' ? p.values : {}
+        }))
+        : undefined;
+      slimCase = {
+        schemaId: cs.schemaId || '',
+        ...(parts ? { parts } : {}),
+        ...(cs.review ? { review: { score: cs.review.score, band: cs.review.band, items: cs.review.items } } : {}),
+        ...(cs.audit ? { audit: { verdict: cs.audit.verdict, summary: cs.audit.summary, findings: cs.audit.findings } } : {})
+      };
+    }
+    return {
+      rowNumber: r.rowNumber,
+      accession: r.accession || '',
+      updated: r.updated || '',
+      status: r.status || '',
+      template: r.template || '',
+      parts: r.parts || '',
+      review_score: r.review_score ?? '',
+      review_band: r.review_band ?? '',
+      review_at: r.review_at ?? '',
+      caseState: slimCase
+    };
+  }).filter(Boolean);
+}
+
 export function loadCohortCache() {
   try {
     const raw = localStorage.getItem(COHORT_CACHE_KEY);
@@ -669,7 +725,9 @@ export function loadCohortCache() {
 }
 
 export function saveCohortCache(rows) {
-  const payload = { version: 1, cachedAt: new Date().toISOString(), rows: Array.isArray(rows) ? rows : [] };
+  const slimRows = slimCohortRowsForCache(rows);
+  const payload = { version: 1, cachedAt: new Date().toISOString(), rows: slimRows };
   try { localStorage.setItem(COHORT_CACHE_KEY, JSON.stringify(payload)); } catch { /* quota exceeded: skip cache */ }
-  return payload;
+  return { version: 1, cachedAt: payload.cachedAt, rows: Array.isArray(rows) ? rows : [] };
 }
+

@@ -431,7 +431,15 @@ export function loadLocalPathExamState() {
 export function saveLocalPathExamState(st) {
   const clean = normalisePathExamState(st);
   clean.updatedAt = clean.updatedAt || new Date().toISOString();
-  try { localStorage.setItem(PATHEXAM_STATE_KEY, JSON.stringify(clean)); } catch { /* ignore */ }
+  const raw = JSON.stringify(clean);
+  try {
+    localStorage.setItem(PATHEXAM_STATE_KEY, raw);
+  } catch {
+    try {
+      localStorage.removeItem?.('signout.observatory.cohort.v1');
+      localStorage.setItem(PATHEXAM_STATE_KEY, raw);
+    } catch { /* ignore */ }
+  }
   return clean;
 }
 

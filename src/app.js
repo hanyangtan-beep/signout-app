@@ -1,7 +1,7 @@
 // Sign-out UI: renders any schema in the registry, keeps case state, previews the report live.
 
-import { loadManifest, loadPlanned, loadTemplate } from './registry.js';
-import { startOffline, offlineRunning, releaseReady, handOver } from './offline.js';
+import { loadManifest, loadPlanned, loadTemplate, setAssetErrorRecovery } from './registry.js';
+import { startOffline, offlineRunning, releaseReady, handOver, recoverFromStaleRelease } from './offline.js';
 import { rowGroups, standalonePlanned, biopsyRow, groupBySystem, selectorGroups, rankTemplates, labelOf, isBiopsy, pushRecent, togglePin, rowOfKind, KIND_LABEL } from './picker.js';
 import {
   createCase, createPart, defaultValues, relabel, isVisible, optionsFor, normalisePart, generateCase, caseOptions, templateIdOf, templatesInUse, snippetsFor, toggleOption, applyPreset,
@@ -9,7 +9,7 @@ import {
 } from './engine.js';
 import { loadDraft, setDraftOwner, saveCase as storeSaveCase, clearCase, copyText } from './store.js';
 import { loadConfig, saveConfig, accountConfig, rememberForAccount } from './config.js';
-import { getToken, fetchUserInfo, isSignedIn, currentUser, signOut, consumeRedirect, setActiveAction, renewalDue, renewSignIn } from './gauth.js';
+import { getToken, fetchUserInfo, isSignedIn, currentUser, signOut, consumeRedirect, setActiveAction, renewalDue, renewSignIn, gfetchQuiet } from './gauth.js';
 import { gateEnabled, gateState, parseAllowList, formatAllowList, BUILT_IN_ALLOWED, emailDigest, canonicalEmail } from './gate.js';
 import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules, loadDrivePathExamState, saveDrivePathExamState, fetchCohortRows } from './drive.js';
 import { normaliseAccession, accessionsMatch, phiWarnings, STATUSES, statusOf } from './docformat.js';
@@ -58,16 +58,31 @@ import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, format
 import { EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields, CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields, INTAKE_RESPONSE_SCHEMA, isComplexIntake, buildIntakePrompt, parseIntakeReply, vetIntakeParts } from './aiextract.js';
 import { loadFestivePrefs, saveFestivePrefs, getFestiveTheme, formatFestiveToast } from './festive-data.js';
 
+function triggerStaleReleaseRecovery() {
+  return recoverFromStaleRelease({
+    beforeReload: () => {
+      state.leaving = true;
+      if (state.caseState) cacheCase(state.caseState);
+      leaveNote('Updated to the latest release');
+    }
+  });
+}
+setAssetErrorRecovery(triggerStaleReleaseRecovery);
+
 // Lazy-loaded Observatory & PathExam UI + cohort analytics (never loaded on initial startup).
 let obsUiMod = null;
 let obsEngineMod = null;
 let obsController = null;
 async function loadObservatoryUi() {
-  if (!obsUiMod) obsUiMod = await import('./observatoryui.js');
+  if (!obsUiMod) {
+    obsUiMod = await import('./observatoryui.js').catch(async (err) => { await triggerStaleReleaseRecovery(); throw err; });
+  }
   return obsUiMod;
 }
 async function loadObservatoryEngine() {
-  if (!obsEngineMod) obsEngineMod = await import('./observatory.js');
+  if (!obsEngineMod) {
+    obsEngineMod = await import('./observatory.js').catch(async (err) => { await triggerStaleReleaseRecovery(); throw err; });
+  }
   return obsEngineMod;
 }
 
@@ -80,7 +95,9 @@ const readinessCelebrated = new WeakSet();
 let prevReadinessCase = null;
 let prevReadinessScore = null;
 async function loadFestive() {
-  if (!festiveMod) festiveMod = await import('./festive.js');
+  if (!festiveMod) {
+    festiveMod = await import('./festive.js').catch(async (err) => { await triggerStaleReleaseRecovery(); throw err; });
+  }
   return festiveMod;
 }
 
@@ -98,7 +115,7 @@ async function loadCns() {
       import('./cnspathway.js'),
       import('./cnsplates.js'),
       import('../generators/cns_layers.js'),
-    ]);
+    ]).catch(async (err) => { await triggerStaleReleaseRecovery(); throw err; });
     cns = { ...wizard, ...pathways, ...plates, layers };
   }
   return cns;
@@ -3156,7 +3173,7 @@ async function syncAiRulesFromDrive() {
   aiRulesSync.busy = true;
   setAiRulesStatus('Syncing personal AI rules with Google Drive…');
   try {
-    const remote = await loadDriveAiRules(state.config);
+    const remote = await loadDriveAiRules(state.config, gfetchQuiet);
     const local = loadAiRules();
     const merged = mergeAiRules(local, remote.rules);
     const localChanged = merged.length !== local.length || merged.some((r, i) => r !== local[i]);
@@ -3167,11 +3184,12 @@ async function syncAiRulesFromDrive() {
       if (state.caseState) renderReport();
     }
     if (remoteChanged && merged.length) {
-      await saveDriveAiRules(state.config, merged);
+      await saveDriveAiRules(state.config, merged, gfetchQuiet);
     }
     aiRulesSync.synced = true;
     setAiRulesStatus(merged.length ? `Synced with Google Drive (${merged.length} rule${merged.length === 1 ? '' : 's'})` : 'Connected to Google Drive (no personal rules yet)');
-  } catch {
+  } catch (err) {
+    if (err?.status === 401) renderAccount();
     setAiRulesStatus('Saved locally (Google Drive sync unavailable right now).');
   } finally {
     aiRulesSync.busy = false;
@@ -3185,10 +3203,11 @@ async function pushAiRulesToDrive(rules) {
   }
   setAiRulesStatus('Saving personal AI rules to Google Drive…');
   try {
-    await saveDriveAiRules(state.config, rules);
+    await saveDriveAiRules(state.config, rules, gfetchQuiet);
     aiRulesSync.synced = true;
     setAiRulesStatus(`Synced with Google Drive (${rules.length} rule${rules.length === 1 ? '' : 's'})`);
-  } catch {
+  } catch (err) {
+    if (err?.status === 401) renderAccount();
     setAiRulesStatus('Saved locally (Google Drive sync failed; will retry on next save).');
   }
 }
@@ -3222,12 +3241,13 @@ async function persistPathExamState(nextState, { pushDrive = true } = {}) {
   if (state.caseState) render();
   if (pushDrive && isSignedIn() && state.config?.clientId) {
     try {
-      await saveDrivePathExamState(state.config, clean);
+      await saveDrivePathExamState(state.config, clean, gfetchQuiet);
       state.pathexam.driveSynced = true;
       setPathExamStatus(clean.catalog
         ? `Synced with Google Drive (${clean.catalog.totalSlides} slides · ${clean.catalog.totalEntities} entities)`
         : 'Saved to Google Drive');
-    } catch {
+    } catch (err) {
+      if (err?.status === 401) renderAccount();
       setPathExamStatus('Saved locally on this browser (Google Drive sync unavailable right now).');
     }
   }
@@ -3237,7 +3257,7 @@ async function syncPathExamFromDrive() {
   if (!isSignedIn() || !state.config?.clientId || state.pathexam.driveBusy) return;
   state.pathexam.driveBusy = true;
   try {
-    const remote = await loadDrivePathExamState(state.config);
+    const remote = await loadDrivePathExamState(state.config, gfetchQuiet);
     const local = state.pathexam.state;
     if (remote.found && remote.state) {
       const rem = normalisePathExamState(remote.state);
@@ -3265,11 +3285,12 @@ async function syncPathExamFromDrive() {
       if (state.caseState) render();
       obsController?.render();
     } else if (local.catalog || Object.keys(local.overrides).length || local.pendingScanFlags.length) {
-      await saveDrivePathExamState(state.config, local);
+      await saveDrivePathExamState(state.config, local, gfetchQuiet);
       state.pathexam.driveSynced = true;
     }
-  } catch { /* silent background sync */ }
-  finally { state.pathexam.driveBusy = false; }
+  } catch (err) {
+    if (err?.status === 401) renderAccount();
+  } finally { state.pathexam.driveBusy = false; }
 }
 
 async function syncPathExamLive() {
@@ -6888,7 +6909,14 @@ async function doOpen() {
     state.cases = await listCases(state.config);
     renderCaseList();
   } catch (err) {
-    nodes.openList.replaceChildren(el('div', { class: 'empty', text: err.message }));
+    nodes.openList.replaceChildren(
+      el('div', { class: 'empty' },
+        el('div', { text: err.message || 'Could not load saved accessions' }),
+        el('div', { style: 'margin-top:10px' },
+          el('button', { type: 'button', class: 'btn small', text: 'Retry', onclick: () => doOpen() })
+        )
+      )
+    );
   }
 }
 
@@ -6908,11 +6936,11 @@ function openFrozenBatch() {
   renderFrozenBatch();
   $('#fb-input')?.focus();
   if (isSignedIn() && state.config?.clientId && !state.cases.length) {
-    listCases(state.config).then((rows) => {
+    listCases(state.config, gfetchQuiet).then((rows) => {
       state.cases = rows;
       fb.existing = fbExistingSet();
       if (nodes.dlgFrozenBatch.open) renderFrozenBatch();
-    }).catch(() => { /* offline or not signed in */ });
+    }).catch((err) => { if (err?.status === 401) renderAccount(); });
   }
 }
 
@@ -7466,8 +7494,8 @@ async function boot() {
   if (isSignedIn() && !currentUser()) {
     await getToken(state.config, { interactive: false }).then((t) => fetchUserInfo(t)).catch(() => null);
   }
+  useAccount(); // a returning session picks up its own folder and sheet before anything is loaded
   if (gateEnabled(location.hostname)) {
-    useAccount(); // a returning session picks up its own folder and sheet before anything is loaded
     const email = currentUser();
     const decision = gateState({
       enabled: true, signedIn: isSignedIn(), email, allowed: state.config.allowedEmails,
@@ -7504,10 +7532,16 @@ async function boot() {
   });
   nodes.caseId.addEventListener('click', () => { nodes.meta.accession.focus(); nodes.meta.accession.select?.(); });
   const defaultId = biopsyRow(state.manifest)[0]?.id || state.manifest[0].id; // most-used small biopsy
+  let draftFallbackToast = '';
   if (saved && templatesInUse(saved).every((id) => entryOf(id))) {
-    await ensureTemplates(templatesInUse(saved));
-    markAllPopulatedTouched(saved);
-    setCase(saved, 0);
+    try {
+      await ensureTemplates(templatesInUse(saved));
+      markAllPopulatedTouched(saved);
+      setCase(saved, 0);
+    } catch {
+      await newCase(defaultId);
+      draftFallbackToast = 'Could not load the previous draft template offline — started a blank case';
+    }
   } else await newCase(defaultId);
   const wantedCase = takePendingCase(window.location.search);
   if (wantedCase) {
@@ -7521,6 +7555,7 @@ async function boot() {
   if (back?.error) toast(back.error === 'access_denied' ? 'Google sign-in was cancelled' : `Google sign-in failed: ${back.error}`);
   // A resumed Save or Open belonged to the draft that was cleared, so it is not carried out.
   else if (droppedDraft) toast('New case: the draft left on this tab was not saved under this account');
+  else if (draftFallbackToast) toast(draftFallbackToast);
   else if (back?.token) {
     if (back.action === 'save') { state.dirty = true; queueMicrotask(doSave); }
     else if (back.action === 'savenew') { state.dirty = true; queueMicrotask(saveAndNew); }
@@ -7547,5 +7582,25 @@ async function boot() {
 }
 
 boot().catch((err) => {
-  nodes.blocks.replaceChildren(el('div', { class: 'block' }, el('pre', { text: `Failed to start: ${err.message}` })));
+  scheduleOffline();
+  const resetCacheAndReload = async () => {
+    try {
+      const regs = await navigator.serviceWorker?.getRegistrations?.();
+      if (regs) await Promise.all(regs.map((r) => r.unregister()));
+      if (window.caches) {
+        const keys = await window.caches.keys();
+        await Promise.all(keys.map((k) => window.caches.delete(k)));
+      }
+    } catch { /* ignore */ }
+    window.location.reload();
+  };
+  nodes.blocks.replaceChildren(
+    el('div', { class: 'block' },
+      el('pre', { text: `Failed to start: ${err.message}` }),
+      el('div', { style: 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap' },
+        el('button', { type: 'button', class: 'btn primary small', text: 'Reload', onclick: () => window.location.reload() }),
+        el('button', { type: 'button', class: 'btn ghost small', text: 'Reset offline cache & reload', onclick: () => resetCacheAndReload() })
+      )
+    )
+  );
 });

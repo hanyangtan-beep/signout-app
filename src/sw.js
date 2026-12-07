@@ -133,11 +133,16 @@ async function answer(request) {
   if (!hit.current) return fetch(request); // an older copy nobody stored: whatever the host has
   const url = abs(hit.key);
   const res = await fetch(url);
-  if (res.ok) {
-    const copy = res.clone();
-    copy.arrayBuffer().then(async (buf) => { if (await sha12(buf) === hit.hash && !retiring) await cache.put(url, new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers })); }).catch(() => {});
+  if (!res.ok) return res;
+  const buf = await res.arrayBuffer();
+  const match = await sha12(buf) === hit.hash;
+  if (match && !retiring) {
+    await cache.put(url, new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers })).catch(() => {});
+  } else if (!match && hit.path.endsWith('.js')) {
+    // Host has deployed a newer release whose JS imports different minified chunk hashes; refuse mixed-release JS so the tab hands over cleanly.
+    return new Response('Release superseded', { status: 409, statusText: 'Release superseded' });
   }
-  return res;
+  return new Response(buf, { status: res.status, statusText: res.statusText, headers: res.headers });
 }
 
 self.addEventListener('fetch', (event) => {
