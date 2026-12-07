@@ -5,6 +5,7 @@
 // readiness score across 6 weighted clinical buckets with explicit blocking caps and staleness.
 
 import { isAuditEligible, auditChangedSections } from './aiaudit.js';
+import { defaultValues, linkedDefault, normalisePart, applyPreset } from './engine.js';
 import { reportSections, ruleChecks, openItems, changedSince, sectionOf } from './proofread.js';
 
 export const READINESS_RUBRIC_VERSION = 'v1';
@@ -104,28 +105,138 @@ function isEmptyVal(v) {
   return false;
 }
 
-function hasUserInput(caseState, schemas = [], auditResult = null, blockResult = null) {
+export const PART_STATUSES = ['draft', 'hold', 'ready'];
+export const HOLD_REASONS = ['IHC', 'Levels', 'Decal', 'Special stains', 'Molecular', 'Consult', 'Recuts'];
+
+const PART_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+export function partStatusOf(part) {
+  const s = String(part?.partStatus || '').trim().toLowerCase();
+  return s === 'ready' || s === 'hold' ? s : 'draft';
+}
+
+export function partTagFor(part, idx = 0) {
+  const base = String(part?.label || PART_LETTERS[idx] || idx + 1).trim();
+  return part?.linked ? `${base} syn` : base;
+}
+
+export function formatPartHoldDetail(part) {
+  const reason = String(part?.holdReason || '').trim();
+  const note = String(part?.holdNote || '').trim();
+  if (reason && note) return `On hold (${reason}: ${note})`;
+  if (reason) return `On hold (${reason})`;
+  if (note) return `On hold (${note})`;
+  return 'On hold';
+}
+
+export function summarisePartStatuses(parts = []) {
+  const list = Array.isArray(parts) ? parts : [];
+  let ready = 0;
+  let hold = 0;
+  let draft = 0;
+  let hasExplicitStatus = false;
+  for (const p of list) {
+    const st = partStatusOf(p);
+    if (st === 'ready') { ready += 1; hasExplicitStatus = true; }
+    else if (st === 'hold') { hold += 1; hasExplicitStatus = true; }
+    else draft += 1;
+    if (String(p?.holdReason || '').trim() || String(p?.holdNote || '').trim()) hasExplicitStatus = true;
+  }
+  const total = list.length;
+  const allReady = total > 0 && ready === total;
+  let summaryText = '';
+  if (total > 1) {
+    summaryText = hold > 0 ? `${ready}/${total} ready · ${hold} on hold` : `${ready}/${total} ready`;
+  } else if (total === 1 && hold > 0) {
+    summaryText = formatPartHoldDetail(list[0]);
+  }
+  return { total, ready, hold, draft, allReady, hasExplicitStatus, summaryText };
+}
+
+/** Next part index after `fromIndex` whose status is not 'ready' (cycles around), or -1 when all parts are ready. */
+export function nextPendingPartIndex(parts = [], fromIndex = -1) {
+  const list = Array.isArray(parts) ? parts : [];
+  const n = list.length;
+  if (!n) return -1;
+  for (let step = 1; step <= n; step += 1) {
+    const idx = ((fromIndex + step) % n + n) % n;
+    if (partStatusOf(list[idx]) !== 'ready') return idx;
+  }
+  return -1;
+}
+
+function hasUserInput(caseState, schemas = [], auditResult = null, blockResult = null, userEdited = false) {
   if (!caseState) return false;
   const meta = caseState.meta || {};
-  if (String(meta.accession || '').trim()) return true;
-  if (String(meta.specimen || '').trim()) return true;
-  if (String(meta.clinical || '').trim()) return true;
-  if (String(meta.imaging || '').trim()) return true;
-  if (String(meta.macro || '').trim()) return true;
-  if (String(meta.blockKey || '').trim()) return true;
+  const status = String(meta.status || 'draft').trim().toLowerCase();
+  if (status === 'ready' || status === 'signed') return true;
+  if (userEdited) return true;
   if (String(caseState.comment || '').trim()) return true;
   if (Object.keys(caseState.edits || {}).length > 0) return true;
-  if (caseState.drive?.savedAt || caseState.audit?.at || caseState.proofread?.at || auditResult || blockResult) return true;
+  if (Object.values(caseState.patches || {}).some((p) => Array.isArray(p) && p.length > 0)) return true;
+  if (caseState.audit?.at || caseState.proofread?.at || auditResult || blockResult) return true;
+
   const parts = Array.isArray(caseState.parts) ? caseState.parts : [];
-  if (parts.length > 1) return true;
+  if (summarisePartStatuses(parts).hasExplicitStatus) return true;
+
+  const hasSchemaFields = (schemas || []).some((s) => Array.isArray(s?.fields));
+  if (!hasSchemaFields) {
+    // Fallback for synthetic unit-test fixtures that pass stub schemas without field definitions.
+    if (String(meta.accession || '').trim()) return true;
+    if (String(meta.specimen || '').trim()) return true;
+    if (String(meta.clinical || '').trim()) return true;
+    if (String(meta.imaging || '').trim()) return true;
+    if (String(meta.macro || '').trim()) return true;
+    if (String(meta.blockKey || '').trim()) return true;
+    if (caseState.drive?.savedAt) return true;
+    return parts.some((p) => Object.values(p?.values || {}).some((v) => !isEmptyVal(v)));
+  }
+
   const byId = Object.fromEntries((schemas || []).filter((s) => s?.id).map((s) => [s.id, s]));
+  const primarySchema = byId[caseState.schemaId] || schemas?.[0] || null;
+
+  // Site-mapping presets (e.g. Sydney five-site gastric mapping) before histological findings are entered remain Drafting.
+  if (primarySchema && Array.isArray(primarySchema.presets) && parts.length > 0) {
+    for (const pr of primarySchema.presets) {
+      if (!Array.isArray(pr?.parts) || pr.parts.length !== parts.length) continue;
+      const presetCase = applyPreset(primarySchema, pr);
+      const matchesPreset = parts.every((p, idx) => {
+        const tid = p?.templateId || caseState.schemaId;
+        if (tid !== primarySchema.id) return false;
+        const exp = normalisePart(primarySchema, { label: p?.label || 'A', values: { ...presetCase.parts[idx].values } }).values;
+        return Object.entries(p?.values || {}).every(([k, v]) => isEmptyVal(v) || JSON.stringify(v) === JSON.stringify(exp[k]));
+      });
+      if (matchesPreset) return false;
+    }
+  }
+
+  const ownCounts = {};
   for (const part of parts) {
-    const s = byId[part?.templateId || caseState.schemaId] || schemas?.[0] || null;
-    const defaults = Object.fromEntries((s?.fields || []).map((f) => [f.id, f.default]));
+    const tid = part?.templateId || caseState.schemaId;
+    const s = byId[tid] || primarySchema;
+    const ownIdx = ownCounts[tid] || 0;
+    ownCounts[tid] = ownIdx + 1;
+    const baseDefaults = Array.isArray(s?.fields)
+      ? normalisePart(s, { label: part?.label || 'A', values: defaultValues(s, ownIdx) }).values
+      : {};
+    const fieldsById = Object.fromEntries((s?.fields || []).map((f) => [f.id, f]));
+    const macroFill = part?.macroFill || {};
+    const intakeFill = part?.intakeFill || {};
+    const lisMatchFields = part?.lis
+      ? new Set([].concat(s?.match?.fill || []).map((r) => r?.field).filter(Boolean).concat(['side', 'laterality', 'specimenName']))
+      : null;
+
     for (const [k, v] of Object.entries(part?.values || {})) {
       if (isEmptyVal(v)) continue;
-      const def = defaults[k];
-      if (JSON.stringify(v) !== JSON.stringify(def)) return true;
+      const f = fieldsById[k];
+      const expectedDef = f?.defaultByField
+        ? linkedDefault(f, part?.values?.[f.defaultByField.field])
+        : baseDefaults[k];
+      if (JSON.stringify(v) === JSON.stringify(expectedDef)) continue;
+      if (k in macroFill && JSON.stringify(v) === JSON.stringify(macroFill[k])) continue;
+      if (k in intakeFill && JSON.stringify(v) === JSON.stringify(intakeFill[k])) continue;
+      if (lisMatchFields?.has(k) && Object.keys(intakeFill).length === 0) continue;
+      return true;
     }
   }
   return false;
@@ -141,17 +252,22 @@ export function computeReadiness({
   auditResult = null,
   auditDismissed = new Set(),
   blockResult = null,
-  blockDismissed = new Set()
+  blockDismissed = new Set(),
+  userEdited = false
 } = {}) {
   const buckets = Object.fromEntries(BUCKETS.map((b) => [b.id, { ...b, score: b.max, deducted: 0, items: [] }]));
   const sections = reportSections(out || {});
   const blocking = [];
+  const parts = Array.isArray(caseState?.parts) ? caseState.parts : [];
+  const partProgress = summarisePartStatuses(parts);
   let hasNeedsSync = false;
   let hasStyleIssue = false;
   let missingAccession = false;
+  let hasPartsOnHold = false;
+  let hasDraftParts = false;
 
-  // Untouched new case: show neutral Drafting (—) rather than a false 100.
-  if (!hasUserInput(caseState, schemas, auditResult, blockResult)) {
+  // Untouched draft / empty accession without diagnostic inputs: show neutral Drafting (—) rather than 89 or 100.
+  if (!hasUserInput(caseState, schemas, auditResult, blockResult, userEdited)) {
     const meta = BAND_META.pending;
     return {
       rubricVersion: READINESS_RUBRIC_VERSION,
@@ -166,6 +282,7 @@ export function computeReadiness({
       auditEligible: isAuditEligible(schemas, caseState),
       aiVerified: false,
       stale: false,
+      partProgress,
       buckets: BUCKETS.map((b) => ({ ...b, score: 0, deducted: 0, items: [] }))
     };
   }
@@ -181,7 +298,7 @@ export function computeReadiness({
     if (entry?.blocking) blocking.push(entry);
   };
 
-  // 0. Baseline sign-out completeness (accession, diagnosis, microscopy)
+  // 0. Baseline sign-out completeness (accession, diagnosis, microscopy, and per-part sign-off status)
   if (!String(out?.diagnosis || '').trim()) {
     deduct('completeness', 25, {
       source: 'baseline',
@@ -211,6 +328,38 @@ export function computeReadiness({
       label: 'Microscopic examination is empty'
     });
   }
+
+  // 0b. Per-part sign-out progress (On hold parts on any case; unready Draft parts on multi-part cases)
+  const caseStatus = String(caseState?.meta?.status || 'draft').trim().toLowerCase();
+  const legacySignedUntracked = caseStatus === 'signed' && !partProgress.hasExplicitStatus;
+  let draftPtsAllocated = 0;
+  parts.forEach((p, idx) => {
+    const st = partStatusOf(p);
+    const tag = partTagFor(p, idx);
+    if (st === 'hold') {
+      hasPartsOnHold = true;
+      deduct('completeness', 8, {
+        source: 'part-status',
+        level: 'warn',
+        blocking: false,
+        pts: 8,
+        partIndex: idx,
+        label: `(${tag}) ${formatPartHoldDetail(p)}`
+      });
+    } else if (st === 'draft' && parts.length > 1 && !legacySignedUntracked) {
+      hasDraftParts = true;
+      const pts = draftPtsAllocated < 15 ? 5 : 0;
+      draftPtsAllocated += pts;
+      deduct('completeness', pts, {
+        source: 'part-status',
+        level: 'warn',
+        blocking: false,
+        pts,
+        partIndex: idx,
+        label: `(${tag}) Still in draft — mark Ready when complete`
+      });
+    }
+  });
 
   // 1. Engine Checks (out.issues)
   for (const iss of out?.issues || []) {
@@ -299,8 +448,8 @@ export function computeReadiness({
   const rawScore = BUCKETS.reduce((sum, b) => sum + buckets[b.id].score, 0);
   let score = rawScore;
   if (blocking.length) score = Math.min(score, 49);
-  else if (hasNeedsSync) score = Math.min(score, 74);
-  else if (hasStyleIssue || missingAccession) score = Math.min(score, 89);
+  else if (hasNeedsSync || hasPartsOnHold) score = Math.min(score, 74);
+  else if (hasStyleIssue || missingAccession || hasDraftParts) score = Math.min(score, 89);
 
   // 7. Verification & staleness
   const auditEligible = isAuditEligible(schemas, caseState);
@@ -313,8 +462,8 @@ export function computeReadiness({
 
   let band;
   if (blocking.length || score < 50) band = 'blocked';
-  else if (score < 75 || hasNeedsSync) band = 'reconcile';
-  else if (score < 90 || hasStyleIssue || missingAccession) band = 'minor';
+  else if (score < 75 || hasNeedsSync || hasPartsOnHold) band = 'reconcile';
+  else if (score < 90 || hasStyleIssue || missingAccession || hasDraftParts) band = 'minor';
   else if (auditEligible && (!hasAudit || auditStale)) band = 'unverified';
   else band = 'ready';
 
@@ -332,6 +481,7 @@ export function computeReadiness({
     auditEligible,
     aiVerified,
     stale,
+    partProgress,
     buckets: BUCKETS.map((b) => buckets[b.id])
   };
 }

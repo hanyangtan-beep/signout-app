@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { READINESS_RUBRIC_VERSION, BUCKETS, computeReadiness, makeReadinessRecord } from '../src/readiness.js';
+import {
+  READINESS_RUBRIC_VERSION, BUCKETS, computeReadiness, makeReadinessRecord,
+  PART_STATUSES, HOLD_REASONS, partStatusOf, formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
+} from '../src/readiness.js';
 import { reportSections, sectionHashes, newRecord } from '../src/proofread.js';
 
 function cleanCase({ schemaId = 'gastric_biopsy', kind = 'biopsy', parts = [{ label: 'A', values: {} }], audit = null, proofread = null, edits = {} } = {}) {
@@ -219,3 +222,165 @@ test('makeReadinessRecord produces compact persistence record', () => {
     at: '2026-12-01T12:00:00.000Z'
   });
 });
+
+test('every installed template stays in Drafting (null/pending) on blank drafts, empty accessions, presets, and LIS-only prefill until diagnostic inputs or Ready status are entered', async () => {
+  const { loadAll } = await import('../src/registry.js');
+  const { createCase, generateCase, applyPreset } = await import('../src/engine.js');
+  const { applyMacroToCase } = await import('../src/macroparse.js');
+  const all = await loadAll();
+  const ids = Object.keys(all);
+  assert.ok(ids.length >= 139);
+
+  for (const [id, { schema }] of Object.entries(all)) {
+    // 1. Fresh blank draft (no accession, defaultForFirstPart / partDefaults / defaultParts) -> never 89/100
+    const blank = createCase(schema);
+    blank.meta = { accession: '', status: 'draft', specimen: '', clinical: '', imaging: '', macro: '', blockKey: '' };
+    const rBlank = computeReadiness({ caseState: blank, out: generateCase(all, blank), schemas: [schema] });
+    assert.equal(rBlank.score, null, `${id}: blank draft scored ${rBlank.score} instead of null`);
+    assert.equal(rBlank.band, 'pending', `${id}: blank draft band ${rBlank.band}`);
+
+    // 2. Empty accession / saved shell draft (accession + LIS macro/clinical/specimen, status=draft, zero form inputs)
+    const shell = createCase(schema);
+    shell.meta = { accession: '26ZZ0001', status: 'draft', specimen: 'Biopsy', clinical: 'Query lesion', imaging: '', macro: 'Two fragments measuring 4 x 3 x 2 mm.', blockKey: 'A1' };
+    shell.drive = { savedAt: '2026-12-06T12:00:00Z' };
+    applyMacroToCase(shell, () => schema);
+    const rShell = computeReadiness({ caseState: shell, out: generateCase(all, shell), schemas: [schema] });
+    assert.equal(rShell.score, null, `${id}: empty accession shell scored ${rShell.score} instead of null`);
+    assert.equal(rShell.band, 'pending', `${id}: empty accession shell band ${rShell.band}`);
+
+    // 3. Presets (e.g. Sydney five-site gastric mapping) remain Drafting before findings are entered
+    for (const pr of schema.presets || []) {
+      const presetCs = applyPreset(schema, pr);
+      presetCs.meta = { accession: '', status: 'draft' };
+      const rPreset = computeReadiness({ caseState: presetCs, out: generateCase(all, presetCs), schemas: [schema] });
+      assert.equal(rPreset.score, null, `${id} preset "${pr.label}" scored ${rPreset.score} instead of null`);
+    }
+  }
+
+  // 4. Explicit UI form interaction (userEdited) or changing status to 'ready' activates Readiness scoring
+  const gastricSchema = all.gastric_biopsy.schema;
+  const activeCs = createCase(gastricSchema);
+  activeCs.meta = { accession: '26ZZ0001', status: 'draft' };
+  const activeOut = generateCase(all, activeCs);
+  const rEdited = computeReadiness({ caseState: activeCs, out: activeOut, schemas: [gastricSchema], userEdited: true });
+  assert.equal(rEdited.score, 100);
+  assert.equal(rEdited.band, 'ready');
+
+  const readyCs = createCase(gastricSchema);
+  readyCs.meta = { accession: '26ZZ0001', status: 'ready' };
+  const rReady = computeReadiness({ caseState: readyCs, out: generateCase(all, readyCs), schemas: [gastricSchema] });
+  assert.equal(rReady.score, 100);
+  assert.equal(rReady.band, 'ready');
+
+  // 5. Diagnostic input entered while accession is still empty -> scores <= 89 (Minor edits)
+  const noAccEdited = createCase(gastricSchema);
+  noAccEdited.meta = { accession: '', status: 'draft' };
+  const rNoAcc = computeReadiness({ caseState: noAccEdited, out: generateCase(all, noAccEdited), schemas: [gastricSchema], userEdited: true });
+  assert.equal(rNoAcc.band, 'minor');
+  assert.ok(rNoAcc.score <= 89);
+});
+
+test('per-part sign-out readiness helpers summarise 3-state progress and cycle nextPendingPartIndex', () => {
+  assert.deepEqual(PART_STATUSES, ['draft', 'hold', 'ready']);
+  assert.ok(HOLD_REASONS.includes('IHC') && HOLD_REASONS.includes('Levels') && HOLD_REASONS.includes('Decal'));
+
+  assert.equal(partStatusOf({ label: 'A', values: {} }), 'draft');
+  assert.equal(partStatusOf({ label: 'A', partStatus: 'READY', values: {} }), 'ready');
+  assert.equal(partStatusOf({ label: 'A', partStatus: 'hold', values: {} }), 'hold');
+
+  assert.equal(formatPartHoldDetail({ partStatus: 'hold', holdReason: 'IHC', holdNote: 'TTF-1, p40' }), 'On hold (IHC: TTF-1, p40)');
+  assert.equal(formatPartHoldDetail({ partStatus: 'hold', holdReason: 'Decal' }), 'On hold (Decal)');
+  assert.equal(formatPartHoldDetail({ partStatus: 'hold', holdNote: 'deeper x3' }), 'On hold (deeper x3)');
+
+  const parts = [
+    { label: 'A', partStatus: 'ready', values: {} },
+    { label: 'B', partStatus: 'hold', holdReason: 'IHC', holdNote: 'TTF-1', values: {} },
+    { label: 'C', values: {} }
+  ];
+  const ps = summarisePartStatuses(parts);
+  assert.equal(ps.total, 3);
+  assert.equal(ps.ready, 1);
+  assert.equal(ps.hold, 1);
+  assert.equal(ps.draft, 1);
+  assert.equal(ps.allReady, false);
+  assert.equal(ps.hasExplicitStatus, true);
+  assert.equal(ps.summaryText, '1/3 ready · 1 on hold');
+
+  assert.equal(nextPendingPartIndex(parts, 0), 1);
+  assert.equal(nextPendingPartIndex(parts, 1), 2);
+  assert.equal(nextPendingPartIndex(parts, 2), 1);
+
+  parts[1].partStatus = 'ready';
+  parts[2].partStatus = 'ready';
+  assert.equal(summarisePartStatuses(parts).allReady, true);
+  assert.equal(nextPendingPartIndex(parts, 0), -1);
+});
+
+test('per-part readiness caps multi-part cases until all parts are Ready, caps On hold at <= 74, preserves legacy signed cases, and never leaks into generated report', async () => {
+  const { loadAll } = await import('../src/registry.js');
+  const { createCase, createPart, generateCase } = await import('../src/engine.js');
+  const { buildDocText } = await import('../src/docformat.js');
+  const { buildPayload } = await import('../src/lisbridge.js');
+  const all = await loadAll();
+  const gastricSchema = all.gastric_biopsy.schema;
+
+  // 1. Single-part case explicitly put On hold activates Readiness and caps at <= 74 (Reconcile)
+  const single = createCase(gastricSchema);
+  single.meta = { accession: '26ZZ0100', status: 'draft' };
+  single.parts[0].partStatus = 'hold';
+  single.parts[0].holdReason = 'IHC';
+  single.parts[0].holdNote = 'H. pylori IHC pending';
+  const outSingle = generateCase(all, single);
+  const rSingleHold = computeReadiness({ caseState: single, out: outSingle, schemas: [gastricSchema] });
+  assert.equal(rSingleHold.band, 'reconcile');
+  assert.ok(rSingleHold.score <= 74);
+  assert.ok(!outSingle.report.includes('H. pylori IHC pending'));
+  assert.ok(!buildPayload(outSingle).includes('H. pylori IHC pending'));
+  assert.ok(!buildDocText(single, outSingle).includes('H. pylori IHC pending'));
+
+  // 2. Multi-part case (A ready, B on hold for IHC, C still draft) -> caps at <= 74 (Reconcile)
+  const multi = createCase(gastricSchema);
+  multi.meta = { accession: '26ZZ0101', status: 'draft' };
+  multi.parts.push(createPart(gastricSchema, 1), createPart(gastricSchema, 2));
+  multi.parts[0].values.site = 'antrum';
+  multi.parts[1].values.site = 'body';
+  multi.parts[2].values.site = 'incisura';
+  multi.parts[0].partStatus = 'ready';
+  multi.parts[1].partStatus = 'hold';
+  multi.parts[1].holdReason = 'IHC';
+  multi.parts[1].holdNote = 'Synaptophysin, chromogranin';
+
+  const outMulti = generateCase(all, multi);
+  assert.ok(!outMulti.report.includes('Synaptophysin, chromogranin'));
+  assert.ok(!outMulti.diagnosis.includes('On hold'));
+
+  const rHold = computeReadiness({ caseState: multi, out: outMulti, schemas: [gastricSchema] });
+  assert.equal(rHold.band, 'reconcile');
+  assert.ok(rHold.score <= 74);
+  assert.equal(rHold.partProgress.summaryText, '1/3 ready · 1 on hold');
+
+  // 3. Part B IHC arrives and is marked Ready; Part C remains Draft -> caps at <= 89 (Minor edits)
+  multi.parts[1].partStatus = 'ready';
+  const rTwoOfThree = computeReadiness({ caseState: multi, out: generateCase(all, multi), schemas: [gastricSchema] });
+  assert.equal(rTwoOfThree.band, 'minor');
+  assert.ok(rTwoOfThree.score <= 89);
+  assert.equal(rTwoOfThree.partProgress.summaryText, '2/3 ready');
+
+  // 4. Part C marked Ready -> all 3/3 ready -> reaches 100/100 (Ready to sign)
+  multi.parts[2].partStatus = 'ready';
+  const rAllReady = computeReadiness({ caseState: multi, out: generateCase(all, multi), schemas: [gastricSchema] });
+  assert.equal(rAllReady.score, 100);
+  assert.equal(rAllReady.band, 'ready');
+  assert.equal(rAllReady.partProgress.allReady, true);
+
+  // 5. Legacy signed multi-part case saved before per-part status existed is not retroactively penalised
+  const legacySigned = createCase(gastricSchema);
+  legacySigned.meta = { accession: '25ZZ9999', status: 'signed' };
+  legacySigned.parts.push(createPart(gastricSchema, 1));
+  legacySigned.parts[1].values.site = 'body';
+  const rLegacy = computeReadiness({ caseState: legacySigned, out: generateCase(all, legacySigned), schemas: [gastricSchema] });
+  assert.equal(rLegacy.score, 100);
+  assert.equal(rLegacy.band, 'ready');
+});
+
+
