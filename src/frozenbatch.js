@@ -773,11 +773,15 @@ export function buildFrozenBatchCase(batchCase, frozenSchema, {
 
     if (p.frozenDiagnosis) {
       applyDictatedFrozenDx(part, p.frozenDiagnosis, p.finalDiagnosis || batchCase.finalDiagnosis);
-    } else if (part.values.scenario === 'Lung wedge / nodule') {
-      // Safety default for undictated lung wedges in batch mode: never pre-stamp Adenocarcinoma
-      part.values.lungResult = 'Deferred';
+      normalisePart(frozenSchema, part);
+    } else {
+      if (part.values.scenario === 'Lung wedge / nodule') {
+        // Safety default for undictated lung wedges in batch mode: never pre-stamp Adenocarcinoma
+        part.values.lungResult = 'Deferred';
+      }
+      normalisePart(frozenSchema, part);
+      part.intakeFill = JSON.parse(JSON.stringify(part.values));
     }
-    normalisePart(frozenSchema, part);
     return part;
   });
 

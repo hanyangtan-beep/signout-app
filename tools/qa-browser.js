@@ -4130,6 +4130,88 @@ await check('PathExam Reference Bridge, offline QR, Living Guidelines toggle & 4
   return `My slides drawer, offline SVG QR, FIGO 2009/2023 Checks toggle, and 4-tab Observatory (${barCount} organ bars) verified`;
 });
 
+await check('untouched drafts stay Drafting (—) and multi-part per-part readiness tracks Draft / Hold / Ready cleanly', async () => {
+  // 1. Untouched blank drafts and empty accessions stay on neutral Drafting (—) rather than 89/100
+  await newCase(page);
+  await page.locator('select.part-template').first().selectOption('gastric_biopsy');
+  await page.waitForTimeout(120);
+  let pillTxt = (await page.locator('#case-id .readiness-pill').innerText()).trim();
+  assert(pillTxt === '\u2014', `blank gastric_biopsy draft showed "${pillTxt}" instead of —`);
+
+  await page.locator('select.part-template').first().selectOption('duodenal_biopsy');
+  await page.waitForTimeout(120);
+  pillTxt = (await page.locator('#case-id .readiness-pill').innerText()).trim();
+  assert(pillTxt === '\u2014', `blank multi-part duodenal_biopsy draft showed "${pillTxt}" instead of —`);
+
+  await page.fill('#meta-accession', 'S2699001');
+  await page.waitForTimeout(120);
+  pillTxt = (await page.locator('#case-id .readiness-pill').innerText()).trim();
+  assert(pillTxt === '\u2014', `empty accession S2699001 without histology inputs showed "${pillTxt}" instead of —`);
+
+  // 2. Multi-part sign-out readiness workflow across 3 parts (A, B, C)
+  await newCase(page);
+  await page.locator('select.part-template').first().selectOption('gastric_biopsy');
+  await page.fill('#meta-accession', 'S2699002');
+  await page.click('#btn-add-part');
+  await page.click('#btn-add-part');
+  await page.waitForTimeout(120);
+
+  // Switch BACK to Part A to mark it Ready
+  await page.locator('#part-tabs .tab').first().click();
+  await page.waitForTimeout(80);
+  let letters = (await page.locator('#part-tabs .tab-label').allTextContents()).join('');
+  assert(letters === 'ABC', `tab-label text polluted: "${letters}"`);
+  assert((await page.locator('#part-progress-wrap .part-progress-pill').innerText()).trim() === '0/3 ready', 'expected 0/3 ready on untouched 3-part case');
+
+  // Mark Part A Ready -> tab A gets checkmark, progress reads 1/3 ready
+  await page.locator('#part-panel .part-status-btn[data-status="ready"]').click();
+  await page.waitForTimeout(100);
+  letters = (await page.locator('#part-tabs .tab-label').allTextContents()).join('');
+  assert(letters === 'ABC', `tab-label text polluted after marking Ready: "${letters}"`);
+  assert(await page.locator('#part-tabs .tab[data-part="A"][data-part-status="ready"] .tab-state.is-ready').count() === 1, 'Part A tab missing Ready checkmark');
+  assert((await page.locator('#part-progress-wrap .part-progress-pill').innerText()).trim() === '1/3 ready', 'expected 1/3 ready after marking Part A');
+
+  // Clicking progress pill jumps directly to next pending part (Part B)
+  await page.locator('#part-progress-wrap .part-progress-pill').click();
+  await page.waitForTimeout(100);
+  assert(await page.locator('#part-tabs .tab[data-part="B"][aria-selected="true"]').count() === 1, 'progress pill did not jump to Part B');
+
+  // Put Part B On hold for IHC with private note -> focus stays on input, Readiness caps <= 74, zero report leak
+  await page.locator('#part-panel .part-status-btn[data-status="hold"]').click();
+  await page.waitForSelector('#part-panel .part-hold-bar', { timeout: 3000 });
+  await page.locator('#part-panel .part-hold-chip', { hasText: 'IHC' }).click();
+  const noteInput = page.locator('#part-hold-note');
+  await noteInput.click();
+  await noteInput.type('Synaptophysin, chromogranin', { delay: 4 });
+  await page.waitForTimeout(100);
+
+  const activeId = await page.evaluate(() => document.activeElement?.id || '');
+  assert(activeId === 'part-hold-note', `typing in #part-hold-note lost focus to "${activeId}"`);
+  assert((await page.locator('#part-progress-wrap .part-progress-pill').innerText()).trim() === '1/3 ready \u00b7 1 on hold', 'expected "1/3 ready · 1 on hold"');
+
+  const holdScore = Number((await page.locator('#case-id .readiness-pill').innerText()).trim());
+  assert(Number.isFinite(holdScore) && holdScore <= 74, `expected Readiness <= 74 while Part B is On hold, got ${holdScore}`);
+
+  const printedBlocks = (await page.locator('#report-blocks .block pre').allInnerTexts()).join('\n');
+  assert(!printedBlocks.includes('Synaptophysin, chromogranin') && !printedBlocks.includes('On hold'), 'private hold note leaked into printed report blocks');
+
+  // Part B IHC arrives -> mark Part B Ready; Part C still Draft -> Readiness capped <= 89
+  await page.locator('#part-panel .part-status-btn[data-status="ready"]').click();
+  await page.waitForTimeout(100);
+  assert((await page.locator('#part-progress-wrap .part-progress-pill').innerText()).trim() === '2/3 ready', 'expected 2/3 ready');
+  const draftCapScore = Number((await page.locator('#case-id .readiness-pill').innerText()).trim());
+  assert(Number.isFinite(draftCapScore) && draftCapScore <= 89, `expected Readiness <= 89 while Part C is still Draft, got ${draftCapScore}`);
+
+  // Click "All ✓" -> all 3/3 parts Ready -> Readiness reaches 100
+  await page.locator('#part-progress-wrap .part-progress-all').click();
+  await page.waitForTimeout(120);
+  assert((await page.locator('#part-progress-wrap .part-progress-pill').innerText()).trim() === '3/3 ready \u2713', 'expected "3/3 ready ✓"');
+  const finalScore = Number((await page.locator('#case-id .readiness-pill').innerText()).trim());
+  assert(finalScore === 100, `expected Readiness 100 once all 3 parts are Ready, got ${finalScore}`);
+
+  return 'Drafting (—) on blank/empty accession + 3-part Draft / On hold (IHC note zero-leak, <=74 cap) / Ready (100/100) verified';
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

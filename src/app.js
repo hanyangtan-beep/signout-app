@@ -51,7 +51,10 @@ import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, 
 import { DRAFT_RESPONSE_SCHEMA, buildDraftPrompt, parseDraftReply, vetDraftReply, applyDraftToPart, FORM_FILL_RESPONSE_SCHEMA, buildFormFillPrompt, parseFormFillReply, vetFormFillReply, applyFormFillToPart } from './aidraft.js';
 import { isAuditEligible, hasCpcContext, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
 import { spliceEditedBlocks } from './reconcile.js';
-import { computeReadiness, makeReadinessRecord, BAND_META } from './readiness.js';
+import {
+  computeReadiness, makeReadinessRecord, BAND_META,
+  HOLD_REASONS, partStatusOf, partTagFor, formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
+} from './readiness.js';
 import { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply, appendIhcComment } from './aiihc.js';
 import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vetBlockKeyReply, applyBlockKeyFieldPatch } from './aiblockkey.js';
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
@@ -149,6 +152,7 @@ const plateApplyEntity = (...a) => cns.plateApplyEntity(...a);
 // Lets the CNS algorithm tell untouched schema defaults apart from pathologist-recorded answers
 // without altering any schema defaults or golden fixtures.
 const touchedFieldsMap = new WeakMap();
+const userFormEditedCases = new WeakSet();
 function touchedSetFor(part) {
   if (!part) return new Set();
   let set = touchedFieldsMap.get(part);
@@ -276,6 +280,7 @@ const nodes = {
   paletteList: $('#palette-list'),
   caseFields: $('#case-fields'),
   tabs: $('#part-tabs'),
+  partProgressWrap: $('#part-progress-wrap'),
   addPart: $('#btn-add-part'),
   panel: $('#part-panel'),
   macroPanel: $('#macro-panel'),
@@ -506,7 +511,12 @@ function renderColRails() {
   }
   if (nodes.railMeta.histo) {
     const p = cs.parts?.[state.activePart];
-    nodes.railMeta.histo.textContent = p ? (cs.parts.length > 1 ? `${p.label} (${cs.parts.length})` : `Part ${p.label}`) : '';
+    const ps = summarisePartStatuses(cs.parts);
+    nodes.railMeta.histo.textContent = p
+      ? (cs.parts.length > 1
+        ? (ps.hasExplicitStatus ? `${p.label} (${ps.ready}/${ps.total}\u2713)` : `${p.label} (${cs.parts.length})`)
+        : `Part ${p.label}`)
+      : '';
   }
   if (nodes.railMeta.report) {
     const out = state.lastOut;
@@ -609,6 +619,7 @@ function loadExample() {
   for (const f of s.caseFields || []) if (ex[f.id] !== undefined) caseFields[f.id] = ex[f.id];
   const cs = { schemaId: s.id, schemaVersion: s.version, caseTitle: ex.caseTitle || '', ...caseFields, options: { ...ex.options }, parts: ex.parts, meta: { ...meta, accession: meta?.accession || '' } };
   markAllPopulatedTouched(cs);
+  userFormEditedCases.add(cs);
   setCase(cs, 0);
   toast('Example loaded');
 }
@@ -792,6 +803,7 @@ function resetPart(i) {
   const part = state.caseState.parts[i];
   const id = templateIdOf(state.caseState, part);
   state.caseState.parts[i] = { ...createPart(schemaOf(part), i), label: part.label, templateId: id };
+  if (state.caseState.parts.length === 1) userFormEditedCases.delete(state.caseState);
   render();
 }
 
@@ -807,10 +819,63 @@ function copyFromPrevious(i) {
   render();
 }
 
+function setPartStatus(partIndex, nextStatus, { focusNote = false } = {}) {
+  const part = state.caseState?.parts?.[partIndex];
+  if (!part) return;
+  const norm = nextStatus === 'ready' || nextStatus === 'hold' ? nextStatus : 'draft';
+  markDirty();
+  if (norm === 'draft') {
+    delete part.partStatus;
+    delete part.holdReason;
+    delete part.holdNote;
+  } else {
+    part.partStatus = norm;
+  }
+  render();
+  if (focusNote && norm === 'hold') {
+    requestAnimationFrame(() => document.getElementById('part-hold-note')?.focus());
+  }
+}
+
+function markAllPartsReady() {
+  const parts = state.caseState?.parts || [];
+  if (!parts.length) return;
+  markDirty();
+  for (const p of parts) p.partStatus = 'ready';
+  render();
+  toast(`All ${parts.length} parts marked Ready`);
+}
+
+function jumpToPart(idx) {
+  const parts = state.caseState?.parts || [];
+  if (idx < 0 || idx >= parts.length) return;
+  state.activePart = idx;
+  if (state.hiddenCols.histo) toggleColumn('histo');
+  render();
+  nodes.panel?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+}
+
+function jumpToNextPendingPart() {
+  const parts = state.caseState?.parts || [];
+  const nextIdx = nextPendingPartIndex(parts, state.activePart);
+  if (nextIdx < 0) {
+    toast(`All ${parts.length} parts are marked Ready`);
+    return;
+  }
+  state.activePart = nextIdx;
+  if (state.hiddenCols.histo) toggleColumn('histo');
+  render();
+  const target = parts[nextIdx];
+  const st = partStatusOf(target);
+  const tag = partTagFor(target, nextIdx);
+  toast(st === 'hold' ? `Part ${tag}: ${formatPartHoldDetail(target)}` : `Part ${tag}: still in draft`);
+}
+
 function markDirty() { if (!state.dirty) { state.dirty = true; renderSaveStatus(); } }
 
 function setValue(fieldId, value) {
   markDirty();
+  userFormEditedCases.add(state.caseState);
   const part = activePart();
   const before = part.values[fieldId];
   markFieldTouched(part, fieldId);
@@ -958,7 +1023,9 @@ function renderCaseId() {
   const rPill = r ? el('span', {
     class: `readiness-pill is-${r.tone}`,
     text: r.score === null ? '\u2014' : `${r.score}`,
-    title: r.score === null ? `Readiness \u2014 ${r.label} (enter case details to score)` : `Readiness ${r.score}/100 \u2014 ${r.label}`
+    title: r.score === null
+      ? `Readiness \u2014 ${r.label} (enter case details to score)`
+      : `Readiness ${r.score}/100 \u2014 ${r.label}${r.partProgress?.summaryText ? ` (${r.partProgress.summaryText})` : ''}`
   }) : null;
   nodes.caseId.replaceChildren(
     el('span', { class: 'ci-acc' + (acc ? '' : ' none'), text: acc || 'New case' }),
@@ -1125,7 +1192,7 @@ function renderCaseFields() {
   const presetRow = presets.length ? el('div', { class: 'field presets' }, el('div', { class: 'field-label', text: 'Presets' }), el('div', { class: 'preset-buttons' }, ...presets)) : null;
   nodes.caseFields.replaceChildren(...[presetRow].filter(Boolean), ...fields.map((f) => {
     const id = `case-${f.id}`;
-    const commit = (e) => { markDirty(); state.caseState[f.id] = e.target.value; renderReport(); cacheCase(state.caseState); };
+    const commit = (e) => { markDirty(); userFormEditedCases.add(state.caseState); state.caseState[f.id] = e.target.value; renderReport(); cacheCase(state.caseState); };
     const input = f.type === 'select'
       ? el('select', { class: 'input', id, onchange: (e) => { syncSelectTitle(e.target); commit(e); } },
         ...(f.options || []).map((o) => el('option', { value: o, text: labelFor(f, o), selected: (state.caseState[f.id] || f.default || '') === o })))
@@ -1149,6 +1216,7 @@ function applyCasePreset(preset) {
     if (!confirm('This case mixes templates. Replace all parts with the preset?')) return;
   }
   markDirty();
+  userFormEditedCases.delete(cs);
   cs.parts = fresh.parts;
   if (fresh.caseTitle) cs.caseTitle = fresh.caseTitle;
   state.activePart = 0;
@@ -1157,13 +1225,58 @@ function applyCasePreset(preset) {
 
 function renderTabs() {
   const parts = state.caseState.parts;
-  nodes.tabs.replaceChildren(...parts.map((p, i) => el('button', {
-    type: 'button', role: 'tab', class: 'tab', 'data-part': p.label, 'aria-selected': String(i === state.activePart),
-    title: p.linked ? `${schemaOf(p).name} (linked to ${hostNoun(parts[i - 1])} under the same letter)` : schemaOf(p).name,
-    onclick: () => { state.activePart = i; render(); }
-  }, iconForPart(p), el('span', { class: 'tab-label', text: p.linked ? `${p.label} syn` : p.label }))));
+  nodes.tabs.replaceChildren(...parts.map((p, i) => {
+    const st = partStatusOf(p);
+    const baseTitle = p.linked ? `${schemaOf(p).name} (linked to ${hostNoun(parts[i - 1])} under the same letter)` : schemaOf(p).name;
+    const statusTitle = st === 'ready' ? 'Ready for sign-out' : st === 'hold' ? formatPartHoldDetail(p) : (parts.length > 1 ? 'Draft' : '');
+    const stateGlyph = st === 'ready'
+      ? el('span', { class: 'tab-state is-ready', 'aria-hidden': 'true', text: '\u2713' })
+      : st === 'hold'
+        ? el('span', { class: 'tab-state is-hold', 'aria-hidden': 'true', text: '\u25f7' })
+        : null;
+    return el('button', {
+      type: 'button',
+      role: 'tab',
+      class: 'tab',
+      'data-part': p.label,
+      'data-part-status': st,
+      'aria-selected': String(i === state.activePart),
+      title: statusTitle ? `${baseTitle} \u2014 ${statusTitle}` : baseTitle,
+      onclick: () => { state.activePart = i; render(); }
+    }, iconForPart(p), el('span', { class: 'tab-label', text: p.linked ? `${p.label} syn` : p.label }), stateGlyph);
+  }));
   nodes.addPart.disabled = parts.length >= maxPartsForCase();
   nodes.addPart.title = `Add part ${LETTERS_NEXT(parts.length)} (${schema().name})`;
+  if (nodes.partProgressWrap) {
+    if (parts.length > 1) {
+      const ps = summarisePartStatuses(parts);
+      const toneCls = ps.allReady ? 'is-ready' : ps.hold > 0 ? 'is-hold' : 'is-draft';
+      const pillText = ps.allReady ? `${ps.ready}/${ps.total} ready \u2713` : ps.summaryText;
+      const pillTitle = ps.allReady
+        ? `All ${ps.total} parts marked Ready for sign-out`
+        : 'Click to jump to the next draft or on-hold part';
+      nodes.partProgressWrap.hidden = false;
+      nodes.partProgressWrap.replaceChildren(
+        el('button', {
+          type: 'button',
+          class: `part-progress-pill ${toneCls}`,
+          title: pillTitle,
+          text: pillText,
+          onclick: () => jumpToNextPendingPart()
+        }),
+        !ps.allReady && ps.hold === 0 ? el('button', {
+          type: 'button',
+          class: 'part-progress-all',
+          title: 'Mark all parts Ready for sign-out',
+          text: 'All \u2713',
+          onclick: () => markAllPartsReady()
+        }) : null
+      );
+    } else {
+      nodes.partProgressWrap.hidden = true;
+      nodes.partProgressWrap.replaceChildren();
+    }
+  }
   renderColRails();
 }
 
@@ -3809,9 +3922,59 @@ function renderPanel() {
   const wiz = wizardSupported(s) ? wizardCard(s, part, i) : null;
   const pw = pathwaySupported(s) ? pathwayCard(part, i) : null;
   const draft = shorthandCard(s, part, i);
+  const pStatus = partStatusOf(part);
+  const statusSeg = el('div', { class: 'part-status-seg', role: 'group', 'aria-label': `Sign-out readiness for part ${part.label}` },
+    ...[
+      { id: 'draft', text: 'Draft', title: `Mark Part ${part.label} as still in draft` },
+      { id: 'hold', text: '\u25f7 Hold', title: `Put Part ${part.label} on hold (IHC, levels, decal, etc.) \u00b7 Alt+H` },
+      { id: 'ready', text: '\u2713 Ready', title: `Mark Part ${part.label} ready for sign-out \u00b7 Alt+R` }
+    ].map((opt) => el('button', {
+      type: 'button',
+      class: `part-status-btn is-${opt.id}`,
+      'data-status': opt.id,
+      'aria-pressed': String(pStatus === opt.id),
+      title: opt.title,
+      text: opt.text,
+      onclick: () => setPartStatus(i, opt.id, { focusNote: opt.id === 'hold' && pStatus !== 'hold' })
+    })));
+  const holdBar = pStatus === 'hold' ? el('div', { class: 'part-hold-bar', role: 'region', 'aria-label': `Hold details for part ${part.label}` },
+    el('span', { class: 'part-hold-label', text: 'On hold:' }),
+    el('div', { class: 'part-hold-chips', role: 'group', 'aria-label': 'Hold reason' },
+      ...HOLD_REASONS.map((reason) => el('button', {
+        type: 'button',
+        class: 'part-hold-chip',
+        'aria-pressed': String(part.holdReason === reason),
+        text: reason,
+        onclick: () => {
+          markDirty();
+          if (part.holdReason === reason) delete part.holdReason;
+          else part.holdReason = reason;
+          render();
+        }
+      }))),
+    el('input', {
+      id: 'part-hold-note',
+      type: 'text',
+      class: 'input part-hold-note',
+      maxlength: '140',
+      value: part.holdNote || '',
+      placeholder: 'Private note (e.g. TTF-1, p40, deeper x3 \u2014 never printed)',
+      'aria-label': `Private hold note for part ${part.label}`,
+      oninput: (e) => {
+        const v = e.target.value;
+        if (v.trim()) part.holdNote = v;
+        else delete part.holdNote;
+        markDirty();
+        cacheCase(state.caseState);
+        renderTabs();
+        renderReport();
+      }
+    })
+  ) : null;
   const head = el('div', { class: 'part-head' },
     el('h3', {}, iconForPart(part), el('span', { text: part.linked ? `Part ${part.label} (synoptic, linked to ${hostNoun(state.caseState.parts[i - 1])})` : `Part ${part.label}` })),
     picker,
+    statusSeg,
     el('div', { class: 'part-actions' },
       canUpgrade(i) ? el('button', { type: 'button', class: 'btn small', text: 'Upgrade this part', title: 'Switch this part to the synoptic template for the ticked neoplasm, carrying over what the benign form already answered', onclick: () => upgradeThisPart(i).catch((err) => { toast(err.message); render(); }) }) : null,
       canStage(i) ? el('button', {
@@ -3852,11 +4015,11 @@ function renderPanel() {
     nodes.macroPanel.replaceChildren(
       el('div', { class: 'part-head' }, el('h3', {}, iconForPart(part), el('span', { text: `Part ${part.label} \u00b7 specimen and macroscopy` }))),
       ...groupFields(split.macro, part, i, pack));
-    nodes.panel.replaceChildren(head, ...[algoStrip, draft, wiz, pw, pack ? sectionRail(split.histo, part) : null].filter(Boolean), ...groupFields(split.histo, part, i, pack));
+    nodes.panel.replaceChildren(head, ...[holdBar, algoStrip, draft, wiz, pw, pack ? sectionRail(split.histo, part) : null].filter(Boolean), ...groupFields(split.histo, part, i, pack));
   } else {
     nodes.macroPanel.hidden = true;
     nodes.macroPanel.replaceChildren();
-    nodes.panel.replaceChildren(head, ...[algoStrip, draft, wiz, pw, pack ? sectionRail(s.fields, part) : null].filter(Boolean), ...groupFields(s.fields, part, i, pack));
+    nodes.panel.replaceChildren(head, ...[holdBar, algoStrip, draft, wiz, pw, pack ? sectionRail(s.fields, part) : null].filter(Boolean), ...groupFields(s.fields, part, i, pack));
   }
 }
 
@@ -4043,7 +4206,8 @@ function renderReport() {
     auditResult: auditMine ? state.audit.result : null,
     auditDismissed: auditMine ? state.audit.dismissed : new Set(),
     blockResult: blockMine ? state.blockCheck.result : null,
-    blockDismissed: blockMine ? state.blockCheck.dismissed : new Set()
+    blockDismissed: blockMine ? state.blockCheck.dismissed : new Set(),
+    userEdited: userFormEditedCases.has(state.caseState)
   });
   state.caseState.readiness = makeReadinessRecord(readiness);
   state.lastReadiness = readiness;
@@ -5303,6 +5467,12 @@ function renderReadinessBox(r) {
   const cls = `checks readiness is-${r.tone}`;
   const isPending = r.score === null || r.band === 'pending';
   const pill = el('span', { class: `readiness-pill is-${r.tone}`, text: isPending ? '\u2014' : `${r.score}/100` });
+  const ps = r.partProgress;
+  const showPartPill = ps && (ps.total > 1 || ps.hold > 0);
+  const partPill = showPartPill ? el('span', {
+    class: `readiness-part-pill${ps.allReady ? ' is-ready' : ps.hold > 0 ? ' is-hold' : ''}`,
+    text: ps.allReady && ps.total > 1 ? `${ps.ready}/${ps.total} ready \u2713` : ps.summaryText
+  }) : null;
   const summaryMeta = r.blockingCount
     ? `${r.label} \u00b7 ${r.blockingCount} blocking`
     : r.label;
@@ -5311,13 +5481,35 @@ function renderReadinessBox(r) {
       el('div', { class: 'checks-head' },
         el('h3', { text: 'Readiness' }),
         pill,
+        partPill,
         el('span', { class: 'muted', text: summaryMeta }))));
   if (isPending) {
-    box.append(el('p', { class: 'proof-line', text: 'Enter an accession number, paste from LIS, or fill in the form to calculate readiness.' }));
+    box.append(el('p', { class: 'proof-line', text: 'Enter diagnostic findings in the form (or mark status Ready) to calculate sign-out readiness.' }));
     const stored = localStorage.getItem('signout.readiness');
     box.open = stored === 'open';
     box.addEventListener('toggle', () => localStorage.setItem('signout.readiness', box.open ? 'open' : 'closed'));
     return box;
+  }
+  const parts = state.caseState?.parts || [];
+  if (ps && (ps.hold > 0 || (ps.total > 1 && !ps.allReady))) {
+    const pendingChips = [];
+    parts.forEach((p, idx) => {
+      const st = partStatusOf(p);
+      if (st === 'ready') return;
+      if (st === 'draft' && parts.length <= 1) return;
+      const tag = partTagFor(p, idx);
+      const chipLabel = st === 'hold' ? `(${tag}) ${formatPartHoldDetail(p)}` : `(${tag}) Draft`;
+      pendingChips.push(el('button', {
+        type: 'button',
+        class: `readiness-part-chip${st === 'hold' ? ' is-hold' : ''}`,
+        title: `Jump to Part ${tag}`,
+        text: chipLabel,
+        onclick: () => jumpToPart(idx)
+      }));
+    });
+    if (pendingChips.length) {
+      box.append(el('div', { class: 'readiness-parts-list', 'aria-label': 'Parts pending sign-out' }, ...pendingChips));
+    }
   }
   if (r.blocking.length) {
     box.append(el('ul', { class: 'readiness-blocking' },
@@ -6457,6 +6649,7 @@ async function buildPartsFromIntake() {
     const details = $('#meta-details'); if (details) details.open = true;
   }
   intake.built = true;
+  userFormEditedCases.delete(cs);
   markDirty();
   syncPrimary();
   state.activePart = 0;
@@ -6488,6 +6681,7 @@ function prefillFromLine(s, part, r, own) {
   }
   for (const k of Object.keys(preset)) applyLinkedDefaults(s, part, k, before[k], preset);
   normalisePart(s, part);
+  part.intakeFill = JSON.parse(JSON.stringify(part.values));
 }
 
 /**
@@ -6703,7 +6897,16 @@ async function doSave({ action = 'save', quiet = false } = {}) {
 /** Possible patient identifiers in what a save sends to Drive. */
 function saveWarnings() {
   const meta = state.caseState.meta;
-  return phiWarnings({ Specimen: meta.specimen, 'Clinical history': meta.clinical, 'Imaging & clinical notes': meta.imaging, Macroscopic: meta.macro, 'Block key': meta.blockKey, Report: state.lastOut?.report });
+  const holdNotes = (state.caseState.parts || []).map((p) => p?.holdNote || '').filter(Boolean).join('\n');
+  return phiWarnings({
+    Specimen: meta.specimen,
+    'Clinical history': meta.clinical,
+    'Imaging & clinical notes': meta.imaging,
+    Macroscopic: meta.macro,
+    'Block key': meta.blockKey,
+    'Part hold notes': holdNotes,
+    Report: state.lastOut?.report
+  });
 }
 
 // ---------- natural breaks (docs/specs/speed.md, Phase 79) ----------
@@ -7311,8 +7514,19 @@ function initDrive() {
   initLis();
   initIntake();
   nodes.meta.status.addEventListener('change', () => {
+    const st = state.caseState?.meta?.status;
+    if (st === 'ready' || st === 'signed') {
+      const parts = state.caseState?.parts || [];
+      const ps = summarisePartStatuses(parts);
+      if (ps.hold > 0) {
+        const held = parts.map((p, idx) => partStatusOf(p) === 'hold' ? `(${partTagFor(p, idx)})` : '').filter(Boolean).join(', ');
+        toast(`Reminder: ${held} still marked On hold`);
+      } else if (ps.total > 1 && !ps.allReady && ps.hasExplicitStatus) {
+        toast(`Reminder: ${ps.draft} of ${ps.total} parts still marked Draft`);
+      }
+    }
     proofreadIfChanged();
-    if (state.caseState?.meta?.status === 'ready') syncBridgeForCase({ fetchCompleteness: true });
+    if (st === 'ready') syncBridgeForCase({ fetchCompleteness: true });
   }); // after 'input' has stored it
   $('#cfg-proofOn')?.addEventListener('change', syncAiSettingsUi);
   $('#cfg-proofBackend')?.addEventListener('change', syncAiSettingsUi);
@@ -7413,6 +7627,24 @@ function initKeys() {
         e.preventDefault();
         if (nodes.dlgPathway?.open) nodes.dlgPathway.close();
         else openPathwayChart(state.activePart);
+      }
+    } else if (e.altKey && !mod && !e.shiftKey && !typing && (e.code === 'KeyR' || e.key === 'r' || e.key === 'R')) {
+      const part = state.caseState?.parts?.[state.activePart];
+      if (part) {
+        e.preventDefault();
+        const next = partStatusOf(part) === 'ready' ? 'draft' : 'ready';
+        const tag = partTagFor(part, state.activePart);
+        setPartStatus(state.activePart, next);
+        toast(`Part ${tag}: ${next === 'ready' ? 'Ready \u2713' : 'Draft'}`);
+      }
+    } else if (e.altKey && !mod && !e.shiftKey && !typing && (e.code === 'KeyH' || e.key === 'h' || e.key === 'H')) {
+      const part = state.caseState?.parts?.[state.activePart];
+      if (part) {
+        e.preventDefault();
+        const next = partStatusOf(part) === 'hold' ? 'draft' : 'hold';
+        const tag = partTagFor(part, state.activePart);
+        setPartStatus(state.activePart, next, { focusNote: next === 'hold' });
+        toast(`Part ${tag}: ${next === 'hold' ? 'On hold' : 'Draft'}`);
       }
     }
   });
