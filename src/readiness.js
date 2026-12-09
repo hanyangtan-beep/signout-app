@@ -253,10 +253,12 @@ export function computeReadiness({
   auditDismissed = new Set(),
   blockResult = null,
   blockDismissed = new Set(),
-  userEdited = false
+  userEdited = false,
+  sections: passedSections = null,
+  ruleItems: passedRuleItems = null
 } = {}) {
   const buckets = Object.fromEntries(BUCKETS.map((b) => [b.id, { ...b, score: b.max, deducted: 0, items: [] }]));
-  const sections = reportSections(out || {});
+  const sections = passedSections || reportSections(out || {});
   const blocking = [];
   const parts = Array.isArray(caseState?.parts) ? caseState.parts : [];
   const partProgress = summarisePartStatuses(parts);
@@ -390,7 +392,7 @@ export function computeReadiness({
   }
 
   // 3. Proofreading rules + open AI proofreading items (American spelling = 0 pts)
-  const rules = ruleChecks(sections);
+  const rules = Array.isArray(passedRuleItems) ? passedRuleItems : ruleChecks(sections);
   const proofOpen = openItems(caseState?.proofread || null, rules, sections);
   for (const item of proofOpen) {
     const info = classifyRuleItem(item);

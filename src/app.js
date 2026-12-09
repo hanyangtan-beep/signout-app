@@ -15,15 +15,10 @@ import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus,
 import { normaliseAccession, accessionsMatch, phiWarnings, STATUSES, statusOf } from './docformat.js';
 import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget } from './lisbridge.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
-import { parseFrozenBatch, buildFrozenBatchCase, FROZEN_BATCH_RESPONSE_SCHEMA, buildFrozenBatchAiPrompt, parseFrozenBatchAiReply, vetFrozenBatchAiReply } from './frozenbatch.js';
 import { applyMacroToCase } from './macroparse.js';
 import { britishise } from './style.js';
 import { spanFull, groupProgress as progressOf } from './formlayout.js';
-import { calculatorView, MIN_NUCLEI } from '../generators/dish_calculator.js';
-import { CORE_GRADES, prostateCalcView, normaliseCoreRow, normaliseSingleCoreCalc, singleCoreCalcView, singleCoreToRow, parseMmExpr, fmtNum } from '../generators/prostate_calculator.js';
 import { organIcon, mountOrganSprite } from './organicons.js';
-import { openRoadmap, openSuggest } from './panels.js';
-import { choiceSummary } from './suggest.js';
 import {
   SECTIONS as PROOF_SECTIONS, reportSections, ruleChecks, buildPrompt, parseReply, vetReply, newRecord, openItems, groupEditsAsRewrites, recordSummary, changedSince, applyEdit,
   fingerprint, sectionOf, KIND_LABEL as PROOF_KIND, MODEL_NAME, formTerms, factChange, rewriteChanges, checkTicked, tickedText
@@ -35,30 +30,20 @@ import {
   isBridgeV2, hasCapability, clinicalFocus, clinicalScores, clinicalCompleteness, clinicalJump, teachingExport,
   stashPendingCase, clearPendingCase, takePendingCase, stripCaseParam
 } from './hanslide.js';
-import { planScoreUpdates, applyScorePlan, formatCompletenessChecks } from './bridgescores.js';
 import { loadWishlist, matchWishlist, normaliseWishlist } from './wishlist.js';
 import {
   loadPathExamSettings, savePathExamSettings, loadLocalPathExamState, saveLocalPathExamState,
   normalisePathExamCatalog, normalisePathExamState, indexPathExamCatalog, matchEntityToCatalog,
   overrideKeyFor, fetchLiveCatalog, pushScanFlag, loadEntityCatalog
 } from './pathexam.js';
-import { buildTeachingExportBundle, validateTeachingExportBundle } from './teachingexport.js';
-import {
-  createPracticeSession, tickPracticeSession, togglePracticePause, resetPracticeTimer,
-  finishPracticeSession, formatClock, assertDriveAllowed, buildPracticeDebrief
-} from './exampractice.js';
 import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, vertexExtract, vertexAudit, vertexDraft, vertexIhc, describeVertexStatus, VERTEX_PROOFREAD_SYSTEM_PROMPT } from './vertexai.js';
-import { DRAFT_RESPONSE_SCHEMA, buildDraftPrompt, parseDraftReply, vetDraftReply, applyDraftToPart, FORM_FILL_RESPONSE_SCHEMA, buildFormFillPrompt, parseFormFillReply, vetFormFillReply, applyFormFillToPart } from './aidraft.js';
 import { isAuditEligible, hasCpcContext, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
 import { spliceEditedBlocks } from './reconcile.js';
 import {
   computeReadiness, makeReadinessRecord, BAND_META,
   HOLD_REASONS, partStatusOf, partTagFor, formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
 } from './readiness.js';
-import { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply, appendIhcComment } from './aiihc.js';
-import { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vetBlockKeyReply, applyBlockKeyFieldPatch } from './aiblockkey.js';
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
-import { EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields, CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields, INTAKE_RESPONSE_SCHEMA, isComplexIntake, buildIntakePrompt, parseIntakeReply, vetIntakeParts } from './aiextract.js';
 import { loadFestivePrefs, saveFestivePrefs, getFestiveTheme, formatFestiveToast } from './festive-data.js';
 
 function triggerStaleReleaseRecovery() {
@@ -72,22 +57,86 @@ function triggerStaleReleaseRecovery() {
 }
 setAssetErrorRecovery(triggerStaleReleaseRecovery);
 
+/** Memoised dynamic import() wrapper with stale-release recovery if a chunk hash rotated. */
+function makeLazyLoader(importer) {
+  let promise = null;
+  return () => {
+    if (!promise) {
+      promise = importer().catch(async (err) => {
+        promise = null;
+        await triggerStaleReleaseRecovery();
+        throw err;
+      });
+    }
+    return promise;
+  };
+}
+
 // Lazy-loaded Observatory & PathExam UI + cohort analytics (never loaded on initial startup).
 let obsUiMod = null;
 let obsEngineMod = null;
 let obsController = null;
-async function loadObservatoryUi() {
-  if (!obsUiMod) {
-    obsUiMod = await import('./observatoryui.js').catch(async (err) => { await triggerStaleReleaseRecovery(); throw err; });
-  }
+const loadObservatoryUi = makeLazyLoader(async () => {
+  obsUiMod = await import('./observatoryui.js');
   return obsUiMod;
-}
-async function loadObservatoryEngine() {
-  if (!obsEngineMod) {
-    obsEngineMod = await import('./observatory.js').catch(async (err) => { await triggerStaleReleaseRecovery(); throw err; });
-  }
+});
+const loadObservatoryEngine = makeLazyLoader(async () => {
+  obsEngineMod = await import('./observatory.js');
   return obsEngineMod;
+});
+
+// Lazy-loaded on-demand modals, calculators, bridge receivers, and AI prompt/schema bundles.
+let dishCalcMod = null;
+const needsDishCalc = (s) => (s?.fields || []).some((f) => f.type === 'dishCounter');
+const loadDishCalc = makeLazyLoader(async () => {
+  dishCalcMod = await import('../generators/dish_calculator.js');
+  return dishCalcMod;
+});
+
+let prostateCalcMod = null;
+const needsProstateCalc = (s) => (s?.fields || []).some((f) => f.type === 'prostateCoreCalc' || f.type === 'prostateSingleCoreCalc');
+const loadProstateCalc = makeLazyLoader(async () => {
+  prostateCalcMod = await import('../generators/prostate_calculator.js');
+  return prostateCalcMod;
+});
+
+let frozenBatchMod = null;
+const loadFrozenBatch = makeLazyLoader(async () => {
+  frozenBatchMod = await import('./frozenbatch.js');
+  return frozenBatchMod;
+});
+
+const loadPanels = makeLazyLoader(async () => {
+  const [panels, suggestMod] = await Promise.all([import('./panels.js'), import('./suggest.js')]);
+  return { ...panels, ...suggestMod };
+});
+
+let bridgeScoresMod = null;
+const loadBridgeScores = makeLazyLoader(async () => {
+  bridgeScoresMod = await import('./bridgescores.js');
+  return bridgeScoresMod;
+});
+
+let teachingExportMod = null;
+const loadTeachingExport = makeLazyLoader(async () => {
+  teachingExportMod = await import('./teachingexport.js');
+  return teachingExportMod;
+});
+
+let examPracticeMod = null;
+const loadExamPractice = makeLazyLoader(async () => {
+  examPracticeMod = await import('./exampractice.js');
+  return examPracticeMod;
+});
+function checkDriveAllowed() {
+  if (!state.practice?.active) return { allowed: true, reason: '' };
+  return examPracticeMod ? examPracticeMod.assertDriveAllowed(state.practice) : { allowed: false, reason: 'Drive save is disabled during Exam Practice Mode.' };
 }
+
+const loadAiDraft = makeLazyLoader(() => import('./aidraft.js'));
+const loadAiIhc = makeLazyLoader(() => import('./aiihc.js'));
+const loadAiBlockKey = makeLazyLoader(() => import('./aiblockkey.js'));
+const loadAiExtract = makeLazyLoader(() => import('./aiextract.js'));
 
 // Festive / Seasonal Mode visual engine (src/festive.js) loads lazily only when enabled or opened,
 // keeping startup request count unchanged when Festive Mode is off (the default).
@@ -208,6 +257,7 @@ const state = {
   navMode: 'top',         // which side of the header mode switch is showing ('top' = biopsy)
   navModeFor: null,       // the template the mode was chosen against; a new template re-follows its own kind
   cases: [],              // last fetched Sheet rows for the Open dialog
+  casesAccount: '',       // canonical email that `state.cases` belongs to (prevents cross-account stale lists)
   // Proofreading in progress (docs/specs/proofreading.md): `ticks` are the changes of each rewrite
   // ticked to accept (by suggestion key), `note` what the last accept put into the form.
   proof: { busy: false, error: '', caseState: null, startedAt: 0, copyAnyway: '', ticks: new Map(), previewMode: new Map(), note: null },
@@ -233,10 +283,39 @@ const state = {
   hiddenCols: { case: false, histo: false, report: false }
 };
 
-/** Never overwrite the clinical draft in localStorage while Exam Practice Mode is active. */
+let cacheCaseTimer = null;
+let pendingCacheCase = null;
+
+function cancelPendingCache() {
+  if (cacheCaseTimer) { clearTimeout(cacheCaseTimer); cacheCaseTimer = null; }
+  pendingCacheCase = null;
+}
+
+/** Never overwrite the clinical draft in sessionStorage while Exam Practice Mode is active. */
 function cacheCase(cs) {
-  if (state.practice?.active) return;
+  cancelPendingCache();
+  if (!cs || state.practice?.active) return;
   storeSaveCase(cs);
+}
+
+/** Coalesce rapid per-keystroke JSON serialisation to sessionStorage; flushed immediately on blur/unload/save. */
+function cacheCaseSoon(cs) {
+  if (!cs || state.practice?.active) return;
+  pendingCacheCase = cs;
+  if (cacheCaseTimer) clearTimeout(cacheCaseTimer);
+  cacheCaseTimer = setTimeout(() => {
+    const next = pendingCacheCase;
+    cacheCaseTimer = null;
+    pendingCacheCase = null;
+    if (next && !state.practice?.active) storeSaveCase(next);
+  }, 150);
+}
+
+function flushCachedCase() {
+  if (!pendingCacheCase) return;
+  const next = pendingCacheCase;
+  cancelPendingCache();
+  if (!state.practice?.active) storeSaveCase(next);
 }
 
 const META_FIELDS = ['accession', 'status', 'specimen', 'clinical', 'imaging', 'macro', 'blockKey'];
@@ -340,18 +419,23 @@ const phoneLayout = window.matchMedia('(max-width: 700px)');
  * that part's template; from the header it opens on the whole app, with the active part's template
  * one pick away. Either way it can attach that part's choice fields, never its free text.
  */
-function suggest(i, fromPart) {
-  const part = state.caseState.parts[i];
-  const s = part ? schemaOf(part) : null;
-  const current = s ? { id: s.id, name: s.name, version: s.version || '', choices: choiceSummary(s, part.values, i) } : null;
-  openSuggest({
-    groups: selectorGroups(state.manifest),
-    current,
-    initial: fromPart && current ? current.id : '',
-    email: currentUser() || '',
-    layout: phoneLayout.matches ? 'phone' : 'desktop',
-    toast
-  });
+async function suggest(i, fromPart) {
+  try {
+    const { openSuggest, choiceSummary } = await loadPanels();
+    const part = state.caseState.parts[i];
+    const s = part ? schemaOf(part) : null;
+    const current = s ? { id: s.id, name: s.name, version: s.version || '', choices: choiceSummary(s, part.values, i) } : null;
+    openSuggest({
+      groups: selectorGroups(state.manifest),
+      current,
+      initial: fromPart && current ? current.id : '',
+      email: currentUser() || '',
+      layout: phoneLayout.matches ? 'phone' : 'desktop',
+      toast
+    });
+  } catch (err) {
+    toast(err.message || 'Could not open feedback dialog');
+  }
 }
 /** Schema of the active part: the one new parts inherit and the nav highlights. */
 function schema() { return schemaOf(activePart()); }
@@ -569,16 +653,25 @@ function iconForPart(part) {
   return organIcon(entry, { label: entry.organ || entry.name || '' });
 }
 
-/** Load a template's schema + generator on first use (cached by the registry). */
 async function ensureTemplate(id) {
   if (state.templates[id]) return state.templates[id];
   if (!entryOf(id)) throw new Error(`Template ${id} is not installed`);
   const t = await loadTemplate(id);
-  if (needsCns(t.schema)) await loadCns();
+  const extras = [];
+  if (needsCns(t.schema)) extras.push(loadCns());
+  if (needsDishCalc(t.schema)) extras.push(loadDishCalc());
+  if (needsProstateCalc(t.schema)) extras.push(loadProstateCalc());
+  if (extras.length) await Promise.all(extras);
   state.templates[id] = t;
   return t;
 }
 async function ensureTemplates(ids) { return Promise.all([...new Set(ids)].map(ensureTemplate)); }
+
+/** Quietly warm a template's schema + generator on hover or keyboard focus without error toasts. */
+function prefetchTemplate(id) {
+  if (!id || state.templates[id] || !entryOf(id)) return;
+  ensureTemplate(id).catch(() => {});
+}
 
 /** Remember non-biopsy templates for the Resections row (biopsies have their own fixed row). */
 function noteUsed(id) {
@@ -944,12 +1037,15 @@ function menuItem(t, current) {
     return el('button', {
       type: 'button', role: 'menuitem', class: 'menu-item pending', 'data-planned': t.id,
       title: `Not built yet (roadmap: ${t.roadmap || 'Later'}). Opens Generic free text with this name.`,
+      onpointerenter: () => prefetchTemplate('generic'),
       onclick: () => { sysmenu.open = null; openPlaceholder(t).catch((e) => toast(e.message)); }
     }, organIcon(t), el('span', { class: 'mi-text' }, el('span', { class: 'mi-name', text: t.name }), el('span', { class: 'mi-sub', text: 'pending build' })));
   }
   return el('button', {
     type: 'button', role: 'menuitem', class: 'menu-item', 'aria-current': String(t.id === current), 'data-template': t.id,
     title: state.dirty || state.caseState.meta?.accession ? `Use ${t.name} for part ${activePart().label}` : `New ${t.name} case`,
+    onpointerenter: () => prefetchTemplate(t.id),
+    onfocus: () => prefetchTemplate(t.id),
     onclick: () => { sysmenu.open = null; switchTemplate(t.id).catch((e) => toast(e.message)); }
   }, organIcon(t), el('span', { class: 'mi-text' }, el('span', { class: 'mi-name', text: t.name }), el('span', { class: 'mi-sub', text: t.kindLabel || KIND_LABEL[t.kind] || t.kind })));
 }
@@ -1162,6 +1258,8 @@ function markPaletteSelection() {
   nodes.paletteList.querySelectorAll('.palette-item').forEach((n, i) => n.setAttribute('aria-selected', String(i === palette.index)));
   const sel = nodes.paletteList.querySelectorAll('.palette-item')[palette.index];
   sel?.scrollIntoView({ block: 'nearest' });
+  const activeItem = palette.items[palette.index];
+  if (nodes.dlgPalette?.open && activeItem?.id) prefetchTemplate(activeItem.id);
 }
 
 function initPalette() {
@@ -1192,13 +1290,20 @@ function renderCaseFields() {
   const presetRow = presets.length ? el('div', { class: 'field presets' }, el('div', { class: 'field-label', text: 'Presets' }), el('div', { class: 'preset-buttons' }, ...presets)) : null;
   nodes.caseFields.replaceChildren(...[presetRow].filter(Boolean), ...fields.map((f) => {
     const id = `case-${f.id}`;
-    const commit = (e) => { markDirty(); userFormEditedCases.add(state.caseState); state.caseState[f.id] = e.target.value; renderReport(); cacheCase(state.caseState); };
+    const commit = (e, immediate = false) => {
+      markDirty();
+      userFormEditedCases.add(state.caseState);
+      state.caseState[f.id] = e.target.value;
+      renderReport();
+      if (immediate) cacheCase(state.caseState);
+      else cacheCaseSoon(state.caseState);
+    };
     const input = f.type === 'select'
-      ? el('select', { class: 'input', id, onchange: (e) => { syncSelectTitle(e.target); commit(e); } },
+      ? el('select', { class: 'input', id, onchange: (e) => { syncSelectTitle(e.target); commit(e, true); } },
         ...(f.options || []).map((o) => el('option', { value: o, text: labelFor(f, o), selected: (state.caseState[f.id] || f.default || '') === o })))
       : el('input', {
         class: 'input', id, type: 'text', placeholder: f.placeholder || '', value: state.caseState[f.id] || '',
-        oninput: commit
+        oninput: (e) => commit(e, false)
       });
     if (f.type === 'select') syncSelectTitle(input);
     return el('div', { class: 'field' }, el('label', { for: id, text: f.label }), input,
@@ -1777,7 +1882,7 @@ function renderField(field, part, index, idPrefix = 'f') {
         // only once an override is typed. They now appear and go as the box is typed.
         if (changed.length || schemaOf(part).fields.some((f) => ruleReads(f.showIf, field.id))) syncVisibility(part);
         if (field.id === 'totalCoreMm' || field.id === 'coresTotal' || field.id === 'coresPositive') refreshProstateSingleCalc(part);
-        renderReport(); cacheCase(state.caseState);
+        renderReport(); cacheCaseSoon(state.caseState);
         if (nodes.dlgPathway?.open && cns && pathwaySupported(schemaOf(part))) {
           renderAlgoModal({ keepInspector: true });
         }
@@ -1874,7 +1979,7 @@ function renderField(field, part, index, idPrefix = 'f') {
   return wrap;
 }
 
-// ---------- HER2 DISH calculator (field type `dishCounter`; generators/dish_calculator.js) ----------
+// ---------- HER2 DISH calculator (field type `dishCounter`; generators/dish_calculator.js, lazy-loaded) ----------
 //
 // The QMH 20-nucleus grid: HER2 (black) and CEP17 (red) signals per nucleus, nuclei 1-10 in the first
 // column and 11-20 in the second, so Tab or Enter runs 1 to 20 in order. Every keystroke stores the
@@ -1884,7 +1989,7 @@ function renderField(field, part, index, idPrefix = 'f') {
 // length, blank rows included, so the grid comes back the same size).
 function dishCounterField(field, part) {
   const stored = Array.isArray(part.values[field.id]) ? part.values[field.id] : [];
-  const rows = Math.max(MIN_NUCLEI, Math.ceil(stored.length / 10) * 10);
+  const rows = Math.max(dishCalcMod.MIN_NUCLEI, Math.ceil(stored.length / 10) * 10);
   const cell = (k, w) => String((Array.isArray(stored[k]) ? stored[k][w] : '') ?? '');
   const id = `f-${part.label}-${field.id}`;
   const inputs = [];
@@ -1904,7 +2009,7 @@ function dishCounterField(field, part) {
     syncControls(part, applyDerived(templateOf(part).generator, part, field.id));
     paintDishSummary(summary, part.values);
     renderReport();
-    cacheCase(state.caseState);
+    cacheCaseSoon(state.caseState);
   };
   const onKey = (e) => {
     if (e.key !== 'Enter') return;
@@ -1958,7 +2063,7 @@ function dishCounterField(field, part) {
 
 /** The line under the grid: the four numbers, then the group and the result they give. */
 function paintDishSummary(node, values) {
-  const v = calculatorView(values);
+  const v = dishCalcMod.calculatorView(values);
   const stat = (label, value) => el('span', { class: 'dish-stat' }, `${label} `, el('b', { text: value || '\u2013' }));
   const nucleiText = v.cells >= v.min ? String(v.cells) : `${v.cells} of ${v.min}`;
   const group = v.group ? el('span', { class: 'dish-group', text: `Group ${v.group}` }) : null;
@@ -1975,9 +2080,9 @@ function paintDishSummary(node, values) {
     el('div', { class: `dish-verdict ${v.state}` }, ...say));
 }
 
-// ---------- Prostate core-by-core calculator (field type `prostateCoreCalc`; generators/prostate_calculator.js) ----------
+// ---------- Prostate core-by-core calculator (field type `prostateCoreCalc`; generators/prostate_calculator.js, lazy-loaded) ----------
 function prostateCoreCalcField(field, part) {
-  const stored = Array.isArray(part.values[field.id]) ? part.values[field.id].map(normaliseCoreRow) : [];
+  const stored = Array.isArray(part.values[field.id]) ? part.values[field.id].map(prostateCalcMod.normaliseCoreRow) : [];
   const id = `f-${part.label}-${field.id}`;
   const summary = el('div', { class: 'dish-summary pcalc-summary', 'aria-live': 'polite' });
   const rowInputs = [];
@@ -2006,7 +2111,7 @@ function prostateCoreCalcField(field, part) {
       r.pctCell.classList.toggle('is-pos', rv.pctCore !== null && !rv.exceedsCore);
       r.patBtn.classList.toggle('active', !!rv.hasPatternMm);
       if (rv.hasPatternMm) {
-        r.tum.value = rv.tumLen !== null ? fmtNum(rv.tumLen) : '';
+        r.tum.value = rv.tumLen !== null ? prostateCalcMod.fmtNum(rv.tumLen) : '';
         r.tum.readOnly = true;
         r.tum.title = 'Calculated from GP3 / GP4 / GP5 lengths';
         r.grade.value = rv.grade;
@@ -2028,7 +2133,7 @@ function prostateCoreCalcField(field, part) {
     });
   };
 
-  const commitInPlace = () => {
+  const commitInPlace = ({ immediateCache = false } = {}) => {
     markDirty();
     part.values[field.id] = read();
     const changed = applyDerived(templateOf(part).generator, part, field.id);
@@ -2040,7 +2145,8 @@ function prostateCoreCalcField(field, part) {
     syncRowsVisuals(v);
     refreshProstateSingleCalc(part);
     renderReport();
-    cacheCase(state.caseState);
+    if (immediateCache) cacheCase(state.caseState);
+    else cacheCaseSoon(state.caseState);
   };
 
   const onKey = (e) => {
@@ -2110,7 +2216,7 @@ function prostateCoreCalcField(field, part) {
       const len = el('input', {
         class: 'input pcalc-in', type: 'text', id: `${id}-len-${idx}`, inputmode: 'decimal',
         placeholder: '14', title: 'Core length in mm (supports fragmented sums, e.g. 8 + 6)',
-        'aria-label': `Core ${idx + 1} length in mm`, oninput: commitInPlace, onkeydown: onKey
+        'aria-label': `Core ${idx + 1} length in mm`, oninput: () => commitInPlace(), onkeydown: onKey
       });
       len.value = r.lengthMm;
 
@@ -2119,7 +2225,7 @@ function prostateCoreCalcField(field, part) {
         placeholder: '0', title: 'Tumour length in mm (supports summed foci, e.g. 1.5 + 2)',
         'aria-label': `Core ${idx + 1} summed tumour length in mm`,
         oninput: () => {
-          const expr = parseMmExpr(tum.value);
+          const expr = prostateCalcMod.parseMmExpr(tum.value);
           if (expr.valid && expr.total !== null && expr.total > 0) {
             if (grade.value === 'Benign') grade.value = '3+3';
             if (expr.count >= 2) disc.checked = true;
@@ -2136,12 +2242,12 @@ function prostateCoreCalcField(field, part) {
 
       const grade = el('select', {
         class: 'input pcalc-grade', id: `${id}-gr-${idx}`, 'aria-label': `Core ${idx + 1} Gleason grade`,
-        onchange: commitInPlace
-      }, ...CORE_GRADES.map((g) => el('option', { value: g, text: g, selected: g === r.grade })));
+        onchange: () => commitInPlace({ immediateCache: true })
+      }, ...prostateCalcMod.CORE_GRADES.map((g) => el('option', { value: g, text: g, selected: g === r.grade })));
 
       const pct4 = el('input', {
         class: 'input pcalc-in', type: 'text', id: `${id}-p4-${idx}`, inputmode: 'decimal',
-        placeholder: '–', 'aria-label': `Core ${idx + 1} percent Gleason pattern 4`, oninput: commitInPlace, onkeydown: onKey
+        placeholder: '–', 'aria-label': `Core ${idx + 1} percent Gleason pattern 4`, oninput: () => commitInPlace(), onkeydown: onKey
       });
       pct4.value = r.pct4;
 
@@ -2149,7 +2255,7 @@ function prostateCoreCalcField(field, part) {
         type: 'checkbox', class: 'pcalc-disc', id: `${id}-dc-${idx}`,
         title: 'Discontinuous tumour foci (individual foci summed, excluding intervening benign tissue)',
         'aria-label': `Core ${idx + 1} discontinuous foci summed`,
-        onchange: commitInPlace
+        onchange: () => commitInPlace({ immediateCache: true })
       });
       disc.checked = !!r.discontinuous;
 
@@ -2157,19 +2263,19 @@ function prostateCoreCalcField(field, part) {
       const gp3 = el('input', {
         class: 'input pcalc-in', type: 'text', id: `${id}-gp3-${idx}`, inputmode: 'decimal',
         placeholder: '0 or 1.5+2', 'aria-label': `Core ${idx + 1} Gleason pattern 3 length in mm`,
-        oninput: commitInPlace, onkeydown: onKey
+        oninput: () => commitInPlace(), onkeydown: onKey
       });
       gp3.value = r.gp3Mm;
       const gp4 = el('input', {
         class: 'input pcalc-in', type: 'text', id: `${id}-gp4-${idx}`, inputmode: 'decimal',
         placeholder: '0', 'aria-label': `Core ${idx + 1} Gleason pattern 4 length in mm`,
-        oninput: commitInPlace, onkeydown: onKey
+        oninput: () => commitInPlace(), onkeydown: onKey
       });
       gp4.value = r.gp4Mm;
       const gp5 = el('input', {
         class: 'input pcalc-in', type: 'text', id: `${id}-gp5-${idx}`, inputmode: 'decimal',
         placeholder: '0', 'aria-label': `Core ${idx + 1} Gleason pattern 5 length in mm`,
-        oninput: commitInPlace, onkeydown: onKey
+        oninput: () => commitInPlace(), onkeydown: onKey
       });
       gp5.value = r.gp5Mm;
 
@@ -2179,7 +2285,7 @@ function prostateCoreCalcField(field, part) {
         onclick: () => {
           gp3.value = ''; gp4.value = ''; gp5.value = '';
           tum.value = ''; grade.value = 'Benign'; pct4.value = ''; disc.checked = false;
-          commitInPlace();
+          commitInPlace({ immediateCache: true });
         }
       });
 
@@ -2233,7 +2339,7 @@ function prostateCoreCalcField(field, part) {
 }
 
 function paintProstateCalcSummary(node, values) {
-  const v = prostateCalcView(values);
+  const v = prostateCalcMod.prostateCalcView(values);
   const stat = (label, value) => el('span', { class: 'dish-stat' }, `${label} `, el('b', { text: value || '–' }));
   const verdictNodes = [];
   if (v.state === 'empty') {
@@ -2259,7 +2365,7 @@ function paintProstateCalcSummary(node, values) {
 // ---------- Prostate individual-core carcinoma calculator (field type `prostateSingleCoreCalc`) ----------
 function prostateSingleCoreCalcField(field, part) {
   const visible = isVisible(field, part.values);
-  const stored = normaliseSingleCoreCalc(part.values[field.id]);
+  const stored = prostateCalcMod.normaliseSingleCoreCalc(part.values[field.id]);
   const id = `f-${part.label}-${field.id}`;
   const summary = el('div', { class: 'dish-summary pcalc-summary pscalc-summary', 'aria-live': 'polite' });
 
@@ -2322,8 +2428,8 @@ function prostateSingleCoreCalcField(field, part) {
     type: 'button', class: 'btn ghost small', id: `${id}-push`, text: '+ Add to core table',
     title: 'Copy this core into the Core-by-core calculator above to combine with additional cores',
     onclick: () => {
-      const curRow = singleCoreToRow(read(), parseFloat(part.values.totalCoreMm) || null);
-      const existing = Array.isArray(part.values.coreEntries) ? part.values.coreEntries.map(normaliseCoreRow) : [];
+      const curRow = prostateCalcMod.singleCoreToRow(read(), parseFloat(part.values.totalCoreMm) || null);
+      const existing = Array.isArray(part.values.coreEntries) ? part.values.coreEntries.map(prostateCalcMod.normaliseCoreRow) : [];
       markDirty();
       part.values.coreEntries = [...existing, curRow];
       part.values[field.id] = {};
@@ -2346,7 +2452,7 @@ function prostateSingleCoreCalcField(field, part) {
     }
   });
 
-  const commitInPlace = () => {
+  const commitInPlace = ({ immediateCache = false } = {}) => {
     markDirty();
     const next = read();
     part.values[field.id] = hasAny(next) ? next : {};
@@ -2360,14 +2466,15 @@ function prostateSingleCoreCalcField(field, part) {
     pushBtn.hidden = !v.canPushRow;
     clearBtn.hidden = !hasAny(next);
     renderReport();
-    cacheCase(state.caseState);
+    if (immediateCache) cacheCase(state.caseState);
+    else cacheCaseSoon(state.caseState);
   };
 
-  coreIn.oninput = commitInPlace;
-  gp3In.oninput = commitInPlace;
-  gp4In.oninput = commitInPlace;
-  gp5In.oninput = commitInPlace;
-  discIn.onchange = commitInPlace;
+  coreIn.oninput = () => commitInPlace();
+  gp3In.oninput = () => commitInPlace();
+  gp4In.oninput = () => commitInPlace();
+  gp5In.oninput = () => commitInPlace();
+  discIn.onchange = () => commitInPlace({ immediateCache: true });
 
   const actions = el('div', { class: 'dish-actions' }, pushBtn, clearBtn);
   const grid = el('div', { class: 'pscalc-grid', role: 'group', 'aria-labelledby': `${id}-label` },
@@ -2392,7 +2499,7 @@ function prostateSingleCoreCalcField(field, part) {
 }
 
 function paintSingleCoreCalcSummary(node, values) {
-  const v = singleCoreCalcView(values);
+  const v = prostateCalcMod.singleCoreCalcView(values);
   const stat = (label, value) => el('span', { class: 'dish-stat' }, `${label} `, el('b', { text: value || '–' }));
   const verdictNodes = [];
   if (v.state === 'empty') {
@@ -3779,6 +3886,7 @@ function shorthandCard(s, part, i) {
 }
 
 async function runGenericDraft(part, i, key) {
+  const { DRAFT_RESPONSE_SCHEMA, buildDraftPrompt, parseDraftReply, vetDraftReply, applyDraftToPart } = await loadAiDraft();
   const cs = state.caseState;
   const req = buildDraftPrompt({
     shorthand: aiDraft.text[key] || '',
@@ -3832,6 +3940,7 @@ async function runGenericDraft(part, i, key) {
 }
 
 async function runFormFill(s, part, i, key) {
+  const { FORM_FILL_RESPONSE_SCHEMA, buildFormFillPrompt, parseFormFillReply, vetFormFillReply, applyFormFillToPart } = await loadAiDraft();
   const cs = state.caseState;
   const req = buildFormFillPrompt({
     shorthand: aiDraft.text[key] || '',
@@ -3965,7 +4074,7 @@ function renderPanel() {
         if (v.trim()) part.holdNote = v;
         else delete part.holdNote;
         markDirty();
-        cacheCase(state.caseState);
+        cacheCaseSoon(state.caseState);
         renderTabs();
         renderReport();
       }
@@ -4096,7 +4205,7 @@ function renderOptions() {
   });
   const comment = el('textarea', {
     class: 'input', id: 'case-comment', rows: '2', placeholder: 'Additional comment (appears after the diagnosis)',
-    oninput: (e) => { markDirty(); state.caseState.comment = e.target.value; renderReport(); cacheCase(state.caseState); }
+    oninput: (e) => { markDirty(); state.caseState.comment = e.target.value; renderReport(); cacheCaseSoon(state.caseState); }
   });
   comment.value = state.caseState.comment || '';
   // replaceChildren stringifies null, so empty groups have to be filtered out rather than passed through.
@@ -4199,6 +4308,8 @@ function renderReport() {
   }
   const auditMine = state.audit.caseState === state.caseState;
   const blockMine = state.blockCheck.caseState === state.caseState;
+  const proofSections = reportSections(out);
+  const proofRuleItems = ruleChecks(proofSections);
   const readiness = computeReadiness({
     caseState: state.caseState,
     out,
@@ -4207,7 +4318,9 @@ function renderReport() {
     auditDismissed: auditMine ? state.audit.dismissed : new Set(),
     blockResult: blockMine ? state.blockCheck.result : null,
     blockDismissed: blockMine ? state.blockCheck.dismissed : new Set(),
-    userEdited: userFormEditedCases.has(state.caseState)
+    userEdited: userFormEditedCases.has(state.caseState),
+    sections: proofSections,
+    ruleItems: proofRuleItems
   });
   state.caseState.readiness = makeReadinessRecord(readiness);
   state.lastReadiness = readiness;
@@ -4223,7 +4336,7 @@ function renderReport() {
   }
   renderCaseId();
   renderWishlistBadge(out);
-  const checks = [renderReadinessBox(readiness), checksBox, renderLivingGuidelineBox(), renderBridgeCompletenessBox(), renderReconcileBox(out), renderProofBox(out), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
+  const checks = [renderReadinessBox(readiness), checksBox, renderLivingGuidelineBox(), renderBridgeCompletenessBox(), renderReconcileBox(out), renderProofBox(out, { sections: proofSections, ruleItems: proofRuleItems }), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
   const footerBoxes = [renderIhcBox(out)].filter(Boolean);
   nodes.blocks.replaceChildren(
     ...checks,
@@ -4342,10 +4455,11 @@ function patchIssues(out) {
 // Its record goes with the case, so the PC shows what was proofread and what has changed since.
 
 /** The suggestions for the report on screen: { sections, record, items }. */
-function proofView(out = state.lastOut) {
-  const sections = reportSections(out || {});
+function proofView(out = state.lastOut, precomputed = null) {
+  const sections = precomputed?.sections || reportSections(out || {});
+  const rules = Array.isArray(precomputed?.ruleItems) ? precomputed.ruleItems : ruleChecks(sections);
   const record = state.caseState?.proofread || null;
-  return { sections, record, items: groupEditsAsRewrites(openItems(record, ruleChecks(sections), sections), sections) };
+  return { sections, record, items: groupEditsAsRewrites(openItems(record, rules, sections), sections) };
 }
 
 const clock = (ms) => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -4501,10 +4615,10 @@ function undoReconcileSync() {
 }
 
 /** The Proofreading (or unified Proofreading & audit) box under Checks, or null when nothing to show. */
-function renderProofBox(out) {
+function renderProofBox(out, precomputed = null) {
   const on = aiEnabled();
   const unified = isUnifiedReview();
-  const { sections, record, items } = proofView(out);
+  const { sections, record, items } = proofView(out, precomputed);
   const mine = state.proof.caseState === state.caseState;
   const busy = state.proof.busy && mine;
   const error = mine ? state.proof.error : '';
@@ -5059,6 +5173,7 @@ async function syncBridgeForCase({ forceStatus = false, fetchCompleteness = fals
   if (hasCapability(st, 'clinical_scores') && (forceScores || state.bridge.scoresAccession !== acc)) {
     try {
       const payload = await clinicalScores(acc, { code: cfg.code });
+      await loadBridgeScores();
       if (normaliseAccession(state.caseState?.meta?.accession) === acc) {
         state.bridge.scoresPayload = payload;
         state.bridge.scoresAccession = acc;
@@ -5073,6 +5188,7 @@ async function syncBridgeForCase({ forceStatus = false, fetchCompleteness = fals
   if (hasCapability(st, 'clinical_completeness') && shouldCheckCompleteness) {
     try {
       const comp = await clinicalCompleteness(acc, { code: cfg.code });
+      await loadBridgeScores();
       if (normaliseAccession(state.caseState?.meta?.accession) === acc) {
         state.bridge.completeness = comp;
         state.bridge.completenessAccession = acc;
@@ -5099,12 +5215,12 @@ function renderBridgeScoresBar() {
   if (!host) return;
   const acc = normaliseAccession(state.caseState?.meta?.accession);
   const part = activePart();
-  if (!part || !acc || state.practice?.active || state.bridge.scoresAccession !== acc || !state.bridge.scoresPayload) {
+  if (!bridgeScoresMod || !part || !acc || state.practice?.active || state.bridge.scoresAccession !== acc || !state.bridge.scoresPayload) {
     host.hidden = true;
     host.replaceChildren();
     return;
   }
-  const fullPlan = planScoreUpdates(part, schemaOf(part), state.bridge.scoresPayload);
+  const fullPlan = bridgeScoresMod.planScoreUpdates(part, schemaOf(part), state.bridge.scoresPayload);
   const items = (fullPlan?.items || []).filter((it) => !state.bridge.dismissedScores.has(it.scoreId) && it.changes.some((c) => c.changed));
   if (!items.length) {
     host.hidden = true;
@@ -5151,7 +5267,7 @@ function renderBridgeScoresBar() {
           type: 'button', class: 'btn primary small', id: 'btn-bridge-apply', text: 'Apply selected',
           onclick: () => {
             if (!selected.size) return toast('Tick at least one score to apply');
-            const { appliedFields, bookmarks } = applyScorePlan(part, plan, [...selected]);
+            const { appliedFields, bookmarks } = bridgeScoresMod.applyScorePlan(part, plan, [...selected]);
             const keys = Object.keys(appliedFields);
             if (!keys.length) return toast('Selected scores already match the form');
             markDirty();
@@ -5184,10 +5300,10 @@ function renderBridgeScoresBar() {
 }
 
 function renderBridgeCompletenessBox() {
-  if (state.practice?.active) return null;
+  if (!bridgeScoresMod || state.practice?.active) return null;
   const acc = normaliseAccession(state.caseState?.meta?.accession);
   if (!acc || !state.bridge.completeness || state.bridge.completenessAccession !== acc) return null;
-  const checks = formatCompletenessChecks(state.bridge.completeness);
+  const checks = bridgeScoresMod.formatCompletenessChecks(state.bridge.completeness);
   if (!checks.length) return null;
   const hasWarn = checks.some((c) => c.level === 'warn');
   const box = el('details', { class: `checks bridge-completeness ${hasWarn ? 'has-warn' : 'info-only'}` },
@@ -5238,7 +5354,7 @@ function renderWishlistBadge(out) {
 
 function readPearlBundleFromForm() {
   const ddxRaw = ($('#pearl-ddx')?.value || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-  return buildTeachingExportBundle({
+  return teachingExportMod.buildTeachingExportBundle({
     caseState: state.caseState,
     out: state.lastOut,
     partIndex: state.activePart,
@@ -5259,8 +5375,9 @@ function readPearlBundleFromForm() {
 }
 
 function refreshPearlPreview() {
+  if (!teachingExportMod) return { bundle: null, check: { ok: false, errors: [] } };
   const bundle = readPearlBundleFromForm();
-  const check = validateTeachingExportBundle(bundle);
+  const check = teachingExportMod.validateTeachingExportBundle(bundle);
   const fn = $('#pearl-filename');
   const st = $('#pearl-status');
   const btn = $('#btn-pearl-send');
@@ -5278,9 +5395,10 @@ function refreshPearlPreview() {
   return { bundle, check };
 }
 
-function openPearlDialog(wishlistEntityID = '') {
+async function openPearlDialog(wishlistEntityID = '') {
   if (!nodes.dlgPearl) return;
-  const initial = buildTeachingExportBundle({
+  try { await loadTeachingExport(); } catch (err) { toast(err.message || 'Could not load teaching pearl exporter'); return; }
+  const initial = teachingExportMod.buildTeachingExportBundle({
     caseState: state.caseState,
     out: state.lastOut,
     partIndex: state.activePart,
@@ -5303,6 +5421,7 @@ function openPearlDialog(wishlistEntityID = '') {
 }
 
 async function sendPearlToHanSlide() {
+  await loadTeachingExport();
   const { bundle, check } = refreshPearlPreview();
   const st = $('#pearl-status');
   if (!check.ok) return;
@@ -5332,13 +5451,13 @@ function renderPracticeBar() {
   const bar = nodes.practiceBar;
   if (!bar) return;
   const p = state.practice;
-  if (!p?.active) {
+  if (!p?.active || !examPracticeMod) {
     bar.hidden = true;
     return;
   }
   bar.hidden = false;
   if (nodes.practiceClock) {
-    nodes.practiceClock.textContent = formatClock(p.remainingSeconds);
+    nodes.practiceClock.textContent = examPracticeMod.formatClock(p.remainingSeconds);
     nodes.practiceClock.classList.toggle('is-timeup', !!p.timeUp);
   }
   if (nodes.btnPracticePause) {
@@ -5353,8 +5472,8 @@ function stopPracticeTimer() {
 function startPracticeTicker() {
   stopPracticeTimer();
   practiceInterval = setInterval(() => {
-    if (!state.practice?.active) { stopPracticeTimer(); return; }
-    state.practice = tickPracticeSession(state.practice, Date.now());
+    if (!state.practice?.active || !examPracticeMod) { stopPracticeTimer(); return; }
+    state.practice = examPracticeMod.tickPracticeSession(state.practice, Date.now());
     renderPracticeBar();
     if (state.practice.timeUp && !state.practice.notifiedTimeUp) {
       state.practice = { ...state.practice, notifiedTimeUp: true };
@@ -5363,13 +5482,15 @@ function startPracticeTicker() {
   }, 1000);
 }
 
-function startExamPractice(durationMinutes = Number(nodes.practicePreset?.value) || 8) {
+async function startExamPractice(durationMinutes = Number(nodes.practicePreset?.value) || 8) {
+  let mod;
+  try { mod = await loadExamPractice(); } catch (err) { toast(err.message || 'Could not load Exam Practice Mode'); return; }
   const snapshot = state.practice?.savedClinicalSnapshot || {
     caseState: state.caseState,
     activePart: state.activePart,
     dirty: state.dirty
   };
-  state.practice = createPracticeSession({ durationMinutes, savedClinicalSnapshot: snapshot, now: Date.now() });
+  state.practice = mod.createPracticeSession({ durationMinutes, savedClinicalSnapshot: snapshot, now: Date.now() });
   const fresh = createCase(schema());
   state.dirty = false;
   setCase(fresh, 0);
@@ -5394,11 +5515,11 @@ function exitExamPractice() {
 }
 
 function openPracticeDebrief() {
-  if (!state.practice?.active) return;
+  if (!state.practice?.active || !examPracticeMod) return;
   stopPracticeTimer();
-  state.practice = finishPracticeSession(state.practice, Date.now());
+  state.practice = examPracticeMod.finishPracticeSession(state.practice, Date.now());
   renderPracticeBar();
-  const debrief = buildPracticeDebrief({
+  const debrief = examPracticeMod.buildPracticeDebrief({
     session: state.practice,
     out: state.lastOut,
     readiness: state.lastReadiness,
@@ -5422,25 +5543,25 @@ function openPracticeDebrief() {
 }
 
 function initBridgeV2Ui() {
-  nodes.wishlistPill?.addEventListener('click', () => openPearlDialog(nodes.wishlistPill.dataset.entityId || ''));
+  nodes.wishlistPill?.addEventListener('click', () => { openPearlDialog(nodes.wishlistPill.dataset.entityId || ''); });
   nodes.btnSendPearl?.addEventListener('click', () => { ensureWishlistLoaded(); openPearlDialog(nodes.wishlistPill?.hidden ? '' : (nodes.wishlistPill?.dataset.entityId || '')); });
   nodes.btnExamPractice?.addEventListener('click', () => {
     if (state.practice?.active) exitExamPractice();
     else startExamPractice();
   });
   nodes.practicePreset?.addEventListener('change', (e) => {
-    if (!state.practice?.active) return;
-    state.practice = resetPracticeTimer(state.practice, Number(e.target.value) || 8, Date.now());
+    if (!state.practice?.active || !examPracticeMod) return;
+    state.practice = examPracticeMod.resetPracticeTimer(state.practice, Number(e.target.value) || 8, Date.now());
     renderPracticeBar();
   });
   nodes.btnPracticePause?.addEventListener('click', () => {
-    if (!state.practice?.active) return;
-    state.practice = togglePracticePause(state.practice, Date.now());
+    if (!state.practice?.active || !examPracticeMod) return;
+    state.practice = examPracticeMod.togglePracticePause(state.practice, Date.now());
     renderPracticeBar();
   });
   nodes.btnPracticeReset?.addEventListener('click', () => {
-    if (!state.practice?.active) return;
-    state.practice = resetPracticeTimer(state.practice, Number(nodes.practicePreset?.value) || 8, Date.now());
+    if (!state.practice?.active || !examPracticeMod) return;
+    state.practice = examPracticeMod.resetPracticeTimer(state.practice, Number(nodes.practicePreset?.value) || 8, Date.now());
     renderPracticeBar();
     startPracticeTicker();
   });
@@ -5757,9 +5878,10 @@ function applyAuditFix(f) {
   }
 }
 
-function insertAuditComment(f) {
+async function insertAuditComment(f) {
   const cs = state.caseState;
   if (!cs || !f?.suggestedComment) return;
+  const { appendIhcComment } = await loadAiIhc();
   const snapCase = JSON.parse(JSON.stringify({ parts: cs.parts, meta: cs.meta, options: cs.options, snippets: cs.snippets, comment: cs.comment, patches: cs.patches, edits: cs.edits }));
   const { changed } = appendIhcComment(cs, f.suggestedComment);
   if (!changed) return toast('That correlation note is already in Comment');
@@ -5795,7 +5917,7 @@ function undoAuditFix() {
   toast('Reverted staging audit fix');
 }
 
-// ---------- IHC Panel & Differential Diagnosis Assistant (src/aiihc.js) ----------
+// ---------- IHC Panel & Differential Diagnosis Assistant (src/aiihc.js, lazy-loaded) ----------
 const IHC_LIKELIHOOD = { primary: 'Leading', consider: 'Consider', exclude: 'Exclude' };
 
 function renderIhcBox() {
@@ -5885,6 +6007,7 @@ async function runIhcConsult() {
   const cs = state.caseState;
   if (!cs || !state.lastOut) return;
   if (state.ihc.busy) return toast('IHC consult is already running');
+  const { IHC_RESPONSE_SCHEMA, buildIhcPrompt, parseIhcReply, vetIhcReply } = await loadAiIhc();
   const notes = state.ihc.caseState === cs ? (state.ihc.notes || '') : '';
   const sections = reportSections(state.lastOut);
   const req = buildIhcPrompt({ notes, caseState: cs, sections });
@@ -5920,9 +6043,10 @@ async function runIhcConsult() {
   if (state.caseState === cs) renderReport();
 }
 
-function insertIhcComment(draft) {
+async function insertIhcComment(draft) {
   const cs = state.caseState;
   if (!cs || !draft) return;
+  const { appendIhcComment } = await loadAiIhc();
   const { prevComment, changed } = appendIhcComment(cs, draft);
   if (!changed) return;
   state.ihc.undo = { caseState: cs, prevComment };
@@ -5967,7 +6091,7 @@ function renderLisStatus(out) {
     const ui = nodes.lis[key];
     if (!ui.toggle) continue;
     if (ui.toggle.checked !== !!meta[toggle]) ui.toggle.checked = !!meta[toggle];
-    const generated = generatedBlock(key);
+    const generated = out?.engineGenerated?.[key] !== undefined ? out.engineGenerated[key].trim() : generatedBlock(key);
     ui.generated.disabled = !generated;
     ui.clear.disabled = !(meta[key] || '').trim() && !meta[toggle];
     const src = out?.source?.[key];
@@ -5984,6 +6108,9 @@ function renderLisStatus(out) {
 
 /** The engine's own macro / block key for the current case, ignoring any pasted text. */
 function generatedBlock(key) {
+  if (state.lastOutCase === state.caseState && state.lastOut?.engineGenerated?.[key] !== undefined) {
+    return state.lastOut.engineGenerated[key].trim();
+  }
   try {
     const cs = { ...state.caseState, meta: { ...state.caseState.meta, [key]: '', [LIS_KEYS[key].toggle]: false } };
     return (generateCase(state.templates, cs)[key] || '').trim();
@@ -5996,6 +6123,10 @@ async function fillMacroWithAi() {
   const ui = nodes.lis.macro;
   const cs = state.caseState;
   if (!cs || !cs.parts?.length) return;
+  const {
+    EXTRACT_RESPONSE_SCHEMA, buildExtractPrompt, parseExtractReply, vetExtractedFields, applyExtractedFields,
+    CASE_EXTRACT_RESPONSE_SCHEMA, buildCaseExtractPrompt, parseCaseExtractReply, vetCaseExtractedFields, applyCaseExtractedFields
+  } = await loadAiExtract();
   const multi = cs.parts.length > 1;
   const part = activePart();
   const req = multi
@@ -6178,6 +6309,7 @@ async function runBlockKeyAi() {
   const cs = state.caseState;
   if (!cs || !cs.parts?.length) return;
   if (state.blockCheck.busy) return toast('Block-key check is already running');
+  const { BLOCK_KEY_RESPONSE_SCHEMA, buildBlockKeyPrompt, parseBlockKeyReply, vetBlockKeyReply } = await loadAiBlockKey();
   const sections = reportSections(state.lastOut || {});
   const req = buildBlockKeyPrompt({ caseState: cs, parts: cs.parts, schemaFor: (p) => schemaOf(p), sections });
   if (req.error) { if (ui.status) ui.status.textContent = req.error; return toast(req.error); }
@@ -6243,12 +6375,13 @@ function undoBlockKeyAi() {
   toast('Reverted AI block-key clean');
 }
 
-function applyBlockCheckFix(c) {
+async function applyBlockCheckFix(c) {
   const cs = state.caseState;
   const fp = c.fieldPatch;
   if (!cs || !fp) return;
   const part = cs.parts[fp.partIndex];
   if (!part) return toast('Target part no longer exists');
+  const { applyBlockKeyFieldPatch } = await loadAiBlockKey();
   const snap = applyBlockKeyFieldPatch(schemaOf(part), templateOf(part).generator, part, fp);
   state.blockCheck.undo = { caseState: cs, partIndex: fp.partIndex, ...snap };
   state.blockCheck.dismissed.add(c.key);
@@ -6430,6 +6563,7 @@ const intake = { key: '', raw: '', rows: [], picks: {}, userPicks: new Set(), al
 function intakeNodes() { return { box: nodes.meta.specimen, strip: $('#intake-preview') }; }
 
 async function parseIntakeWithAi() {
+  const { INTAKE_RESPONSE_SCHEMA, isComplexIntake, buildIntakePrompt, parseIntakeReply, vetIntakeParts } = await loadAiExtract();
   const meta = state.caseState?.meta || {};
   const raw = meta.specimen || '';
   const req = buildIntakePrompt({ raw, clinical: meta.clinical || '', macro: meta.macro || '', manifest: state.manifest });
@@ -6865,8 +6999,30 @@ async function ensureSignedIn(interactive = true, action = 'signin') {
  * identifiers declined, sign-in or Drive failed). `action` names what a Google sign-in round trip
  * resumes on the way back (see boot); `quiet` leaves the toast to the caller.
  */
+function upsertCachedCaseRow(cs) {
+  const acct = canonicalEmail(currentUser());
+  if (!state.cases.length || state.casesAccount !== acct) return;
+  const acc = normaliseAccession(cs?.meta?.accession);
+  if (!acc) return;
+  const nextRow = {
+    accession: acc,
+    updated: cs?.drive?.savedAt || new Date().toISOString(),
+    status: statusOf(cs?.meta?.status) || 'draft',
+    template: templatesInUse(cs).join('+'),
+    parts: String(cs?.parts?.length || 1),
+    doc_url: cs?.drive?.docUrl || '',
+    doc_id: cs?.drive?.docId || '',
+    review_score: cs?.readiness?.score === null || cs?.readiness?.score === undefined ? '' : String(cs.readiness.score),
+    review_band: cs?.readiness?.band || '',
+    review_at: cs?.readiness?.at || ''
+  };
+  const idx = state.cases.findIndex((r) => normaliseAccession(r.accession) === acc);
+  if (idx >= 0) state.cases[idx] = { ...state.cases[idx], ...nextRow };
+  else state.cases.unshift(nextRow);
+}
+
 async function doSave({ action = 'save', quiet = false } = {}) {
-  const driveGate = assertDriveAllowed(state.practice);
+  const driveGate = checkDriveAllowed();
   if (!driveGate.allowed) { toast(driveGate.reason); return false; }
   if (state.saving) return false;
   const meta = state.caseState.meta;
@@ -6880,6 +7036,7 @@ async function doSave({ action = 'save', quiet = false } = {}) {
     await driveSave(state.config, state.caseState, state.lastOut);
     state.dirty = false;
     cacheCase(state.caseState);
+    upsertCachedCaseRow(state.caseState);
     if (!quiet) {
       toast(festiveMsg(meta.status === 'signed' ? 'signed' : 'save', `Saved ${normaliseAccession(meta.accession)} to Drive`));
       if (meta.status === 'signed') celebrate(nodes.save, 'signed');
@@ -6935,6 +7092,7 @@ async function atBreak(note) {
 
 /** A blank case of the current template, as New and Save & new start it; the tab's draft is dropped. */
 async function startNewCase(note) {
+  cancelPendingCache();
   clearCase();
   await newCase(state.caseState.schemaId);
   if (await atBreak(note)) return; // reloading, or away to Google; the note follows
@@ -6947,7 +7105,7 @@ async function startNewCase(note) {
  * case on screen; a case already in Drive and unchanged since is not written again.
  */
 async function openCurrentDoc() {
-  const driveGate = assertDriveAllowed(state.practice);
+  const driveGate = checkDriveAllowed();
   if (!driveGate.allowed) { toast(driveGate.reason); return; }
   const d = state.caseState?.drive;
   if (d?.docUrl) { window.open(d.docUrl, '_blank', 'noopener'); return; }
@@ -6967,7 +7125,7 @@ async function openCurrentDoc() {
 }
 
 async function saveAndNew() {
-  const driveGate = assertDriveAllowed(state.practice);
+  const driveGate = checkDriveAllowed();
   if (!driveGate.allowed) { toast(driveGate.reason); return; }
   if (state.saving) return;
   const accession = normaliseAccession(state.caseState.meta?.accession);
@@ -7088,11 +7246,15 @@ function renderCaseList(filter = '') {
         r.review_at ? `reviewed ${relTime(r.review_at)}` : ''
       ].filter(Boolean).join(' \u00b7 ')
     }) : null;
+    const warmRowTemplates = () => {
+      for (const id of String(r.template || '').split('+')) prefetchTemplate(id.trim());
+    };
     return el('div', {
       class: 'case-row', role: 'listitem',
+      onpointerenter: warmRowTemplates,
       onclick: (e) => { if (!e.target.closest('.case-status, .case-delete')) openFromList(r); }
     },
-    el('button', { type: 'button', class: 'case-open', title: `Open ${r.accession}` },
+    el('button', { type: 'button', class: 'case-open', title: `Open ${r.accession}`, onfocus: warmRowTemplates },
       el('span', { class: 'acc', text: r.accession }),
       el('span', { class: 'sub', text: `${String(r.template).split('+').map((id) => entryOf(id)?.label || id).join(' + ')} · ${r.parts} part${r.parts === '1' ? '' : 's'}` })),
     ...(rBadge ? [rBadge] : []),
@@ -7102,36 +7264,61 @@ function renderCaseList(filter = '') {
   }));
 }
 
+let openSeq = 0;
 async function doOpen() {
-  nodes.openList.replaceChildren(el('div', { class: 'empty', text: 'Loading…' }));
+  const reqId = ++openSeq;
+  const acct = canonicalEmail(currentUser());
+  if (state.casesAccount !== acct) {
+    state.cases = [];
+    state.casesAccount = acct;
+  }
+  const hadCached = state.cases.length > 0;
   nodes.openSearch.value = '';
   openNote('');
+  if (hadCached) {
+    nodes.openList.setAttribute('aria-busy', 'true');
+    renderCaseList();
+  } else {
+    nodes.openList.replaceChildren(el('div', { class: 'empty', text: 'Loading…' }));
+  }
   nodes.dlgOpen.showModal();
   try {
     await ensureSignedIn(true, 'open');
-    state.cases = await listCases(state.config);
-    renderCaseList();
+    const freshAcct = canonicalEmail(currentUser());
+    const rows = await listCases(state.config);
+    if (reqId !== openSeq) return;
+    state.cases = rows;
+    state.casesAccount = freshAcct;
+    nodes.openList.removeAttribute('aria-busy');
+    if (nodes.dlgOpen.open) renderCaseList(nodes.openSearch.value);
   } catch (err) {
-    nodes.openList.replaceChildren(
-      el('div', { class: 'empty' },
-        el('div', { text: err.message || 'Could not load saved accessions' }),
-        el('div', { style: 'margin-top:10px' },
-          el('button', { type: 'button', class: 'btn small', text: 'Retry', onclick: () => doOpen() })
+    if (reqId !== openSeq) return;
+    nodes.openList.removeAttribute('aria-busy');
+    if (hadCached && state.cases.length) {
+      openNote(err.message || 'Could not refresh saved accessions', true);
+    } else {
+      nodes.openList.replaceChildren(
+        el('div', { class: 'empty' },
+          el('div', { text: err.message || 'Could not load saved accessions' }),
+          el('div', { style: 'margin-top:10px' },
+            el('button', { type: 'button', class: 'btn small', text: 'Retry', onclick: () => doOpen() })
+          )
         )
-      )
-    );
+      );
+    }
   }
 }
 
-// ---------- Batch frozen section creator (src/frozenbatch.js) ----------
+// ---------- Batch frozen section creator (src/frozenbatch.js, lazy-loaded) ----------
 const fb = { parsed: null, selected: new Set(), existing: new Set(), saved: new Map(), busy: false };
 
 function fbExistingSet() {
   return new Set((state.cases || []).map((r) => normaliseAccession(r.accession)).filter(Boolean));
 }
 
-function openFrozenBatch() {
+async function openFrozenBatch() {
   if (!nodes.dlgFrozenBatch) return;
+  try { await loadFrozenBatch(); } catch (err) { toast(err.message || 'Could not load batch frozen creator'); return; }
   const curPath = $('#fb-pathologists');
   if (curPath && !curPath.value && state.caseState?.fsPathologists) curPath.value = state.caseState.fsPathologists;
   fb.existing = fbExistingSet();
@@ -7141,15 +7328,17 @@ function openFrozenBatch() {
   if (isSignedIn() && state.config?.clientId && !state.cases.length) {
     listCases(state.config, gfetchQuiet).then((rows) => {
       state.cases = rows;
+      state.casesAccount = canonicalEmail(currentUser());
       fb.existing = fbExistingSet();
       if (nodes.dlgFrozenBatch.open) renderFrozenBatch();
     }).catch((err) => { if (err?.status === 401) renderAccount(); });
   }
 }
 
-function parseFrozenBatchInput() {
+async function parseFrozenBatchInput() {
+  const mod = frozenBatchMod || await loadFrozenBatch();
   const raw = $('#fb-input')?.value || '';
-  fb.parsed = parseFrozenBatch(raw);
+  fb.parsed = mod.parseFrozenBatch(raw);
   fb.saved.clear();
   fb.selected = new Set(
     fb.parsed.cases
@@ -7169,8 +7358,8 @@ function fbBuildOpts() {
 }
 
 async function openBatchCaseInWorkspace(c) {
-  const { schema: frozenSchema } = await ensureTemplate('frozen_section');
-  const cs = buildFrozenBatchCase(c, frozenSchema, fbBuildOpts());
+  const [mod, { schema: frozenSchema }] = await Promise.all([loadFrozenBatch(), ensureTemplate('frozen_section')]);
+  const cs = mod.buildFrozenBatchCase(c, frozenSchema, fbBuildOpts());
   nodes.dlgFrozenBatch.close();
   setCase(cs, 0);
   markDirty();
@@ -7187,7 +7376,7 @@ async function saveSelectedFrozenBatch() {
   if (btn) btn.disabled = true;
   try {
     await ensureSignedIn(true, 'save');
-    const { schema: frozenSchema } = await ensureTemplate('frozen_section');
+    const [mod, { schema: frozenSchema }] = await Promise.all([loadFrozenBatch(), ensureTemplate('frozen_section')]);
     const opts = fbBuildOpts();
     let okCount = 0;
     let failCount = 0;
@@ -7196,7 +7385,7 @@ async function saveSelectedFrozenBatch() {
       const c = fb.parsed.cases[idx];
       if (progress) progress.textContent = `Saving ${k + 1} of ${indices.length}: ${c.accession}…`;
       try {
-        const cs = buildFrozenBatchCase(c, frozenSchema, opts);
+        const cs = mod.buildFrozenBatchCase(c, frozenSchema, opts);
         const out = generateCase(state.templates, cs);
         await driveSave(state.config, cs, out);
         fb.saved.set(idx, { ok: true });
@@ -7210,6 +7399,7 @@ async function saveSelectedFrozenBatch() {
       renderFrozenBatch();
     }
     state.cases = await listCases(state.config).catch(() => state.cases);
+    state.casesAccount = canonicalEmail(currentUser());
     const msg = failCount
       ? `Saved ${okCount} case${okCount === 1 ? '' : 's'} to Drive (${failCount} failed)`
       : `Saved ${okCount} frozen section case${okCount === 1 ? '' : 's'} to Drive`;
@@ -7226,8 +7416,9 @@ async function saveSelectedFrozenBatch() {
 
 async function parseFrozenBatchWithAi() {
   if (fb.busy) return;
+  const mod = await loadFrozenBatch();
   const raw = $('#fb-input')?.value || '';
-  const req = buildFrozenBatchAiPrompt(raw);
+  const req = mod.buildFrozenBatchAiPrompt(raw);
   const progress = $('#fb-progress');
   const aiBtn = $('#fb-parse-ai');
   if (req.error) { if (progress) progress.textContent = req.error; return toast(req.error); }
@@ -7245,15 +7436,15 @@ async function parseFrozenBatchWithAi() {
     const ans = await vertexDraft({
       system: withAiRules(req.system),
       prompt: req.prompt,
-      responseSchema: FROZEN_BATCH_RESPONSE_SCHEMA,
+      responseSchema: mod.FROZEN_BATCH_RESPONSE_SCHEMA,
       thinkingLevel: 'LOW',
       maxOutputTokens: 8192,
       proxyUrl: loadVertexSettings().proxyUrl,
       token
     });
-    const parsedReply = parseFrozenBatchAiReply(ans.text);
+    const parsedReply = mod.parseFrozenBatchAiReply(ans.text);
     if (!parsedReply.readable) throw new Error('Gemini returned an unreadable batch transcript; try again.');
-    const vetted = vetFrozenBatchAiReply(parsedReply);
+    const vetted = mod.vetFrozenBatchAiReply(parsedReply);
     recordAiEvent({ workflow: 'frozen-batch', action: 'run', templateId: 'frozen_section', model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: vetted.cases.length });
     if (!vetted.cases.length) {
       const msg = `Gemini (${ans.seconds || 0}s) found no cases in that transcript.`;
@@ -7361,8 +7552,8 @@ function renderFrozenBatch() {
 }
 
 function initFrozenBatch() {
-  nodes.frozenBatch?.addEventListener('click', openFrozenBatch);
-  $('#fb-input')?.addEventListener('input', parseFrozenBatchInput);
+  nodes.frozenBatch?.addEventListener('click', () => { openFrozenBatch(); });
+  $('#fb-input')?.addEventListener('input', () => { parseFrozenBatchInput().catch((err) => toast(err.message)); });
   $('#fb-parse-ai')?.addEventListener('click', () => parseFrozenBatchWithAi());
   $('#fb-clear')?.addEventListener('click', () => {
     if (fb.busy) return;
@@ -7489,7 +7680,8 @@ function initDrive() {
         if (hasText && (!prev.trim() || e.inputType === 'insertFromPaste')) state.caseState.meta.useLisMacro = true;
         else if (!hasText) state.caseState.meta.useLisMacro = false;
       }
-      cacheCase(state.caseState);
+      if (k === 'status') cacheCase(state.caseState);
+      else cacheCaseSoon(state.caseState);
       if (k === 'accession' || k === 'status') renderSaveStatus();
       if (k === 'accession') scheduleBridgeSync();
       if (k === 'imaging' || k === 'macro' || k === 'blockKey') autoSizeMetaTextareas();
@@ -7572,7 +7764,7 @@ function initDrive() {
     try { await ensureSignedIn(true, 'signin'); syncAiRulesFromDrive(); syncPathExamFromDrive(); toast(`Signed in as ${currentUser() || 'Google user'}`); } catch (err) { toast(err.message); }
   });
   nodes.settings.addEventListener('click', openSettings);
-  nodes.roadmap.addEventListener('click', () => openRoadmap());
+  nodes.roadmap.addEventListener('click', () => { loadPanels().then((m) => m.openRoadmap()).catch((err) => toast(err.message)); });
   nodes.suggest.addEventListener('click', () => suggest(state.activePart, false));
   nodes.settingsForm.addEventListener('submit', (e) => {
     if (e.submitter?.value !== 'save') return;
@@ -7592,7 +7784,10 @@ function initDrive() {
     if (gateEnabled(location.hostname)) return lockApp();
     signOut(); renderAccount(); nodes.dlgSettings.close(); toast('Signed out');
   });
-  window.addEventListener('beforeunload', (e) => { if (state.dirty && !state.leaving && state.caseState?.drive?.savedAt) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('focusout', flushCachedCase);
+  window.addEventListener('pagehide', flushCachedCase);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCachedCase(); });
+  window.addEventListener('beforeunload', (e) => { flushCachedCase(); if (state.dirty && !state.leaving && state.caseState?.drive?.savedAt) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('signout:redirect', () => { state.leaving = true; cacheCase(state.caseState); });
   renderAccount();
 }

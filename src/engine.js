@@ -495,6 +495,7 @@ export function generateCase(templates, caseState) {
     comment: tidy(comment),
     microscopyHeading: hasSynoptic ? HEADERS.synoptic.slice(0, -1) : HEADERS.microscopy.slice(0, -1)
   };
+  const engineGenerated = { macro: blocks.macro, blockKey: blocks.blockKey };
   // Text pasted from the LIS (case meta) either replaces the generated macro / block key
   // (explicit toggle) or is appended after it. Typed text is printed verbatim.
   const source = {};
@@ -528,7 +529,7 @@ export function generateCase(templates, caseState) {
     edited[key] = true;
     source[key] = 'edited';
   }
-  return { ...blocks, synoptic: tidy(letters(synoptic)), issues, reconciliation, source, edited, generated, patched, formText, report: assemble(blocks, !!options.includeHeader) };
+  return { ...blocks, synoptic: tidy(letters(synoptic)), issues, reconciliation, source, edited, generated, engineGenerated, patched, formText, report: assemble(blocks, !!options.includeHeader) };
 }
 
 /**
