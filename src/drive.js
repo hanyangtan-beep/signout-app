@@ -41,8 +41,29 @@ async function folderUsable(config, id, api) {
   }
 }
 
-const folderInFlight = new Map();
-const sheetInFlight = new Map();
+const folderInFlight = new WeakMap();
+const sheetInFlight = new WeakMap();
+const verifiedFolders = new WeakMap();
+
+function verifiedSetFor(api) {
+  let set = verifiedFolders.get(api);
+  if (!set) { set = new Set(); verifiedFolders.set(api, set); }
+  return set;
+}
+
+const folderCacheKey = (config, id) => `${config?.account || ''}|${id || ''}`;
+
+function markFolderVerified(api, config, id) {
+  if (id) verifiedSetFor(api).add(folderCacheKey(config, id));
+}
+
+function unmarkFolderVerified(api, config, id) {
+  if (id) verifiedSetFor(api).delete(folderCacheKey(config, id));
+}
+
+function isFolderVerified(api, config, id) {
+  return !!id && verifiedSetFor(api).has(folderCacheKey(config, id));
+}
 
 function inFlightKey(api, parts) {
   let slot = folderInFlight.get(api);
@@ -58,13 +79,19 @@ function sheetFlightKey(api, parts) {
 
 /**
  * The folder this account files reports in, created on first use. `api` is injected so the
- * resolution can be tested without a Google session. Concurrent calls share one in-flight lookup.
+ * resolution can be tested without a Google session. Concurrent calls share one in-flight lookup,
+ * and once `(account, folderId)` is verified usable in this session it is not re-probed on every save.
  */
 export async function ensureFolder(config, api = gfetch) {
+  if (config?.folderId && isFolderVerified(api, config, config.folderId)) return config.folderId;
   const { slot, key } = inFlightKey(api, [config?.account || '', config?.folderId || '', config?.folderName || '']);
   if (slot.has(key)) return slot.get(key);
   const p = (async () => {
-    if (config.folderId && await folderUsable(config, config.folderId, api)) return config.folderId;
+    if (config.folderId && (isFolderVerified(api, config, config.folderId) || await folderUsable(config, config.folderId, api))) {
+      markFolderVerified(api, config, config.folderId);
+      return config.folderId;
+    }
+    unmarkFolderVerified(api, config, config.folderId);
     const name = config.folderName || 'Pathology reports';
     const search = await api(config, `${DRIVE}/files?${q({
       q: `name='${esc(name)}' and mimeType='${FOLDER_MIME}' and trashed=false`,
@@ -81,6 +108,7 @@ export async function ensureFolder(config, api = gfetch) {
     // A folder that is not the configured one is a different account's workspace: the cached Sheet
     // id belongs to the old folder, so it is dropped and looked up again inside the new one.
     if (id !== config.folderId) rememberForAccount(config, { folderId: id, sheetId: '' });
+    markFolderVerified(api, config, id);
     return id;
   })().finally(() => { slot.delete(key); });
   slot.set(key, p);
@@ -268,14 +296,25 @@ async function writeDoc(config, docId, name, text, api = gfetch, folderId = '') 
     });
     return (await res.json()).id;
   }
+  const createIn = async (parentId) => {
+    const { body, contentType } = multipart({
+      name, mimeType: 'application/vnd.google-apps.document', parents: parentId ? [parentId] : undefined
+    }, text);
+    const res = await api(config, `${UPLOAD}/files?${q({ uploadType: 'multipart', fields: 'id' })}`, {
+      method: 'POST', headers: { 'Content-Type': contentType }, body
+    });
+    return (await res.json()).id;
+  };
   const parent = folderId || await ensureFolder(config, api);
-  const { body, contentType } = multipart({
-    name, mimeType: 'application/vnd.google-apps.document', parents: parent ? [parent] : undefined
-  }, text);
-  const res = await api(config, `${UPLOAD}/files?${q({ uploadType: 'multipart', fields: 'id' })}`, {
-    method: 'POST', headers: { 'Content-Type': contentType }, body
-  });
-  return (await res.json()).id;
+  try {
+    return await createIn(parent);
+  } catch (err) {
+    if (!parent || !isFolderInaccessibleError(err)) throw err;
+    unmarkFolderVerified(api, config, parent);
+    const freshParent = await ensureFolder(config, api);
+    if (!freshParent || freshParent === parent) throw err;
+    return createIn(freshParent);
+  }
 }
 
 /** writeDoc, recreating the Doc when the one on record was deleted. */

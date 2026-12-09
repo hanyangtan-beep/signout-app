@@ -197,7 +197,19 @@ export async function buildSite({ root = ROOT, outDir = path.join(root, 'dist'),
     catch (e) { if (e.code !== 'ENOENT') throw e; }
   }
   await mkdir(path.join(outDir, 'templates'), { recursive: true });
-  await writeFile(path.join(outDir, 'templates', 'manifest.json'), manifestText);
+  await writeFile(path.join(outDir, 'templates', 'manifest.json'), JSON.stringify(manifest) + '\n');
+
+  // Compact JSON assets and minify styles.css in dist/ (leaving the source tree human-readable).
+  for (const rel of await walk(outDir)) {
+    if (rel === 'styles.css') {
+      const rawCss = await readFile(path.join(outDir, rel), 'utf8');
+      const { code: minCss } = await esbuild.transform(rawCss, { loader: 'css', minify: true, target: TARGET, charset: 'utf8' });
+      await writeFile(path.join(outDir, rel), minCss);
+    } else if (/^(?:templates|schemas|snippets)\/.+\.json$/.test(rel) && rel !== 'templates/manifest.json') {
+      const rawJson = await readFile(path.join(outDir, rel), 'utf8');
+      await writeFile(path.join(outDir, rel), JSON.stringify(JSON.parse(rawJson)) + '\n');
+    }
+  }
 
   const generators = [...new Set(manifest.templates.map((t) => t.generatorPath || `generators/${t.generator}.js`))].sort();
   await esbuild.build({
