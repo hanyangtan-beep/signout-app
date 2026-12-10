@@ -1490,13 +1490,13 @@ await check('vulval and vaginal biopsies: pasted lines open the cervical form on
   };
   const gallery = async (id, expected, name) => {
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
-    await page.waitForSelector(`.field[data-field="${id}"] .ref-panel img`, { timeout: 5000 });
-    const pics = page.locator(`.field[data-field="${id}"] .ref-panel img`);
+    await page.waitForSelector(`#ref-drawer[data-active-field="${id}"] .ref-panel img`, { timeout: 5000 });
+    const pics = page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel img`);
     const n = await pics.count();
     assert(n === expected, `${id} gallery holds ${n} photos, expected ${expected}`);
     for (let i = 0; i < n; i++) await pics.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-    await page.waitForFunction((fid) => [...document.querySelectorAll(`.field[data-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
-    await page.locator(`.field[data-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
+    await page.waitForFunction((fid) => [...document.querySelectorAll(`#ref-drawer[data-active-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
+    await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
     await shot(name);
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
   };
@@ -1919,15 +1919,15 @@ await check('medical liver: a pasted random biopsy opens Liver (medical); each p
   await pickField('pattern', 'Steatotic');
   assert(await shows('nasSteatosis') && await shows('nasBallooning') && !(await shows('bilDx')) && !(await shows('interface')), 'the steatotic fields are not the ones showing');
   await page.locator('.field[data-field="pattern"] .ref-toggle').first().click();
-  await page.waitForSelector('.field[data-field="pattern"] .ref-panel img', { timeout: 5000 });
-  const imgs = page.locator('.field[data-field="pattern"] .ref-panel img');
+  await page.waitForSelector('#ref-drawer[data-active-field="pattern"] .ref-panel img', { timeout: 5000 });
+  const imgs = page.locator('#ref-drawer[data-active-field="pattern"] .ref-panel img');
   const photos = await imgs.count();
   assert(photos === 6, `pattern gallery holds ${photos} photos`);
   for (let i = 0; i < photos; i++) await imgs.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-  await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="pattern"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
-  await page.locator('.field[data-field="pattern"] .ref-panel').first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="pattern"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+  await page.locator('#ref-drawer[data-active-field="pattern"] .ref-panel').first().scrollIntoViewIfNeeded();
   await shot('liver-pattern-gallery');
-  await page.locator('.field[data-field="pattern"] .ref-panel img').first().click();
+  await page.locator('#ref-drawer[data-active-field="pattern"] .ref-panel img').first().click();
   await page.waitForSelector('#ref-lightbox[open]', { timeout: 3000 });
   await page.keyboard.press('Escape');
   await page.waitForTimeout(200);
@@ -1936,13 +1936,13 @@ await check('medical liver: a pasted random biopsy opens Liver (medical); each p
   // Phase 62: each section heading has its own gallery on its first field; open two and count the photos.
   const gallery = async (id, expected, name) => {
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
-    await page.waitForSelector(`.field[data-field="${id}"] .ref-panel img`, { timeout: 5000 });
-    const pics = page.locator(`.field[data-field="${id}"] .ref-panel img`);
+    await page.waitForSelector(`#ref-drawer[data-active-field="${id}"] .ref-panel img`, { timeout: 5000 });
+    const pics = page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel img`);
     const n = await pics.count();
     assert(n === expected, `${id} gallery holds ${n} photos, expected ${expected}`);
     for (let i = 0; i < n; i++) await pics.nth(i).scrollIntoViewIfNeeded();
-    await page.waitForFunction((fid) => [...document.querySelectorAll(`.field[data-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
-    await page.locator(`.field[data-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
+    await page.waitForFunction((fid) => [...document.querySelectorAll(`#ref-drawer[data-active-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
+    await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
     await shot(name);
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
   };
@@ -1976,13 +1976,13 @@ await check('Hirschsprung biopsy: a pasted suction biopsy opens the form; the an
   assert(await shows('myenteric') && !(await shows('submucosa')), 'the full-thickness fields are not the ones showing');
   await pickField('procedure', 'Suction biopsy');
   await page.locator('.field[data-field="calretinin"] .ref-toggle').first().click();
-  await page.waitForSelector('.field[data-field="calretinin"] .ref-panel img', { timeout: 5000 });
-  const imgs = page.locator('.field[data-field="calretinin"] .ref-panel img');
+  await page.waitForSelector('#ref-drawer[data-active-field="calretinin"] .ref-panel img', { timeout: 5000 });
+  const imgs = page.locator('#ref-drawer[data-active-field="calretinin"] .ref-panel img');
   const photos = await imgs.count();
   assert(photos === 3, `calretinin gallery holds ${photos} photos`);
   for (let i = 0; i < photos; i++) await imgs.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-  await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="calretinin"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
-  await page.locator('.field[data-field="calretinin"] .ref-panel').first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="calretinin"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+  await page.locator('#ref-drawer[data-active-field="calretinin"] .ref-panel').first().scrollIntoViewIfNeeded();
   await shot('hirschsprung-calretinin-gallery');
   await page.locator('.field[data-field="calretinin"] .ref-toggle').first().click();
   routed = await pasteAndBuild('Rectal biopsy');
@@ -2013,13 +2013,13 @@ await check('liver mass biopsy: a pasted lesion biopsy opens Liver (mass); the l
   await pickField('dx', 'Hepatocellular carcinoma');
   assert(await shows('hccGrade') && await shows('reticulin') && !(await shows('primarySite')), 'the hepatocellular fields are not the ones showing');
   await page.locator('.field[data-field="dx"] .ref-toggle').first().click();
-  await page.waitForSelector('.field[data-field="dx"] .ref-panel img', { timeout: 5000 });
-  const imgs = page.locator('.field[data-field="dx"] .ref-panel img');
+  await page.waitForSelector('#ref-drawer[data-active-field="dx"] .ref-panel img', { timeout: 5000 });
+  const imgs = page.locator('#ref-drawer[data-active-field="dx"] .ref-panel img');
   const photos = await imgs.count();
   assert(photos === 6, `diagnosis gallery holds ${photos} photos`);
   for (let i = 0; i < photos; i++) await imgs.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-  await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="dx"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
-  await page.locator('.field[data-field="dx"] .ref-panel').first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="dx"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+  await page.locator('#ref-drawer[data-active-field="dx"] .ref-panel').first().scrollIntoViewIfNeeded();
   await shot('liver-mass-gallery');
   await page.locator('.field[data-field="dx"] .ref-toggle').first().click();
   return 'routed on the history with the site filled; metastatic, known-primary and EHE lines; CAMTA1/TFE3 Check; HCC fields swap; diagnosis gallery 6 photos';
@@ -2059,13 +2059,13 @@ await check('HCC resection: a pasted right hepatectomy opens the synoptic; size 
   await box.uncheck();
   await page.waitForTimeout(200);
   await page.locator('.field[data-field="histType"] .ref-toggle').first().click();
-  await page.waitForSelector('.field[data-field="histType"] .ref-panel img', { timeout: 5000 });
-  const imgs = page.locator('.field[data-field="histType"] .ref-panel img');
+  await page.waitForSelector('#ref-drawer[data-active-field="histType"] .ref-panel img', { timeout: 5000 });
+  const imgs = page.locator('#ref-drawer[data-active-field="histType"] .ref-panel img');
   const photos = await imgs.count();
   assert(photos === 6, `subtype gallery holds ${photos} photos`);
   for (let i = 0; i < photos; i++) await imgs.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-  await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="histType"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
-  await page.locator('.field[data-field="histType"] .ref-panel').first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="histType"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+  await page.locator('#ref-drawer[data-active-field="histType"] .ref-panel').first().scrollIntoViewIfNeeded();
   await shot('hcc-subtype-gallery');
   await page.locator('.field[data-field="histType"] .ref-toggle').first().click();
   return 'routed on the history with the received name; size Check; pT2 with the pTNM option; subtype gallery 6 photos';
@@ -2128,13 +2128,13 @@ await check('breast papillary lesion: the lesion and invasion decide the line; t
   await page.locator('.field[data-field="papEcad"]').first().scrollIntoViewIfNeeded();
   await shot('breast-papillary-ilc');
   await page.locator('.field[data-field="papLesion"] .ref-toggle').first().click();
-  await page.waitForSelector('.field[data-field="papLesion"] .ref-panel img', { timeout: 5000 });
-  const imgs = page.locator('.field[data-field="papLesion"] .ref-panel img');
+  await page.waitForSelector('#ref-drawer[data-active-field="papLesion"] .ref-panel img', { timeout: 5000 });
+  const imgs = page.locator('#ref-drawer[data-active-field="papLesion"] .ref-panel img');
   const photos = await imgs.count();
   assert(photos === 10, `lesion gallery holds ${photos} photos`);
   for (let i = 0; i < photos; i++) await imgs.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-  await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="papLesion"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
-  await page.locator('.field[data-field="papLesion"] .ref-panel').first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="papLesion"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+  await page.locator('#ref-drawer[data-active-field="papLesion"] .ref-panel').first().scrollIntoViewIfNeeded();
   await shot('breast-papillary-gallery');
   await page.locator('.field[data-field="papLesion"] .ref-toggle').first().click();
   return 'papilloma B3; EPC B5a; invasion B5b with the stromal-feature Check; SPC takes invasive solid papillary; ILC with solid papillary pattern B5b with the E-cadherin Check; lesion gallery 10 photos';
@@ -2166,13 +2166,13 @@ await check('cervical cytology: each category prints its cell description; the l
   const counts = [];
   for (const [id, want, name] of [['interpretation', 27, 'cervical-categories-gallery'], ['features', 14, 'cervical-organisms-gallery']]) {
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
-    await page.waitForSelector(`.field[data-field="${id}"] .ref-panel img`, { timeout: 5000 });
-    const imgs = page.locator(`.field[data-field="${id}"] .ref-panel img`);
+    await page.waitForSelector(`#ref-drawer[data-active-field="${id}"] .ref-panel img`, { timeout: 5000 });
+    const imgs = page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel img`);
     const photos = await imgs.count();
     assert(photos === want, `${id} gallery holds ${photos} photos`);
     for (let i = 0; i < photos; i++) await imgs.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-    await page.waitForFunction((f) => [...document.querySelectorAll(`.field[data-field="${f}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 10000 });
-    await page.locator(`.field[data-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
+    await page.waitForFunction((f) => [...document.querySelectorAll(`#ref-drawer[data-active-field="${f}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 10000 });
+    await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
     await shot(name);
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
     counts.push(photos);
@@ -2211,8 +2211,8 @@ await check('gastric biopsy: a polypectomy opens the form; polyp, carcinoma type
   const toggle = page.locator('.field[data-field="claudin"] .ref-toggle').first();
   assert((await toggle.innerText()).includes('Show criteria'), 'the claudin panel button does not read Show criteria');
   await toggle.click();
-  await page.waitForSelector('.field[data-field="claudin"] .ref-panel', { timeout: 3000 });
-  const panel = await page.locator('.field[data-field="claudin"] .ref-panel').innerText();
+  await page.waitForSelector('#ref-drawer[data-active-field="claudin"] .ref-panel', { timeout: 3000 });
+  const panel = await page.locator('#ref-drawer[data-active-field="claudin"] .ref-panel').innerText();
   assert(panel.includes('75%') && (await toggle.innerText()).includes('Hide criteria'), 'the claudin criteria did not open');
   await shot('gastric-claudin-criteria');
   await toggle.click();
@@ -2754,14 +2754,14 @@ await check('Dermatoses: a skin punch under a GVHD history opens the form on the
   assert(await shows('lerner') && await shows('gvhdFeatures') && !(await shows('dx')), 'the GVHD fields are not the ones showing');
   const gallery = async (id, expected, name) => {
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
-    await page.waitForSelector(`.field[data-field="${id}"] .ref-panel img`, { timeout: 5000 });
-    const pics = page.locator(`.field[data-field="${id}"] .ref-panel img`);
+    await page.waitForSelector(`#ref-drawer[data-active-field="${id}"] .ref-panel img`, { timeout: 5000 });
+    const pics = page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel img`);
     const n = await pics.count();
     assert(n === expected, `${id} gallery holds ${n} photos, expected ${expected}`);
     for (let i = 0; i < n; i++) await pics.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-    await page.waitForFunction((fid) => [...document.querySelectorAll(`.field[data-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
-    await page.locator(`.field[data-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
-    const words = await page.locator(`.field[data-field="${id}"] .ref-panel`).first().innerText();
+    await page.waitForFunction((fid) => [...document.querySelectorAll(`#ref-drawer[data-active-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
+    await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
+    const words = await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel`).first().innerText();
     if (name) await shot(name);
     await page.locator(`.field[data-field="${id}"] .ref-toggle`).first().click();
     return words;
@@ -2821,10 +2821,10 @@ await check('sentinel node: Breast criteria from a pasted line; category, extent
   report = await reportText();
   assert(report.includes('Extranodal extension is present, extending more than 2 mm beyond the lymph node capsule.') && report.includes('extranodal extension present (more than 2 mm)'), `extent missing: ${report.slice(-500)}`);
   await page.locator('.field[data-field="criteria"] .ref-toggle').first().click();
-  await page.waitForSelector('.field[data-field="criteria"] .ref-panel', { timeout: 5000 });
-  const panel = await page.locator('.field[data-field="criteria"] .ref-panel').first().innerText();
+  await page.waitForSelector('#ref-drawer[data-active-field="criteria"] .ref-panel', { timeout: 5000 });
+  const panel = await page.locator('#ref-drawer[data-active-field="criteria"] .ref-panel').first().innerText();
   assert(panel.includes('Macrometastasis: more than 2 mm.') && panel.includes('pN0(i+)') && panel.includes('no isolated tumour cell category'), `criteria panel text: ${panel.slice(0, 300)}`);
-  await page.locator('.field[data-field="criteria"] .ref-panel').first().scrollIntoViewIfNeeded();
+  await page.locator('#ref-drawer[data-active-field="criteria"] .ref-panel').first().scrollIntoViewIfNeeded();
   await shot('sentinel-criteria-panel');
   await page.locator('.field[data-field="criteria"] .ref-toggle').first().click();
   await pickField('result', 'Isolated tumour cells');
@@ -2931,10 +2931,10 @@ await check('vulval carcinoma: a pasted excision with a vulval carcinoma history
   assert(report.includes('METASTATIC CARCINOMA (1/1); largest deposit 3 mm; no extranodal extension') && !/macrometastasis/.test(report), `groin node diagnosis: ${report.slice(-300)}`);
   assert((await checksText()).includes('This node alone: pN1a (AJCC 9th edition).'), `pN1a note missing: ${await checksText()}`);
   await page.locator('.field[data-field="criteria"] .ref-toggle').first().click();
-  await page.waitForSelector('.field[data-field="criteria"] .ref-panel', { timeout: 5000 });
-  const panel = await page.locator('.field[data-field="criteria"] .ref-panel').first().innerText();
+  await page.waitForSelector('#ref-drawer[data-active-field="criteria"] .ref-panel', { timeout: 5000 });
+  const panel = await page.locator('#ref-drawer[data-active-field="criteria"] .ref-panel').first().innerText();
   assert(panel.includes('Vulval carcinoma: the largest deposit'), `criteria panel text: ${panel.slice(0, 400)}`);
-  await page.locator('.field[data-field="criteria"] .ref-panel').first().scrollIntoViewIfNeeded();
+  await page.locator('#ref-drawer[data-active-field="criteria"] .ref-panel').first().scrollIntoViewIfNeeded();
   await shot('vulva-groin-sentinel');
   await page.locator('.field[data-field="criteria"] .ref-toggle').first().click();
   return 'excision line with a vulval SCC history opens Vulva Ca, left, wide excision; pattern for SCC only; depth both ways; pT1b pN0(sn) printed with the option; stage group IB in Checks; groin sentinel node on the vulval criteria, 0.2 mm ITC check, 3 mm pN1a note, criteria panel';
@@ -2960,19 +2960,19 @@ await check('vulval carcinoma galleries: eight panels open with their photograph
     const label = (await toggle.innerText()).trim();
     assert(label.endsWith(expected ? `Compare photos (${expected})` : 'Show criteria'), `${id} toggle reads "${label}"`);
     await toggle.click();
-    await page.waitForSelector(`.field[data-field="${id}"] .ref-panel`, { timeout: 5000 });
-    const pics = page.locator(`.field[data-field="${id}"] .ref-panel img`);
+    await page.waitForSelector(`#ref-drawer[data-active-field="${id}"] .ref-panel`, { timeout: 5000 });
+    const pics = page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel img`);
     const n = await pics.count();
     assert(n === expected, `${id} gallery holds ${n} photos, expected ${expected}`);
     for (let i = 0; i < n; i++) await pics.nth(i).scrollIntoViewIfNeeded();   // the photos load lazily
-    if (n) await page.waitForFunction((fid) => [...document.querySelectorAll(`.field[data-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
-    const anchors = await page.locator(`.field[data-field="${id}"] .ref-links a`).evaluateAll((as) => as.map((a) => ({ href: a.href, target: a.target, rel: a.rel, text: a.textContent })));
+    if (n) await page.waitForFunction((fid) => [...document.querySelectorAll(`#ref-drawer[data-active-field="${fid}"] .ref-panel img`)].every((i) => i.complete && i.naturalWidth > 0), id, { timeout: 8000 });
+    const anchors = await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-links a`).evaluateAll((as) => as.map((a) => ({ href: a.href, target: a.target, rel: a.rel, text: a.textContent })));
     assert(anchors.length === links, `${id} lists ${anchors.length} ExpertPath links, expected ${links}`);
     for (const a of anchors) assert(a.href.startsWith('https://app.expertpath.com/document/') && a.target === '_blank' && a.rel.includes('noopener') && a.text.startsWith('ExpertPath: '), `${id} link ${JSON.stringify(a)}`);
     const srcs = await pics.evaluateAll((is) => is.map((i) => i.src));
     assert(srcs.every((s) => !/expertpath/i.test(s)), `${id} shows an image from ExpertPath`);
-    const words = await page.locator(`.field[data-field="${id}"] .ref-panel`).first().innerText();
-    await page.locator(`.field[data-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
+    const words = await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel`).first().innerText();
+    await page.locator(`#ref-drawer[data-active-field="${id}"] .ref-panel`).first().scrollIntoViewIfNeeded();
     if (name) await shot(name);
     await toggle.click();
     return words;
@@ -3592,14 +3592,14 @@ await check('breast biomarkers HER2 DISH reference gallery renders and lightbox 
     assert(closedLabel.endsWith('Compare photos (3)'), `dishCounts toggle reads "${closedLabel}"`);
 
     await toggle.click();
-    await page.waitForSelector('.field[data-field="dishCounts"] .ref-panel img', { timeout: 5000 });
+    await page.waitForSelector('#ref-drawer[data-active-field="dishCounts"] .ref-panel img', { timeout: 5000 });
     const openLabel = (await toggle.innerText()).trim();
     assert(openLabel.endsWith('Hide photos (3)'), `dishCounts open toggle reads "${openLabel}"`);
 
-    const pics = page.locator('.field[data-field="dishCounts"] .ref-panel img');
+    const pics = page.locator('#ref-drawer[data-active-field="dishCounts"] .ref-panel img');
     assert((await pics.count()) === 3, `dishCounts panel holds ${await pics.count()} photos, expected 3`);
     for (let i = 0; i < 3; i++) await pics.nth(i).scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('.field[data-field="dishCounts"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+    await page.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="dishCounts"] .ref-panel img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
 
     await pics.first().click();
     await page.waitForSelector('#ref-lightbox[open]', { timeout: 3000 });
@@ -3800,13 +3800,13 @@ await check('Cytology completion suite: respiratory, joint fluid and CSF intake 
   await page.setViewportSize({ width: 1440, height: 950 });
   const verifyGallery = async (fieldId, minPhotos) => {
     await page.locator(`.field[data-field="${fieldId}"] .ref-toggle`).first().click();
-    await page.waitForSelector(`.field[data-field="${fieldId}"] .ref-panel img`, { timeout: 5000 });
-    const pics = page.locator(`.field[data-field="${fieldId}"] .ref-panel img`);
+    await page.waitForSelector(`#ref-drawer[data-active-field="${fieldId}"] .ref-panel img`, { timeout: 5000 });
+    const pics = page.locator(`#ref-drawer[data-active-field="${fieldId}"] .ref-panel img`);
     const n = await pics.count();
     assert(n >= minPhotos, `${fieldId} gallery holds ${n} photos, expected >= ${minPhotos}`);
     for (let i = 0; i < n; i++) await pics.nth(i).scrollIntoViewIfNeeded();
     await page.waitForFunction(
-      (fid) => [...document.querySelectorAll(`.field[data-field="${fid}"] .ref-panel img`)].every((im) => im.complete && im.naturalWidth > 0),
+      (fid) => [...document.querySelectorAll(`#ref-drawer[data-active-field="${fid}"] .ref-panel img`)].every((im) => im.complete && im.naturalWidth > 0),
       fieldId,
       { timeout: 8000 }
     );
@@ -4080,12 +4080,12 @@ await check('PathExam Reference Bridge, offline QR, Living Guidelines toggle & 4
   const mySlidesBtn = page.locator('#part-panel .ref-toggle.pathexam-only').first();
   assert(await mySlidesBtn.count() === 1, 'skin_cyst missing My slides toggle on primary diagnosis field');
   await mySlidesBtn.click();
-  await page.waitForSelector('#part-panel .pathexam-strip .pathexam-strip-actions', { timeout: 5000 });
-  const stripTxt = await page.locator('#part-panel .pathexam-strip').first().innerText();
+  await page.waitForSelector('#ref-drawer .pathexam-strip .pathexam-strip-actions', { timeout: 5000 });
+  const stripTxt = await page.locator('#ref-drawer .pathexam-strip').first().innerText();
   assert(/PathExam|slides|Scan gap/i.test(stripTxt), `PathExam strip missing expected text: ${stripTxt}`);
 
   // 2. Offline SVG QR modal opens cleanly from PathExam strip
-  const qrBtn = page.locator('#part-panel .pathexam-strip button', { hasText: 'QR for iPad' }).first();
+  const qrBtn = page.locator('#ref-drawer .pathexam-strip button', { hasText: 'QR for iPad' }).first();
   await qrBtn.waitFor({ state: 'visible', timeout: 5000 });
   await qrBtn.click();
   await page.waitForSelector('#dlg-pathexam-qr[open] .obs-qr-svg svg', { timeout: 5000 });
@@ -4310,17 +4310,17 @@ await check('Private Reference Atlas loads from Drive, hydrates unillustrated te
   await toggle.waitFor({ state: 'visible', timeout: 5000 });
   assert((await toggle.innerText()).includes('Compare photos (1)'), `expected Compare photos (1), got "${await toggle.innerText()}"`);
   await toggle.click();
-  await tab.waitForSelector('[data-field="serosa"] .ref-panel .ref-atlas-img', { timeout: 5000 });
+  await tab.waitForSelector('#ref-drawer[data-active-field="serosa"] .ref-panel .ref-atlas-img', { timeout: 5000 });
 
   // Wait for Drive media blob hydration
   await tab.waitForFunction(() => {
-    const im = document.querySelector('[data-field="serosa"] .ref-panel .ref-atlas-img');
+    const im = document.querySelector('#ref-drawer[data-active-field="serosa"] .ref-panel .ref-atlas-img');
     return im && im.src.startsWith('blob:') && !im.classList.contains('ref-img-loading');
   }, { timeout: 5000 });
-  assert((await tab.locator('[data-field="serosa"] .ref-source-pill').innerText()).trim() === 'ExpertPath', 'source pill missing');
+  assert((await tab.locator('#ref-drawer[data-active-field="serosa"] .ref-source-pill').innerText()).trim() === 'ExpertPath', 'source pill missing');
 
   // Open Lightbox and confirm hydrated blob renders cleanly
-  await tab.locator('[data-field="serosa"] .ref-panel .ref-atlas-img').click();
+  await tab.locator('#ref-drawer[data-active-field="serosa"] .ref-panel .ref-atlas-img').click();
   await tab.waitForSelector('#ref-lightbox[open]', { timeout: 3000 });
   await tab.waitForFunction(() => {
     const im = document.querySelector('#ref-lightbox .ref-lightbox-img');
@@ -4343,12 +4343,88 @@ await check('Private Reference Atlas loads from Drive, hydrates unillustrated te
     hasCache: await window.caches.has('signout-ref-atlas-v1')
   }));
   assert(leftover.ls === null && leftover.hasCache === false, `private atlas cache survived sign-out: ${JSON.stringify(leftover)}`);
+  assert(await tab.locator('#ref-drawer').isHidden(), 'private drawer remained open after sign-out');
   assert((await tab.locator('[data-field="serosa"] .ref-toggle').count()) === 0, 'private gallery remained visible after sign-out');
 
   const fatalTab = tabErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatalTab.length === 0, `console errors in Private Reference Atlas tab: ${fatalTab.join('; ')}`);
   await ctx.close();
   return 'gallbladder synthesised from Drive manifest, hydrated to blob URL + Lightbox + ExpertPath pill, wiped cleanly on Sign out';
+});
+
+await check('Slide-over Reference Atlas Drawer: part-header Atlas, multi-field tabs, entity pills, Choose option, Compare 2, caption clamp & Esc', async () => {
+  await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(450);
+
+  // Switch to Liver (medical) which has multiple illustrated fields
+  await page.click('#btn-palette');
+  await page.waitForSelector('#dlg-palette[open]', { timeout: 3000 });
+  await page.fill('#palette-search', 'liver (medical)');
+  await page.waitForTimeout(150);
+  await page.locator('#palette-list [data-template="liver_biopsy"]').first().click();
+  await page.waitForTimeout(400);
+
+  // Part-header Atlas button opens docked right-hand drawer without nesting any inline .ref-panel
+  const atlasBtn = page.locator('#btn-part-atlas');
+  await atlasBtn.waitFor({ state: 'visible', timeout: 5000 });
+  assert((await atlasBtn.innerText()).includes('Atlas ('), `unexpected Atlas button text: "${await atlasBtn.innerText()}"`);
+  await atlasBtn.click();
+  await page.waitForSelector('#ref-drawer .ref-panel', { timeout: 5000 });
+  assert((await page.locator('#part-panel .ref-panel').count()) === 0, 'inline .ref-panel should not mount inside #part-panel');
+  assert(await page.locator('#report.is-ref-drawer-open').count() === 1, '#report missing .is-ref-drawer-open');
+
+  // Switch drawer tab to Pattern (which has 4 selectable pattern groups + Choose button)
+  const patternTab = page.locator('#ref-drawer .ref-drawer-tab[data-ref-tab="pattern"]');
+  await patternTab.waitFor({ state: 'visible', timeout: 5000 });
+  await patternTab.click();
+  await page.waitForSelector('#ref-drawer[data-active-field="pattern"] .ref-drawer-pill', { timeout: 5000 });
+
+  // Filter via an entity pill, then back to All
+  const pills = page.locator('#ref-drawer .ref-drawer-pill');
+  const pillCount = await pills.count();
+  assert(pillCount >= 4, `expected >=4 entity pills on liver pattern, got ${pillCount}`);
+  await pills.nth(2).click();
+  await page.waitForTimeout(150);
+  assert((await page.locator('#ref-drawer .ref-group').count()) === 1, 'entity pill did not filter to 1 group');
+  await pills.first().click();
+  await page.waitForTimeout(150);
+  assert((await page.locator('#ref-drawer .ref-group').count()) >= 3, 'All pill did not restore groups');
+
+  // Choose button inside drawer updates the form selection and highlights Selected
+  const chooseBtn = page.locator('#ref-drawer .ref-choose-btn').first();
+  await chooseBtn.waitFor({ state: 'visible', timeout: 4000 });
+  const chooseText = (await chooseBtn.innerText()).trim();
+  assert(chooseText.startsWith('Choose "'), `expected Choose button wording, got "${chooseText}"`);
+  await chooseBtn.click();
+  await page.waitForTimeout(200);
+  assert((await page.locator('#ref-drawer .ref-selected-pill').count()) >= 1, 'Selected badge missing after Choose click');
+
+  // Compare 2 tray pins 2 plates side-by-side
+  await page.locator('#ref-drawer .ref-drawer-cmpbtn').click();
+  await page.waitForSelector('#ref-drawer .ref-compare-tray', { timeout: 3000 });
+  const cmpButtons = page.locator('#ref-drawer .ref-card-cmp');
+  assert((await cmpButtons.count()) >= 2, 'Compare buttons missing on plate cards');
+  await cmpButtons.nth(0).click();
+  await cmpButtons.nth(1).click();
+  await page.waitForTimeout(150);
+  const cmpLabel = (await page.locator('#ref-drawer .ref-compare-label').innerText()).trim();
+  assert(cmpLabel.includes('(2/2)'), `expected (2/2) in Compare 2 tray, got "${cmpLabel}"`);
+
+  // Caption clamp + More… expansion (if a long caption is present)
+  const moreBtns = page.locator('#ref-drawer .ref-more-btn');
+  if (await moreBtns.count()) {
+    await moreBtns.first().click();
+    await page.waitForTimeout(100);
+    assert((await moreBtns.first().innerText()).trim() === 'Less', 'More button did not expand caption to Less');
+  }
+
+  // Esc closes the drawer and restores the Live Report column
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  assert(await page.locator('#ref-drawer').isHidden(), '#ref-drawer did not close on Escape');
+  assert(await page.locator('#report-blocks').isVisible(), '#report-blocks not visible after Escape');
+
+  return `Atlas button, ${pillCount} entity pills, ${chooseText}, Compare 2 (2/2), clamp toggle, and Esc close verified`;
 });
 
 await check('no console error accumulated across the whole run', async () => {

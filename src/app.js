@@ -144,6 +144,12 @@ const loadRefAtlas = makeLazyLoader(async () => {
   return refAtlasMod;
 });
 
+let refDrawerMod = null;
+const loadRefDrawer = makeLazyLoader(async () => {
+  refDrawerMod = await import('./refdrawer.js');
+  return refDrawerMod;
+});
+
 // Festive / Seasonal Mode visual engine (src/festive.js) loads lazily only when enabled or opened,
 // keeping startup request count unchanged when Festive Mode is off (the default).
 let festiveMod = null;
@@ -372,6 +378,8 @@ const nodes = {
   macroPanel: $('#macro-panel'),
   options: $('#case-options'),
   blocks: $('#report-blocks'),
+  refDrawer: $('#ref-drawer'),
+  refDrawerBackdrop: $('#ref-drawer-backdrop'),
   copyDx: $('#btn-copy-dx'),
   copyReport: $('#btn-copy-report'),
   revertAll: $('#btn-revert-edits'),
@@ -707,6 +715,9 @@ function persistPicker() {
 async function newCase(schemaId) {
   const { schema: s } = await ensureTemplate(schemaId);
   noteUsed(schemaId);
+  refDrawerState.open = false;
+  refDrawerState.comparePlates = [];
+  refDrawerState.activeGroupIdx = 'all';
   setCase(createCase(s), 0);
 }
 
@@ -747,6 +758,11 @@ async function setPartTemplate(i, id) {
   const { schema: s } = await ensureTemplate(id);
   noteUsed(id);
   markDirty();
+  if (i === state.activePart) {
+    refDrawerState.open = false;
+    refDrawerState.comparePlates = [];
+    refDrawerState.activeGroupIdx = 'all';
+  }
   const own = parts.filter((p, j) => j < i && templateIdOf(state.caseState, p) === id).length; // position within that template
   const keepLink = !!parts[i].linked && (Object.values(pairedTemplates()).includes(id) || (i > 0 && (hostGen(parts[i - 1])?.PAIR_TARGETS || []).includes(id)));
   const row = carriedRow(parts[i]);
@@ -1004,6 +1020,7 @@ function render() {
   renderPanel();
   renderOptions();
   renderReport();
+  renderRefDrawer();
   const inUse = schemasInUse();
   const label = inUse.length === 1 ? `${inUse[0].name} · v${inUse[0].version}` : `Mixed: ${inUse.map((s) => s.shortName || s.name).join(' + ')}`;
   nodes.statusTemplate.textContent = `${label} · ${state.caseState.parts.length} part${state.caseState.parts.length === 1 ? '' : 's'}`;
@@ -1187,6 +1204,14 @@ function initHeaderElevation() {
 
 document.addEventListener('click', (e) => { if (sysmenu.open && !e.target.closest('.sys')) closeSysmenu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sysmenu.open) closeSysmenu(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !refDrawerState.open) return;
+  if (document.querySelector('dialog[open]')) return;
+  if (e.target?.closest?.('.block.editing')) return;
+  e.preventDefault();
+  closeReferenceDrawer();
+});
+nodes.refDrawerBackdrop?.addEventListener('click', () => closeReferenceDrawer());
 
 // ---------- template palette (Cmd/Ctrl-K, "/", Resections ▾) ----------
 const palette = { mode: {}, items: [], index: 0 };
@@ -1420,10 +1445,19 @@ function labelFor(field, value) {
   return schema()?.style?.british ? britishise(value) : value;
 }
 
-// Optional per-field visual reference (schema `field.reference`) and PathExam Reference Bridge:
-// a collapsible comparison panel showing your own PathExam reference slides + annotated open-licence
-// photomicrographs with morphological criteria and licence credits. Open state is kept per field.
-const openReferences = new Set();
+// Optional per-field visual reference (schema `field.reference` + private Drive Reference Atlas) and
+// PathExam Reference Bridge: rendered inside a docked Slide-over Reference Atlas Drawer (`#ref-drawer`
+// in the Report column on desktop, fixed slide-over sheet on narrow screens) so the Histology form
+// never expands inline or jumps while comparing photomicrographs.
+const refDrawerState = {
+  open: false,
+  partLabel: '',
+  fieldId: '',
+  activeGroupIdx: 'all',
+  compareMode: false,
+  comparePlates: [],
+  expandedCaptions: new Set()
+};
 const PATHEXAM_PRIMARY_IDS = /^(histType|histologicType|dx|diagnosis|primaryDx|mainDx|whoType|tumourType|tumorType|lesionType|polypType|adenomaType|cystType|entity|lesion|bethesda|milan|paris|tis|psc|category|interpretation|cytologyDx|histology|finding|findings|pattern|disease|pathology|condition|leiomyomaType|inflammation|gtd|dxFamily)$/i;
 
 function templateSystemInfo(part) {
@@ -1487,11 +1521,82 @@ function hasReferenceDrawer(field, part) {
   return firstDx ? firstDx.id === field.id : false;
 }
 
+function refPhotoCount(ref) {
+  return (ref?.groups || []).reduce((n, g) => n + (g.images?.length || 0), 0);
+}
+
+/** Visible reference-bearing fields on `part` (used for the part-header Atlas button and drawer tabs). */
+function visibleReferenceFields(part) {
+  if (!part) return [];
+  const sc = schemaOf(part);
+  if (!sc || !Array.isArray(sc.fields)) return [];
+  const out = [];
+  for (const f of sc.fields) {
+    if (!isVisible(f, part.values)) continue;
+    const ref = resolvedRefFor(f, part);
+    if (!ref) continue;
+    out.push({ field: f, label: f.label || f.id, ref, photoCount: refPhotoCount(ref) });
+  }
+  return out;
+}
+
+function isRefDrawerOpenFor(part, fieldId) {
+  return Boolean(refDrawerState.open && part && refDrawerState.partLabel === part.label && refDrawerState.fieldId === fieldId);
+}
+
+function closeReferenceDrawer({ rerender = true } = {}) {
+  if (!refDrawerState.open) return;
+  refDrawerState.open = false;
+  refDrawerState.activeGroupIdx = 'all';
+  if (rerender && state.caseState) render();
+  else renderRefDrawer();
+}
+
+function openReferenceDrawer(part, fieldId, { toggle = true } = {}) {
+  if (!part || !fieldId) return;
+  if (toggle && isRefDrawerOpenFor(part, fieldId)) {
+    closeReferenceDrawer();
+    return;
+  }
+  const switching = refDrawerState.partLabel !== part.label || refDrawerState.fieldId !== fieldId;
+  refDrawerState.open = true;
+  refDrawerState.partLabel = part.label;
+  refDrawerState.fieldId = fieldId;
+  if (switching) {
+    refDrawerState.activeGroupIdx = 'all';
+  }
+  render();
+}
+
+/** Compact part-header Atlas button opening all visible reference galleries for the active part. */
+function partAtlasButton(part) {
+  const refs = visibleReferenceFields(part);
+  if (!refs.length) return null;
+  const totalPhotos = refs.reduce((n, r) => n + r.photoCount, 0);
+  const open = refDrawerState.open && refDrawerState.partLabel === part.label;
+  const label = totalPhotos > 0 ? `Atlas (${totalPhotos})` : 'Atlas';
+  return el('button', {
+    type: 'button',
+    id: 'btn-part-atlas',
+    class: `btn small ref-atlas-btn${open ? ' is-open' : ''}`,
+    'aria-expanded': String(open),
+    title: open
+      ? 'Close Reference Atlas drawer and return to Report (Esc)'
+      : `Browse all ${refs.length} reference ${refs.length === 1 ? 'gallery' : 'galleries'} for this template in the side drawer`,
+    onclick: () => {
+      if (open) {
+        closeReferenceDrawer();
+      } else {
+        openReferenceDrawer(part, refs[0].field.id, { toggle: false });
+      }
+    }
+  }, el('span', { 'aria-hidden': 'true', text: '\u25e7' }), document.createTextNode(label));
+}
+
 function referenceToggle(field, part) {
   if (!hasReferenceDrawer(field, part)) return null;
   const ref = resolvedRefFor(field, part);
-  const key = `${part.label}:${field.id}`;
-  const open = openReferences.has(key);
+  const open = isRefDrawerOpenFor(part, field.id);
   if (!ref) {
     // Primary diagnosis field without an open-licence photo gallery yet: show compact My slides toggle.
     let slideSuffix = '';
@@ -1509,116 +1614,166 @@ function referenceToggle(field, part) {
     return el('button', {
       type: 'button', class: 'ref-toggle pathexam-only', 'aria-expanded': String(open),
       title: 'Open your matched PathExam reference slides, QR for iPad, or flag as a scan gap',
-      onclick: () => {
-        if (openReferences.has(key)) openReferences.delete(key);
-        else openReferences.add(key);
-        render();
-      }
-    }, el('span', { 'aria-hidden': 'true', text: '◧' }), document.createTextNode(label));
+      onclick: () => openReferenceDrawer(part, field.id, { toggle: true })
+    }, el('span', { 'aria-hidden': 'true', text: '\u25e7' }), document.createTextNode(label));
   }
-  // A panel without images (the gastric polyp and biomarker criteria) is labelled for what it holds.
-  const photoCount = (ref.groups || []).reduce((n, g) => n + (g.images?.length || 0), 0);
+  // A panel without images (criteria-only) is labelled for what it holds.
+  const photoCount = refPhotoCount(ref);
   const label = photoCount > 0
     ? (open ? `Hide photos (${photoCount})` : `Compare photos (${photoCount})`)
     : (open ? 'Hide criteria' : 'Show criteria');
   return el('button', {
     type: 'button', class: 'ref-toggle', 'aria-expanded': String(open),
-    title: ref.title || (photoCount > 0 ? 'Show reference images' : 'Show reference criteria'),
-    onclick: () => {
-      if (openReferences.has(key)) openReferences.delete(key);
-      else openReferences.add(key);
-      render();
-    }
-  }, el('span', { 'aria-hidden': 'true', text: '◧' }), document.createTextNode(label));
+    title: ref.title || (photoCount > 0 ? 'Show reference images in side drawer' : 'Show reference criteria in side drawer'),
+    onclick: () => openReferenceDrawer(part, field.id, { toggle: true })
+  }, el('span', { 'aria-hidden': 'true', text: '\u25e7' }), document.createTextNode(label));
 }
 
-function referencePanel(field, part) {
-  if (!hasReferenceDrawer(field, part) || !openReferences.has(`${part.label}:${field.id}`)) return null;
-  const ref = resolvedRefFor(field, part);
-  const panel = el('div', { class: 'ref-panel', role: 'region', 'aria-label': ref?.title || `${field.label} reference` });
-
-  // Top PathExam Reference Strip (hydrated in-place once observatoryui.js loads so gallery images stay mounted)
+function buildPathExamStripForField(field, part, ref) {
+  const isDiagField = PATHEXAM_PRIMARY_IDS.test(field.id) || !ref;
+  if (!isDiagField) return null;
   const info = templateSystemInfo(part);
   const selectedOpt = selectedOptionForField(field, part);
-  const isDiagField = PATHEXAM_PRIMARY_IDS.test(field.id) || !ref;
-  if (isDiagField) {
-    const stripArgs = {
-      templateId: info.tplId,
-      templateName: info.tplName,
-      option: selectedOpt,
-      system: info.system,
-      isCytology: info.isCytology,
-      pathExamState: state.pathexam.state,
-      pathExamIndex: state.pathexam.index,
-      settings: loadPathExamSettings(),
-      onFlag: (flag) => flagEntityToScan(flag),
-      onPin: (pinArgs) => openPathExamPinModal(pinArgs),
-      onOpenSettings: () => openSettings(),
-      onOpenObservatory: (tab) => openObservatory(tab)
-    };
-    if (obsUiMod) {
-      panel.append(obsUiMod.buildPathExamDrawerStrip(stripArgs));
-    } else {
-      const slot = el('div', { class: 'pathexam-strip' }, el('span', { class: 'pathexam-strip-meta', text: 'Loading PathExam reference strip…' }));
-      panel.append(slot);
-      loadObservatoryUi().then((mod) => {
-        if (slot.isConnected) slot.replaceWith(mod.buildPathExamDrawerStrip(stripArgs));
-      }).catch(() => {});
-    }
+  const stripArgs = {
+    templateId: info.tplId,
+    templateName: info.tplName,
+    option: selectedOpt,
+    system: info.system,
+    isCytology: info.isCytology,
+    pathExamState: state.pathexam.state,
+    pathExamIndex: state.pathexam.index,
+    settings: loadPathExamSettings(),
+    onFlag: (flag) => flagEntityToScan(flag),
+    onPin: (pinArgs) => openPathExamPinModal(pinArgs),
+    onOpenSettings: () => openSettings(),
+    onOpenObservatory: (tab) => openObservatory(tab)
+  };
+  if (obsUiMod) return obsUiMod.buildPathExamDrawerStrip(stripArgs);
+  const slot = el('div', { class: 'pathexam-strip' }, el('span', { class: 'pathexam-strip-meta', text: 'Loading PathExam reference strip\u2026' }));
+  loadObservatoryUi().then((mod) => {
+    if (slot.isConnected) slot.replaceWith(mod.buildPathExamDrawerStrip(stripArgs));
+  }).catch(() => {});
+  return slot;
+}
+
+function hideRefDrawerDom() {
+  if (nodes.refDrawer) {
+    nodes.refDrawer.hidden = true;
+    nodes.refDrawer.replaceChildren();
+    delete nodes.refDrawer.dataset.activeField;
+    delete nodes.refDrawer.dataset.drawerScope;
+  }
+  if (nodes.refDrawerBackdrop) nodes.refDrawerBackdrop.hidden = true;
+  if (nodes.cols?.report) nodes.cols.report.classList.remove('is-ref-drawer-open');
+  if (nodes.workspace) delete nodes.workspace.dataset.refDrawer;
+}
+
+function renderRefDrawer() {
+  if (!nodes.refDrawer) return;
+  if (!refDrawerState.open || !state.caseState) {
+    hideRefDrawerDom();
+    return;
+  }
+  const part = activePart();
+  const sc = part ? schemaOf(part) : null;
+  if (!part || !sc || !Array.isArray(sc.fields)) {
+    refDrawerState.open = false;
+    hideRefDrawerDom();
+    return;
   }
 
-  if (!ref) return panel;
-  if (ref.title) panel.append(el('div', { class: 'ref-title', text: ref.title }));
-  if (ref.intro) panel.append(el('p', { class: 'ref-intro', text: ref.intro }));
-  // `noteTop` is for a summary the reader needs before the criteria (the Gleason Grade Group key); `note` stays a footnote.
-  if (ref.noteTop) panel.append(el('p', { class: 'ref-note ref-note-top', text: ref.noteTop }));
-  const groups = ref.groups || [];
-  const items = [];
-  for (const g of groups) {
-    for (const im of g.images || []) items.push({ im, heading: g.heading });
+  // If the user switched parts or templates, close cleanly if the old field no longer applies.
+  const refs = visibleReferenceFields(part);
+  let field = sc.fields.find((f) => f.id === refDrawerState.fieldId && isVisible(f, part.values) && hasReferenceDrawer(f, part)) || null;
+  if (!field && refDrawerState.partLabel === part.label && refs.length) {
+    field = refs[0].field;
+    refDrawerState.fieldId = field.id;
+    refDrawerState.activeGroupIdx = 'all';
   }
-  const hasPhotos = items.length > 0;
-  let imgCursor = 0;
-  panel.append(el('div', { class: 'ref-groups', style: `--ref-cols:${Math.min(groups.length || 1, ref.columns || 3)}` },
-    ...groups.map((g) => {
-      const textOnly = hasPhotos && !(g.images?.length);
-      return el('section', { class: `ref-group${textOnly ? ' ref-group-text-only' : ''}` },
-        textOnly
-          ? el('div', { class: 'ref-group-head' }, el('h4', { text: g.heading }), el('span', { class: 'ref-group-tag', text: 'Criteria only' }))
-          : el('h4', { text: g.heading }),
-        g.points?.length ? el('ul', { class: 'ref-points' }, ...g.points.map((t) => el('li', { text: t }))) : null,
-        ...(g.images || []).map((im) => {
-          const idx = imgCursor++;
-          const isPrivate = !!refAtlasMod?.hasPrivateDriveImage(im);
-          const imgEl = el('img', {
-            class: isPrivate ? 'ref-atlas-img' : '',
-            src: isPrivate ? (refAtlasMod.cachedPrivatePlateUrl(state.refAtlas.account || currentUser(), im.driveId) || refAtlasMod.PLACEHOLDER_SVG) : im.src,
-            alt: im.caption || g.heading,
-            loading: 'lazy',
-            decoding: 'async',
-            tabindex: '0',
-            role: 'button',
-            title: 'Enlarge',
-            onclick: () => openLightbox(items, idx),
-            onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(items, idx); } }
-          });
-          if (isPrivate) hydratePrivatePlate(imgEl, im);
-          return el('figure', { class: 'ref-figure' },
-            imgEl,
-            el('figcaption', {},
-              im.caption ? el('span', { class: 'ref-caption', text: im.caption }) : null,
-              im.credit || im.source ? el('span', { class: 'ref-credit' },
-                im.source ? el('span', { class: 'ref-source-pill', text: im.source }) : null,
-                im.credit ? (im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit)) : null,
-                im.license ? document.createTextNode(` · ${im.license}`) : null) : null));
-        }),
-        // `links` lead to further pages outside the app (the vulval carcinoma ExpertPath topics, which open
-        // with the reader's own subscription); the app shows their titles only, never their images.
-        g.links?.length ? el('ul', { class: 'ref-links' }, ...g.links.map((l) => el('li', {},
-          el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.label })))) : null);
-    })));
-  if (ref.note) panel.append(el('p', { class: 'ref-note', text: ref.note }));
-  return panel;
+  if (!field || refDrawerState.partLabel !== part.label) {
+    refDrawerState.open = false;
+    hideRefDrawerDom();
+    return;
+  }
+
+  if (nodes.cols?.report) nodes.cols.report.classList.add('is-ref-drawer-open');
+  if (nodes.workspace) nodes.workspace.dataset.refDrawer = 'true';
+  nodes.refDrawer.hidden = false;
+  if (nodes.refDrawerBackdrop) nodes.refDrawerBackdrop.hidden = false;
+
+  if (!refDrawerMod) {
+    nodes.refDrawer.replaceChildren(el('div', { class: 'ref-drawer-loading', text: 'Loading Reference Atlas\u2026' }));
+    loadRefDrawer().then(() => renderRefDrawer()).catch((err) => {
+      toast(`Could not load Reference Atlas drawer: ${err.message}`);
+      closeReferenceDrawer();
+    });
+    return;
+  }
+
+  const ref = resolvedRefFor(field, part);
+  const canChoose = field.type === 'select' || field.type === 'multiselect' || (!field.type && Array.isArray(field.options));
+  const fieldOpts = canChoose ? optionsFor(field, part.values) : [];
+  const acct = state.refAtlas.account || canonicalEmail(currentUser()) || 'local';
+
+  refDrawerMod.renderRefDrawerContent(nodes.refDrawer, {
+    el,
+    part,
+    field,
+    ref,
+    illustratedFields: refs,
+    drawerState: refDrawerState,
+    fieldOptions: fieldOpts,
+    labelForField: (opt) => labelFor(field, opt),
+    currentValue: part.values[field.id],
+    canChooseOption: canChoose,
+    pathExamStripNode: buildPathExamStripForField(field, part, ref),
+    isPrivateImage: (im) => !!refAtlasMod?.hasPrivateDriveImage(im),
+    cachedPrivateUrl: (driveId) => refAtlasMod?.cachedPrivatePlateUrl?.(acct, driveId) || '',
+    placeholderSvg: refAtlasMod?.PLACEHOLDER_SVG || '',
+    hydrateImage: (imgEl, im) => hydratePrivatePlate(imgEl, im),
+    onSelectField: (nextFieldId) => {
+      refDrawerState.fieldId = nextFieldId;
+      refDrawerState.activeGroupIdx = 'all';
+      render();
+    },
+    onSelectGroup: (groupIdx) => {
+      refDrawerState.activeGroupIdx = groupIdx;
+      renderRefDrawer();
+    },
+    onToggleCompareMode: () => {
+      refDrawerState.compareMode = !refDrawerState.compareMode;
+      renderRefDrawer();
+    },
+    onToggleComparePlate: (plateItem) => {
+      const exists = refDrawerState.comparePlates.some((x) => x.key === plateItem.key);
+      if (exists) {
+        refDrawerState.comparePlates = refDrawerState.comparePlates.filter((x) => x.key !== plateItem.key);
+      } else {
+        refDrawerState.comparePlates = [...refDrawerState.comparePlates.slice(-1), plateItem];
+      }
+      renderRefDrawer();
+    },
+    onClearCompare: () => {
+      refDrawerState.comparePlates = [];
+      renderRefDrawer();
+    },
+    onToggleCaption: (pKey) => {
+      if (refDrawerState.expandedCaptions.has(pKey)) refDrawerState.expandedCaptions.delete(pKey);
+      else refDrawerState.expandedCaptions.add(pKey);
+      renderRefDrawer();
+    },
+    onChooseOption: (opt, lbl) => {
+      if (field.type === 'multiselect') {
+        const cur = Array.isArray(part.values[field.id]) ? part.values[field.id] : [];
+        if (!cur.includes(opt)) setValue(field.id, toggleOption(field, cur, opt));
+      } else {
+        setValue(field.id, opt);
+      }
+      toast(`Chose "${lbl}"`);
+    },
+    onOpenLightbox: (items, idx) => openLightbox(items, idx),
+    onClose: () => closeReferenceDrawer()
+  });
 }
 
 // Full-size view of a reference image; Esc, the close button or a click outside the figure dismisses it.
@@ -1922,7 +2077,8 @@ function renderField(field, part, index, idPrefix = 'f') {
   const id = `${idPrefix}-${part.label}-${field.id}`;
   const value = part.values[field.id];
   const empty = field.type !== 'checkbox' && (Array.isArray(value) ? !value.length : value === undefined || value === null || value === '');
-  const wrap = el('div', { class: `field${visible ? '' : ' hidden'}${field.reference ? ' has-ref' : ''}${empty ? ' is-empty' : ''}`, 'data-field': field.id });
+  const hasRef = hasReferenceDrawer(field, part);
+  const wrap = el('div', { class: `field${visible ? '' : ' hidden'}${hasRef ? ' has-ref' : ''}${empty ? ' is-empty' : ''}`, 'data-field': field.id });
 
   if (field.type === 'text' || field.type === 'textarea' || field.type === 'number') {
     const input = el(field.type === 'textarea' ? 'textarea' : 'input', {
@@ -1954,21 +2110,17 @@ function renderField(field, part, index, idPrefix = 'f') {
     if (field.suffix) input.dataset.suffix = field.suffix;
     input.value = value ?? '';
     wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id),
-      field.reference ? el('div', { class: 'field-control' }, input, referenceToggle(field, part)) : input);
-    const refPanel = referencePanel(field, part);
-    if (refPanel) wrap.append(refPanel);
+      hasRef ? el('div', { class: 'field-control' }, input, referenceToggle(field, part)) : input);
     return wrap;
   }
 
   if (field.type === 'checkbox') {
     const input = el('input', { type: 'checkbox', id, onchange: (e) => setValue(field.id, e.target.checked) });
     input.checked = !!value;
-    const control = field.reference
+    const control = hasRef
       ? el('div', { class: 'field-control' }, input, referenceToggle(field, part))
       : el('div', {}, input);
     wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id), control);
-    const refPanel = referencePanel(field, part);
-    if (refPanel) wrap.append(refPanel);
     return wrap;
   }
 
@@ -1986,10 +2138,8 @@ function renderField(field, part, index, idPrefix = 'f') {
     }, el('span', { class: 'key', text: String(i + 1) }), document.createTextNode(labelFor(field, opt)))));
     wrap.append(appendSlideJump(el('div', { class: 'field-label', id: `${id}-label`, text: field.label },
       el('span', { class: 'field-hint', text: ' (tick all that apply)' })), part, field.id),
-      hasReferenceDrawer(field, part) ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
+      hasRef ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
     if (field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
-    const refPanel = referencePanel(field, part);
-    if (refPanel) wrap.append(refPanel);
     return wrap;
   }
   if (options.length <= 6) {
@@ -2003,9 +2153,7 @@ function renderField(field, part, index, idPrefix = 'f') {
       type: 'button', class: 'chip', 'aria-pressed': String(opt === value), onclick: () => setValue(field.id, opt)
     }, el('span', { class: 'key', text: String(i + 1) }), document.createTextNode(labelFor(field, opt)))));
     wrap.append(appendSlideJump(el('div', { class: 'field-label', id: `${id}-label`, text: field.label }), part, field.id),
-      hasReferenceDrawer(field, part) ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
-    const refPanel = referencePanel(field, part);
-    if (refPanel) wrap.append(refPanel);
+      hasRef ? el('div', { class: 'field-control' }, group, referenceToggle(field, part)) : group);
     return wrap;
   }
 
@@ -2031,12 +2179,10 @@ function renderField(field, part, index, idPrefix = 'f') {
     ...(grouped || options.map(optionNode)));
   syncSelectTitle(select);
   wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id),
-    hasReferenceDrawer(field, part) ? el('div', { class: 'field-control' }, select, referenceToggle(field, part)) : select);
+    hasRef ? el('div', { class: 'field-control' }, select, referenceToggle(field, part)) : select);
   // Help prints under a grouped list only: the boundary between the groups is what it explains, and the
   // older selects keep their help as schema notes.
   if (grouped && field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
-  const refPanel = referencePanel(field, part);
-  if (refPanel) wrap.append(refPanel);
   return wrap;
 }
 
@@ -2100,8 +2246,9 @@ function dishCounterField(field, part) {
     columns.push(col);
   }
   showClear(stored);
+  const hasRef = hasReferenceDrawer(field, part);
   const actions = el('div', { class: 'dish-actions' },
-    field.reference ? referenceToggle(field, part) : null,
+    hasRef ? referenceToggle(field, part) : null,
     el('button', {
       type: 'button', class: 'btn ghost small', text: 'Add 10 nuclei', title: 'Extend the grid for a longer count or a second population',
       onclick: () => {
@@ -2113,11 +2260,9 @@ function dishCounterField(field, part) {
     }),
     clear);
   paintDishSummary(summary, part.values);
-  const wrap = el('div', { class: `field dish-calc${field.reference ? ' has-ref' : ''}`, 'data-field': field.id },
+  const wrap = el('div', { class: `field dish-calc${hasRef ? ' has-ref' : ''}`, 'data-field': field.id },
     el('div', { class: 'dish-head' }, el('div', { class: 'field-label', id: `${id}-label`, text: field.label }), actions));
   if (field.help) wrap.append(el('div', { class: 'field-help', text: field.help }));
-  const refPanel = referencePanel(field, part);
-  if (refPanel) wrap.append(refPanel);
   wrap.append(el('div', { class: 'dish-grid', role: 'group', 'aria-labelledby': `${id}-label` }, ...columns), summary);
   return wrap;
 }
@@ -3675,6 +3820,10 @@ async function syncRefAtlasFromDrive({ force = false, silent = true } = {}) {
 
 function resetRefAtlasSession() {
   state.refAtlas = { atlas: null, account: '', fileId: '', modifiedTime: '', scopeDenied: false, busy: false, synced: false };
+  refDrawerState.open = false;
+  refDrawerState.comparePlates = [];
+  refDrawerState.activeGroupIdx = 'all';
+  hideRefDrawerDom();
   if (refAtlasMod) {
     refAtlasMod.clearCachedRefAtlas();
     refAtlasMod.clearPrivatePlateCache().catch(() => {});
@@ -4279,6 +4428,7 @@ function renderPanel() {
           : 'Walk the diagnostic funnel one question at a time. It writes the ordinary fields, and the form below stays exactly where it is.',
         onclick: () => { toggleWizard(i); render(); }
       }) : null),
+      partAtlasButton(part),
       el('button', { type: 'button', class: 'btn ghost small', text: 'Suggest a change', title: 'Suggest a change or report an error in this template (opens a Google Form)', onclick: () => suggest(i, true) }),
       el('button', { type: 'button', class: 'btn ghost small', text: 'Reset', onclick: () => resetPart(i) }),
       el('button', { type: 'button', class: 'btn ghost small danger', text: 'Remove', onclick: () => removePart(i) })
