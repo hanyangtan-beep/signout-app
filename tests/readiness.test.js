@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   READINESS_RUBRIC_VERSION, BUCKETS, computeReadiness, makeReadinessRecord,
-  PART_STATUSES, HOLD_REASONS, partStatusOf, formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
+  PART_STATUSES, HOLD_REASONS, partStatusOf, partHoldReasonsOf, togglePartHoldReason, partPendingStainsOf,
+  formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
 } from '../src/readiness.js';
 import { reportSections, sectionHashes, newRecord } from '../src/proofread.js';
 
@@ -280,7 +281,7 @@ test('every installed template stays in Drafting (null/pending) on blank drafts,
   assert.ok(rNoAcc.score <= 89);
 });
 
-test('per-part sign-out readiness helpers summarise 3-state progress and cycle nextPendingPartIndex', () => {
+test('per-part sign-out readiness helpers summarise 3-state progress, multi-reason holds, and cycle nextPendingPartIndex', () => {
   assert.deepEqual(PART_STATUSES, ['draft', 'hold', 'ready']);
   assert.ok(HOLD_REASONS.includes('IHC') && HOLD_REASONS.includes('Levels') && HOLD_REASONS.includes('Decal'));
 
@@ -288,13 +289,31 @@ test('per-part sign-out readiness helpers summarise 3-state progress and cycle n
   assert.equal(partStatusOf({ label: 'A', partStatus: 'READY', values: {} }), 'ready');
   assert.equal(partStatusOf({ label: 'A', partStatus: 'hold', values: {} }), 'hold');
 
+  // Legacy single holdReason stays backward-compatible
   assert.equal(formatPartHoldDetail({ partStatus: 'hold', holdReason: 'IHC', holdNote: 'TTF-1, p40' }), 'On hold (IHC: TTF-1, p40)');
   assert.equal(formatPartHoldDetail({ partStatus: 'hold', holdReason: 'Decal' }), 'On hold (Decal)');
   assert.equal(formatPartHoldDetail({ partStatus: 'hold', holdNote: 'deeper x3' }), 'On hold (deeper x3)');
 
+  // Multi-reason hold (e.g. IHC + Levels simultaneously) + pending stain summary
+  const multiHoldPart = { label: 'A', partStatus: 'hold', holdReason: 'IHC', values: {} };
+  assert.deepEqual(partHoldReasonsOf(multiHoldPart), ['IHC']);
+  togglePartHoldReason(multiHoldPart, 'Levels');
+  assert.deepEqual(partHoldReasonsOf(multiHoldPart), ['IHC', 'Levels']);
+  assert.equal(multiHoldPart.holdReason, 'IHC');
+  assert.equal(formatPartHoldDetail(multiHoldPart), 'On hold (IHC + Levels)');
+  multiHoldPart.pendingStains = [
+    { name: 'TTF-1', category: 'IHC', block: 'A1', status: 'pending', note: '' },
+    { name: 'p40', category: 'IHC', block: 'A1', status: 'pos', note: '' }
+  ];
+  assert.equal(partPendingStainsOf(multiHoldPart).length, 2);
+  assert.equal(formatPartHoldDetail(multiHoldPart), 'On hold (IHC + Levels: 1/2 stains back)');
+  togglePartHoldReason(multiHoldPart, 'IHC');
+  assert.deepEqual(partHoldReasonsOf(multiHoldPart), ['Levels']);
+  assert.equal(multiHoldPart.holdReason, 'Levels');
+
   const parts = [
     { label: 'A', partStatus: 'ready', values: {} },
-    { label: 'B', partStatus: 'hold', holdReason: 'IHC', holdNote: 'TTF-1', values: {} },
+    { label: 'B', partStatus: 'hold', holdReasons: ['IHC', 'Levels'], holdNote: 'TTF-1', values: {} },
     { label: 'C', values: {} }
   ];
   const ps = summarisePartStatuses(parts);
@@ -316,7 +335,7 @@ test('per-part sign-out readiness helpers summarise 3-state progress and cycle n
   assert.equal(nextPendingPartIndex(parts, 0), -1);
 });
 
-test('per-part readiness caps multi-part cases until all parts are Ready, caps On hold at <= 74, preserves legacy signed cases, and never leaks into generated report', async () => {
+test('per-part readiness caps multi-part cases until all parts are Ready, marks On hold band (<= 74), preserves legacy signed cases, and never leaks into generated report', async () => {
   const { loadAll } = await import('../src/registry.js');
   const { createCase, createPart, generateCase } = await import('../src/engine.js');
   const { buildDocText } = await import('../src/docformat.js');
@@ -324,21 +343,22 @@ test('per-part readiness caps multi-part cases until all parts are Ready, caps O
   const all = await loadAll();
   const gastricSchema = all.gastric_biopsy.schema;
 
-  // 1. Single-part case explicitly put On hold activates Readiness and caps at <= 74 (Reconcile)
+  // 1. Single-part case explicitly put On hold activates Readiness, emits band 'hold', and caps at <= 74
   const single = createCase(gastricSchema);
   single.meta = { accession: '26ZZ0100', status: 'draft' };
   single.parts[0].partStatus = 'hold';
-  single.parts[0].holdReason = 'IHC';
+  single.parts[0].holdReasons = ['IHC', 'Levels'];
   single.parts[0].holdNote = 'H. pylori IHC pending';
   const outSingle = generateCase(all, single);
   const rSingleHold = computeReadiness({ caseState: single, out: outSingle, schemas: [gastricSchema] });
-  assert.equal(rSingleHold.band, 'reconcile');
+  assert.equal(rSingleHold.band, 'hold');
+  assert.equal(rSingleHold.label, 'On hold');
   assert.ok(rSingleHold.score <= 74);
   assert.ok(!outSingle.report.includes('H. pylori IHC pending'));
   assert.ok(!buildPayload(outSingle).includes('H. pylori IHC pending'));
   assert.ok(!buildDocText(single, outSingle).includes('H. pylori IHC pending'));
 
-  // 2. Multi-part case (A ready, B on hold for IHC, C still draft) -> caps at <= 74 (Reconcile)
+  // 2. Multi-part case (A ready, B on hold for IHC + Levels, C still draft) -> band 'hold', caps at <= 74
   const multi = createCase(gastricSchema);
   multi.meta = { accession: '26ZZ0101', status: 'draft' };
   multi.parts.push(createPart(gastricSchema, 1), createPart(gastricSchema, 2));
@@ -347,7 +367,7 @@ test('per-part readiness caps multi-part cases until all parts are Ready, caps O
   multi.parts[2].values.site = 'incisura';
   multi.parts[0].partStatus = 'ready';
   multi.parts[1].partStatus = 'hold';
-  multi.parts[1].holdReason = 'IHC';
+  multi.parts[1].holdReasons = ['IHC', 'Levels'];
   multi.parts[1].holdNote = 'Synaptophysin, chromogranin';
 
   const outMulti = generateCase(all, multi);
@@ -355,7 +375,7 @@ test('per-part readiness caps multi-part cases until all parts are Ready, caps O
   assert.ok(!outMulti.diagnosis.includes('On hold'));
 
   const rHold = computeReadiness({ caseState: multi, out: outMulti, schemas: [gastricSchema] });
-  assert.equal(rHold.band, 'reconcile');
+  assert.equal(rHold.band, 'hold');
   assert.ok(rHold.score <= 74);
   assert.equal(rHold.partProgress.summaryText, '1/3 ready · 1 on hold');
 

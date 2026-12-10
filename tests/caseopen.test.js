@@ -4,14 +4,20 @@ import {
   filterAccessionMatches,
   findExactAccessionRow,
   assessAccessionSwitch,
-  signAndNewHoldPrompt
+  signAndNewHoldPrompt,
+  classifyCaseWorklist,
+  countWorklistBuckets,
+  filterWorklistCases,
+  findNextReadyCase,
+  detectCapturedDuplicate,
+  mergeCapturedFieldsIntoCase
 } from '../src/caseopen.js';
 
 const ROWS = [
-  { accession: 'S26-04170', status: 'ready', updated: '2026-12-09T10:00:00Z' },
-  { accession: 'S26-04182', status: 'draft', updated: '2026-12-09T11:30:00Z' },
-  { accession: 'S26-14182', status: 'signed', updated: '2026-12-09T12:00:00Z' },
-  { accession: 'S26-041820', status: 'draft', updated: '2026-12-09T12:10:00Z' }
+  { accession: 'S26-04170', status: 'ready', review_band: 'ready', template: 'gastric_biopsy', updated: '2026-12-09T10:00:00Z' },
+  { accession: 'S26-04182', status: 'draft', review_band: 'hold', template: 'lung_carcinoma', updated: '2026-12-09T11:30:00Z' },
+  { accession: 'S26-14182', status: 'signed', review_band: 'ready', template: 'colonic_polyp', updated: '2026-12-09T12:00:00Z' },
+  { accession: 'S26-041820', status: 'draft', review_band: 'minor', template: 'breast_biopsy', updated: '2026-12-09T12:10:00Z' }
 ];
 
 test('filterAccessionMatches prioritises exact, then prefix, then substring matches by recency', () => {
@@ -60,7 +66,7 @@ test('signAndNewHoldPrompt confirms only when a part is explicitly marked On hol
 
   const single = signAndNewHoldPrompt({
     meta: { accession: 'S26-04182' },
-    parts: [{ label: 'A', partStatus: 'ready' }, { label: 'B', partStatus: 'hold', holdReason: 'Awaiting IHC' }]
+    parts: [{ label: 'A', partStatus: 'ready' }, { label: 'B', partStatus: 'hold', holdReason: 'IHC' }]
   });
   assert.match(single, /Part \(B\) is still marked On hold/);
   assert.match(single, /S2604182/);
@@ -70,4 +76,54 @@ test('signAndNewHoldPrompt confirms only when a part is explicitly marked On hol
     parts: [{ label: 'A', partStatus: 'hold' }, { label: 'C', partStatus: 'hold' }]
   });
   assert.match(multi, /Parts \(A\), \(C\) are still marked On hold/);
+});
+
+test('worklist triage classifies On hold, Ready, Active, and Signed buckets and finds Next Ready case', () => {
+  assert.deepEqual(classifyCaseWorklist(ROWS[1]), { isSigned: false, isOnHold: true, isReady: false, isActive: true });
+  assert.deepEqual(classifyCaseWorklist(ROWS[0]), { isSigned: false, isOnHold: false, isReady: true, isActive: true });
+  assert.deepEqual(classifyCaseWorklist(ROWS[2]), { isSigned: true, isOnHold: false, isReady: false, isActive: false });
+
+  assert.deepEqual(countWorklistBuckets(ROWS), { all: 4, active: 3, hold: 1, ready: 1, signed: 1 });
+  assert.deepEqual(filterWorklistCases(ROWS, { filter: 'hold' }).map((r) => r.accession), ['S26-04182']);
+  assert.deepEqual(filterWorklistCases(ROWS, { filter: 'ready' }).map((r) => r.accession), ['S26-04170']);
+  assert.deepEqual(filterWorklistCases(ROWS, { filter: 'signed' }).map((r) => r.accession), ['S26-14182']);
+  assert.deepEqual(filterWorklistCases(ROWS, { filter: 'active' }).map((r) => r.accession), ['S26-041820', 'S26-04182', 'S26-04170']);
+  assert.deepEqual(filterWorklistCases(ROWS, { filter: 'all', query: 'lung' }).map((r) => r.accession), ['S26-04182']);
+
+  assert.equal(findNextReadyCase(ROWS, 'S26-04182')?.accession, 'S26-04170');
+  assert.equal(findNextReadyCase(ROWS, 'S26-04170'), null);
+});
+
+test('detectCapturedDuplicate flags existing Drive accessions and mergeCapturedFieldsIntoCase updates LIS meta without clobbering saved parts', () => {
+  const hit = detectCapturedDuplicate({
+    capturedAccession: 's26-04182',
+    currentAccession: '',
+    currentInDrive: false,
+    cases: ROWS
+  });
+  assert.equal(hit?.accession, 'S26-04182');
+  assert.equal(hit?.isOnHold, true);
+
+  // Already open Drive case does not trigger duplicate warning
+  assert.equal(detectCapturedDuplicate({
+    capturedAccession: 'S26-04182',
+    currentAccession: 'S26-04182',
+    currentInDrive: true,
+    cases: ROWS
+  }), null);
+
+  const saved = {
+    meta: { accession: 'S2604182', specimen: '(A) Lung wedge', clinical: 'RUL nodule', macro: 'Old frozen gross' },
+    parts: [{ label: 'A', partStatus: 'hold', holdReasons: ['IHC', 'Levels'], values: { histType: 'Adenocarcinoma' } }]
+  };
+  const { mergedKeys } = mergeCapturedFieldsIntoCase(saved, {
+    specimen: '(A) Lung wedge',
+    clinical: 'RUL nodule, FDG-avid',
+    macro: 'Updated paraffin gross measuring 4.5 x 3.2 x 2.0 cm.'
+  });
+  assert.deepEqual(mergedKeys, ['clinical', 'macro']);
+  assert.equal(saved.meta.useLisMacro, true);
+  assert.equal(saved.parts[0].partStatus, 'hold');
+  assert.deepEqual(saved.parts[0].holdReasons, ['IHC', 'Levels']);
+  assert.equal(saved.parts[0].values.histType, 'Adenocarcinoma');
 });

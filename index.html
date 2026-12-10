@@ -178,11 +178,17 @@
           <span class="muted lis-status" id="lis-status-capture"></span>
         </div>
       </div>
+      <div id="lis-dup-banner" class="lis-dup-banner" role="region" aria-label="Existing saved case detected" hidden></div>
       <div id="intake-preview" class="intake-preview" hidden></div>
       <details class="meta-details" id="meta-details">
         <summary>Clinical history, imaging notes, macroscopic description, block key</summary>
         <div class="field"><label for="meta-clinical">Clinical history</label><textarea class="input" id="meta-clinical" rows="2"></textarea></div>
-        <div class="field"><label for="meta-imaging">Imaging &amp; clinical notes <span class="field-hint">(saved to Drive, not copied to LIS)</span></label><textarea class="input" id="meta-imaging" rows="2" placeholder="Paste radiology, endoscopy, tumour markers, or prior pathology for CPC audit"></textarea></div>
+        <div class="field"><label for="meta-imaging">Imaging &amp; clinical notes <span class="field-hint">(saved to Drive, not copied to LIS)</span></label><textarea class="input" id="meta-imaging" rows="2" placeholder="Paste radiology, endoscopy, tumour markers, or prior pathology for CPC audit"></textarea>
+          <div class="lis-row prior-note-row">
+            <input class="input mono prior-note-acc" id="prior-note-acc" type="text" placeholder="Prior accession (e.g. S26-01234)" autocomplete="off" spellcheck="false" aria-label="Related prior specimen accession" />
+            <button class="btn ghost small" id="btn-pull-prior-note" type="button" title="Look up a saved prior accession from Drive and append a short summary into Clinical &amp; imaging notes (not copied to LIS)">Pull prior case</button>
+          </div>
+        </div>
         <div class="field"><label for="meta-macro">Macroscopic</label><textarea class="input" id="meta-macro" rows="4" placeholder="Paste the LIS macroscopic description here"></textarea>
           <div class="lis-row">
             <label class="check"><input type="checkbox" id="meta-useLisMacro"> Use this text instead of the generated macro</label>
@@ -271,7 +277,11 @@
         <h2>Open case</h2>
         <button class="btn ghost small" value="cancel" type="submit">Close</button>
       </div>
-      <input class="input mono" id="open-search" type="search" placeholder="Search accession" autocomplete="off" />
+      <input class="input mono" id="open-search" type="search" placeholder="Search accession or template" autocomplete="off" />
+      <div class="open-triage" id="open-triage">
+        <div class="open-filters" id="open-filters" role="tablist" aria-label="Filter saved cases"></div>
+        <button class="btn small open-next-ready" id="btn-open-next-ready" type="button" hidden title="Open the next unsigned Ready case">Next Ready &rarr;</button>
+      </div>
       <div id="open-list" class="case-list" role="list"></div>
       <p id="open-note" class="open-note" role="status" aria-live="polite"></p>
     </form>

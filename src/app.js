@@ -14,7 +14,11 @@ import { gateEnabled, gateState, parseAllowList, formatAllowList, BUILT_IN_ALLOW
 import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules, loadDrivePathExamState, saveDrivePathExamState, fetchCohortRows, loadDriveReferenceAtlas, fetchDriveMediaBlob } from './drive.js';
 import { normaliseAccession, accessionsMatch, phiWarnings, STATUSES, statusOf } from './docformat.js';
 import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget, PAYLOAD_KEYS, MICRO_DX_KEYS } from './lisbridge.js';
-import { filterAccessionMatches, findExactAccessionRow, assessAccessionSwitch, signAndNewHoldPrompt } from './caseopen.js';
+import {
+  filterAccessionMatches, findExactAccessionRow, assessAccessionSwitch, signAndNewHoldPrompt,
+  OPEN_WORKLIST_FILTERS, classifyCaseWorklist, countWorklistBuckets, filterWorklistCases,
+  findNextReadyCase, detectCapturedDuplicate, mergeCapturedFieldsIntoCase
+} from './caseopen.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
 import { applyMacroToCase } from './macroparse.js';
 import { britishise } from './style.js';
@@ -42,7 +46,8 @@ import { isAuditEligible, hasCpcContext, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt
 import { spliceEditedBlocks } from './reconcile.js';
 import {
   computeReadiness, makeReadinessRecord, BAND_META,
-  HOLD_REASONS, partStatusOf, partTagFor, formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
+  HOLD_REASONS, partStatusOf, partTagFor, partHoldReasonsOf, togglePartHoldReason, partPendingStainsOf,
+  formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
 } from './readiness.js';
 import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
 import { loadFestivePrefs, saveFestivePrefs, getFestiveTheme, formatFestiveToast } from './festive-data.js';
@@ -116,6 +121,19 @@ let bridgeScoresMod = null;
 const loadBridgeScores = makeLazyLoader(async () => {
   bridgeScoresMod = await import('./bridgescores.js');
   return bridgeScoresMod;
+});
+
+let holdStainsMod = null;
+const loadHoldStains = makeLazyLoader(async () => {
+  const [hs, inv] = await Promise.all([import('./holdstains.js'), import('./ihcinventory.js')]);
+  holdStainsMod = { ...hs, ...inv };
+  return holdStainsMod;
+});
+
+let priorLookupMod = null;
+const loadPriorLookup = makeLazyLoader(async () => {
+  priorLookupMod = await import('./priorlookup.js');
+  return priorLookupMod;
 });
 
 let teachingExportMod = null;
@@ -273,7 +291,10 @@ const state = {
   navModeFor: null,       // the template the mode was chosen against; a new template re-follows its own kind
   cases: [],              // last fetched Sheet rows for the Open dialog
   casesAccount: '',       // canonical email that `state.cases` belongs to (prevents cross-account stale lists)
-  accMenu: { open: false, activeIdx: 0, loading: false, items: [], browsingRecent: false, userNavigated: false, suppressNextFocus: false },
+  openFilter: 'all',      // active worklist triage filter in Open dialog ('all'|'active'|'hold'|'ready'|'signed')
+  accMenu: { open: false, activeIdx: 0, loading: false, items: [], browsingRecent: false, userNavigated: false, suppressNextFocus: false, filter: 'recent' },
+  lisDup: null,           // non-blocking banner state when Capture from LIS matches a saved Drive accession
+  holdStainTrayOpen: new Set(), // part labels with expanded Pending stains tray when toggled manually
   // Proofreading in progress (docs/specs/proofreading.md): `ticks` are the changes of each rewrite
   // ticked to accept (by suggestion key), `note` what the last accept put into the form.
   proof: { busy: false, error: '', caseState: null, startedAt: 0, copyAnyway: '', ticks: new Map(), previewMode: new Map(), note: null },
@@ -406,6 +427,8 @@ const nodes = {
   dlgOpen: $('#dlg-open'),
   dlgFrozenBatch: $('#dlg-frozen-batch'),
   openSearch: $('#open-search'),
+  openFilters: $('#open-filters'),
+  btnOpenNextReady: $('#btn-open-next-ready'),
   openList: $('#open-list'),
   openNote: $('#open-note'),
   dlgSettings: $('#dlg-settings'),
@@ -417,6 +440,9 @@ const nodes = {
   accCombo: $('#acc-combo'),
   accOpenBtn: $('#btn-acc-open'),
   accDropdown: $('#acc-dropdown'),
+  lisDupBanner: $('#lis-dup-banner'),
+  priorNoteAcc: $('#prior-note-acc'),
+  btnPullPriorNote: $('#btn-pull-prior-note'),
   copyLis: $('#btn-copy-lis'),
   lisCapture: $('#btn-lis-capture'),
   lisCaptureStatus: $('#lis-status-capture'),
@@ -666,6 +692,8 @@ function setCase(caseState, activePart = 0) {
   state.dirty = false;
   state.contentDirty = false;
   state.committedAccession = normaliseAccession(state.caseState.meta?.accession);
+  state.holdStainTrayOpen.clear();
+  clearLisDuplicateBanner();
   closeAccessionDropdown();
   state.activePart = Math.min(activePart, caseState.parts.length - 1);
   render();
@@ -955,9 +983,14 @@ function setPartStatus(partIndex, nextStatus, { focusNote = false } = {}) {
   if (norm === 'draft') {
     delete part.partStatus;
     delete part.holdReason;
+    delete part.holdReasons;
     delete part.holdNote;
+    delete part.pendingStains;
   } else {
     part.partStatus = norm;
+    if (norm === 'hold' && !holdStainsMod) {
+      loadHoldStains().then(() => { if (partStatusOf(activePart()) === 'hold') renderPanel(); }).catch(() => {});
+    }
   }
   render();
   if (focusNote && norm === 'hold') {
@@ -1346,15 +1379,28 @@ function renderCaseFields() {
       if (immediate) cacheCase(state.caseState);
       else cacheCaseSoon(state.caseState);
     };
+    const isPriorAcc = f.id === 'priorAccession' || f.id === 'priorSlnAccession';
     const input = f.type === 'select'
       ? el('select', { class: 'input', id, onchange: (e) => { syncSelectTitle(e.target); commit(e, true); } },
         ...(f.options || []).map((o) => el('option', { value: o, text: labelFor(f, o), selected: (state.caseState[f.id] || f.default || '') === o })))
       : el('input', {
-        class: 'input', id, type: 'text', placeholder: f.placeholder || '', value: state.caseState[f.id] || '',
-        oninput: (e) => commit(e, false)
+        class: `input${isPriorAcc ? ' mono' : ''}`, id, type: 'text', placeholder: f.placeholder || '', value: state.caseState[f.id] || '',
+        oninput: (e) => commit(e, false),
+        onkeydown: isPriorAcc ? (e) => { if (e.key === 'Enter') { e.preventDefault(); lookupPriorIntoCaseFields(f.id); } } : undefined
       });
     if (f.type === 'select') syncSelectTitle(input);
-    return el('div', { class: 'field' }, el('label', { for: id, text: f.label }), input,
+    const control = isPriorAcc
+      ? el('div', { class: 'prior-lookup-wrap' },
+        input,
+        el('button', {
+          type: 'button',
+          class: 'btn ghost small prior-lookup-btn',
+          text: 'Lookup',
+          title: 'Look up this saved prior accession in Google Drive and pre-fill prior specimen fields',
+          onclick: () => lookupPriorIntoCaseFields(f.id)
+        }))
+      : input;
+    return el('div', { class: 'field' }, el('label', { for: id, text: f.label }), control,
       f.help ? el('div', { class: 'field-help', text: f.help }) : null);
   }));
   nodes.caseFields.hidden = fields.length === 0 && !presetRow;
@@ -2125,8 +2171,26 @@ function renderField(field, part, index, idPrefix = 'f') {
     if (field.type === 'number') { input.type = 'number'; input.min = field.min ?? 0; input.step = field.step ?? 1; input.inputMode = 'decimal'; }
     if (field.suffix) input.dataset.suffix = field.suffix;
     input.value = value ?? '';
+    const isPriorBio = field.id === 'priorBiomarkerAccession';
+    if (isPriorBio) {
+      input.classList.add('mono');
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); lookupPriorIntoPartBiomarkers(part, index); }
+      });
+    }
+    const coreControl = isPriorBio
+      ? el('div', { class: 'prior-lookup-wrap' },
+        input,
+        el('button', {
+          type: 'button',
+          class: 'btn ghost small prior-lookup-btn',
+          text: 'Lookup',
+          title: 'Look up this prior core/biomarker accession in Google Drive and pre-fill the biomarker summary',
+          onclick: () => lookupPriorIntoPartBiomarkers(part, index)
+        }))
+      : input;
     wrap.append(appendSlideJump(el('label', { for: id, text: field.label }), part, field.id),
-      hasRef ? el('div', { class: 'field-control' }, input, referenceToggle(field, part)) : input);
+      hasRef ? el('div', { class: 'field-control' }, coreControl, referenceToggle(field, part)) : coreControl);
     return wrap;
   }
 
@@ -4351,6 +4415,336 @@ function undoAiDraft(i) {
   toast(`Reverted AI fill on Part ${part.label}`);
 }
 
+function buildHoldBar(part, partIdx, partSchema) {
+  const reasons = partHoldReasonsOf(part);
+  const stains = partPendingStainsOf(part);
+  const wantsStains = reasons.includes('IHC') || reasons.includes('Special stains') || stains.length > 0 || state.holdStainTrayOpen.has(part.label);
+
+  if (wantsStains && !holdStainsMod) {
+    loadHoldStains().then(() => {
+      if (state.caseState?.parts?.[state.activePart] === part && partStatusOf(part) === 'hold') renderPanel();
+    }).catch(() => {});
+  }
+
+  const copyOrder = async () => {
+    const mod = holdStainsMod || await loadHoldStains();
+    const txt = mod.buildStainOrderText(part, partIdx, { multiPart: (state.caseState?.parts?.length || 1) > 1 });
+    if (!txt) return toast('Select a hold reason or add stains first');
+    const ok = await copyText(txt);
+    toast(ok ? `Copied order: ${txt}` : 'Copy failed');
+  };
+
+  const addStainsFromInputs = async (rawText, blockVal, inpEl, blkEl, sugEl) => {
+    const clean = String(rawText || '').trim();
+    if (!clean) return;
+    const mod = holdStainsMod || await loadHoldStains();
+    const added = mod.addPendingStainsToPart(part, clean, {
+      block: blockVal,
+      inventory: mod.HOSPITAL_DIAGNOSTIC_STAINS || [],
+      findHospitalStainFn: mod.findHospitalStain
+    });
+    if (!added.length) {
+      toast('Already in the pending stain list');
+      return;
+    }
+    if (inpEl) inpEl.value = '';
+    if (sugEl) sugEl.hidden = true;
+    markDirty();
+    cacheCase(state.caseState);
+    render();
+    requestAnimationFrame(() => {
+      const nextInp = document.getElementById('hold-stain-input');
+      const nextBlk = document.getElementById('hold-stain-block');
+      if (nextBlk && blkEl && blockVal) nextBlk.value = blockVal;
+      nextInp?.focus();
+    });
+  };
+
+  const insertResults = async () => {
+    const mod = holdStainsMod || await loadHoldStains();
+    const fmt = mod.formatStainResultsSentence(partPendingStainsOf(part));
+    if (!fmt.sentence) return toast('Set at least one stain result (+, −, or ±) first');
+    const res = mod.insertStainsIntoMicroscopy({
+      caseState: state.caseState,
+      partIndex: partIdx,
+      schema: partSchema,
+      generateFn: (cs) => generateCase(state.templates, cs),
+      fieldVisibleFn: (f, p) => isVisible(f, p.values),
+      sentence: fmt.sentence
+    });
+    if (!res.ok) return toast(res.reason || 'Could not insert stain results');
+    if (res.mode === 'field' && res.fieldId) {
+      markFieldTouched(part, res.fieldId);
+      userFormEditedCases.add(state.caseState);
+    }
+    if (Array.isArray(part.pendingStains)) {
+      for (const s of part.pendingStains) {
+        if (s && s.status && s.status !== 'pending') s.inserted = true;
+      }
+    }
+    markDirty();
+    cacheCase(state.caseState);
+    render();
+    toast(res.mode === 'field'
+      ? `Inserted stain results into ${res.fieldLabel} (Microscopic examination)`
+      : 'Inserted stain results into Microscopic examination');
+  };
+
+  let stainTray = null;
+  if (wantsStains) {
+    const suggestBox = el('div', { class: 'hold-stain-suggest', id: 'hold-stain-suggest', role: 'listbox', hidden: true });
+    let activeSuggest = 0;
+    let currentMatches = [];
+    const stainInput = el('input', {
+      id: 'hold-stain-input',
+      type: 'text',
+      class: 'input hold-stain-input',
+      placeholder: 'Add QMH IHC / special stain (e.g. TTF-1, p40, PAS-D)',
+      autocomplete: 'off',
+      spellcheck: 'false',
+      'aria-label': `Add pending stain for part ${part.label}`
+    });
+    const blockInput = el('input', {
+      id: 'hold-stain-block',
+      type: 'text',
+      class: 'input mono hold-stain-block',
+      maxlength: '16',
+      placeholder: `Block (${part.label}1)`,
+      'aria-label': 'Block label (optional)'
+    });
+
+    const paintSuggestions = async () => {
+      const q = stainInput.value.trim();
+      if (!q || q.includes(',') || q.includes(';')) {
+        suggestBox.hidden = true;
+        currentMatches = [];
+        return;
+      }
+      const mod = holdStainsMod || await loadHoldStains();
+      const matches = mod.searchOrderableStains(q, mod.HOSPITAL_DIAGNOSTIC_STAINS || [], 7);
+      currentMatches = matches;
+      activeSuggest = 0;
+      if (!matches.length) {
+        suggestBox.hidden = true;
+        return;
+      }
+      suggestBox.hidden = false;
+      suggestBox.replaceChildren(...matches.map((m, idx) => el('button', {
+        type: 'button',
+        role: 'option',
+        class: 'hold-stain-opt',
+        'data-active': String(idx === activeSuggest),
+        onmousedown: (e) => {
+          e.preventDefault();
+          addStainsFromInputs(m.name, blockInput.value, stainInput, blockInput, suggestBox);
+        }
+      },
+      el('span', { class: 'hold-stain-opt-name', text: m.name }),
+      el('span', { class: 'hold-stain-opt-meta', text: m.desc ? `${m.category} · ${m.desc}` : m.category }))));
+    };
+
+    stainInput.addEventListener('focus', () => {
+      if (!holdStainsMod) loadHoldStains().catch(() => {});
+      if (stainInput.value.trim()) paintSuggestions();
+    });
+    stainInput.addEventListener('input', () => { paintSuggestions(); });
+    stainInput.addEventListener('blur', () => { suggestBox.hidden = true; });
+    stainInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        suggestBox.hidden = true;
+        return;
+      }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !suggestBox.hidden && currentMatches.length) {
+        e.preventDefault();
+        activeSuggest = e.key === 'ArrowDown'
+          ? (activeSuggest + 1) % currentMatches.length
+          : (activeSuggest - 1 + currentMatches.length) % currentMatches.length;
+        for (const [idx, node] of [...suggestBox.children].entries()) {
+          node.dataset.active = String(idx === activeSuggest);
+        }
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const pick = (!suggestBox.hidden && currentMatches[activeSuggest]) ? currentMatches[activeSuggest].name : stainInput.value;
+        addStainsFromInputs(pick, blockInput.value, stainInput, blockInput, suggestBox);
+      }
+    });
+    blockInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addStainsFromInputs(stainInput.value, blockInput.value, stainInput, blockInput, suggestBox);
+      }
+    });
+
+    const resultOpts = [
+      { id: 'pending', symbol: '?', title: 'Still pending' },
+      { id: 'pos', symbol: '+', title: 'Positive' },
+      { id: 'neg', symbol: '−', title: 'Negative' },
+      { id: 'equiv', symbol: '±', title: 'Focal / equivocal' }
+    ];
+
+    const resultedCount = stains.filter((s) => s.status !== 'pending').length;
+    const allResulted = stains.length > 0 && resultedCount === stains.length;
+
+    const stainRows = stains.length ? el('div', { class: 'hold-stain-list' }, ...stains.map((st, sIdx) => el('div', {
+      class: `hold-stain-row is-${st.status}${st.inserted ? ' is-inserted' : ''}`
+    },
+    el('span', { class: 'hold-stain-name', text: st.name }),
+    st.category !== 'IHC' ? el('span', { class: 'hold-stain-cat', text: st.category }) : null,
+    st.block ? el('span', { class: 'hold-stain-blk mono', text: st.block }) : null,
+    el('div', { class: 'hold-stain-seg', role: 'group', 'aria-label': `Result for ${st.name}` },
+      ...resultOpts.map((opt) => el('button', {
+        type: 'button',
+        class: `hold-stain-res is-${opt.id}`,
+        'aria-pressed': String(st.status === opt.id),
+        title: `${st.name}: ${opt.title}`,
+        text: opt.symbol,
+        onclick: () => {
+          const list = partPendingStainsOf(part);
+          if (!list[sIdx]) return;
+          list[sIdx].status = opt.id;
+          if (opt.id === 'pending') list[sIdx].inserted = false;
+          part.pendingStains = list;
+          markDirty();
+          cacheCase(state.caseState);
+          render();
+        }
+      }))),
+    el('input', {
+      type: 'text',
+      class: 'input hold-stain-note',
+      maxlength: '80',
+      value: st.note || '',
+      placeholder: 'detail (e.g. diffuse, focal)',
+      'aria-label': `Qualifier note for ${st.name}`,
+      oninput: (e) => {
+        const list = partPendingStainsOf(part);
+        if (!list[sIdx]) return;
+        list[sIdx].note = e.target.value;
+        part.pendingStains = list;
+        markDirty();
+        cacheCaseSoon(state.caseState);
+      }
+    }),
+    el('button', {
+      type: 'button',
+      class: 'hold-stain-del',
+      'aria-label': `Remove ${st.name}`,
+      title: `Remove ${st.name}`,
+      text: '×',
+      onclick: () => {
+        const next = partPendingStainsOf(part).filter((_, j) => j !== sIdx);
+        if (next.length) part.pendingStains = next;
+        else delete part.pendingStains;
+        markDirty();
+        cacheCase(state.caseState);
+        render();
+      }
+    })))) : null;
+
+    stainTray = el('div', { class: 'part-stains-tray', role: 'region', 'aria-label': `Pending stains for part ${part.label}` },
+      el('div', { class: 'hold-stain-add-row' },
+        el('div', { class: 'hold-stain-combo' }, stainInput, suggestBox),
+        blockInput,
+        el('button', {
+          type: 'button',
+          class: 'btn ghost small',
+          text: 'Add',
+          onclick: () => addStainsFromInputs(stainInput.value, blockInput.value, stainInput, blockInput, suggestBox)
+        })
+      ),
+      stainRows,
+      el('div', { class: 'hold-stain-actions' },
+        el('button', {
+          type: 'button',
+          class: 'btn ghost small',
+          id: 'btn-hold-copy-order',
+          text: 'Copy order',
+          title: 'Copy a concise lab order string for these pending stains / levels (never printed)',
+          onclick: copyOrder
+        }),
+        el('button', {
+          type: 'button',
+          class: `btn small${resultedCount > 0 ? ' primary' : ' ghost'}`,
+          id: 'btn-hold-insert-micro',
+          disabled: resultedCount === 0,
+          text: resultedCount > 0 ? `Insert into Microscopy (${resultedCount})` : 'Insert into Microscopy',
+          title: 'Insert resulted stains (+, −, ±) in British-English house wording into Microscopic examination',
+          onclick: insertResults
+        }),
+        allResulted ? el('button', {
+          type: 'button',
+          class: 'btn small hold-mark-ready-btn',
+          id: 'btn-hold-mark-ready',
+          text: '✓ Mark Ready',
+          title: `All ${stains.length} ordered stain${stains.length === 1 ? '' : 's'} resulted — mark Part ${part.label} Ready`,
+          onclick: () => {
+            setPartStatus(partIdx, 'ready');
+            toast(`Part ${part.label} marked Ready`);
+          }
+        }) : null
+      )
+    );
+  }
+
+  return el('div', { class: 'part-hold-bar', role: 'region', 'aria-label': `Hold details for part ${part.label}` },
+    el('div', { class: 'part-hold-top' },
+      el('span', { class: 'part-hold-label', text: 'On hold:' }),
+      el('div', { class: 'part-hold-chips', role: 'group', 'aria-label': 'Hold reasons (select all that apply)' },
+        ...HOLD_REASONS.map((reason) => el('button', {
+          type: 'button',
+          class: 'part-hold-chip',
+          'aria-pressed': String(reasons.includes(reason)),
+          text: reason,
+          onclick: () => {
+            markDirty();
+            togglePartHoldReason(part, reason);
+            cacheCase(state.caseState);
+            render();
+          }
+        }))),
+      el('input', {
+        id: 'part-hold-note',
+        type: 'text',
+        class: 'input part-hold-note',
+        maxlength: '140',
+        value: part.holdNote || '',
+        placeholder: 'Private note (e.g. deeper x3, discuss at MDM \u2014 never printed)',
+        'aria-label': `Private hold note for part ${part.label}`,
+        oninput: (e) => {
+          const v = e.target.value;
+          if (v.trim()) part.holdNote = v;
+          else delete part.holdNote;
+          markDirty();
+          cacheCaseSoon(state.caseState);
+          renderTabs();
+          renderReport();
+        }
+      }),
+      !wantsStains ? el('button', {
+        type: 'button',
+        class: 'btn ghost small part-hold-stains-toggle',
+        text: '+ Stains',
+        title: 'Add specific QMH IHC or special stains to track and insert on return',
+        onclick: () => {
+          state.holdStainTrayOpen.add(part.label);
+          renderPanel();
+        }
+      }) : null,
+      !wantsStains && (reasons.length > 0 || (part.holdNote || '').trim()) ? el('button', {
+        type: 'button',
+        class: 'btn ghost small',
+        id: 'btn-hold-copy-order',
+        text: 'Copy order',
+        title: 'Copy a concise lab request line for this hold',
+        onclick: copyOrder
+      }) : null
+    ),
+    stainTray
+  );
+}
+
 function renderPanel() {
   const i = state.activePart;
   const part = state.caseState.parts[i];
@@ -4383,40 +4777,7 @@ function renderPanel() {
       text: opt.text,
       onclick: () => setPartStatus(i, opt.id, { focusNote: opt.id === 'hold' && pStatus !== 'hold' })
     })));
-  const holdBar = pStatus === 'hold' ? el('div', { class: 'part-hold-bar', role: 'region', 'aria-label': `Hold details for part ${part.label}` },
-    el('span', { class: 'part-hold-label', text: 'On hold:' }),
-    el('div', { class: 'part-hold-chips', role: 'group', 'aria-label': 'Hold reason' },
-      ...HOLD_REASONS.map((reason) => el('button', {
-        type: 'button',
-        class: 'part-hold-chip',
-        'aria-pressed': String(part.holdReason === reason),
-        text: reason,
-        onclick: () => {
-          markDirty();
-          if (part.holdReason === reason) delete part.holdReason;
-          else part.holdReason = reason;
-          render();
-        }
-      }))),
-    el('input', {
-      id: 'part-hold-note',
-      type: 'text',
-      class: 'input part-hold-note',
-      maxlength: '140',
-      value: part.holdNote || '',
-      placeholder: 'Private note (e.g. TTF-1, p40, deeper x3 \u2014 never printed)',
-      'aria-label': `Private hold note for part ${part.label}`,
-      oninput: (e) => {
-        const v = e.target.value;
-        if (v.trim()) part.holdNote = v;
-        else delete part.holdNote;
-        markDirty();
-        cacheCaseSoon(state.caseState);
-        renderTabs();
-        renderReport();
-      }
-    })
-  ) : null;
+  const holdBar = pStatus === 'hold' ? buildHoldBar(part, i, s) : null;
   const head = el('div', { class: 'part-head' },
     el('h3', {}, iconForPart(part), el('span', { text: part.linked ? `Part ${part.label} (synoptic, linked to ${hostNoun(state.caseState.parts[i - 1])})` : `Part ${part.label}` })),
     picker,
@@ -6802,10 +7163,11 @@ async function copyForLis(targetKeys = MICRO_DX_KEYS) {
   const microDxOnly = targetKeys === MICRO_DX_KEYS;
   if (!keys.length) return toast(microDxOnly ? 'No Microscopic examination or Diagnosis to copy yet' : 'Nothing in the report to copy yet');
   const r = state.lastReadiness;
-  if (r?.band === 'blocked') {
-    const first = r.blocking[0];
+  if (r?.band === 'blocked' || r?.blockingCount > 0) {
+    const first = r.blocking?.[0];
     const detail = first ? `\n\nFirst blocking item: ${first.label}` : '';
-    if (!window.confirm(`Readiness is Not ready (${r.score}/100, ${r.blockingCount} blocking item${r.blockingCount === 1 ? '' : 's'}).${detail}\n\nCopy for LIS anyway?`)) return;
+    const bandLabel = r.label || 'Not ready';
+    if (!window.confirm(`Readiness is ${bandLabel} (${r.score}/100, ${r.blockingCount} blocking item${r.blockingCount === 1 ? '' : 's'}).${detail}\n\nCopy for LIS anyway?`)) return;
   }
   // Open proofreading suggestions are asked about once: the same ones do not ask again.
   const { sections, record, items } = proofView(out);
@@ -6843,6 +7205,151 @@ function applyCapture(fields) {
   cacheCase(cs);
 }
 
+function clearLisDuplicateBanner() {
+  state.lisDup = null;
+  if (nodes.lisDupBanner) {
+    nodes.lisDupBanner.hidden = true;
+    nodes.lisDupBanner.replaceChildren();
+  }
+}
+
+async function openFromLisDuplicate({ merge = false } = {}) {
+  const dup = state.lisDup;
+  if (!dup?.hit) return;
+  const target = normaliseAccession(dup.hit.accession);
+  if (!target) return;
+  const driveGate = checkDriveAllowed();
+  if (!driveGate.allowed) { toast(driveGate.reason); return; }
+
+  // If the user had real unsaved edits BEFORE the LIS capture, confirm before replacing their work.
+  if (!dup.wasBlankBeforeCapture && state.contentDirty) {
+    const label = dup.prevAccession || 'this draft';
+    if (!window.confirm(`Discard unsaved changes to ${label} and open saved ${dup.hit.accession}?`)) return;
+  }
+  if (!isSignedIn() || !state.config?.clientId) {
+    toast('Sign in with Google to open saved cases from Drive');
+    return;
+  }
+
+  toast(`Opening ${dup.hit.accession}…`);
+  try {
+    const cs = await driveOpen(state.config, target);
+    const ids = templatesInUse(cs);
+    if (!ids.every((id) => entryOf(id))) {
+      toast(`Could not open ${dup.hit.accession}: its template is not installed`);
+      return;
+    }
+    await ensureTemplates(ids);
+    let mergedKeys = [];
+    if (merge && dup.capturedFields) {
+      ({ mergedKeys } = mergeCapturedFieldsIntoCase(cs, dup.capturedFields));
+    }
+    markAllPopulatedTouched(cs);
+    setCase(cs, 0);
+    if (mergedKeys.length) {
+      if (mergedKeys.includes('macro')) applyMacro();
+      markDirty();
+      cacheCase(state.caseState);
+      render();
+      toast(`Opened ${dup.hit.accession} & merged LIS ${mergedKeys.map(captureLabel).join(', ')}`);
+    } else {
+      toast(`Opened saved ${dup.hit.accession}`);
+    }
+  } catch (err) {
+    toast(err?.message || `Could not open ${dup.hit.accession}`);
+  }
+}
+
+function renderLisDuplicateBanner() {
+  const box = nodes.lisDupBanner;
+  if (!box) return;
+  const dup = state.lisDup;
+  if (!dup?.hit) {
+    box.hidden = true;
+    box.replaceChildren();
+    return;
+  }
+  const hit = dup.hit;
+  const stKey = statusOf(hit.status) || 'draft';
+  const tplText = String(hit.template || '').split('+').map((id) => entryOf(id.trim())?.label || id.trim()).filter(Boolean).join(' + ');
+  const partsLabel = `${hit.parts || '1'} part${String(hit.parts) === '1' ? '' : 's'}`;
+  const hasMergeable = Boolean(dup.capturedFields && ['specimen', 'clinical', 'macro', 'blockKey'].some((k) => String(dup.capturedFields[k] || '').trim()));
+
+  box.hidden = false;
+  box.replaceChildren(
+    el('div', { class: 'lis-dup-head' },
+      el('div', { class: 'lis-dup-info' },
+        el('strong', { class: 'mono', text: hit.accession }),
+        el('span', { text: ' is already saved in Drive' }),
+        hit.isOnHold ? el('span', { class: 'readiness-pill is-warn', text: 'On hold' }) : null,
+        el('span', { class: 'ci-status', 'data-status': stKey, text: STATUS_LABEL[stKey] }),
+        el('span', { class: 'muted lis-dup-meta', text: [tplText, partsLabel, hit.updated ? relTime(hit.updated) : ''].filter(Boolean).join(' · ') })
+      ),
+      el('button', {
+        type: 'button',
+        class: 'lis-dup-close',
+        'aria-label': 'Dismiss existing-case notice',
+        title: 'Dismiss and keep drafting here',
+        text: '×',
+        onclick: clearLisDuplicateBanner
+      })
+    ),
+    el('div', { class: 'lis-dup-actions' },
+      el('button', {
+        type: 'button',
+        class: 'btn small primary',
+        id: 'btn-lis-dup-open',
+        text: 'Open saved draft',
+        onclick: () => openFromLisDuplicate({ merge: false })
+      }),
+      hasMergeable ? el('button', {
+        type: 'button',
+        class: 'btn small',
+        id: 'btn-lis-dup-merge',
+        text: 'Open & merge LIS macro/history',
+        title: 'Open the saved Drive case and merge newly captured LIS macro, clinical history, or specimen text without losing saved histology/holds',
+        onclick: () => openFromLisDuplicate({ merge: true })
+      }) : null,
+      el('button', {
+        type: 'button',
+        class: 'btn ghost small',
+        text: 'Keep new',
+        onclick: clearLisDuplicateBanner
+      })
+    )
+  );
+}
+
+function checkCapturedDuplicate(fields, { wasBlankBeforeCapture, prevAccession, prevInDrive }) {
+  const capAcc = normaliseAccession(fields?.accession);
+  if (!capAcc || !canLookupDriveCases()) {
+    clearLisDuplicateBanner();
+    return;
+  }
+  const evaluate = (rows) => {
+    const hit = detectCapturedDuplicate({
+      capturedAccession: capAcc,
+      currentAccession: prevAccession,
+      currentInDrive: prevInDrive,
+      cases: rows
+    });
+    if (!hit) { clearLisDuplicateBanner(); return; }
+    state.lisDup = { hit, capturedFields: { ...fields }, wasBlankBeforeCapture, prevAccession };
+    renderLisDuplicateBanner();
+  };
+
+  if (state.cases.length > 0) {
+    evaluate(state.cases);
+    return;
+  }
+  if (!isSignedIn() || !state.config?.clientId) return;
+  listCases(state.config, gfetchQuiet).then((rows) => {
+    state.cases = rows;
+    state.casesAccount = canonicalEmail(currentUser());
+    if (normaliseAccession(state.caseState?.meta?.accession) === capAcc) evaluate(rows);
+  }).catch(() => {});
+}
+
 /** Read the clipboard into the case. Reports what landed, and what the paste looked like. */
 async function captureFromLis() {
   let text = '';
@@ -6866,10 +7373,16 @@ async function captureFromLis() {
   }
 
   if (!found.length) return setCaptureStatus(`Nothing recognised in that payload${unknown.length ? ` (markers: ${unknown.join(', ')})` : ''}.`, true);
+  const preState = {
+    wasBlankBeforeCapture: !state.contentDirty && !state.caseState?.drive?.savedAt,
+    prevAccession: state.committedAccession || normaliseAccession(state.caseState?.meta?.accession),
+    prevInDrive: !!state.caseState?.drive?.savedAt
+  };
   applyCapture(fields);
   const note = unknown.length ? ` Ignored: ${unknown.join(', ')}.` : '';
   setCaptureStatus(`Captured ${found.map(captureLabel).join(', ')}.${note}`, !!unknown.length);
   warnOnCapture(fields);
+  checkCapturedDuplicate(fields, preState);
 }
 
 const CAPTURE_LABELS = { accession: 'Accession', specimen: 'Specimen', clinical: 'Clinical history', macro: 'Macroscopic', blockKey: 'Block key' };
@@ -7400,6 +7913,10 @@ async function doSave({ action = 'save', quiet = false } = {}) {
 function saveWarnings() {
   const meta = state.caseState.meta;
   const holdNotes = (state.caseState.parts || []).map((p) => p?.holdNote || '').filter(Boolean).join('\n');
+  const stainNotes = (state.caseState.parts || [])
+    .flatMap((p) => partPendingStainsOf(p).map((s) => [s.name, s.block, s.note].filter(Boolean).join(' ')))
+    .filter(Boolean)
+    .join('\n');
   return phiWarnings({
     Specimen: meta.specimen,
     'Clinical history': meta.clinical,
@@ -7407,6 +7924,7 @@ function saveWarnings() {
     Macroscopic: meta.macro,
     'Block key': meta.blockKey,
     'Part hold notes': holdNotes,
+    'Pending stain notes': stainNotes,
     Report: state.lastOut?.report
   });
 }
@@ -7567,6 +8085,7 @@ function statusMenu(r) {
       const { doc } = await setCaseStatus(state.config, r.accession, next, r.doc_id);
       r.status = next;
       followStatus(r.accession, next);
+      renderOpenTriage();
       if (next === 'signed') celebrate(menu, 'signed');
       openNote(`${r.accession} marked ${STATUS_LABEL[next]}${doc === 'failed' || doc === 'no-line' ? '; its Doc was not changed' : ''}`);
     } catch (err) {
@@ -7605,11 +8124,48 @@ async function deleteFromList(r, btn) {
   }
 }
 
+function renderOpenTriage() {
+  if (nodes.openFilters) {
+    const counts = countWorklistBuckets(state.cases);
+    nodes.openFilters.replaceChildren(...OPEN_WORKLIST_FILTERS.map((f) => {
+      const n = counts[f.id] ?? 0;
+      const active = state.openFilter === f.id;
+      return el('button', {
+        type: 'button',
+        role: 'tab',
+        class: `open-filter-btn is-${f.id}`,
+        'data-filter': f.id,
+        'aria-selected': String(active),
+        onclick: () => {
+          state.openFilter = f.id;
+          renderCaseList(nodes.openSearch.value);
+        }
+      },
+      el('span', { text: f.label }),
+      el('span', { class: 'open-filter-count', text: String(n) }));
+    }));
+  }
+  if (nodes.btnOpenNextReady) {
+    const nextReady = findNextReadyCase(state.cases, state.caseState?.meta?.accession);
+    nodes.btnOpenNextReady.hidden = !nextReady;
+    if (nextReady) {
+      nodes.btnOpenNextReady.dataset.acc = nextReady.accession;
+      nodes.btnOpenNextReady.textContent = `Next Ready \u2192 ${nextReady.accession}`;
+      nodes.btnOpenNextReady.title = `Open the next unsigned Ready case (${nextReady.accession})`;
+    }
+  }
+}
+
 function renderCaseList(filter = '') {
-  const f = normaliseAccession(filter);
-  const rows = state.cases.filter((r) => !f || r.accession.includes(f))
-    .sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
-  if (!rows.length) return nodes.openList.replaceChildren(el('div', { class: 'empty', text: state.cases.length ? 'No matching cases' : 'No saved cases yet' }));
+  renderOpenTriage();
+  const rows = filterWorklistCases(state.cases, { filter: state.openFilter, query: filter });
+  if (!rows.length) {
+    const label = OPEN_WORKLIST_FILTERS.find((f) => f.id === state.openFilter)?.label || '';
+    const emptyMsg = !state.cases.length
+      ? 'No saved cases yet'
+      : (filter.trim() ? 'No matching cases' : `No ${label.toLowerCase()} cases`);
+    return nodes.openList.replaceChildren(el('div', { class: 'empty', text: emptyMsg }));
+  }
   // A click anywhere on the row opens the case, except on its status menu or delete button.
   nodes.openList.replaceChildren(...rows.slice(0, 200).map((r) => {
     const del = el('button', {
@@ -7621,12 +8177,14 @@ function renderCaseList(filter = '') {
     });
     const hasScore = r.review_score !== '' && r.review_score !== undefined && r.review_score !== null;
     const bandMeta = BAND_META[r.review_band] || null;
+    const isHoldBand = r.review_band === 'hold' && statusOf(r.status) !== 'signed';
     const rBadge = (hasScore || bandMeta) ? el('span', {
-      class: `readiness-pill is-${bandMeta?.tone || 'info'}`,
-      text: hasScore ? `${r.review_score}` : (bandMeta?.shortLabel || r.review_band),
+      class: `readiness-pill is-${bandMeta?.tone || 'info'}${isHoldBand ? ' is-hold-pill' : ''}`,
+      text: isHoldBand ? 'On hold' : (hasScore ? `${r.review_score}` : (bandMeta?.shortLabel || r.review_band)),
       title: [
+        isHoldBand ? 'On hold' : '',
         hasScore ? `Readiness ${r.review_score}/100` : '',
-        bandMeta?.label || r.review_band || '',
+        !isHoldBand ? (bandMeta?.label || r.review_band || '') : '',
         r.review_at ? `reviewed ${relTime(r.review_at)}` : ''
       ].filter(Boolean).join(' \u00b7 ')
     }) : null;
@@ -7635,6 +8193,7 @@ function renderCaseList(filter = '') {
     };
     return el('div', {
       class: 'case-row', role: 'listitem',
+      'data-acc': normaliseAccession(r.accession),
       onpointerenter: warmRowTemplates,
       onclick: (e) => { if (!e.target.closest('.case-status, .case-delete')) openFromList(r); }
     },
@@ -7663,6 +8222,7 @@ async function doOpen() {
     nodes.openList.setAttribute('aria-busy', 'true');
     renderCaseList();
   } else {
+    renderOpenTriage();
     nodes.openList.replaceChildren(el('div', { class: 'empty', text: 'Loading…' }));
   }
   nodes.dlgOpen.showModal();
@@ -7758,7 +8318,14 @@ function renderAccessionDropdown() {
   if (!dd || !state.accMenu.open) return;
   const query = state.accMenu.browsingRecent ? '' : (nodes.meta.accession?.value || '');
   const qNorm = normaliseAccession(query);
-  const rows = filterAccessionMatches(state.cases, query, 8);
+  const counts = countWorklistBuckets(state.cases);
+  const accFilter = qNorm ? 'recent' : (state.accMenu.filter || 'recent');
+  const pool = accFilter === 'hold'
+    ? state.cases.filter((r) => classifyCaseWorklist(r).isOnHold)
+    : accFilter === 'ready'
+      ? state.cases.filter((r) => classifyCaseWorklist(r).isReady)
+      : state.cases;
+  const rows = filterAccessionMatches(pool, query, 8);
   state.accMenu.items = rows;
   if (state.accMenu.activeIdx >= rows.length) state.accMenu.activeIdx = 0;
 
@@ -7766,10 +8333,36 @@ function renderAccessionDropdown() {
     ? 'Loading saved cases…'
     : qNorm
       ? (rows.length ? `${rows.length} matching saved case${rows.length === 1 ? '' : 's'}` : 'New accession')
-      : 'Recent saved cases';
+      : accFilter === 'hold'
+        ? `On hold (${counts.hold})`
+        : accFilter === 'ready'
+          ? `Ready (${counts.ready})`
+          : 'Recent saved cases';
+
+  const quickTabs = (!qNorm && (counts.hold > 0 || counts.ready > 0))
+    ? el('div', { class: 'acc-dd-tabs', role: 'tablist', 'aria-label': 'Filter saved cases' },
+      ...[
+        { id: 'recent', label: 'Recent', n: null },
+        ...(counts.hold > 0 ? [{ id: 'hold', label: 'Hold', n: counts.hold }] : []),
+        ...(counts.ready > 0 ? [{ id: 'ready', label: 'Ready', n: counts.ready }] : [])
+      ].map((t) => el('button', {
+        type: 'button',
+        role: 'tab',
+        class: `acc-dd-tab is-${t.id}`,
+        'aria-selected': String(accFilter === t.id),
+        text: t.n === null ? t.label : `${t.label} (${t.n})`,
+        onmousedown: (e) => {
+          e.preventDefault();
+          state.accMenu.filter = t.id;
+          state.accMenu.activeIdx = 0;
+          state.accMenu.userNavigated = false;
+          renderAccessionDropdown();
+        }
+      })))
+    : null;
 
   const head = el('div', { class: 'acc-dd-head' },
-    el('span', { text: headText }),
+    quickTabs || el('span', { text: headText }),
     el('span', { class: 'acc-dd-keys', text: '↑↓ · ↵ · Esc' })
   );
 
@@ -7779,7 +8372,11 @@ function renderAccessionDropdown() {
   } else if (!rows.length) {
     const msg = qNorm
       ? `No saved case matching ${qNorm} — tab out to draft as a new case, or press Enter to check Drive.`
-      : 'No saved cases in Drive yet.';
+      : accFilter === 'hold'
+        ? 'No cases currently on hold.'
+        : accFilter === 'ready'
+          ? 'No unsigned Ready cases.'
+          : 'No saved cases in Drive yet.';
     body = el('div', { class: 'acc-dd-empty', text: msg });
   } else {
     body = el('div', { class: 'acc-dd-list' }, ...rows.map((r, idx) => {
@@ -7790,9 +8387,10 @@ function renderAccessionDropdown() {
       const partsLabel = `${r.parts || '1'} part${String(r.parts) === '1' ? '' : 's'}`;
       const hasScore = r.review_score !== '' && r.review_score !== undefined && r.review_score !== null;
       const bandMeta = BAND_META[r.review_band] || null;
+      const isHoldBand = r.review_band === 'hold' && stKey !== 'signed';
       const rBadge = (hasScore || bandMeta) ? el('span', {
-        class: `readiness-pill is-${bandMeta?.tone || 'info'}`,
-        text: hasScore ? `${r.review_score}` : (bandMeta?.shortLabel || r.review_band)
+        class: `readiness-pill is-${bandMeta?.tone || 'info'}${isHoldBand ? ' is-hold-pill' : ''}`,
+        text: isHoldBand ? 'On hold' : (hasScore ? `${r.review_score}` : (bandMeta?.shortLabel || r.review_band))
       }) : null;
       const warmTemplates = () => {
         for (const id of String(r.template || '').split('+')) prefetchTemplate(id.trim());
@@ -7858,6 +8456,7 @@ function openAccessionDropdown({ browseCurrent = false } = {}) {
   state.accMenu.open = true;
   state.accMenu.activeIdx = 0;
   state.accMenu.userNavigated = false;
+  state.accMenu.filter = 'recent';
   state.accMenu.browsingRecent = Boolean(browseCurrent && typed && !!state.caseState?.drive?.savedAt && typed === state.committedAccession);
   nodes.accDropdown.hidden = false;
   nodes.meta.accession?.setAttribute('aria-expanded', 'true');
@@ -7924,6 +8523,112 @@ async function openCaseFromAccessionBox(rawTarget) {
     }
     toast(err?.message || `Could not open ${target}`);
   }
+}
+
+// ---------- Related prior specimen lookup (src/priorlookup.js, lazy-loaded) ----------
+async function fetchPriorSummaryFromDrive(rawAccession) {
+  const driveGate = checkDriveAllowed();
+  if (!driveGate.allowed) { toast(driveGate.reason); return null; }
+  const target = normaliseAccession(rawAccession);
+  if (!target) {
+    toast('Enter a prior accession number first');
+    return null;
+  }
+  if (!isSignedIn() || !state.config?.clientId) {
+    toast('Sign in with Google to look up saved prior specimens in Drive');
+    return null;
+  }
+  toast(`Looking up prior ${target}…`);
+  try {
+    const [mod, priorCs] = await Promise.all([loadPriorLookup(), driveOpen(state.config, target)]);
+    const ids = templatesInUse(priorCs);
+    let out = null;
+    if (ids.every((id) => entryOf(id))) {
+      await ensureTemplates(ids);
+      out = generateCase(state.templates, priorCs);
+    }
+    const tplLabel = ids.map((id) => entryOf(id)?.label || id).filter(Boolean).join(' + ');
+    const summary = mod.extractPriorSummary(priorCs, out, { templateLabel: tplLabel });
+    if (summary.phiWarnings?.length) {
+      if (!window.confirm(`Possible patient identifiers in prior ${target}:\n\n${summary.phiWarnings.join('\n')}\n\nInsert summary anyway?`)) {
+        return null;
+      }
+    }
+    return { mod, summary };
+  } catch (err) {
+    if (err?.notFound) {
+      toast(`Prior accession ${target} was not found in Drive`);
+      return null;
+    }
+    toast(err?.message || `Could not look up prior ${target}`);
+    return null;
+  }
+}
+
+async function lookupPriorIntoCaseFields(sourceFieldId = 'priorAccession') {
+  const raw = state.caseState?.[sourceFieldId] || $(`#case-${sourceFieldId}`)?.value || '';
+  const got = await fetchPriorSummaryFromDrive(raw);
+  if (!got) return;
+  const allCaseFields = [];
+  for (const s of schemasInUse()) {
+    for (const f of s.caseFields || []) {
+      if (!allCaseFields.some((g) => g.id === f.id)) allCaseFields.push(f);
+    }
+  }
+  const { patch, filledLabels } = got.mod.mapPriorToCaseFields(got.summary, allCaseFields, { sourceFieldId });
+  if (!filledLabels.length) {
+    toast(`Loaded ${got.summary.accession}, but no matching prior fields could be extracted`);
+    return;
+  }
+  markDirty();
+  userFormEditedCases.add(state.caseState);
+  for (const [k, v] of Object.entries(patch)) state.caseState[k] = v;
+  renderCaseFields();
+  renderReport();
+  cacheCase(state.caseState);
+  toast(`Filled ${filledLabels.length} prior field${filledLabels.length === 1 ? '' : 's'} from ${got.summary.accession}`);
+}
+
+async function lookupPriorIntoPartBiomarkers(part, partIdx) {
+  if (!part) return;
+  const raw = part.values?.priorBiomarkerAccession || state.caseState?.priorAccession || '';
+  const got = await fetchPriorSummaryFromDrive(raw);
+  if (!got) return;
+  const s = schemaOf(part);
+  const { patch, filledLabels } = got.mod.mapPriorToPartFields(got.summary, s?.fields || []);
+  if (!filledLabels.length) {
+    toast(`Loaded ${got.summary.accession}, but no biomarker summary was found`);
+    return;
+  }
+  markDirty();
+  userFormEditedCases.add(state.caseState);
+  for (const [k, v] of Object.entries(patch)) {
+    part.values[k] = v;
+    markFieldTouched(part, k);
+  }
+  syncControls(part, Object.keys(patch));
+  syncVisibility(part);
+  renderReport();
+  cacheCase(state.caseState);
+  toast(`Filled prior biomarkers on Part ${partTagFor(part, partIdx)} from ${got.summary.accession}`);
+}
+
+async function lookupPriorIntoImagingNote() {
+  const raw = nodes.priorNoteAcc?.value || '';
+  const got = await fetchPriorSummaryFromDrive(raw);
+  if (!got) return;
+  const res = got.mod.appendPriorNoteToImaging(state.caseState, got.summary);
+  if (!res.changed) {
+    toast(res.reason || 'Nothing to add');
+    return;
+  }
+  markDirty();
+  if (nodes.meta.imaging) nodes.meta.imaging.value = state.caseState.meta.imaging || '';
+  if (nodes.priorNoteAcc) nodes.priorNoteAcc.value = '';
+  autoSizeMetaTextareas();
+  cacheCase(state.caseState);
+  renderReport();
+  toast(`Added summary of prior ${got.summary.accession} to Clinical & imaging notes`);
 }
 
 // ---------- Batch frozen section creator (src/frozenbatch.js, lazy-loaded) ----------
@@ -8463,6 +9168,15 @@ function initDrive() {
   nodes.signNew?.addEventListener('click', signAndNew);
   nodes.openDoc?.addEventListener('click', () => openCurrentDoc());
   nodes.open.addEventListener('click', doOpen);
+  nodes.btnOpenNextReady?.addEventListener('click', () => {
+    const nextReady = findNextReadyCase(state.cases, state.caseState?.meta?.accession);
+    if (!nextReady) return openNote('No other unsigned Ready cases');
+    openFromList(nextReady);
+  });
+  nodes.btnPullPriorNote?.addEventListener('click', lookupPriorIntoImagingNote);
+  nodes.priorNoteAcc?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); lookupPriorIntoImagingNote(); }
+  });
   initFrozenBatch();
   nodes.openSearch.addEventListener('input', (e) => renderCaseList(e.target.value));
   nodes.google.addEventListener('click', async () => {
