@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   marker, buildPayload, payloadKeys, payloadLabel, parseHarvest,
-  nextCaptureTarget, PAYLOAD_KEYS, CAPTURE_ORDER,
+  nextCaptureTarget, PAYLOAD_KEYS, MICRO_DX_KEYS, CAPTURE_ORDER,
 } from '../src/lisbridge.js';
 
 test('marker is the uppercase key between angle runs', () => {
@@ -335,3 +335,41 @@ test('the window criteria carry a title, not bare executable names', () => {
   }
   assert.match(AHK, /SetTitleMatchMode\s+2/, 'a partial title needs match mode 2');
 });
+
+test('MICRO_DX_KEYS carries only Microscopic examination and Diagnosis (never Comment)', () => {
+  assert.deepEqual(MICRO_DX_KEYS, ['microscopy', 'diagnosis']);
+  const out = {
+    specimens: '(A) Antrum, biopsy.',
+    macro: 'Three grey fragments.',
+    microscopy: 'Sections show gastric antral mucosa.',
+    diagnosis: 'Stomach, antrum, biopsy:\n- Chronic gastritis.',
+    comment: 'Helicobacter-like organisms are not seen.',
+  };
+  assert.deepEqual(payloadKeys(out, MICRO_DX_KEYS), ['microscopy', 'diagnosis']);
+  const payload = buildPayload(out, MICRO_DX_KEYS);
+  assert.ok(payload.includes('<<<MICROSCOPY>>>'));
+  assert.ok(payload.includes('<<<DIAGNOSIS>>>'));
+  assert.ok(!payload.includes('<<<COMMENT>>>'), 'Micro + Dx payload must exclude Comment');
+  assert.ok(!payload.includes('<<<MACRO>>>'), 'Micro + Dx payload must exclude Macro');
+  assert.ok(!payload.includes('<<<SPECIMENS>>>'), 'Micro + Dx payload must exclude Specimens');
+  assert.ok(payload.indexOf('<<<MICROSCOPY>>>') < payload.indexOf('<<<DIAGNOSIS>>>'));
+});
+
+test('Ctrl+Alt+F auto-loads marked clipboard payloads and routes Micro+Dx directly to FillMicroDx safely', () => {
+  const fillBody = ahkBody('FillFields');
+  assert.match(fillBody, /ParseMarkedBlocks\(A_Clipboard\)/, 'FillFields must read marked blocks straight off the clipboard');
+  assert.match(fillBody, /if \(Q\.filled\)/, 'FillFields must refuse to silently re-paste a previously pasted case on accidental repeat Ctrl+Alt+F');
+  assert.match(fillBody, /FillMicroDx\(have\)/, 'FillFields must dispatch Micro+Dx payloads to FillMicroDx');
+
+  const microBody = ahkBody('FillMicroDx');
+  assert.match(microBody, /have\.Has\("MICROSCOPY"\)/, 'FillMicroDx must read MICROSCOPY');
+  assert.match(microBody, /have\.Has\("DIAGNOSIS"\)/, 'FillMicroDx must read DIAGNOSIS');
+  assert.ok(!/COMMENT/.test(microBody), 'FillMicroDx must never write COMMENT');
+  assert.match(microBody, /existing := SKIP_FILLED \? ReadField\(/, 'FillMicroDx must honour SKIP_FILLED before pasting');
+  assert.match(microBody, /Q\.filled := true/, 'FillMicroDx must mark the queue as filled once it pastes');
+  assert.match(microBody, /Send FIELD_NEXT/, 'FillMicroDx must advance from Microscopic examination to Diagnosis with FIELD_NEXT (Ctrl+])');
+  const sends = ahkSends(microBody);
+  assert.equal(sends.filter((s) => s === 'FIELD_NEXT').length, 1, 'FillMicroDx must advance exactly once (Micro -> Dx, never into Comment)');
+});
+
+

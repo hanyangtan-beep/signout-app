@@ -74,17 +74,26 @@ feature that runs on Windows needs its own guards.
 
 ## Out: app to LIS
 
-`Copy for LIS` in the report column emits every block that has text, in report order, as one marked
-payload. Empty blocks are skipped rather than emitted empty, so the walk never has to guess whether
-a silent block means "nothing to say" or "not generated".
+`Copy Micro + Dx` in the report column emits only `<<<MICROSCOPY>>>` and `<<<DIAGNOSIS>>>` (never
+`COMMENT`, `SPECIMENS`, `MACRO`, or `BLOCKKEY`), matching the sign-out position where Gross and
+Specimen are already in the LIS and the caret is sitting in **Microscopic examination** (Field 6).
+A full multi-block payload remains available under **`⋯ → Copy full LIS payload`** for full-screen
+walks starting from Field 1.
 
-On the LIS side, `Ctrl+Alt+L` loads the queue and `Ctrl+Alt+V` pastes the next block wherever the
-caret happens to be. One block per keypress, and **you** move between fields.
+On the LIS side, **`Ctrl+Alt+F`** reads marked blocks directly off the clipboard (no separate
+`Ctrl+Alt+L` step needed):
 
-That is a deliberate choice. Automatic field advance is in the script as `AUTO_NEXT`, switched off:
-one wrong advance would put every later block in the wrong field, and a diagnosis in the wrong
-field of a live case is the failure mode worth spending keystrokes to avoid. It also means the
-bridge never needs to know the LIS field order — the caret decides.
+- **Micro + Dx payload (`Copy Micro + Dx`):** assumes the caret is in **Microscopic examination**,
+  pastes `MICROSCOPY`, sends `Ctrl+]` once, and pastes `DIAGNOSIS` — stopping there without touching
+  `Comments`. Existing text in either field is left alone and reported (`SKIP_FILLED`).
+- **Full payload (`⋯ → Copy full LIS payload`):** reads and confirms Field 1 as an anchor before
+  walking `FIELDS` top-to-bottom.
+
+Once a case has been pasted, `Ctrl+Alt+F` will not silently re-paste it on a subsequent press until
+fresh marked blocks are copied from the app (or `Ctrl+Alt+R` explicitly resets the queue).
+
+`Ctrl+Alt+L` + `Ctrl+Alt+V` remain available for manual one-block-at-a-time pasting (e.g. an
+addendum or single corrected field).
 
 Each paste is one atomic clipboard handoff rather than a few thousand simulated keypresses, which
 is the only reason this is trustworthy over a remote session.

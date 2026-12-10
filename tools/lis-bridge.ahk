@@ -28,10 +28,15 @@
 ;                  accession box into one payload, then click "Capture from LIS" (or Ctrl+Shift+V).
 ;
 ;   app -> LIS
-;   Ctrl+Alt+L     Load the queue, after "Copy for LIS" in the app.
-;   Ctrl+Alt+F     Fill: walk the screen and put every block in its own field. Reads the
-;                  starting field back and shows it first - if that is not field 1, cancel.
-;                  A field that already holds text is left alone and reported.
+;   Ctrl+Alt+F     Fill: reads the clipboard automatically (no Ctrl+Alt+L needed) and writes into
+;                  the LIS.
+;                    - Micro + Dx payload ("Copy Micro + Dx" in the app): assumes the caret is in
+;                      Microscopic examination; pastes Microscopic examination, sends Ctrl+], and
+;                      pastes Diagnosis (never touches Comments).
+;                    - Full payload ("Copy full LIS payload" in ⋯): walks from Field 1 with an
+;                      anchor confirmation dialog.
+;                  In both modes, a field that already holds text is left alone and reported.
+;   Ctrl+Alt+L     Load the queue manually for block-by-block Ctrl+Alt+V pasting.
 ;   Ctrl+Alt+V     Paste the next block wherever the caret is, one field at a time. For
 ;                  anything irregular: an addendum, one corrected field, a screen that does
 ;                  not match FIELDS.
@@ -112,7 +117,7 @@ SKIP_FILLED   := true                  ; Ctrl+Alt+F reads each destination first
                                        ; frozen section diagnosis typed at the time of the frozen is
                                        ; the usual case. Setting this false replaces field contents.
 
-Q := { items: [], at: 0 }
+Q := { items: [], at: 0, filled: false }
 LoadAccessionPos()
 
 LoadAccessionPos() {
@@ -252,13 +257,8 @@ Harvest() {
 }
 
 ; ---- write-back: app -> LIS -----------------------------------------------------------------
-LoadQueue() {
-    global Q
-    if !ClipWait(1) {
-        Flash("Clipboard is empty. Click Copy for LIS in the app first.")
-        return
-    }
-    text := StrReplace(A_Clipboard, "`r`n", "`n")
+ParseMarkedBlocks(rawText) {
+    text := StrReplace(rawText, "`r`n", "`n")
     items := [], label := "", body := ""
     for line in StrSplit(text, "`n") {
         if RegExMatch(Trim(line), "^<<<\s*([A-Za-z][A-Za-z0-9 _-]*?)\s*>>>$", &m) {
@@ -270,12 +270,21 @@ LoadQueue() {
     }
     if (label != "")
         items.Push({ label: label, text: Trim(body, " `t`r`n") })
+    return items
+}
 
-    if !items.Length {
-        Flash("No marked blocks on the clipboard.`nUse Copy for LIS, not Copy full report.")
+LoadQueue() {
+    global Q
+    if !ClipWait(1) {
+        Flash("Clipboard is empty. Click Copy Micro + Dx in the app first.")
         return
     }
-    Q.items := items, Q.at := 0
+    items := ParseMarkedBlocks(A_Clipboard)
+    if !items.Length {
+        Flash("No marked blocks on the clipboard.`nUse Copy Micro + Dx (or Copy full LIS payload), not Copy full report.")
+        return
+    }
+    Q.items := items, Q.at := 0, Q.filled := false
     Flash(items.Length " blocks loaded.`nFirst: " items[1].label
         . "`nCtrl+Alt+V pastes it into wherever the caret is.")
 }
@@ -314,19 +323,105 @@ PasteNext() {
         . "`n" (AUTO_NEXT ? "Ctrl+Alt+V for: " : "Move to the next field, then Ctrl+Alt+V for: ") ahead)
 }
 
-; ---- fill: walk the screen and place every block in its own field -----------------------------
-; The one-keypress write-back. Safe only because FIELDS says where each block goes AND the starting
-; field is confirmed by reading it back before anything is typed. Ctrl+Alt+V stays for anything
-; irregular - an addendum, one corrected field, a screen that does not match FIELDS.
-FillFields() {
-    global FIELDS, Q, CLIP_WAIT, PASTE_WAIT, FIELD_NEXT, SKIP_FILLED, LIS_WIN
-    if !Q.items.Length {
-        Flash("Nothing loaded.`nCopy for LIS in the app, then Ctrl+Alt+L.")
+; ---- micro + dx direct paste (caret already in Microscopic examination) -----------------------
+; Paired with "Copy Micro + Dx" in the app: pastes MICROSCOPY into the current field (Microscopic
+; examination), sends Ctrl+] once, and pastes DIAGNOSIS into Diagnosis. Never writes Comments and
+; respects SKIP_FILLED so existing text in either box is left alone and reported.
+FillMicroDx(have) {
+    global Q, CLIP_WAIT, PASTE_WAIT, FIELD_NEXT, SKIP_FILLED
+    microText := have.Has("MICROSCOPY") ? have["MICROSCOPY"] : ""
+    dxText := have.Has("DIAGNOSIS") ? have["DIAGNOSIS"] : ""
+    if (microText = "" && dxText = "") {
+        Flash("No Microscopic examination or Diagnosis block to paste.")
         return
     }
-    have := Map()
-    for i, item in Q.items
-        have[StrUpper(item.label)] := item.text
+
+    done := 0, skipped := ""
+    if (microText != "") {
+        existing := SKIP_FILLED ? ReadField(1.5) : ""
+        if (existing != "") {
+            skipped .= "`n    Microscopic examination - already held " StrLen(existing) " chars"
+        } else {
+            A_Clipboard := microText
+            if !ClipWait(2) {
+                MsgBox("Could not set the clipboard for Microscopic examination. Nothing was pasted.", "Fill stopped", "Icon!")
+                return
+            }
+            Sleep CLIP_WAIT
+            Send "^v"
+            Sleep PASTE_WAIT
+            done += 1
+        }
+    }
+
+    if (dxText != "") {
+        Send FIELD_NEXT
+        Sleep PASTE_WAIT
+        existing := SKIP_FILLED ? ReadField(1.5) : ""
+        if (existing != "") {
+            skipped .= "`n    Diagnosis - already held " StrLen(existing) " chars"
+        } else {
+            A_Clipboard := dxText
+            if !ClipWait(2) {
+                MsgBox("Could not set the clipboard for Diagnosis.`n" done " field(s) were filled before this.", "Fill stopped", "Icon!")
+                return
+            }
+            Sleep CLIP_WAIT
+            Send "^v"
+            Sleep PASTE_WAIT
+            done += 1
+        }
+    }
+
+    if (done > 0)
+        Q.filled := true
+
+    if (skipped != "")
+        MsgBox("Filled " done " field(s).`n`nLeft alone because they already held text:" skipped
+            . "`n`nPaste those yourself with Ctrl+Alt+V if they need replacing.`n`n"
+            . "Read the screen before you save.", "Fill Micro + Dx", "Iconi")
+    else
+        Flash("Filled Microscopic examination & Diagnosis (" done " field" (done = 1 ? "" : "s") ").`nRead the screen before you save.")
+}
+
+; ---- fill: walk the screen and place every block in its own field -----------------------------
+; Fused Ctrl+Alt+F: reads marked blocks directly from the clipboard (no separate Ctrl+Alt+L),
+; falling back to the loaded queue if the clipboard is not marked.
+;   - Micro + Dx only ("Copy Micro + Dx"): calls FillMicroDx() from the current Microscopic
+;     examination field directly into Microscopic examination -> Ctrl+] -> Diagnosis.
+;   - Full multi-block payload ("Copy full LIS payload"): anchors on Field 1 and confirms before
+;     walking FIELDS top-to-bottom.
+FillFields() {
+    global FIELDS, Q, CLIP_WAIT, PASTE_WAIT, FIELD_NEXT, SKIP_FILLED, LIS_WIN
+    if ClipWait(0.3) {
+        fresh := ParseMarkedBlocks(A_Clipboard)
+        if fresh.Length {
+            Q.items := fresh
+            Q.at := 0
+            Q.filled := false
+        }
+    }
+    if !Q.items.Length {
+        Flash("Nothing on the clipboard.`nClick Copy Micro + Dx in the app first.")
+        return
+    }
+    if (Q.filled) {
+        Flash("Already pasted that case.`nClick Copy Micro + Dx on the next case first (or Ctrl+Alt+R to paste again).")
+        return
+    }
+    have := Map(), onlyMicroDx := true
+    for i, item in Q.items {
+        if (item.text = "")
+            continue
+        ukey := StrUpper(item.label)
+        have[ukey] := item.text
+        if (ukey != "MICROSCOPY" && ukey != "DIAGNOSIS")
+            onlyMicroDx := false
+    }
+    if (onlyMicroDx && (have.Has("MICROSCOPY") || have.Has("DIAGNOSIS"))) {
+        FillMicroDx(have)
+        return
+    }
 
     byIndex := Map(), last := 0, orphan := ""
     for i, f in FIELDS {
@@ -414,6 +509,8 @@ FillFields() {
         }
         i += 1
     }
+    if (done > 0)
+        Q.filled := true
     if (skipped != "")
         MsgBox("Filled " done " field(s).`n`nLeft alone because they already held text:" skipped
             . "`n`nPaste those yourself with Ctrl+Alt+V if they need replacing.`n`n"
@@ -424,7 +521,7 @@ FillFields() {
 
 ResetQueue() {
     global Q
-    Q.at := 0
+    Q.at := 0, Q.filled := false
     Flash("Back to the first block.")
 }
 

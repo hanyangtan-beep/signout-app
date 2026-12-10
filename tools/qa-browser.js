@@ -404,18 +404,28 @@ await check('copy buttons are wired and yield report text', async () => {
 // interface (docs/specs/lis-bridge.md). Both halves of that bridge are clipboard round trips, which
 // is the kind of wiring unit tests cannot reach: the format is covered in tests/lisbridge.test.js,
 // and what follows is that the buttons actually reach it in a real browser.
-await check('Copy for LIS emits the marked payload the script splits', async () => {
+await check('Copy Micro + Dx emits only MICROSCOPY & DIAGNOSIS (no COMMENT); overflow Copy full LIS emits full payload', async () => {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  assert((await page.locator('#btn-copy-lis').innerText()).trim() === 'Copy Micro + Dx', 'expected button label Copy Micro + Dx');
   await page.click('#btn-copy-lis');
   await page.waitForTimeout(300);
-  const text = String(await page.evaluate(() => navigator.clipboard.readText()));
-  const marks = [...text.matchAll(/^<<<([A-Z]+)>>>$/gm)].map((m) => m[1]);
-  assert(marks.length >= 3, `payload carried ${marks.length} markers: ${marks.join(', ')}`);
-  assert(marks.includes('DIAGNOSIS'), 'no DIAGNOSIS marker in the payload');
-  assert(new Set(marks).size === marks.length, `a marker repeated: ${marks.join(', ')}`);
-  const dx = text.split('<<<DIAGNOSIS>>>')[1] || '';
+  const microDxText = String(await page.evaluate(() => navigator.clipboard.readText()));
+  const microDxMarks = [...microDxText.matchAll(/^<<<([A-Z]+)>>>$/gm)].map((m) => m[1]);
+  assert(microDxMarks.includes('DIAGNOSIS'), `no DIAGNOSIS marker in Micro+Dx payload: ${microDxMarks.join(', ')}`);
+  assert(microDxMarks.every((m) => m === 'MICROSCOPY' || m === 'DIAGNOSIS'), `unexpected marker in Micro+Dx payload: ${microDxMarks.join(', ')}`);
+  assert(!microDxMarks.includes('COMMENT'), 'Micro+Dx payload must exclude COMMENT');
+  const dx = microDxText.split('<<<DIAGNOSIS>>>')[1] || '';
   assert(dx.trim().length > 10, 'the DIAGNOSIS marker carried no text under it');
-  return marks.join(' > ');
+
+  // Full multi-block payload still reachable via ⋯ -> Copy full LIS payload
+  await page.click('#btn-case-menu');
+  await page.click('#btn-copy-lis-full');
+  await page.waitForTimeout(300);
+  const fullText = String(await page.evaluate(() => navigator.clipboard.readText()));
+  const fullMarks = [...fullText.matchAll(/^<<<([A-Z]+)>>>$/gm)].map((m) => m[1]);
+  assert(fullMarks.length >= 3, `full LIS payload carried ${fullMarks.length} markers: ${fullMarks.join(', ')}`);
+  assert(new Set(fullMarks).size === fullMarks.length, `a marker repeated: ${fullMarks.join(', ')}`);
+  return `Micro+Dx: ${microDxMarks.join(' > ')} | Full: ${fullMarks.join(' > ')}`;
 });
 
 // Clearing the boxes directly rather than through New case: the menu item asks to discard unsaved
@@ -3455,8 +3465,12 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.click('#btn-copy-lis');
     await page.waitForTimeout(300);
+    const microDxClip = String(await page.evaluate(() => navigator.clipboard.readText()));
+    assert(microDxClip.includes(MICRO_NEW) && !microDxClip.includes('<<<MACRO>>>'), 'Copy Micro + Dx lacks accepted microscopic rewrite or leaked MACRO');
+    await caseMenu(page, 'Copy full LIS payload');
+    await page.waitForTimeout(300);
     const clip = String(await page.evaluate(() => navigator.clipboard.readText()));
-    assert(clip.includes('is a 2.6 x 1.2 x 0.6 cm ellipse of skin') && clip.includes(MICRO_NEW), 'the LIS payload lacks the accepted rewrites');
+    assert(clip.includes('is a 2.6 x 1.2 x 0.6 cm ellipse of skin') && clip.includes(MICRO_NEW), 'the full LIS payload lacks the accepted rewrites');
     // Revert in the microscopic block takes its changes out; the form and the macroscopic changes stay.
     await block('Microscopic').locator('button', { hasText: 'Revert' }).click();
     await page.waitForTimeout(300);
@@ -3779,6 +3793,7 @@ await check('Exam Practice Mode isolates clinical draft, disables Drive Save, an
     assert((await page.locator('#meta-accession').inputValue()) === '', 'practice mode did not open a clean sandbox case');
     assert(await page.locator('#btn-save').isDisabled(), 'Save button not disabled in Exam Practice Mode');
     assert(await page.locator('#btn-save-new').isDisabled(), 'Save & new not disabled in Exam Practice Mode');
+    assert(await page.locator('#btn-sign-new').isDisabled(), 'Sign & new not disabled in Exam Practice Mode');
 
     // Finish & review opens debrief modal; Return restores clinical draft untouched.
     await page.click('#btn-practice-finish');
@@ -3870,7 +3885,7 @@ await check('Festive Mode: 12 themes, Christmas & CNY layers, single-row top bar
     await page.waitForTimeout(150);
     const bar = await page.evaluate(() => {
       const row = document.querySelector('.topbar-row');
-      const ids = ['#btn-new', '#btn-open', '#btn-save', '#btn-save-new', '#btn-festive', '#btn-google', '#btn-case-menu'];
+      const ids = ['#btn-new', '#btn-open', '#btn-save', '#btn-save-new', '#btn-sign-new', '#btn-festive', '#btn-google', '#btn-case-menu'];
       const tops = new Set(ids.map((s) => Math.round(document.querySelector(s).getBoundingClientRect().top)));
       return {
         rowH: Math.round(row.getBoundingClientRect().height),
@@ -4425,6 +4440,164 @@ await check('Slide-over Reference Atlas Drawer: part-header Atlas, multi-field t
   assert(await page.locator('#report-blocks').isVisible(), '#report-blocks not visible after Escape');
 
   return `Atlas button, ${pillCount} entity pills, ${chooseText}, Compare 2 (2/2), clamp toggle, and Esc close verified`;
+});
+
+await check('Accession quick-open (Mode A) & Sign & new (Ctrl+Shift+S): live dropdown, clean switch, dirty guard, On-hold confirm & rollback', async () => {
+  const ACCOUNT = 'qa.signnew@example.org';
+  const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, OPTIONS' };
+  const STUB = { id: 'qa-file', trashed: false, mimeType: 'application/vnd.google-apps.folder', capabilities: { canAddChildren: true }, files: [{ id: 'qa-file', name: 'qa' }], values: [], user: { emailAddress: ACCOUNT }, email: ACCOUNT };
+  const rows = [];
+  const docs = {};
+  const dialogs = [];
+  const errors = [];
+  let acceptDialog = false;
+  let failUpload = false;
+  const json = (status, data) => ({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(data) });
+  const sheetCall = (req, path, u) => {
+    const range = path.replace(/^\/v4\/spreadsheets\/[^/]+\/values/, '');
+    if (range === ':batchGet') {
+      if (u.searchParams.get('majorDimension') === 'ROWS') {
+        return json(200, { valueRanges: [{ values: rows.map((r) => r.slice(0, 7)) }, { values: rows.map((r) => r.slice(8, 11)) }] });
+      }
+      return json(200, { valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] });
+    }
+    if (range === '/A1:K1:append') {
+      rows.push(JSON.parse(req.postData()).values[0]);
+      return json(200, { updates: { updatedRange: `Sheet1!A${rows.length + 1}:K${rows.length + 1}` } });
+    }
+    let m = /^\/A(\d+):K(\d+)$/.exec(range);
+    if (m && req.method() === 'PUT') { rows[m[1] - 2] = JSON.parse(req.postData()).values[0]; return json(200, {}); }
+    if (m) return json(200, { values: rows[m[1] - 2] ? [rows[m[1] - 2]] : undefined });
+    m = /^\/A(\d+)$/.exec(range);
+    if (m) return json(200, { values: rows[m[1] - 2] ? [[rows[m[1] - 2][0]]] : undefined });
+    if (range === '/A2:G') return json(200, { values: rows.map((r) => r.slice(0, 7)) });
+    if (range.startsWith('/A1:K1')) return json(200, {});
+    return json(200, {});
+  };
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block' });
+  const tab = await ctx.newPage();
+  try {
+    tab.on('pageerror', (e) => errors.push(String(e)));
+    tab.on('dialog', (d) => {
+      dialogs.push(d.message());
+      if (acceptDialog) d.accept();
+      else d.dismiss();
+    });
+    await tab.route('http://localhost:3000/**', async (route) => {
+      let p = decodeURIComponent(new URL(route.request().url()).pathname);
+      if (p === '/') p = '/index.html';
+      const file = join(ROOT, normalize(p).replace(/^(\.\.[/\\])+/, ''));
+      const data = await readFile(file).catch(() => null);
+      await route.fulfill(data ? { status: 200, contentType: MIME[extname(file)] || 'application/octet-stream', body: data } : { status: 404, body: 'not found' });
+    });
+    await tab.route((url) => url.protocol === 'https:', (route) => {
+      const req = route.request();
+      const u = new URL(req.url());
+      if (!/(^|\.)googleapis\.com$/.test(u.hostname)) return route.fulfill({ status: 404, body: '' });
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      const path = decodeURIComponent(u.pathname);
+      if (u.hostname === 'sheets.googleapis.com') return route.fulfill(sheetCall(req, path, u));
+      if (failUpload && path.startsWith('/upload/')) return route.fulfill(json(500, { error: { message: 'QA sign outage' } }));
+      if (path === '/upload/drive/v3/files' && req.method() === 'POST') {
+        const id = `QA-SIGN-DOC-${Object.keys(docs).length + 1}`;
+        docs[id] = req.postData();
+        return route.fulfill(json(200, { id }));
+      }
+      const m = /^\/upload\/drive\/v3\/files\/([^/]+)$/.exec(path);
+      if (m && req.method() === 'PATCH') { docs[m[1]] = req.postData(); return route.fulfill(json(200, { id: m[1] })); }
+      return route.fulfill(json(200, STUB));
+    });
+    await tab.addInitScript((email) => {
+      if (sessionStorage.getItem('qa.planted')) return;
+      sessionStorage.setItem('qa.planted', '1');
+      sessionStorage.setItem('signout.token.v1', JSON.stringify({ access_token: 'qa', expires_at: Date.now() + 3600e3, email }));
+    }, ACCOUNT);
+
+    await tab.goto('http://localhost:3000/index.html', { waitUntil: 'networkidle' });
+    await tab.waitForSelector('#part-panel', { state: 'visible', timeout: 15000 });
+
+    // 1. Save two cases into our fake Drive: S2604501 (ready) and S2604502 (draft with Part B On hold).
+    await tab.fill('#meta-accession', 'S2604501');
+    await tab.selectOption('#meta-status', 'ready');
+    await tab.click('#btn-save');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2604501'), null, { timeout: 8000 });
+
+    await tab.click('#btn-new');
+    await tab.fill('#meta-accession', 'S2604502');
+    await tab.click('#btn-add-part');
+    await tab.waitForTimeout(150);
+    // Mark Part B as On hold via Alt+H
+    await tab.keyboard.press('Alt+KeyH');
+    await tab.waitForTimeout(150);
+    await tab.click('#btn-save');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2604502'), null, { timeout: 8000 });
+
+    // 2. Accession quick-open (Mode A): focus opens dropdown, clean saved case switches via Enter with 0 dialogs.
+    await tab.focus('#meta-accession');
+    await tab.waitForSelector('#acc-dropdown:not([hidden])', { timeout: 5000 });
+    const rowCount = await tab.locator('#acc-dropdown .acc-dd-row').count();
+    assert(rowCount >= 2, `expected >=2 dropdown rows, got ${rowCount}`);
+
+    await tab.fill('#meta-accession', 'S2604501');
+    await tab.waitForSelector('#btn-acc-open:not([hidden])', { timeout: 4000 });
+    const dialogsBefore = dialogs.length;
+    await tab.press('#meta-accession', 'Enter');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent === 'Opened S2604501', null, { timeout: 8000 });
+    assert(dialogs.length === dialogsBefore, `clean switch unexpectedly prompted: ${JSON.stringify(dialogs)}`);
+    assert((await tab.locator('#meta-status').inputValue()) === 'ready', 'opened S2604501 did not restore Ready status');
+
+    // 3. Real content edit -> Accession open triggers discard confirm; dismissing restores original accession untouched.
+    await tab.fill('#meta-specimen', '(A) Gastric antrum, biopsy (unsaved edit)');
+    acceptDialog = false;
+    await tab.fill('#meta-accession', 'S2604502');
+    await tab.press('#meta-accession', 'Enter');
+    await tab.waitForTimeout(200);
+    assert(dialogs.some((m) => /Discard unsaved changes to S2604501 and open S2604502/.test(m)), `expected discard prompt, got ${JSON.stringify(dialogs)}`);
+    assert((await tab.locator('#meta-accession').inputValue()) === 'S2604501', 'cancelling switch did not restore S2604501');
+
+    // 4. Sign & new failed save reverts status back to Ready (never leaves case falsely Signed).
+    failUpload = true;
+    await tab.click('#btn-sign-new');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('QA sign outage'), null, { timeout: 8000 });
+    assert((await tab.locator('#meta-status').inputValue()) === 'ready', 'failed Sign & new did not revert status back to Ready');
+    failUpload = false;
+
+    // 5. Ctrl+Shift+S marks S2604501 Signed in Drive, starts a blank case, and focuses #meta-accession.
+    await tab.evaluate(() => { document.querySelector('#toast').textContent = ''; });
+    await tab.keyboard.press('Control+Shift+S');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Signed & saved S2604501'), null, { timeout: 8000 });
+    const row1 = rows.find((r) => r[0] === 'S2604501');
+    assert(row1 && row1[2] === 'signed', `expected S2604501 status=signed in Drive Sheet, got ${JSON.stringify(row1)}`);
+    assert((await tab.locator('#meta-accession').inputValue()) === '', 'Sign & new did not clear accession for new case');
+    assert((await tab.evaluate(() => document.activeElement?.id || '')) === 'meta-accession', 'Sign & new did not focus #meta-accession');
+
+    // 6. Open S2604502 (with Part B On hold) via Accession dropdown click -> Sign & new prompts On-hold confirm!
+    await tab.click('#meta-accession');
+    await tab.waitForSelector('#acc-dropdown .acc-dd-row[data-acc="S2604502"]', { timeout: 5000 });
+    await tab.locator('#acc-dropdown .acc-dd-row[data-acc="S2604502"]').dispatchEvent('mousedown');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent === 'Opened S2604502', null, { timeout: 8000 });
+
+    acceptDialog = false;
+    await tab.click('#btn-sign-new');
+    await tab.waitForTimeout(200);
+    assert(dialogs.some((m) => /Part \(B\) is still marked On hold/.test(m)), `expected On-hold confirm, got ${JSON.stringify(dialogs)}`);
+    assert((await tab.locator('#meta-accession').inputValue()) === 'S2604502', 'cancelled On-hold Sign & new did not keep S2604502');
+    assert((await tab.locator('#meta-status').inputValue()) === 'draft', 'cancelled On-hold Sign & new altered status');
+
+    // 7. Narrow viewport moves Sign & new into ⋯ overflow menu.
+    await tab.setViewportSize({ width: 820, height: 844 });
+    await tab.waitForTimeout(200);
+    assert(!(await tab.locator('#btn-sign-new').isVisible()), 'Sign & new still in bar at 820 px');
+    await tab.click('#btn-case-menu');
+    assert(await tab.locator('#case-menu-list .menu-item', { hasText: 'Sign & new' }).isVisible(), 'Sign & new missing from ⋯ menu at 820 px');
+    await tab.keyboard.press('Escape');
+
+    assert(errors.length === 0, `page errors: ${errors.join(' | ')}`);
+    return 'live dropdown, clean Enter switch, contentDirty guard, failed-save rollback, Ctrl+Shift+S sign-out, On-hold confirm & narrow menu verified';
+  } finally {
+    await tab.unrouteAll({ behavior: 'ignoreErrors' });
+    await ctx.close();
+  }
 });
 
 await check('no console error accumulated across the whole run', async () => {

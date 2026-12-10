@@ -74,6 +74,10 @@
         </div>
         <button class="btn save-btn" id="btn-save" type="button" title="Save to Drive (Cmd/Ctrl + S)">Save</button>
         <button class="btn ghost save-new-btn" id="btn-save-new" type="button" title="Save to Drive, then start a new case">Save &amp; new</button>
+        <button class="btn sign-new-btn" id="btn-sign-new" type="button" title="Mark Signed, save to Drive, then start a new case (Cmd/Ctrl + Shift + S)">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+          <span>Sign &amp; new</span>
+        </button>
         <button class="icon-btn festive-top-btn" id="btn-festive" type="button" title="Festive mode (Off) — seasonal themes" aria-label="Festive mode" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>
         </button>
@@ -82,9 +86,10 @@
           <span class="initial" aria-hidden="true"></span>
         </button>
         <div class="case-menu">
-          <button class="icon-btn" id="btn-case-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More actions" title="Open Doc, Batch FS, Settings, Roadmap, Suggest, Theme">&#8943;</button>
+          <button class="icon-btn" id="btn-case-menu" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More actions" title="Open Doc, Copy full LIS, Batch FS, Settings, Roadmap, Suggest, Theme">&#8943;</button>
           <div class="casemenu" id="case-menu-list" role="menu" aria-label="More actions" hidden>
             <button class="menu-item" id="btn-open-doc" type="button" role="menuitem" title="Open saved Google Doc" disabled>Open Doc</button>
+            <button class="menu-item" id="btn-copy-lis-full" type="button" role="menuitem" title="Copy every report block (Specimens, Gross, Block key, Frozen, Micro, Dx, Comment) for a Field-1 LIS bridge walk">Copy full LIS payload</button>
             <button class="menu-item" id="btn-frozen-batch" type="button" role="menuitem" title="Batch create multiple frozen section cases from a dictated transcript">Batch FS&#8230;</button>
             <button class="menu-item" id="btn-example" type="button" role="menuitem" title="Load example">Load example</button>
             <button class="menu-item" id="btn-send-pearl" type="button" role="menuitem" title="Send a local-only teaching pearl to Han Slide / PathExam (excludes patient identifiers and report prose)">Send pearl&#8230;</button>
@@ -147,9 +152,13 @@
       </div>
       <div class="case-card">
       <div class="meta-row">
-        <div class="field">
+        <div class="field acc-field">
           <label for="meta-accession">Accession</label>
-          <input class="input mono" id="meta-accession" type="text" placeholder="e.g. S25-01234" autocomplete="off" spellcheck="false" />
+          <div class="acc-combo" id="acc-combo">
+            <input class="input mono" id="meta-accession" type="text" placeholder="e.g. S25-01234" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acc-dropdown" />
+            <button class="acc-inline-open" id="btn-acc-open" type="button" hidden title="Open saved case from Drive (Enter)">Open &#8629;</button>
+            <div class="acc-dropdown" id="acc-dropdown" role="listbox" aria-label="Saved cases matching accession" hidden></div>
+          </div>
         </div>
         <div class="field">
           <label for="meta-status">Status</label>
@@ -231,7 +240,7 @@
           <button class="btn ghost" id="btn-revert-edits" type="button" hidden title="Discard manual edits and return to the generated text">Revert edits</button>
           <button class="btn primary" id="btn-copy-dx" type="button" title="Cmd/Ctrl + Shift + C">Copy diagnosis</button>
           <button class="btn" id="btn-copy-report" type="button" title="Cmd/Ctrl + Enter">Copy full report</button>
-          <button class="btn" id="btn-copy-lis" type="button" title="Copy every block as one marked payload for the bridge script to paste into the LIS">Copy for LIS</button>
+          <button class="btn" id="btn-copy-lis" type="button" title="Copy Microscopic examination and Diagnosis for the LIS bridge — place caret in Microscopic examination and press Ctrl+Alt+F">Copy Micro + Dx</button>
         </div>
         <button class="btn ghost small col-collapse" id="collapse-report" type="button" aria-label="Collapse Report column" title="Collapse Report column (Alt+3)">&raquo;</button>
       </div>

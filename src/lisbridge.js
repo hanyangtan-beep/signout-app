@@ -46,8 +46,11 @@ export const HARVEST_FIELDS = {
   BLOCKS: 'blockKey',
 };
 
-/** Report block keys the write-back can carry, in report order. */
+/** Report block keys the full write-back can carry, in report order. */
 export const PAYLOAD_KEYS = BLOCK_ORDER;
+
+/** Focused write-back keys for sign-out from the LIS Microscopic examination field (excludes Comment). */
+export const MICRO_DX_KEYS = ['microscopy', 'diagnosis'];
 
 /** The order an unmarked capture fills the boxes: the order they are read out of the LIS. */
 export const CAPTURE_ORDER = ['specimen', 'clinical', 'macro', 'blockKey'];
