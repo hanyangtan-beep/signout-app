@@ -4600,6 +4600,180 @@ await check('Accession quick-open (Mode A) & Sign & new (Ctrl+Shift+S): live dro
   }
 });
 
+await check('Daily sign-out flow: multi-reason On hold + QMH pending stains -> Microscopy, Open triage + Next Ready, LIS duplicate banner & Prior Specimen lookup', async () => {
+  const ACCOUNT = 'qa.flow@example.org';
+  const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS' };
+  const STUB = { files: [{ id: 'QA-FLOW-FOLDER', name: 'Pathology reports', capabilities: { canAddChildren: true } }], email: ACCOUNT };
+  const rows = [];
+  const docs = {};
+  const errors = [];
+  const json = (status, data) => ({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(data) });
+  const sheetCall = (req, path, u) => {
+    const range = path.replace(/^\/v4\/spreadsheets\/[^/]+\/values/, '');
+    if (range === ':batchGet') {
+      if (u.searchParams.get('majorDimension') === 'ROWS') {
+        return json(200, { valueRanges: [{ values: rows.map((r) => r.slice(0, 7)) }, { values: rows.map((r) => r.slice(8, 11)) }] });
+      }
+      return json(200, { valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] });
+    }
+    if (range === '/A1:K1:append') {
+      rows.push(JSON.parse(req.postData()).values[0]);
+      return json(200, { updates: { updatedRange: `Sheet1!A${rows.length + 1}:K${rows.length + 1}` } });
+    }
+    let m = /^\/A(\d+):K(\d+)$/.exec(range);
+    if (m && req.method() === 'PUT') { rows[m[1] - 2] = JSON.parse(req.postData()).values[0]; return json(200, {}); }
+    if (m) return json(200, { values: rows[m[1] - 2] ? [rows[m[1] - 2]] : undefined });
+    m = /^\/A(\d+)$/.exec(range);
+    if (m) return json(200, { values: rows[m[1] - 2] ? [[rows[m[1] - 2][0]]] : undefined });
+    if (range === '/A2:G') return json(200, { values: rows.map((r) => r.slice(0, 7)) });
+    if (range.startsWith('/A1:K1')) return json(200, {});
+    return json(200, {});
+  };
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
+  const tab = await ctx.newPage();
+  try {
+    tab.on('pageerror', (e) => errors.push(String(e)));
+    await tab.route('http://localhost:3000/**', async (route) => {
+      let p = decodeURIComponent(new URL(route.request().url()).pathname);
+      if (p === '/') p = '/index.html';
+      const file = join(ROOT, normalize(p).replace(/^(\.\.[/\\])+/, ''));
+      const data = await readFile(file).catch(() => null);
+      await route.fulfill(data ? { status: 200, contentType: MIME[extname(file)] || 'application/octet-stream', body: data } : { status: 404, body: 'not found' });
+    });
+    await tab.route((url) => url.protocol === 'https:', (route) => {
+      const req = route.request();
+      const u = new URL(req.url());
+      if (!/(^|\.)googleapis\.com$/.test(u.hostname)) return route.fulfill({ status: 404, body: '' });
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      const path = decodeURIComponent(u.pathname);
+      if (u.hostname === 'sheets.googleapis.com') return route.fulfill(sheetCall(req, path, u));
+      if (path === '/upload/drive/v3/files' && req.method() === 'POST') {
+        const id = `QA-FLOW-DOC-${Object.keys(docs).length + 1}`;
+        docs[id] = req.postData();
+        return route.fulfill(json(200, { id }));
+      }
+      const m = /^\/upload\/drive\/v3\/files\/([^/]+)$/.exec(path);
+      if (m && req.method() === 'PATCH') { docs[m[1]] = req.postData(); return route.fulfill(json(200, { id: m[1] })); }
+      return route.fulfill(json(200, STUB));
+    });
+    await tab.addInitScript((email) => {
+      if (sessionStorage.getItem('qa.planted')) return;
+      sessionStorage.setItem('qa.planted', '1');
+      sessionStorage.setItem('signout.token.v1', JSON.stringify({ access_token: 'qa', expires_at: Date.now() + 3600e3, email }));
+    }, ACCOUNT);
+
+    await tab.goto('http://localhost:3000/index.html', { waitUntil: 'networkidle' });
+    await tab.waitForSelector('#part-panel', { state: 'visible', timeout: 15000 });
+
+    // 1. Save a Ready case (S2604601) and a multi-reason On hold case (S2604602: IHC + Levels + QMH pending stains).
+    await tab.fill('#meta-accession', 'S2604601');
+    await tab.selectOption('#meta-status', 'ready');
+    await tab.click('#btn-save');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2604601'), null, { timeout: 8000 });
+
+    await tab.click('#btn-new');
+    await tab.fill('#meta-accession', 'S2604602');
+    await tab.locator('#part-panel .part-status-btn[data-status="hold"]').click();
+    await tab.waitForSelector('#part-panel .part-hold-bar', { timeout: 4000 });
+    await tab.locator('#part-panel .part-hold-chip', { hasText: 'IHC' }).click();
+    await tab.locator('#part-panel .part-hold-chip', { hasText: 'Levels' }).click();
+    const ihcPressed = await tab.locator('#part-panel .part-hold-chip', { hasText: 'IHC' }).getAttribute('aria-pressed');
+    const lvlPressed = await tab.locator('#part-panel .part-hold-chip', { hasText: 'Levels' }).getAttribute('aria-pressed');
+    assert(ihcPressed === 'true' && lvlPressed === 'true', `expected both IHC & Levels selected, got IHC=${ihcPressed} Levels=${lvlPressed}`);
+
+    await tab.waitForSelector('#hold-stain-input', { timeout: 5000 });
+    await tab.fill('#hold-stain-block', 'A1');
+    await tab.fill('#hold-stain-input', 'MIB1, TTF-1, PAS-D');
+    await tab.press('#hold-stain-input', 'Enter');
+    await tab.waitForSelector('.hold-stain-row', { timeout: 5000 });
+    const stainNames = await tab.locator('.hold-stain-name').allInnerTexts();
+    assert(stainNames.includes('Ki-67') && stainNames.includes('TTF-1') && stainNames.includes('PAS-D'), `unexpected resolved stains: ${JSON.stringify(stainNames)}`);
+
+    // Copy order string
+    await tab.click('#btn-hold-copy-order');
+    await tab.waitForTimeout(150);
+    const orderClip = String(await tab.evaluate(() => navigator.clipboard.readText()));
+    assert(orderClip.includes('Block A1: Ki-67, TTF-1, PAS-D') && orderClip.includes('Levels'), `unexpected order string: "${orderClip}"`);
+
+    // Save the On hold case -> review_band column J should be 'hold'
+    await tab.click('#btn-save');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2604602'), null, { timeout: 8000 });
+    const holdSheetRow = rows.find((r) => r[0] === 'S2604602');
+    assert(holdSheetRow && holdSheetRow[9] === 'hold', `expected review_band='hold' in column J, got ${JSON.stringify(holdSheetRow)}`);
+
+    // Result stains (+, -, -) -> Insert into Microscopy -> verify prose in Microscopy & Copy Micro + Dx -> Mark Ready
+    await tab.locator('.hold-stain-row').nth(0).locator('.hold-stain-res.is-pos').click();
+    await tab.locator('.hold-stain-row').nth(1).locator('.hold-stain-res.is-pos').click();
+    await tab.locator('.hold-stain-row').nth(2).locator('.hold-stain-res.is-neg').click();
+    await tab.click('#btn-hold-insert-micro');
+    await tab.waitForTimeout(200);
+    const microText = await tab.locator('#report-blocks .block', { hasText: 'MICROSCOPIC' }).innerText();
+    assert(microText.includes('Immunohistochemical staining is positive for Ki-67 and TTF-1.') && microText.includes('Special stain for PAS-D is negative.'), `inserted IHC/special prose missing from Microscopy: ${microText}`);
+    await tab.click('#btn-hold-mark-ready');
+    await tab.waitForTimeout(150);
+    assert(await tab.locator('#part-panel .part-status-btn[data-status="ready"]').getAttribute('aria-pressed') === 'true', 'Mark Ready button did not flip part to Ready');
+
+    // 2. Open dialog worklist triage tabs (On hold pill + Ready tab + Next Ready -> S2604601)
+    await tab.click('#btn-open');
+    await tab.waitForSelector('#dlg-open[open]', { timeout: 5000 });
+    await tab.waitForSelector('#open-filters .open-filter-btn[data-filter="hold"]', { timeout: 4000 });
+    await tab.locator('#open-filters .open-filter-btn[data-filter="hold"]').click();
+    const holdVisibleAccs = await tab.locator('#open-list .case-row .acc').allInnerTexts();
+    assert(holdVisibleAccs.includes('S2604602') && !holdVisibleAccs.includes('S2604601'), `On hold filter mismatch: ${JSON.stringify(holdVisibleAccs)}`);
+    assert((await tab.locator('#open-list .case-row[data-acc="S2604602"] .readiness-pill').innerText()).trim() === 'On hold', 'expected amber On hold badge in Open list');
+    assert(await tab.locator('#btn-open-next-ready').isVisible(), 'Next Ready button not visible');
+    await tab.click('#btn-open-next-ready');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent === 'Opened S2604601', null, { timeout: 8000 });
+
+    // 3. Capture from LIS on an accession already saved in Drive -> non-blocking banner -> Open & merge LIS macro/history
+    await tab.click('#btn-new');
+    await tab.waitForTimeout(150);
+    await tab.evaluate(() => navigator.clipboard.writeText('<<<ACCESSION>>>\nS26-04602\n\n<<<HISTORY>>>\nUpdated clinical note from LIS.\n\n<<<MACRO>>>\nReceived in formalin are four tan fragments measuring 0.5 cm.'));
+    await tab.click('#btn-lis-capture');
+    await tab.waitForSelector('#lis-dup-banner:not([hidden])', { timeout: 5000 });
+    await tab.click('#btn-lis-dup-merge');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Opened S2604602 & merged LIS'), null, { timeout: 8000 });
+    assert((await tab.locator('#meta-clinical').inputValue()).includes('Updated clinical note from LIS.'), 'merged LIS clinical history missing');
+    assert((await tab.locator('#meta-macro').inputValue()).includes('four tan fragments'), 'merged LIS macro missing');
+    assert(await tab.locator('#part-panel .part-hold-chip', { hasText: 'Levels' }).getAttribute('aria-pressed') === 'true', 'merged LIS open lost saved multi-reason hold state');
+
+    // 4. Related Prior Specimen Lookup: save a Lung Ca wedge resection (S2604610), then look it up on a completion resection + Clinical notes
+    await tab.click('#btn-new');
+    await tab.click('#btn-palette');
+    await tab.fill('#palette-search', 'Lung Ca');
+    await tab.waitForSelector('#palette-list .palette-item', { timeout: 4000 });
+    await tab.locator('#palette-list .palette-item', { hasText: 'Lung' }).first().click();
+    await tab.waitForSelector('#case-priorAccession', { timeout: 5000 });
+    await tab.fill('#meta-accession', 'S2604610');
+    await tab.selectOption('#f-A-procedure', 'Wedge resection');
+    await tab.fill('#f-A-invasiveSizeMm', '8');
+    await tab.fill('#f-A-tumourSizeMm', '8');
+    await tab.click('#btn-save');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2604610'), null, { timeout: 8000 });
+
+    await tab.click('#btn-new');
+    await tab.waitForSelector('#case-priorAccession', { timeout: 5000 });
+    await tab.fill('#case-priorAccession', 'S2604610');
+    await tab.locator('#case-fields .prior-lookup-btn').first().click();
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Filled') && document.querySelector('#toast')?.textContent?.includes('S2604610'), null, { timeout: 8000 });
+    assert((await tab.locator('#case-priorProcedure').inputValue()) === 'wedge resection', `expected priorProcedure='wedge resection', got "${await tab.locator('#case-priorProcedure').inputValue()}"`);
+    assert((await tab.locator('#case-priorSizeMm').inputValue()) === '8', `expected priorSizeMm='8', got "${await tab.locator('#case-priorSizeMm').inputValue()}"`);
+
+    // Pull prior summary into Clinical & imaging notes (available on every template)
+    await tab.locator('#meta-details summary').click();
+    await tab.fill('#prior-note-acc', 'S2604610');
+    await tab.click('#btn-pull-prior-note');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Clinical & imaging notes'), null, { timeout: 8000 });
+    assert((await tab.locator('#meta-imaging').inputValue()).includes('Prior S2604610'), 'prior summary missing from Clinical & imaging notes');
+
+    assert(errors.length === 0, `page errors: ${errors.join(' | ')}`);
+    return 'multi-reason IHC+Levels hold, QMH stain order/Microscopy insert, Open On-hold triage + Next Ready, LIS duplicate merge & Prior Specimen lookup verified';
+  } finally {
+    await tab.unrouteAll({ behavior: 'ignoreErrors' });
+    await ctx.close();
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

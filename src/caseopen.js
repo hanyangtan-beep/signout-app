@@ -71,3 +71,115 @@ export function signAndNewHoldPrompt(caseState) {
   const noun = held.length === 1 ? `Part ${held[0]} is` : `Parts ${held.join(', ')} are`;
   return `${noun} still marked On hold.\n\nMark ${acc} as Signed, save to Drive, and start a new case anyway?`;
 }
+
+export const OPEN_WORKLIST_FILTERS = Object.freeze([
+  { id: 'all', label: 'All' },
+  { id: 'active', label: 'Active' },
+  { id: 'hold', label: 'On hold' },
+  { id: 'ready', label: 'Ready' },
+  { id: 'signed', label: 'Signed' }
+]);
+
+/** Classify a Drive Sheet list row (`A:G` + `I:K`) into triage worklist flags. */
+export function classifyCaseWorklist(row) {
+  const status = String(row?.status || '').trim().toLowerCase();
+  const band = String(row?.review_band || '').trim().toLowerCase();
+  const isSigned = status === 'signed';
+  const isOnHold = !isSigned && band === 'hold';
+  const isReady = !isSigned && !isOnHold && status === 'ready';
+  const isActive = !isSigned;
+  return { isSigned, isOnHold, isReady, isActive };
+}
+
+/** Count saved Drive cases across triage buckets for Open dialog filter badges. */
+export function countWorklistBuckets(cases) {
+  const rows = Array.isArray(cases) ? cases : [];
+  const counts = { all: rows.length, active: 0, hold: 0, ready: 0, signed: 0 };
+  for (const r of rows) {
+    const c = classifyCaseWorklist(r);
+    if (c.isActive) counts.active += 1;
+    if (c.isOnHold) counts.hold += 1;
+    if (c.isReady) counts.ready += 1;
+    if (c.isSigned) counts.signed += 1;
+  }
+  return counts;
+}
+
+/** Filter and sort Drive Sheet rows by triage bucket and accession/template query. */
+export function filterWorklistCases(cases, { filter = 'all', query = '' } = {}) {
+  const rows = Array.isArray(cases) ? cases : [];
+  const fAcc = normaliseAccession(query);
+  const fText = String(query || '').trim().toLowerCase();
+  return rows
+    .filter((r) => {
+      const c = classifyCaseWorklist(r);
+      if (filter === 'active' && !c.isActive) return false;
+      if (filter === 'hold' && !c.isOnHold) return false;
+      if (filter === 'ready' && !c.isReady) return false;
+      if (filter === 'signed' && !c.isSigned) return false;
+      if (!fText) return true;
+      const acc = normaliseAccession(r?.accession);
+      if (fAcc && acc.includes(fAcc)) return true;
+      return String(r?.template || '').toLowerCase().includes(fText);
+    })
+    .sort((a, b) => String(b?.updated || '').localeCompare(String(a?.updated || '')));
+}
+
+/** Return the next unsigned Ready (non-hold) saved case excluding the currently open accession. */
+export function findNextReadyCase(cases, currentAccession = '') {
+  const cur = normaliseAccession(currentAccession);
+  const readyRows = filterWorklistCases(cases, { filter: 'ready' });
+  return readyRows.find((r) => normaliseAccession(r?.accession) !== cur) || null;
+}
+
+/**
+ * Detect whether a newly captured LIS accession already exists in Drive
+ * (skipping when that exact Drive case is already open on screen).
+ */
+export function detectCapturedDuplicate({
+  capturedAccession = '',
+  currentAccession = '',
+  currentInDrive = false,
+  cases = []
+} = {}) {
+  const cap = normaliseAccession(capturedAccession);
+  if (!cap) return null;
+  const cur = normaliseAccession(currentAccession);
+  if (currentInDrive && cur && cur === cap) return null;
+  const hit = findExactAccessionRow(cases, cap);
+  if (!hit) return null;
+  const cls = classifyCaseWorklist(hit);
+  return {
+    row: hit,
+    accession: hit.accession || cap,
+    status: String(hit.status || 'draft').toLowerCase(),
+    parts: hit.parts || '1',
+    template: hit.template || '',
+    updated: hit.updated || '',
+    isOnHold: cls.isOnHold,
+    isSigned: cls.isSigned
+  };
+}
+
+/**
+ * Merge newly harvested LIS meta text (`specimen`, `clinical`, `macro`, `blockKey`) into a
+ * previously saved Drive case without touching its existing parts, histology answers, or holds.
+ */
+export function mergeCapturedFieldsIntoCase(savedCaseState, capturedFields = {}) {
+  if (!savedCaseState || !capturedFields || typeof capturedFields !== 'object') {
+    return { mergedKeys: [] };
+  }
+  savedCaseState.meta = { ...(savedCaseState.meta || {}) };
+  const mergedKeys = [];
+  for (const key of ['specimen', 'clinical', 'macro', 'blockKey']) {
+    const incoming = String(capturedFields[key] || '').trim();
+    if (!incoming) continue;
+    const prev = String(savedCaseState.meta[key] || '').trim();
+    if (incoming === prev) continue;
+    savedCaseState.meta[key] = incoming;
+    if (key === 'macro') savedCaseState.meta.useLisMacro = true;
+    mergedKeys.push(key);
+  }
+  return { mergedKeys };
+}
+

@@ -24,6 +24,7 @@ export const BAND_META = {
   ready: { id: 'ready', label: 'Ready to sign', shortLabel: 'Ready', tone: 'ready' },
   unverified: { id: 'unverified', label: 'Checks OK · run audit', shortLabel: 'Run audit', tone: 'info' },
   minor: { id: 'minor', label: 'Minor edits', shortLabel: 'Minor edits', tone: 'minor' },
+  hold: { id: 'hold', label: 'On hold', shortLabel: 'On hold', tone: 'warn' },
   reconcile: { id: 'reconcile', label: 'Reconcile before signing', shortLabel: 'Reconcile', tone: 'warn' },
   blocked: { id: 'blocked', label: 'Not ready', shortLabel: 'Not ready', tone: 'blocked' }
 };
@@ -120,12 +121,90 @@ export function partTagFor(part, idx = 0) {
   return part?.linked ? `${base} syn` : base;
 }
 
+const VALID_STAIN_STATUSES = new Set(['pending', 'pos', 'neg', 'equiv']);
+
+/** Return canonical array of selected hold reasons for a part (backward-compatible with legacy `part.holdReason`). */
+export function partHoldReasonsOf(part) {
+  const raw = Array.isArray(part?.holdReasons)
+    ? part.holdReasons
+    : (String(part?.holdReason || '').trim() ? [part.holdReason] : []);
+  const seen = new Set();
+  const known = [];
+  const custom = [];
+  for (const r of raw) {
+    const clean = String(r || '').trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const canon = HOLD_REASONS.find((h) => h.toLowerCase() === key);
+    if (canon) known.push(canon);
+    else custom.push(clean);
+  }
+  known.sort((a, b) => HOLD_REASONS.indexOf(a) - HOLD_REASONS.indexOf(b));
+  return [...known, ...custom];
+}
+
+/** Toggle a single hold reason on `part` (mutates `part.holdReasons` and keeps legacy `part.holdReason` synced). */
+export function togglePartHoldReason(part, reason) {
+  if (!part) return [];
+  const clean = String(reason || '').trim();
+  if (!clean) return partHoldReasonsOf(part);
+  const current = partHoldReasonsOf(part);
+  const idx = current.findIndex((r) => r.toLowerCase() === clean.toLowerCase());
+  const next = idx >= 0 ? current.filter((_, j) => j !== idx) : [...current, clean];
+  const ordered = partHoldReasonsOf({ holdReasons: next });
+  if (ordered.length) {
+    part.holdReasons = ordered;
+    part.holdReason = ordered[0];
+  } else {
+    delete part.holdReasons;
+    delete part.holdReason;
+  }
+  return ordered;
+}
+
+/** Normalised array of pending/ordered stains stored on a part (private workflow metadata, never auto-printed). */
+export function partPendingStainsOf(part) {
+  if (!Array.isArray(part?.pendingStains)) return [];
+  return part.pendingStains
+    .map((s) => {
+      if (!s || typeof s !== 'object') return null;
+      const name = String(s.name || '').trim();
+      if (!name) return null;
+      const st = String(s.status || 'pending').trim().toLowerCase();
+      return {
+        name,
+        category: s.category === 'Special' || s.category === 'ISH' ? s.category : 'IHC',
+        block: String(s.block || '').trim(),
+        status: VALID_STAIN_STATUSES.has(st) ? st : 'pending',
+        note: String(s.note || '').trim(),
+        inserted: !!s.inserted
+      };
+    })
+    .filter(Boolean);
+}
+
 export function formatPartHoldDetail(part) {
-  const reason = String(part?.holdReason || '').trim();
+  const reasons = partHoldReasonsOf(part);
+  const reasonsText = reasons.join(' + ');
+  const stains = partPendingStainsOf(part);
   const note = String(part?.holdNote || '').trim();
-  if (reason && note) return `On hold (${reason}: ${note})`;
-  if (reason) return `On hold (${reason})`;
-  if (note) return `On hold (${note})`;
+  let stainText = '';
+  if (stains.length) {
+    const resulted = stains.filter((s) => s.status !== 'pending').length;
+    if (resulted > 0) {
+      stainText = `${resulted}/${stains.length} stain${stains.length === 1 ? '' : 's'} back`;
+    } else if (stains.length <= 3) {
+      stainText = stains.map((s) => s.name).join(', ');
+    } else {
+      stainText = `${stains.slice(0, 3).map((s) => s.name).join(', ')} +${stains.length - 3}`;
+    }
+  }
+  const detail = [stainText, note].filter(Boolean).join(' · ');
+  if (reasonsText && detail) return `On hold (${reasonsText}: ${detail})`;
+  if (reasonsText) return `On hold (${reasonsText})`;
+  if (detail) return `On hold (${detail})`;
   return 'On hold';
 }
 
@@ -134,13 +213,22 @@ export function summarisePartStatuses(parts = []) {
   let ready = 0;
   let hold = 0;
   let draft = 0;
+  let pendingStains = 0;
+  let resultedStains = 0;
   let hasExplicitStatus = false;
   for (const p of list) {
     const st = partStatusOf(p);
     if (st === 'ready') { ready += 1; hasExplicitStatus = true; }
     else if (st === 'hold') { hold += 1; hasExplicitStatus = true; }
     else draft += 1;
-    if (String(p?.holdReason || '').trim() || String(p?.holdNote || '').trim()) hasExplicitStatus = true;
+    const stains = partPendingStainsOf(p);
+    for (const s of stains) {
+      if (s.status === 'pending') pendingStains += 1;
+      else resultedStains += 1;
+    }
+    if (partHoldReasonsOf(p).length > 0 || stains.length > 0 || String(p?.holdNote || '').trim()) {
+      hasExplicitStatus = true;
+    }
   }
   const total = list.length;
   const allReady = total > 0 && ready === total;
@@ -150,7 +238,7 @@ export function summarisePartStatuses(parts = []) {
   } else if (total === 1 && hold > 0) {
     summaryText = formatPartHoldDetail(list[0]);
   }
-  return { total, ready, hold, draft, allReady, hasExplicitStatus, summaryText };
+  return { total, ready, hold, draft, pendingStains, resultedStains, allReady, hasExplicitStatus, summaryText };
 }
 
 /** Next part index after `fromIndex` whose status is not 'ready' (cycles around), or -1 when all parts are ready. */
@@ -463,8 +551,9 @@ export function computeReadiness({
   const aiVerified = auditEligible ? (hasAudit && !auditStale) : (hasProof && !proofStale);
 
   let band;
-  if (blocking.length || score < 50) band = 'blocked';
-  else if (score < 75 || hasNeedsSync || hasPartsOnHold) band = 'reconcile';
+  if (hasPartsOnHold) band = 'hold';
+  else if (blocking.length || score < 50) band = 'blocked';
+  else if (score < 75 || hasNeedsSync) band = 'reconcile';
   else if (score < 90 || hasStyleIssue || missingAccession || hasDraftParts) band = 'minor';
   else if (auditEligible && (!hasAudit || auditStale)) band = 'unverified';
   else band = 'ready';
