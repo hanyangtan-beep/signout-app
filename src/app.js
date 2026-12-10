@@ -13,7 +13,8 @@ import { getToken, fetchUserInfo, isSignedIn, currentUser, signOut, consumeRedir
 import { gateEnabled, gateState, parseAllowList, formatAllowList, BUILT_IN_ALLOWED, emailDigest, canonicalEmail } from './gate.js';
 import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules, loadDrivePathExamState, saveDrivePathExamState, fetchCohortRows, loadDriveReferenceAtlas, fetchDriveMediaBlob } from './drive.js';
 import { normaliseAccession, accessionsMatch, phiWarnings, STATUSES, statusOf } from './docformat.js';
-import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget } from './lisbridge.js';
+import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget, PAYLOAD_KEYS, MICRO_DX_KEYS } from './lisbridge.js';
+import { filterAccessionMatches, findExactAccessionRow, assessAccessionSwitch, signAndNewHoldPrompt } from './caseopen.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
 import { applyMacroToCase } from './macroparse.js';
 import { britishise } from './style.js';
@@ -265,11 +266,14 @@ const state = {
   lastReadiness: null,
   config: loadConfig(),
   dirty: false,           // edited since last Drive save
+  contentDirty: false,    // real case content edited (excluding accession-box lookup typing)
+  committedAccession: '', // normalised accession loaded from or last saved to Drive
   saving: false,
   navMode: 'top',         // which side of the header mode switch is showing ('top' = biopsy)
   navModeFor: null,       // the template the mode was chosen against; a new template re-follows its own kind
   cases: [],              // last fetched Sheet rows for the Open dialog
   casesAccount: '',       // canonical email that `state.cases` belongs to (prevents cross-account stale lists)
+  accMenu: { open: false, activeIdx: 0, loading: false, items: [], browsingRecent: false, userNavigated: false, suppressNextFocus: false },
   // Proofreading in progress (docs/specs/proofreading.md): `ticks` are the changes of each rewrite
   // ticked to accept (by suggestion key), `note` what the last accept put into the form.
   proof: { busy: false, error: '', caseState: null, startedAt: 0, copyAnyway: '', ticks: new Map(), previewMode: new Map(), note: null },
@@ -392,7 +396,9 @@ const nodes = {
   frozenBatch: $('#btn-frozen-batch'),
   save: $('#btn-save'),
   saveNew: $('#btn-save-new'),
+  signNew: $('#btn-sign-new'),
   openDoc: $('#btn-open-doc'),
+  copyLisFull: $('#btn-copy-lis-full'),
   google: $('#btn-google'),
   settings: $('#btn-settings'),
   roadmap: $('#btn-roadmap'),
@@ -408,6 +414,9 @@ const nodes = {
   settingsForm: $('#settings-form'),
   signout: $('#btn-signout'),
   meta: Object.fromEntries(META_FIELDS.map((k) => [k, $(`#meta-${k}`)])),
+  accCombo: $('#acc-combo'),
+  accOpenBtn: $('#btn-acc-open'),
+  accDropdown: $('#acc-dropdown'),
   copyLis: $('#btn-copy-lis'),
   lisCapture: $('#btn-lis-capture'),
   lisCaptureStatus: $('#lis-status-capture'),
@@ -655,6 +664,9 @@ function setCase(caseState, activePart = 0) {
     : { busy: false, error: '', caseState: state.caseState, startedAt: 0, result: null, dismissed: new Set(), dismissedNotes: [], undo: null, note: '' };
   syncPrimary();
   state.dirty = false;
+  state.contentDirty = false;
+  state.committedAccession = normaliseAccession(state.caseState.meta?.accession);
+  closeAccessionDropdown();
   state.activePart = Math.min(activePart, caseState.parts.length - 1);
   render();
 }
@@ -987,7 +999,10 @@ function jumpToNextPendingPart() {
   toast(st === 'hold' ? `Part ${tag}: ${formatPartHoldDetail(target)}` : `Part ${tag}: still in draft`);
 }
 
-function markDirty() { if (!state.dirty) { state.dirty = true; renderSaveStatus(); } }
+function markDirty({ accessionOnly = false } = {}) {
+  if (!accessionOnly) state.contentDirty = true;
+  if (!state.dirty) { state.dirty = true; renderSaveStatus(); }
+}
 
 function setValue(fieldId, value) {
   markDirty();
@@ -1161,7 +1176,8 @@ function initCaseMenu() {
   const narrowItems = [
     ['New case', () => nodes.newCase.click()],
     ['Open…', () => nodes.open.click()],
-    ['Save & new', () => nodes.saveNew.click()]
+    ['Save & new', () => nodes.saveNew.click()],
+    ['Sign & new', () => nodes.signNew?.click()]
   ];
   const first = nodes.caseMenuList.firstChild;
   for (const [label, run] of narrowItems) {
@@ -6779,11 +6795,12 @@ async function doCopy(text, label) {
 // In: the clipboard read into the case, either as a marked payload from the script or, for a plain
 // copy done by hand, into the next empty box.
 
-/** Copy the report as the marked payload the LIS script splits. */
-async function copyForLis() {
+/** Copy Microscopic examination + Diagnosis (default) or full report blocks as the marked LIS payload. */
+async function copyForLis(targetKeys = MICRO_DX_KEYS) {
   const out = state.lastOut;
-  const keys = payloadKeys(out || {});
-  if (!keys.length) return toast('Nothing in the report to copy yet');
+  const keys = payloadKeys(out || {}, targetKeys);
+  const microDxOnly = targetKeys === MICRO_DX_KEYS;
+  if (!keys.length) return toast(microDxOnly ? 'No Microscopic examination or Diagnosis to copy yet' : 'Nothing in the report to copy yet');
   const r = state.lastReadiness;
   if (r?.band === 'blocked') {
     const first = r.blocking[0];
@@ -6800,7 +6817,8 @@ async function copyForLis() {
   const ok = await copyText(buildPayload(out, keys));
   if (!ok) return toast('Copy failed');
   const changed = record?.at ? changedSince(record, sections).map((k) => sectionOf(k)?.label || k) : [];
-  toast(festiveMsg('copyLis', `${keys.length} block${keys.length === 1 ? '' : 's'} on the clipboard: ${keys.map(payloadLabel).join(', ')}${changed.length ? `. Changed since proofreading: ${changed.join(', ')}` : ''}`));
+  const hint = microDxOnly ? ' — in LIS (Microscopic examination), press Ctrl+Alt+F' : '';
+  toast(festiveMsg('copyLis', `${keys.length} block${keys.length === 1 ? '' : 's'} on the clipboard: ${keys.map(payloadLabel).join(', ')}${changed.length ? `. Changed since proofreading: ${changed.join(', ')}` : ''}${hint}`));
 }
 
 /** Apply harvested text to the case meta and refresh whatever depends on it. */
@@ -7210,6 +7228,7 @@ function renderSaveStatus() {
   const practiceOn = !!state.practice?.active;
   nodes.save.disabled = state.saving || practiceOn;
   nodes.saveNew.disabled = state.saving || practiceOn;
+  if (nodes.signNew) nodes.signNew.disabled = state.saving || practiceOn;
   if (nodes.openDoc) {
     const acc = normaliseAccession(state.caseState?.meta?.accession);
     nodes.openDoc.disabled = state.saving || practiceOn || (!d?.docUrl && !acc);
@@ -7231,6 +7250,7 @@ function renderSaveStatus() {
     mSave.disabled = state.saving || practiceOn;
     mSave.classList.toggle('primary', savePrimary);
   }
+  updateAccessionInlineOpen();
   renderCaseId();
 }
 
@@ -7349,7 +7369,7 @@ async function doSave({ action = 'save', quiet = false } = {}) {
   if (!driveGate.allowed) { toast(driveGate.reason); return false; }
   if (state.saving) return false;
   const meta = state.caseState.meta;
-  if (!normaliseAccession(meta.accession)) { nodes.meta.accession.focus(); toast('Enter an accession number first'); return false; }
+  if (!normaliseAccession(meta.accession)) { focusAccessionWithoutDropdown(); toast('Enter an accession number first'); return false; }
   const warnings = saveWarnings();
   if (warnings.length && !window.confirm(`Possible patient identifiers:\n\n${warnings.join('\n')}\n\nOnly accession numbers and report text should go to Drive. Save anyway?`)) return false;
   try {
@@ -7358,6 +7378,8 @@ async function doSave({ action = 'save', quiet = false } = {}) {
     await ensureSignedIn(true, action);
     await driveSave(state.config, state.caseState, state.lastOut);
     state.dirty = false;
+    state.contentDirty = false;
+    state.committedAccession = normaliseAccession(meta.accession);
     cacheCase(state.caseState);
     upsertCachedCaseRow(state.caseState);
     if (!quiet) {
@@ -7433,7 +7455,7 @@ async function openCurrentDoc() {
   const d = state.caseState?.drive;
   if (d?.docUrl) { window.open(d.docUrl, '_blank', 'noopener'); return; }
   const acc = normaliseAccession(state.caseState?.meta?.accession);
-  if (!acc) { nodes.meta.accession.focus(); return toast('Enter an accession number or save the case first'); }
+  if (!acc) { focusAccessionWithoutDropdown(); return toast('Enter an accession number or save the case first'); }
   try {
     await ensureSignedIn(true, 'opendoc');
     const url = await lookupDocUrl(state.config, acc);
@@ -7456,6 +7478,45 @@ async function saveAndNew() {
   if (!inDrive && !(await doSave({ action: 'savenew', quiet: true }))) return;
   celebrate(nodes.saveNew, 'saveNew');
   await startNewCase(festiveMsg('saveNew', inDrive ? `${accession} is already in Drive. New case started` : `Saved ${accession} to Drive. New case started`));
+}
+
+/**
+ * Sign & new (Cmd/Ctrl + Shift + S): mark the case Signed, save to Drive, then start a new case.
+ * Confirms only if a part is explicitly marked On hold (in addition to the normal PHI check);
+ * if saving fails or is cancelled, the previous status is restored so the screen stays honest.
+ */
+async function signAndNew() {
+  const driveGate = checkDriveAllowed();
+  if (!driveGate.allowed) { toast(driveGate.reason); return; }
+  if (state.saving) return;
+  const meta = state.caseState.meta;
+  const accession = normaliseAccession(meta?.accession);
+  if (!accession) {
+    focusAccessionWithoutDropdown();
+    toast('Enter an accession number first');
+    return;
+  }
+  const holdPrompt = signAndNewHoldPrompt(state.caseState);
+  if (holdPrompt && !window.confirm(holdPrompt)) return;
+
+  const prevStatus = meta.status || 'draft';
+  const wasSignedAndClean = prevStatus === 'signed' && !state.dirty && !!state.caseState.drive?.savedAt;
+  if (!wasSignedAndClean) {
+    meta.status = 'signed';
+    if (nodes.meta.status) nodes.meta.status.value = 'signed';
+    renderSaveStatus();
+    const ok = await doSave({ action: 'signnew', quiet: true });
+    if (!ok) {
+      meta.status = prevStatus;
+      if (nodes.meta.status) nodes.meta.status.value = prevStatus;
+      cacheCase(state.caseState);
+      renderSaveStatus();
+      return;
+    }
+  }
+  celebrate(nodes.signNew || nodes.saveNew, 'signed');
+  await startNewCase(festiveMsg('signed', wasSignedAndClean ? `${accession} is already signed in Drive. New case started` : `Signed & saved ${accession} to Drive. New case started`));
+  if (!state.leaving) focusAccessionWithoutDropdown();
 }
 
 /**
@@ -7629,6 +7690,239 @@ async function doOpen() {
         )
       );
     }
+  }
+}
+
+// ---------- Accession quick-open combobox (Mode A: live dropdown + Enter) ----------
+function canLookupDriveCases() {
+  return !state.practice?.active && ((isSignedIn() && !!state.config?.clientId) || state.cases.length > 0);
+}
+
+function updateAccessionInlineOpen() {
+  if (!nodes.accOpenBtn || !nodes.accCombo || !nodes.meta.accession) return;
+  if (state.practice?.active) {
+    nodes.accOpenBtn.hidden = true;
+    nodes.accCombo.classList.remove('has-match');
+    return;
+  }
+  const typed = normaliseAccession(nodes.meta.accession.value);
+  const hit = findExactAccessionRow(state.cases, typed);
+  const alreadyOpen = !!state.caseState?.drive?.savedAt && !!state.committedAccession && state.committedAccession === typed;
+  const show = Boolean(hit && !alreadyOpen);
+  nodes.accOpenBtn.hidden = !show;
+  nodes.accCombo.classList.toggle('has-match', show);
+}
+
+function focusAccessionWithoutDropdown() {
+  if (!nodes.meta.accession) return;
+  state.accMenu.suppressNextFocus = true;
+  nodes.meta.accession.focus();
+  state.accMenu.suppressNextFocus = false;
+}
+
+function closeAccessionDropdown() {
+  if (!state.accMenu) return;
+  state.accMenu.open = false;
+  state.accMenu.userNavigated = false;
+  state.accMenu.browsingRecent = false;
+  if (nodes.accDropdown) nodes.accDropdown.hidden = true;
+  if (nodes.meta.accession) nodes.meta.accession.setAttribute('aria-expanded', 'false');
+}
+
+function warmCasesForAccession() {
+  if (state.practice?.active || !isSignedIn() || !state.config?.clientId) return;
+  const acct = canonicalEmail(currentUser());
+  if (state.casesAccount === acct && state.cases.length > 0) return;
+  if (state.accMenu.loading) return;
+  if (state.casesAccount !== acct) {
+    state.cases = [];
+    state.casesAccount = acct;
+  }
+  state.accMenu.loading = true;
+  if (state.accMenu.open) renderAccessionDropdown();
+  listCases(state.config, gfetchQuiet).then((rows) => {
+    state.accMenu.loading = false;
+    state.cases = rows;
+    state.casesAccount = canonicalEmail(currentUser());
+    updateAccessionInlineOpen();
+    if (state.accMenu.open) renderAccessionDropdown();
+  }).catch((err) => {
+    state.accMenu.loading = false;
+    if (err?.status === 401) renderAccount();
+    if (state.accMenu.open) renderAccessionDropdown();
+  });
+}
+
+function renderAccessionDropdown() {
+  const dd = nodes.accDropdown;
+  if (!dd || !state.accMenu.open) return;
+  const query = state.accMenu.browsingRecent ? '' : (nodes.meta.accession?.value || '');
+  const qNorm = normaliseAccession(query);
+  const rows = filterAccessionMatches(state.cases, query, 8);
+  state.accMenu.items = rows;
+  if (state.accMenu.activeIdx >= rows.length) state.accMenu.activeIdx = 0;
+
+  const headText = state.accMenu.loading && !rows.length
+    ? 'Loading saved cases…'
+    : qNorm
+      ? (rows.length ? `${rows.length} matching saved case${rows.length === 1 ? '' : 's'}` : 'New accession')
+      : 'Recent saved cases';
+
+  const head = el('div', { class: 'acc-dd-head' },
+    el('span', { text: headText }),
+    el('span', { class: 'acc-dd-keys', text: '↑↓ · ↵ · Esc' })
+  );
+
+  let body;
+  if (state.accMenu.loading && !rows.length) {
+    body = el('div', { class: 'acc-dd-empty', text: 'Checking Drive for saved accessions…' });
+  } else if (!rows.length) {
+    const msg = qNorm
+      ? `No saved case matching ${qNorm} — tab out to draft as a new case, or press Enter to check Drive.`
+      : 'No saved cases in Drive yet.';
+    body = el('div', { class: 'acc-dd-empty', text: msg });
+  } else {
+    body = el('div', { class: 'acc-dd-list' }, ...rows.map((r, idx) => {
+      const rAcc = normaliseAccession(r.accession);
+      const isCurrent = !!state.caseState?.drive?.savedAt && state.committedAccession === rAcc;
+      const stKey = statusOf(r.status) || 'draft';
+      const tplText = String(r.template || '').split('+').map((id) => entryOf(id.trim())?.label || id.trim()).filter(Boolean).join(' + ');
+      const partsLabel = `${r.parts || '1'} part${String(r.parts) === '1' ? '' : 's'}`;
+      const hasScore = r.review_score !== '' && r.review_score !== undefined && r.review_score !== null;
+      const bandMeta = BAND_META[r.review_band] || null;
+      const rBadge = (hasScore || bandMeta) ? el('span', {
+        class: `readiness-pill is-${bandMeta?.tone || 'info'}`,
+        text: hasScore ? `${r.review_score}` : (bandMeta?.shortLabel || r.review_band)
+      }) : null;
+      const warmTemplates = () => {
+        for (const id of String(r.template || '').split('+')) prefetchTemplate(id.trim());
+      };
+      return el('button', {
+        type: 'button',
+        role: 'option',
+        class: 'acc-dd-row',
+        'aria-selected': String(idx === state.accMenu.activeIdx),
+        'data-active': String(idx === state.accMenu.activeIdx),
+        'data-acc': rAcc,
+        onpointerenter: () => {
+          warmTemplates();
+          if (state.accMenu.activeIdx !== idx) {
+            state.accMenu.activeIdx = idx;
+            for (const btn of dd.querySelectorAll('.acc-dd-row')) {
+              const active = btn.dataset.acc === rAcc;
+              btn.dataset.active = String(active);
+              btn.setAttribute('aria-selected', String(active));
+            }
+          }
+        },
+        onmousedown: (e) => {
+          e.preventDefault();
+          openCaseFromAccessionBox(r.accession);
+        }
+      },
+      el('div', { class: 'acc-dd-main' },
+        el('div', { class: 'acc-dd-top' },
+          el('span', { class: 'acc-dd-acc', text: r.accession }),
+          isCurrent ? el('span', { class: 'acc-dd-cur', text: '· open' }) : null
+        ),
+        el('span', { class: 'acc-dd-sub', text: `${tplText} · ${partsLabel}` })
+      ),
+      el('div', { class: 'acc-dd-meta' },
+        rBadge,
+        el('span', { class: 'ci-status', 'data-status': stKey, text: STATUS_LABEL[stKey] }),
+        r.updated ? el('span', { class: 'acc-dd-time', text: relTime(r.updated) }) : null
+      ));
+    }));
+  }
+
+  const foot = el('div', { class: 'acc-dd-foot' },
+    el('span', { text: 'Tab out to keep as accession' }),
+    el('button', {
+      type: 'button',
+      class: 'acc-dd-browse',
+      text: 'Browse all…',
+      onmousedown: (e) => {
+        e.preventDefault();
+        closeAccessionDropdown();
+        doOpen();
+      }
+    })
+  );
+
+  dd.replaceChildren(head, body, foot);
+}
+
+function openAccessionDropdown({ browseCurrent = false } = {}) {
+  if (!nodes.accDropdown || !canLookupDriveCases()) return;
+  const typed = normaliseAccession(nodes.meta.accession?.value);
+  state.accMenu.open = true;
+  state.accMenu.activeIdx = 0;
+  state.accMenu.userNavigated = false;
+  state.accMenu.browsingRecent = Boolean(browseCurrent && typed && !!state.caseState?.drive?.savedAt && typed === state.committedAccession);
+  nodes.accDropdown.hidden = false;
+  nodes.meta.accession?.setAttribute('aria-expanded', 'true');
+  warmCasesForAccession();
+  renderAccessionDropdown();
+}
+
+async function openCaseFromAccessionBox(rawTarget) {
+  const target = normaliseAccession(rawTarget);
+  if (!target) return;
+  const driveGate = checkDriveAllowed();
+  if (!driveGate.allowed) { toast(driveGate.reason); return; }
+
+  const decision = assessAccessionSwitch({
+    currentAccession: state.committedAccession,
+    targetAccession: target,
+    inDrive: !!state.caseState?.drive?.savedAt,
+    contentDirty: state.contentDirty
+  });
+  if (decision.action === 'already-open') {
+    closeAccessionDropdown();
+    if (nodes.meta.accession) nodes.meta.accession.value = target;
+    toast(`${target} is already open`);
+    return;
+  }
+  if (decision.needsConfirm && !window.confirm(decision.prompt)) {
+    // Restore the prior accession untouched when the user cancels a switch.
+    const prev = state.committedAccession || '';
+    if (state.caseState?.meta) state.caseState.meta.accession = prev;
+    if (nodes.meta.accession) nodes.meta.accession.value = prev;
+    cacheCase(state.caseState);
+    renderSaveStatus();
+    closeAccessionDropdown();
+    return;
+  }
+
+  closeAccessionDropdown();
+  if (!isSignedIn() || !state.config?.clientId) {
+    toast('Sign in with Google to open saved cases from Drive');
+    return;
+  }
+
+  toast(`Opening ${target}…`);
+  try {
+    const cs = await driveOpen(state.config, target);
+    const ids = templatesInUse(cs);
+    if (!ids.every((id) => entryOf(id))) {
+      toast(`Could not open ${target}: its template is not installed`);
+      return;
+    }
+    await ensureTemplates(ids);
+    markAllPopulatedTouched(cs);
+    setCase(cs, 0);
+    upsertCachedCaseRow(cs);
+    toast(`Opened ${target}`);
+  } catch (err) {
+    if (err?.notFound) {
+      if (state.caseState?.meta) state.caseState.meta.accession = target;
+      if (nodes.meta.accession) nodes.meta.accession.value = target;
+      cacheCase(state.caseState);
+      renderSaveStatus();
+      toast(`${target} is not saved in Drive yet — ready to draft`);
+      return;
+    }
+    toast(err?.message || `Could not open ${target}`);
   }
 }
 
@@ -7994,7 +8288,7 @@ function openSettings() {
 function initDrive() {
   for (const k of META_FIELDS) {
     nodes.meta[k].addEventListener('input', (e) => {
-      markDirty();
+      markDirty({ accessionOnly: k === 'accession' });
       const prev = state.caseState.meta[k] || '';
       state.caseState.meta[k] = e.target.value;
       if (k === 'status' && prev !== 'signed' && e.target.value === 'signed') {
@@ -8008,7 +8302,17 @@ function initDrive() {
       if (k === 'status') cacheCase(state.caseState);
       else cacheCaseSoon(state.caseState);
       if (k === 'accession' || k === 'status') renderSaveStatus();
-      if (k === 'accession') scheduleBridgeSync();
+      if (k === 'accession') {
+        scheduleBridgeSync();
+        state.accMenu.browsingRecent = false;
+        if (state.accMenu.open) {
+          state.accMenu.activeIdx = 0;
+          state.accMenu.userNavigated = false;
+          renderAccessionDropdown();
+        } else if (document.activeElement === nodes.meta.accession && canLookupDriveCases()) {
+          openAccessionDropdown({ browseCurrent: false });
+        }
+      }
       if (k === 'imaging' || k === 'macro' || k === 'blockKey') autoSizeMetaTextareas();
       if (k === 'macro') { applyMacro(); render(); }
       else if (k === 'blockKey' || k === 'imaging') renderReport();
@@ -8085,13 +8389,78 @@ function initDrive() {
   });
   nodes.btnObservatory?.addEventListener('click', () => openObservatory('coverage'));
   $('#cfg-proofCode').addEventListener('blur', (e) => { e.target.value = normaliseCode(e.target.value); });
+  nodes.meta.accession.addEventListener('focus', () => {
+    if (state.accMenu.suppressNextFocus) {
+      state.accMenu.suppressNextFocus = false;
+      return;
+    }
+    if (canLookupDriveCases()) openAccessionDropdown({ browseCurrent: true });
+  });
+  nodes.meta.accession.addEventListener('click', () => {
+    if (!state.accMenu.open && canLookupDriveCases()) openAccessionDropdown({ browseCurrent: true });
+  });
+  nodes.meta.accession.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (state.accMenu.open) {
+        e.preventDefault();
+        closeAccessionDropdown();
+      }
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!state.accMenu.open && canLookupDriveCases()) openAccessionDropdown({ browseCurrent: true });
+      const items = state.accMenu.items || [];
+      if (!items.length) return;
+      e.preventDefault();
+      state.accMenu.userNavigated = true;
+      state.accMenu.activeIdx = e.key === 'ArrowDown'
+        ? (state.accMenu.activeIdx + 1) % items.length
+        : (state.accMenu.activeIdx - 1 + items.length) % items.length;
+      const active = items[state.accMenu.activeIdx];
+      for (const id of String(active?.template || '').split('+')) prefetchTemplate(id.trim());
+      renderAccessionDropdown();
+      return;
+    }
+    if (e.key === 'Enter') {
+      const typed = normaliseAccession(nodes.meta.accession.value);
+      const exact = findExactAccessionRow(state.cases, typed);
+      const items = state.accMenu.items || [];
+      if (state.accMenu.open && state.accMenu.userNavigated && items[state.accMenu.activeIdx]) {
+        e.preventDefault();
+        openCaseFromAccessionBox(items[state.accMenu.activeIdx].accession);
+        return;
+      }
+      if (exact) {
+        e.preventDefault();
+        openCaseFromAccessionBox(exact.accession);
+        return;
+      }
+      if (state.accMenu.open && items.length && typed) {
+        e.preventDefault();
+        openCaseFromAccessionBox(items[state.accMenu.activeIdx]?.accession || typed);
+        return;
+      }
+      if (typed && canLookupDriveCases()) {
+        e.preventDefault();
+        openCaseFromAccessionBox(typed);
+      }
+    }
+  });
   nodes.meta.accession.addEventListener('blur', (e) => {
+    closeAccessionDropdown();
     const n = normaliseAccession(e.target.value);
     if (n !== e.target.value) { e.target.value = n; state.caseState.meta.accession = n; cacheCase(state.caseState); }
+    updateAccessionInlineOpen();
     scheduleBridgeSync({ forceScores: true });
+  });
+  nodes.accOpenBtn?.addEventListener('mousedown', (e) => { e.preventDefault(); });
+  nodes.accOpenBtn?.addEventListener('click', () => openCaseFromAccessionBox(nodes.meta.accession.value));
+  document.addEventListener('pointerdown', (e) => {
+    if (state.accMenu.open && !nodes.accCombo?.contains(e.target)) closeAccessionDropdown();
   });
   nodes.save.addEventListener('click', () => doSave());
   nodes.saveNew.addEventListener('click', saveAndNew);
+  nodes.signNew?.addEventListener('click', signAndNew);
   nodes.openDoc?.addEventListener('click', () => openCurrentDoc());
   nodes.open.addEventListener('click', doOpen);
   initFrozenBatch();
@@ -8144,6 +8513,7 @@ function initKeys() {
     if (e.key === '/' && !mod && !e.altKey && !typing) { e.preventDefault(); openPalette(); return; }
     if (nodes.dlgPalette.open) return;
     if (mod && e.shiftKey && (e.key === 'C' || e.key === 'c')) { e.preventDefault(); doCopy(state.lastOut.diagnosis, 'Diagnosis'); }
+    else if (mod && e.shiftKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); signAndNew(); }
     else if (mod && !e.shiftKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); doSave(); }
     else if (mod && e.key === 'Enter') { e.preventDefault(); doCopy(state.lastOut.report, 'Full report'); }
     // Ctrl+Shift+V pairs with the bridge script's Ctrl+Alt+H: harvest in the LIS, alt-tab, one key
@@ -8329,6 +8699,7 @@ async function boot() {
   else if (back?.token) {
     if (back.action === 'save') { state.dirty = true; queueMicrotask(doSave); }
     else if (back.action === 'savenew') { state.dirty = true; queueMicrotask(saveAndNew); }
+    else if (back.action === 'signnew') { state.dirty = true; queueMicrotask(signAndNew); }
     else if (back.action === 'open') queueMicrotask(doOpen);
     else if (back.action === 'renew') toast(note || 'Google sign-in renewed');
     else if (!wantedCase) toast('Signed in');
@@ -8342,7 +8713,8 @@ async function boot() {
   });
   nodes.copyDx.addEventListener('click', () => doCopy(state.lastOut.diagnosis, 'Diagnosis'));
   nodes.copyReport.addEventListener('click', () => doCopy(state.lastOut.report, 'Full report'));
-  nodes.copyLis?.addEventListener('click', copyForLis);
+  nodes.copyLis?.addEventListener('click', () => copyForLis(MICRO_DX_KEYS));
+  nodes.copyLisFull?.addEventListener('click', () => { closeCaseMenu(); copyForLis(PAYLOAD_KEYS); });
   nodes.lisCapture?.addEventListener('click', captureFromLis);
   nodes.revertAll.addEventListener('click', revertAllEdits);
   initBridgeV2Ui();
