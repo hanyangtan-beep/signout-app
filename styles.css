@@ -846,6 +846,11 @@ textarea.input { min-height: 64px; resize: vertical; }
 .ref-points { margin: 0 0 var(--space-3); padding-left: 1.1em; font-size: var(--text-xs); color: var(--color-text); display: grid; gap: 2px; }
 .ref-figure { margin: 0 0 var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
 .ref-figure img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; object-position: center; background: var(--color-media-bg); cursor: zoom-in; }
+.ref-figure img.ref-atlas-img { object-fit: contain; max-height: 360px; background: var(--color-media-bg); }
+.ref-figure img.ref-img-loading, .ref-lightbox-img.ref-img-loading { opacity: 0.72; animation: refAtlasPulse 1.4s ease-in-out infinite; }
+@keyframes refAtlasPulse { 0%, 100% { opacity: 0.62; } 50% { opacity: 0.92; } }
+.ref-source-pill { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: 0.02em; background: var(--color-surface-subtle, rgba(15, 23, 42, 0.06)); border: 1px solid var(--color-border); color: var(--color-text-muted); vertical-align: 1px; }
+.ref-lightbox .ref-source-pill { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.25); color: #fff; }
 .ref-figure img:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
 .ref-lightbox {
   border: 0; padding: var(--space-3); background: transparent;

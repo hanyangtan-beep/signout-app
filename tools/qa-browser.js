@@ -4212,6 +4212,145 @@ await check('untouched drafts stay Drafting (—) and multi-part per-part readin
   return 'Drafting (—) on blank/empty accession + 3-part Draft / On hold (IHC note zero-leak, <=74 cap) / Ready (100/100) verified';
 });
 
+await check('Private Reference Atlas loads from Drive, hydrates unillustrated template + Lightbox, and clears on Sign out', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const tab = await ctx.newPage();
+  const tabErrors = [];
+  tab.on('pageerror', (e) => tabErrors.push(e.message));
+  tab.on('console', (m) => { if (m.type() === 'error') tabErrors.push(m.text()); });
+
+  // Valid 1x1 PNG bytes served for mocked private Drive plate
+  const PNG_BYTES = globalThis.Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+    'base64'
+  );
+  const mockAtlas = {
+    schema: 'signout-reference-atlas/v1',
+    version: 1,
+    wave: 'Wave 1 QA',
+    updatedAt: '2026-12-09T16:30:00Z',
+    templates: {
+      gallbladder: {
+        fields: {
+          serosa: {
+            title: 'Gallbladder — private reference atlas',
+            intro: 'Private ExpertPath & WHO plates (never printed).',
+            columns: 2,
+            groups: [
+              {
+                heading: 'Chronic cholecystitis',
+                points: ['Rokitansky-Aschoff sinuses extending into the muscularis.'],
+                images: [
+                  {
+                    driveId: '1QaPrivatePlateId001',
+                    caption: 'Chronic cholecystitis with Rokitansky-Aschoff sinuses.',
+                    credit: 'ExpertPath · Gallbladder',
+                    source: 'ExpertPath'
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  };
+
+  await tab.route((u) => /(^|\.)googleapis\.com$/.test(u.hostname), async (route) => {
+    const req = route.request();
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' } });
+    const url = decodeURIComponent(req.url());
+    if (url.includes('/revoke')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+    }
+    if (url.includes('/drive/v3/about')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { emailAddress: 'qa.atlas@example.org' } }) });
+    }
+    if (url.includes('/drive/v3/files/FOLD_ATLAS?')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'FOLD_ATLAS', trashed: false, mimeType: 'application/vnd.google-apps.folder', capabilities: { canAddChildren: true } }) });
+    }
+    if (url.includes("name='reference-atlas.v1.json'")) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ files: [{ id: 'ATLAS_FILE_1', modifiedTime: '2026-12-09T16:30:00Z' }] }) });
+    }
+    if (url.includes('/drive/v3/files/ATLAS_FILE_1?alt=media')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockAtlas) });
+    }
+    if (url.includes('/drive/v3/files/1QaPrivatePlateId001?alt=media')) {
+      return route.fulfill({ status: 200, contentType: 'image/png', body: PNG_BYTES });
+    }
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ files: [] }) });
+  });
+
+  await tab.addInitScript(() => {
+    localStorage.setItem('signout.config.v1', JSON.stringify({
+      clientId: '123456-qa.apps.googleusercontent.com',
+      folderId: 'FOLD_ATLAS',
+      sheetName: 'Sign-out cases',
+      scopeMode: 'full'
+    }));
+    sessionStorage.setItem('signout.token.v1', JSON.stringify({
+      access_token: 'qa-atlas-token',
+      expires_at: Date.now() + 3600_000,
+      email: 'qa.atlas@example.org'
+    }));
+  });
+
+  await tab.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'networkidle' });
+  await tab.waitForTimeout(500);
+
+  // Switch to previously unillustrated Gallbladder template via Command Palette
+  await tab.click('#btn-palette');
+  await tab.waitForSelector('#dlg-palette[open]', { timeout: 3000 });
+  await tab.fill('#palette-search', 'gallbladder');
+  await tab.waitForTimeout(150);
+  await tab.locator('#palette-list [data-template="gallbladder"]').first().click();
+  await tab.waitForTimeout(450);
+
+  const toggle = tab.locator('[data-field="serosa"] .ref-toggle');
+  await toggle.waitFor({ state: 'visible', timeout: 5000 });
+  assert((await toggle.innerText()).includes('Compare photos (1)'), `expected Compare photos (1), got "${await toggle.innerText()}"`);
+  await toggle.click();
+  await tab.waitForSelector('[data-field="serosa"] .ref-panel .ref-atlas-img', { timeout: 5000 });
+
+  // Wait for Drive media blob hydration
+  await tab.waitForFunction(() => {
+    const im = document.querySelector('[data-field="serosa"] .ref-panel .ref-atlas-img');
+    return im && im.src.startsWith('blob:') && !im.classList.contains('ref-img-loading');
+  }, { timeout: 5000 });
+  assert((await tab.locator('[data-field="serosa"] .ref-source-pill').innerText()).trim() === 'ExpertPath', 'source pill missing');
+
+  // Open Lightbox and confirm hydrated blob renders cleanly
+  await tab.locator('[data-field="serosa"] .ref-panel .ref-atlas-img').click();
+  await tab.waitForSelector('#ref-lightbox[open]', { timeout: 3000 });
+  await tab.waitForFunction(() => {
+    const im = document.querySelector('#ref-lightbox .ref-lightbox-img');
+    return im && im.src.startsWith('blob:');
+  }, { timeout: 3000 });
+  assert((await tab.locator('#ref-lightbox .ref-source-pill').innerText()).trim() === 'ExpertPath', 'lightbox source pill missing');
+  await tab.keyboard.press('Escape');
+  await tab.waitForTimeout(150);
+
+  // Settings displays connected atlas count, and Sign out clears atlas & Cache API
+  await tab.locator('#btn-case-menu').click();
+  await tab.locator('#case-menu-list #btn-settings').click();
+  await tab.waitForSelector('#dlg-settings[open]', { timeout: 3000 });
+  const statusTxt = (await tab.locator('#cfg-refAtlasStatus').innerText()).trim();
+  assert(statusTxt.includes('Connected') && statusTxt.includes('1 private plates'), `unexpected settings status: "${statusTxt}"`);
+  await tab.locator('#btn-signout').click();
+  await tab.waitForTimeout(250);
+  const leftover = await tab.evaluate(async () => ({
+    ls: localStorage.getItem('signout.refatlas.v1'),
+    hasCache: await window.caches.has('signout-ref-atlas-v1')
+  }));
+  assert(leftover.ls === null && leftover.hasCache === false, `private atlas cache survived sign-out: ${JSON.stringify(leftover)}`);
+  assert((await tab.locator('[data-field="serosa"] .ref-toggle').count()) === 0, 'private gallery remained visible after sign-out');
+
+  const fatalTab = tabErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
+  assert(fatalTab.length === 0, `console errors in Private Reference Atlas tab: ${fatalTab.join('; ')}`);
+  await ctx.close();
+  return 'gallbladder synthesised from Drive manifest, hydrated to blob URL + Lightbox + ExpertPath pill, wiped cleanly on Sign out';
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));
