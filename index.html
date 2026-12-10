@@ -371,7 +371,7 @@
       <div class="field"><label for="cfg-scopeMode">Drive scope</label>
         <select class="input" id="cfg-scopeMode">
           <option value="file">drive.file — only files this app creates (recommended)</option>
-          <option value="full">drive — full Drive access (use if the folder is not writable)</option>
+          <option value="full">drive — full Drive access (use for existing folders &amp; private Reference Atlas)</option>
         </select>
       </div>
       <!-- AI assistants & proofreading (Han Slide local Mac or Vertex AI Cloud Run): docs/specs/proofreading.md. Set per browser. -->
@@ -416,6 +416,15 @@
         </div>
         <p class="field-note" id="cfg-pathexamStatus" role="status" aria-live="polite"></p>
         <p class="field-note">URL and token stay strictly in this browser (never sent to GitHub or Google Drive). The zero-PHI slide catalog and your manual entity pins cache automatically to Google Drive (<code>pathexam-catalog.v1.json</code>) so hospital workstations off Tailscale still see counts, scan gaps and offline iPad QR codes.</p>
+      </div>
+      <div class="field proof-settings">
+        <span class="field-label">Private reference atlas (Google Drive)</span>
+        <div class="lis-row ai-row">
+          <button class="btn ghost small" id="btn-refatlas-refresh" type="button" title="Reload reference-atlas.v1.json from your Pathology reports folder in Google Drive">Refresh atlas</button>
+          <button class="btn ghost small" id="btn-refatlas-clear" type="button" title="Clear locally cached private reference plates on this browser">Clear photo cache</button>
+        </div>
+        <p class="field-note" id="cfg-refAtlasStatus" role="status" aria-live="polite"></p>
+        <p class="field-note">Loads your personal WHO, ExpertPath and ClinicalKey plates directly from your private Google Drive (<code>reference-atlas.v1.json</code>) and caches viewed images on this browser (cleared on Sign out). Other accounts silently fall back to the built-in open-licence galleries.</p>
       </div>
       <p class="field-note">Case data never leaves your browser except to Google Drive under your own account and, with proofreading on, to your chosen AI backend (local Han Slide or your private Vertex AI Cloud Run proxy). The client id is public and safe to store here.</p>
       <div class="dialog-actions">

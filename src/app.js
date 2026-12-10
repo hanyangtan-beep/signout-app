@@ -11,7 +11,7 @@ import { loadDraft, setDraftOwner, saveCase as storeSaveCase, clearCase, copyTex
 import { loadConfig, saveConfig, accountConfig, rememberForAccount } from './config.js';
 import { getToken, fetchUserInfo, isSignedIn, currentUser, signOut, consumeRedirect, setActiveAction, renewalDue, renewSignIn, gfetchQuiet } from './gauth.js';
 import { gateEnabled, gateState, parseAllowList, formatAllowList, BUILT_IN_ALLOWED, emailDigest, canonicalEmail } from './gate.js';
-import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules, loadDrivePathExamState, saveDrivePathExamState, fetchCohortRows } from './drive.js';
+import { saveCase as driveSave, listCases, openCase as driveOpen, setCaseStatus, deleteCase as driveDelete, lookupDocUrl, loadDriveAiRules, saveDriveAiRules, loadDrivePathExamState, saveDrivePathExamState, fetchCohortRows, loadDriveReferenceAtlas, fetchDriveMediaBlob } from './drive.js';
 import { normaliseAccession, accessionsMatch, phiWarnings, STATUSES, statusOf } from './docformat.js';
 import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarget } from './lisbridge.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
@@ -137,6 +137,12 @@ const loadAiDraft = makeLazyLoader(() => import('./aidraft.js'));
 const loadAiIhc = makeLazyLoader(() => import('./aiihc.js'));
 const loadAiBlockKey = makeLazyLoader(() => import('./aiblockkey.js'));
 const loadAiExtract = makeLazyLoader(() => import('./aiextract.js'));
+
+let refAtlasMod = null;
+const loadRefAtlas = makeLazyLoader(async () => {
+  refAtlasMod = await import('./refatlas.js');
+  return refAtlasMod;
+});
 
 // Festive / Seasonal Mode visual engine (src/festive.js) loads lazily only when enabled or opened,
 // keeping startup request count unchanged when Festive Mode is off (the default).
@@ -279,6 +285,7 @@ const state = {
       guidelineFocus: 'B' // 'A' (prior edition) or 'B' (latest edition) in Checks toggle
     };
   })(),
+  refAtlas: { atlas: null, account: '', fileId: '', modifiedTime: '', scopeDenied: false, busy: false, synced: false },
   practice: null,
   hiddenCols: { case: false, histo: false, report: false }
 };
@@ -1435,19 +1442,54 @@ function selectedOptionForField(field, part) {
   return '';
 }
 
+function resolvedRefFor(field, part) {
+  if (!field) return null;
+  if (state.refAtlas.atlas && refAtlasMod) {
+    const tplId = templateIdOf(state.caseState, part);
+    return refAtlasMod.resolveFieldReference(tplId, field, state.refAtlas.atlas);
+  }
+  return field.reference || null;
+}
+
+function hydratePrivatePlate(imgEl, im, stillCurrent = () => imgEl.isConnected) {
+  if (!refAtlasMod?.hasPrivateDriveImage(im)) return;
+  const acct = state.refAtlas.account || canonicalEmail(currentUser()) || 'local';
+  const cached = refAtlasMod.cachedPrivatePlateUrl(acct, im.driveId);
+  if (cached) {
+    imgEl.src = cached;
+    imgEl.classList.remove('ref-img-loading');
+    return;
+  }
+  imgEl.src = refAtlasMod.PLACEHOLDER_SVG;
+  imgEl.classList.add('ref-img-loading');
+  refAtlasMod.fetchPrivatePlateUrl(state.config, im, {
+    fetchBlob: (cfg, id) => fetchDriveMediaBlob(cfg, id, gfetchQuiet),
+    account: acct
+  }).then((url) => {
+    if (!stillCurrent()) return;
+    imgEl.classList.remove('ref-img-loading');
+    if (url) imgEl.src = url;
+    else if (im.fallbackSrc) imgEl.src = im.fallbackSrc;
+  }).catch(() => {
+    if (!stillCurrent()) return;
+    imgEl.classList.remove('ref-img-loading');
+    if (im.fallbackSrc) imgEl.src = im.fallbackSrc;
+  });
+}
+
 function hasReferenceDrawer(field, part) {
-  if (field.reference) return true;
+  if (resolvedRefFor(field, part)) return true;
   if (!Array.isArray(field.options) || field.options.length === 0) return false;
   const sc = schemaOf(part);
   if (!sc || !Array.isArray(sc.fields)) return false;
-  if (sc.fields.some((f) => f.reference && PATHEXAM_PRIMARY_IDS.test(f.id))) return false;
+  if (sc.fields.some((f) => resolvedRefFor(f, part) && PATHEXAM_PRIMARY_IDS.test(f.id))) return false;
   const firstDx = sc.fields.find((f) => Array.isArray(f.options) && f.options.length > 0 && PATHEXAM_PRIMARY_IDS.test(f.id));
   return firstDx ? firstDx.id === field.id : false;
 }
 
 function referenceToggle(field, part) {
   if (!hasReferenceDrawer(field, part)) return null;
-  const ref = field.reference;
+  const ref = resolvedRefFor(field, part);
   const key = `${part.label}:${field.id}`;
   const open = openReferences.has(key);
   if (!ref) {
@@ -1492,7 +1534,7 @@ function referenceToggle(field, part) {
 
 function referencePanel(field, part) {
   if (!hasReferenceDrawer(field, part) || !openReferences.has(`${part.label}:${field.id}`)) return null;
-  const ref = field.reference;
+  const ref = resolvedRefFor(field, part);
   const panel = el('div', { class: 'ref-panel', role: 'region', 'aria-label': ref?.title || `${field.label} reference` });
 
   // Top PathExam Reference Strip (hydrated in-place once observatoryui.js loads so gallery images stay mounted)
@@ -1547,14 +1589,27 @@ function referencePanel(field, part) {
         g.points?.length ? el('ul', { class: 'ref-points' }, ...g.points.map((t) => el('li', { text: t }))) : null,
         ...(g.images || []).map((im) => {
           const idx = imgCursor++;
+          const isPrivate = !!refAtlasMod?.hasPrivateDriveImage(im);
+          const imgEl = el('img', {
+            class: isPrivate ? 'ref-atlas-img' : '',
+            src: isPrivate ? (refAtlasMod.cachedPrivatePlateUrl(state.refAtlas.account || currentUser(), im.driveId) || refAtlasMod.PLACEHOLDER_SVG) : im.src,
+            alt: im.caption || g.heading,
+            loading: 'lazy',
+            decoding: 'async',
+            tabindex: '0',
+            role: 'button',
+            title: 'Enlarge',
+            onclick: () => openLightbox(items, idx),
+            onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(items, idx); } }
+          });
+          if (isPrivate) hydratePrivatePlate(imgEl, im);
           return el('figure', { class: 'ref-figure' },
-            el('img', { src: im.src, alt: im.caption || g.heading, loading: 'lazy', decoding: 'async', tabindex: '0', role: 'button',
-              title: 'Enlarge', onclick: () => openLightbox(items, idx),
-              onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(items, idx); } } }),
+            imgEl,
             el('figcaption', {},
               im.caption ? el('span', { class: 'ref-caption', text: im.caption }) : null,
-              im.credit ? el('span', { class: 'ref-credit' },
-                im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit),
+              im.credit || im.source ? el('span', { class: 'ref-credit' },
+                im.source ? el('span', { class: 'ref-source-pill', text: im.source }) : null,
+                im.credit ? (im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit)) : null,
                 im.license ? document.createTextNode(` · ${im.license}`) : null) : null));
         }),
         // `links` lead to further pages outside the app (the vulval carcinoma ExpertPath topics, which open
@@ -1661,7 +1716,12 @@ function openLightbox(itemsOrIm, startIdxOrHeading = 0) {
 
   const paint = () => {
     const { im, heading = '' } = list[idx];
-    img.src = im.src;
+    if (refAtlasMod?.hasPrivateDriveImage(im)) {
+      hydratePrivatePlate(img, im, () => dlg.open && list[idx]?.im === im);
+    } else {
+      img.classList.remove('ref-img-loading');
+      img.src = im.src;
+    }
     img.alt = im.caption || heading || 'Reference image';
     headingEl.textContent = heading;
     headingEl.hidden = !heading;
@@ -1669,10 +1729,11 @@ function openLightbox(itemsOrIm, startIdxOrHeading = 0) {
     captionEl.textContent = im.caption || '';
     captionEl.hidden = !im.caption;
     creditEl.replaceChildren();
-    if (im.credit) {
+    if (im.credit || im.source) {
       creditEl.hidden = false;
       creditEl.append(
-        im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit),
+        ...(im.source ? [el('span', { class: 'ref-source-pill', text: im.source })] : []),
+        ...(im.credit ? [im.url ? el('a', { href: im.url, target: '_blank', rel: 'noopener', text: im.credit }) : document.createTextNode(im.credit)] : []),
         ...(im.license ? [document.createTextNode(` \u00b7 ${im.license}`)] : [])
       );
     } else {
@@ -3513,6 +3574,116 @@ async function syncPathExamFromDrive() {
   } finally { state.pathexam.driveBusy = false; }
 }
 
+function updateRefAtlasStatusUi() {
+  const elStatus = $('#cfg-refAtlasStatus');
+  if (!elStatus) return;
+  if (refAtlasMod) {
+    elStatus.textContent = refAtlasMod.formatRefAtlasStatus({
+      atlas: state.refAtlas.atlas,
+      scopeDenied: state.refAtlas.scopeDenied,
+      signedIn: isSignedIn(),
+      scopeMode: state.config?.scopeMode || 'file',
+      busy: state.refAtlas.busy
+    });
+  } else {
+    elStatus.textContent = isSignedIn()
+      ? 'Checking Google Drive for private Reference Atlas…'
+      : 'Sign in with Google to load your private Reference Atlas (open-licence fallback active).';
+  }
+}
+
+async function syncRefAtlasFromDrive({ force = false, silent = true } = {}) {
+  if (!isSignedIn() || !state.config?.clientId || state.refAtlas.busy) {
+    updateRefAtlasStatusUi();
+    return false;
+  }
+  const acct = canonicalEmail(currentUser()) || '';
+  state.refAtlas.busy = true;
+  updateRefAtlasStatusUi();
+  try {
+    const mod = await loadRefAtlas();
+    // Hydrate instantly from account-scoped localStorage before contacting Drive.
+    if (!state.refAtlas.atlas && acct) {
+      const cached = mod.loadCachedRefAtlas(acct);
+      if (cached?.atlas) {
+        state.refAtlas.atlas = cached.atlas;
+        state.refAtlas.account = acct;
+        state.refAtlas.fileId = cached.fileId;
+        state.refAtlas.modifiedTime = cached.modifiedTime;
+        state.refAtlas.scopeDenied = false;
+        updateRefAtlasStatusUi();
+        if (state.caseState) render();
+      }
+    }
+    const remote = await loadDriveReferenceAtlas(
+      state.config,
+      { cachedModifiedTime: force ? '' : state.refAtlas.modifiedTime },
+      gfetchQuiet
+    );
+    state.refAtlas.synced = true;
+    if (remote.found && remote.unchanged) {
+      state.refAtlas.scopeDenied = false;
+      updateRefAtlasStatusUi();
+      return true;
+    }
+    if (remote.found && remote.atlas) {
+      const clean = mod.normaliseRefAtlas(remote.atlas);
+      if (clean) {
+        state.refAtlas.atlas = clean;
+        state.refAtlas.account = acct || state.config?.account || '';
+        state.refAtlas.fileId = remote.fileId || '';
+        state.refAtlas.modifiedTime = remote.modifiedTime || '';
+        state.refAtlas.scopeDenied = false;
+        if (state.refAtlas.account) {
+          mod.saveCachedRefAtlas(state.refAtlas.account, {
+            fileId: state.refAtlas.fileId,
+            modifiedTime: state.refAtlas.modifiedTime,
+            atlas: clean
+          });
+        }
+        updateRefAtlasStatusUi();
+        if (state.caseState) render();
+        if (!silent) toast(`Reference Atlas updated (${clean.stats.plateCount} private plates)`);
+        return true;
+      }
+    }
+    state.refAtlas.scopeDenied = Boolean(remote.scopeDenied);
+    if (!remote.found && !remote.scopeDenied) {
+      state.refAtlas.atlas = null;
+      state.refAtlas.fileId = '';
+      state.refAtlas.modifiedTime = '';
+      mod.clearCachedRefAtlas();
+      if (state.caseState) render();
+    }
+    updateRefAtlasStatusUi();
+    if (!silent) {
+      toast(remote.scopeDenied
+        ? 'Switch Drive scope to "drive" in Settings and sign in again to load your private Reference Atlas'
+        : 'No reference-atlas.v1.json found in Pathology reports');
+    }
+    return false;
+  } catch (err) {
+    if (err?.status === 401) renderAccount();
+    if (!silent) toast(`Reference Atlas refresh failed: ${err.message}`);
+    updateRefAtlasStatusUi();
+    return false;
+  } finally {
+    state.refAtlas.busy = false;
+    updateRefAtlasStatusUi();
+  }
+}
+
+function resetRefAtlasSession() {
+  state.refAtlas = { atlas: null, account: '', fileId: '', modifiedTime: '', scopeDenied: false, busy: false, synced: false };
+  if (refAtlasMod) {
+    refAtlasMod.clearCachedRefAtlas();
+    refAtlasMod.clearPrivatePlateCache().catch(() => {});
+  } else {
+    try { localStorage.removeItem('signout.refatlas.v1'); } catch { /* ignore */ }
+    try { globalThis.caches?.delete?.('signout-ref-atlas-v1').catch?.(() => {}); } catch { /* ignore */ }
+  }
+}
+
 async function syncPathExamLive() {
   const settings = loadPathExamSettings();
   if (!settings.baseUrl) {
@@ -3690,6 +3861,7 @@ async function openObservatory(initialTab = 'coverage') {
         renderAccount();
         syncAiRulesFromDrive();
         syncPathExamFromDrive();
+        syncRefAtlasFromDrive();
       },
       openCaseByAccession: async (accession) => {
         try {
@@ -6958,11 +7130,11 @@ function showGate(mode) {
     if (!state.config.clientId) { openSettings(); return toast('Paste the Google OAuth client id first'); }
     try { await ensureSignedIn(true, 'signin'); } catch (err) { toast(err.message); }
   });
-  $('#gate-signout').addEventListener('click', () => { signOut(); location.reload(); });
+  $('#gate-signout').addEventListener('click', () => { resetRefAtlasSession(); signOut(); location.reload(); });
   $('#gate-settings').addEventListener('click', openSettings);
   nodes.settingsForm.addEventListener('submit', (e) => {
     if (e.submitter?.value !== 'save') return;
-    if (applySettingsForm().clientIdChanged) signOut();
+    if (applySettingsForm().clientIdChanged) { resetRefAtlasSession(); signOut(); }
     location.reload(); // re-run the gate against the settings that were just saved
   });
   $('#gate-signin').focus();
@@ -6972,6 +7144,7 @@ function showGate(mode) {
 function lockApp() {
   state.leaving = true;
   cacheCase(state.caseState);
+  resetRefAtlasSession();
   signOut();
   location.reload();
 }
@@ -7662,8 +7835,10 @@ function openSettings() {
   nodes.dlgSettings.showModal();
   const body = nodes.dlgSettings.querySelector('.dialog-body');
   if (body) body.scrollTop = 0;
+  updateRefAtlasStatusUi();
   if (isSignedIn() && !aiRulesSync.synced) syncAiRulesFromDrive();
   if (isSignedIn() && !state.pathexam.driveSynced) syncPathExamFromDrive();
+  if (isSignedIn() && !state.refAtlas.synced) syncRefAtlasFromDrive();
 }
 
 function initDrive() {
@@ -7746,6 +7921,18 @@ function initDrive() {
     inp.click();
   });
   $('#btn-pathexam-export-flags')?.addEventListener('click', exportPendingScanFlags);
+  $('#btn-refatlas-refresh')?.addEventListener('click', async () => {
+    if (!isSignedIn()) { toast('Sign in with Google first to load your private Reference Atlas'); return; }
+    await syncRefAtlasFromDrive({ force: true, silent: false });
+  });
+  $('#btn-refatlas-clear')?.addEventListener('click', async () => {
+    const mod = await loadRefAtlas();
+    await mod.clearPrivatePlateCache();
+    mod.clearCachedRefAtlas();
+    state.refAtlas.modifiedTime = '';
+    if (state.caseState) render();
+    toast('Cleared cached private reference plates on this browser');
+  });
   nodes.btnObservatory?.addEventListener('click', () => openObservatory('coverage'));
   $('#cfg-proofCode').addEventListener('blur', (e) => { e.target.value = normaliseCode(e.target.value); });
   nodes.meta.accession.addEventListener('blur', (e) => {
@@ -7761,7 +7948,7 @@ function initDrive() {
   nodes.openSearch.addEventListener('input', (e) => renderCaseList(e.target.value));
   nodes.google.addEventListener('click', async () => {
     if (!state.config.clientId) { openSettings(); return toast('Paste the Google OAuth client id first'); }
-    try { await ensureSignedIn(true, 'signin'); syncAiRulesFromDrive(); syncPathExamFromDrive(); toast(`Signed in as ${currentUser() || 'Google user'}`); } catch (err) { toast(err.message); }
+    try { await ensureSignedIn(true, 'signin'); syncAiRulesFromDrive(); syncPathExamFromDrive(); syncRefAtlasFromDrive(); toast(`Signed in as ${currentUser() || 'Google user'}`); } catch (err) { toast(err.message); }
   });
   nodes.settings.addEventListener('click', openSettings);
   nodes.roadmap.addEventListener('click', () => { loadPanels().then((m) => m.openRoadmap()).catch((err) => toast(err.message)); });
@@ -7770,9 +7957,14 @@ function initDrive() {
     if (e.submitter?.value !== 'save') return;
     // A new client id invalidates the token issued by the old one, so the session has to go; on the
     // signed-in site that means the gate, as for Sign out.
+    const prevScope = state.config.scopeMode;
     if (applySettingsForm().clientIdChanged) {
       if (gateEnabled(location.hostname)) return lockApp();
+      resetRefAtlasSession();
       signOut();
+    } else if (state.config.scopeMode !== prevScope) {
+      state.refAtlas.synced = false;
+      state.refAtlas.scopeDenied = false;
     }
     renderAccount(); render();
     toast('Settings saved');
@@ -7782,7 +7974,8 @@ function initDrive() {
   // 2026-09-30). Signing in again always leaves for Google and reloads, so the gate runs again.
   nodes.signout.addEventListener('click', () => {
     if (gateEnabled(location.hostname)) return lockApp();
-    signOut(); renderAccount(); nodes.dlgSettings.close(); toast('Signed out');
+    resetRefAtlasSession();
+    signOut(); renderAccount(); render(); nodes.dlgSettings.close(); toast('Signed out');
   });
   document.addEventListener('focusout', flushCachedCase);
   window.addEventListener('pagehide', flushCachedCase);
@@ -7976,8 +8169,8 @@ async function boot() {
     if (cleaned) try { history.replaceState(null, '', cleaned); } catch { /* ignore */ }
     await openLinkedCase(wantedCase, defaultId);
   }
-  if (isSignedIn() && !currentUser()) fetchUserInfo(await getToken(state.config, { interactive: false })).then(() => { useAccount(); renderAccount(); syncAiRulesFromDrive(); syncPathExamFromDrive(); }).catch(() => {});
-  else if (isSignedIn()) { syncAiRulesFromDrive(); syncPathExamFromDrive(); }
+  if (isSignedIn() && !currentUser()) fetchUserInfo(await getToken(state.config, { interactive: false })).then(() => { useAccount(); renderAccount(); syncAiRulesFromDrive(); syncPathExamFromDrive(); syncRefAtlasFromDrive(); }).catch(() => {});
+  else if (isSignedIn()) { syncAiRulesFromDrive(); syncPathExamFromDrive(); syncRefAtlasFromDrive(); }
   const note = takeNote(); // what New case or Save & new said before a release or a renewed sign-in reloaded the page
   if (back?.error) toast(back.error === 'access_denied' ? 'Google sign-in was cancelled' : `Google sign-in failed: ${back.error}`);
   // A resumed Save or Open belonged to the draft that was cleared, so it is not carried out.

@@ -647,3 +647,56 @@ export async function fetchCohortRows(config, api = gfetch) {
   });
 }
 
+// ---------- Private Reference Atlas (reference-atlas.v1.json + private media blobs in Drive) ----------
+
+const REF_ATLAS_FILE = 'reference-atlas.v1.json';
+
+/**
+ * Load the user's private Reference Atlas manifest (`reference-atlas.v1.json`) from their
+ * `Pathology reports` folder. Skips downloading the JSON body when `modifiedTime` matches
+ * `cachedModifiedTime`. Returns gracefully with `found: false` on missing file or `drive.file` scope.
+ */
+export async function loadDriveReferenceAtlas(config, { cachedModifiedTime = '' } = {}, api = gfetch) {
+  try {
+    const folderId = await ensureFolder(config, api);
+    const res = await api(config, `${DRIVE}/files?${q({
+      q: `name='${esc(REF_ATLAS_FILE)}' and '${esc(folderId)}' in parents and trashed=false`,
+      fields: 'files(id,modifiedTime)',
+      pageSize: '5'
+    })}`);
+    const data = await res.json();
+    const hit = data?.files?.[0] || null;
+    if (!hit?.id) {
+      return {
+        found: false,
+        unchanged: false,
+        fileId: '',
+        modifiedTime: '',
+        atlas: null,
+        scopeDenied: config?.scopeMode !== 'full'
+      };
+    }
+    const modifiedTime = String(hit.modifiedTime || '');
+    if (cachedModifiedTime && modifiedTime && modifiedTime === cachedModifiedTime) {
+      return { found: true, unchanged: true, fileId: hit.id, modifiedTime, atlas: null, scopeDenied: false };
+    }
+    const bodyRes = await api(config, `${DRIVE}/files/${encodeURIComponent(hit.id)}?alt=media`);
+    const atlas = await bodyRes.json().catch(() => null);
+    return { found: Boolean(atlas), unchanged: false, fileId: hit.id, modifiedTime, atlas, scopeDenied: false };
+  } catch (err) {
+    if (isFolderInaccessibleError(err)) {
+      return { found: false, unchanged: false, fileId: '', modifiedTime: '', atlas: null, scopeDenied: true };
+    }
+    throw err;
+  }
+}
+
+/** Download a private reference plate image as a Blob using the signed-in account's Drive token. */
+export async function fetchDriveMediaBlob(config, fileId, api = gfetch) {
+  const id = String(fileId ?? '').trim();
+  if (!id) throw new Error('Missing Drive file id');
+  const res = await api(config, `${DRIVE}/files/${encodeURIComponent(id)}?alt=media`);
+  return res.blob();
+}
+
+
