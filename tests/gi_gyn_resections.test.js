@@ -212,3 +212,98 @@ test('GI & Gynae galleries: open-licence JPEGs <= 900px/150kB, ExpertPath links,
     }
   }
 });
+
+// ---------- released-report register ----------
+
+test('GI & Gynae templates: zero textbook-register leaks, cut-offs or unperformed IHC across every subtype', () => {
+  const TEXTBOOK_LEAKS = [
+    /diagnosis requires/i,
+    /malignancy is established/i,
+    /stanford criteria/i,
+    /confirmed by/i,
+    /separates it from/i,
+    /distinguish(es)? it from/i,
+    /requiring exclusion/i,
+    /essential to exclude/i,
+    /must be excluded/i,
+    /exclusion of/i,
+    /should be evaluated/i,
+    /often mimicking/i,
+    /conferring aggressive/i,
+    /are hallmarks/i,
+    /diagnostic hallmarks/i,
+    /characteristically/i,
+    /\bcharacteristic\b/i,
+    /classically/i,
+    /\bclassic\b/i,
+    /\btypically\b/i,
+    /frequently associated/i,
+    /strongly associated/i,
+    /strongly linked/i,
+    /prognosis is/i,
+    /reserved for cases/i,
+    /both components must be/i,
+    /graded and quantified/i,
+    />=\s*\d+/i,
+    />\s*\d+\s*(\/|per|mitos)/i,
+    /<\s*\d+\s*(mitos|resting)/i,
+    /ki-?67/i,
+    /\b(desmin|h-caldesmon|sma|cd10|cdx2|ck20|ck7|ck5\/6|p40|p63|p16|p53|p57|hmb-?45|melan-a|synaptophysin|chromogranin|insm1|gata3|sall4|pax8|hnf1|napsin|ttf-?1|ber-?ep4|cyclin|bcor|myogenin|myod1|smarca4|brg1|smarcb1|ini1|vmat2|sstr2a|inhibin|hpl|hcg|mel-cam|cd146|alcian|pas-positive|dmmr|msi-h|vhl|men1|nf1|jazf1|ywhae|rna ish|psa\/psap|muc6|hik1083|rb1|afp)\b/i
+  ];
+
+  const ids = ['uterine_sarcoma', 'gtd', 'vaginal_carcinoma', 'anal_carcinoma', 'small_intestine_carcinoma', 'gi_net'];
+  for (const id of ids) {
+    const { schema, generator } = registry[id];
+    const htOptions = schema.fields.find((f) => f.id === 'histType').options;
+    const grades = id === 'gi_net' ? schema.fields.find((f) => f.id === 'grade').options : [undefined];
+    for (const ht of htOptions) {
+      for (const gr of grades) {
+        const c = createCase(schema, 1);
+        c.parts[0].values = {
+          ...c.parts[0].values,
+          procedure: schema.example.parts[0].values.procedure,
+          histType: ht,
+          ...(id === 'gi_net' ? { site: schema.example.parts[0].values.site, grade: gr } : {})
+        };
+        const out = generate(schema, generator, c);
+        const idx = out.synoptic.indexOf('Tumour histology');
+        assert.ok(idx >= 0, `${id} [${ht}] renders Tumour histology`);
+        const end = out.synoptic.indexOf('\n\n', idx);
+        const histBlock = out.synoptic.slice(idx, end > 0 ? end : out.synoptic.length);
+        for (const rx of TEXTBOOK_LEAKS) {
+          assert.doesNotMatch(histBlock, rx, `${id} [${ht}]${gr ? ` [${gr}]` : ''} leaked ${rx}`);
+        }
+      }
+    }
+  }
+});
+
+test('GI & Gynae templates: IHC/molecular fields print only when entered, necrosis is conditional, and hints stay in Checks', () => {
+  // Uterine sarcoma: IHC only printed when entered; necrosis conditional; Checks info hint when IHC blank
+  const lmsNoIhc = runExample('uterine_sarcoma', { ihcText: '', necrosis: 'Not identified' });
+  assert.doesNotMatch(lmsNoIhc.synoptic, /desmin|h-caldesmon|SMA/i);
+  assert.doesNotMatch(lmsNoIhc.synoptic, /Coagulative tumour cell necrosis is present/);
+  assert.ok(lmsNoIhc.issues.some((x) => x.level === 'info' && /smooth muscle IHC/i.test(x.message)));
+
+  const lmsWithIhc = runExample('uterine_sarcoma', { ihcText: 'Desmin and h-caldesmon positive', necrosis: 'Present' });
+  assert.match(lmsWithIhc.synoptic, /Desmin and h-caldesmon positive/);
+  assert.match(lmsWithIhc.synoptic, /Coagulative tumour cell necrosis is present/);
+
+  // GTD: p57 only printed when performed; Checks info hint for invasive mole without p57
+  const moleNoP57 = runExample('gtd', { histType: 'Hydatidiform mole, invasive', p57: 'Not performed', ihcText: '' });
+  assert.doesNotMatch(moleNoP57.synoptic, /\bp57\b/i);
+  assert.ok(moleNoP57.issues.some((x) => x.level === 'info' && /p57 IHC/i.test(x.message)));
+
+  const moleWithP57 = runExample('gtd', {
+    histType: 'Hydatidiform mole, invasive',
+    p57: 'Lost in villous cytotrophoblast and stromal cells (complete mole pattern)',
+    ihcText: ''
+  });
+  assert.match(moleWithP57.synoptic, /p57 immunohistochemistry is lost/i);
+
+  // GI NET: grade note avoids WHO cut-offs; Checks info hint for Clear cell NET differential
+  const clearNet = runExample('gi_net', { histType: 'Clear cell neuroendocrine tumour', ihcText: '', ki67Pct: '', mitoticCount: '' });
+  assert.doesNotMatch(clearNet.synoptic, /VHL|MEN1|renal cell|Ki-67|< 2 mitoses/i);
+  assert.ok(clearNet.issues.some((x) => x.level === 'info' && /renal cell carcinoma/i.test(x.message)));
+});
+

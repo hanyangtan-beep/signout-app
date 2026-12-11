@@ -66,16 +66,16 @@ export function macro(part, ctx) {
 export function blockKey(part, ctx) { return letteredBlockKey(part, ctx, { lettered }); }
 
 const TYPE_MORPH = {
-  'Leiomyosarcoma, NOS': 'Long intersecting fascicles of pleomorphic spindle cells with abundant eosinophilic fibrillary cytoplasm, blunt-ended hyperchromatic cigar-shaped nuclei and frequent multinucleated tumour giant cells infiltrate the myometrium. Diagnosis requires at least two of the Stanford criteria: moderate-to-severe cytologic atypia, >= 10 mitoses per 10 HPF (4 per mm2) and coagulative tumour cell necrosis (abrupt transition from viable to necrotic tumour without intervening granulation tissue). Smooth muscle differentiation is confirmed by desmin, h-caldesmon and SMA expression.',
-  'Leiomyosarcoma, epithelioid type': 'Diffuse sheets and nested cords of round-to-polygonal epithelioid cells with abundant eosinophilic or optically clear cytoplasm and round, moderately-to-severely atypical nuclei infiltrate the myometrium. Malignancy is established by >= 4 mitoses per 10 HPF, moderate-to-severe nuclear atypia and coagulative tumour cell necrosis. Smooth muscle markers (desmin, SMA, h-caldesmon) and cytokeratin/EMA co-expression may be seen, requiring exclusion of PEComa.',
-  'Leiomyosarcoma, myxoid type': 'Hypocellular to moderately cellular proliferations of bland-to-atypical spindle and stellate smooth muscle cells suspended in abundant alcian-blue-positive myxoid stroma infiltrate the myometrium with tongue-like borders and prominent vascular invasion. Because cellularity is often low, malignancy is established by infiltrative margins, coagulative tumour cell necrosis, moderate-to-severe atypia or >= 1 mitosis per 10 HPF.',
-  'Endometrial stromal sarcoma, low grade': 'Uniform small round-to-ovoid cells resembling proliferative-phase endometrial stroma grow in sheets traversed by a prominent network of small spiral-arteriole-like blood vessels. Tumour characteristically infiltrates the myometrium in broad tongue-like projections accompanied by worm-like intravascular tumour plugs. Nuclei are bland with scant cytoplasm and low mitotic activity, showing diffuse CD10, ER and PR positivity (often harbouring JAZF1-SUZ12 fusions).',
-  'Endometrial stromal sarcoma, high grade': 'Sheets and confluent nests of high-grade round or epithelioid cells with irregular vesicular nuclei, coarse chromatin, brisk mitotic activity (> 10/10 HPF) and coagulative necrosis infiltrate the myometrium. YWHAE-NUTM2A/B tumours show uniform high-grade round cells (cyclin D1+, BCOR+, CD10−) often juxtaposed with a low-grade fibromyxoid spindle component, whereas BCOR-rearranged tumours display myxoid spindle-to-round cells with strong BCOR and cyclin D1 expression.',
-  'Adenosarcoma, NOS': 'Benign-appearing, cleft-like endometrioid or Mullerian glands are surrounded by condensed periglandular cuffs ("cambium layer") of atypical endometrial-stroma-like spindle cells forming broad intraglandular polypoid and leaf-like phyllodes-like projections. Stromal mitotic activity (>= 2/10 HPF) and mild-to-moderate periglandular nuclear atypia distinguish it from benign adenofibroma.',
-  'Adenosarcoma with sarcomatous overgrowth': 'Mullerian adenosarcoma is accompanied by >= 25% of the tumour volume consisting of pure, high-grade sarcomatous overgrowth devoid of an epithelial component. Overgrowth areas show marked nuclear pleomorphism, brisk mitotic activity, necrosis and occasional heterologous rhabdomyosarcomatous elements, conferring aggressive clinical behaviour.',
-  'Rhabdomyosarcoma': 'Malignant mesenchymal proliferation demonstrates skeletal muscle differentiation, occurring as embryonal (including botryoid subepithelial cambium layer in cervix/uterus), alveolar or pleomorphic subtypes. Diagnostic hallmarks include strap-shaped or tadpole rhabdomyoblasts with brightly eosinophilic cytoplasm and cross-striations, confirmed by nuclear myogenin and MyoD1 plus cytoplasmic desmin expression.',
-  'Malignant perivascular epithelioid cell tumour (PEComa)': 'Sheets, nests and trabeculae of epithelioid and spindle cells with clear to granular eosinophilic cytoplasm arranged around a delicate capillary network infiltrate the myometrium. Malignant PEComa exhibits >= 2 worrisome features (size >= 5 cm, infiltrative border, high nuclear grade, necrosis, >= 1 mitosis/50 HPF or vascular invasion) and co-expresses melanocytic (HMB45, Melan-A) and smooth muscle markers.',
-  'Undifferentiated uterine sarcoma': 'Diffuse sheets of markedly pleomorphic spindle, epithelioid and bizarre multinucleated giant cells with atypical mitoses, extensive coagulative necrosis and destructive myometrial invasion lack any specific line of mesenchymal or epithelial differentiation. Exclusion of high-grade ESS, leiomyosarcoma, carcinosarcoma and SMARCA4-deficient uterine sarcoma (BRG1 loss) is required.',
+  'Leiomyosarcoma, NOS': 'Long intersecting fascicles of pleomorphic spindle cells with abundant eosinophilic fibrillary cytoplasm, blunt-ended hyperchromatic nuclei and scattered multinucleated tumour giant cells infiltrate the myometrium. Moderate-to-severe nuclear atypia and brisk mitotic activity, including atypical mitotic figures, are present.',
+  'Leiomyosarcoma, epithelioid type': 'Diffuse sheets and nested cords of round-to-polygonal epithelioid cells with abundant eosinophilic or clear cytoplasm infiltrate the myometrium. Tumour cells display moderate-to-severe nuclear atypia and readily identified mitotic activity.',
+  'Leiomyosarcoma, myxoid type': 'Hypocellular to moderately cellular proliferations of spindle and stellate cells suspended in abundant pale basophilic myxoid stroma infiltrate the myometrium with irregular tongue-like borders. Tumour cells show variable nuclear atypia and mitotic figures within the myxoid matrix.',
+  'Endometrial stromal sarcoma, low grade': 'Sheets of uniform small round-to-ovoid cells with scant cytoplasm and bland oval nuclei, resembling proliferative-phase endometrial stroma, infiltrate the myometrium in broad tongue-like projections. A prominent network of small thin-walled spiral-arteriole-like blood vessels traverses the tumour, and mitotic activity is low.',
+  'Endometrial stromal sarcoma, high grade': 'Confluent sheets and nests of high-grade round-to-epithelioid or fascicular fibromyxoid spindle cells infiltrate the myometrium with destructive borders. Tumour cells exhibit irregular vesicular nuclei, coarse chromatin, scant-to-moderate eosinophilic cytoplasm and brisk mitotic activity.',
+  'Adenosarcoma, NOS': 'Benign-appearing, cleft-like endometrioid and Mullerian glands are surrounded by condensed periglandular cellular cuffs of atypical spindle cells forming broad intraglandular polypoid and leaf-like projections. The periglandular stroma shows mild-to-moderate nuclear atypia and readily identified mitotic figures.',
+  'Adenosarcoma with sarcomatous overgrowth': 'Mullerian adenosarcoma with condensed periglandular stromal cuffs and leaf-like architecture is accompanied by extensive confluent sheets of pure high-grade sarcoma devoid of an epithelial component. Areas of sarcomatous overgrowth show marked nuclear pleomorphism and brisk mitotic activity.',
+  'Rhabdomyosarcoma': 'Infiltrating sheets and fascicles of malignant mesenchymal cells include strap-shaped and round rhabdomyoblasts with brightly eosinophilic cytoplasm, eccentric hyperchromatic nuclei and cytoplasmic cross-striations within a variably myxoid-to-cellular stroma. Mitotic activity is brisk with atypical mitotic figures.',
+  'Malignant perivascular epithelioid cell tumour (PEComa)': 'Sheets, nests and trabeculae of epithelioid and spindle cells with clear to granular eosinophilic cytoplasm arranged around a delicate capillary network infiltrate the myometrium. Tumour cells display nuclear pleomorphism, prominent nucleoli and mitotic activity.',
+  'Undifferentiated uterine sarcoma': 'Diffuse sheets of markedly pleomorphic spindle, epithelioid and bizarre multinucleated tumour giant cells infiltrate the myometrium with destructive borders and no morphological line of mesenchymal or epithelial differentiation. Mitotic activity is brisk with frequent atypical mitotic figures.',
   'Other (specify)': 'Infiltrating malignant mesenchymal neoplasm of the uterus is present with destructive myometrial invasion.'
 };
 
@@ -92,9 +92,10 @@ export function histologyPara(v) {
   }
   let s = `Sections of the uterus show ${lc1(histTypeName(v))}.`;
   const morph = TYPE_MORPH[v.histType || ''] || '';
+  const nec = v.necrosis === 'Present' ? 'Coagulative tumour cell necrosis is present.' : '';
   const mit = stripDot(v.mitoticRate) ? `Mitotic rate is ${stripDot(v.mitoticRate)}.` : '';
   const ihc = stripDot(v.ihcText);
-  for (const x of [morph, mit, ihc ? `${uc1(ihc)}.` : '']) if (x) s += ` ${x}`;
+  for (const x of [morph, nec, mit, ihc ? `${uc1(ihc)}.` : '']) if (x) s += ` ${x}`;
   return s;
 }
 
@@ -211,6 +212,21 @@ export function validate(part, ctx) {
   const ex = int(v.nodesExamined);
   const inv = int(v.nodesInvolved);
   if (ex !== null && inv !== null && inv > ex) err(`Regional lymph nodes: ${inv} involved exceeds ${ex} examined.`, 'nodesInvolved');
+  if (!v.noPrimary && !stripDot(v.ihcText)) {
+    if (/^Leiomyosarcoma/.test(v.histType || '')) {
+      info('Consider documenting confirmatory smooth muscle IHC (desmin, h-caldesmon, SMA) in the IHC field.', 'ihcText');
+    } else if (v.histType === 'Endometrial stromal sarcoma, low grade') {
+      info('Consider documenting confirmatory IHC (CD10, ER, PR) and any fusion studies (e.g. JAZF1-SUZ12) if performed.', 'ihcText');
+    } else if (v.histType === 'Endometrial stromal sarcoma, high grade') {
+      info('Consider documenting confirmatory IHC (cyclin D1, BCOR, CD10) and fusion studies (YWHAE-NUTM2A/B, BCOR) if performed.', 'ihcText');
+    } else if (v.histType === 'Rhabdomyosarcoma') {
+      info('Consider documenting skeletal muscle IHC (desmin, myogenin, MyoD1) in the IHC field.', 'ihcText');
+    } else if (v.histType === 'Malignant perivascular epithelioid cell tumour (PEComa)') {
+      info('Consider documenting melanocytic and smooth muscle IHC (HMB-45, Melan-A, SMA, desmin) in the IHC field.', 'ihcText');
+    } else if (v.histType === 'Undifferentiated uterine sarcoma') {
+      info('Consider documenting an IHC panel excluding specific lineages (high-grade ESS, leiomyosarcoma, carcinosarcoma) and SMARCA4 (BRG1) status if performed.', 'ihcText');
+    }
+  }
   const st = staging(part, ctx);
   for (const note of st.notes || []) info(note);
   for (const l of S.referenceLines(v, st)) info(l);

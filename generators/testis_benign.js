@@ -55,6 +55,9 @@ export const EPIDIDYMAL = 'Epididymal cyst or spermatocele';
 export const VAS = 'Vas deferens';
 export const APPENDAGE = 'Appendage (appendix testis / epididymis)';
 export const GCNIS = 'Present – see comment';
+export const GCNIS_OCT = 'Present (confirmed on OCT3/4)';
+export const GCNIS_PENDING = 'Present (morphology; IHC pending)';
+export const INCIDENTAL_TUMOUR = 'Incidental neoplasm / tumour – see comment';
 export const NOT_FULL = 'Not in full cross-section – see comment';
 
 const SPEC = {
@@ -169,10 +172,80 @@ const SPERM = {
 };
 const LEYDIG = { 'No hyperplasia': 'No Leydig cell hyperplasia is seen.', Hyperplasia: 'Focally, there is hyperplasia of the Leydig cells.' };
 const leydig = (v) => LEYDIG[v.leydig] || LEYDIG['No hyperplasia'];
-const gcnis = (v) => v.gcnis === GCNIS;
-const gcnisClose = (v) => (gcnis(v)
-  ? ['Germ cell neoplasia in situ is present; see comment.', 'There is no evidence of an invasive germ cell tumour.']
-  : ['There is no evidence of germ cell neoplasia in situ or malignancy.']);
+const hasGcnis = (v) => v.gcnis === GCNIS || v.gcnis === GCNIS_OCT || v.gcnis === GCNIS_PENDING;
+const gcnisApplicable = (v) => kind(v) === BIOPSY || (kind(v) === ORCHIDECTOMY && v.orchidDx !== 'Torsion');
+const GCNIS_CELLS = 'enlarged seminiferous tubule basal cells with clear glycogen-rich cytoplasm, squared-off nuclei and prominent nucleoli';
+function gcnisClose(v) {
+  if (v.gcnis === GCNIS_OCT) {
+    return [
+      `${cap1(GCNIS_CELLS)} are present, showing strong nuclear positivity for OCT3/4.`,
+      'Germ cell neoplasia in situ is present; see comment.',
+      'There is no evidence of an invasive germ cell tumour.'
+    ];
+  }
+  if (v.gcnis === GCNIS_PENDING) {
+    return [
+      `${cap1(GCNIS_CELLS)} are present, consistent with germ cell neoplasia in situ; immunohistochemical confirmation (OCT3/4) is pending.`,
+      'Germ cell neoplasia in situ is present; see comment.',
+      'There is no evidence of an invasive germ cell tumour.'
+    ];
+  }
+  if (v.gcnis === GCNIS) {
+    return [
+      `${cap1(GCNIS_CELLS)} are present.`,
+      'Germ cell neoplasia in situ is present; see comment.',
+      'There is no evidence of an invasive germ cell tumour.'
+    ];
+  }
+  return ['There is no evidence of germ cell neoplasia in situ or malignancy.'];
+}
+function gcnisTumourClose(v) {
+  if (v.gcnis === GCNIS_OCT) {
+    return [`Adjacent seminiferous tubules contain ${GCNIS_CELLS}, confirmed as germ cell neoplasia in situ on OCT3/4 immunohistochemistry.`];
+  }
+  if (v.gcnis === GCNIS_PENDING) {
+    return [`Adjacent seminiferous tubules contain ${GCNIS_CELLS}, suspicious for germ cell neoplasia in situ; immunohistochemical confirmation (OCT3/4) is pending.`];
+  }
+  if (v.gcnis === GCNIS) {
+    return [`Adjacent seminiferous tubules contain ${GCNIS_CELLS}, consistent with germ cell neoplasia in situ.`];
+  }
+  return ['No germ cell neoplasia in situ is identified in the adjacent seminiferous tubules.'];
+}
+const TUMOUR_MICRO = {
+  'Not specified': ['Sections show an incidental testicular neoplasm; see comment.'],
+  Seminoma: [
+    'Sections show a well-circumscribed testicular tumour composed of sheets and lobules of uniform polygonal germ cells with clear to pale eosinophilic cytoplasm, distinct cell borders, large central vesicular nuclei and prominent nucleoli, separated by fibrous septa containing a lymphocytic infiltrate.',
+    'The features are those of seminoma.'
+  ],
+  'Non-seminomatous germ cell tumour': [
+    'Sections show a testicular germ cell tumour displaying non-seminomatous differentiation with marked cytological atypia, brisk mitotic activity and areas of necrosis.',
+    'The features are those of a non-seminomatous germ cell tumour.'
+  ],
+  'Spermatocytic tumour': [
+    'Sections show a well-circumscribed, unencapsulated intratesticular tumour composed of a polymorphous population of small lymphocyte-like cells, intermediate-sized cells with round nuclei and spireme-like chromatin, and scattered large multinucleated giant cells in an oedematous stroma, without a lymphocytic infiltrate or fibrovascular septa.',
+    'The features are those of a spermatocytic tumour.'
+  ],
+  'Leydig cell tumour': [
+    'Sections show a well-circumscribed testicular tumour composed of sheets and nests of polygonal cells with abundant granular eosinophilic cytoplasm, round uniform nuclei, prominent central nucleoli and occasional intracytoplasmic lipofuscin pigment or Reinke crystalloids.',
+    'The features are those of a Leydig cell tumour.'
+  ],
+  'Sertoli cell tumour': [
+    'Sections show a well-circumscribed testicular tumour composed of well-formed hollow and solid tubules lined by columnar to cuboidal cells with pale to eosinophilic vacuolated cytoplasm and bland oval nuclei within a fibrous stroma.',
+    'The features are those of a Sertoli cell tumour.'
+  ],
+  'Adenomatoid tumour (paratesticular)': [
+    'Sections show a well-circumscribed paratesticular lesion composed of anastomosing tubules, cords and vacuolated slit-like spaces lined by flattened to cuboidal mesothelial cells within a fibrous and smooth muscle stroma.',
+    'The features are those of a paratesticular adenomatoid tumour.'
+  ]
+};
+const TESTIS_FEATURES = {
+  'Haemorrhagic infarction (torsion)': 'Areas of haemorrhagic infarction consistent with torsion are noted.',
+  'Sertoli-cell-only / germ cell aplasia': 'Foci of Sertoli-cell-only tubules with germ cell aplasia are present.',
+  'Maturation arrest': 'Focal maturation arrest of spermatogenesis is noted.',
+  'Leydig cell hyperplasia': 'Prominent interstitial Leydig cell hyperplasia is present.',
+  'Epididymal sperm granuloma': 'An epididymal sperm granuloma with extravasated spermatozoa surrounded by histiocytes and chronic inflammation is present.'
+};
+const featureSentences = (v) => (Array.isArray(v.testisFeatures) ? v.testisFeatures : []).map((f) => TESTIS_FEATURES[f]).filter(Boolean);
 const MIKUZ = {
   1: ['Sections show testis with interstitial oedema, vascular congestion and focal extravasation of red cells.', 'There is sloughing of germ cells into the tubular lumina.',
     'The features are those of testicular torsion, Mikuz grade 1.'],
@@ -201,22 +274,26 @@ const johnsen = (v) => stripDot(v.johnsen);
 const tubules = (v) => num(v.tubules);
 
 function micro(v) {
+  const extra = featureSentences(v);
   switch (kind(v)) {
     case ORCHIDECTOMY:
-      if (v.orchidDx === 'Torsion') return [...MIKUZ[grade(v)], NEM];
-      if (v.orchidDx === 'Unremarkable testis') return ['Sections show testis with active spermatogenesis.', leydig(v), ...gcnisClose(v)];
-      return ['Sections show testis with atrophic seminiferous tubules and interstitial fibrosis.', 'The basement membrane is thickened.', SPERM[v.spermatogenesis] || SPERM.Absent, leydig(v), ...gcnisClose(v)];
+      if (v.orchidDx === 'Torsion') return [...MIKUZ[grade(v)], ...extra, NEM];
+      if (v.orchidDx === INCIDENTAL_TUMOUR) {
+        return [...(TUMOUR_MICRO[v.tumourHandover] || TUMOUR_MICRO['Not specified']), ...extra, ...gcnisTumourClose(v)];
+      }
+      if (v.orchidDx === 'Unremarkable testis') return ['Sections show testis with active spermatogenesis.', leydig(v), ...extra, ...gcnisClose(v)];
+      return ['Sections show testis with atrophic seminiferous tubules and interstitial fibrosis.', 'The basement membrane is thickened.', SPERM[v.spermatogenesis] || SPERM.Absent, leydig(v), ...extra, ...gcnisClose(v)];
     case BIOPSY: {
       const n = tubules(v);
       const s = [n ? `Sections show testicular parenchyma with ${n} seminiferous tubule${n === 1 ? '' : 's'}.` : 'Sections show testicular parenchyma.', patternSentence(v)];
       if (johnsen(v)) s.push(`The mean Johnsen score is ${johnsen(v)}.`);
-      return [...s, leydig(v), ...gcnisClose(v)];
+      return [...s, leydig(v), ...extra, ...gcnisClose(v)];
     }
-    case HYDROCELE: return ['Sections show a thickened fibrous wall lined by benign mesothelium.', NEM];
+    case HYDROCELE: return ['Sections show a thickened fibrous wall lined by benign mesothelium.', ...extra, NEM];
     case EPIDIDYMAL:
       return v.cystType === 'Spermatocele'
-        ? ['Sections show a cyst with a fibromuscular wall, lined by a single layer of flattened epithelial cells.', 'Spermatozoa are present in the cyst contents.', NEM]
-        : ['Sections show a cyst with a fibromuscular wall, lined by bland cuboidal epithelium.', NEM];
+        ? ['Sections show a cyst with a fibromuscular wall, lined by a single layer of flattened epithelial cells.', 'Spermatozoa are present in the cyst contents.', ...extra, NEM]
+        : ['Sections show a cyst with a fibromuscular wall, lined by bland cuboidal epithelium.', ...extra, NEM];
     case VAS: {
       const s = [v.crossSection === NOT_FULL
         ? 'Sections show fibromuscular tissue; a full cross-section of vas deferens is not identified.'
@@ -266,18 +343,38 @@ const PATTERN_DX = {
   'Sertoli cell-only': 'SERTOLI CELL-ONLY PATTERN',
   'Tubular sclerosis': 'TUBULAR SCLEROSIS'
 };
-const GCNIS_DX = 'GERM CELL NEOPLASIA IN SITU; see comment';
+const TUMOUR_DX = {
+  'Not specified': 'INCIDENTAL TESTICULAR NEOPLASM',
+  Seminoma: 'SEMINOMA',
+  'Non-seminomatous germ cell tumour': 'NON-SEMINOMATOUS GERM CELL TUMOUR',
+  'Spermatocytic tumour': 'SPERMATOCYTIC TUMOUR',
+  'Leydig cell tumour': 'LEYDIG CELL TUMOUR',
+  'Sertoli cell tumour': 'SERTOLI CELL TUMOUR',
+  'Adenomatoid tumour (paratesticular)': 'PARATESTICULAR ADENOMATOID TUMOUR'
+};
+function gcnisDx(v) {
+  if (v.gcnis === GCNIS_OCT) return 'GERM CELL NEOPLASIA IN SITU (confirmed on OCT3/4); see comment';
+  if (v.gcnis === GCNIS_PENDING) return 'GERM CELL NEOPLASIA IN SITU (IHC pending); see comment';
+  if (v.gcnis === GCNIS) return 'GERM CELL NEOPLASIA IN SITU; see comment';
+  return '';
+}
 
 export function mainLine(v) {
   switch (kind(v)) {
-    case ORCHIDECTOMY:
+    case ORCHIDECTOMY: {
       if (v.orchidDx === 'Torsion') return `In keeping with TORSION OF TESTIS, Mikuz grade ${grade(v)}`;
-      if (v.orchidDx === 'Unremarkable testis') return gcnis(v) ? GCNIS_DX : 'NO EVIDENCE OF MALIGNANCY';
-      return gcnis(v) ? `TESTICULAR ATROPHY; ${GCNIS_DX}` : 'TESTICULAR ATROPHY';
+      if (v.orchidDx === INCIDENTAL_TUMOUR) {
+        const base = TUMOUR_DX[v.tumourHandover] || TUMOUR_DX['Not specified'];
+        const g = gcnisDx(v);
+        return g ? `${base} with ${g}` : `${base}; see comment`;
+      }
+      if (v.orchidDx === 'Unremarkable testis') return hasGcnis(v) ? gcnisDx(v) : 'NO EVIDENCE OF MALIGNANCY';
+      return hasGcnis(v) ? `TESTICULAR ATROPHY; ${gcnisDx(v)}` : 'TESTICULAR ATROPHY';
+    }
     case BIOPSY: {
       const main = v.pattern === 'Maturation arrest' ? `MATURATION ARREST AT THE ${arrestAt(v).toUpperCase()} STAGE` : PATTERN_DX[v.pattern] || PATTERN_DX.Hypospermatogenesis;
       const score = johnsen(v) ? ` (mean Johnsen score ${johnsen(v)})` : '';
-      return `${main}${score}${gcnis(v) ? `; ${GCNIS_DX}` : ''}`;
+      return `${main}${score}${hasGcnis(v) ? `; ${gcnisDx(v)}` : ''}`;
     }
     case HYDROCELE: return 'Consistent with HYDROCELE';
     case EPIDIDYMAL: return v.cystType === 'Spermatocele' ? 'SPERMATOCELE' : 'EPIDIDYMAL CYST';
@@ -307,7 +404,8 @@ export function diagnosis(part) {
 
 export function validate(part) {
   const v = part.values;
-  const { out, warn } = checks();
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
   if (kind(v) !== PREPUCE && !sideWord(v)) warn('The side is not stated.', 'side');
   if (kind(v) === BIOPSY) {
     const n = tubules(v);
@@ -321,6 +419,12 @@ export function validate(part) {
     warn('Both vasa are in one part: record left and right as separate parts so the finding is assigned to a side.', 'side');
   }
   if (v.organ && !HEADS[kind(v)].includes(v.organ)) warn('The organ head does not match the specimen: check the specimen type.', 'organ');
+  if (gcnisApplicable(v) && hasGcnis(v)) {
+    warn('Germ cell neoplasia in situ requires thorough sampling to exclude an invasive germ cell tumour, and contralateral/clinical follow-up.', 'gcnis');
+  }
+  if (kind(v) === ORCHIDECTOMY && v.orchidDx === INCIDENTAL_TUMOUR && v.tumourHandover !== 'Adenomatoid tumour (paratesticular)') {
+    info('Incidental germ cell or sex-cord stromal tumour: consider the full Testis Tumour synoptic template (testis_tumour) for staging and synoptic reporting.', 'tumourHandover');
+  }
   return out;
 }
 

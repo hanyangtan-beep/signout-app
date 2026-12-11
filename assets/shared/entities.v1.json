@@ -3,7 +3,7 @@
   "source": "signout-app",
   "templateCount": 144,
   "coveredTemplateCount": 133,
-  "totalEntities": 2326,
+  "totalEntities": 2333,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -2054,6 +2054,14 @@
         {
           "fieldId": "cystType",
           "option": "Steatocystoma"
+        },
+        {
+          "fieldId": "cystType",
+          "option": "Proliferating trichilemmal tumour"
+        },
+        {
+          "fieldId": "cystType",
+          "option": "Pilomatricoma"
         }
       ]
     },
@@ -6017,6 +6025,14 @@
         },
         {
           "fieldId": "diagnosis",
+          "option": "Onychomatricoma"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Onychopapilloma"
+        },
+        {
+          "fieldId": "diagnosis",
           "option": "Subungual exostosis"
         },
         {
@@ -6029,7 +6045,19 @@
         },
         {
           "fieldId": "diagnosis",
+          "option": "Nail matrix lentigo / melanocytic activation"
+        },
+        {
+          "fieldId": "diagnosis",
           "option": "Melanocytic lesion – see comment"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Subungual melanoma – see comment"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Subungual squamous cell carcinoma – see comment"
         }
       ]
     },

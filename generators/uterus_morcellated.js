@@ -23,14 +23,31 @@
 
 import { stripDot, checks } from './_house.js';
 import {
-  MYOMECTOMY, CUT_SURFACE, LM_STUMP, sizePhrase, weightPhrase, word, lmType, leiomyomaDx, leiomyomaNeedsComment,
-  myomectomyMicro, comment as uterusComment, validate as uterusValidate
+  MYOMECTOMY, CUT_SURFACE, LM_STUMP, LM_FH, LM_IVL, sizePhrase, weightPhrase, word, lmType, leiomyomaDx,
+  leiomyomaNeedsComment, myomectomyMicro, comment as uterusComment, validate as uterusValidate
 } from './uterus.js';
 
 export const MM = 'Morcellated myomectomy';
 export const SC = 'Morcellated supracervical hysterectomy';
 export const HY = 'Hysteroscopic excision';
 const BIZARRE = 'With bizarre nuclei';
+const VAR_CELLULAR = 'Cellular leiomyoma';
+const VAR_BIZARRE = 'Leiomyoma with bizarre nuclei (symplastic)';
+const VAR_MITOTIC = 'Mitotically active leiomyoma';
+const VAR_FH = 'Fumarate hydratase (FH)-deficient leiomyoma';
+const VAR_LIPO = 'Lipoleiomyoma';
+const VAR_IVL = 'Intravenous leiomyomatosis';
+const VAR_STUMP = 'Smooth muscle tumour of uncertain malignant potential (STUMP)';
+
+const VARIANT_TO_TYPE = {
+  [VAR_CELLULAR]: 'Cellular',
+  [VAR_BIZARRE]: BIZARRE,
+  [VAR_MITOTIC]: 'Mitotically active',
+  [VAR_FH]: 'Fumarate hydratase-deficient – see comment',
+  [VAR_LIPO]: 'Lipoleiomyoma',
+  [VAR_IVL]: 'Intravenous leiomyomatosis – see comment',
+  [VAR_STUMP]: 'STUMP – see comment'
+};
 
 const arr = (x) => (Array.isArray(x) ? x : []);
 const num = (x) => {
@@ -46,11 +63,24 @@ const listJoin = (items) => {
 const proc = (v) => ([MM, SC, HY].includes(v.procedure) ? v.procedure : MM);
 const morcellated = (v) => proc(v) !== HY;
 const lmOn = (v) => (v.leiomyoma ?? 'Present') === 'Present';
+const activeVariant = (v) => (VARIANT_TO_TYPE[v.leiomyomaVariant] ? v.leiomyomaVariant : '');
 /** The part as a myomectomy part of the uterus form, whose leiomyoma helpers then apply unchanged. */
 const asMyomectomy = (v) => ({ ...v, specimenName: MYOMECTOMY, leiomyoma: lmOn(v) ? 'Present' : 'Absent' });
+function effectiveMyomectomy(v) {
+  const variant = activeVariant(v);
+  const ihcPanel = arr(v.fhIhcPanel);
+  const base = asMyomectomy(v);
+  if (!variant && !ihcPanel.length) return base;
+  const out = { ...base };
+  if (variant) out.leiomyomaType = VARIANT_TO_TYPE[variant];
+  if ((!out.fhIhc || out.fhIhc === 'Not performed') && ihcPanel.includes('FH loss (deficient)')) {
+    out.fhIhc = 'Lost';
+  }
+  return out;
+}
 const has = (v, t) => arr(v.tissueTypes).includes(t);
 const adenomyosis = (v) => has(v, 'Myometrium') && v.adenomyosis === 'Present';
-const bizarre = (v) => lmOn(v) && lmType(v) === BIZARRE;
+const bizarre = (v) => lmOn(v) && (activeVariant(v) ? activeVariant(v) === VAR_BIZARRE : lmType(v) === BIZARRE);
 const blocksTyped = (v) => {
   const n = num(v.blocks);
   return n === null ? null : Math.max(1, Math.round(n));
@@ -172,6 +202,73 @@ const CAUTERY = {
   'Marked, limiting assessment': 'Marked cautery artefact limits the assessment of some fragments.'
 };
 const BIZARRE_CLOSE = 'Features are those of leiomyoma with bizarre nuclei.';
+const STUMP_CLOSE = 'The features are those of a smooth muscle tumour of uncertain malignant potential (STUMP); see comment.';
+const NO_MALIGNANCY = 'There is no evidence of malignancy.';
+
+const VARIANT_PROSE = {
+  [VAR_CELLULAR]: 'The tumour exhibits markedly increased cellularity compared with adjacent myometrium, composed of densely packed, intersecting fascicles of bland spindle cells with scant cytoplasm and uniform oval to elongated nuclei, accompanied by thick-walled muscular vessels.',
+  [VAR_BIZARRE]: 'Scattered and clustered bizarre cells with enlarged, hyperchromatic, pleomorphic and multilobated nuclei, smudged chromatin and intranuclear pseudoinclusions are present within a background of conventional smooth muscle proliferation.',
+  [VAR_MITOTIC]: 'The smooth muscle tumour shows increased mitotic activity with morphologically normal mitotic figures, composed of fascicles of bland spindle cells without significant cytological atypia or coagulative tumour cell necrosis.',
+  [VAR_FH]: 'The tumour shows characteristic morphological features of fumarate hydratase deficiency, including prominent staghorn (haemangiopericytoma-like) vasculature, alveolar-pattern oedema, eosinophilic cytoplasmic globules, and enlarged nuclei with prominent eosinophilic macronucleoli surrounded by perinucleolar halos.',
+  [VAR_LIPO]: 'Mature adipocytes without lipoblasts or atypia are intimately admixed with intersecting fascicles of bland spindled smooth muscle cells.',
+  [VAR_IVL]: 'Lobules and cords of bland spindled smooth muscle tumour cells are present within endothelium-lined vascular spaces, accompanied by thick-walled vessels and focal hyalinised stroma, in keeping with intravenous leiomyomatosis.'
+};
+
+const BASE_NOTE_REPLACE = {
+  [VAR_BIZARRE]: 'Bizarre cells with enlarged, hyperchromatic, multilobated nuclei are present in a background of usual leiomyoma.',
+  [VAR_FH]: 'Staghorn vessels, alveolar-pattern oedema, eosinophilic cytoplasmic globules and nuclei with prominent eosinophilic nucleoli and perinucleolar halos are seen.',
+  [VAR_LIPO]: 'Mature adipocytes are intermingled with the spindled smooth muscle cells.',
+  [VAR_IVL]: 'Bland smooth muscle tumour is also present within vascular spaces, in keeping with intravenous leiomyomatosis.'
+};
+
+const FH_PANEL_PHRASE = {
+  'FH loss (deficient)': 'loss of fumarate hydratase (FH) expression in the tumour cells with retained internal control staining in vessels',
+  '2SC diffuse nuclear and cytoplasmic positivity': 'diffuse nuclear and cytoplasmic 2SC positivity',
+  'p53 wild type': 'a wild-type p53 expression pattern',
+  'p53 aberrant': 'an aberrant p53 expression pattern',
+  'Ki-67 low': 'a low Ki-67 proliferation index',
+  'Ki-67 elevated': 'an elevated Ki-67 proliferation index'
+};
+
+function fhIhcPanelSentence(v) {
+  const ihc = arr(v.fhIhcPanel);
+  if (!ihc.length) return '';
+  const skipFh = v.fhIhc === 'Lost';
+  const items = Object.keys(FH_PANEL_PHRASE)
+    .filter((k) => ihc.includes(k) && !(skipFh && k === 'FH loss (deficient)'))
+    .map((k) => FH_PANEL_PHRASE[k]);
+  return items.length ? `Immunohistochemistry shows ${listJoin(items)}.` : '';
+}
+
+function leiomyomaMicroText(v) {
+  const variant = activeVariant(v);
+  const myo = variant ? { ...asMyomectomy(v), leiomyomaType: VARIANT_TO_TYPE[variant] } : asMyomectomy(v);
+  let p = myomectomyMicro(myo);
+  if (variant && VARIANT_PROSE[variant]) {
+    if (BASE_NOTE_REPLACE[variant] && p.includes(BASE_NOTE_REPLACE[variant])) {
+      p = p.replace(BASE_NOTE_REPLACE[variant], VARIANT_PROSE[variant]);
+    } else if (variant === VAR_CELLULAR) {
+      p = p
+        .replace('Thick walled vessels are seen.', `Thick walled vessels are seen. ${VARIANT_PROSE[VAR_CELLULAR]}`)
+        .replace('While the tumour cellularity is high, no ', 'No ')
+        .replace('The tumour cellularity is high.', '');
+    } else if (variant === VAR_MITOTIC) {
+      if (p.includes('Mitotic activity is increased.')) {
+        p = p.replace('Mitotic activity is increased.', VARIANT_PROSE[VAR_MITOTIC]);
+      } else {
+        p = p.replace('Thick walled vessels are seen.', `Thick walled vessels are seen. ${VARIANT_PROSE[VAR_MITOTIC]}`);
+      }
+    }
+    p = p.replace(/ {2,}/g, ' ');
+  }
+  const ihc = fhIhcPanelSentence(v);
+  if (ihc) {
+    if (p.includes(STUMP_CLOSE)) p = p.replace(STUMP_CLOSE, `${ihc} ${STUMP_CLOSE}`);
+    else if (p.includes(NO_MALIGNANCY)) p = p.replace(NO_MALIGNANCY, `${ihc} ${NO_MALIGNANCY}`);
+    else p = `${p} ${ihc}`;
+  }
+  return bizarre(v) ? p.replace(BIZARRE_CLOSE, 'Features are those of leiomyoma with bizarre nuclei; see comment.') : p;
+}
 
 function endometriumSentence(v) {
   if (!has(v, 'Endometrium')) return '';
@@ -195,8 +292,7 @@ export function microscopy(part) {
   const s = [];
   const lm = lmOn(v);
   if (lm) {
-    const p = myomectomyMicro(asMyomectomy(v));
-    s.push(bizarre(v) ? p.replace(BIZARRE_CLOSE, 'Features are those of leiomyoma with bizarre nuclei; see comment.') : p);
+    s.push(leiomyomaMicroText(v));
   } else if (has(v, 'Myometrium') || !arr(v.tissueTypes).length) {
     // No leiomyoma: myometrium opens when it is recorded, or when nothing else is.
     s.push(adenomyosis(v) ? 'Sections show pieces of myometrium with adenomyosis.' : 'Sections show pieces of unremarkable myometrium.');
@@ -227,8 +323,9 @@ export function diagnosis(part) {
   const lower = [];
   let closer = '';
   if (lmOn(v)) {
-    upper.push(leiomyomaDx(asMyomectomy(v)));
-    if (leiomyomaNeedsComment(asMyomectomy(v)) || bizarre(v)) closer = 'see comment';
+    const myo = effectiveMyomectomy(v);
+    upper.push(leiomyomaDx(myo));
+    if (leiomyomaNeedsComment(myo) || bizarre(v)) closer = 'see comment';
   }
   if (adenomyosis(v)) upper.push('ADENOMYOSIS');
   if (has(v, 'Endometrium')) {
@@ -255,7 +352,7 @@ export function comment(parts) {
   for (const part of parts) {
     const v = part.values;
     const lead = parts.length > 1 ? `(${part.label}) ` : '';
-    const own = uterusComment([{ label: part.label, values: asMyomectomy(v) }]);
+    const own = uterusComment([{ label: part.label, values: effectiveMyomectomy(v) }]);
     if (own) notes.push(`${lead}${own}`);
     if (bizarre(v)) notes.push(`${lead}${BIZARRE_CAVEAT}`);
   }
@@ -266,7 +363,7 @@ export function comment(parts) {
 export function validate(part) {
   const v = part.values || {};
   const c = checks();
-  c.out.push(...uterusValidate({ label: part.label, values: asMyomectomy(v) }));
+  c.out.push(...uterusValidate({ label: part.label, values: effectiveMyomectomy(v) }));
   // RCPath 8.1: up to three representative blocks for a typical leiomyoma, more when anything is unusual.
   const n = blocksTyped(v);
   const routine = v.sampling !== 'All embedded' && (n === null || n <= 3);
@@ -274,12 +371,52 @@ export function validate(part) {
     c.warn('A fleshy or necrotic area is recorded with three blocks or fewer: sample the area, and more extensively than for a typical leiomyoma (RCPath).', 'blocks');
   }
   const t = lmType(v);
+  const variant = activeVariant(v);
+  const ihcPanel = arr(v.fhIhcPanel);
   const atypia = v.atypia === 'Focal moderate to severe' || v.atypia === 'Diffuse moderate to severe';
-  const atypical = lmOn(v) && (t === LM_STUMP || t === BIZARRE || atypia || v.tumourNecrosis === 'Present');
+  const atypical = lmOn(v) && (t === LM_STUMP || t === BIZARRE || variant === VAR_STUMP || variant === VAR_BIZARRE || atypia || v.tumourNecrosis === 'Present');
   if (routine && atypical) c.at('info', 'Atypical features with three blocks or fewer: RCPath advises sampling more of the specimen.', 'blocks');
   if (proc(v) === SC && !has(v, 'Endometrium')) {
     c.at('info', 'Morcellated hysterectomy: no endometrium is recorded among the fragments; RCPath advises sampling the endometrial, cervical and serosal surfaces.', 'tissueTypes');
   }
+
+  if (!lmOn(v)) return c.out;
+
+  const hasFhSignal = variant === VAR_FH
+    || t === LM_FH
+    || v.fhIhc === 'Lost'
+    || ihcPanel.includes('FH loss (deficient)')
+    || ihcPanel.includes('2SC diffuse nuclear and cytoplasmic positivity');
+  if (hasFhSignal) {
+    const fieldId = variant === VAR_FH ? 'leiomyomaVariant'
+      : (ihcPanel.includes('FH loss (deficient)') || ihcPanel.includes('2SC diffuse nuclear and cytoplasmic positivity')) ? 'fhIhcPanel'
+        : v.fhIhc === 'Lost' ? 'fhIhc' : 'leiomyomaType';
+    c.warn(
+      'Fumarate hydratase-deficient leiomyoma / FH loss or 2SC positivity: recommend genetic counselling and FH germline testing for hereditary leiomyomatosis and renal cell cancer (HLRCC) syndrome.',
+      fieldId
+    );
+  }
+
+  const isStumpOrIvl = variant === VAR_STUMP
+    || variant === VAR_IVL
+    || t === LM_IVL
+    || (t === LM_STUMP && (routine || ihcPanel.length > 0 || v.tumourNecrosis === 'Present'));
+  if (isStumpOrIvl) {
+    const label = (variant === VAR_IVL || t === LM_IVL) ? 'Intravenous leiomyomatosis' : 'STUMP';
+    c.warn(
+      `${label} in a morcellated/fragmented specimen: recommend thorough sampling (critical in morcellated specimens), gynaecological oncology follow-up and exclusion of leiomyosarcoma.`,
+      (variant === VAR_STUMP || variant === VAR_IVL) ? 'leiomyomaVariant' : 'leiomyomaType'
+    );
+  }
+
+  if (variant === VAR_BIZARRE || (t === BIZARRE && ihcPanel.length > 0)) {
+    c.at(
+      'info',
+      'Leiomyoma with bizarre nuclei: carefully evaluate mitotic index, coagulative tumour cell necrosis and consider FH/2SC immunohistochemistry to exclude FH-deficient leiomyoma or leiomyosarcoma.',
+      variant === VAR_BIZARRE ? 'leiomyomaVariant' : 'leiomyomaType'
+    );
+  }
+
   return c.out;
 }
 

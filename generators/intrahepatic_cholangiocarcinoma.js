@@ -66,21 +66,21 @@ export function histTypeName(v) {
 
 const TYPE_MORPH = {
   'Intrahepatic cholangiocarcinoma, small duct, NOS': 'Small-to-medium non-mucin-producing anastomosing tubules and ductular structures lined by cuboidal to low columnar cells with uniform round nuclei and pale-to-eosinophilic cytoplasm infiltrate a hyalinised fibrous stroma.',
-  'Intrahepatic cholangiocarcinoma, small duct, cholangiolocellular': 'Narrow, angulated anastomosing ductules ("antler-like" cords) lined by small cuboidal cells with minimal cytologic atypia closely resemble reactive canals of Hering within a dense fibrous stroma.',
-  'Intrahepatic cholangiocarcinoma, small duct, ductal plate malformation-type': 'Irregularly dilated, tortuous biliary structures with intraluminal fibrous projections resemble von Meyenburg complexes / ductal plate malformation but display infiltrative margins and cytologic atypia.',
+  'Intrahepatic cholangiocarcinoma, small duct, cholangiolocellular': 'Narrow, angulated anastomosing ductules and antler-like cords lined by small cuboidal cells with mild cytological atypia infiltrate a dense fibrous stroma.',
+  'Intrahepatic cholangiocarcinoma, small duct, ductal plate malformation-type': 'Irregularly dilated, tortuous anastomosing biliary structures with intraluminal fibrovascular projections display infiltrative margins and cytological atypia within a fibrous stroma.',
   'Intrahepatic cholangiocarcinoma, small duct, solid-tubulocystic-type': 'Variably sized solid nests and microcystic-to-tubulocystic spaces lined by cuboidal non-mucinous biliary cells infiltrate the hepatic parenchyma.',
-  'Intrahepatic cholangiocarcinoma, small duct, lymphoepithelioma-like': 'Syncytial sheets and poorly formed glands of atypical biliary cells are embedded within a dense reactive lymphoplasmacytic infiltrate (correlate with EBER ISH).',
-  'Intrahepatic cholangiocarcinoma, large duct, NOS': 'Irregular mucin-producing glands lined by tall columnar cells with atypical nuclei infiltrate a dense desmoplastic stroma, characteristically along portal tracts with frequent perineural invasion.',
+  'Intrahepatic cholangiocarcinoma, small duct, lymphoepithelioma-like': 'Syncytial sheets and poorly formed glands of atypical biliary cells are embedded within a dense lymphoplasmacytic stromal infiltrate.',
+  'Intrahepatic cholangiocarcinoma, large duct, NOS': 'Irregular mucin-producing glands lined by tall columnar cells with atypical nuclei infiltrate a dense desmoplastic stroma.',
   'Intrahepatic cholangiocarcinoma, large duct, adenosquamous': 'Mucin-producing large-duct cholangiocarcinoma is admixed with a malignant squamous component demonstrating keratinisation and intercellular bridges.',
-  'Intrahepatic cholangiocarcinoma, large duct, mucinous / colloid': 'Abundant lakes of extracellular mucin (> 50% of tumour volume) contain strips and clusters of malignant columnar biliary epithelium.',
+  'Intrahepatic cholangiocarcinoma, large duct, mucinous / colloid': 'Abundant lakes of extracellular mucin contain floating strips and clusters of malignant columnar biliary epithelium.',
   'Intrahepatic cholangiocarcinoma, large duct, mucoepidermoid': 'Admixed mucin-producing glandular cells, intermediate cells and epidermoid/squamoid cells form infiltrative nests and cysts.',
-  'Intrahepatic cholangiocarcinoma, large duct, enteroblastic': 'Infiltrating tubular and papillary glands lined by clear glycogen-rich columnar cells with subnuclear vacuoles resemble fetal gut epithelium.',
-  'Combined hepatocellular-cholangiocarcinoma': 'Unequivocal hepatocytic differentiation (trabecular/pseudoglandular malignant hepatocytes) and cholangiocytic differentiation (mucin- or non-mucin-producing biliary glands in fibrous stroma) coexist within the same tumour.',
+  'Intrahepatic cholangiocarcinoma, large duct, enteroblastic': 'Infiltrating tubular and papillary glands are lined by tall columnar cells with optically clear cytoplasm and prominent subnuclear vacuoles.',
+  'Combined hepatocellular-cholangiocarcinoma': 'Both hepatocytic differentiation, forming thickened trabeculae and pseudoglands of malignant hepatocytes, and cholangiocytic differentiation, forming infiltrative biliary glands within fibrous stroma, coexist within the same tumour.',
   'Mucinous cystic neoplasm with an associated invasive carcinoma': 'A multilocular mucin-producing biliary cyst with underlying ovarian-type stroma gives rise to an invasive stromal adenocarcinoma component.',
   'Intraductal papillary neoplasm (IPN) with associated invasive carcinoma': 'Exophytic fibrovascular papillae lined by dysplastic biliary epithelium within a dilated intrahepatic bile duct are associated with stromal invasion.',
   'Intraductal tubulopapillary neoplasm with associated invasive carcinoma': 'Closely packed back-to-back tubules with minimal mucin filling a dilated bile duct show associated invasive carcinoma.',
   'Intraductal oncocytic papillary neoplasm with associated invasive carcinoma': 'Complex arborising papillae lined by stratified oncocytic cells with abundant granular eosinophilic cytoplasm and intraepithelial lumina show stromal invasion.',
-  'Large cell neuroendocrine carcinoma': 'Organoid nests and trabeculae of large pleomorphic neuroendocrine cells with vesicular nuclei, prominent nucleoli, brisk mitoses (> 20/2 mm2) and geographic necrosis infiltrate the liver.',
+  'Large cell neuroendocrine carcinoma': 'Organoid nests and trabeculae of large pleomorphic neuroendocrine cells with vesicular nuclei, prominent nucleoli, brisk mitotic activity and geographic necrosis infiltrate the liver.',
   'Small cell neuroendocrine carcinoma': 'Sheets of small hyperchromatic cells with scant cytoplasm, nuclear moulding, brisk mitotic activity and extensive necrosis infiltrate the hepatic parenchyma.'
 };
 

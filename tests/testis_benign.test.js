@@ -12,7 +12,7 @@ import { parseIntake, matchParts, presetValues } from '../src/intake.js';
 import { extractMacro } from '../src/macroparse.js';
 import { rowGroups } from '../src/picker.js';
 import { loadAll, loadManifest } from '../src/registry.js';
-import { PREPUCE, ORCHIDECTOMY, BIOPSY, HYDROCELE, EPIDIDYMAL, VAS, APPENDAGE, GCNIS, NOT_FULL } from '../generators/testis_benign.js';
+import { PREPUCE, ORCHIDECTOMY, BIOPSY, HYDROCELE, EPIDIDYMAL, VAS, APPENDAGE, GCNIS, GCNIS_OCT, GCNIS_PENDING, INCIDENTAL_TUMOUR, NOT_FULL } from '../generators/testis_benign.js';
 
 const registry = await loadAll();
 const manifest = await loadManifest();
@@ -245,6 +245,72 @@ test('pasted gross text fills the measurements and the blocks', () => {
     { dimensions: '3 x 2 x 0.3', blocks: '1', blockScheme: 'Representative sections' });
   assert.deepEqual(extractMacro(schema, 'Received in formalin are fragments of testicular tissue measuring 0.3 x 0.2 x 0.2 cm in aggregate. All embedded in 1 block.'),
     { dimensions: '0.3 x 0.2 x 0.2', blocks: '1', blockScheme: 'All embedded' });
+});
+
+test('enriched GCNIS options weave morphology, OCT3/4 status, diagnosis clauses and Checks warnings', () => {
+  const oct = run({ specimen: ORCHIDECTOMY, side: 'Left', orchidDx: 'Atrophy', gcnis: GCNIS_OCT });
+  assert.match(oct.microscopy, /Enlarged seminiferous tubule basal cells with clear glycogen-rich cytoplasm, squared-off nuclei and prominent nucleoli are present, showing strong nuclear positivity for OCT3\/4\./);
+  assert.equal(oct.diagnosis, 'TESTIS, left, orchidectomy - TESTICULAR ATROPHY; GERM CELL NEOPLASIA IN SITU (confirmed on OCT3/4); see comment');
+  assert.match(oct.comment, /^Germ cell neoplasia in situ is identified\. /);
+  assert.deepEqual(checksOf(oct), [['warn', 'gcnis']]);
+  assert.match(oct.issues[0].message, /thorough sampling.*invasive germ cell tumour/i);
+  const pend = run({ ...ARREST, gcnis: GCNIS_PENDING });
+  assert.match(pend.microscopy, /immunohistochemical confirmation \(OCT3\/4\) is pending\./);
+  assert.equal(pend.diagnosis, 'TESTIS, left, biopsy - MATURATION ARREST AT THE PRIMARY SPERMATOCYTE STAGE (mean Johnsen score 4); GERM CELL NEOPLASIA IN SITU (IHC pending); see comment');
+  assert.match(pend.comment, /^Germ cell neoplasia in situ is identified\. /);
+  assert.deepEqual(checksOf(pend), [['warn', 'gcnis']]);
+  assert.deepEqual(checksOf(run({ specimen: ORCHIDECTOMY, side: 'Right', orchidDx: 'Atrophy', gcnis: GCNIS })), [['warn', 'gcnis']]);
+});
+
+test('incidental neoplasm handover: progressive disclosure, histotype prose, coexisting GCNIS and Checks', () => {
+  assert.ok(!visible({ specimen: ORCHIDECTOMY, orchidDx: 'Atrophy' }).includes('tumourHandover'));
+  assert.ok(!visible(TORSION).includes('tumourHandover'));
+  assert.ok(visible({ specimen: ORCHIDECTOMY, orchidDx: INCIDENTAL_TUMOUR }).includes('tumourHandover'));
+
+  const semi = run({ specimen: ORCHIDECTOMY, side: 'Right', orchidDx: INCIDENTAL_TUMOUR, tumourHandover: 'Seminoma', gcnis: GCNIS_OCT });
+  assert.match(semi.microscopy, /uniform polygonal germ cells with clear to pale eosinophilic cytoplasm.*fibrous septa containing a lymphocytic infiltrate/i);
+  assert.match(semi.microscopy, /Adjacent seminiferous tubules contain enlarged seminiferous tubule basal cells.*OCT3\/4 immunohistochemistry\./);
+  assert.ok(!/no evidence of malignancy/i.test(semi.microscopy));
+  assert.equal(semi.diagnosis, 'TESTIS, right, orchidectomy - SEMINOMA with GERM CELL NEOPLASIA IN SITU (confirmed on OCT3/4); see comment');
+  assert.match(semi.comment, /An incidental neoplasm is identified\./);
+  assert.deepEqual(checksOf(semi), [['warn', 'gcnis'], ['info', 'tumourHandover']]);
+  assert.match(semi.issues[1].message, /testis_tumour/);
+
+  for (const [histotype, microRe, dxHead] of [
+    ['Non-seminomatous germ cell tumour', /non-seminomatous differentiation/i, 'NON-SEMINOMATOUS GERM CELL TUMOUR; see comment'],
+    ['Spermatocytic tumour', /polymorphous population.*spireme-like chromatin.*oedematous stroma/i, 'SPERMATOCYTIC TUMOUR; see comment'],
+    ['Leydig cell tumour', /Reinke crystalloids/i, 'LEYDIG CELL TUMOUR; see comment'],
+    ['Sertoli cell tumour', /hollow and solid tubules/i, 'SERTOLI CELL TUMOUR; see comment']
+  ]) {
+    const r = run({ specimen: ORCHIDECTOMY, side: 'Left', orchidDx: INCIDENTAL_TUMOUR, tumourHandover: histotype });
+    assert.match(r.microscopy, microRe, histotype);
+    assert.equal(r.diagnosis, `TESTIS, left, orchidectomy - ${dxHead}`, histotype);
+    assert.deepEqual(checksOf(r), [['info', 'tumourHandover']], histotype);
+  }
+
+  const adeno = run({ specimen: ORCHIDECTOMY, side: 'Left', orchidDx: INCIDENTAL_TUMOUR, tumourHandover: 'Adenomatoid tumour (paratesticular)' });
+  assert.match(adeno.microscopy, /paratesticular lesion composed of anastomosing tubules.*mesothelial cells/i);
+  assert.equal(adeno.diagnosis, 'TESTIS, left, orchidectomy - PARATESTICULAR ADENOMATOID TUMOUR; see comment');
+  assert.deepEqual(checksOf(adeno), [], 'paratesticular adenomatoid tumour does not trigger testis_tumour synoptic info');
+});
+
+test('testisFeatures multiselect appends crisp supplementary microscopy prose without disturbing defaults', () => {
+  assert.ok(visible({ specimen: ORCHIDECTOMY }).includes('testisFeatures'));
+  assert.ok(visible({ specimen: BIOPSY }).includes('testisFeatures'));
+  assert.ok(!visible({ specimen: PREPUCE }).includes('testisFeatures'));
+  assert.ok(!visible({ specimen: VAS }).includes('testisFeatures'));
+
+  const r = run({
+    specimen: ORCHIDECTOMY,
+    side: 'Left',
+    orchidDx: 'Atrophy',
+    testisFeatures: ['Haemorrhagic infarction (torsion)', 'Sertoli-cell-only / germ cell aplasia', 'Maturation arrest', 'Leydig cell hyperplasia', 'Epididymal sperm granuloma']
+  });
+  assert.match(r.microscopy, /Areas of haemorrhagic infarction consistent with torsion are noted\./);
+  assert.match(r.microscopy, /Foci of Sertoli-cell-only tubules with germ cell aplasia are present\./);
+  assert.match(r.microscopy, /Focal maturation arrest of spermatogenesis is noted\./);
+  assert.match(r.microscopy, /Prominent interstitial Leydig cell hyperplasia is present\./);
+  assert.match(r.microscopy, /An epididymal sperm granuloma with extravasated spermatozoa/);
 });
 
 // ---------- golden fixtures ----------

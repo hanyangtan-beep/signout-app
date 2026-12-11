@@ -689,6 +689,59 @@
       }
     },
     {
+      "id": "tubalLesion",
+      "label": "Tubal epithelial lesion (SEE-FIM)",
+      "type": "select",
+      "options": [
+        "None",
+        "p53 signature",
+        "Serous tubal intraepithelial lesion (STIL)",
+        "Serous tubal intraepithelial carcinoma (STIC)",
+        "High-grade serous carcinoma (invasive)"
+      ],
+      "default": "None"
+    },
+    {
+      "id": "seefimProtocol",
+      "label": "SEE-FIM protocol",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Submitted in toto (SEE-FIM protocol)",
+        "Representative sections"
+      ],
+      "default": "Not stated"
+    },
+    {
+      "id": "sticIhc",
+      "label": "STIC / tubal lesion immunohistochemistry",
+      "type": "multiselect",
+      "options": [
+        "p53 aberrant overexpression",
+        "p53 aberrant null",
+        "p53 wild type",
+        "Ki-67 proliferation index elevated (>10%)",
+        "Ki-67 proliferation index low"
+      ],
+      "default": [],
+      "showIf": {
+        "any": [
+          {
+            "field": "tubalLesion",
+            "not": "None"
+          },
+          {
+            "field": "tubeFindings",
+            "is": [
+              "p53 signature",
+              "STIL",
+              "STIC – see comment"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "additionalNotes",
       "label": "Additional microscopy",
       "type": "textarea",
@@ -701,10 +754,27 @@
       "id": "adnexa_stic_mdt",
       "label": "STIC — multidisciplinary meeting",
       "auto": {
-        "field": "tubeFindings",
-        "is": "STIC – see comment"
+        "any": [
+          {
+            "field": "tubeFindings",
+            "is": "STIC – see comment"
+          },
+          {
+            "field": "tubalLesion",
+            "is": "Serous tubal intraepithelial carcinoma (STIC)"
+          }
+        ]
       },
       "text": "Serous tubal intraepithelial carcinoma (STIC) is identified ({parts}). Discussion at the gynaecological oncology multidisciplinary team meeting is suggested."
+    },
+    {
+      "id": "adnexa_hgsc_mdt",
+      "label": "High-grade serous carcinoma — multidisciplinary meeting",
+      "auto": {
+        "field": "tubalLesion",
+        "is": "High-grade serous carcinoma (invasive)"
+      },
+      "text": "Invasive high-grade serous carcinoma is identified ({parts}). Discussion at the gynaecological oncology multidisciplinary team meeting is suggested."
     }
   ],
   "macroExtract": {
@@ -741,6 +811,9 @@
           ],
           "p53Pattern": "Aberrant – overexpression",
           "ki67": "Low",
+          "tubalLesion": "None",
+          "seefimProtocol": "Not stated",
+          "sticIhc": [],
           "additionalNotes": ""
         }
       }

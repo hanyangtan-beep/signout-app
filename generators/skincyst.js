@@ -1,4 +1,4 @@
-import { stripDot } from './_house.js';
+import { checks, stripDot } from './_house.js';
 // Skin cyst (epidermal / pilar / dermoid cyst excision) generator. Pure functions: (part, ctx) -> string.
 // Blocks produced:
 //   specimens  "Skin, right axilla seb cyst, excision"
@@ -25,6 +25,18 @@ const dash = (s) => String(s || '').replace(/[\u2013\u2014]/g, '-');
 export const NEGATIVE = 'No evidence of malignancy';
 export const hasNeoplasia = (v) => !!v.neoplasia && v.neoplasia !== NEGATIVE;
 export const NO_LINING = 'Ruptured cyst with no residual lining';
+
+const PTT = 'Proliferating trichilemmal tumour';
+const PILOMATRICOMA = 'Pilomatricoma';
+const FEAT_CALC = 'Prominent calcification / ossification';
+const FEAT_GIANT = 'Foreign body giant cell reaction';
+const FEAT_ACUTE = 'Secondary acute inflammation / abscess formation';
+const FEAT_ATYPIA = 'Focal cytological atypia / increased mitoses';
+
+const featuresOf = (v) => (Array.isArray(v.cystFeatures) ? v.cystFeatures : []);
+const isPTT = (v) => v.cystType === PTT || dash(v.neoplasia) === 'Proliferating trichilemmal tumour - see comment';
+const hasAtypia = (v) => featuresOf(v).includes(FEAT_ATYPIA);
+const showExcisionMargin = (v) => isPTT(v) || v.cystType === PILOMATRICOMA || hasAtypia(v);
 
 /** "3x1.5" -> "3 x 1.5 cm"; '' when blank. */
 export function sizePhrase(raw) {
@@ -110,6 +122,15 @@ const TYPE_MICRO = {
     `${SKIN_OPEN} lined by thin stratified squamous epithelium with a corrugated eosinophilic cuticle and sebaceous lobules within the cyst wall.`,
     'The cyst is largely empty.',
     'The findings are those of a steatocystoma.'
+  ],
+  [PTT]: [
+    'Sections show a piece of hair-bearing skin containing a well-circumscribed dermal to subcutaneous lobulated proliferation of squamous epithelium showing abrupt trichilemmal-type keratinisation without a granular layer.',
+    'Areas of compact eosinophilic keratin and focal squamous eddies are present.',
+    'The findings are those of a proliferating trichilemmal tumour.'
+  ],
+  [PILOMATRICOMA]: [
+    'Sections show a piece of hair-bearing skin containing a well-circumscribed dermal to subcutaneous lobulated adnexal tumour composed of peripheral basaloid matrical cells transitioning abruptly into eosinophilic anucleate ghost (shadow) cells.',
+    'The findings are those of a pilomatricoma.'
   ]
 };
 
@@ -138,6 +159,8 @@ export function microscopy(part) {
   const s = [];
   const noLining = v.cystType === NO_LINING;
   const ruptured = v.rupture === 'Present';
+  const feats = featuresOf(v);
+  const atypia = hasAtypia(v);
 
   if (noLining) {
     s.push(...(ruptured ? NO_LINING_GRANULOMA : NO_LINING_INFLAMED));
@@ -146,17 +169,26 @@ export function microscopy(part) {
     if (ruptured) s.push('The cyst is focally ruptured with a surrounding foreign body granulomatous reaction to keratin.');
   }
   if (v.giantCells === 'Present') s.push('Foreign body type multinucleated giant cells are present.');
+  else if (feats.includes(FEAT_GIANT) && !(noLining && ruptured)) s.push('A foreign body giant cell reaction is present.');
   if (v.acuteInflammation === 'Abscess formation') s.push('There is acute inflammation with abscess formation.');
   else if (v.acuteInflammation === 'Present') s.push('There is acute inflammation.');
+  else if (feats.includes(FEAT_ACUTE)) s.push('There is secondary acute inflammation with abscess formation.');
+  if (feats.includes(FEAT_CALC)) s.push('Prominent dystrophic calcification with focal ossification is present.');
+  if (atypia) s.push('Focal cytological atypia and increased mitotic activity are noted.');
 
   if (hasNeoplasia(v)) s.push(NEOPLASIA_MICRO[dash(v.neoplasia)] || `There is ${lc1(dash(v.neoplasia))}.`);
 
   if (v.excision === 'Incomplete') s.push('The cyst extends to the excision margin.');
   else if (v.excision === 'Not assessable') s.push('The completeness of excision cannot be assessed.');
 
-  if (!hasNeoplasia(v)) {
+  if (showExcisionMargin(v)) {
+    if (v.excisionMargin === 'Completely excised') s.push('The lesion appears completely excised.');
+    else if (v.excisionMargin === 'Incompletely excised' && v.excision !== 'Incomplete') s.push('The lesion extends to the excision margin.');
+  }
+
+  if (!hasNeoplasia(v) && !atypia) {
     if (noLining && !ruptured) s.push('There is no evidence of granulomatous inflammation or malignancy.');
-    else if (noLining) s.push('There is no evidence of malignancy.');
+    else if (noLining || v.cystType === PTT || v.cystType === PILOMATRICOMA) s.push('There is no evidence of malignancy.');
     else s.push('There is no evidence of dysplasia or malignancy.');
   }
 
@@ -172,7 +204,9 @@ const MAIN = {
   'Pilar (trichilemmal) cyst': 'PILAR (TRICHILEMMAL) CYST',
   'Dermoid cyst': 'DERMOID CYST',
   'Hybrid cyst': 'HYBRID CYST',
-  Steatocystoma: 'STEATOCYSTOMA'
+  Steatocystoma: 'STEATOCYSTOMA',
+  [PTT]: 'PROLIFERATING TRICHILEMMAL TUMOUR',
+  [PILOMATRICOMA]: 'PILOMATRICOMA'
 };
 
 const NEOPLASIA_DX = {
@@ -185,10 +219,11 @@ export function diagnosis(part) {
   const clauses = [];
   const noLining = v.cystType === NO_LINING;
   const ruptured = v.rupture === 'Present';
+  const feats = featuresOf(v);
 
   if (hasNeoplasia(v)) {
     clauses.push(NEOPLASIA_DX[dash(v.neoplasia)] || dash(v.neoplasia).toUpperCase());
-    if (!noLining) clauses.push(`arising in ${lc1(MAIN[v.cystType] || 'EPIDERMAL CYST').toLowerCase()}`);
+    if (!noLining && v.cystType !== PTT) clauses.push(`arising in ${lc1(MAIN[v.cystType] || 'EPIDERMAL CYST').toLowerCase()}`);
   } else if (noLining) {
     clauses.push(ruptured ? 'RUPTURED CYST WITH FOREIGN BODY GRANULOMATOUS REACTION' : 'CHRONIC INFLAMMATION (see microscopic examination)');
     clauses.push('no residual cyst lining identified');
@@ -198,12 +233,42 @@ export function diagnosis(part) {
   }
   if (v.acuteInflammation === 'Abscess formation') clauses.push('abscess formation');
   else if (v.acuteInflammation === 'Present') clauses.push('acute inflammation');
+  else if (feats.includes(FEAT_ACUTE)) clauses.push('secondary acute inflammation with abscess formation');
+  if (hasAtypia(v)) clauses.push('focal cytological atypia and increased mitotic activity');
   if (v.excision === 'Incomplete') clauses.push('incompletely excised');
   else if (v.excision === 'Not assessable') clauses.push('completeness of excision not assessable');
+  if (showExcisionMargin(v)) {
+    if (v.excisionMargin === 'Completely excised') clauses.push('completely excised');
+    else if (v.excisionMargin === 'Incompletely excised' && v.excision !== 'Incomplete') clauses.push('incompletely excised');
+  }
   if (hasNeoplasia(v)) clauses.push('see comment');
 
   const site = sitePhrase(v);
   return `(${part.label}) SKIN, ${site ? `${site}, ` : ''}excision - ${clauses.join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- checks ----------
+
+export function validate(part) {
+  const v = part.values;
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+  const atypia = hasAtypia(v);
+  const ptt = isPTT(v);
+
+  if (ptt || atypia) {
+    warn(
+      'Proliferating trichilemmal tumour or focal cytological atypia: assess for features of malignant transformation (malignant proliferating trichilemmal tumour) and document excision margin status.',
+      atypia ? 'cystFeatures' : (v.cystType === PTT ? 'cystType' : 'neoplasia')
+    );
+  }
+  if (v.rupture === 'Present' || v.cystType === NO_LINING || v.cystContents === 'Ruptured') {
+    info(
+      'Ruptured cyst: if prominent squamous proliferation or cytological atypia is present, exclude well-differentiated squamous cell carcinoma versus reactive pseudoepitheliomatous hyperplasia.',
+      v.rupture === 'Present' ? 'rupture' : (v.cystType === NO_LINING ? 'cystType' : 'cystContents')
+    );
+  }
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

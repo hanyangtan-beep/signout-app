@@ -13,7 +13,7 @@ import { parseIntake, matchParts, presetValues } from '../src/intake.js';
 import { extractMacro } from '../src/macroparse.js';
 import { rowGroups } from '../src/picker.js';
 import { loadAll, loadManifest } from '../src/registry.js';
-import { CLIPPING, AVULSION, BED_BIOPSY, NAIL_UNIT, LESION, AMPUTATION, NO_FUNGUS, HAEMATOMA, MELANOCYTIC, DESCRIPTIVE, MARGIN_INVOLVED } from '../generators/nail_digit.js';
+import { CLIPPING, AVULSION, BED_BIOPSY, NAIL_UNIT, LESION, AMPUTATION, NO_FUNGUS, HAEMATOMA, LENTIGO, MELANOCYTIC, SUBUNGUAL_MELANOMA, SUBUNGUAL_SCC, DESCRIPTIVE, MARGIN_INVOLVED } from '../generators/nail_digit.js';
 
 const registry = await loadAll();
 const manifest = await loadManifest();
@@ -226,6 +226,87 @@ test('pasted gross text fills the measurements, the blocks and the fixative', ()
   assert.deepEqual(extractMacro(schema, 'Received in formalin is a nail clipping measuring 1.2 x 0.4 x 0.1 cm. All embedded on edge in 1 block.'),
     { dimensions: '1.2 x 0.4 x 0.1', blocks: '1', blockScheme: 'All embedded', fixative: 'In formalin' });
   assert.equal(extractMacro(schema, 'Received dry are nail clippings measuring 1 x 0.5 x 0.1 cm in aggregate. All embedded in 1 block.').fixative, 'Dry');
+});
+
+test('new benign nail-unit entities: onychomatricoma and onychopapilloma', () => {
+  const mat = run({ specimen: NAIL_UNIT, site: 'right index fingernail', diagnosis: 'Onychomatricoma' });
+  assert.match(mat.microscopy, /fibroepithelial tumour arising from the nail matrix.*keratogenous-zone maturation.*There is no evidence of malignancy\.$/);
+  assert.equal(mat.diagnosis, 'NAIL, right index finger, excision - ONYCHOMATRICOMA');
+  assert.deepEqual(mat.issues, []);
+
+  const pap = run({ specimen: BED_BIOPSY, site: 'left thumb nail bed', diagnosis: 'Onychopapilloma' });
+  assert.match(pap.microscopy, /distal matrix-type metaplasia characterised by abundant eosinophilic cytoplasm.*V-shaped hyperkeratosis.*There is no evidence of malignancy\.$/);
+  assert.equal(pap.diagnosis, 'NAIL, left thumb nail bed, biopsy - ONYCHOPAPILLOMA');
+  assert.deepEqual(pap.issues, []);
+});
+
+test('melanocytic nail-unit lesions: melanocyticIhc progressive disclosure, prose and Checks', () => {
+  for (const dx of [LENTIGO, MELANOCYTIC, SUBUNGUAL_MELANOMA]) {
+    assert.ok(visible({ specimen: BED_BIOPSY, diagnosis: dx }).includes('melanocyticIhc'), dx);
+  }
+  assert.ok(!visible({ specimen: CLIPPING, diagnosis: 'Onychomycosis' }).includes('melanocyticIhc'));
+  assert.ok(!visible({ specimen: AMPUTATION }).includes('melanocyticIhc'));
+
+  const lentigoNoIhc = run({ specimen: BED_BIOPSY, site: 'left hallux nail matrix', diagnosis: LENTIGO });
+  assert.match(lentigoNoIhc.microscopy, /basilar hyperpigmentation.*cytologically bland basal melanocytes.*in keeping with nail matrix lentigo \/ melanocytic activation\. There is no evidence of malignancy\.$/);
+  assert.equal(lentigoNoIhc.diagnosis, 'NAIL, left hallux nail matrix, biopsy - NAIL MATRIX LENTIGO / MELANOCYTIC ACTIVATION');
+  assert.deepEqual(checksOf(lentigoNoIhc), [['info', 'melanocyticIhc']]);
+  assert.match(lentigoNoIhc.issues[0].message, /SOX10 and PRAME/);
+
+  const lentigoNeg = run({
+    specimen: BED_BIOPSY,
+    site: 'left hallux nail matrix',
+    diagnosis: LENTIGO,
+    melanocyticIhc: ['SOX10 highlights melanocytes', 'PRAME negative']
+  });
+  assert.match(lentigoNeg.microscopy, /On immunohistochemistry, SOX10 highlights the melanocytic population and PRAME is negative\./);
+  assert.deepEqual(lentigoNeg.issues, [], 'melanocytic IHC provided clears the info check');
+
+  const atypPrame = run({
+    specimen: BED_BIOPSY,
+    site: 'right thumb nail matrix',
+    diagnosis: MELANOCYTIC,
+    melanocyticIhc: ['SOX10 highlights melanocytes', 'PRAME diffusely positive', 'Melanocytic atypia / pagetoid scatter present']
+  });
+  assert.match(atypPrame.microscopy, /Cytological atypia and pagetoid upward scatter of melanocytes are present\./);
+  assert.match(atypPrame.microscopy, /On immunohistochemistry, SOX10 highlights the melanocytic population and PRAME shows diffuse nuclear positivity\./);
+  assert.deepEqual(checksOf(atypPrame), [['warn', 'melanocyticIhc']]);
+  assert.match(atypPrame.issues[0].message, /melanoma.*Breslow/i);
+
+  const subMel = run({
+    specimen: NAIL_UNIT,
+    site: 'right hallux',
+    diagnosis: SUBUNGUAL_MELANOMA,
+    melanocyticIhc: ['SOX10 highlights melanocytes', 'Melan-A / HMB-45 positive', 'PRAME diffusely positive', 'Melanocytic atypia / pagetoid scatter present']
+  });
+  assert.match(subMel.microscopy, /Marked cytological atypia and pagetoid upward scatter of melanocytes are prominent\./);
+  assert.match(subMel.microscopy, /On immunohistochemistry, SOX10 highlights the melanocytic population, the melanocytes are positive for Melan-A and HMB-45 and PRAME shows diffuse nuclear positivity\./);
+  assert.ok(!/no evidence of malignancy/i.test(subMel.microscopy));
+  assert.equal(subMel.diagnosis, 'NAIL, right hallux, excision - SUBUNGUAL MELANOMA; see comment');
+  assert.match(subMel.comment, /^Subungual melanoma is identified\. /);
+  assert.deepEqual(checksOf(subMel), [['warn', 'diagnosis']]);
+  assert.match(subMel.issues[0].message, /melanoma/);
+});
+
+test('subungual squamous cell carcinoma handover: progressive disclosure, prose and Checks', () => {
+  assert.ok(visible({ specimen: NAIL_UNIT, diagnosis: SUBUNGUAL_SCC }).includes('sccHandover'));
+  assert.ok(!visible({ specimen: NAIL_UNIT, diagnosis: 'Onychomatricoma' }).includes('sccHandover'));
+  assert.ok(!visible({ specimen: AMPUTATION }).includes('sccHandover'));
+
+  for (const [handover, microRe, dxTail] of [
+    ['Not specified', /involved by squamous cell carcinoma; see comment\.$/, 'SUBUNGUAL SQUAMOUS CELL CARCINOMA; see comment'],
+    ['Squamous cell carcinoma in situ (Bowen disease)', /full-thickness cytological atypia.*without stromal invasion\./i, 'SUBUNGUAL SQUAMOUS CELL CARCINOMA IN SITU (Bowen disease); see comment'],
+    ['Well differentiated invasive SCC', /well-differentiated keratinising squamous cell carcinoma.*keratin pearl formation\./i, 'WELL-DIFFERENTIATED INVASIVE SUBUNGUAL SQUAMOUS CELL CARCINOMA; see comment'],
+    ['Moderately to poorly differentiated invasive SCC', /moderately to poorly differentiated squamous cell carcinoma.*focal keratinisation\./i, 'MODERATELY TO POORLY DIFFERENTIATED INVASIVE SUBUNGUAL SQUAMOUS CELL CARCINOMA; see comment']
+  ]) {
+    const r = run({ specimen: NAIL_UNIT, site: 'right index finger', diagnosis: SUBUNGUAL_SCC, sccHandover: handover });
+    assert.match(r.microscopy, microRe, handover);
+    assert.ok(!/no evidence of malignancy/i.test(r.microscopy), handover);
+    assert.equal(r.diagnosis, `NAIL, right index finger, excision - ${dxTail}`, handover);
+    assert.match(r.comment, /^Subungual squamous cell carcinoma is identified\. /, handover);
+    assert.deepEqual(checksOf(r), [['info', 'sccHandover']], handover);
+    assert.match(r.issues[0].message, /HPV\/p16.*skin_scc/, handover);
+  }
 });
 
 // ---------- golden fixtures ----------

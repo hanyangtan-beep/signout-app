@@ -146,6 +146,18 @@ test('kidney_carcinoma: intake routes nephrectomies and keeps nephroureterectomy
   assert.notEqual(route('(A) Right kidney and ureter, radical nephroureterectomy', 'Renal pelvis urothelial carcinoma')?.templateId, 'kidney_carcinoma');
 });
 
+test('kidney_carcinoma: histology prose adheres to released-report register across all selectable histotypes', () => {
+  const opts = t.schema.fields.find((f) => f.id === 'histType').options;
+  const forbidden = /\b(?:characteristically|pathognomonic|hallmarks?|mimic(?:s|king)?|diagnosis requires|confirmed by)\b/i;
+  for (const opt of opts) {
+    const r = run(one({ ...EXAMPLE, histType: opt, grade: 'Not applicable', ihcText: '' }));
+    const m = r.synoptic.match(/- Tumour histology:\n([\s\S]*?)(?:\n\n|\nMargins)/);
+    assert.ok(m, `${opt} renders Tumour histology`);
+    const body = m[1].replace(/\s+/g, ' ').trim().replace(/^Sections of [^.]+\.\s*/, '');
+    assert.doesNotMatch(body, forbidden, `${opt} histology violates released-report register`);
+  }
+});
+
 // ---------- golden reports ----------
 
 const CASES = [

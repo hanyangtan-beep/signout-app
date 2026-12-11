@@ -188,6 +188,79 @@ test('Head & Neck templates: every selectable histType option produces enriched 
   }
 });
 
+test('Head & Neck swept templates: released-report register (no textbook rules, unperformed IHC/molecular, exclusion logic, or US spelling)', () => {
+  const SWEPT_IDS = [
+    'hypopharynx_oropharynx_carcinoma',
+    'larynx_carcinoma',
+    'nasopharyngeal_carcinoma',
+    'salivary_carcinoma',
+    'sinonasal_carcinoma'
+  ];
+  const CUTOFFS_RE = /[<>]=?\s*\d|\b\d+\s*[-–]\s*\d+\s*(?:mm|%|\/2\s*mm2)|\bmitoses\/2\s*mm2|\b2\s*mm2|\bKi-67|\b3\s+lymphocytes/i;
+  const UNPERFORMED_ANCILLARY_RE = /\b(?:p16|p40|p63|CK5\/6|CK7|CK20|CDX2|SATB2|TTF-?1|PAX8|thyroglobulin|SOX10|CD117|S100|SMA|calponin|DOG1|NR4A3|NOR-1|mammaglobin|pan-TRK|GATA3|HER2|AR\+|androgen receptor|synaptophysin|chromogranin|INSM1|Rb1|EBER|EBV|HPV\s*33|RNA\s*ISH|NUTM1|SMARCB1|SMARCA4|INI1|BRG1|MAML2|CRTC1|CRTC3|MYB::NFIB|MYBL1|ETV6|NTRK3|PRKD1|HRAS|EWSR1|ATF1|MEF2C|SS18|RET-rearranged|PIK3CA|AKT1|DEK::AFF2|pancytokeratin|PAS-positive|PAS-diastase|mucicarmine|immunohistochemistry|immunoreactivity|gene fusion|rearrangements?|hotspot mutation)\b/i;
+  const TEXTBOOK_RE = /\b(?:separates?\s+it\s+from|distinguish(?:ed|es)?\s+(?:it\s+)?from|helps?\s+exclude|requiring\s+exclusion|diagnosis\s+of\s+exclusion|ruling\s+out|mimicking|hallmarks?|characteristically|characteristic|confers?|propensity|depending\s+on\s+protocol|endemic\s+populations|wood\s+and\s+leather|typically\s+(?:arises|harbours|driven|much\s+higher)|frequently\s+(?:exhibits|harbouring|with|EBER)|often\s+(?:arises|harbours)|most\s+commonly|confirmed\s+by|defined\s+(?:molecularly\s+)?by|ancillary\s+immunohistochemistry\s+is\s+required)\b/i;
+  const UNVERIFIED_INVASION_RE = /\b(?:perineural|lymphovascular|intraneural)\b/i;
+  const US_SPELLING_RE = /\b(?:cytologic|morphologic|hyalinization|keratinization|molding|artifact)\b/i;
+
+  for (const id of SWEPT_IDS) {
+    const schema = registry[id].schema;
+    const histField = schema.fields.find((f) => f.id === 'histType');
+    for (const opt of histField.options) {
+      const r = runExample(id, {
+        histType: opt,
+        histologyNotes: '',
+        p16: 'Not performed',
+        eber: 'Not performed',
+        ancillaryStatus: 'Not performed',
+        ihcText: '',
+        additionalNotes: ''
+      });
+      const m = r.synoptic.match(/Tumour histology:\n\s*(.+)/);
+      assert.ok(m, `${id} [${opt}] renders Tumour histology paragraph`);
+      const para = m[1];
+      // Strip the opening "Sections of the ... show <histType>." sentence so WHO entity names (e.g. DEK::AFF2) are not misflagged.
+      const morphOnly = para.replace(/^Sections of the [^.]+\.\s*/, '');
+      assert.ok(morphOnly.length >= 40, `${id} [${opt}] retains authentic H&E morphology prose`);
+      assert.doesNotMatch(morphOnly, CUTOFFS_RE, `${id} [${opt}] no diagnostic cut-offs`);
+      assert.doesNotMatch(morphOnly, UNPERFORMED_ANCILLARY_RE, `${id} [${opt}] no unperformed IHC/molecular/special stains`);
+      assert.doesNotMatch(morphOnly, TEXTBOOK_RE, `${id} [${opt}] no textbook/exclusion/prognostic commentary`);
+      assert.doesNotMatch(morphOnly, /\bWHO\s+5th\b/i, `${id} [${opt}] no WHO citation in morphology prose`);
+      assert.doesNotMatch(morphOnly, UNVERIFIED_INVASION_RE, `${id} [${opt}] no unverified LVI/PNI claims`);
+      assert.doesNotMatch(morphOnly, US_SPELLING_RE, `${id} [${opt}] British English spelling`);
+
+      assert.doesNotMatch(r.report, TEXTBOOK_RE, `${id} [${opt}] full report free of textbook commentary`);
+      assert.doesNotMatch(r.report, CUTOFFS_RE, `${id} [${opt}] full report free of textbook cut-offs`);
+    }
+  }
+
+  // User-selected IHC / ancillary fields still print when explicitly recorded.
+  assert.match(
+    runExample('hypopharynx_oropharynx_carcinoma', {
+      histType: 'Squamous cell carcinoma, non-keratinising, NOS, HPV-independent',
+      histologyNotes: '',
+      p16: 'Negative',
+      ihcText: 'Tumour cells are positive for p40'
+    }).synoptic,
+    /p16 immunohistochemistry is negative\. Tumour cells are positive for p40\./
+  );
+  assert.match(
+    runExample('nasopharyngeal_carcinoma', {
+      histType: 'Non-keratinising squamous cell carcinoma, undifferentiated subtype',
+      histologyNotes: '',
+      eber: 'Positive'
+    }).synoptic,
+    /EBV \(EBER ISH\) is positive\./
+  );
+  assert.match(
+    runExample('sinonasal_carcinoma', {
+      histType: 'NUT carcinoma',
+      histologyNotes: '',
+      ancillaryStatus: 'NUT (NUTM1) positive'
+    }).synoptic,
+    /Ancillary testing shows NUT \(NUTM1\) positive\./i
+  );
+});
+
 // ---------- intake routing (no collision with biopsies or benign resections) ----------
 
 test('Head & Neck templates: intake routes each resection accurately without colliding with biopsies or benign forms', () => {

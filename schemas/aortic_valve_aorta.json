@@ -416,12 +416,54 @@
    "options": [
     "Negative",
     "Gram-positive cocci",
-    "Fungal hyphae"
+    "Gram-negative bacilli",
+    "Fungal hyphae",
+    "Fungal hyphae / yeasts (GMS / PAS positive)",
+    "Not performed / pending"
    ],
    "default": "Negative",
    "showIf": {
-    "field": "vegetations",
-    "truthy": true
+    "all": [
+     {
+      "field": "specimenName",
+      "is": [
+       "Aortic valve, replacement",
+       "Mitral valve, replacement",
+       "Prosthetic valve, explant"
+      ]
+     },
+     {
+      "field": "vegetations",
+      "truthy": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ieComplications",
+   "label": "Endocarditis complications / stage",
+   "type": "multiselect",
+   "options": [
+    "Leaflet perforation / ulceration",
+    "Annular / myocardial abscess",
+    "Organising / healed vegetations"
+   ],
+   "default": [],
+   "showIf": {
+    "all": [
+     {
+      "field": "specimenName",
+      "is": [
+       "Aortic valve, replacement",
+       "Mitral valve, replacement",
+       "Prosthetic valve, explant"
+      ]
+     },
+     {
+      "field": "vegetations",
+      "truthy": true
+     }
+    ]
    }
   },
   {
@@ -601,6 +643,25 @@
    }
   },
   {
+   "id": "medialFeatures",
+   "label": "Medial special stains / additional features",
+   "type": "multiselect",
+   "options": [
+    "Mucoid extracellular matrix accumulation (Alcian blue positive)",
+    "Elastic fibre fragmentation and loss (EVG)",
+    "Smooth muscle cell nuclei loss (laminar medial necrosis)",
+    "Medial fibrosis"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "specimenName",
+    "is": [
+     "Ascending aorta, resection",
+     "Aortic root, resection"
+    ]
+   }
+  },
+  {
    "id": "atherosclerosis",
    "label": "Atherosclerosis",
    "type": "select",
@@ -628,12 +689,58 @@
     "Giant cell",
     "Lymphoplasmacytic",
     "IgG4-pattern",
+    "Mixed / healed obliterative (Takayasu-like)",
     "Infectious"
    ],
    "default": "None",
    "showIf": {
     "field": "specimenName",
     "is": [
+     "Ascending aorta, resection",
+     "Aortic root, resection"
+    ]
+   }
+  },
+  {
+   "id": "aortitisStains",
+   "label": "Aortitis special stains / IHC",
+   "type": "multiselect",
+   "options": [
+    "EVG confirms elastic lamina destruction",
+    "IgG4/IgG immunostaining elevated",
+    "Special stains for microorganisms (Gram, ZN, GMS) negative"
+   ],
+   "default": [],
+   "showIf": {
+    "all": [
+     {
+      "field": "specimenName",
+      "is": [
+       "Ascending aorta, resection",
+       "Aortic root, resection"
+      ]
+     },
+     {
+      "field": "aortitis",
+      "not": "None"
+     }
+    ]
+   }
+  },
+  {
+   "id": "valveAmyloid",
+   "label": "Amyloid deposition (Congo red)",
+   "type": "select",
+   "options": [
+    "Not suspected",
+    "Congo red positive (amyloid deposition)"
+   ],
+   "default": "Not suspected",
+   "showIf": {
+    "field": "specimenName",
+    "is": [
+     "Aortic valve, replacement",
+     "Mitral valve, replacement",
      "Ascending aorta, resection",
      "Aortic root, resection"
     ]
@@ -717,6 +824,7 @@
      "rheumatic": "Absent",
      "vegetations": false,
      "organisms": "Negative",
+     "ieComplications": [],
      "prostheticFindings": [],
      "dissection": "Acute",
      "intimalTear": "Identified",
@@ -726,8 +834,11 @@
      "smcLoss": "Mild",
      "laminarCollapse": "Absent",
      "medialGrade": "Moderate",
+     "medialFeatures": [],
      "atherosclerosis": "Mild",
      "aortitis": "None",
+     "aortitisStains": [],
+     "valveAmyloid": "Not suspected",
      "neoplasia": "No evidence of malignancy",
      "additionalNotes": ""
     }
@@ -756,6 +867,7 @@
      "rheumatic": "Absent",
      "vegetations": false,
      "organisms": "Negative",
+     "ieComplications": [],
      "prostheticFindings": [],
      "dissection": "Acute",
      "intimalTear": "Identified",
@@ -765,8 +877,11 @@
      "smcLoss": "Mild",
      "laminarCollapse": "Absent",
      "medialGrade": "Moderate",
+     "medialFeatures": [],
      "atherosclerosis": "Mild",
      "aortitis": "None",
+     "aortitisStains": [],
+     "valveAmyloid": "Not suspected",
      "neoplasia": "No evidence of malignancy",
      "additionalNotes": ""
     }

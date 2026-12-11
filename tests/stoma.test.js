@@ -159,4 +159,107 @@ test('metadata and example integrity', () => {
   assert.equal(gen.default.macro, gen.macro);
   assert.equal(gen.default.blockKey, gen.blockKey);
   assert.equal(gen.default.specimenName, gen.specimenName);
+  assert.equal(gen.default.validate, gen.validate);
+});
+
+test('mucosalPathology multiselect adds crisp microscopy prose and diagnosis clauses without contradictions', () => {
+  const quiet = { peristomalSkin: 'Unremarkable', prolapseChange: false, sutureReaction: false };
+  const r = run(one({
+    ...quiet,
+    stomaType: 'Colostomy, end',
+    mucosalPathology: [
+      'Mucosal ischaemia / coagulative necrosis',
+      'Non-necrotising epithelioid granulomas',
+      'Diversion colitis / prominent lymphoid hyperplasia',
+      'Mucosal prolapse / fibromuscular obliteration',
+      'Pseudomembranous exudate'
+    ]
+  }));
+  assert.ok(!r.microscopy.includes('The adjacent mucosa is unremarkable.'));
+  assert.ok(r.microscopy.includes('The mucosa shows ischaemic change with coagulative necrosis and crypt withering.'));
+  assert.ok(r.microscopy.includes('The mucosa shows prolapse-type changes with fibromuscular obliteration of the lamina propria and crypt distortion.'));
+  assert.ok(r.microscopy.includes('Non-necrotising epithelioid granulomas are present in the mucosa and submucosa.'));
+  assert.ok(r.microscopy.includes('in keeping with diversion-related change.'));
+  assert.ok(r.microscopy.includes('A surface fibrinopurulent pseudomembranous exudate is present.'));
+  assert.ok(!r.diagnosis.includes('NO SIGNIFICANT ABNORMALITY'));
+  assert.equal(
+    r.diagnosis,
+    'LARGE BOWEL, end colostomy, closure - COLOSTOMY SITE; mucosal ischaemia with coagulative necrosis; mucosal prolapse-type change; non-necrotising epithelioid granulomas; diversion colitis-type change with prominent lymphoid hyperplasia; pseudomembranous exudate'
+  );
+  // No duplication when prolapseChange or ischaemia is already selected on the legacy fields
+  const dedup = run(one({
+    ischaemia: 'Superficial',
+    prolapseChange: true,
+    mucosalPathology: ['Mucosal ischaemia / coagulative necrosis', 'Mucosal prolapse / fibromuscular obliteration']
+  }));
+  assert.equal((dedup.microscopy.match(/prolapse-type changes/g) || []).length, 1);
+  assert.ok(!dedup.microscopy.includes('coagulative necrosis and crypt withering'));
+});
+
+test('incidentalNeoplasia prints graded microscopy, diagnosis clauses and matching closing negative', () => {
+  const lgd = run(one({ incidentalNeoplasia: 'Adenoma, low grade dysplasia' }));
+  assert.ok(lgd.microscopy.includes('An incidental adenoma with low grade dysplasia is present in the mucosa.'));
+  assert.ok(lgd.microscopy.includes('There is no evidence of high grade dysplasia or invasive malignancy.'));
+  assert.ok(!lgd.microscopy.includes('no evidence of dysplasia or malignancy'));
+  assert.equal(lgd.diagnosis, 'SMALL BOWEL, ileostomy, closure - INCIDENTAL ADENOMA with LOW GRADE DYSPLASIA; ILEOSTOMY with REACTIVE AND PROLAPSE-TYPE CHANGES');
+
+  const hgd = run(one({ incidentalNeoplasia: 'Adenoma, high grade dysplasia' }));
+  assert.ok(hgd.microscopy.includes('An incidental adenoma with high grade dysplasia is present in the mucosa.'));
+  assert.ok(hgd.microscopy.includes('There is no evidence of invasive malignancy.'));
+  assert.equal(hgd.diagnosis, 'SMALL BOWEL, ileostomy, closure - INCIDENTAL ADENOMA with HIGH GRADE DYSPLASIA; ILEOSTOMY with REACTIVE AND PROLAPSE-TYPE CHANGES');
+
+  const ca = run(one({ incidentalNeoplasia: 'Invasive adenocarcinoma (specify in notes)', additionalNotes: 'Moderately differentiated adenocarcinoma invading muscularis propria.' }));
+  assert.ok(ca.microscopy.includes('An incidental invasive adenocarcinoma is present.'));
+  assert.ok(!ca.microscopy.includes('no evidence of'));
+  assert.ok(ca.microscopy.endsWith('Moderately differentiated adenocarcinoma invading muscularis propria.'));
+  assert.equal(ca.diagnosis, 'SMALL BOWEL, ileostomy, closure - INCIDENTAL INVASIVE ADENOCARCINOMA; ILEOSTOMY with REACTIVE AND PROLAPSE-TYPE CHANGES');
+});
+
+test('legacy saved case without mucosalPathology or incidentalNeoplasia generates cleanly', () => {
+  const c = createCase(schema, 1);
+  delete c.parts[0].values.mucosalPathology;
+  delete c.parts[0].values.incidentalNeoplasia;
+  const r = run(c);
+  assert.equal(r.microscopy, HOUSE_MICRO);
+  assert.equal(r.diagnosis, 'SMALL BOWEL, ileostomy, closure - ILEOSTOMY with REACTIVE AND PROLAPSE-TYPE CHANGES');
+  assert.deepEqual(r.issues, []);
+});
+
+test('validate() surfaces Checks panel guidance only without leaking into report prose', () => {
+  // Default routine stoma closure has no validation issues
+  assert.deepEqual(run(createCase(schema, 1)).issues, []);
+
+  // Incidental HGD -> warn about margins and colon_resection synoptic template
+  const hgd = run(one({ incidentalNeoplasia: 'Adenoma, high grade dysplasia' }));
+  assert.equal(hgd.issues.length, 1);
+  assert.equal(hgd.issues[0].level, 'warn');
+  assert.equal(hgd.issues[0].field, 'incidentalNeoplasia');
+  assert.match(hgd.issues[0].message, /colon_resection/);
+  assert.match(hgd.issues[0].message, /margin/i);
+  assert.ok(!hgd.report.includes('colon_resection'));
+
+  // Incidental invasive adenocarcinoma -> warn about margins and colon_resection
+  const ca = run(one({ incidentalNeoplasia: 'Invasive adenocarcinoma (specify in notes)' }));
+  assert.equal(ca.issues.length, 1);
+  assert.equal(ca.issues[0].level, 'warn');
+  assert.match(ca.issues[0].message, /colon_resection/);
+  assert.match(ca.issues[0].message, /margin/i);
+  assert.ok(!ca.report.includes('colon_resection'));
+
+  // Non-necrotising epithelioid granulomas -> info noting Crohn disease vs foreign body / suture granuloma
+  const gran = run(one({ mucosalPathology: ['Non-necrotising epithelioid granulomas'] }));
+  assert.equal(gran.issues.length, 1);
+  assert.equal(gran.issues[0].level, 'info');
+  assert.equal(gran.issues[0].field, 'mucosalPathology');
+  assert.match(gran.issues[0].message, /Crohn disease/i);
+  assert.match(gran.issues[0].message, /suture granuloma/i);
+  assert.ok(!gran.report.includes('Crohn disease'));
+
+  // Mucosal ischaemia / coagulative necrosis -> info reminding stomal ischaemia and margin viability
+  const isch = run(one({ mucosalPathology: ['Mucosal ischaemia / coagulative necrosis'] }));
+  assert.equal(isch.issues.length, 1);
+  assert.equal(isch.issues[0].level, 'info');
+  assert.equal(isch.issues[0].field, 'mucosalPathology');
+  assert.match(isch.issues[0].message, /stomal ischaemia/i);
+  assert.match(isch.issues[0].message, /resection margins/i);
 });

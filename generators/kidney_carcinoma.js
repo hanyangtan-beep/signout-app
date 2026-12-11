@@ -128,7 +128,7 @@ const TYPE_MORPH = {
   'Clear cell renal cell carcinoma': 'Nests and acini of polygonal tumour cells with optically clear cytoplasm are separated by a delicate branching sinusoidal capillary network.',
   'Papillary renal cell carcinoma': 'True fibrovascular papillae and tubules are lined by cuboidal to columnar cells with variable foamy macrophages and psammoma bodies.',
   'Chromophobe renal cell carcinoma': 'Solid sheets of pale polygonal and eosinophilic cells display prominent plant-like cell membranes, raisinoid nuclei and perinuclear haloes.',
-  'Clear cell papillary renal cell tumour': 'Tubulopapillary and cystic structures are lined by low-grade clear cells with characteristically apically aligned nuclei away from the basement membrane.',
+  'Clear cell papillary renal cell tumour': 'Tubulopapillary and cystic structures are lined by low-grade clear cells with apically aligned nuclei away from the basement membrane.',
   'Multilocular cystic renal neoplasm of low malignant potential': 'Thin fibrous septa lined by a single layer of low-grade clear cells form variable cysts without expansile solid nodules.',
   'Collecting duct carcinoma': 'Infiltrating irregular tubular and tubulopapillary glands with marked nuclear atypia elicit a prominent desmoplastic stromal reaction.',
   'Mucinous tubular and spindle cell carcinoma': 'Elongated tightly packed tubules merge with bland spindle cells within a basophilic mucinous stroma.',

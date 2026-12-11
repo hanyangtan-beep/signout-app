@@ -486,16 +486,74 @@
     "Glomus tumour",
     "Tenosynovial giant cell tumour, localised",
     "Acquired digital fibrokeratoma",
+    "Onychomatricoma",
+    "Onychopapilloma",
     "Subungual exostosis",
     "Chondroma",
     "Gouty tophus",
+    "Nail matrix lentigo / melanocytic activation",
     "Melanocytic lesion – see comment",
+    "Subungual melanoma – see comment",
+    "Subungual squamous cell carcinoma – see comment",
     "No evidence of malignancy (descriptive)"
    ],
    "default": "Onychomycosis",
    "showIf": {
     "field": "specimen",
     "not": "Digit or ray amputation"
+   }
+  },
+  {
+   "id": "melanocyticIhc",
+   "label": "Melanocytic IHC & morphology",
+   "type": "multiselect",
+   "options": [
+    "SOX10 highlights melanocytes",
+    "PRAME diffusely positive",
+    "PRAME negative",
+    "Melan-A / HMB-45 positive",
+    "Melanocytic atypia / pagetoid scatter present"
+   ],
+   "default": [],
+   "showIf": {
+    "all": [
+     {
+      "field": "specimen",
+      "not": "Digit or ray amputation"
+     },
+     {
+      "field": "diagnosis",
+      "is": [
+       "Nail matrix lentigo / melanocytic activation",
+       "Melanocytic lesion – see comment",
+       "Subungual melanoma – see comment"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sccHandover",
+   "label": "SCC differentiation",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Squamous cell carcinoma in situ (Bowen disease)",
+    "Well differentiated invasive SCC",
+    "Moderately to poorly differentiated invasive SCC"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "all": [
+     {
+      "field": "specimen",
+      "not": "Digit or ray amputation"
+     },
+     {
+      "field": "diagnosis",
+      "is": "Subungual squamous cell carcinoma – see comment"
+     }
+    ]
    }
   },
   {
@@ -609,6 +667,40 @@
    "text": "A melanocytic lesion of the nail unit is present ({parts}). Melanocytic lesions of the nail matrix are difficult to assess on limited material; immunohistochemistry (SOX10, Melan-A and PRAME) and correlation with the clinical and dermoscopic findings are suggested."
   },
   {
+   "id": "nail_subungual_melanoma",
+   "label": "Subungual melanoma",
+   "auto": {
+    "all": [
+     {
+      "field": "specimen",
+      "not": "Digit or ray amputation"
+     },
+     {
+      "field": "diagnosis",
+      "is": "Subungual melanoma – see comment"
+     }
+    ]
+   },
+   "text": "Subungual melanoma is identified ({parts}). Complete excision with margin assessment, Breslow thickness measurement and multidisciplinary team discussion are recommended."
+  },
+  {
+   "id": "nail_subungual_scc",
+   "label": "Subungual squamous cell carcinoma",
+   "auto": {
+    "all": [
+     {
+      "field": "specimen",
+      "not": "Digit or ray amputation"
+     },
+     {
+      "field": "diagnosis",
+      "is": "Subungual squamous cell carcinoma – see comment"
+     }
+    ]
+   },
+   "text": "Subungual squamous cell carcinoma is identified ({parts}). Correlation with clinical, imaging and HPV/p16 findings, and assessment of excision margins are recommended."
+  },
+  {
    "id": "nail_bone_margin",
    "label": "Osteomyelitis at the proximal bone margin",
    "auto": {
@@ -638,6 +730,8 @@
      "blocks": "1",
      "blockScheme": "All embedded",
      "diagnosis": "Onychomycosis",
+     "melanocyticIhc": [],
+     "sccHandover": "Not specified",
      "stain": "PAS",
      "findingsText": "",
      "ampSoft": "Gangrene",

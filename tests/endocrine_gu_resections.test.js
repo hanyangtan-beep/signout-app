@@ -185,6 +185,28 @@ test('Wave 1 templates: every selectable histType option produces enriched WHO 5
   }
 });
 
+test('Wave 1 swept templates: released-report register keeps textbook rules, cut-offs and unperformed IHC/molecular claims out of histology prose', () => {
+  const forbidden = [
+    />=?\s*\d+|<=?\s*\d+|\b\d+\s*\/\s*(?:2|10)\s*mm2|\b\d+\s*mitoses\/|objective field|\b\d+–\d+\s*µm/i,
+    /evaluated via|assessed using|malignancy is confirmed|defined by|requiring deep sampling|insufficient for a definitive|report percentage/i,
+    /\b(?:OCT3\/4|SALL4|CD117|CD30|PLAP|hPL|Mel-CAM|cyclin E|inhibin|calretinin|Melan-A|beta-catenin|E-cadherin|CDX2|CK20|PAX8|HNF1beta|Napsin A|PSA|PSAP|BCOR|YWHAE|TP53|SF1|PAS-positive|alcian-blue|reticulin|i\(12p\)|Li-Fraumeni|hCG-positive)\b/i,
+    /\b(?:characteristically|pathognomonic|hallmarks?|mimic(?:s|king)?|confer(?:s|ring)?\s+(?:metastatic|high-risk)|behaving benignly|low-risk category)\b/i
+  ];
+  for (const id of ['adrenal_cortical_carcinoma', 'testis_tumour', 'urethral_carcinoma', 'wilms_tumour']) {
+    const schema = registry[id].schema;
+    const opts = schema.fields.find((f) => f.id === 'histType').options;
+    for (const opt of opts) {
+      const r = runExample(id, { histType: opt, histologyNotes: '', ihcText: '', scoreValue: '', mitoticRate: '', ki67Pct: '', necrosisPct: '', blastemaPct: '', subtypePct: '', gcnis: '' });
+      const m = r.synoptic.match(/- Tumour histology:\n([\s\S]*?)(?:\n\n|\nMargins)/);
+      assert.ok(m, `${id} [${opt}] renders Tumour histology`);
+      const body = m[1].replace(/\s+/g, ' ').trim().replace(/^Sections of [^.]+\.\s*/, '');
+      for (const re of forbidden) {
+        assert.doesNotMatch(body, re, `${id} [${opt}] histology violates released-report register`);
+      }
+    }
+  }
+});
+
 // ---------- intake routing ----------
 
 test('Wave 1 templates: intake routes each resection accurately without colliding with existing forms', () => {
