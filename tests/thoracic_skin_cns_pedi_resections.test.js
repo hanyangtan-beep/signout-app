@@ -228,3 +228,78 @@ test('Wave 2 reference galleries: JPEGs <= 900px/150kB, non-commercial open lice
     assert.deepEqual(folderFiles.filter((s) => !used.has(s)), [], `${id} has no unused images`);
   }
 });
+
+// ---------- released-report register (Tier 4A sweep) ----------
+
+test('Tier 4A templates (all 8): zero textbook rules, cut-offs, prognostic commentary, or unperformed IHC/molecular claims in generated reports', () => {
+  const TIER_4A_IDS = [
+    'mesothelioma',
+    'thymic_tumour',
+    'melanoma',
+    'meningioma',
+    'neuroblastoma',
+    'ewing_sarcoma',
+    'rhabdomyosarcoma',
+    'extragonadal_gct'
+  ];
+
+  const FORBIDDEN_PROSE_RULES = [
+    /\b(?:diagnosis\s+(?:strictly\s+)?requires|WHO\s+5th\s+edition\s+requires|requires\s+(?:PHOX2B|multidisciplinary)|report\s+each\s+component|thorough\s+sampling\s+is\s+essential|assigned\s+CNS\s+WHO\s+grade|classified\s+here|governed\s+by)\b/i,
+    /\b(?:low-power\s+field|three\s+rete\s+ridges|3–5\s+contiguous|2–10\s+mitoses|4–19\s+mitoses|>=?\s*20\s+mitoses)\b/i,
+    /\b(?:separates?\s+(?:it|true)|distinguish(?:es|ing)?\s+(?:it\s+)?from|requiring\s+exclusion|after\s+excluding|to\s+exclude|confers?\s+worse|conferring\s+(?:aggressive|favourable)|better\s+prognosis|correlates?\s+with\s+advanced|behaves?\s+biologically|diagnostic\s+hallmarks?|are\s+classic|characteristically|characteristic\s+(?:neuroectodermal|lineage)|mimicking|indistinguishable\s+from|resembling\s+chordoma|uniformly\s+INPC)\b/i
+  ];
+  const FORBIDDEN_HISTOLOGY_CUTOFFS = /[<>]=?\s*\d+\s*(?:%|mm2?|cm|x\b|low-power|mitoses)/i;
+
+  const FORBIDDEN_HARDCODED_ANCILLARY = /\b(?:BAP1|MTAP|CDKN2A|pancytokeratin|cytokeratin|GTF2I|TdT|CD5|CD117|c-KIT|FOXN1|p40|YAP1::MAML2|CRTC1::MAML2|EBER|PAS-positive|diastase-resistant|CDX2|CK20|S100|SOX10|Melan-A|HMB45|p16|EMA|SSTR2A|CEA|KLF4|TRAF7|SMARCE1|TERT|MYCN|PHOX2B|synaptophysin|chromogranin|CD99|NKX2\.2|FET::ETS|CK5\/6|EWSR1|NFATC2|PATZ1|ETV4|WT1|BCOR|SATB2|TLE1|myogenin|MyoD1|MYOD1|desmin|FOXO1|PAX3|VGLL2|NCOA2|ALK|SALL4|AFP|glypican-3|OCT3\/4|CD30|hCG|polyclonal|reticulin-rich|speckled\s+nuclear\s+NUT)\b/i;
+
+  const CLEAN_OVERRIDES = {
+    histologyNotes: '',
+    ihcText: '',
+    bap1Mtap: 'Not performed',
+    fusionStatus: 'Pending / not performed',
+    molecularStatus: 'Pending / not performed',
+    tertPromoter: 'Not performed',
+    cdkn2ab: 'Not performed',
+    mitosesPer10Hpf: '',
+    ki67Pct: '',
+    breslowMm: '',
+    mitoticRate: '',
+    sarcomatoidPct: '',
+    mki: 'Not applicable',
+    therapyNecrosisPct: '',
+    necrosisPct: ''
+  };
+
+  for (const id of TIER_4A_IDS) {
+    const t = registry[id];
+    assert.ok(t, `${id} registered`);
+    const histField = t.schema.fields.find((f) => f.id === 'histType');
+    assert.ok(histField?.options?.length, `${id} has histType options`);
+
+    for (const opt of histField.options) {
+      const r = runExample(id, { ...CLEAN_OVERRIDES, histType: opt });
+      assert.doesNotMatch(r.report, /undefined|\[object|NaN/, `${id} [${opt}] clean tokens`);
+
+      const m = r.synoptic.match(/- Tumour histology:\n\s+([^\n]+)/);
+      assert.ok(m && m[1], `${id} [${opt}] renders Tumour histology paragraph`);
+      const para = m[1];
+      // Strip the leading "Sections ... show <histType>." sentence so schema option names
+      // (e.g. "FOXO1 fusion-positive", "MYOD1-mutant", "NUT carcinoma") are not flagged.
+      const morphBody = para.replace(/^Sections[^.]*\.\s*/, '');
+      assert.ok(morphBody.length >= 40, `${id} [${opt}] retains rich H&E morphology prose`);
+
+      for (const re of FORBIDDEN_PROSE_RULES) {
+        assert.doesNotMatch(para, re, `${id} [${opt}] histology prose leaks textbook rule/commentary (${re})`);
+        assert.doesNotMatch(r.synoptic, re, `${id} [${opt}] synoptic leaks textbook rule/commentary (${re})`);
+      }
+      assert.doesNotMatch(morphBody, FORBIDDEN_HISTOLOGY_CUTOFFS, `${id} [${opt}] histology prose leaks numeric diagnostic cut-off`);
+      assert.doesNotMatch(morphBody, FORBIDDEN_HARDCODED_ANCILLARY, `${id} [${opt}] histology prose contains unperformed IHC/molecular claim`);
+    }
+  }
+
+  // Confirm user-selected IHC / molecular fields still print when explicitly supplied
+  assert.match(runExample('mesothelioma', { bap1Mtap: 'Loss of nuclear BAP1 and cytoplasmic MTAP', ihcText: 'Calretinin and WT1 positive' }).synoptic, /Loss of nuclear BAP1 and cytoplasmic MTAP/);
+  assert.match(runExample('ewing_sarcoma', { fusionStatus: 'EWSR1::FLI1 detected (RT-PCR / NGS)', ihcText: 'CD99 diffuse membranous positive' }).synoptic, /EWSR1::FLI1 detected/);
+  assert.match(runExample('rhabdomyosarcoma', { molecularStatus: 'PAX3::FOXO1 fusion detected', ihcText: 'Diffuse nuclear myogenin positive' }).synoptic, /PAX3::FOXO1 fusion detected/);
+});
+

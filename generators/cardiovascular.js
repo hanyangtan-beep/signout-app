@@ -1,4 +1,4 @@
-import { stripDot } from './_house.js';
+import { checks, stripDot } from './_house.js';
 // Cardiovascular (aortic / mitral valve replacement, prosthetic valve explant, ascending aorta / aortic
 // root resection) generator. Pure functions: (part, ctx) -> string.
 // One part per specimen container; the `specimenName` select decides the part type:
@@ -72,6 +72,17 @@ export const hasNeoplasia = (v) => !!v.neoplasia && v.neoplasia !== NEGATIVE;
 export const hasVegetations = (v) => !isAorta(v) && v.vegetations === true;
 export const hasDissection = (v) => isAorta(v) && !!v.dissection && v.dissection !== 'None';
 export const hasAortitis = (v) => isAorta(v) && !!v.aortitis && v.aortitis !== 'None';
+export const hasAmyloid = (v) => !isProsthetic(v) && v.valveAmyloid === 'Congo red positive (amyloid deposition)';
+
+const IDENTIFIED_ORGANISMS = new Set([
+  'Gram-positive cocci',
+  'Gram-negative bacilli',
+  'Fungal hyphae',
+  'Fungal hyphae / yeasts (GMS / PAS positive)'
+]);
+const hasIdentifiedOrganisms = (v) => IDENTIFIED_ORGANISMS.has(v.organisms);
+const hasDestructiveIe = (v) => Array.isArray(v.ieComplications)
+  && (v.ieComplications.includes('Leaflet perforation / ulceration') || v.ieComplications.includes('Annular / myocardial abscess'));
 
 export function specimenName(part) {
   return (part.values.specimenName || '').trim() || AORTIC_VALVE;
@@ -191,16 +202,28 @@ const CALCIFIC_MICRO = {
 const ORGANISM_MICRO = {
   Negative: 'Gram and GMS stains show no organisms.',
   'Gram-positive cocci': 'Gram stain shows Gram-positive cocci within the vegetations; GMS stain shows no fungal organisms.',
-  'Fungal hyphae': 'GMS stain shows fungal hyphae within the vegetations; Gram stain shows no bacteria.'
+  'Gram-negative bacilli': 'Gram stain shows Gram-negative bacilli within the vegetations; GMS stain shows no fungal organisms.',
+  'Fungal hyphae': 'GMS stain shows fungal hyphae within the vegetations; Gram stain shows no bacteria.',
+  'Fungal hyphae / yeasts (GMS / PAS positive)': 'GMS and PAS stains show fungal hyphae and yeast forms within the vegetations; Gram stain shows no bacteria.',
+  'Not performed / pending': 'Special stains for microorganisms (Gram and GMS/PAS) are pending.'
+};
+
+const IE_COMPLICATION_MICRO = {
+  'Leaflet perforation / ulceration': 'Leaflet perforation and ulceration are present.',
+  'Annular / myocardial abscess': 'An annular/myocardial abscess with dense suppurative inflammation and necrosis is present.',
+  'Organising / healed vegetations': 'Areas of organisation with granulation tissue, fibroblastic proliferation and fibrosis are present, in keeping with organising/healing vegetations.'
 };
 
 const NO_ENDOCARDITIS = 'There is no evidence of active inflammation, vegetation or organisms on Gram and GMS stains.';
 
 function vegetationSentences(v, site) {
-  return [
+  const out = [
     `Vegetations composed of fibrin, platelets and neutrophils are present on the ${site}, with underlying acute inflammation and tissue destruction, in keeping with active endocarditis.`,
     ORGANISM_MICRO[v.organisms] || ORGANISM_MICRO.Negative
   ];
+  const comps = Array.isArray(v.ieComplications) ? v.ieComplications.filter((c) => IE_COMPLICATION_MICRO[c]) : [];
+  for (const c of comps) out.push(IE_COMPLICATION_MICRO[c]);
+  return out;
 }
 
 function valveMicro(v) {
@@ -214,6 +237,9 @@ function valveMicro(v) {
   if (v.myxoid === 'Present') s.push('There is myxoid degeneration with expansion of the spongiosa.');
   if (v.commissuralFusion === 'Present') s.push('Commissural fusion is present.');
   if (v.rheumatic === 'Present') s.push(`There is diffuse fibrosis of the ${noun} with neovascularisation, in keeping with rheumatic-type valve disease.`);
+  if (hasAmyloid(v)) {
+    s.push('Acellular eosinophilic deposits are present within the valve stroma; Congo red stain is positive with apple-green birefringence under polarised light, confirming amyloid deposition.');
+  }
   if (hasVegetations(v)) s.push(...vegetationSentences(v, `${isMitral(v) ? 'leaflet' : 'cusp'} surface`));
   return s;
 }
@@ -243,7 +269,14 @@ const AORTITIS_MICRO = {
   'Giant cell': 'There is a granulomatous inflammatory infiltrate within the media with multinucleated giant cells and laminar medial necrosis, in keeping with giant cell aortitis.',
   Lymphoplasmacytic: 'There is a dense lymphoplasmacytic infiltrate within the media and adventitia, in keeping with lymphoplasmacytic aortitis.',
   'IgG4-pattern': 'There is a dense lymphoplasmacytic infiltrate with storiform fibrosis and obliterative phlebitis in the adventitia, in keeping with IgG4-pattern aortitis.',
+  'Mixed / healed obliterative (Takayasu-like)': 'There is a mixed lymphoplasmacytic and granulomatous inflammatory infiltrate with marked adventitial and intimal fibrosis and obliterative endarteritis of the vasa vasorum, in keeping with mixed/healed obliterative aortitis (Takayasu-like pattern).',
   Infectious: 'There is a neutrophil-rich inflammatory infiltrate with medial destruction and necrosis, in keeping with infectious aortitis.'
+};
+
+const AORTITIS_STAIN_MICRO = {
+  'EVG confirms elastic lamina destruction': 'Elastic van Gieson (EVG) stain confirms destruction and fragmentation of the medial elastic laminae.',
+  'IgG4/IgG immunostaining elevated': 'Immunohistochemistry demonstrates increased IgG4-positive plasma cells with an elevated IgG4/IgG ratio.',
+  'Special stains for microorganisms (Gram, ZN, GMS) negative': 'Special stains for microorganisms (Gram, Ziehl-Neelsen and GMS) are negative.'
 };
 
 const ATHERO_MICRO = {
@@ -252,6 +285,28 @@ const ATHERO_MICRO = {
   Moderate: 'Atherosclerosis is moderate.',
   Severe: 'Atherosclerosis is severe.'
 };
+
+function medialFeatureSentences(v) {
+  const feats = Array.isArray(v.medialFeatures) ? v.medialFeatures : [];
+  if (!feats.length) return [];
+  const out = [];
+  if (feats.includes('Smooth muscle cell nuclei loss (laminar medial necrosis)')) {
+    out.push('Band-like smooth muscle cell nuclear loss consistent with laminar medial necrosis is identified.');
+  }
+  if (feats.includes('Medial fibrosis')) {
+    out.push('Medial fibrosis is present.');
+  }
+  const hasAlcian = feats.includes('Mucoid extracellular matrix accumulation (Alcian blue positive)');
+  const hasEvg = feats.includes('Elastic fibre fragmentation and loss (EVG)');
+  if (hasAlcian && hasEvg) {
+    out.push('Alcian blue stain highlights mucoid extracellular matrix accumulation and elastic van Gieson (EVG) stain confirms elastic fibre fragmentation and loss.');
+  } else if (hasAlcian) {
+    out.push('Alcian blue stain highlights mucoid extracellular matrix accumulation.');
+  } else if (hasEvg) {
+    out.push('Elastic van Gieson (EVG) stain confirms elastic fibre fragmentation and loss.');
+  }
+  return out;
+}
 
 function aortaMicro(v) {
   const s = [];
@@ -275,9 +330,17 @@ function aortaMicro(v) {
   if (smc === 'None') tail = collapse ? 'with laminar medial collapse but no loss of smooth muscle nuclei' : 'without loss of smooth muscle nuclei or laminar medial collapse';
   else tail = `with ${lc(smc)} loss of smooth muscle nuclei and ${collapse ? 'laminar medial collapse' : 'no laminar medial collapse'}`;
   s.push(`The media shows ${medial}, ${tail}.`);
+  s.push(...medialFeatureSentences(v));
   s.push(`Overall, ${lc(v.medialGrade || 'Moderate')} medial degeneration.`);
+  if (hasAmyloid(v)) {
+    s.push('Acellular eosinophilic deposits are present within the aortic media; Congo red stain is positive with apple-green birefringence under polarised light, confirming amyloid deposition.');
+  }
   s.push(ATHERO_MICRO[v.atherosclerosis] || ATHERO_MICRO.Mild);
-  if (hasAortitis(v)) s.push(AORTITIS_MICRO[v.aortitis]);
+  if (hasAortitis(v)) {
+    if (AORTITIS_MICRO[v.aortitis]) s.push(AORTITIS_MICRO[v.aortitis]);
+    const stains = Array.isArray(v.aortitisStains) ? v.aortitisStains.filter((st) => AORTITIS_STAIN_MICRO[st]) : [];
+    for (const st of stains) s.push(AORTITIS_STAIN_MICRO[st]);
+  }
   return s;
 }
 
@@ -316,8 +379,23 @@ const HEADER = {
 const ORGANISM_DX = {
   Negative: 'ACTIVE ENDOCARDITIS, no organisms identified on Gram and GMS stains',
   'Gram-positive cocci': 'ACTIVE INFECTIVE ENDOCARDITIS, Gram-positive cocci on Gram stain',
-  'Fungal hyphae': 'ACTIVE INFECTIVE ENDOCARDITIS, fungal hyphae on GMS stain'
+  'Gram-negative bacilli': 'ACTIVE INFECTIVE ENDOCARDITIS, Gram-negative bacilli on Gram stain',
+  'Fungal hyphae': 'ACTIVE INFECTIVE ENDOCARDITIS, fungal hyphae on GMS stain',
+  'Fungal hyphae / yeasts (GMS / PAS positive)': 'ACTIVE INFECTIVE ENDOCARDITIS, fungal hyphae / yeasts on GMS / PAS stains',
+  'Not performed / pending': 'ACTIVE ENDOCARDITIS, special stains pending'
 };
+
+const IE_COMPLICATION_DX = {
+  'Leaflet perforation / ulceration': 'leaflet perforation/ulceration',
+  'Annular / myocardial abscess': 'annular/myocardial abscess',
+  'Organising / healed vegetations': 'organising/healed vegetations'
+};
+
+function ieDxClause(v) {
+  const base = ORGANISM_DX[v.organisms] || ORGANISM_DX.Negative;
+  const comps = Array.isArray(v.ieComplications) ? v.ieComplications.map((c) => IE_COMPLICATION_DX[c]).filter(Boolean) : [];
+  return comps.length ? `${base}, with ${listJoin(comps)}` : base;
+}
 
 const PROSTHETIC_DX = { Pannus: 'PANNUS FORMATION', Thrombus: 'THROMBUS', 'Cuspal degeneration': 'CUSPAL DEGENERATION' };
 
@@ -325,6 +403,7 @@ const AORTITIS_DX = {
   'Giant cell': 'GIANT CELL AORTITIS',
   Lymphoplasmacytic: 'LYMPHOPLASMACYTIC AORTITIS',
   'IgG4-pattern': 'LYMPHOPLASMACYTIC AORTITIS, IgG4-pattern',
+  'Mixed / healed obliterative (Takayasu-like)': 'MIXED / HEALED OBLITERATIVE AORTITIS, Takayasu-like pattern',
   Infectious: 'INFECTIOUS AORTITIS'
 };
 
@@ -336,6 +415,7 @@ function valveClauses(v) {
   if (v.calcific && v.calcific !== 'None') main.push('CALCIFIC DEGENERATION');
   if (v.myxoid === 'Present') main.push('MYXOID DEGENERATION');
   if (v.rheumatic === 'Present') main.push('CHRONIC RHEUMATIC-TYPE VALVE DISEASE');
+  if (hasAmyloid(v)) main.push('AMYLOID DEPOSITION');
   const quals = [];
   if (!isMitral(v)) {
     if (v.cuspMorphology === 'Bicuspid') quals.push('bicuspid morphology');
@@ -365,7 +445,8 @@ export function diagnosis(part) {
     } else {
       clauses.push(mainClause);
     }
-    if (hasAortitis(v)) clauses.push(hasNeoplasia(v) ? lc(AORTITIS_DX[v.aortitis]) : AORTITIS_DX[v.aortitis]);
+    if (hasAortitis(v) && AORTITIS_DX[v.aortitis]) clauses.push(hasNeoplasia(v) ? lc(AORTITIS_DX[v.aortitis]) : AORTITIS_DX[v.aortitis]);
+    if (hasAmyloid(v)) clauses.push(hasNeoplasia(v) ? 'amyloid deposition' : 'AMYLOID DEPOSITION');
     if (v.atherosclerosis === 'Moderate' || v.atherosclerosis === 'Severe') clauses.push(`${lc(v.atherosclerosis)} atherosclerosis`);
     if (hasNeoplasia(v)) clauses.push('see comment');
     return `(${part.label}) ${header} - ${clauses.join('; ')}`;
@@ -374,12 +455,12 @@ export function diagnosis(part) {
   const { main, quals } = isProsthetic(v) ? prostheticClauses(v) : valveClauses(v);
   if (hasNeoplasia(v)) {
     clauses.push('MALIGNANT TUMOUR');
-    if (hasVegetations(v)) clauses.push(lc(ORGANISM_DX[v.organisms] || ORGANISM_DX.Negative));
+    if (hasVegetations(v)) clauses.push(lc(ieDxClause(v)));
     if (main.length) clauses.push(`background ${lc(main.join(' and '))}`);
     clauses.push(...quals);
     clauses.push('see comment');
   } else if (hasVegetations(v)) {
-    clauses.push(ORGANISM_DX[v.organisms] || ORGANISM_DX.Negative);
+    clauses.push(ieDxClause(v));
     if (main.length) clauses.push(`background ${lc(main.join(' and '))}`);
     clauses.push(...quals);
   } else {
@@ -390,4 +471,50 @@ export function diagnosis(part) {
   return `(${part.label}) ${header} - ${clauses.join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- checks ----------
+
+export function validate(part) {
+  const v = part.values || {};
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+
+  if (hasVegetations(v)) {
+    if (hasIdentifiedOrganisms(v) || hasDestructiveIe(v)) {
+      warn(
+        'Infective endocarditis with identified microorganisms or destructive complications (perforation/abscess): prompt communication with the clinical and microbiology teams is advised.',
+        hasDestructiveIe(v) && !hasIdentifiedOrganisms(v) ? 'ieComplications' : 'organisms'
+      );
+    }
+    if (!v.organisms || v.organisms === 'Not performed / pending') {
+      info(
+        'Infective endocarditis without special stains recorded: perform Gram and GMS/PAS stains on the vegetations to evaluate for bacterial and fungal organisms.',
+        'organisms'
+      );
+    }
+  }
+
+  if (hasAortitis(v)) {
+    info(
+      'Aortitis: clinical correlation for systemic large-vessel vasculitis and exclusion of infectious aortitis (Gram, Ziehl-Neelsen and GMS stains, syphilis work-up, and IgG4/IgG immunostaining as appropriate) are advised.',
+      'aortitis'
+    );
+  }
+
+  if (isAorta(v) && v.medialGrade === 'Severe') {
+    info(
+      'Severe medial degeneration: clinical and genetic correlation for hereditary or congenital aortopathy (e.g. Marfan syndrome, Loeys-Dietz syndrome, or bicuspid aortic valve-associated aortopathy) is advised.',
+      'medialGrade'
+    );
+  }
+
+  if (hasAmyloid(v)) {
+    info(
+      'Congo red-positive amyloid deposition: consider amyloid subtyping and clinical correlation for systemic or cardiac amyloidosis.',
+      'valveAmyloid'
+    );
+  }
+
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

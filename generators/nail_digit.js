@@ -54,7 +54,10 @@ export const AMPUTATION = 'Digit or ray amputation';
 export const ONYCHOMYCOSIS = 'Onychomycosis';
 export const NO_FUNGUS = 'No fungal organisms';
 export const HAEMATOMA = 'Subungual haematoma';
+export const LENTIGO = 'Nail matrix lentigo / melanocytic activation';
 export const MELANOCYTIC = 'Melanocytic lesion – see comment';
+export const SUBUNGUAL_MELANOMA = 'Subungual melanoma – see comment';
+export const SUBUNGUAL_SCC = 'Subungual squamous cell carcinoma – see comment';
 export const DESCRIPTIVE = 'No evidence of malignancy (descriptive)';
 export const MARGIN_INVOLVED = 'Osteomyelitis at the margin – see comment';
 
@@ -175,6 +178,16 @@ const TUMOUR_MICRO = {
     'Sections show a polypoid fibroepithelial lesion with a core of dense, vascularised collagen, covered by acanthotic squamous epithelium with compact hyperkeratosis.',
     'The features are those of an acquired digital fibrokeratoma.'
   ],
+  Onychomatricoma: [
+    'Sections show a fibroepithelial tumour arising from the nail matrix with multiple papillomatous projections covered by matrical squamous epithelium displaying keratogenous-zone maturation without a granular layer, overlying a cellular, collagenous, fibrillary stroma.',
+    'There is no cytological atypia or necrosis.',
+    'The features are those of an onychomatricoma.'
+  ],
+  Onychopapilloma: [
+    'Sections show nail bed epithelium with papillomatosis, acanthosis and distal matrix-type metaplasia characterised by abundant eosinophilic cytoplasm with V-shaped hyperkeratosis and subungual keratotic debris.',
+    'There is no cytological atypia.',
+    'The features are those of an onychopapilloma.'
+  ],
   'Subungual exostosis': [
     'Sections show trabecular bone with a cap of fibrocartilaginous tissue.',
     'The features are those of a subungual exostosis.'
@@ -186,13 +199,68 @@ const TUMOUR_MICRO = {
   ]
 };
 
+const SCC_MICRO = {
+  'Not specified': ['Sections show nail unit tissue involved by squamous cell carcinoma; see comment.'],
+  'Squamous cell carcinoma in situ (Bowen disease)': [
+    'Sections show nail unit squamous epithelium with full-thickness cytological atypia, loss of normal maturation, dyskeratotic cells and suprabasal mitotic figures, confined to the epithelium without stromal invasion.',
+    'The features are those of squamous cell carcinoma in situ (Bowen disease); see comment.'
+  ],
+  'Well differentiated invasive SCC': [
+    'Sections show an invasive well-differentiated keratinising squamous cell carcinoma infiltrating the subungual dermis as irregular nests and cords of atypical squamous cells with abundant eosinophilic cytoplasm and keratin pearl formation.',
+    'The features are those of well-differentiated invasive subungual squamous cell carcinoma; see comment.'
+  ],
+  'Moderately to poorly differentiated invasive SCC': [
+    'Sections show an invasive moderately to poorly differentiated squamous cell carcinoma composed of infiltrative nests and sheets of pleomorphic atypical squamous cells with brisk mitotic activity and focal keratinisation.',
+    'The features are those of moderately to poorly differentiated invasive subungual squamous cell carcinoma; see comment.'
+  ]
+};
+
+const joinClauses = (items) => (items.length <= 1 ? (items[0] || '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
+function melanocyticIhcSentences(v, { isMelanoma = false } = {}) {
+  const ihc = new Set(Array.isArray(v.melanocyticIhc) ? v.melanocyticIhc : []);
+  const out = [];
+  if (ihc.has('Melanocytic atypia / pagetoid scatter present')) {
+    out.push(isMelanoma
+      ? 'Marked cytological atypia and pagetoid upward scatter of melanocytes are prominent.'
+      : 'Cytological atypia and pagetoid upward scatter of melanocytes are present.');
+  }
+  const stains = [];
+  if (ihc.has('SOX10 highlights melanocytes')) stains.push('SOX10 highlights the melanocytic population');
+  if (ihc.has('Melan-A / HMB-45 positive')) stains.push('the melanocytes are positive for Melan-A and HMB-45');
+  if (ihc.has('PRAME diffusely positive')) stains.push('PRAME shows diffuse nuclear positivity');
+  if (ihc.has('PRAME negative')) stains.push('PRAME is negative');
+  if (stains.length) out.push(`On immunohistochemistry, ${joinClauses(stains)}.`);
+  return out;
+}
+
 function lesionMicro(v) {
   const plate = spec(v).plate ? 'Sections show nail plate.' : 'Sections show nail plate and nail bed epithelium.';
   switch (v.diagnosis) {
     case ONYCHOMYCOSIS: return [plate, `Fungal hyphae are identified within the nail plate on ${stainPhrase(v)}.`, 'The features are those of onychomycosis.'];
     case NO_FUNGUS: return [plate, `No fungal organisms are identified on ${stainPhrase(v)}.`];
     case HAEMATOMA: return ['Sections show nail plate with a layer of blood on its undersurface.', `No fungal organisms are identified on ${stainPhrase(v)}.`, 'The features are those of a subungual haematoma.'];
-    case MELANOCYTIC: return ['Sections show nail unit epithelium with a melanocytic proliferation; see comment.'];
+    case LENTIGO: {
+      const ihc = new Set(Array.isArray(v.melanocyticIhc) ? v.melanocyticIhc : []);
+      const extra = melanocyticIhcSentences(v);
+      if (ihc.has('Melanocytic atypia / pagetoid scatter present') || ihc.has('PRAME diffusely positive')) {
+        return ['Sections show nail matrix epithelium with basilar hyperpigmentation and an intraepidermal melanocytic proliferation.', ...extra, 'Further evaluation and correlation with clinical and dermoscopic findings are advised; see comment.'];
+      }
+      return ['Sections show nail matrix epithelium with basilar hyperpigmentation and a subtle increase in solitary, cytologically bland basal melanocytes without confluence or pagetoid spread.', ...extra, 'The features are in keeping with nail matrix lentigo / melanocytic activation.', NEM];
+    }
+    case MELANOCYTIC: {
+      const extra = melanocyticIhcSentences(v);
+      if (!extra.length) return ['Sections show nail unit epithelium with a melanocytic proliferation; see comment.'];
+      return ['Sections show nail unit epithelium with a melanocytic proliferation.', ...extra, 'Correlation with clinical and dermoscopic findings is advised; see comment.'];
+    }
+    case SUBUNGUAL_MELANOMA: {
+      const ihc = new Set(Array.isArray(v.melanocyticIhc) ? v.melanocyticIhc : []);
+      const base = ihc.has('Melanocytic atypia / pagetoid scatter present')
+        ? 'Sections show nail unit epithelium involved by a confluent junctional proliferation of atypical melanocytes.'
+        : 'Sections show nail unit epithelium involved by a confluent proliferation of atypical melanocytes along the dermoepidermal junction with cytological atypia and pagetoid upward spread.';
+      return [base, ...melanocyticIhcSentences(v, { isMelanoma: true }), 'The features are those of subungual melanoma; see comment.'];
+    }
+    case SUBUNGUAL_SCC: return SCC_MICRO[v.sccHandover] || SCC_MICRO['Not specified'];
     case DESCRIPTIVE: {
       const text = stripDot(v.findingsText);
       return [text ? `Sections show ${lc1(text)}.` : 'Sections show no significant pathological change.', NEM];
@@ -253,17 +321,30 @@ const LESION_DX = {
   'Glomus tumour': 'GLOMUS TUMOUR',
   'Tenosynovial giant cell tumour, localised': 'TENOSYNOVIAL GIANT CELL TUMOUR, localised type',
   'Acquired digital fibrokeratoma': 'ACQUIRED DIGITAL FIBROKERATOMA',
+  Onychomatricoma: 'ONYCHOMATRICOMA',
+  Onychopapilloma: 'ONYCHOPAPILLOMA',
   'Subungual exostosis': 'SUBUNGUAL EXOSTOSIS',
   Chondroma: 'CHONDROMA',
   'Gouty tophus': 'GOUTY TOPHUS',
+  [LENTIGO]: 'NAIL MATRIX LENTIGO / MELANOCYTIC ACTIVATION',
   [MELANOCYTIC]: 'MELANOCYTIC LESION OF THE NAIL UNIT; see comment',
+  [SUBUNGUAL_MELANOMA]: 'SUBUNGUAL MELANOMA; see comment',
   [DESCRIPTIVE]: 'NO EVIDENCE OF MALIGNANCY'
+};
+const SCC_DX = {
+  'Not specified': 'SUBUNGUAL SQUAMOUS CELL CARCINOMA; see comment',
+  'Squamous cell carcinoma in situ (Bowen disease)': 'SUBUNGUAL SQUAMOUS CELL CARCINOMA IN SITU (Bowen disease); see comment',
+  'Well differentiated invasive SCC': 'WELL-DIFFERENTIATED INVASIVE SUBUNGUAL SQUAMOUS CELL CARCINOMA; see comment',
+  'Moderately to poorly differentiated invasive SCC': 'MODERATELY TO POORLY DIFFERENTIATED INVASIVE SUBUNGUAL SQUAMOUS CELL CARCINOMA; see comment'
 };
 const SOFT_DX = { Gangrene: 'GANGRENE', Ulceration: 'ULCERATION' };
 const BONE_DX = { 'Chronic osteomyelitis': 'CHRONIC OSTEOMYELITIS', 'Acute osteomyelitis': 'ACUTE OSTEOMYELITIS', Osteonecrosis: 'OSTEONECROSIS' };
 
 export function mainLine(v) {
-  if (!amputation(v)) return LESION_DX[v.diagnosis] || LESION_DX[ONYCHOMYCOSIS];
+  if (!amputation(v)) {
+    if (v.diagnosis === SUBUNGUAL_SCC) return SCC_DX[v.sccHandover] || SCC_DX['Not specified'];
+    return LESION_DX[v.diagnosis] || LESION_DX[ONYCHOMYCOSIS];
+  }
   const soft = SOFT_DX[v.ampSoft] || '';
   const bone = BONE_DX[v.ampBone] || '';
   if (!bone) return soft ? `${soft}; no osteomyelitis` : 'NO OSTEOMYELITIS; NO EVIDENCE OF MALIGNANCY';
@@ -282,10 +363,13 @@ export function diagnosis(part) {
 // ---------- checks ----------
 
 const PLATE_ONLY = new Set([ONYCHOMYCOSIS, NO_FUNGUS, HAEMATOMA]);
+const MELANOCYTIC_DX = new Set([LENTIGO, MELANOCYTIC, SUBUNGUAL_MELANOMA]);
+const MELANOCYTIC_STAINS = ['SOX10 highlights melanocytes', 'PRAME diffusely positive', 'PRAME negative', 'Melan-A / HMB-45 positive'];
 
 export function validate(part) {
   const v = part.values;
-  const { out, warn } = checks();
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
   if (amputation(v)) {
     if (v.organ === 'NAIL') warn('Choose TOE, FINGER or THUMB as the head for an amputation.', 'organ');
     if (osteomyelitis(v) && v.boneMargin === 'Not submitted') warn('The proximal bone margin is not submitted: the report cannot comment on residual osteomyelitis.', 'boneMargin');
@@ -293,6 +377,20 @@ export function validate(part) {
     warn('A nail clipping or avulsed plate cannot show this lesion: check the specimen type.', 'diagnosis');
   } else if (v.specimen === LESION && PLATE_ONLY.has(v.diagnosis)) {
     warn('This is a nail-plate diagnosis: choose the diagnosis of the lesion.', 'diagnosis');
+  }
+  if (!amputation(v)) {
+    const ihc = new Set(Array.isArray(v.melanocyticIhc) ? v.melanocyticIhc : []);
+    const hasStain = MELANOCYTIC_STAINS.some((s) => ihc.has(s));
+    if (v.diagnosis === SUBUNGUAL_MELANOMA || (MELANOCYTIC_DX.has(v.diagnosis) && ihc.has('PRAME diffusely positive') && ihc.has('Melanocytic atypia / pagetoid scatter present'))) {
+      warn('Subungual melanoma or atypical PRAME-positive melanocytic proliferation: recommend complete excision, margin and Breslow thickness assessment, and the Melanoma synoptic template (melanoma).',
+        v.diagnosis === SUBUNGUAL_MELANOMA ? 'diagnosis' : 'melanocyticIhc');
+    }
+    if ((v.diagnosis === LENTIGO || v.diagnosis === MELANOCYTIC) && !hasStain) {
+      info('SOX10 and PRAME immunohistochemistry can assist in distinguishing benign melanocytic activation or nail matrix lentigo from early subungual melanoma in situ.', 'melanocyticIhc');
+    }
+    if (v.diagnosis === SUBUNGUAL_SCC) {
+      info('Subungual squamous cell carcinoma: recommend HPV/p16 correlation and the Skin SCC synoptic template (skin_scc) if invasive.', 'sccHandover');
+    }
   }
   return out;
 }

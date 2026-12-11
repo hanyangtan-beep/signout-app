@@ -22,6 +22,18 @@ import { tubeLesion, withoutLesions, lesionMicro, lesionCloser, lesionChecks, LE
 const SO = 'Salpingo-oophorectomy';
 const SEE_FIM = 'Entirely submitted (SEE-FIM)';
 const FIMBRIA = 'Fimbria entirely submitted';
+const HGSC = 'High-grade serous carcinoma (invasive)';
+const TL_STIL = 'Serous tubal intraepithelial lesion (STIL)';
+const TL_STIC = 'Serous tubal intraepithelial carcinoma (STIC)';
+const SEEFIM_TOTO = 'Submitted in toto (SEE-FIM protocol)';
+const SEEFIM_REP = 'Representative sections';
+const TUBAL_LESION_MAP = {
+  'p53 signature': P53_SIGNATURE,
+  [TL_STIL]: STIL,
+  [TL_STIC]: STIC,
+  [HGSC]: HGSC
+};
+const LESION_RANK = { [P53_SIGNATURE]: 1, [STIL]: 2, [STIC]: 3, [HGSC]: 4 };
 
 const arr = (x) => (Array.isArray(x) ? x : []);
 const uc1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
@@ -43,7 +55,22 @@ const sideWord = (v) => (bilateral(v) ? 'bilateral' : ['Right', 'Left'].includes
 const tubeFindings = (v) => arr(v.tubeFindings).filter((x) => x !== 'Unremarkable');
 const ovaryFindings = (v) => (withOvary(v) ? arr(v.ovaryFindings).filter((x) => x !== 'Unremarkable') : []);
 /** STIC is the question on a risk-reducing specimen or one examined by SEE-FIM. */
-const sticQuestion = (v) => v.indication === 'Risk-reducing' || v.sampling === SEE_FIM;
+const sticQuestion = (v) => v.indication === 'Risk-reducing' || v.sampling === SEE_FIM || v.seefimProtocol === SEEFIM_TOTO;
+
+function effectiveLesion(v) {
+  const fromFindings = tubeLesion(tubeFindings(v));
+  const fromSelect = TUBAL_LESION_MAP[v.tubalLesion] || '';
+  if (!fromSelect) return fromFindings;
+  if (!fromFindings) return fromSelect;
+  return (LESION_RANK[fromSelect] || 0) >= (LESION_RANK[fromFindings] || 0) ? fromSelect : fromFindings;
+}
+
+function effectiveFindings(v) {
+  const base = tubeFindings(v);
+  const fromSelect = TUBAL_LESION_MAP[v.tubalLesion] || '';
+  if (!fromSelect || fromSelect === HGSC) return base;
+  return base.includes(fromSelect) ? base : [...base, fromSelect];
+}
 
 const INDICATION = { 'Risk-reducing': 'risk-reducing', Opportunistic: 'opportunistic' };
 
@@ -190,6 +217,68 @@ const OVARY_PHRASE = {
   'Stromal hyperplasia': 'stromal hyperplasia'
 };
 
+function seefimSentence(v) {
+  if (v.seefimProtocol === SEEFIM_TOTO) {
+    return `The fallopian tube${bilateral(v) ? 's are' : ' is'} submitted in toto according to the SEE-FIM protocol.`;
+  }
+  if (v.seefimProtocol === SEEFIM_REP) {
+    return `Representative sections of the fallopian tube${bilateral(v) ? 's' : ''} are examined.`;
+  }
+  return '';
+}
+
+function sticIhcSentences(v, lesion) {
+  const ihc = arr(v.sticIhc);
+  if (!ihc.length) return [];
+  const s = [];
+  const hasP53 = v.p53Pattern && v.p53Pattern !== 'Not performed';
+  const hasKi67 = v.ki67 && v.ki67 !== 'Not performed';
+  if (!hasP53) {
+    if (ihc.includes('p53 aberrant overexpression')) {
+      s.push(lesion === P53_SIGNATURE
+        ? 'Immunohistochemistry shows strong nuclear p53 expression in a short stretch of tubal epithelial cells.'
+        : 'Immunohistochemistry shows aberrant p53 expression, with strong diffuse nuclear staining of the lesional cells.');
+    } else if (ihc.includes('p53 aberrant null')) {
+      s.push('Immunohistochemistry shows aberrant p53 expression, with complete absence of nuclear staining in the lesional cells (null pattern).');
+    } else if (ihc.includes('p53 wild type')) {
+      s.push('Immunohistochemistry for p53 shows a wild-type expression pattern.');
+    }
+  }
+  if (!hasKi67) {
+    if (ihc.includes('Ki-67 proliferation index elevated (>10%)')) {
+      s.push('The Ki-67 proliferation index is elevated.');
+    } else if (ihc.includes('Ki-67 proliferation index low')) {
+      s.push('The Ki-67 proliferation index is low.');
+    }
+  }
+  return s;
+}
+
+function hgscMicro(v) {
+  const s = [
+    'A focus of invasive high-grade serous carcinoma is identified, composed of papillary and solid nests of markedly pleomorphic epithelial cells with high nuclear-to-cytoplasmic ratios, prominent nucleoli, frequent mitotic figures and stromal invasion.'
+  ];
+  const p = String(v.p53Pattern || '').replace(/[\u2013\u2014]/g, '-');
+  if (p === 'Wild-type') s.push('Immunohistochemistry for p53 shows a wild-type expression pattern.');
+  else if (p === 'Aberrant - overexpression') s.push('Immunohistochemistry shows aberrant p53 expression, with strong diffuse nuclear staining of the tumour cells.');
+  else if (p === 'Aberrant - null') s.push('Immunohistochemistry shows aberrant p53 expression, with complete absence of nuclear staining in the tumour cells (null pattern).');
+  if (v.ki67 === 'Low') s.push('Only scattered cells are positive for Ki-67.');
+  else if (v.ki67 === 'Increased') s.push('The Ki-67 proliferation index is increased in the tumour cells.');
+  s.push(...sticIhcSentences(v, HGSC));
+  s.push('The features are those of invasive high-grade serous carcinoma; see comment.');
+  return s;
+}
+
+function combinedLesionMicro(v) {
+  const lesion = effectiveLesion(v);
+  if (lesion === HGSC) return hgscMicro(v);
+  const base = lesionMicro(v, effectiveFindings(v));
+  const extraIhc = sticIhcSentences(v, lesion);
+  if (!extraIhc.length) return base;
+  if (lesion && base.length) return [...base.slice(0, -1), ...extraIhc, base[base.length - 1]];
+  return [...base, ...extraIhc];
+}
+
 function tubeMicro(v) {
   const sd = bilateral(v) ? 'both fallopian tubes' : ['the', sideWord(v), 'fallopian tube'].filter(Boolean).join(' ');
   const f = withoutLesions(tubeFindings(v));
@@ -197,8 +286,10 @@ function tubeMicro(v) {
   // No fimbrial tissue is claimed when the fimbriated end was not identified at grossing.
   const fimbrial = v.fimbria === 'Not identified' ? '' : 'fimbrial tissue and ';
   if (f.includes('Hydrosalpinx')) s.push(`Sections of ${sd} show a dilated lumen lined by benign tubal epithelium, consistent with hydrosalpinx.`);
-  else if (f.includes('Chronic salpingitis') || f.includes('Salpingitis isthmica nodosa')) s.push(`Sections show ${fimbrial}cross sections of ${sd}.`);
+  else if (f.includes('Chronic salpingitis') || f.includes('Salpingitis isthmica nodosa') || effectiveLesion(v) === HGSC) s.push(`Sections show ${fimbrial}cross sections of ${sd}.`);
   else s.push(`Sections show ${fimbrial}cross sections of ${sd} with unremarkable plicae.`);
+  const seefim = seefimSentence(v);
+  if (seefim) s.push(seefim);
   // Endometriosis in the tube and the ovary reads once, with the ovary.
   const once = ovaryFindings(v).includes('Endometriosis');
   for (const x of Object.keys(TUBE_SENTENCE)) if (f.includes(x) && !(x === 'Endometriosis' && once)) s.push(TUBE_SENTENCE[x]);
@@ -222,8 +313,9 @@ function ovaryMicro(v) {
 
 export function microscopy(part) {
   const v = part.values;
-  const s = [...tubeMicro(v), ...lesionMicro(v, tubeFindings(v)), ...ovaryMicro(v)];
-  s.push(lesionCloser(tubeFindings(v), { sticQuestion: sticQuestion(v) }));
+  const lesion = effectiveLesion(v);
+  const s = [...tubeMicro(v), ...combinedLesionMicro(v), ...ovaryMicro(v)];
+  if (lesion !== HGSC) s.push(lesionCloser(effectiveFindings(v), { sticQuestion: sticQuestion(v) }));
   const notes = stripDot(v.additionalNotes);
   if (notes) s.push(`${notes}.`);
   return `(${part.label}) ${s.filter(Boolean).join(' ')}`;
@@ -251,10 +343,11 @@ const OVARY_DX = {
 export function diagnosis(part) {
   const v = part.values;
   const head = `${organWords(v).toUpperCase()}, ${procedureWords(v)}`;
-  const lesion = tubeLesion(tubeFindings(v));
+  const lesion = effectiveLesion(v);
   const upper = [];
   const lower = [];
-  if (lesion === STIC) upper.push(LESION_DX[STIC]);
+  if (lesion === HGSC) upper.push('HIGH-GRADE SEROUS CARCINOMA');
+  else if (lesion === STIC) upper.push(LESION_DX[STIC]);
   else if (lesion) upper.push(LESION_DX[lesion]);
   const tube = withoutLesions(tubeFindings(v));
   for (const x of Object.keys(TUBE_DX)) if (tube.includes(x)) upper.push(TUBE_DX[x]);
@@ -265,7 +358,7 @@ export function diagnosis(part) {
     (/^[A-Z]/.test(OVARY_DX[x]) ? upper : lower).push(OVARY_DX[x]);
   }
   let closer = '';
-  if (lesion === STIC) closer = 'see comment';
+  if (lesion === HGSC || lesion === STIC) closer = 'see comment';
   else if (lesion) closer = 'NO EVIDENCE OF MALIGNANCY';
   else if (sticQuestion(v)) closer = 'NO EVIDENCE OF MALIGNANCY OR STIC';
   else if (!upper.length && !lower.length) closer = 'NO SIGNIFICANT PATHOLOGY';
@@ -285,6 +378,26 @@ export function validate(part) {
   const lesion = tubeLesion(tubeFindings(v));
   if ((lesion === STIL || lesion === STIC) && v.sampling === 'Representative') c.at('info', `${lesion === STIC ? 'STIC' : 'STIL'} in a representatively sampled tube: consider submitting the remaining tube.`, 'sampling');
   if (lesion === P53_SIGNATURE && v.ki67 === 'Increased') c.warn('p53 signature with an increased Ki-67: consider STIL.', 'ki67');
+
+  const effLesion = effectiveLesion(v);
+  const ihc = arr(v.sticIhc);
+  const p53WildType = v.p53Pattern === 'Wild-type' || ihc.includes('p53 wild type');
+
+  if (v.tubalLesion === TL_STIC || (lesion === STIC && (v.indication !== 'Risk-reducing' || ihc.length > 0))) {
+    c.warn(
+      'Serous tubal intraepithelial carcinoma (STIC): recommend full staging assessment, gynaecological oncology MDT review and consideration of BRCA1/2 genetic counselling.',
+      v.tubalLesion === TL_STIC ? 'tubalLesion' : 'tubeFindings'
+    );
+  }
+  if (effLesion === HGSC) {
+    c.at('info', 'Invasive high-grade serous carcinoma: consider switching to the full Ovary, Fallopian Tube & Peritoneum synoptic template (ovary_ft_peritoneum).', 'tubalLesion');
+  }
+  if (effLesion === STIC && p53WildType) {
+    c.warn(
+      'STIC with wild-type p53 expression: discordant p53/morphology — review morphology, confirm internal control and consider reactive tubal atypia or repeat p53 immunohistochemistry.',
+      ihc.includes('p53 wild type') ? 'sticIhc' : 'p53Pattern'
+    );
+  }
   return c.out;
 }
 

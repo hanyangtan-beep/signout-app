@@ -149,6 +149,26 @@ test('HPB templates: intake routes each resection accurately without colliding w
   assert.notEqual(route('(A) Liver mass, core biopsy', 'Hepatoblastoma')?.templateId, 'hepatoblastoma');
 });
 
+test('HPB templates: released-report register keeps textbook rules, cut-offs and unperformed IHC out of histology prose', () => {
+  const forbidden = [
+    />=?\s*\d+|<=?\s*\d+|\b\d+\s*\/\s*(?:2|10)\s*mm2|\b\d+\s*mitoses\/|HPF\b|4:1/i,
+    /\b(?:correlate with EBER|mandatory to exclude|exclude malignant|characteristically|mimic(?:s|king)?|resemble(?:s|ing)?)\b/i
+  ];
+  for (const id of ['bile_duct_carcinoma', 'intrahepatic_cholangiocarcinoma', 'hepatoblastoma']) {
+    const schema = registry[id].schema;
+    const opts = schema.fields.find((f) => f.id === 'histType').options;
+    for (const opt of opts) {
+      const r = runExample(id, { histType: opt, histologyNotes: '', ihcText: '' });
+      const m = r.synoptic.match(/- Tumour histology:\n([\s\S]*?)(?:\n\n|\nMargins)/);
+      assert.ok(m, `${id} [${opt}] renders Tumour histology`);
+      const body = m[1].replace(/\s+/g, ' ').trim().replace(/^Sections of [^.]+\.\s*/, '');
+      for (const re of forbidden) {
+        assert.doesNotMatch(body, re, `${id} [${opt}] histology violates released-report register`);
+      }
+    }
+  }
+});
+
 // ---------- reference galleries ----------
 
 test('HPB galleries: all panels on select/multiselect fields, open-licence JPEGs <= 900px/150kB, zero unused images', () => {

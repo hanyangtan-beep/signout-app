@@ -66,12 +66,12 @@ export function macro(part, ctx) {
 export function blockKey(part, ctx) { return letteredBlockKey(part, ctx, { lettered }); }
 
 const TYPE_MORPH = {
-  'Hydatidiform mole, invasive': 'Markedly enlarged, oedematous hydropic chorionic villi with central cistern formation and circumferential, atypical trophoblastic hyperplasia directly invade the myometrium and myometrial venous channels. Absent p57 nuclear immunostaining in villous stromal cells and cytotrophoblast confirms complete mole origin, whereas retained p57 characterises partial mole.',
-  'Choriocarcinoma': 'Biphasic/trimorphic sheets of mononuclear cytotrophoblast and intermediate trophoblast intimately rimmed by multinucleated syncytiotrophoblast infiltrate the myometrium and vascular spaces amidst extensive haemorrhage and coagulative necrosis. Chorionic villi are characteristically absent, with brisk mitotic activity and strong diffuse hCG expression in syncytiotrophoblast.',
-  'Placental site trophoblastic tumour': 'Confluent sheets and dissecting cords of monomorphic polygonal-to-plump spindle implantation-site intermediate trophoblast cells with abundant amphophilic-to-eosinophilic cytoplasm and hyperchromatic irregular nuclei infiltrate between individual myometrial smooth muscle fibres. Tumour characteristically invades and replaces spiral artery walls with acellular eosinophilic fibrinoid material while preserving vessel contours. Diffuse hPL, Mel-CAM (CD146) and GATA3 positivity with low Ki-67 (typically 10–30%) and absent p63 are hallmarks.',
-  'Epithelioid trophoblastic tumour': 'Well-circumscribed nodules, nests and cords of uniform chorionic-type intermediate trophoblast cells with round-to-oval nuclei, small nucleoli, eosinophilic-to-clear cytoplasm and distinct cell membranes grow in a cohesive sheet-like pattern. Tumour nodules surround characteristic geographic zones of acellular hyaline-like eosinophilic necrosis and calcified debris, often mimicking squamous cell carcinoma in the cervix or lower uterine segment. Diffuse nuclear p63, cyclin E, inhibin and GATA3 expression with negative hPL separates it from PSTT and SCC.',
-  'Malignant trophoblastic tumour, type cannot be determined': 'Infiltrating malignant trophoblastic proliferation with nuclear pleomorphism and myometrial or vascular invasion is present without definitive lineage subclassification.',
-  'Other (specify)': 'Gestational trophoblastic lesion is present with characteristic trophoblastic proliferation.'
+  'Hydatidiform mole, invasive': 'Markedly enlarged, oedematous hydropic chorionic villi with central cistern formation and circumferential atypical trophoblastic hyperplasia directly invade the myometrium and myometrial venous channels.',
+  'Choriocarcinoma': 'Sheets of mononuclear cytotrophoblast and intermediate trophoblast intimately rimmed by multinucleated syncytiotrophoblast infiltrate the myometrium amidst extensive haemorrhage and coagulative necrosis. Chorionic villi are absent, and mitotic activity is brisk with marked nuclear pleomorphism.',
+  'Placental site trophoblastic tumour': 'Confluent sheets and dissecting cords of monomorphic polygonal-to-plump spindle implantation-site intermediate trophoblast cells with abundant amphophilic-to-eosinophilic cytoplasm and irregular hyperchromatic nuclei infiltrate between individual myometrial smooth muscle fibres. Tumour cells replace the walls of myometrial spiral arteries with acellular eosinophilic fibrinoid material while preserving overall vessel contours, and mitotic activity is low.',
+  'Epithelioid trophoblastic tumour': 'Well-circumscribed nodules, nests and cords of uniform chorionic-type intermediate trophoblast cells with round-to-oval nuclei, small nucleoli, eosinophilic-to-clear cytoplasm and distinct cell membranes grow in cohesive sheets. Tumour nodules surround geographic zones of acellular hyaline-like eosinophilic necrosis and calcified debris.',
+  'Malignant trophoblastic tumour, type cannot be determined': 'Infiltrating malignant trophoblastic proliferation with marked nuclear pleomorphism and myometrial invasion is present without definitive lineage subclassification.',
+  'Other (specify)': 'Infiltrating gestational trophoblastic proliferation is present.'
 };
 
 export function histTypeName(v) {
@@ -189,6 +189,20 @@ export function validate(part, ctx) {
   const info = (m, f) => at('info', m, f);
   if (!v.procedure) err('Procedure not recorded.', 'procedure');
   if (!v.histType && !v.noPrimary) err('Histologic type not recorded.', 'histType');
+  if (!v.noPrimary) {
+    if (v.histType === 'Hydatidiform mole, invasive' && (!v.p57 || /^Not performed|Not applicable/.test(v.p57))) {
+      info('Consider p57 IHC to distinguish complete mole (villous stromal and cytotrophoblast loss) from partial mole (retained).', 'p57');
+    }
+    if (!stripDot(v.ihcText)) {
+      if (v.histType === 'Choriocarcinoma') {
+        info('Consider documenting confirmatory trophoblastic IHC (beta-hCG, GATA3, SALL4, Ki-67) in the IHC field.', 'ihcText');
+      } else if (v.histType === 'Placental site trophoblastic tumour') {
+        info('Consider documenting confirmatory IHC (hPL, Mel-CAM/CD146, GATA3, Ki-67, negative p63) in the IHC field.', 'ihcText');
+      } else if (v.histType === 'Epithelioid trophoblastic tumour') {
+        info('Consider documenting confirmatory IHC (p63, GATA3, inhibin, cyclin E, negative hPL) to separate from PSTT and squamous cell carcinoma.', 'ihcText');
+      }
+    }
+  }
   const st = staging(part, ctx);
   for (const note of st.notes || []) info(note);
   for (const l of S.referenceLines(v, st)) info(l);

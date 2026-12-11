@@ -76,18 +76,18 @@ export function histTypeName(v) {
 }
 
 const TYPE_MORPH = {
-  'Adenocarcinoma, pancreatobiliary-type': 'Widely spaced, angulated irregular glands and single cells lined by cuboidal to low columnar cells with eosinophilic cytoplasm, nuclear size variation (>= 4:1), loss of polarity and intraluminal necrotic debris infiltrate a dense desmoplastic stroma.',
+  'Adenocarcinoma, pancreatobiliary-type': 'Widely spaced, angulated irregular glands and single cells lined by cuboidal to low columnar cells with eosinophilic cytoplasm, marked nuclear size variation, loss of polarity and intraluminal necrotic debris infiltrate a dense desmoplastic stroma.',
   'Adenocarcinoma, intestinal-type': 'Elongated branching tubular and cribriform glands lined by tall pseudostratified columnar cells with elongated cigar-shaped hyperchromatic nuclei, apical mucin and variable goblet cells infiltrate the bile duct wall.',
   'Adenocarcinoma, gastric foveolar-type': 'Well-formed glands lined by tall columnar cells with abundant pale apical mucinous cytoplasm and basally located atypical nuclei elicit a fibrotic stromal reaction.',
-  'Mucinous adenocarcinoma': 'Lakes of extracellular mucin comprising > 50% of the tumour volume contain floating strips, clusters and signet-ring-like cells of malignant biliary epithelium.',
-  'Clear cell adenocarcinoma': 'Infiltrating glands, tubules and solid nests are composed of polygonal cells with abundant optically clear, glycogen-rich cytoplasm and eccentric hyperchromatic nuclei.',
+  'Mucinous adenocarcinoma': 'Abundant lakes of extracellular mucin contain floating strips, clusters and signet-ring-like cells of malignant biliary epithelium.',
+  'Clear cell adenocarcinoma': 'Infiltrating glands, tubules and solid nests are composed of polygonal cells with abundant optically clear cytoplasm and eccentric hyperchromatic nuclei.',
   'Signet-ring cell carcinoma': 'Discohesive infiltrating malignant cells with prominent intracytoplasmic mucin vacuoles compressing crescentic nuclei peripherally permeate the fibromuscular wall.',
-  'Adenosquamous carcinoma': 'Infiltrating pancreatobiliary-type adenocarcinoma is intimately admixed with a malignant squamous component (>= 25%) showing keratinisation and intercellular bridges.',
-  'Squamous cell carcinoma': 'Infiltrating nests and sheets of malignant squamous cells with eosinophilic cytoplasm, intercellular bridges and keratin pearls lack a glandular component.',
+  'Adenosquamous carcinoma': 'Infiltrating pancreatobiliary-type adenocarcinoma is intimately admixed with a malignant squamous component showing keratinisation and intercellular bridges.',
+  'Squamous cell carcinoma': 'Infiltrating nests and sheets of malignant squamous cells with eosinophilic cytoplasm, intercellular bridges and keratin pearls infiltrate the bile duct wall without glandular differentiation.',
   'Intraductal papillary neoplasm with associated invasive carcinoma': 'An intraductal fibrovascular papillary neoplasm lined by atypical biliary epithelium gives rise to an invasive stromal adenocarcinoma component.',
-  'Small cell neuroendocrine carcinoma': 'Diffuse sheets and nests of small hyperchromatic cells with scant cytoplasm, nuclear moulding, finely granular chromatin, brisk mitotic activity (> 20/2 mm2) and geographic necrosis infiltrate the duct wall.',
-  'Large cell neuroendocrine carcinoma': 'Organoid nests, trabeculae and rosettes of large polygonal cells with abundant cytoplasm, vesicular nuclei, prominent nucleoli, brisk mitoses (> 20/2 mm2) and extensive necrosis are present.',
-  'Mixed neuroendocrine-non-neuroendocrine neoplasm (MiNEN) (specify)': 'Distinct morphological components of invasive biliary adenocarcinoma and neuroendocrine neoplasm (each >= 30%) coexist within the tumour.'
+  'Small cell neuroendocrine carcinoma': 'Diffuse sheets and nests of small hyperchromatic cells with scant cytoplasm, nuclear moulding, finely granular chromatin, brisk mitotic activity and geographic necrosis infiltrate the duct wall.',
+  'Large cell neuroendocrine carcinoma': 'Organoid nests, trabeculae and rosettes of large polygonal cells with abundant cytoplasm, vesicular nuclei, prominent nucleoli, brisk mitotic activity and extensive necrosis infiltrate the bile duct wall.',
+  'Mixed neuroendocrine-non-neuroendocrine neoplasm (MiNEN) (specify)': 'Distinct morphological components of invasive biliary adenocarcinoma and neuroendocrine neoplasm coexist within the tumour.'
 };
 
 export function histologyPara(v) {

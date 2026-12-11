@@ -1,3 +1,4 @@
+import { checks } from './_house.js';
 // Stoma closure / revision generator. Pure functions: (part, ctx) -> string.
 // Benign resection template (Phase 4b, roadmap item 16). Blocks:
 //   specimens  "Small bowel, loop ileostomy, closure"
@@ -25,6 +26,19 @@ const cap1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 
 export const NEGATIVE = 'No dysplasia or malignancy';
 export const hasNeoplasia = (v) => !!v.neoplasia && v.neoplasia !== NEGATIVE;
+
+const MP_ISCHAEMIA = 'Mucosal ischaemia / coagulative necrosis';
+const MP_GRANULOMA = 'Non-necrotising epithelioid granulomas';
+const MP_DIVERSION = 'Diversion colitis / prominent lymphoid hyperplasia';
+const MP_PROLAPSE = 'Mucosal prolapse / fibromuscular obliteration';
+const MP_PSEUDOMEMBRANE = 'Pseudomembranous exudate';
+
+const INC_LGD = 'Adenoma, low grade dysplasia';
+const INC_HGD = 'Adenoma, high grade dysplasia';
+const INC_CA = 'Invasive adenocarcinoma (specify in notes)';
+
+const mucosalPath = (v) => (Array.isArray(v.mucosalPathology) ? v.mucosalPathology : []);
+const incidental = (v) => (v.incidentalNeoplasia && v.incidentalNeoplasia !== 'None' ? v.incidentalNeoplasia : '');
 
 /** Colostomy variants sit in the large bowel; everything else is small bowel. */
 export const isColostomy = (v) => /colostomy/i.test(v.stomaType || '');
@@ -138,13 +152,27 @@ const IBD_MICRO = {
   Active: 'The mucosa also shows crypt architectural distortion and basal plasmacytosis with cryptitis and crypt abscesses, in keeping with active chronic inflammatory bowel disease (see comment).'
 };
 
+const INCIDENTAL_MICRO = {
+  [INC_LGD]: 'An incidental adenoma with low grade dysplasia is present in the mucosa.',
+  [INC_HGD]: 'An incidental adenoma with high grade dysplasia is present in the mucosa.',
+  [INC_CA]: 'An incidental invasive adenocarcinoma is present.'
+};
+
 export function microscopy(part) {
   const v = part.values;
+  const mp = mucosalPath(v);
+  const inc = incidental(v);
+  const noIschaemia = v.ischaemia === 'None' || !v.ischaemia;
   const s = [openingSentence(v)];
   if (v.prolapseChange) s.push('The adjacent mucosa shows prolapse-type changes with fibromuscular obliteration of the lamina propria, crypt distortion and surface erosion.');
-  else if ((v.ischaemia === 'None' || !v.ischaemia) && !IBD_MICRO[v.ibdActivity]) s.push('The adjacent mucosa is unremarkable.');
+  else if (noIschaemia && !IBD_MICRO[v.ibdActivity] && !mp.length && !inc) s.push('The adjacent mucosa is unremarkable.');
   if (v.ischaemia === 'Superficial') s.push('There is superficial ischaemic change with withering of crypts and surface erosion.');
   else if (v.ischaemia === 'Transmural') s.push('There is transmural ischaemic change with coagulative necrosis of the bowel wall.');
+  if (mp.includes(MP_ISCHAEMIA) && noIschaemia) s.push('The mucosa shows ischaemic change with coagulative necrosis and crypt withering.');
+  if (mp.includes(MP_PROLAPSE) && !v.prolapseChange) s.push('The mucosa shows prolapse-type changes with fibromuscular obliteration of the lamina propria and crypt distortion.');
+  if (mp.includes(MP_GRANULOMA)) s.push('Non-necrotising epithelioid granulomas are present in the mucosa and submucosa.');
+  if (mp.includes(MP_DIVERSION)) s.push('The mucosa shows prominent lymphoid hyperplasia with follicular aggregates and chronic inflammation, in keeping with diversion-related change.');
+  if (mp.includes(MP_PSEUDOMEMBRANE)) s.push('A surface fibrinopurulent pseudomembranous exudate is present.');
   if (v.sutureReaction) s.push('Granulation tissue with foreign body giant cell reaction to suture material is present in the wall.');
   if (v.stenosis === 'Mural fibrosis') s.push('The wall shows fibrosis.');
   else if (v.stenosis === 'Stenosis with mural fibrosis') s.push('The stoma is stenotic with fibrosis of the wall.');
@@ -153,8 +181,13 @@ export function microscopy(part) {
   if (v.diverticula) s.push('Diverticula lined by mucosa extend through the muscularis propria.');
   if (v.neoplasia === 'Dysplasia - see comment') s.push('Dysplasia is present in the mucosa (see comment).');
   else if (v.neoplasia === 'Malignancy - see comment') s.push('A malignant neoplasm is present (see comment).');
+  if (INCIDENTAL_MICRO[inc]) s.push(INCIDENTAL_MICRO[inc]);
   s.push(v.marginsViable ? 'The resection margins are viable.' : 'The resection margins show ischaemic change.');
-  if (!hasNeoplasia(v)) s.push('There is no evidence of dysplasia or malignancy.');
+  if (!hasNeoplasia(v)) {
+    if (inc === INC_LGD) s.push('There is no evidence of high grade dysplasia or invasive malignancy.');
+    else if (inc === INC_HGD) s.push('There is no evidence of invasive malignancy.');
+    else if (inc !== INC_CA) s.push('There is no evidence of dysplasia or malignancy.');
+  }
   const notes = String(v.additionalNotes || '').trim();
   if (notes) s.push(notes);
   return `(${part.label}) ${s.join(' ')}`;
@@ -165,6 +198,12 @@ export function microscopy(part) {
 /** Reactive changes = skin change, suture reaction or fibrosis / stenosis. */
 const hasReactive = (v) => (v.skinIncluded && v.peristomalSkin && v.peristomalSkin !== 'Unremarkable') || !!v.sutureReaction || (v.stenosis && v.stenosis !== 'None');
 
+const INCIDENTAL_DX = {
+  [INC_LGD]: 'INCIDENTAL ADENOMA with LOW GRADE DYSPLASIA',
+  [INC_HGD]: 'INCIDENTAL ADENOMA with HIGH GRADE DYSPLASIA',
+  [INC_CA]: 'INCIDENTAL INVASIVE ADENOCARCINOMA'
+};
+
 function mainClause(v) {
   const STOMA = stomaNoun(v).toUpperCase();
   const feats = [];
@@ -173,19 +212,29 @@ function mainClause(v) {
   if (feats.length) return `${STOMA} WITH ${feats.join(' AND ')} CHANGES`;
   if (v.ischaemia === 'Transmural' || v.ischaemia === 'Superficial') return `${STOMA} WITH ${v.ischaemia.toUpperCase()} ISCHAEMIC CHANGE`;
   if (IBD_MICRO[v.ibdActivity]) return `${STOMA} WITH ${v.ibdActivity === 'Active' ? 'ACTIVE' : 'INACTIVE'} CHRONIC INFLAMMATORY BOWEL DISEASE`;
+  if (mucosalPath(v).length || incidental(v)) return `${STOMA} SITE`;
   return `${STOMA} WITH NO SIGNIFICANT ABNORMALITY`;
 }
 
 export function diagnosis(part, ctx) {
   const v = part.values;
+  const mp = mucosalPath(v);
+  const inc = incidental(v);
+  const noIschaemia = v.ischaemia === 'None' || !v.ischaemia;
   const clauses = [];
   if (v.neoplasia === 'Dysplasia - see comment') clauses.push('DYSPLASIA');
   else if (v.neoplasia === 'Malignancy - see comment') clauses.push('MALIGNANCY');
+  if (INCIDENTAL_DX[inc]) clauses.push(INCIDENTAL_DX[inc]);
   const main = mainClause(v);
   clauses.push(main);
   const feats = hasReactive(v) || v.prolapseChange;
   if (feats && v.ischaemia === 'Transmural') clauses.push('TRANSMURAL ISCHAEMIC CHANGE');
   else if (feats && v.ischaemia === 'Superficial') clauses.push('superficial ischaemic change');
+  if (mp.includes(MP_ISCHAEMIA) && noIschaemia) clauses.push('mucosal ischaemia with coagulative necrosis');
+  if (mp.includes(MP_PROLAPSE) && !v.prolapseChange) clauses.push('mucosal prolapse-type change');
+  if (mp.includes(MP_GRANULOMA)) clauses.push('non-necrotising epithelioid granulomas');
+  if (mp.includes(MP_DIVERSION)) clauses.push('diversion colitis-type change with prominent lymphoid hyperplasia');
+  if (mp.includes(MP_PSEUDOMEMBRANE)) clauses.push('pseudomembranous exudate');
   if (v.stenosis === 'Mural fibrosis') clauses.push('mural fibrosis');
   else if (v.stenosis === 'Stenosis with mural fibrosis') clauses.push('stenosis');
   if (v.herniaSac || v.herniaSacMacro) clauses.push('parastomal hernia sac');
@@ -196,4 +245,39 @@ export function diagnosis(part, ctx) {
   return `(${part.label}) ${organPhrase(part, ctx)} - ${clauses.join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- checks ----------
+
+export function validate(part) {
+  const v = part.values;
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+  const mp = mucosalPath(v);
+  const inc = incidental(v);
+
+  if (inc === INC_CA) {
+    warn(
+      'Incidental invasive adenocarcinoma: assess resection margin status and use the full colorectal synoptic template (colon_resection) for final staging and reporting.',
+      'incidentalNeoplasia'
+    );
+  } else if (inc === INC_HGD) {
+    warn(
+      'Incidental adenoma with high grade dysplasia: assess resection margins and exclude invasive carcinoma; use the full colorectal synoptic template (colon_resection) if carcinoma is present.',
+      'incidentalNeoplasia'
+    );
+  }
+  if (mp.includes(MP_GRANULOMA)) {
+    info(
+      'Non-necrotising epithelioid granulomas: correlate clinically and with foreign material to distinguish Crohn disease from a foreign body / suture granuloma.',
+      'mucosalPathology'
+    );
+  }
+  if (mp.includes(MP_ISCHAEMIA) || v.ischaemia === 'Superficial' || v.ischaemia === 'Transmural') {
+    info(
+      'Mucosal ischaemia / coagulative necrosis: correlate clinically for stomal ischaemia and confirm viability of the resection margins.',
+      mp.includes(MP_ISCHAEMIA) ? 'mucosalPathology' : 'ischaemia'
+    );
+  }
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

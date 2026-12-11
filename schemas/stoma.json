@@ -287,6 +287,31 @@
    "default": "No dysplasia or malignancy"
   },
   {
+   "id": "mucosalPathology",
+   "label": "Additional mucosal pathology",
+   "type": "multiselect",
+   "options": [
+    "Mucosal ischaemia / coagulative necrosis",
+    "Non-necrotising epithelioid granulomas",
+    "Diversion colitis / prominent lymphoid hyperplasia",
+    "Mucosal prolapse / fibromuscular obliteration",
+    "Pseudomembranous exudate"
+   ],
+   "default": []
+  },
+  {
+   "id": "incidentalNeoplasia",
+   "label": "Incidental neoplasia",
+   "type": "select",
+   "options": [
+    "None",
+    "Adenoma, low grade dysplasia",
+    "Adenoma, high grade dysplasia",
+    "Invasive adenocarcinoma (specify in notes)"
+   ],
+   "default": "None"
+  },
+  {
    "id": "additionalNotes",
    "label": "Additional microscopy",
    "type": "textarea",
@@ -346,6 +371,8 @@
      "diverticula": false,
      "marginsViable": true,
      "neoplasia": "No dysplasia or malignancy",
+     "mucosalPathology": [],
+     "incidentalNeoplasia": "None",
      "additionalNotes": ""
     }
    }

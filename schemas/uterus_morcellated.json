@@ -385,6 +385,68 @@
    }
   },
   {
+   "id": "leiomyomaVariant",
+   "label": "Smooth muscle tumour variant (WHO 5th)",
+   "type": "select",
+   "options": [
+    "Usual (conventional)",
+    "Cellular leiomyoma",
+    "Leiomyoma with bizarre nuclei (symplastic)",
+    "Mitotically active leiomyoma",
+    "Fumarate hydratase (FH)-deficient leiomyoma",
+    "Lipoleiomyoma",
+    "Intravenous leiomyomatosis",
+    "Smooth muscle tumour of uncertain malignant potential (STUMP)"
+   ],
+   "default": "Usual (conventional)",
+   "showIf": {
+    "field": "leiomyoma",
+    "is": "Present"
+   }
+  },
+  {
+   "id": "fhIhcPanel",
+   "label": "FH / smooth muscle immunohistochemistry panel",
+   "type": "multiselect",
+   "options": [
+    "FH loss (deficient)",
+    "2SC diffuse nuclear and cytoplasmic positivity",
+    "p53 wild type",
+    "p53 aberrant",
+    "Ki-67 low",
+    "Ki-67 elevated"
+   ],
+   "default": [],
+   "showIf": {
+    "all": [
+     {
+      "field": "leiomyoma",
+      "is": "Present"
+     },
+     {
+      "any": [
+       {
+        "field": "leiomyomaVariant",
+        "is": [
+         "Fumarate hydratase (FH)-deficient leiomyoma",
+         "Leiomyoma with bizarre nuclei (symplastic)",
+         "Smooth muscle tumour of uncertain malignant potential (STUMP)"
+        ]
+       },
+       {
+        "field": "leiomyomaType",
+        "is": [
+         "Fumarate hydratase-deficient – see comment",
+         "With bizarre nuclei",
+         "STUMP – see comment"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "cautery",
    "label": "Cautery artefact",
    "type": "select",
@@ -538,6 +600,8 @@
      "mitoticCount": "",
      "tumourNecrosis": "Not identified",
      "fhIhc": "Not performed",
+     "leiomyomaVariant": "Usual (conventional)",
+     "fhIhcPanel": [],
      "cautery": "None",
      "tissueTypes": [
       "Myometrium"

@@ -1,7 +1,7 @@
 // Phase 4b: skin cyst (epidermal / pilar / dermoid) excision template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/skincyst.js';
 import { sizePhrase, sitePhrase } from '../generators/skincyst.js';
 import { schemaSync } from './_schema.js';
@@ -163,4 +163,92 @@ test('neoplasia options give a short diagnosis line and the QMH skin cancer temp
 test('additional notes are appended to the microscopy', () => {
   const r = run(one({ additionalNotes: 'Scattered melanophages are present in the surrounding dermis.' }));
   assert.ok(r.microscopy.endsWith('There is no evidence of dysplasia or malignancy. Scattered melanophages are present in the surrounding dermis.'));
+});
+
+test('proliferating trichilemmal tumour and pilomatricoma cyst types yield British-English prose and diagnosis', () => {
+  const ptt = run(one({ specimenName: 'scalp', clinicalLabel: 'cyst', cystType: 'Proliferating trichilemmal tumour', excisionMargin: 'Completely excised' }));
+  assert.ok(ptt.microscopy.includes('abrupt trichilemmal-type keratinisation without a granular layer'));
+  assert.ok(ptt.microscopy.includes('The findings are those of a proliferating trichilemmal tumour.'));
+  assert.ok(ptt.microscopy.includes('The lesion appears completely excised.'));
+  assert.ok(ptt.microscopy.includes('There is no evidence of malignancy.'));
+  assert.equal(ptt.diagnosis, 'SKIN, scalp cyst, excision - PROLIFERATING TRICHILEMMAL TUMOUR; completely excised');
+
+  const pilo = run(one({
+    specimenName: 'left arm',
+    clinicalLabel: 'nodule',
+    cystType: 'Pilomatricoma',
+    cystFeatures: ['Prominent calcification / ossification', 'Foreign body giant cell reaction'],
+    excisionMargin: 'Completely excised'
+  }));
+  assert.ok(pilo.microscopy.includes('peripheral basaloid matrical cells transitioning abruptly into eosinophilic anucleate ghost (shadow) cells'));
+  assert.ok(pilo.microscopy.includes('A foreign body giant cell reaction is present.'));
+  assert.ok(pilo.microscopy.includes('Prominent dystrophic calcification with focal ossification is present.'));
+  assert.ok(pilo.microscopy.includes('The lesion appears completely excised.'));
+  assert.equal(pilo.diagnosis, 'SKIN, left arm nodule, excision - PILOMATRICOMA; completely excised');
+});
+
+test('cystFeatures and progressive-disclosure excisionMargin visibility and prose', () => {
+  const marginField = schema.fields.find((f) => f.id === 'excisionMargin');
+  assert.ok(marginField);
+  assert.equal(isVisible(marginField, createCase(schema, 1).parts[0].values), false);
+  assert.equal(isVisible(marginField, { ...createCase(schema, 1).parts[0].values, cystType: 'Proliferating trichilemmal tumour' }), true);
+  assert.equal(isVisible(marginField, { ...createCase(schema, 1).parts[0].values, cystType: 'Pilomatricoma' }), true);
+  assert.equal(isVisible(marginField, { ...createCase(schema, 1).parts[0].values, neoplasia: 'Proliferating trichilemmal tumour – see comment' }), true);
+  assert.equal(isVisible(marginField, { ...createCase(schema, 1).parts[0].values, cystFeatures: ['Focal cytological atypia / increased mitoses'] }), true);
+
+  // Hidden excisionMargin does not leak into a routine epidermal cyst report
+  const hidden = run(one({ excisionMargin: 'Completely excised' }));
+  assert.equal(hidden.microscopy, EPIDERMAL_MICRO);
+  assert.equal(hidden.diagnosis, 'SKIN, seb cyst, excision - EPIDERMAL CYST');
+
+  // Atypia + secondary acute inflammation + incomplete excisionMargin
+  const atyp = run(one({
+    specimenName: 'scalp',
+    cystType: 'Pilar (trichilemmal) cyst',
+    cystFeatures: ['Secondary acute inflammation / abscess formation', 'Focal cytological atypia / increased mitoses'],
+    excisionMargin: 'Incompletely excised'
+  }));
+  assert.ok(atyp.microscopy.includes('There is secondary acute inflammation with abscess formation.'));
+  assert.ok(atyp.microscopy.includes('Focal cytological atypia and increased mitotic activity are noted.'));
+  assert.ok(atyp.microscopy.includes('The lesion extends to the excision margin.'));
+  assert.ok(!atyp.microscopy.includes('no evidence of dysplasia'));
+  assert.equal(atyp.diagnosis, 'SKIN, scalp seb cyst, excision - PILAR (TRICHILEMMAL) CYST; secondary acute inflammation with abscess formation; focal cytological atypia and increased mitotic activity; incompletely excised');
+});
+
+test('legacy saved case without cystFeatures or excisionMargin generates cleanly', () => {
+  const c = createCase(schema, 1);
+  delete c.parts[0].values.cystFeatures;
+  delete c.parts[0].values.excisionMargin;
+  const r = run(c);
+  assert.equal(r.microscopy, EPIDERMAL_MICRO);
+  assert.equal(r.diagnosis, 'SKIN, seb cyst, excision - EPIDERMAL CYST');
+  assert.deepEqual(r.issues, []);
+});
+
+test('validate() surfaces Checks panel guidance only without leaking into report prose', () => {
+  assert.equal(gen.default.validate, gen.validate);
+  // Default unruptured epidermal cyst has no validation issues
+  assert.deepEqual(run(createCase(schema, 1)).issues, []);
+
+  // Proliferating trichilemmal tumour -> warn on malignant transformation & margins
+  const ptt = run(one({ cystType: 'Proliferating trichilemmal tumour' }));
+  assert.equal(ptt.issues.length, 1);
+  assert.equal(ptt.issues[0].level, 'warn');
+  assert.match(ptt.issues[0].message, /malignant proliferating trichilemmal tumour/i);
+  assert.match(ptt.issues[0].message, /margin/i);
+  assert.ok(!ptt.report.includes('malignant proliferating trichilemmal tumour'));
+
+  // Focal cytological atypia / increased mitoses -> warn
+  const atyp = run(one({ cystFeatures: ['Focal cytological atypia / increased mitoses'] }));
+  assert.equal(atyp.issues.length, 1);
+  assert.equal(atyp.issues[0].level, 'warn');
+  assert.equal(atyp.issues[0].field, 'cystFeatures');
+
+  // Ruptured cyst -> info reminding exclusion of well-differentiated SCC / pseudoepitheliomatous hyperplasia
+  const rup = run(one({ rupture: 'Present' }));
+  assert.equal(rup.issues.length, 1);
+  assert.equal(rup.issues[0].level, 'info');
+  assert.match(rup.issues[0].message, /squamous cell carcinoma/i);
+  assert.match(rup.issues[0].message, /pseudoepitheliomatous hyperplasia/i);
+  assert.ok(!rup.report.includes('pseudoepitheliomatous hyperplasia'));
 });

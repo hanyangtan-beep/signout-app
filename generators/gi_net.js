@@ -70,21 +70,21 @@ export function macro(part, ctx) {
 export function blockKey(part, ctx) { return letteredBlockKey(part, ctx, { lettered }); }
 
 const TYPE_MORPH = {
-  'Well-differentiated neuroendocrine tumour (NET)': 'Well-differentiated epithelial neoplasm arranged in organoid nests, trabeculae, ribbons and acinar or pseudorosette structures within a richly vascularised, variably fibrous stroma. Tumour cells are monotonous and round-to-oval with finely granular eosinophilic-to-amphophilic cytoplasm and uniform round nuclei featuring coarsely stippled ("salt-and-pepper") chromatin and inconspicuous nucleoli. Absence of coagulative tumour necrosis and strong diffuse synaptophysin, chromogranin A and INSM1 expression are characteristic.',
-  'ECL-cell neuroendocrine tumour (gastric)': 'Small nests, trabeculae, ribbons and acinar clusters of uniform enterochromaffin-like cells with finely granular eosinophilic cytoplasm and stippled chromatin infiltrate the lamina propria and submucosa. Arises against a background of chronic autoimmune atrophic gastritis with intestinal metaplasia and linear-to-micronodular ECL-cell hyperplasia in type 1 disease, or Zollinger-Ellison / MEN1-associated parietal cell hyperplasia in type 2 disease. Strong synaptophysin, chromogranin A and VMAT2 reactivity with low proliferative kinetics is typical.',
-  'EC-cell, serotonin-producing neuroendocrine tumour': 'Insular nests, solid sheets and peripheral acinar palisading with retraction artefact infiltrate the bowel wall, composed of uniform polygonal cells containing bright eosinophilic subnuclear neurosecretory granules. Nuclei are round and uniform with coarsely stippled chromatin and inconspicuous nucleoli. Marked mesenteric elastotic vascular sclerosis and dense stromal desmoplasia frequently cause bowel kinking and ischaemia, with tumour cells expressing serotonin, CDX2 and SSTR2A.',
-  'Gastrin-producing neuroendocrine tumour (gastrinoma)': 'Trabecular, gyriform and pseudorosette ribbons of monomorphic neuroendocrine cells with uniform stippled nuclei and scant-to-moderate eosinophilic cytoplasm infiltrate the duodenal submucosa and Brunner gland zone. Stroma is delicately vascularised with variable fibrosis and occasional psammomatous calcification. Tumour cells express gastrin, synaptophysin and chromogranin A, and may occur sporadically or in association with MEN1.',
-  'Somatostatin-producing neuroendocrine tumour': 'Glandular, pseudoglandular and trabecular acinar formations lined by uniform eosinophilic neuroendocrine cells infiltrate the ampullary or periampullary duodenal wall. Lumina characteristically contain concentric lamellated calcified psammoma bodies. Strongly associated with neurofibromatosis type 1 (NF1) when located in the periampullary duodenum, with tumour cells demonstrating diffuse somatostatin immunoreactivity.',
-  'L-cell, glucagon-like peptide / PP-producing neuroendocrine tumour': 'Slender anastomosing trabeculae, serpentine ribbons and pseudorosettes of uniform columnar-to-polygonal cells with bland stippled nuclei and pale eosinophilic cytoplasm infiltrate the mucosa and submucosa. Typically arises in the rectum or distal colon as a small circumscribed submucosal nodule lacking prominent stromal desmoplasia. Tumour cells characteristically express prostatic acid phosphatase (PAP), glucagon-like peptides and pancreatic polypeptide, with variable chromogranin A.',
-  'Tubular neuroendocrine tumour (appendiceal)': 'Discrete small tubules, short cords and occasional tear-drop acini lined by uniform cuboidal neuroendocrine cells infiltrate the appendiceal muscularis and submucosa without intracytoplasmic mucin. The stroma is variably fibrotic without significant desmoplasia, and overlying mucosa is intact. L-cell differentiation with glucagon/PP expression distinguishes it from goblet cell adenocarcinoma and conventional appendiceal adenocarcinoma.',
-  'Clear cell neuroendocrine tumour': 'Organoid nests and trabeculae of uniform neuroendocrine cells display abundant optically clear, lipid-rich or microvesicular cytoplasm with preserved central round nuclei and coarsely stippled chromatin. Delicate capillary networks invest the tumour lobules without coagulative necrosis. Frequently associated with von Hippel-Lindau (VHL) syndrome or MEN1, requiring exclusion of metastatic clear cell renal cell carcinoma.',
+  'Well-differentiated neuroendocrine tumour (NET)': 'Well-differentiated epithelial neoplasm arranged in organoid nests, trabeculae, ribbons and acinar or pseudorosette structures infiltrates within a richly vascularised, variably fibrous stroma. Tumour cells are monotonous and round-to-oval with finely granular eosinophilic-to-amphophilic cytoplasm and uniform round nuclei featuring coarsely stippled chromatin and inconspicuous nucleoli.',
+  'ECL-cell neuroendocrine tumour (gastric)': 'Small nests, trabeculae, ribbons and acinar clusters of uniform round-to-oval neuroendocrine cells with finely granular eosinophilic cytoplasm, uniform round nuclei, coarsely stippled chromatin and inconspicuous nucleoli infiltrate within a delicate vascular stroma.',
+  'EC-cell, serotonin-producing neuroendocrine tumour': 'Insular nests, solid sheets and acinar structures with peripheral nuclear palisading and stromal retraction artefact infiltrate the bowel wall within a fibrotic, desmoplastic stroma. Tumour cells are uniform and polygonal with eosinophilic subnuclear cytoplasmic granules, round nuclei, coarsely stippled chromatin and inconspicuous nucleoli.',
+  'Gastrin-producing neuroendocrine tumour (gastrinoma)': 'Trabecular, gyriform and pseudorosette ribbons of monomorphic neuroendocrine cells with uniform stippled nuclei, inconspicuous nucleoli and scant-to-moderate eosinophilic cytoplasm infiltrate within a delicately vascularised, variably fibrous stroma.',
+  'Somatostatin-producing neuroendocrine tumour': 'Glandular, pseudoglandular and trabecular acinar formations lined by uniform neuroendocrine cells with finely granular eosinophilic cytoplasm and round stippled nuclei infiltrate the bowel wall, with concentric lamellated calcified psammoma bodies within glandular lumina.',
+  'L-cell, glucagon-like peptide / PP-producing neuroendocrine tumour': 'Slender anastomosing trabeculae, serpentine ribbons and pseudorosettes of uniform columnar-to-polygonal cells with bland round stippled nuclei and pale eosinophilic cytoplasm form a circumscribed tumour nodule within a delicate vascular stroma lacking prominent desmoplasia.',
+  'Tubular neuroendocrine tumour (appendiceal)': 'Discrete small tubules, short cords and occasional tear-drop acini lined by uniform cuboidal neuroendocrine cells with round stippled nuclei and absence of intracytoplasmic mucin infiltrate the submucosa and muscularis within a variably fibrotic stroma beneath intact overlying mucosa.',
+  'Clear cell neuroendocrine tumour': 'Organoid nests and trabeculae of uniform neuroendocrine cells display abundant optically clear, microvesicular cytoplasm with central round nuclei and coarsely stippled chromatin within a delicate capillary stroma.',
   'Other neuroendocrine tumour subtype (specify)': 'Well-differentiated organoid architecture with nests, trabeculae or ribbons and uniform round-to-oval nuclei exhibiting coarsely stippled neuroendocrine chromatin are present within a delicate vascular stroma.'
 };
 
 const GRADE_NOTE = {
-  'G1: Well-differentiated neuroendocrine tumour': 'Proliferative activity is low (< 2 mitoses/2 mm2 and Ki-67 < 3%).',
-  'G2: Well-differentiated neuroendocrine tumour': 'Proliferative activity is intermediate (mitoses 2–20/2 mm2 or Ki-67 3–20%).',
-  'G3: Well-differentiated neuroendocrine tumour': 'Organoid neuroendocrine morphology is preserved with elevated proliferative activity (mitoses > 20/2 mm2 or Ki-67 > 20%).'
+  'G1: Well-differentiated neuroendocrine tumour': 'Mitotic activity is low.',
+  'G2: Well-differentiated neuroendocrine tumour': 'Mitotic activity is intermediate.',
+  'G3: Well-differentiated neuroendocrine tumour': 'Organoid neuroendocrine morphology is preserved with brisk mitotic activity.'
 };
 
 export function histTypeName(v) {
@@ -106,6 +106,7 @@ export function histologyPara(v) {
   const morph = TYPE_MORPH[v.histType || ''] || TYPE_MORPH['Well-differentiated neuroendocrine tumour (NET)'];
   s += ` ${morph}`;
   if (GRADE_NOTE[gr]) s += ` ${GRADE_NOTE[gr]}`;
+  if (v.necrosis === 'Present') s += ' Tumour necrosis is present.';
   if (stripDot(v.ihcText)) s += ` ${uc1(stripDot(v.ihcText))}.`;
   return s;
 }
@@ -267,6 +268,19 @@ export function validate(part, ctx) {
   const ex = int(v.nodesExamined);
   const inv = int(v.nodesInvolved);
   if (ex !== null && inv !== null && inv > ex) err(`Regional lymph nodes: ${inv} involved exceeds ${ex} examined.`, 'nodesInvolved');
+
+  if (!v.noPrimary) {
+    if (!stripDot(v.ihcText)) {
+      info('Consider documenting confirmatory neuroendocrine IHC (synaptophysin, chromogranin A, INSM1) in the IHC field.', 'ihcText');
+    }
+    if (v.histType === 'Clear cell neuroendocrine tumour') {
+      info('Consider excluding metastatic clear cell renal cell carcinoma (PAX8, CAIX vs synaptophysin/chromogranin A/INSM1) and clinical correlation for VHL/MEN1.', 'histType');
+    } else if (v.histType === 'Somatostatin-producing neuroendocrine tumour') {
+      info('Periampullary somatostatin-producing NETs may be associated with neurofibromatosis type 1 (NF1); consider clinical correlation and somatostatin IHC.', 'histType');
+    } else if (v.histType === 'ECL-cell neuroendocrine tumour (gastric)') {
+      info('Document background gastric mucosa (chronic autoimmune atrophic gastritis / ECL hyperplasia vs Zollinger-Ellison / MEN1) in Additional findings.', 'additionalFindings');
+    }
+  }
 
   const st = staging(part, ctx);
   for (const note of st.notes || []) info(note);

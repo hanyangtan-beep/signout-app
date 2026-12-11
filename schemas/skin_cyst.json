@@ -191,7 +191,9 @@
         "Dermoid cyst",
         "Hybrid cyst",
         "Ruptured cyst with no residual lining",
-        "Steatocystoma"
+        "Steatocystoma",
+        "Proliferating trichilemmal tumour",
+        "Pilomatricoma"
       ],
       "default": "Epidermal cyst"
     },
@@ -249,6 +251,48 @@
       "default": "Complete"
     },
     {
+      "id": "cystFeatures",
+      "label": "Additional histological features",
+      "type": "multiselect",
+      "options": [
+        "Prominent calcification / ossification",
+        "Foreign body giant cell reaction",
+        "Secondary acute inflammation / abscess formation",
+        "Focal cytological atypia / increased mitoses"
+      ],
+      "default": []
+    },
+    {
+      "id": "excisionMargin",
+      "label": "Excision margin",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Completely excised",
+        "Incompletely excised"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "any": [
+          {
+            "field": "cystType",
+            "is": [
+              "Proliferating trichilemmal tumour",
+              "Pilomatricoma"
+            ]
+          },
+          {
+            "field": "neoplasia",
+            "is": "Proliferating trichilemmal tumour – see comment"
+          },
+          {
+            "field": "cystFeatures",
+            "is": "Focal cytological atypia / increased mitoses"
+          }
+        ]
+      }
+    },
+    {
       "id": "additionalNotes",
       "label": "Additional microscopy",
       "type": "textarea",
@@ -291,6 +335,8 @@
           "acuteInflammation": "Absent",
           "neoplasia": "No evidence of malignancy",
           "excision": "Complete",
+          "cystFeatures": [],
+          "excisionMargin": "Not stated",
           "additionalNotes": ""
         }
       }

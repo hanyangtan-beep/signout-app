@@ -252,3 +252,111 @@ for (const [name, description, parts] of CASES) {
     assert.doesNotMatch(r.report, /undefined|\[object|NaN| {3,}/);
   });
 }
+
+test('enrichment: tubalLesion, seefimProtocol and sticIhc options, defaults and progressive disclosure', () => {
+  const v = (values) => ({ ...defaultValues(schema), ...values });
+  assert.deepEqual(field('tubalLesion').options, [
+    'None',
+    'p53 signature',
+    'Serous tubal intraepithelial lesion (STIL)',
+    'Serous tubal intraepithelial carcinoma (STIC)',
+    'High-grade serous carcinoma (invasive)'
+  ]);
+  assert.equal(field('tubalLesion').default, 'None');
+  assert.deepEqual(field('seefimProtocol').options, [
+    'Not stated',
+    'Submitted in toto (SEE-FIM protocol)',
+    'Representative sections'
+  ]);
+  assert.equal(field('seefimProtocol').default, 'Not stated');
+  assert.deepEqual(field('sticIhc').options, [
+    'p53 aberrant overexpression',
+    'p53 aberrant null',
+    'p53 wild type',
+    'Ki-67 proliferation index elevated (>10%)',
+    'Ki-67 proliferation index low'
+  ]);
+  assert.deepEqual(field('sticIhc').default, []);
+
+  assert.equal(isVisible(field('sticIhc'), v({})), false);
+  assert.equal(isVisible(field('sticIhc'), v({ tubalLesion: 'p53 signature' })), true);
+  assert.equal(isVisible(field('sticIhc'), v({ tubalLesion: 'Serous tubal intraepithelial carcinoma (STIC)' })), true);
+  assert.equal(isVisible(field('sticIhc'), v({ tubalLesion: 'High-grade serous carcinoma (invasive)' })), true);
+  assert.equal(isVisible(field('sticIhc'), v({ tubeFindings: [STIC] })), true);
+});
+
+test('enrichment: seefimProtocol, tubalLesion and sticIhc prose without numeric cut-offs', () => {
+  const sf = micro({ seefimProtocol: 'Submitted in toto (SEE-FIM protocol)' });
+  assert.match(sf, /The fallopian tube is submitted in toto according to the SEE-FIM protocol\./);
+  assert.match(sf, /There is no evidence of malignancy or serous tubal intraepithelial carcinoma \(STIC\)\.$/);
+  assert.match(dxText({ seefimProtocol: 'Submitted in toto (SEE-FIM protocol)' }), /NO EVIDENCE OF MALIGNANCY OR STIC$/);
+
+  const sfBilat = micro({ side: 'Bilateral', seefimProtocol: 'Submitted in toto (SEE-FIM protocol)' });
+  assert.match(sfBilat, /The fallopian tubes are submitted in toto according to the SEE-FIM protocol\./);
+
+  const rep = micro({ seefimProtocol: 'Representative sections' });
+  assert.match(rep, /Representative sections of the fallopian tube are examined\./);
+
+  const sticText = micro({
+    tubalLesion: 'Serous tubal intraepithelial carcinoma (STIC)',
+    seefimProtocol: 'Submitted in toto (SEE-FIM protocol)',
+    sticIhc: ['p53 aberrant overexpression', 'Ki-67 proliferation index elevated (>10%)']
+  });
+  assert.match(sticText, /strong diffuse nuclear staining of the lesional cells\./);
+  assert.match(sticText, /The Ki-67 proliferation index is elevated\./);
+  assert.doesNotMatch(sticText, />10%/);
+  assert.match(sticText, /The features are those of serous tubal intraepithelial carcinoma \(STIC\); see comment\./);
+  assert.doesNotMatch(sticText, /no evidence of malignancy/i);
+  assert.match(dxText({ tubalLesion: 'Serous tubal intraepithelial carcinoma (STIC)' }), /SEROUS TUBAL INTRAEPITHELIAL CARCINOMA \(STIC\); see comment$/);
+  assert.match(run({ tubalLesion: 'Serous tubal intraepithelial carcinoma (STIC)' }).report, /multidisciplinary team meeting is suggested\./);
+
+  const lowKi67 = micro({
+    tubalLesion: 'p53 signature',
+    sticIhc: ['p53 aberrant null', 'Ki-67 proliferation index low']
+  });
+  assert.match(lowKi67, /null pattern/);
+  assert.match(lowKi67, /The Ki-67 proliferation index is low\./);
+  assert.match(dxText({ tubalLesion: 'p53 signature' }), /p53 SIGNATURE; NO EVIDENCE OF MALIGNANCY$/);
+
+  const hgscMicroText = micro({
+    tubalLesion: 'High-grade serous carcinoma (invasive)',
+    sticIhc: ['p53 aberrant overexpression', 'Ki-67 proliferation index elevated (>10%)']
+  });
+  assert.match(hgscMicroText, /invasive high-grade serous carcinoma/i);
+  assert.match(hgscMicroText, /stromal invasion/);
+  assert.match(hgscMicroText, /The Ki-67 proliferation index is elevated\./);
+  assert.doesNotMatch(hgscMicroText, />10%|ovary_ft_peritoneum|BRCA1\/2/);
+  assert.doesNotMatch(hgscMicroText, /with unremarkable plicae/);
+  assert.doesNotMatch(hgscMicroText, /no evidence of malignancy/i);
+  assert.match(dxText({ tubalLesion: 'High-grade serous carcinoma (invasive)' }), /HIGH-GRADE SEROUS CARCINOMA; see comment$/);
+  assert.match(run({ tubalLesion: 'High-grade serous carcinoma (invasive)' }).report, /Invasive high-grade serous carcinoma is identified\./);
+
+  // Legacy saved payload omitting the new fields generates cleanly.
+  const legacy = { label: 'A', values: { side: 'Right', procedure: 'Salpingo-oophorectomy', tubeFindings: ['Unremarkable'], ovaryFindings: ['Unremarkable'] } };
+  assert.equal(gen.microscopy(legacy), gen.microscopy(part({})));
+});
+
+test('enrichment checks: STIC MDT/BRCA warning, invasive HGSC synoptic info, STIC p53 wild-type discordance', () => {
+  const issues = (values) => gen.validate(part(values));
+  const sticIssues = issues({ tubalLesion: 'Serous tubal intraepithelial carcinoma (STIC)' });
+  assert.ok(sticIssues.some((m) => m.level === 'warn' && /staging/i.test(m.message) && /MDT/i.test(m.message) && /BRCA1\/2/i.test(m.message)));
+
+  const incidentalStic = issues({ tubeFindings: [STIC], p53Pattern: 'Aberrant – overexpression', sampling: 'Entirely submitted (SEE-FIM)' });
+  assert.ok(incidentalStic.some((m) => m.level === 'warn' && /MDT/i.test(m.message) && /BRCA1\/2/i.test(m.message)));
+
+  const hgscIssues = issues({ tubalLesion: 'High-grade serous carcinoma (invasive)' });
+  assert.ok(hgscIssues.some((m) => m.level === 'info' && /ovary_ft_peritoneum/.test(m.message)));
+
+  const discordantSelect = issues({
+    tubalLesion: 'Serous tubal intraepithelial carcinoma (STIC)',
+    sticIhc: ['p53 wild type']
+  });
+  assert.ok(discordantSelect.some((m) => m.level === 'warn' && /discordant/i.test(m.message) && /p53/i.test(m.message)));
+
+  const discordantLegacy = issues({
+    tubeFindings: [STIC],
+    p53Pattern: 'Wild-type',
+    sampling: 'Entirely submitted (SEE-FIM)'
+  });
+  assert.ok(discordantLegacy.some((m) => m.level === 'warn' && /discordant/i.test(m.message) && /p53/i.test(m.message)));
+});

@@ -1,7 +1,7 @@
 // Phase 4b: aortic valve / aorta (cardiovascular) template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, defaultValues, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/cardiovascular.js';
 import { sizePhrase, lengthPhrase, kindOf } from '../generators/cardiovascular.js';
 import { schemaSync } from './_schema.js';
@@ -267,4 +267,274 @@ test('additional notes are appended to the microscopy', () => {
   assert.ok(r.microscopy.endsWith('on Gram and GMS stains. Focal ossification is present.'));
   const a = run(one({ ...AORTA, additionalNotes: 'Elastic van Gieson stain confirms the elastic fibre loss.' }));
   assert.ok(a.microscopy.endsWith('There is no evidence of aortitis or malignancy. Elastic van Gieson stain confirms the elastic fibre loss.'));
+});
+
+test('endocarditis enrichment: additional organism options and complications multiselect', () => {
+  const gnb = run(one({
+    vegetations: true,
+    organisms: 'Gram-negative bacilli',
+    ieComplications: ['Leaflet perforation / ulceration', 'Annular / myocardial abscess']
+  }));
+  assert.equal(
+    gnb.diagnosis,
+    'AORTIC VALVE, replacement - ACTIVE INFECTIVE ENDOCARDITIS, Gram-negative bacilli on Gram stain, with leaflet perforation/ulceration and annular/myocardial abscess; background calcific degeneration; tricuspid morphology'
+  );
+  assert.ok(gnb.microscopy.includes('Gram stain shows Gram-negative bacilli within the vegetations; GMS stain shows no fungal organisms.'));
+  assert.ok(gnb.microscopy.includes('Leaflet perforation and ulceration are present.'));
+  assert.ok(gnb.microscopy.includes('An annular/myocardial abscess with dense suppurative inflammation and necrosis is present.'));
+
+  const fungal = run(one({
+    vegetations: true,
+    organisms: 'Fungal hyphae / yeasts (GMS / PAS positive)',
+    ieComplications: ['Organising / healed vegetations']
+  }));
+  assert.equal(
+    fungal.diagnosis,
+    'AORTIC VALVE, replacement - ACTIVE INFECTIVE ENDOCARDITIS, fungal hyphae / yeasts on GMS / PAS stains, with organising/healed vegetations; background calcific degeneration; tricuspid morphology'
+  );
+  assert.ok(fungal.microscopy.includes('GMS and PAS stains show fungal hyphae and yeast forms within the vegetations; Gram stain shows no bacteria.'));
+  assert.ok(fungal.microscopy.includes('Areas of organisation with granulation tissue, fibroblastic proliferation and fibrosis are present, in keeping with organising/healing vegetations.'));
+
+  const pending = run(one({ vegetations: true, organisms: 'Not performed / pending', calcific: 'None' }));
+  assert.equal(pending.diagnosis, 'AORTIC VALVE, replacement - ACTIVE ENDOCARDITIS, special stains pending; tricuspid morphology');
+  assert.ok(pending.microscopy.includes('Special stains for microorganisms (Gram and GMS/PAS) are pending.'));
+  assert.ok(!pending.microscopy.includes('Gram and GMS stains show no organisms'));
+
+  const prosth = run(one({
+    specimenName: 'Prosthetic valve, explant',
+    vegetations: true,
+    organisms: 'Gram-negative bacilli',
+    ieComplications: ['Annular / myocardial abscess']
+  }));
+  assert.equal(
+    prosth.diagnosis,
+    'PROSTHETIC VALVE, explant - ACTIVE INFECTIVE ENDOCARDITIS, Gram-negative bacilli on Gram stain, with annular/myocardial abscess'
+  );
+  assert.ok(prosth.microscopy.includes('An annular/myocardial abscess with dense suppurative inflammation and necrosis is present.'));
+});
+
+test('aortitis enrichment: Takayasu-like pattern and special stains / IHC multiselect', () => {
+  const takayasu = run(one({
+    ...AORTA,
+    dissection: 'None',
+    aortitis: 'Mixed / healed obliterative (Takayasu-like)',
+    aortitisStains: [
+      'EVG confirms elastic lamina destruction',
+      'Special stains for microorganisms (Gram, ZN, GMS) negative'
+    ]
+  }));
+  assert.equal(
+    takayasu.diagnosis,
+    'AORTA, ascending, resection - MODERATE MEDIAL DEGENERATION; MIXED / HEALED OBLITERATIVE AORTITIS, Takayasu-like pattern'
+  );
+  assert.ok(takayasu.microscopy.includes('obliterative endarteritis of the vasa vasorum, in keeping with mixed/healed obliterative aortitis (Takayasu-like pattern).'));
+  assert.ok(takayasu.microscopy.includes('Elastic van Gieson (EVG) stain confirms destruction and fragmentation of the medial elastic laminae.'));
+  assert.ok(takayasu.microscopy.includes('Special stains for microorganisms (Gram, Ziehl-Neelsen and GMS) are negative.'));
+  assert.equal(takayasu.comment, 'Clinical correlation for large vessel vasculitis is advised.');
+
+  const igg4 = run(one({
+    ...AORTA,
+    dissection: 'None',
+    aortitis: 'IgG4-pattern',
+    aortitisStains: ['IgG4/IgG immunostaining elevated']
+  }));
+  assert.ok(igg4.microscopy.includes('Immunohistochemistry demonstrates increased IgG4-positive plasma cells with an elevated IgG4/IgG ratio.'));
+  assert.ok(!igg4.microscopy.includes('HPF'));
+  assert.ok(!igg4.microscopy.includes('40%'));
+});
+
+test('medial degeneration enrichment: AECVP special stains, laminar medial necrosis, and medial fibrosis', () => {
+  const all = run(one({
+    ...AORTA,
+    dissection: 'None',
+    medialGrade: 'Severe',
+    medialFeatures: [
+      'Mucoid extracellular matrix accumulation (Alcian blue positive)',
+      'Elastic fibre fragmentation and loss (EVG)',
+      'Smooth muscle cell nuclei loss (laminar medial necrosis)',
+      'Medial fibrosis'
+    ]
+  }));
+  assert.ok(all.microscopy.includes('Band-like smooth muscle cell nuclear loss consistent with laminar medial necrosis is identified.'));
+  assert.ok(all.microscopy.includes('Medial fibrosis is present.'));
+  assert.ok(all.microscopy.includes('Alcian blue stain highlights mucoid extracellular matrix accumulation and elastic van Gieson (EVG) stain confirms elastic fibre fragmentation and loss.'));
+  assert.ok(all.microscopy.includes('Overall, severe medial degeneration.'));
+  // Clinical/genetic aortopathy guidance must stay in Checks, never in generated report prose.
+  assert.ok(!all.report.includes('Marfan'));
+  assert.ok(!all.report.includes('Loeys-Dietz'));
+
+  const alcianOnly = run(one({
+    ...AORTA,
+    medialFeatures: ['Mucoid extracellular matrix accumulation (Alcian blue positive)']
+  }));
+  assert.ok(alcianOnly.microscopy.includes('Alcian blue stain highlights mucoid extracellular matrix accumulation.'));
+  assert.ok(!alcianOnly.microscopy.includes('EVG'));
+
+  const evgOnly = run(one({
+    ...AORTA,
+    medialFeatures: ['Elastic fibre fragmentation and loss (EVG)']
+  }));
+  assert.ok(evgOnly.microscopy.includes('Elastic van Gieson (EVG) stain confirms elastic fibre fragmentation and loss.'));
+  assert.ok(!evgOnly.microscopy.includes('Alcian blue'));
+});
+
+test('amyloid deposition: native valves and aorta produce Congo red prose and diagnosis; prosthetic ignores it', () => {
+  const av = run(one({ valveAmyloid: 'Congo red positive (amyloid deposition)' }));
+  assert.equal(
+    av.diagnosis,
+    'AORTIC VALVE, replacement - CALCIFIC DEGENERATION; AMYLOID DEPOSITION, tricuspid morphology; no evidence of endocarditis'
+  );
+  assert.ok(av.microscopy.includes('Acellular eosinophilic deposits are present within the valve stroma; Congo red stain is positive with apple-green birefringence under polarised light, confirming amyloid deposition.'));
+
+  const mv = run(one({ specimenName: 'Mitral valve, replacement', calcific: 'None', valveAmyloid: 'Congo red positive (amyloid deposition)' }));
+  assert.equal(mv.diagnosis, 'MITRAL VALVE, replacement - AMYLOID DEPOSITION; no evidence of endocarditis');
+
+  const ao = run(one({ ...AORTA, valveAmyloid: 'Congo red positive (amyloid deposition)' }));
+  assert.equal(ao.diagnosis, `${AORTA_DX}; AMYLOID DEPOSITION`);
+  assert.ok(ao.microscopy.includes('Acellular eosinophilic deposits are present within the aortic media; Congo red stain is positive with apple-green birefringence under polarised light, confirming amyloid deposition.'));
+
+  const prosth = run(one({ specimenName: 'Prosthetic valve, explant', valveAmyloid: 'Congo red positive (amyloid deposition)' }));
+  assert.ok(!prosth.diagnosis.includes('AMYLOID'));
+  assert.ok(!prosth.microscopy.includes('Congo red'));
+});
+
+test('validate() Checks panel: endocarditis, aortitis, severe medial degeneration, and amyloid rules', () => {
+  assert.equal(typeof gen.default.validate, 'function');
+  assert.deepEqual(run(createCase(schema, 1)).issues, []);
+  assert.deepEqual(run(example()).issues, []);
+
+  // IE with identified microorganisms -> warn
+  for (const organisms of ['Gram-positive cocci', 'Gram-negative bacilli', 'Fungal hyphae', 'Fungal hyphae / yeasts (GMS / PAS positive)']) {
+    const r = run(one({ vegetations: true, organisms }));
+    assert.ok(
+      r.issues.some((i) => i.level === 'warn' && /clinical and microbiology/i.test(i.message) && i.field === 'organisms'),
+      `warn expected for ${organisms}`
+    );
+  }
+
+  // IE with perforation or abscess (even if organisms Negative) -> warn pointing at ieComplications
+  for (const comp of ['Leaflet perforation / ulceration', 'Annular / myocardial abscess']) {
+    const r = run(one({ vegetations: true, organisms: 'Negative', ieComplications: [comp] }));
+    assert.ok(
+      r.issues.some((i) => i.level === 'warn' && /clinical and microbiology/i.test(i.message) && i.field === 'ieComplications'),
+      `warn expected for ${comp}`
+    );
+  }
+
+  // IE without special stains recorded -> info recommending Gram and GMS/PAS
+  const pendingIe = run(one({ vegetations: true, organisms: 'Not performed / pending' }));
+  assert.ok(pendingIe.issues.some((i) => i.level === 'info' && /Gram and GMS\/PAS/i.test(i.message) && i.field === 'organisms'));
+  assert.ok(!pendingIe.issues.some((i) => i.level === 'warn'));
+
+  // Aortitis -> info recommending systemic vasculitis / infectious aortitis work-up
+  const aortitisRes = run(one({ ...AORTA, aortitis: 'Giant cell' }));
+  assert.ok(aortitisRes.issues.some((i) => i.level === 'info' && /vasculitis/i.test(i.message) && /Gram, Ziehl-Neelsen and GMS/i.test(i.message) && /IgG4\/IgG/i.test(i.message)));
+
+  // Severe medial degeneration -> info reminding clinical/genetic aortopathy correlation
+  const severeMed = run(one({ ...AORTA, medialGrade: 'Severe' }));
+  assert.ok(severeMed.issues.some((i) => i.level === 'info' && /Marfan/i.test(i.message) && /Loeys-Dietz/i.test(i.message) && /bicuspid/i.test(i.message) && i.field === 'medialGrade'));
+
+  // Amyloid -> info recommending subtyping & systemic/cardiac amyloidosis correlation
+  const amy = run(one({ valveAmyloid: 'Congo red positive (amyloid deposition)' }));
+  assert.ok(amy.issues.some((i) => i.level === 'info' && /amyloid/i.test(i.message) && i.field === 'valveAmyloid'));
+});
+
+test('progressive visibility: new fields stay hidden outside their parent specimen / entity branches', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  const defs = defaultValues(schema);
+
+  // organisms & ieComplications: valve/prosthetic + vegetations true ONLY
+  for (const id of ['organisms', 'ieComplications']) {
+    const f = field(id);
+    assert.equal(isVisible(f, { ...defs, specimenName: 'Aortic valve, replacement', vegetations: false }), false, `${id} hidden without vegetations`);
+    assert.equal(isVisible(f, { ...defs, specimenName: 'Aortic valve, replacement', vegetations: true }), true, `${id} visible on aortic valve IE`);
+    assert.equal(isVisible(f, { ...defs, specimenName: 'Prosthetic valve, explant', vegetations: true }), true, `${id} visible on prosthetic IE`);
+    assert.equal(isVisible(f, { ...defs, specimenName: 'Ascending aorta, resection', vegetations: true }), false, `${id} hidden on aorta`);
+  }
+
+  // aortitisStains: aorta + aortitis !== None ONLY
+  const stainsF = field('aortitisStains');
+  assert.equal(isVisible(stainsF, { ...defs, specimenName: 'Ascending aorta, resection', aortitis: 'None' }), false);
+  assert.equal(isVisible(stainsF, { ...defs, specimenName: 'Ascending aorta, resection', aortitis: 'Giant cell' }), true);
+  assert.equal(isVisible(stainsF, { ...defs, specimenName: 'Aortic root, resection', aortitis: 'IgG4-pattern' }), true);
+  assert.equal(isVisible(stainsF, { ...defs, specimenName: 'Aortic valve, replacement', aortitis: 'Giant cell' }), false);
+
+  // medialFeatures: aorta ONLY
+  const medF = field('medialFeatures');
+  assert.equal(isVisible(medF, { ...defs, specimenName: 'Ascending aorta, resection' }), true);
+  assert.equal(isVisible(medF, { ...defs, specimenName: 'Aortic root, resection' }), true);
+  assert.equal(isVisible(medF, { ...defs, specimenName: 'Aortic valve, replacement' }), false);
+  assert.equal(isVisible(medF, { ...defs, specimenName: 'Prosthetic valve, explant' }), false);
+
+  // valveAmyloid: native valves & aorta, hidden on prosthetic valve
+  const amyF = field('valveAmyloid');
+  assert.equal(isVisible(amyF, { ...defs, specimenName: 'Aortic valve, replacement' }), true);
+  assert.equal(isVisible(amyF, { ...defs, specimenName: 'Mitral valve, replacement' }), true);
+  assert.equal(isVisible(amyF, { ...defs, specimenName: 'Ascending aorta, resection' }), true);
+  assert.equal(isVisible(amyF, { ...defs, specimenName: 'Aortic root, resection' }), true);
+  assert.equal(isVisible(amyF, { ...defs, specimenName: 'Prosthetic valve, explant' }), false);
+});
+
+test('legacy backward compatibility: saved case_json missing new fields generates identically', () => {
+  const legacyValve = {
+    schemaId: schema.id,
+    options: { includeHeader: false, macro: true },
+    parts: [{
+      label: 'A',
+      values: {
+        specimenName: 'Aortic valve, replacement',
+        cuspCount: '3',
+        cuspMorphology: 'Tricuspid',
+        valveSize: '2.5 x 1.5 x 0.5',
+        valveMacro: 'Nodular calcification, aortic aspect',
+        decalcified: true,
+        valveBlocks: '2',
+        calcific: 'Moderate',
+        myxoid: 'Absent',
+        commissuralFusion: 'Absent',
+        rheumatic: 'Absent',
+        vegetations: false,
+        organisms: 'Negative',
+        neoplasia: 'No evidence of malignancy',
+        additionalNotes: ''
+      }
+    }]
+  };
+  const rv = run(legacyValve);
+  assert.equal(rv.microscopy, VALVE_MICRO);
+  assert.equal(rv.diagnosis, VALVE_DX);
+  assert.deepEqual(rv.issues, []);
+
+  const legacyAorta = {
+    schemaId: schema.id,
+    options: { includeHeader: false, macro: true },
+    parts: [{
+      label: 'A',
+      values: {
+        specimenName: 'Ascending aorta, resection',
+        aortaLength: '5',
+        aortaDiameter: '3.5',
+        aortaWall: '0.3',
+        intimaMacro: 'Intimal tear with false lumen',
+        tearSize: '1.5',
+        aortaBlocks: '4',
+        dissection: 'Acute',
+        intimalTear: 'Identified',
+        falseLumen: 'False lumen with outer-media haemorrhage',
+        mecm: 'Moderate',
+        elastic: 'Moderate',
+        smcLoss: 'Mild',
+        laminarCollapse: 'Absent',
+        medialGrade: 'Moderate',
+        atherosclerosis: 'Mild',
+        aortitis: 'None',
+        neoplasia: 'No evidence of malignancy',
+        additionalNotes: ''
+      }
+    }]
+  };
+  const ra = run(legacyAorta);
+  assert.equal(ra.microscopy, AORTA_MICRO);
+  assert.equal(ra.diagnosis, AORTA_DX);
+  assert.deepEqual(ra.issues, []);
 });

@@ -65,15 +65,15 @@ export function histTypeName(v) {
 }
 
 const TYPE_MORPH = {
-  'Hepatoblastoma, epithelial type, fetal pattern (mitotically inactive / well differentiated)': 'Thin trabeculae (1–2 cells thick) and sheets of small uniform polygonal hepatoblasts with round central nuclei, inconspicuous nucleoli and alternating clear (glycogen/lipid-rich) and finely granular eosinophilic cytoplasm produce a classic "light and dark" pattern with extramedullary haematopoiesis and low mitotic activity (<= 2 mitoses/10 HPF).',
-  'Hepatoblastoma, epithelial type, fetal pattern (mitotically active / crowded)': 'Closely packed sheets and trabeculae of fetal hepatoblasts with slightly larger nuclei, amphophilic-to-eosinophilic cytoplasm, higher nuclear-to-cytoplasmic ratios and increased mitotic activity (> 2 mitoses/10 HPF) are present.',
+  'Hepatoblastoma, epithelial type, fetal pattern (mitotically inactive / well differentiated)': 'Thin trabeculae and sheets of small uniform polygonal hepatoblasts with round central nuclei, inconspicuous nucleoli and alternating clear and finely granular eosinophilic cytoplasm produce a light-and-dark pattern with extramedullary haematopoiesis and low mitotic activity.',
+  'Hepatoblastoma, epithelial type, fetal pattern (mitotically active / crowded)': 'Closely packed sheets and trabeculae of fetal hepatoblasts with enlarged nuclei, amphophilic-to-eosinophilic cytoplasm, increased nuclear-to-cytoplasmic ratios and frequent mitotic figures are present.',
   'Hepatoblastoma, epithelial type, embryonal': 'Sheets, ribbons, pseudorosettes and primitive acini are composed of angulated hepatoblasts with scant basophilic cytoplasm, high nuclear-to-cytoplasmic ratios, coarse chromatin, prominent nucleoli and frequent mitoses.',
   'Hepatoblastoma, epithelial type, pleomorphic (poorly differentiated)': 'Sheets of markedly pleomorphic, large anaplastic hepatoblasts with irregular hyperchromatic nuclei, prominent nucleoli and atypical mitoses are present.',
-  'Hepatoblastoma, epithelial type, macrotrabecular pattern': 'Broad thickened trabeculae (>= 5–10 cells thick) of fetal, embryonal or pleomorphic hepatoblasts mimic hepatocellular carcinoma and are lined by sinusoidal endothelium.',
-  'Hepatoblastoma, epithelial type, small cell undifferentiated pattern': 'Diffuse sheets and nests of small round-to-oval discohesive cells with scant cytoplasm and hyperchromatic nuclei are present (INI1/SMARCB1 status is mandatory to exclude malignant rhabdoid tumour).',
-  'Hepatoblastoma, mixed epithelial-mesenchymal without teratoid features': 'Epithelial fetal and/or embryonal hepatoblast components are intimately admixed with primitive spindle cell mesenchyme and osteoid-like matrix (with or without cartilage).',
-  'Hepatoblastoma, mixed epithelial-mesenchymal with teratoid features': 'Epithelial and mesenchymal hepatoblastoma components are accompanied by heterologous teratoid elements (such as neuroectodermal tissue, melanin-containing cells, mucinous/squamous epithelium or striated muscle).',
-  'Hepatocellular neoplasm, NOS': 'Malignant hepatocellular proliferation shows transitional features between hepatoblastoma and paediatric hepatocellular carcinoma (HCN-NOS).'
+  'Hepatoblastoma, epithelial type, macrotrabecular pattern': 'Broad thickened trabeculae of fetal, embryonal or pleomorphic hepatoblasts are lined by sinusoidal endothelium.',
+  'Hepatoblastoma, epithelial type, small cell undifferentiated pattern': 'Diffuse sheets and nests of small round-to-oval discohesive cells with scant cytoplasm and hyperchromatic nuclei are present.',
+  'Hepatoblastoma, mixed epithelial-mesenchymal without teratoid features': 'Epithelial fetal and/or embryonal hepatoblast components are intimately admixed with primitive spindle-cell mesenchyme and osteoid-like matrix.',
+  'Hepatoblastoma, mixed epithelial-mesenchymal with teratoid features': 'Epithelial and mesenchymal hepatoblastoma components are accompanied by heterologous teratoid elements.',
+  'Hepatocellular neoplasm, NOS': 'Malignant hepatocellular proliferation shows overlapping morphological features of hepatoblastoma and hepatocellular carcinoma.'
 };
 
 export function histologyPara(v) {

@@ -430,12 +430,40 @@
    "options": [
     "Atrophy",
     "Torsion",
-    "Unremarkable testis"
+    "Unremarkable testis",
+    "Incidental neoplasm / tumour – see comment"
    ],
    "default": "Atrophy",
    "showIf": {
     "field": "specimen",
     "is": "Orchidectomy"
+   }
+  },
+  {
+   "id": "tumourHandover",
+   "label": "Tumour histotype",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Seminoma",
+    "Non-seminomatous germ cell tumour",
+    "Spermatocytic tumour",
+    "Leydig cell tumour",
+    "Sertoli cell tumour",
+    "Adenomatoid tumour (paratesticular)"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "all": [
+     {
+      "field": "specimen",
+      "is": "Orchidectomy"
+     },
+     {
+      "field": "orchidDx",
+      "is": "Incidental neoplasm / tumour – see comment"
+     }
+    ]
    }
   },
   {
@@ -586,7 +614,9 @@
    "type": "select",
    "options": [
     "Not identified",
-    "Present – see comment"
+    "Present – see comment",
+    "Present (confirmed on OCT3/4)",
+    "Present (morphology; IHC pending)"
    ],
    "default": "Not identified",
    "showIf": {
@@ -607,6 +637,28 @@
        }
       ]
      }
+    ]
+   }
+  },
+  {
+   "id": "testisFeatures",
+   "label": "Additional testicular / paratesticular features",
+   "type": "multiselect",
+   "options": [
+    "Haemorrhagic infarction (torsion)",
+    "Sertoli-cell-only / germ cell aplasia",
+    "Maturation arrest",
+    "Leydig cell hyperplasia",
+    "Epididymal sperm granuloma"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "specimen",
+    "is": [
+     "Orchidectomy",
+     "Testicular biopsy",
+     "Hydrocele sac",
+     "Epididymal cyst or spermatocele"
     ]
    }
   },
@@ -679,10 +731,55 @@
    "id": "testis_gcnis",
    "label": "Germ cell neoplasia in situ",
    "auto": {
-    "field": "gcnis",
-    "is": "Present – see comment"
+    "all": [
+     {
+      "field": "gcnis",
+      "is": [
+       "Present – see comment",
+       "Present (confirmed on OCT3/4)",
+       "Present (morphology; IHC pending)"
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "specimen",
+        "is": "Testicular biopsy"
+       },
+       {
+        "all": [
+         {
+          "field": "specimen",
+          "is": "Orchidectomy"
+         },
+         {
+          "field": "orchidDx",
+          "not": "Torsion"
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    "text": "Germ cell neoplasia in situ is identified ({parts}). Referral to the urology multidisciplinary team is suggested."
+  },
+  {
+   "id": "testis_incidental_tumour",
+   "label": "Incidental testicular / paratesticular neoplasm",
+   "auto": {
+    "all": [
+     {
+      "field": "specimen",
+      "is": "Orchidectomy"
+     },
+     {
+      "field": "orchidDx",
+      "is": "Incidental neoplasm / tumour – see comment"
+     }
+    ]
+   },
+   "text": "An incidental neoplasm is identified ({parts}). Further immunohistochemical evaluation, formal staging where applicable, and multidisciplinary team discussion are recommended."
   },
   {
    "id": "testis_vas",
@@ -714,6 +811,7 @@
      "blockScheme": "Representative sections",
      "prepuceDx": "Lichen sclerosus",
      "orchidDx": "Atrophy",
+     "tumourHandover": "Not specified",
      "mikuz": "3",
      "spermatogenesis": "Absent",
      "tubules": "",
@@ -722,6 +820,7 @@
      "johnsen": "",
      "leydig": "No hyperplasia",
      "gcnis": "Not identified",
+     "testisFeatures": [],
      "cystType": "Epididymal cyst",
      "crossSection": "Full cross-section",
      "vasFindings": [],

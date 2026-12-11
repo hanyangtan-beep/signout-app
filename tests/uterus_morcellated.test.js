@@ -351,3 +351,129 @@ for (const [name, description, parts] of CASES) {
     assert.doesNotMatch(r.report, /undefined|\[object|NaN| {3,}/);
   });
 }
+
+test('enrichment: leiomyomaVariant and fhIhcPanel options, defaults and progressive disclosure', () => {
+  const v = (values) => ({ ...defaultValues(schema), ...values });
+  assert.deepEqual(field('leiomyomaVariant').options, [
+    'Usual (conventional)',
+    'Cellular leiomyoma',
+    'Leiomyoma with bizarre nuclei (symplastic)',
+    'Mitotically active leiomyoma',
+    'Fumarate hydratase (FH)-deficient leiomyoma',
+    'Lipoleiomyoma',
+    'Intravenous leiomyomatosis',
+    'Smooth muscle tumour of uncertain malignant potential (STUMP)'
+  ]);
+  assert.equal(field('leiomyomaVariant').default, 'Usual (conventional)');
+  assert.deepEqual(field('fhIhcPanel').options, [
+    'FH loss (deficient)',
+    '2SC diffuse nuclear and cytoplasmic positivity',
+    'p53 wild type',
+    'p53 aberrant',
+    'Ki-67 low',
+    'Ki-67 elevated'
+  ]);
+  assert.deepEqual(field('fhIhcPanel').default, []);
+
+  assert.equal(isVisible(field('leiomyomaVariant'), v({})), true);
+  assert.equal(isVisible(field('leiomyomaVariant'), v({ leiomyoma: 'Absent' })), false);
+  assert.equal(isVisible(field('fhIhcPanel'), v({})), false);
+  assert.equal(isVisible(field('fhIhcPanel'), v({ leiomyomaVariant: 'Fumarate hydratase (FH)-deficient leiomyoma' })), true);
+  assert.equal(isVisible(field('fhIhcPanel'), v({ leiomyomaVariant: 'Leiomyoma with bizarre nuclei (symplastic)' })), true);
+  assert.equal(isVisible(field('fhIhcPanel'), v({ leiomyomaVariant: 'Smooth muscle tumour of uncertain malignant potential (STUMP)' })), true);
+  assert.equal(isVisible(field('fhIhcPanel'), v({ leiomyomaType: FH })), true);
+  assert.equal(isVisible(field('fhIhcPanel'), v({ leiomyomaType: STUMP })), true);
+  assert.equal(isVisible(field('fhIhcPanel'), v({ leiomyoma: 'Absent', leiomyomaVariant: 'Fumarate hydratase (FH)-deficient leiomyoma' })), false);
+});
+
+test('enrichment: WHO 5th smooth muscle variant microscopy, qualified diagnosis and FH/2SC IHC panel', () => {
+  const fhMicro = micro(part({
+    leiomyomaVariant: 'Fumarate hydratase (FH)-deficient leiomyoma',
+    fhIhcPanel: ['FH loss (deficient)', '2SC diffuse nuclear and cytoplasmic positivity', 'p53 wild type', 'Ki-67 low']
+  }));
+  assert.match(fhMicro, /staghorn \(haemangiopericytoma-like\) vasculature/);
+  assert.match(fhMicro, /alveolar-pattern oedema/);
+  assert.match(fhMicro, /eosinophilic cytoplasmic globules/);
+  assert.match(fhMicro, /prominent eosinophilic macronucleoli surrounded by perinucleolar halos/);
+  assert.match(fhMicro, /loss of fumarate hydratase \(FH\) expression/);
+  assert.match(fhMicro, /diffuse nuclear and cytoplasmic 2SC positivity/);
+  assert.match(fhMicro, /wild-type p53 expression pattern/);
+  assert.match(fhMicro, /low Ki-67 proliferation index/);
+  assert.doesNotMatch(fhMicro, /HLRCC|germline|WHO 5th/);
+  assert.equal(
+    dx(part({ leiomyomaVariant: 'Fumarate hydratase (FH)-deficient leiomyoma' })),
+    'UTERUS, fibroid, morcellated myomectomy - FUMARATE HYDRATASE-DEFICIENT LEIOMYOMA; see comment'
+  );
+  assert.match(
+    run({ leiomyomaVariant: 'Fumarate hydratase (FH)-deficient leiomyoma', fhIhcPanel: ['FH loss (deficient)'] }).report,
+    /hereditary leiomyomatosis and renal cell carcinoma \(HLRCC\) syndrome/
+  );
+
+  const cellMicro = micro(part({ leiomyomaVariant: 'Cellular leiomyoma' }));
+  assert.match(cellMicro, /markedly increased cellularity compared with adjacent myometrium/);
+  assert.equal(dx(part({ leiomyomaVariant: 'Cellular leiomyoma' })), 'UTERUS, fibroid, morcellated myomectomy - CELLULAR LEIOMYOMA');
+
+  const bizMicro = micro(part({ leiomyomaVariant: 'Leiomyoma with bizarre nuclei (symplastic)' }));
+  assert.match(bizMicro, /multilobated nuclei, smudged chromatin and intranuclear pseudoinclusions/);
+  assert.match(bizMicro, /Features are those of leiomyoma with bizarre nuclei; see comment\.$/);
+  assert.equal(dx(part({ leiomyomaVariant: 'Leiomyoma with bizarre nuclei (symplastic)' })), 'UTERUS, fibroid, morcellated myomectomy - LEIOMYOMA with BIZARRE NUCLEI; see comment');
+  assert.ok(run({ leiomyomaVariant: 'Leiomyoma with bizarre nuclei (symplastic)' }).report.includes(gen.BIZARRE_CAVEAT));
+
+  const mitMicro = micro(part({ leiomyomaVariant: 'Mitotically active leiomyoma' }));
+  assert.match(mitMicro, /increased mitotic activity with morphologically normal mitotic figures/);
+  assert.equal(dx(part({ leiomyomaVariant: 'Mitotically active leiomyoma' })), 'UTERUS, fibroid, morcellated myomectomy - MITOTICALLY ACTIVE LEIOMYOMA');
+
+  const lipoMicro = micro(part({ leiomyomaVariant: 'Lipoleiomyoma' }));
+  assert.match(lipoMicro, /Mature adipocytes without lipoblasts or atypia/);
+  assert.equal(dx(part({ leiomyomaVariant: 'Lipoleiomyoma' })), 'UTERUS, fibroid, morcellated myomectomy - LIPOLEIOMYOMA');
+
+  const ivlMicro = micro(part({ leiomyomaVariant: 'Intravenous leiomyomatosis' }));
+  assert.match(ivlMicro, /endothelium-lined vascular spaces/);
+  assert.match(ivlMicro, /hyalinised stroma/);
+  assert.equal(dx(part({ leiomyomaVariant: 'Intravenous leiomyomatosis' })), 'UTERUS, fibroid, morcellated myomectomy - INTRAVENOUS LEIOMYOMATOSIS; see comment');
+  assert.match(run({ leiomyomaVariant: 'Intravenous leiomyomatosis' }).report, /to assess for extension beyond the uterus\./);
+
+  const stumpMicro = micro(part({
+    leiomyomaVariant: 'Smooth muscle tumour of uncertain malignant potential (STUMP)',
+    atypia: 'Focal moderate to severe',
+    mitoticCount: '6',
+    fhIhcPanel: ['p53 aberrant', 'Ki-67 elevated']
+  }));
+  assert.match(stumpMicro, /aberrant p53 expression pattern and an elevated Ki-67 proliferation index/);
+  assert.match(stumpMicro, /smooth muscle tumour of uncertain malignant potential \(STUMP\); see comment\.$/);
+  assert.doesNotMatch(stumpMicro, /There is no evidence of malignancy/);
+  assert.equal(
+    dx(part({ leiomyomaVariant: 'Smooth muscle tumour of uncertain malignant potential (STUMP)', atypia: 'Focal moderate to severe' })),
+    'UTERUS, fibroid, morcellated myomectomy - SMOOTH MUSCLE TUMOUR OF UNCERTAIN MALIGNANT POTENTIAL (STUMP); see comment'
+  );
+
+  // Legacy saved payload without leiomyomaVariant or fhIhcPanel generates identically to defaults.
+  const legacy = { label: 'A', values: { procedure: MM, leiomyoma: 'Present', leiomyomaType: 'Usual', changes: [], atypia: 'None', tumourNecrosis: 'Not identified', fhIhc: 'Not performed' } };
+  assert.equal(gen.microscopy(legacy), gen.microscopy(part({})));
+});
+
+test('enrichment checks: HLRCC genetic counselling, STUMP/IVL sampling & follow-up, bizarre nuclei evaluation', () => {
+  const issues = (values) => gen.validate(part(values));
+
+  const fhVarIssues = issues({ leiomyomaVariant: 'Fumarate hydratase (FH)-deficient leiomyoma', blocks: '6' });
+  assert.ok(fhVarIssues.some((m) => m.level === 'warn' && /genetic counselling/i.test(m.message) && /HLRCC/.test(m.message)));
+
+  const fhIhcIssues = issues({ fhIhcPanel: ['2SC diffuse nuclear and cytoplasmic positivity'], blocks: '6' });
+  assert.ok(fhIhcIssues.some((m) => m.level === 'warn' && /FH germline testing/i.test(m.message) && /HLRCC/.test(m.message)));
+
+  const stumpIssues = issues({
+    leiomyomaVariant: 'Smooth muscle tumour of uncertain malignant potential (STUMP)',
+    atypia: 'Focal moderate to severe',
+    blocks: '12'
+  });
+  assert.ok(stumpIssues.some((m) => m.level === 'warn' && /thorough sampling/i.test(m.message) && /leiomyosarcoma/i.test(m.message) && /follow-up/i.test(m.message)));
+
+  const ivlIssues = issues({ leiomyomaVariant: 'Intravenous leiomyomatosis', blocks: '10' });
+  assert.ok(ivlIssues.some((m) => m.level === 'warn' && /Intravenous leiomyomatosis/i.test(m.message) && /leiomyosarcoma/i.test(m.message)));
+
+  const ivlLegacyIssues = issues({ leiomyomaType: IVL, blocks: '10' });
+  assert.ok(ivlLegacyIssues.some((m) => m.level === 'warn' && /Intravenous leiomyomatosis/i.test(m.message)));
+
+  const bizarreIssues = issues({ leiomyomaVariant: 'Leiomyoma with bizarre nuclei (symplastic)', blocks: '10' });
+  assert.ok(bizarreIssues.some((m) => m.level === 'info' && /mitotic index/i.test(m.message) && /coagulative tumour cell necrosis/i.test(m.message) && /FH\/2SC/i.test(m.message)));
+});
