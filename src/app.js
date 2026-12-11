@@ -41,7 +41,7 @@ import {
   normalisePathExamCatalog, normalisePathExamState, indexPathExamCatalog, matchEntityToCatalog,
   overrideKeyFor, fetchLiveCatalog, pushScanFlag, loadEntityCatalog
 } from './pathexam.js';
-import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, vertexExtract, vertexAudit, vertexDraft, vertexIhc, describeVertexStatus, VERTEX_PROOFREAD_SYSTEM_PROMPT } from './vertexai.js';
+import { loadVertexSettings, saveVertexSettings, vertexStatus, vertexProofread, vertexExtract, vertexAudit, vertexReviewChat, vertexDraft, vertexIhc, describeVertexStatus, VERTEX_PROOFREAD_SYSTEM_PROMPT } from './vertexai.js';
 import { isAuditEligible, hasCpcContext, AUDIT_RESPONSE_SCHEMA, buildAuditPrompt, parseAuditReply, vetAuditFindings, applyAuditFieldPatch, makeAuditRecord, auditChangedSections } from './aiaudit.js';
 import { spliceEditedBlocks } from './reconcile.js';
 import {
@@ -49,7 +49,12 @@ import {
   HOLD_REASONS, partStatusOf, partTagFor, partHoldReasonsOf, togglePartHoldReason, partPendingStainsOf,
   formatPartHoldDetail, summarisePartStatuses, nextPendingPartIndex
 } from './readiness.js';
-import { FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, mergeAiRules, formatAiRules, appendRulesToSystem, loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload } from './aifeedback.js';
+import {
+  FLAG_REASONS, loadAiRules, saveAiRules, addAiRule, formatAiRules, appendRulesToSystem,
+  loadScopedAiRules, saveScopedAiRules, addScopedAiRule, toggleScopedAiRule, deleteScopedAiRule,
+  mergeScopedAiRules, filterRulesForCase, loadEnforceBritish, saveEnforceBritish,
+  loadAiLog, clearAiLog, recordAiEvent, formatAiLogSummary, exportAiLogPayload
+} from './aifeedback.js';
 import { loadFestivePrefs, saveFestivePrefs, getFestiveTheme, formatFestiveToast } from './festive-data.js';
 
 function triggerStaleReleaseRecovery() {
@@ -167,6 +172,18 @@ let refDrawerMod = null;
 const loadRefDrawer = makeLazyLoader(async () => {
   refDrawerMod = await import('./refdrawer.js');
   return refDrawerMod;
+});
+
+let reviewChatMod = null;
+const loadReviewChat = makeLazyLoader(async () => {
+  reviewChatMod = await import('./reviewchat.js');
+  return reviewChatMod;
+});
+
+let reviewDrawerMod = null;
+const loadReviewDrawer = makeLazyLoader(async () => {
+  reviewDrawerMod = await import('./reviewdrawer.js');
+  return reviewDrawerMod;
 });
 
 // Festive / Seasonal Mode visual engine (src/festive.js) loads lazily only when enabled or opened,
@@ -405,6 +422,8 @@ const nodes = {
   blocks: $('#report-blocks'),
   refDrawer: $('#ref-drawer'),
   refDrawerBackdrop: $('#ref-drawer-backdrop'),
+  reviewDrawer: $('#review-drawer'),
+  reviewDrawerBackdrop: $('#review-drawer-backdrop'),
   copyDx: $('#btn-copy-dx'),
   copyReport: $('#btn-copy-report'),
   revertAll: $('#btn-revert-edits'),
@@ -695,6 +714,7 @@ function setCase(caseState, activePart = 0) {
   state.holdStainTrayOpen.clear();
   clearLisDuplicateBanner();
   closeAccessionDropdown();
+  resetReviewDrawerSession();
   state.activePart = Math.min(activePart, caseState.parts.length - 1);
   render();
 }
@@ -1254,13 +1274,19 @@ function initHeaderElevation() {
 document.addEventListener('click', (e) => { if (sysmenu.open && !e.target.closest('.sys')) closeSysmenu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sysmenu.open) closeSysmenu(); });
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || !refDrawerState.open) return;
+  if (e.key !== 'Escape') return;
   if (document.querySelector('dialog[open]')) return;
   if (e.target?.closest?.('.block.editing')) return;
-  e.preventDefault();
-  closeReferenceDrawer();
+  if (refDrawerState.open) {
+    e.preventDefault();
+    closeReferenceDrawer();
+  } else if (reviewDrawerState.open) {
+    e.preventDefault();
+    closeReviewDrawer();
+  }
 });
 nodes.refDrawerBackdrop?.addEventListener('click', () => closeReferenceDrawer());
+nodes.reviewDrawerBackdrop?.addEventListener('click', () => closeReviewDrawer());
 
 // ---------- template palette (Cmd/Ctrl-K, "/", Resections ▾) ----------
 const palette = { mode: {}, items: [], index: 0 };
@@ -1620,6 +1646,7 @@ function openReferenceDrawer(part, fieldId, { toggle = true } = {}) {
     closeReferenceDrawer();
     return;
   }
+  closeReviewDrawer({ rerender: false });
   const switching = refDrawerState.partLabel !== part.label || refDrawerState.fieldId !== fieldId;
   refDrawerState.open = true;
   refDrawerState.partLabel = part.label;
@@ -3657,9 +3684,15 @@ function openPathwayChart(i, opts = {}) {
 }
 
 // ---------- Live AI preferences & PHI-free telemetry helpers (src/aifeedback.js) ----------
-const withAiRules = (system) => appendRulesToSystem(system, loadAiRules());
+function activeCaseRuleTexts() {
+  const scs = state.caseState ? schemasInUse() : [];
+  const templateIds = [...new Set(scs.map((s) => s?.id).filter(Boolean))];
+  const systems = [...new Set(scs.map((s) => s?.system).filter(Boolean))];
+  return filterRulesForCase(loadScopedAiRules(), { templateIds, systems }).map((r) => r.text);
+}
+const withAiRules = (system) => appendRulesToSystem(system, activeCaseRuleTexts());
 const withProofRules = (prompt) => {
-  const rules = loadAiRules();
+  const rules = activeCaseRuleTexts();
   return rules.length ? `${prompt}\n\n[CONSULTANT PERSONAL PREFERENCES]\n${rules.map((r) => `- ${r}`).join('\n')}` : prompt;
 };
 const activeTemplateId = () => (state.caseState?.parts?.[state.activePart] ? templateIdOf(state.caseState, activePart()) : '');
@@ -3680,12 +3713,14 @@ async function syncAiRulesFromDrive() {
   setAiRulesStatus('Syncing personal AI rules with Google Drive…');
   try {
     const remote = await loadDriveAiRules(state.config, gfetchQuiet);
-    const local = loadAiRules();
-    const merged = mergeAiRules(local, remote.rules);
-    const localChanged = merged.length !== local.length || merged.some((r, i) => r !== local[i]);
-    const remoteChanged = !remote.found || merged.length !== remote.rules.length || merged.some((r, i) => r !== remote.rules[i]);
+    const local = loadScopedAiRules();
+    const merged = mergeScopedAiRules(local, remote.rules);
+    const sameList = (a, b) => a.length === b.length && a.every((r, i) => r.id === b[i]?.id && r.text === b[i]?.text && r.scope === b[i]?.scope && r.enabled === b[i]?.enabled);
+    const remoteNorm = mergeScopedAiRules([], remote.rules);
+    const localChanged = !sameList(merged, local);
+    const remoteChanged = !remote.found || !sameList(merged, remoteNorm);
     if (localChanged) {
-      saveAiRules(merged);
+      saveScopedAiRules(merged);
       if ($('#cfg-aiRules') && nodes.dlgSettings?.open) $('#cfg-aiRules').value = formatAiRules(merged);
       if (state.caseState) renderReport();
     }
@@ -3702,16 +3737,17 @@ async function syncAiRulesFromDrive() {
   }
 }
 
-async function pushAiRulesToDrive(rules) {
+async function pushAiRulesToDrive(rules = loadScopedAiRules()) {
   if (!isSignedIn() || !state.config?.clientId) {
     setAiRulesStatus('Saved locally on this browser (sign in to Google Drive to sync across computers).');
     return;
   }
   setAiRulesStatus('Saving personal AI rules to Google Drive…');
   try {
-    await saveDriveAiRules(state.config, rules, gfetchQuiet);
+    const payload = Array.isArray(rules) && rules.every((r) => typeof r === 'string') ? loadScopedAiRules() : rules;
+    await saveDriveAiRules(state.config, payload, gfetchQuiet);
     aiRulesSync.synced = true;
-    setAiRulesStatus(`Synced with Google Drive (${rules.length} rule${rules.length === 1 ? '' : 's'})`);
+    setAiRulesStatus(`Synced with Google Drive (${payload.length} rule${payload.length === 1 ? '' : 's'})`);
   } catch (err) {
     if (err?.status === 401) renderAccount();
     setAiRulesStatus('Saved locally (Google Drive sync failed; will retry on next save).');
@@ -4956,6 +4992,623 @@ function renderBlockLines(text, changedIdx) {
   return frag;
 }
 
+// ---------- Slide-over Review & Proofread Drawer + Full-Report Live Proofread Preview ----------
+const reviewDrawerState = {
+  open: false,
+  tab: 'chat', // 'chat' | 'checks' | 'prefs'
+  tier: 'neon', // 'neon' | 'fast'
+  previewMode: 'tracked', // 'tracked' | 'clean' | 'original'
+  caseState: null,
+  messages: [],
+  tickedIds: new Set(),
+  seenRuleIds: new Set(),
+  appliedIds: new Set(),
+  dismissedIds: new Set(),
+  dismissedNotes: [],
+  savedRuleCards: new Set(),
+  dismissedRuleCards: new Set(),
+  undoStack: [],
+  busy: false,
+  abortCtrl: null,
+  error: '',
+  notice: '',
+  hoverSection: '',
+  composerDraft: '',
+  prefDraft: '',
+  prefScope: 'global',
+  prefsFilter: 'active',
+  scrollToBottom: false
+};
+
+function hideReviewDrawerDom() {
+  if (nodes.reviewDrawer) {
+    nodes.reviewDrawer.hidden = true;
+    nodes.reviewDrawer.replaceChildren();
+  }
+  if (nodes.reviewDrawerBackdrop) nodes.reviewDrawerBackdrop.hidden = true;
+  if (nodes.cols?.histo) nodes.cols.histo.classList.remove('is-review-drawer-open');
+  if (nodes.workspace) delete nodes.workspace.dataset.reviewDrawer;
+  setPreviewHoverSection('');
+}
+
+function resetReviewDrawerSession() {
+  if (reviewDrawerState.abortCtrl) {
+    try { reviewDrawerState.abortCtrl.abort(); } catch { /* ignore */ }
+  }
+  reviewDrawerState.open = false;
+  reviewDrawerState.tab = 'chat';
+  reviewDrawerState.previewMode = 'tracked';
+  reviewDrawerState.caseState = state.caseState || null;
+  reviewDrawerState.messages = [];
+  reviewDrawerState.tickedIds = new Set();
+  reviewDrawerState.seenRuleIds = new Set();
+  reviewDrawerState.appliedIds = new Set();
+  reviewDrawerState.dismissedIds = new Set();
+  reviewDrawerState.dismissedNotes = [];
+  reviewDrawerState.savedRuleCards = new Set();
+  reviewDrawerState.dismissedRuleCards = new Set();
+  reviewDrawerState.undoStack = [];
+  reviewDrawerState.busy = false;
+  reviewDrawerState.abortCtrl = null;
+  reviewDrawerState.error = '';
+  reviewDrawerState.notice = '';
+  reviewDrawerState.hoverSection = '';
+  reviewDrawerState.composerDraft = '';
+  reviewDrawerState.prefDraft = '';
+  reviewDrawerState.scrollToBottom = false;
+  hideReviewDrawerDom();
+}
+
+function setPreviewHoverSection(sectionKey) {
+  reviewDrawerState.hoverSection = sectionKey || '';
+  if (!nodes.blocks) return;
+  for (const blk of nodes.blocks.querySelectorAll('.block[data-block-key]')) {
+    blk.classList.toggle('is-preview-focus', Boolean(sectionKey) && blk.dataset.blockKey === sectionKey);
+  }
+}
+
+function closeReviewDrawer({ rerender = true } = {}) {
+  if (!reviewDrawerState.open) {
+    hideReviewDrawerDom();
+    return;
+  }
+  reviewDrawerState.open = false;
+  hideReviewDrawerDom();
+  if (rerender && state.caseState) renderReport();
+}
+
+async function openReviewDrawer(tab = 'chat', { autoRun = false } = {}) {
+  if (!state.caseState) return;
+  if (reviewDrawerState.caseState !== state.caseState) {
+    resetReviewDrawerSession();
+    reviewDrawerState.caseState = state.caseState;
+  }
+  closeReferenceDrawer({ rerender: false });
+  if (state.hiddenCols.histo) toggleColumn('histo');
+  if (tab && ['chat', 'checks', 'prefs'].includes(tab)) reviewDrawerState.tab = tab;
+  reviewDrawerState.open = true;
+  if (nodes.cols?.histo) nodes.cols.histo.classList.add('is-review-drawer-open');
+  if (nodes.workspace) nodes.workspace.dataset.reviewDrawer = 'true';
+  if (nodes.reviewDrawer) nodes.reviewDrawer.hidden = false;
+  if (nodes.reviewDrawerBackdrop) nodes.reviewDrawerBackdrop.hidden = false;
+
+  if (!reviewChatMod || !reviewDrawerMod) {
+    if (nodes.reviewDrawer) {
+      nodes.reviewDrawer.replaceChildren(el('div', { class: 'ref-drawer-loading', text: 'Loading Review & Proofread\u2026' }));
+    }
+    try {
+      await Promise.all([loadReviewChat(), loadReviewDrawer()]);
+    } catch (err) {
+      if (nodes.reviewDrawer) {
+        nodes.reviewDrawer.replaceChildren(el('p', { class: 'rv-error', text: `Could not load Review drawer: ${err.message}` }));
+      }
+      return;
+    }
+  }
+  renderReport();
+  if (autoRun && aiEnabled() && proofTarget().useVertex && !reviewDrawerState.busy && !reviewDrawerState.messages.length) {
+    runReviewChatTurn('');
+  }
+}
+
+/** Collect all open actionable Review items (Chat items + deterministic rule items when not using legacy Han Slide). */
+function collectReviewItems(ruleItems = []) {
+  const useLegacy = aiEnabled() && !proofTarget().useVertex;
+  const chatItems = (reviewDrawerState.messages || [])
+    .flatMap((m) => m.items || [])
+    .filter((it) => !reviewDrawerState.appliedIds.has(it.id) && !reviewDrawerState.dismissedIds.has(it.id));
+  const ruleConverted = !useLegacy && reviewChatMod
+    ? reviewChatMod.ruleItemsToReviewItems(ruleItems).filter((it) => !reviewDrawerState.appliedIds.has(it.id) && !reviewDrawerState.dismissedIds.has(it.id))
+    : [];
+  for (const it of ruleConverted) {
+    if (!reviewDrawerState.seenRuleIds.has(it.id)) {
+      reviewDrawerState.seenRuleIds.add(it.id);
+      if (it.defaultTicked) reviewDrawerState.tickedIds.add(it.id);
+    }
+  }
+  return { chatItems, ruleConverted, all: [...ruleConverted, ...chatItems] };
+}
+
+/** Render full untruncated inline word-diff `<del>` / `<ins>` for Live Proofread Preview. */
+function renderDiffPre(diffEntry) {
+  const frag = document.createDocumentFragment();
+  const base = diffEntry?.before || '';
+  let last = 0;
+  for (const h of diffEntry?.hunks || []) {
+    if (h.from > last) frag.append(highlightParts(base.slice(last, h.from)));
+    const oldTxt = base.slice(h.from, h.to);
+    if (oldTxt) frag.append(el('del', { class: 'lp-del', text: oldTxt }));
+    if (h.text) frag.append(el('ins', { class: 'lp-ins', text: h.text }));
+    last = h.to;
+  }
+  if (last < base.length) frag.append(highlightParts(base.slice(last)));
+  return frag;
+}
+
+/** Compact single-row Report launcher bar replacing the stacked Readiness/Proofread/Audit boxes. */
+function renderCompactReviewBar({ readiness, issues, out, proofViewData }) {
+  const tone = readiness?.tone || 'pending';
+  const isPending = !readiness || readiness.score === null || readiness.band === 'pending';
+  const scoreText = isPending ? '\u2014' : `${readiness.score}/100`;
+  const labelText = readiness?.label || 'Drafting';
+
+  const bar = el('div', { id: 'report-review-bar', class: `report-review-bar is-${tone}`, role: 'region', 'aria-label': 'Review and readiness summary' });
+  const left = el('div', { class: 'report-review-bar-left' });
+
+  left.append(el('button', {
+    type: 'button',
+    class: 'rrb-score-btn',
+    title: 'Open Readiness & Checks',
+    onclick: () => openReviewDrawer('checks')
+  },
+  el('span', { class: `readiness-pill is-${tone}`, text: scoreText }),
+  el('span', { class: 'rrb-label', text: labelText })));
+
+  const errCount = issues.filter((i) => i.level === 'error').length;
+  const warnCount = issues.filter((i) => i.level === 'warn').length;
+  if (errCount + warnCount > 0) {
+    left.append(el('button', {
+      type: 'button',
+      class: `rrb-meta-chip${errCount ? ' is-alert' : ' is-warn'}`,
+      text: errCount ? `${errCount} fix${warnCount ? ` \u00b7 ${warnCount} review` : ''}` : `${warnCount} check${warnCount === 1 ? '' : 's'}`,
+      title: 'Inspect engine checks',
+      onclick: () => openReviewDrawer('checks')
+    }));
+  }
+
+  const reconPending = (out?.reconciliation?.items || []).filter((it) => it.status === 'needs-sync').length;
+  if (reconPending > 0) {
+    left.append(el('button', {
+      type: 'button',
+      class: 'rrb-meta-chip is-warn',
+      text: `${reconPending} to sync`,
+      title: 'Open multi-part reconciliation',
+      onclick: () => openReviewDrawer('checks')
+    }));
+  }
+
+  const chatOpenCount = (reviewDrawerState.messages || [])
+    .flatMap((m) => m.items || [])
+    .filter((it) => !reviewDrawerState.appliedIds.has(it.id) && !reviewDrawerState.dismissedIds.has(it.id)).length;
+  const legacyOpenCount = proofViewData?.items?.length || 0;
+  const openAiItems = chatOpenCount || legacyOpenCount;
+  const busyNow = reviewDrawerState.busy || (state.proof.busy && state.proof.caseState === state.caseState) || (state.audit.busy && state.audit.caseState === state.caseState);
+
+  if (busyNow) {
+    left.append(el('button', {
+      type: 'button',
+      class: 'rrb-meta-chip is-ai',
+      text: reviewDrawerState.busy ? 'Neon HIGH reviewing\u2026' : 'Proofreading\u2026',
+      onclick: () => openReviewDrawer('chat')
+    }));
+  } else if (openAiItems > 0) {
+    left.append(el('button', {
+      type: 'button',
+      class: 'rrb-meta-chip is-ai',
+      text: `${openAiItems} review item${openAiItems === 1 ? '' : 's'}`,
+      onclick: () => openReviewDrawer('chat')
+    }));
+  }
+
+  const right = el('div', { class: 'report-review-bar-right' });
+  if (reviewDrawerState.undoStack.length > 0 && !reviewDrawerState.open) {
+    right.append(el('button', {
+      type: 'button',
+      class: 'btn ghost small',
+      text: 'Undo',
+      title: 'Revert the last applied Review change',
+      onclick: () => undoReviewApplyAction()
+    }));
+  }
+  right.append(el('button', {
+    type: 'button',
+    id: 'btn-open-review',
+    class: `btn small rrb-open-btn${reviewDrawerState.open ? ' is-open' : ' ai-btn'}`,
+    'aria-expanded': String(reviewDrawerState.open),
+    text: reviewDrawerState.open ? 'Back to form' : 'Review & Chat',
+    title: reviewDrawerState.open ? 'Close Review drawer and return to Part form (Esc)' : 'Open Review, Readiness & Neon HIGH Proofread Chat',
+    onclick: () => { if (reviewDrawerState.open) closeReviewDrawer(); else openReviewDrawer('chat'); }
+  }));
+
+  bar.append(left, right);
+  return bar;
+}
+
+/** Sticky Live Proofread Preview banner at top of #report-blocks whenever ticked items are previewing. */
+function renderPreviewBanner(livePreview, tickedItems) {
+  if (!livePreview || !livePreview.appliedCount) return null;
+  const mode = reviewDrawerState.previewMode || 'tracked';
+  const n = livePreview.appliedCount;
+  const changedN = livePreview.changedKeys.length;
+  return el('div', { id: 'report-preview-bar', class: 'report-preview-bar', role: 'region', 'aria-label': 'Live proofread preview controls' },
+    el('div', { class: 'rpb-left' },
+      el('span', { class: 'rpb-eyebrow', text: 'Live Proofread Preview' }),
+      el('span', { class: 'rpb-count', text: `${n} ticked fix${n === 1 ? '' : 'es'} across ${changedN} block${changedN === 1 ? '' : 's'}` }),
+      livePreview.factCount > 0
+        ? el('span', { class: 'rpb-fact-pill', text: `${livePreview.factCount} clinical change${livePreview.factCount === 1 ? '' : 's'}` })
+        : null
+    ),
+    el('div', { class: 'rpb-controls' },
+      el('div', { class: 'rpb-seg', role: 'group', 'aria-label': 'Preview diff mode' },
+        ...[
+          { id: 'tracked', label: 'Tracked' },
+          { id: 'clean', label: 'Clean' },
+          { id: 'original', label: 'Original' }
+        ].map((m) => el('button', {
+          type: 'button',
+          class: `rpb-seg-btn${mode === m.id ? ' is-active' : ''}`,
+          'aria-pressed': String(mode === m.id),
+          text: m.label,
+          onclick: () => { reviewDrawerState.previewMode = m.id; renderReport(); }
+        }))
+      ),
+      el('button', {
+        type: 'button',
+        class: 'btn primary small rpb-apply-btn',
+        text: `Apply ticked (${n})`,
+        onclick: () => applyReviewItemsAction(tickedItems)
+      })
+    )
+  );
+}
+
+/** Execute an opening review or interactive chat turn via Gemini 4 Neon (HIGH) or Fast tier. */
+async function runReviewChatTurn(userMessage = '') {
+  const cs = state.caseState;
+  if (!cs || !state.lastOut) return;
+  if (!aiEnabled()) {
+    toast('Enable AI assistants in Settings first');
+    return;
+  }
+  const target = proofTarget();
+  if (!target.useVertex) {
+    // Local Han Slide backend: run classic PPLX 27B proofread directly inside drawer
+    runProofread();
+    return;
+  }
+  if (reviewDrawerState.busy) {
+    toast('Review is already running');
+    return;
+  }
+
+  const mod = await loadReviewChat();
+  const isFollowUp = Boolean(String(userMessage || '').trim());
+  const phi = mod.checkChatPhi({ caseState: cs, userMessage });
+  if (phi.length && !window.confirm(`Possible patient identifiers detected:\n\n${phi.join('\n')}\n\nSend to Vertex AI anyway?`)) {
+    return;
+  }
+
+  const token = await getToken(state.config, { interactive: false }).catch(() => '');
+  if (!token) {
+    reviewDrawerState.error = 'Sign in to Google first to use Gemini Review & Proofread Chat.';
+    renderReport();
+    toast('Sign in to Google first');
+    return;
+  }
+
+  const sections = reportSections(state.lastOut);
+  const req = mod.buildReviewChatPrompt({
+    caseState: cs,
+    parts: cs.parts,
+    schemaFor: (p) => schemaOf(p),
+    sections,
+    reconciliation: state.lastOut?.reconciliation,
+    edited: state.lastOut?.edited,
+    messages: reviewDrawerState.messages,
+    userMessage,
+    dismissedNotes: reviewDrawerState.dismissedNotes,
+    isOpeningReview: !isFollowUp
+  });
+  if (req.error) {
+    reviewDrawerState.error = req.error;
+    renderReport();
+    return;
+  }
+
+  if (isFollowUp) {
+    reviewDrawerState.messages.push({ id: `u_${Date.now()}`, role: 'user', text: userMessage.trim() });
+  }
+  reviewDrawerState.busy = true;
+  reviewDrawerState.error = '';
+  reviewDrawerState.notice = '';
+  reviewDrawerState.scrollToBottom = true;
+  const ctrl = new AbortController();
+  reviewDrawerState.abortCtrl = ctrl;
+  renderReport();
+
+  try {
+    const allowShorten = isFollowUp && /\b(tighten|shorten|concise|condense|trim|remove|delete|drop)\b/i.test(userMessage);
+    const ans = await vertexReviewChat({
+      system: withAiRules(req.system),
+      prompt: req.prompt,
+      responseSchema: mod.REVIEW_CHAT_RESPONSE_SCHEMA,
+      tier: reviewDrawerState.tier,
+      proxyUrl: target.proxyUrl,
+      token,
+      signal: ctrl.signal
+    });
+    if (state.caseState !== cs) return;
+
+    const parsed = mod.parseReviewChatReply(ans.text, ans.finishReason || '');
+    if (!parsed.readable) {
+      throw new Error('Gemini returned an unreadable review reply; try again.');
+    }
+    const vetted = mod.vetReviewChatReply(parsed, {
+      parts: cs.parts,
+      schemaFor: (p) => schemaOf(p),
+      sections,
+      terms: proofTerms(),
+      isFollowUp,
+      allowShorten
+    });
+
+    const msgId = `a_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const modelLabel = ans.model
+      ? `${ans.model}${ans.thinkingLevel ? ` \u00b7 ${ans.thinkingLevel}` : ''}`
+      : (reviewDrawerState.tier === 'fast' ? 'Gemini 3.8 Flash \u00b7 LOW' : 'Gemini 4 Neon \u00b7 HIGH');
+
+    reviewDrawerState.messages.push({
+      id: msgId,
+      role: 'assistant',
+      text: vetted.reply,
+      verdict: vetted.verdict,
+      items: vetted.items,
+      rememberRule: vetted.rememberRule,
+      modelLabel,
+      seconds: ans.seconds || 0,
+      truncated: vetted.truncated
+    });
+
+    for (const it of vetted.items) {
+      if (it.defaultTicked) reviewDrawerState.tickedIds.add(it.id);
+    }
+
+    reviewDrawerState.scrollToBottom = true;
+    recordAiEvent({
+      workflow: 'review_chat',
+      action: 'run',
+      templateId: activeTemplateId(),
+      model: ans.model || (reviewDrawerState.tier === 'fast' ? 'gemini-3.8-flash' : 'gemini-4-neon'),
+      seconds: ans.seconds || 0,
+      count: vetted.items.length
+    });
+  } catch (err) {
+    if (state.caseState === cs && err?.kind !== 'cancelled') {
+      reviewDrawerState.error = err.message || 'Review request failed.';
+    }
+  } finally {
+    if (reviewDrawerState.abortCtrl === ctrl) reviewDrawerState.abortCtrl = null;
+    if (state.caseState === cs) {
+      reviewDrawerState.busy = false;
+      renderReport();
+    }
+  }
+}
+
+function stopReviewChatTurn() {
+  if (reviewDrawerState.abortCtrl) {
+    try { reviewDrawerState.abortCtrl.abort(); } catch { /* ignore */ }
+    reviewDrawerState.abortCtrl = null;
+  }
+  reviewDrawerState.busy = false;
+  renderReport();
+}
+
+function applyReviewItemsAction(items) {
+  const cs = state.caseState;
+  if (!cs || !reviewChatMod || !Array.isArray(items) || !items.length) return;
+  const res = reviewChatMod.applyReviewItems({ caseState: cs, templates: state.templates, items });
+  if (!res.appliedIds.length) {
+    toast('The report text has changed; nothing applied');
+    renderReport();
+    return;
+  }
+  if (res.snapshot) {
+    reviewDrawerState.undoStack.push({ snapshot: res.snapshot, appliedIds: res.appliedIds, summary: res.summary });
+    if (reviewDrawerState.undoStack.length > 10) reviewDrawerState.undoStack.shift();
+  }
+  for (const id of res.appliedIds) {
+    reviewDrawerState.appliedIds.add(id);
+    reviewDrawerState.tickedIds.delete(id);
+  }
+  if (Number.isInteger(res.lastPartIndex) && res.lastPartIndex >= 0 && res.lastPartIndex < cs.parts.length) {
+    state.activePart = res.lastPartIndex;
+  }
+  reviewDrawerState.notice = res.summary;
+  recordAiEvent({ workflow: 'review_chat', action: 'applied', templateId: activeTemplateId(), count: res.appliedIds.length });
+  markDirty();
+  cacheCase(cs);
+  render();
+  toast(res.summary);
+}
+
+function undoReviewApplyAction() {
+  const cs = state.caseState;
+  const top = reviewDrawerState.undoStack.pop();
+  if (!cs || !top || !reviewChatMod) return;
+  reviewChatMod.restoreReviewSnapshot(cs, top.snapshot);
+  for (const id of top.appliedIds || []) {
+    reviewDrawerState.appliedIds.delete(id);
+  }
+  reviewDrawerState.notice = 'Reverted the last applied Review change.';
+  recordAiEvent({ workflow: 'review_chat', action: 'undone', templateId: activeTemplateId() });
+  markDirty();
+  cacheCase(cs);
+  render();
+  toast('Reverted last applied Review change');
+}
+
+function dismissReviewItemAction(item) {
+  if (!item) return;
+  reviewDrawerState.dismissedIds.add(item.id);
+  reviewDrawerState.tickedIds.delete(item.id);
+  if (item.source === 'rule' && item.rawRule) {
+    dismissProof(item.rawRule);
+    return;
+  }
+  if (item.title) {
+    reviewDrawerState.dismissedNotes = [...new Set([...reviewDrawerState.dismissedNotes, `${item.kind}: ${item.title}`])].slice(-20);
+  }
+  recordAiEvent({ workflow: 'review_chat', action: 'dismissed', templateId: activeTemplateId(), tag: item.kind });
+  renderReport();
+}
+
+function saveScopedRuleAndSync({ text, scope = 'global', fromChip = false } = {}) {
+  let finalText = text;
+  if (fromChip) {
+    const edited = window.prompt('Save personal AI preference rule (syncs to Google Drive):', text);
+    if (edited === null) return false;
+    finalText = edited;
+  }
+  const { rules, added } = addScopedAiRule({ text: finalText, scope });
+  if (added) {
+    if ($('#cfg-aiRules') && nodes.dlgSettings?.open) $('#cfg-aiRules').value = formatAiRules(rules);
+    pushAiRulesToDrive(rules);
+    renderReport();
+    toast(`Saved preference (${rules.length} total)`);
+    return true;
+  }
+  toast('Preference already saved or blank');
+  return false;
+}
+
+function renderReviewDrawer({ out, readiness, issues, proofSections, proofRuleItems, ruleConverted, tickedItems }) {
+  if (!nodes.reviewDrawer || !reviewDrawerState.open || !reviewDrawerMod) return;
+  const aiOn = aiEnabled();
+  const target = proofTarget();
+  const useLegacy = aiOn && !target.useVertex;
+  const legacyProofNode = useLegacy ? renderProofBox(out, { sections: proofSections, ruleItems: proofRuleItems }) : null;
+  const legacyAuditNode = useLegacy ? renderAuditBox(out) : null;
+
+  const parts = state.caseState?.parts || [];
+  const ps = readiness?.partProgress;
+  const partChips = [];
+  if (ps && (ps.hold > 0 || (ps.total > 1 && !ps.allReady))) {
+    parts.forEach((p, idx) => {
+      const st = partStatusOf(p);
+      if (st === 'ready') return;
+      if (st === 'draft' && parts.length <= 1) return;
+      const tag = partTagFor(p, idx);
+      partChips.push({
+        idx,
+        tag,
+        isHold: st === 'hold',
+        label: st === 'hold' ? `(${tag}) ${formatPartHoldDetail(p)}` : `(${tag}) Draft`
+      });
+    });
+  }
+
+  reviewDrawerMod.renderReviewDrawerContent(nodes.reviewDrawer, {
+    el,
+    drawerState: reviewDrawerState,
+    caseState: state.caseState,
+    schemas: schemasInUse(),
+    manifest: state.manifest || [],
+    readiness,
+    engineIssues: issues,
+    ruleReviewItems: ruleConverted,
+    allRules: loadScopedAiRules(),
+    enforceBritish: loadEnforceBritish(),
+    aiRulesStatus: aiRulesSync.status,
+    aiOn,
+    useVertex: target.useVertex,
+    targetModel: target.model,
+    tickedCount: tickedItems.length,
+    canUndo: reviewDrawerState.undoStack.length > 0,
+    legacyProofNode,
+    legacyAuditNode,
+    reconcileNode: renderReconcileBox(out),
+    bridgeNode: renderBridgeCompletenessBox(),
+    blockCheckNode: renderBlockCheckBox(),
+    guidelineNode: renderLivingGuidelineBox(),
+    partProgressMeta: { chips: partChips },
+    onClose: () => closeReviewDrawer(),
+    onSelectTab: (tab) => { reviewDrawerState.tab = tab; renderReport(); },
+    onSelectTier: (tier) => { reviewDrawerState.tier = tier; renderReport(); },
+    onRunReview: () => runReviewChatTurn(''),
+    onSendChat: (msg) => runReviewChatTurn(msg),
+    onStopChat: () => stopReviewChatTurn(),
+    onClearChat: () => {
+      reviewDrawerState.messages = [];
+      reviewDrawerState.tickedIds.clear();
+      reviewDrawerState.appliedIds.clear();
+      reviewDrawerState.error = '';
+      reviewDrawerState.notice = '';
+      renderReport();
+    },
+    onToggleItem: (id, checked) => {
+      if (checked) reviewDrawerState.tickedIds.add(id);
+      else reviewDrawerState.tickedIds.delete(id);
+      renderReport();
+    },
+    onApplySingle: (item) => applyReviewItemsAction([item]),
+    onApplyTicked: () => applyReviewItemsAction(tickedItems),
+    onDismissItem: (item) => dismissReviewItemAction(item),
+    onHoverSection: (sec) => setPreviewHoverSection(sec),
+    onUndo: () => undoReviewApplyAction(),
+    onSaveRememberRule: (msgId, { text, scope }) => {
+      if (saveScopedRuleAndSync({ text, scope })) {
+        reviewDrawerState.savedRuleCards.add(msgId);
+        renderReport();
+      }
+    },
+    onDismissRememberRule: (msgId) => {
+      reviewDrawerState.dismissedRuleCards.add(msgId);
+      renderReport();
+    },
+    onAddRule: (opts) => saveScopedRuleAndSync(opts),
+    onToggleRule: (id, enabled) => {
+      const next = toggleScopedAiRule(id, enabled);
+      pushAiRulesToDrive(next);
+      renderReport();
+    },
+    onDeleteRule: (id) => {
+      const next = deleteScopedAiRule(id);
+      pushAiRulesToDrive(next);
+      renderReport();
+      toast('Deleted preference rule');
+    },
+    onToggleEnforceBritish: (on) => {
+      saveEnforceBritish(on);
+      renderReport();
+      toast(on ? 'Deterministic checks now flag American spelling' : 'Transatlantic UK + US spelling accepted');
+    },
+    onSetPrefsFilter: (f) => { reviewDrawerState.prefsFilter = f; renderReport(); },
+    onJumpField: (fieldId) => {
+      closeReviewDrawer({ rerender: true });
+      queueMicrotask(() => {
+        focusFieldNode(nodes.panel.querySelector(`.field[data-field="${CSS.escape(fieldId)}"]`)
+          || nodes.macroPanel.querySelector(`.field[data-field="${CSS.escape(fieldId)}"]`));
+      });
+    },
+    onJumpPart: (idx) => {
+      closeReviewDrawer({ rerender: false });
+      jumpToPart(idx);
+    },
+    onOpenSettings: () => openSettings()
+  });
+}
+
 function renderReport() {
   const prev = state.lastOutCase === state.caseState ? state.lastOut : null;
   let out;
@@ -4973,22 +5626,6 @@ function renderReport() {
   state.lastOutCase = state.caseState;
   const tagFor = (key) => ({ lis: 'from LIS', merged: '+ typed text', edited: 'edited' }[out.source?.[key]] || '');
   const biomarkerOnly = () => schemasInUse().every((s) => s.kind === 'biomarker');
-  const blocks = [
-    ['specimens', 'Specimens', out.specimens],
-    ['macro', 'Macroscopic description', out.macro],
-    ['blockKey', 'Block key', out.blockKey],
-    ['intraop', 'Intraoperative consultation', out.intraop],
-    ['microscopy', out.microscopyHeading ? out.microscopyHeading.charAt(0) + out.microscopyHeading.slice(1).toLowerCase() : 'Microscopic examination', out.microscopy],
-    ['molecular', 'Molecular findings', out.molecular],
-    ['diagnosis', 'Diagnosis', out.diagnosis],
-    ['comment', 'Comment', out.comment]
-    // An empty specimens / microscopy / diagnosis block is kept as an editable box to type into. The
-    // exception is a template that has no microscopy to write: a biomarker report is a result block
-    // against a section already reported elsewhere, so an empty MICROSCOPIC EXAMINATION heading there
-    // is a box nobody can fill rather than a prompt. Molecular findings is the other way round: kept
-    // empty for a biomarker report, where the results go, and absent everywhere else.
-  ].filter(([key, , text]) => text || out.edited?.[key]
-    || (key === 'microscopy' ? !biomarkerOnly() : key === 'molecular' ? biomarkerOnly() : ['specimens', 'diagnosis'].includes(key)));
   const issues = [...(out.issues || []), ...patchIssues(out)];
   // Checks collapse to their one-line count so the report starts at the top of the column; an issue that
   // names a field is clickable and focuses it. The open state is remembered between cases.
@@ -5008,7 +5645,7 @@ function renderReport() {
   const auditMine = state.audit.caseState === state.caseState;
   const blockMine = state.blockCheck.caseState === state.caseState;
   const proofSections = reportSections(out);
-  const proofRuleItems = ruleChecks(proofSections);
+  const proofRuleItems = ruleChecks(proofSections, { transatlantic: !loadEnforceBritish() });
   const readiness = computeReadiness({
     caseState: state.caseState,
     out,
@@ -5035,13 +5672,61 @@ function renderReport() {
   }
   renderCaseId();
   renderWishlistBadge(out);
-  const checks = [renderReadinessBox(readiness), checksBox, renderLivingGuidelineBox(), renderBridgeCompletenessBox(), renderReconcileBox(out), renderProofBox(out, { sections: proofSections, ruleItems: proofRuleItems }), renderAuditBox(out), renderBlockCheckBox()].filter(Boolean);
+
+  // Full-report Live Proofread Preview when #review-drawer is open and items are ticked
+  const reviewItems = reviewDrawerState.open ? collectReviewItems(proofRuleItems) : { chatItems: [], ruleConverted: [], all: [] };
+  const tickedItems = reviewDrawerState.open
+    ? reviewItems.all.filter((it) => it.actionable && reviewDrawerState.tickedIds.has(it.id))
+    : [];
+  const livePreview = reviewDrawerState.open && reviewChatMod && tickedItems.length > 0
+    ? reviewChatMod.computeLivePreview({ caseState: state.caseState, templates: state.templates, tickedItems, baseOut: out })
+    : null;
+  const previewOut = livePreview?.previewOut || out;
+
+  const blocks = [
+    ['specimens', 'Specimens', out.specimens],
+    ['macro', 'Macroscopic description', out.macro],
+    ['blockKey', 'Block key', out.blockKey],
+    ['intraop', 'Intraoperative consultation', out.intraop],
+    ['microscopy', out.microscopyHeading ? out.microscopyHeading.charAt(0) + out.microscopyHeading.slice(1).toLowerCase() : 'Microscopic examination', out.microscopy],
+    ['molecular', 'Molecular findings', out.molecular],
+    ['diagnosis', 'Diagnosis', out.diagnosis],
+    ['comment', 'Comment', out.comment]
+  ].filter(([key, , text]) => text || previewOut?.[key] || out.edited?.[key]
+    || (key === 'microscopy' ? !biomarkerOnly() : key === 'molecular' ? biomarkerOnly() : ['specimens', 'diagnosis'].includes(key)));
+
+  const proofViewData = proofView(out, { sections: proofSections, ruleItems: proofRuleItems });
+  const compactBar = renderCompactReviewBar({ readiness, issues, out, proofViewData });
+  const previewBanner = livePreview?.appliedCount ? renderPreviewBanner(livePreview, tickedItems) : null;
+  const headerBoxes = reviewDrawerState.open
+    ? [compactBar, previewBanner].filter(Boolean)
+    : [compactBar, checksBox, renderLivingGuidelineBox()].filter(Boolean);
   const footerBoxes = [renderIhcBox(out)].filter(Boolean);
+
   nodes.blocks.replaceChildren(
-    ...checks,
-    ...blocks.map(([key, name, text]) => renderBlock(key, name, text, tagFor(key), out, prev ? diffLineIndices(prev[key], text) : null)),
+    ...headerBoxes,
+    ...blocks.map(([key, name, text]) => renderBlock(
+      key,
+      name,
+      text,
+      tagFor(key),
+      out,
+      prev ? diffLineIndices(prev[key], text) : null,
+      livePreview
+    )),
     ...footerBoxes
   );
+  if (reviewDrawerState.open) {
+    renderReviewDrawer({
+      out,
+      readiness,
+      issues,
+      proofSections,
+      proofRuleItems,
+      ruleConverted: reviewItems.ruleConverted,
+      tickedItems
+    });
+  }
   const edits = Object.keys(state.caseState.edits || {}).length;
   nodes.revertAll.hidden = edits === 0;
   nodes.revertAll.textContent = `Revert ${edits === 1 ? 'edit' : `${edits} edits`}`;
@@ -5050,8 +5735,13 @@ function renderReport() {
   renderColRails();
 }
 
-/** One report block: heading with tags, Copy and Edit / Revert; the text or, while editing, a textarea. */
-function renderBlock(key, name, text, tag, out, changedIdx = null) {
+/** One report block: heading with tags, Copy and Edit / Revert; full-size live diff when previewing. */
+function renderBlock(key, name, text, tag, out, changedIdx = null, livePreview = null) {
+  const previewMode = reviewDrawerState.previewMode || 'tracked';
+  const diffEntry = livePreview?.diffByBlock?.[key] || null;
+  const previewActive = Boolean(diffEntry && previewMode !== 'original');
+  const displayText = previewActive && previewMode === 'clean' ? (livePreview.previewOut?.[key] ?? text) : text;
+
   const h3 = el('h3', { text: name });
   if (tag) h3.append(' ', el('span', { class: `tag ${tag === 'edited' ? 'tag-edited' : ''}`, text: tag }));
   // Changes accepted from proofreading that no form field gives, kept over the form's text.
@@ -5059,6 +5749,12 @@ function renderBlock(key, name, text, tag, out, changedIdx = null) {
   if (patched) {
     const n = patched.applied + patched.missed.length;
     h3.append(' ', el('span', { class: 'tag tag-proof', text: 'proofread changes', title: `${n === 1 ? 'A change' : `${n} changes`} accepted from proofreading, kept over the text the form gives. The block still follows the form.` }));
+  }
+  if (previewActive) {
+    h3.append(' ', el('span', {
+      class: 'tag tag-preview',
+      text: previewMode === 'tracked' ? 'preview \u00b7 tracked' : 'preview \u00b7 clean'
+    }));
   }
   const head = el('div', { class: 'block-head' }, h3);
   const body = el('div', { class: 'block-body' });
@@ -5080,7 +5776,8 @@ function renderBlock(key, name, text, tag, out, changedIdx = null) {
     head.append(el('span', { class: 'block-actions' }));
   } else {
     const pre = el('pre', {});
-    pre.append(renderBlockLines(text, changedIdx));
+    if (previewActive && previewMode === 'tracked') pre.append(renderDiffPre(diffEntry));
+    else pre.append(renderBlockLines(displayText, previewActive ? null : changedIdx));
     body.append(pre);
     const actions = el('span', { class: 'block-actions' });
     if (out.edited?.[key]) actions.append(el('button', { type: 'button', class: 'btn ghost small', text: 'Revert', title: 'Discard this edit and go back to the text generated from the fields', onclick: () => revertEdit(key) }));
@@ -5088,10 +5785,14 @@ function renderBlock(key, name, text, tag, out, changedIdx = null) {
     if (out.edited?.[key]) h3.title = 'Edited by hand — this block no longer follows the fields. Revert to regenerate it.';
     actions.append(
       el('button', { type: 'button', class: 'btn ghost small', text: 'Edit', onclick: () => startEdit(key) }),
-      el('button', { type: 'button', class: 'btn ghost small', text: 'Copy', onclick: () => doCopy(text, name) }));
+      el('button', { type: 'button', class: 'btn ghost small', text: 'Copy', onclick: () => doCopy(displayText, name) }));
     head.append(actions);
   }
-  return el('div', { class: `block${key === 'diagnosis' ? ' block-dx' : ''}${editing ? ' editing' : ''}${out.edited?.[key] ? ' edited' : ''}` }, head, body);
+  const focused = Boolean(reviewDrawerState.hoverSection && reviewDrawerState.hoverSection === key);
+  return el('div', {
+    class: `block${key === 'diagnosis' ? ' block-dx' : ''}${editing ? ' editing' : ''}${out.edited?.[key] ? ' edited' : ''}${previewActive ? ' is-preview-changed' : ''}${focused ? ' is-preview-focus' : ''}`,
+    'data-block-key': key
+  }, head, body);
 }
 
 // ---------- manual edits to the final report ----------
@@ -5156,7 +5857,9 @@ function patchIssues(out) {
 /** The suggestions for the report on screen: { sections, record, items }. */
 function proofView(out = state.lastOut, precomputed = null) {
   const sections = precomputed?.sections || reportSections(out || {});
-  const rules = Array.isArray(precomputed?.ruleItems) ? precomputed.ruleItems : ruleChecks(sections);
+  const rules = Array.isArray(precomputed?.ruleItems)
+    ? precomputed.ruleItems
+    : ruleChecks(sections, { transatlantic: !loadEnforceBritish() });
   const record = state.caseState?.proofread || null;
   return { sections, record, items: groupEditsAsRewrites(openItems(record, rules, sections), sections) };
 }
@@ -6282,85 +6985,7 @@ function initBridgeV2Ui() {
 const AUDIT_SEV = { critical: 'Critical', warn: 'Review', info: 'Note' };
 const AUDIT_CAT = { staging: 'Staging', grading: 'Grading', margins: 'Margins', laterality: 'Laterality', 'cross-part': 'Cross-part', biomarkers: 'Biomarkers', history: 'History', cpc: 'CPC / Radiology', omission: 'Omission' };
 
-function renderReadinessBox(r) {
-  if (!r) return null;
-  const cls = `checks readiness is-${r.tone}`;
-  const isPending = r.score === null || r.band === 'pending';
-  const pill = el('span', { class: `readiness-pill is-${r.tone}`, text: isPending ? '\u2014' : `${r.score}/100` });
-  const ps = r.partProgress;
-  const showPartPill = ps && (ps.total > 1 || ps.hold > 0);
-  const partPill = showPartPill ? el('span', {
-    class: `readiness-part-pill${ps.allReady ? ' is-ready' : ps.hold > 0 ? ' is-hold' : ''}`,
-    text: ps.allReady && ps.total > 1 ? `${ps.ready}/${ps.total} ready \u2713` : ps.summaryText
-  }) : null;
-  const summaryMeta = r.blockingCount
-    ? `${r.label} \u00b7 ${r.blockingCount} blocking`
-    : r.label;
-  const box = el('details', { class: cls },
-    el('summary', {},
-      el('div', { class: 'checks-head' },
-        el('h3', { text: 'Readiness' }),
-        pill,
-        partPill,
-        el('span', { class: 'muted', text: summaryMeta }))));
-  if (isPending) {
-    box.append(el('p', { class: 'proof-line', text: 'Enter diagnostic findings in the form (or mark status Ready) to calculate sign-out readiness.' }));
-    const stored = localStorage.getItem('signout.readiness');
-    box.open = stored === 'open';
-    box.addEventListener('toggle', () => localStorage.setItem('signout.readiness', box.open ? 'open' : 'closed'));
-    return box;
-  }
-  const parts = state.caseState?.parts || [];
-  if (ps && (ps.hold > 0 || (ps.total > 1 && !ps.allReady))) {
-    const pendingChips = [];
-    parts.forEach((p, idx) => {
-      const st = partStatusOf(p);
-      if (st === 'ready') return;
-      if (st === 'draft' && parts.length <= 1) return;
-      const tag = partTagFor(p, idx);
-      const chipLabel = st === 'hold' ? `(${tag}) ${formatPartHoldDetail(p)}` : `(${tag}) Draft`;
-      pendingChips.push(el('button', {
-        type: 'button',
-        class: `readiness-part-chip${st === 'hold' ? ' is-hold' : ''}`,
-        title: `Jump to Part ${tag}`,
-        text: chipLabel,
-        onclick: () => jumpToPart(idx)
-      }));
-    });
-    if (pendingChips.length) {
-      box.append(el('div', { class: 'readiness-parts-list', 'aria-label': 'Parts pending sign-out' }, ...pendingChips));
-    }
-  }
-  if (r.blocking.length) {
-    box.append(el('ul', { class: 'readiness-blocking' },
-      ...r.blocking.map((b) => el('li', {
-        class: b.field ? 'error jump' : 'error',
-        title: b.field ? 'Go to the field this refers to' : undefined,
-        onclick: b.field ? () => focusFieldNode(nodes.panel.querySelector(`.field[data-field="${CSS.escape(b.field)}"]`) || nodes.macroPanel.querySelector(`.field[data-field="${CSS.escape(b.field)}"]`)) : undefined,
-        text: b.label
-      }))));
-  }
-  const grid = el('div', { class: 'readiness-grid' },
-    ...r.buckets.map((b) => {
-      const pct = b.max > 0 ? Math.max(0, Math.min(100, Math.round((b.score / b.max) * 100))) : 100;
-      const barTone = b.score < b.max * 0.6 ? 'is-low' : b.score < b.max ? 'is-mid' : 'is-full';
-      const detailText = b.items.length
-        ? b.items.map((d) => `${d.label} (${d.pts > 0 ? `\u2212${d.pts}` : '0'})`).join('; ')
-        : 'Clear';
-      return el('div', { class: 'readiness-bucket', title: detailText },
-        el('div', { class: 'rb-head' },
-          el('span', { class: 'rb-label', text: b.label }),
-          el('span', { class: 'rb-score', text: `${b.score}/${b.max}` })),
-        el('div', { class: 'readiness-bar' },
-          el('div', { class: `readiness-bar-fill ${barTone}`, style: `width:${pct}%` })),
-        b.items.length ? el('div', { class: 'rb-note', text: detailText }) : null);
-    }));
-  box.append(grid);
-  const stored = localStorage.getItem('signout.readiness');
-  box.open = stored === 'open';
-  box.addEventListener('toggle', () => localStorage.setItem('signout.readiness', box.open ? 'open' : 'closed'));
-  return box;
-}
+// Readiness breakdown now renders inside Slide-over Review Drawer Tab 2 (src/reviewdrawer.js).
 
 function renderAuditBox(out) {
   if (!aiEnabled() || isUnifiedReview()) return null;

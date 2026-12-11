@@ -107,6 +107,11 @@ describe('Han Bridge v2 — Vertex proxy unit helpers', () => {
     assert.equal(routeChain({ task: 'exam_answer_diff' })[0].model, 'gemini-4-neon');
     assert.equal(routeChain({ task: 'exam_note_draft' })[0].model, 'gemini-4-neon');
     assert.equal(routeChain({ task: 'exam_answer_diff', modelTier: 'highest' })[0].model, 'gemini-4-carbon');
+    assert.equal(routeChain({ task: 'review_chat' })[0].model, 'gemini-4-neon');
+    assert.equal(routeChain({ task: 'review_chat' })[0].thinkingLevel, 'HIGH');
+    assert.equal(routeChain({ task: 'review_chat' })[0].maxOutputTokens, 16384);
+    assert.equal(routeChain({ task: 'review_chat', modelTier: 'fast' })[0].model, 'gemini-3.8-flash');
+    assert.equal(routeChain({ task: 'review_chat', modelTier: 'fast' })[0].thinkingLevel, 'LOW');
   });
 
   it('isAllowedOrigin supports EXTRA_ALLOWED_ORIGINS without allowing untrusted sites', () => {

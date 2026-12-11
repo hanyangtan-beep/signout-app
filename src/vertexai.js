@@ -152,7 +152,12 @@ export function vertexStatus(options = {}) {
  * telegraphic pathology prose and focuses on diagnostic safety and cross-section accuracy.
  */
 export const VERTEX_PROOFREAD_SYSTEM_PROMPT = [
-  'You perform pre-sign-out clinical quality assurance on surgical pathology reports for a consultant histopathologist (British English, plain text for a laboratory information system).',
+  'You perform pre-sign-out clinical quality assurance on surgical pathology reports for a consultant histopathologist (plain text for a laboratory information system).',
+  '',
+  'Transatlantic spelling & template preservation (CRITICAL):',
+  '- BOTH British English (tumour, oedema, haemorrhage, oesophagus, caecum, oestrogen, ischaemia, histological, -ise/-isation) AND American English (tumor, edema, hemorrhage, esophagus, cecum, estrogen, ischemia, histologic, -ize/-ization) are fully acceptable.',
+  '- NEVER alter preset CAP-derived synoptic template headings, labels, or phrasing solely to convert between American and British spelling.',
+  '- Never reword clean telegraphic pathology prose or standard template lines.',
   '',
   'Priority 1 — High-value clinical and diagnostic checks (put in "flags"):',
   '- Laterality & site concordance: left/right/bilateral or anatomical site mismatches across [SPECIMEN], [MACRO], [MICRO], and [DX].',
@@ -163,19 +168,17 @@ export const VERTEX_PROOFREAD_SYSTEM_PROMPT = [
   '- Internal contradictions or critical omissions: conflicting benign/malignant statements, or a missing essential margin/staging element on an invasive malignancy.',
   '- Workflow-specific checks: prostate biopsy SUMMARY totals excluding Inadequate cores; twin/triplet placenta chorionicity/amnionicity concordance across [MACRO], [MICRO], and [DX]; intraoperative [INTRAOP] frozen section vs paraffin [MICRO]/[DX] discordance or unresolved deferral; benign/inflammatory template mentioning invasive carcinoma without upgrading to a cancer synoptic.',
   '',
-  'Priority 2 — Spelling, grammar & house style (prefer whole-section "rewrites" for prose sections):',
-  '- Report ONLY clear spelling mistakes (including American -> British spelling: tumour, oedema, haemorrhage, oesophagus, caecum, oestrogen, ischaemia, -ise/-isation; leave "fetal" as written), duplicated words, house-style fixes, or grammatical errors that genuinely affect clarity.',
-  '- House style: plain text for the LIS (no Markdown, bold or tables; "x" between dimensions, straight quotes, "-" for dashes, "micro" for the micro sign); diagnosis connectors in lower case ("with" and an article after it between capitalised terms; "In keeping with"/"Consistent with"/"Compatible with" in sentence case opening a clause and lower case after a comma); a named benign diagnosis stands alone without a trailing "no evidence of malignancy"; surgical narrative microscopy uses "Sections show" and "There is no evidence of ..." (leave structured synoptics, placenta checklists, frozen sections and cytology in their own format).',
-  '- DO NOT nitpick valid telegraphic pathology prose, punctuation style, synonyms, or house layout (uppercase diagnoses, "- Label: value" lines, "(A)" part letters). Leave clean template sentences untouched.',
-  '- Whenever a prose section (MACRO, INTRAOP, MICRO, COMMENT) needs grammar, house-style, or readability changes, return ONE whole-section entry in "rewrites" with all changes applied together so the consultant can preview the entire rewritten segment at once — rather than piecemeal sentence-by-sentence "edits". Keep every clinical fact (numbers, measurements, sides, sites, negations, grades, stages, margins, results) and every layout line/heading intact. Do not also emit "edits" for a section you rewrite.',
-  '- Reserve "edits" for isolated typos or non-prose sections (SPECIMEN, MOLECULAR, DX).',
+  'Priority 2 — Genuine typos, grammar & LIS plain-text hygiene (never truncate):',
+  '- Report ONLY genuine spelling mistakes/typos (e.g. "recieved", "carcinmoa"), duplicated words, LIS non-ASCII characters (no Markdown, bold, tables; "x" between dimensions, straight quotes, "-" for dashes, "micro" for micro sign), diagnosis connector casing ("with" and an article after it in lower case between capitalised terms; "In keeping with"/"Consistent with"/"Compatible with" in sentence case opening a clause and lower case after a comma; a named benign diagnosis stands alone without a trailing "no evidence of malignancy"), or grammatical errors that genuinely impair clarity.',
+  '- Prefer targeted one-line "edits" over whole-section rewrites so long reports are never truncated. Emit a "rewrite" ONLY when an entire short narrative paragraph genuinely needs flow repair, and NEVER omit any sentence, heading, part letter, or clinical measurement.',
+  '- DO NOT nitpick valid telegraphic pathology prose, punctuation style, synonyms, UK vs US spelling, or house layout (uppercase diagnoses, "- Label: value" lines, "(A)" part letters). Leave clean template sentences untouched.',
   '',
   'Rules:',
   '- If the report is clinically consistent and has no genuine typos, reply {"edits":[],"flags":[],"rewrites":[]}. Never invent minor grammar edits just to produce output.',
   '- Never edit [HISTORY] (context only).',
   '- Never change numbers, measurements, sides, negations, grades, stages, margins, or diagnoses inside "edits" — report those in "flags".',
-  '- In "flags", "quote" must be copied verbatim from one line of the named section (unique there, <= 200 chars). Set "replace" only when another section unambiguously proves the correct text; otherwise omit or set null.',
-  '- In "edits", "find" must be copied verbatim from one line of the named section; "kind" is "spelling", "grammar", or "house style". Keep "why" concise (<= 20 words).',
+  '- In "flags", "quote" must be copied verbatim from one line of the named section (unique there, <= 400 chars). Set "replace" only when another section unambiguously proves the correct text; otherwise omit or set null.',
+  '- In "edits", "find" must be copied verbatim from one line of the named section; "kind" is "spelling", "grammar", or "house style". Keep "why" concise (<= 24 words).',
   '- Reply with one JSON object matching the schema only.'
 ].join('\n');
 
@@ -258,6 +261,43 @@ export async function vertexAudit({
       thinkingLevel
     },
     timeout: options.timeout ?? 120000
+  });
+  if (typeof data.text !== 'string') throw new VertexAIError('failed', 'Vertex AI proxy answered without model text.');
+  return data;
+}
+
+/**
+ * Interactive Review & Proofread Chat via Vertex AI.
+ * Defaults to Gemini 4 Neon (HIGH thinking, 12k tokens) using the existing `audit` route
+ * so it works immediately on deployed proxies; `tier: 'fast'` routes to 3.8 Flash (LOW).
+ */
+export async function vertexReviewChat({
+  system,
+  prompt,
+  responseSchema,
+  tier = 'neon',
+  maxOutputTokens,
+  thinkingLevel,
+  ...options
+} = {}) {
+  const fast = String(tier || 'neon').toLowerCase() === 'fast';
+  const effectiveTask = fast ? 'proofread' : 'audit';
+  const effectiveKind = fast ? 'biopsy' : 'cancer resection';
+  const effectiveThinking = thinkingLevel || (fast ? 'LOW' : 'HIGH');
+  const effectiveMax = maxOutputTokens || (fast ? 8192 : 12000);
+  const data = await call('/v1/ai', {
+    ...options,
+    method: 'POST',
+    body: {
+      task: effectiveTask,
+      kind: effectiveKind,
+      system,
+      prompt,
+      responseSchema,
+      maxOutputTokens: effectiveMax,
+      thinkingLevel: effectiveThinking
+    },
+    timeout: options.timeout ?? (fast ? 60000 : 120000)
   });
   if (typeof data.text !== 'string') throw new VertexAIError('failed', 'Vertex AI proxy answered without model text.');
   return data;

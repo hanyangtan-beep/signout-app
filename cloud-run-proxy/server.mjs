@@ -233,6 +233,19 @@ export function routeChain({ task = 'proofread', kind = '', modelTier = '' } = {
       { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 4096 }
     ];
   }
+  if (t === 'review_chat') {
+    if (tier === 'fast' || tier === 'flash') {
+      return [
+        { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 8192 },
+        { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+      ];
+    }
+    return [
+      { model: neon, thinkingLevel: 'HIGH', maxOutputTokens: 16384 },
+      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 12000 },
+      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 12000 }
+    ];
+  }
   if (isComplex) {
     return [
       { model: neon, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
@@ -266,7 +279,7 @@ export async function callWithFallback(aiClient, { task, kind, modelTier = '', s
   for (let i = 0; i < chain.length; i++) {
     const step = chain[i];
     const level = thinkingLevel && ['LOW', 'MEDIUM', 'HIGH'].includes(thinkingLevel) ? thinkingLevel : step.thinkingLevel;
-    const cap = Math.min(Number(maxOutputTokens) || step.maxOutputTokens, 12000);
+    const cap = Math.min(Number(maxOutputTokens) || step.maxOutputTokens, 16384);
 
     // Try up to 2 attempts on the primary model for transient 403/429 before stepping down.
     const attempts = i === 0 ? 2 : 1;
@@ -289,11 +302,13 @@ export async function callWithFallback(aiClient, { task, kind, modelTier = '', s
         });
         const ms = Date.now() - start;
         const u = res.usageMetadata || {};
+        const finishReason = String(res.candidates?.[0]?.finishReason || '');
         return {
           text: res.text || '',
           model: step.model,
           thinkingLevel: level,
           fallbackUsed: i > 0,
+          ...(finishReason ? { finishReason } : {}),
           seconds: Math.round((ms / 1000) * 10) / 10,
           usage: {
             promptTokens: u.promptTokenCount || 0,

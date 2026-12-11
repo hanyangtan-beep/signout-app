@@ -3210,7 +3210,13 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     return json(200, { text: '```json\n' + JSON.stringify({ edits, flags }) + '\n```', seconds: 1.2, outputTokens: 80, model: 'PPLX 27B', version: '1.13.0' });
   });
   await new Promise((resolve) => standIn.listen(47321, '127.0.0.1', resolve));
-  const box = page.locator('#report-blocks details.proof', { has: page.locator('summary h3', { hasText: /^Proofreading/ }) });
+  const box = page.locator('#review-drawer details.proof', { has: page.locator('summary h3', { hasText: /^Proofreading/ }) });
+  const openReview = async () => {
+    if (await page.locator('#review-drawer').isHidden()) {
+      await page.click('#btn-open-review');
+      await page.waitForSelector('#review-drawer:not([hidden])', { timeout: 5000 });
+    }
+  };
   const row = (text) => box.locator('.proof-item', { hasText: text }).first();
   const toastText = async () => (await page.locator('#toast').textContent()) || '';
   const settings = async (on, code) => {
@@ -3247,9 +3253,10 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     assert(await page.inputValue('#cfg-proofCode') === CODE, `code read ${await page.inputValue('#cfg-proofCode')}`);
     await saveSettings();
     assert(seen.length === 1 && seen[0].path === '/v1/status' && seen[0].auth === `Bearer ${CODE}`, `Test sent ${JSON.stringify(seen.map((s) => [s.path, s.auth]))}`);
+    await openReview();
     assert(/not proofread yet/.test(await box.locator('summary').innerText()), `box summary: ${await box.innerText()}`);
-    // A typed microscopy with a rule finding and the model's: Ready asks once.
-    await editBlock('Microscopic', 'Sections shows antral mucosa with a tumor-free surface. The fragments were recieved intact.\nThere is no evidence of malignancy.');
+    // A typed microscopy with genuine rule + model findings (and valid Transatlantic "tumor" untouched): Ready asks once.
+    await editBlock('Microscopic', 'Sections shows antral mucosa with a tumor-free surface. The the fragments were recieved intact.\nThere is no evidence of malignancy.');
     await page.selectOption('#meta-status', 'ready');
     await row('QA flag two').waitFor({ timeout: 8000 });
     const asks = seen.filter((s) => s.path === '/v1/proofread');
@@ -3258,7 +3265,7 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     assert(sent.prompt.startsWith('TASK: proofread') && sent.prompt.includes('[MICRO]\nSections shows antral mucosa') && sent.maxTokens === 2000 && /British/.test(sent.system), 'the question is not in the expected shape');
     assert(!sent.prompt.includes('S26-01185'), 'the accession number was sent to Han Slide');
     let text = await box.innerText();
-    for (const want of ['tumor', 'shows', 'recieved', 'QA flag one', 'QA flag two', '1 rewrite', '2 to look at', '3 changes', 'Accept all (3)']) assert(text.includes(want), `box lacks "${want}": ${text}`);
+    for (const want of ['typed twice', 'shows', 'recieved', 'QA flag one', 'QA flag two', '1 rewrite', '2 to look at', '3 changes', 'Accept all (3)']) assert(text.includes(want), `box lacks "${want}": ${text}`);
     assert((await box.locator('.proof-item.rewrite').count()) === 1, 'per-section edits were not consolidated into one rewrite preview');
     assert((await box.locator('.proof-item.rewrite .chg').count()) === 3, 'the rule and model edits should yield 3 deduplicated tracked changes');
     // Dismiss one flag, then accept all 3 consolidated microscopy edits in one step.
@@ -3267,7 +3274,7 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     await box.locator('.proof-item.rewrite button', { hasText: 'Accept all (3)' }).click();
     await page.waitForTimeout(300);
     const report = await page.locator('#report-blocks .block pre').allInnerTexts().then((t) => t.join('\n'));
-    assert(report.includes('Sections show antral mucosa with a tumour-free surface. The fragments were received intact.'), `Accept all (3) left: ${report.slice(0, 400)}`);
+    assert(report.includes('Sections show antral mucosa with a tumor-free surface. The fragments were received intact.'), `Accept all (3) left: ${report.slice(0, 400)}`);
     text = await box.innerText();
     assert(!text.includes('QA flag one') && text.includes('QA flag two') && /1 to look at/.test(text), `after Dismiss and Accept all: ${text}`);
     assert(/\(2 accepted, 1 dismissed\); unchanged since\./.test(text), `record line: ${text}`);
@@ -3287,11 +3294,12 @@ await check('proofreading: off asks nothing; Ready asks the stand-in Han Slide; 
     // The record is kept with the case: back after a reload, and Proofread again keeps the dismissal.
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForTimeout(600);
+    await openReview();
     text = await box.innerText();
     assert(/Proofread at \d\d:\d\d by PPLX 27B via Han Slide 1\.13\.0 \(2 accepted, 1 dismissed\); unchanged since\./.test(text) && text.includes('QA flag two'), `after a reload: ${text}`);
     await box.locator('button', { hasText: 'Proofread again' }).click();
     await page.waitForFunction(() => {
-      const s = [...document.querySelectorAll('#report-blocks details.proof')].find((d) => /^Proofreading/.test(d.querySelector('summary h3')?.textContent || ''))?.querySelector('summary')?.textContent || '';
+      const s = [...document.querySelectorAll('#review-drawer details.proof')].find((d) => /^Proofreading/.test(d.querySelector('summary h3')?.textContent || ''))?.querySelector('summary')?.textContent || '';
       return /nothing open|to look at/.test(s) && !/is reading the report/.test(s);
     }, null, { timeout: 8000 });
     await page.waitForTimeout(300);
@@ -3371,7 +3379,19 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     return json(200, { text: '```json\n' + JSON.stringify({ edits: [], flags, rewrites }) + '\n```', seconds: 2.4, outputTokens: 420, model: 'PPLX 27B', version: '1.13.0' });
   });
   await new Promise((resolve) => standIn.listen(47321, '127.0.0.1', resolve));
-  const box = page.locator('#report-blocks details.proof', { has: page.locator('summary h3', { hasText: /^Proofreading/ }) });
+  const box = page.locator('#review-drawer details.proof', { has: page.locator('summary h3', { hasText: /^Proofreading/ }) });
+  const openReview = async () => {
+    if (await page.locator('#review-drawer').isHidden()) {
+      await page.click('#btn-open-review');
+      await page.waitForSelector('#review-drawer:not([hidden])', { timeout: 5000 });
+    }
+  };
+  const closeReview = async () => {
+    if (await page.locator('#review-drawer').isVisible()) {
+      await page.click('#review-drawer .rv-back-btn');
+      await page.waitForSelector('#review-drawer', { state: 'hidden', timeout: 5000 });
+    }
+  };
   const row = (text) => box.locator('.proof-item', { hasText: text }).first();
   const block = (name) => page.locator('#report-blocks .block', { has: page.locator('h3', { hasText: name }) }).first();
   const shown = (name) => block(name).locator('pre').innerText();
@@ -3393,6 +3413,7 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     await page.fill('#cfg-proofCode', CODE);
     await page.click('#settings-form button[value="save"]');
     await page.waitForTimeout(300);
+    await openReview();
     await page.selectOption('#meta-status', 'ready');
     await row('QA micro rewrite').waitFor({ timeout: 8000 });
     assert(asks.length === 1, `${asks.length} proofread requests`);
@@ -3442,7 +3463,8 @@ await check('proofreading into the form: a flagged change sets its field; rewrit
     assert(micro.startsWith(MICRO_NEW) && micro.includes('- Superior: 1.5 mm'), `micro after the rewrite: ${micro.slice(0, 400)}`);
     t = await tags('Microscopic');
     assert(t.proof === 1 && !t.edited, `microscopic tags after the rewrite: ${JSON.stringify(t)}`);
-    // Later form changes: the changes kept follow them, and are listed in Checks where they no longer fit.
+    // Later form changes: close Review Drawer to return to Part form, then verify patches follow form changes & Checks.
+    await closeReview();
     await page.fill('#f-A-ellipseSize', '2.6 x 1.2 x 0.6');
     await page.waitForTimeout(300);
     macro = await shown('Macroscopic');
@@ -3739,11 +3761,14 @@ await check('Han Bridge v2: part sync, Apply from Han Slide scores, Slide bookma
     assert(calls.some((c) => c.path === '/v2/clinical/focus' && c.body.part === 'A'), 'clinical/focus not called');
     assert(calls.some((c) => c.path === '/v2/clinical/jump' && c.body.slideID === 'slide-uuid-1'), 'clinical/jump not called');
 
-    // Mark Ready -> advisory Han Slide completeness box appears in Checks.
+    // Mark Ready -> advisory Han Slide completeness box appears inside Review Drawer Checks tab.
     await page.selectOption('#meta-status', 'ready');
-    await page.waitForSelector('.checks.bridge-completeness', { timeout: 6000 });
-    const compText = await page.locator('.checks.bridge-completeness').innerText();
+    await page.click('#report-review-bar .rrb-score-btn');
+    await page.waitForSelector('#review-drawer .checks.bridge-completeness', { timeout: 6000 });
+    const compText = await page.locator('#review-drawer .checks.bridge-completeness').innerText();
     assert(compText.includes('PAS-D') && compText.includes('0 pts'), `completeness box text wrong: ${compText}`);
+    await page.click('#review-drawer .rv-back-btn');
+    await page.waitForSelector('#review-drawer', { state: 'hidden', timeout: 3000 });
 
     // Open Send Pearl airlock -> blocks HKID, then sends clean local bundle.
     await page.click('#btn-case-menu');
@@ -4809,6 +4834,198 @@ await check('lung benign: sequestration and bullectomy route, render house lines
   report = await reportText();
   assert(report.includes('LUNG, right upper lobe, bullectomy - SUBPLEURAL BLEBS AND APICAL SCARRING with REACTIVE EOSINOPHILIC PLEURITIS'), `bullectomy diagnosis wrong: ${report.slice(-400)}`);
   return 'sequestration and bullectomy route to lung_benign; bullectomy hides weight/sequestration fields; incidental lung carcinoma upgrades to lung_carcinoma with mm-converted dimensions';
+});
+
+await check('Slide-over Review & Proofread Drawer over Part column: Neon HIGH chat, Full-Report Live Proofread Preview, Apply/Undo & Drive-synced scoped preferences', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+  const tab = await ctx.newPage();
+  const tabErrors = [];
+  tab.on('pageerror', (e) => tabErrors.push(e.message));
+  tab.on('console', (m) => { if (m.type() === 'error') tabErrors.push(m.text()); });
+
+  const aiCalls = [];
+  let driveRulesSaved = null;
+
+  await tab.route((u) => /signout-vertex-proxy.*\.run\.app$/.test(u.hostname), async (route) => {
+    const req = route.request();
+    if (req.method() === 'OPTIONS') {
+      return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' } });
+    }
+    const body = JSON.parse(req.postData() || '{}');
+    aiCalls.push(body);
+    const isRemember = /Remember:/i.test(body.prompt || '');
+    const replyPayload = isRemember
+      ? {
+          reply: 'Got it — I have prepared a scoped preference rule for this template.',
+          verdict: 'answered',
+          items: [],
+          rememberRule: { text: 'Always report BCC margins in mm.', scope: 'template:skin_excision' }
+        }
+      : {
+          reply: 'Checked margins, staging, and genuine typos (Transatlantic UK/US accepted).',
+          verdict: 'review',
+          items: [
+            {
+              kind: 'typo',
+              severity: 'info',
+              title: 'Fix typo "recieved"',
+              detail: 'Genuine spelling error.',
+              factChange: false,
+              textPatch: { section: 'MICRO', find: 'recieved intact', replace: 'received intact' }
+            },
+            {
+              kind: 'clinical',
+              severity: 'warn',
+              title: 'Update lesion size to 0.9 cm',
+              detail: 'Clinical measurement adjustment.',
+              factChange: true,
+              fieldPatch: { partIndex: 0, fieldId: 'lesionSize', value: '0.9' }
+            }
+          ]
+        };
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify({
+        text: JSON.stringify(replyPayload),
+        model: 'gemini-4-neon',
+        thinkingLevel: body.thinkingLevel || 'HIGH',
+        finishReason: 'STOP',
+        seconds: 1.8
+      })
+    });
+  });
+
+  await tab.route((u) => /(^|\.)googleapis\.com$/.test(u.hostname), async (route) => {
+    const req = route.request();
+    if (req.method() === 'OPTIONS') {
+      return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS' } });
+    }
+    const url = decodeURIComponent(req.url());
+    if (url.includes('/drive/v3/about')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { emailAddress: 'qa.review@example.org' } }) });
+    }
+    if (url.includes('/drive/v3/files/FOLD_RV?')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'FOLD_RV', trashed: false, mimeType: 'application/vnd.google-apps.folder', capabilities: { canAddChildren: true } }) });
+    }
+    if (url.includes("name='ai-rules.json'")) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ files: driveRulesSaved ? [{ id: 'RULES_1' }] : [] }) });
+    }
+    if (url.includes('uploadType=multipart') && req.method() === 'POST') {
+      const raw = req.postData() || '';
+      const parts = raw.split('\r\n\r\n');
+      driveRulesSaved = JSON.parse(parts[parts.length - 1].split('\r\n--')[0]);
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'RULES_1' }) });
+    }
+    if (url.includes('/files/RULES_1?uploadType=media') && req.method() === 'PATCH') {
+      driveRulesSaved = JSON.parse(req.postData() || '{}');
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'RULES_1' }) });
+    }
+    if (url.includes('/files/RULES_1?alt=media')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(driveRulesSaved || { version: 2, rules: [] }) });
+    }
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ files: [] }) });
+  });
+
+  await tab.addInitScript(() => {
+    localStorage.setItem('signout.config.v1', JSON.stringify({ clientId: 'test-client.apps.googleusercontent.com', folderId: 'FOLD_RV', sheetName: 'Sign-out cases', scopeMode: 'file' }));
+    localStorage.setItem('signout.proofread.v1', JSON.stringify({ on: true, code: '' }));
+    localStorage.setItem('signout.vertex.v1', JSON.stringify({ backend: 'vertex', proxyUrl: 'https://signout-vertex-proxy-834072849408.us-central1.run.app' }));
+    sessionStorage.setItem('signout.token.v1', JSON.stringify({ access_token: 'qa-review-tok', expires_at: Date.now() + 3600 * 1000, email: 'qa.review@example.org' }));
+  });
+
+  try {
+    await tab.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'networkidle' });
+    await tab.waitForSelector('#report-review-bar', { timeout: 8000 });
+    await tab.click('#btn-palette');
+    await tab.waitForSelector('#dlg-palette[open]');
+    await tab.fill('#palette-search', 'skin lesion');
+    await tab.waitForTimeout(150);
+    await tab.locator('#palette-list [data-template="skin_excision"]').first().click();
+    await tab.waitForTimeout(300);
+    await caseMenu(tab, 'Example');
+    await tab.waitForTimeout(250);
+    await tab.fill('#f-A-additionalNotes', 'The tumor margin was recieved intact.');
+    await tab.waitForTimeout(200);
+
+    // 1. Compact Report Bar is visible; stacked Readiness/Proofreading/Audit boxes are gone from #report-blocks.
+    assert(await tab.locator('#report-review-bar').isVisible(), 'Compact Report Bar missing');
+    assert(await tab.locator('#report-blocks details.readiness').count() === 0, 'legacy stacked Readiness box should not be in #report-blocks');
+    assert(await tab.locator('#report-blocks details.proof summary h3', { hasText: /^(Proofreading|Staging)/ }).count() === 0, 'legacy stacked Proofreading/Audit box should not be in #report-blocks');
+
+    // 2. Clicking Review & Chat slides #review-drawer over #histo while keeping #report visible.
+    await tab.click('#btn-open-review');
+    await tab.waitForSelector('#review-drawer:not([hidden])', { timeout: 5000 });
+    assert(await tab.locator('#histo.is-review-drawer-open').count() === 1, '#histo did not enter review-drawer-open state');
+    assert(await tab.locator('#part-panel').isHidden(), '#part-panel should hide behind #review-drawer');
+    assert(await tab.locator('#report-blocks .block').first().isVisible(), 'right-hand Report column should remain full-size & visible');
+
+    // 3. Run Neon HIGH review -> safe typo starts ticked & triggers full-report Live Proofread Preview; clinical fieldPatch starts unticked.
+    await tab.click('#review-drawer .rv-run-btn');
+    await tab.waitForSelector('#review-drawer .rv-item', { timeout: 5000 });
+    assert(aiCalls.length === 1 && aiCalls[0].task === 'audit' && aiCalls[0].thinkingLevel === 'HIGH', `unexpected Neon HIGH call: ${JSON.stringify(aiCalls[0])}`);
+    assert(/Transatlantic/i.test(aiCalls[0].system || ''), 'Transatlantic rule missing from Review Chat system prompt');
+
+    await tab.waitForSelector('#report-preview-bar', { timeout: 5000 });
+    const previewTxt1 = await tab.locator('#report-preview-bar').innerText();
+    assert(previewTxt1.includes('1 ticked fix'), `expected 1 ticked fix (safe typo only), got: ${previewTxt1}`);
+    assert(await tab.locator('#report-blocks .lp-del', { hasText: 'recieved' }).count() >= 1, 'inline red diff missing in full Report preview');
+    assert(await tab.locator('#report-blocks .lp-ins', { hasText: 'received' }).count() >= 1, 'inline green diff missing in full Report preview');
+
+    // 4. Tick the clinical fieldPatch item -> preview shows 2 ticked fixes + 1 clinical change without mutating form yet.
+    const clinRow = tab.locator('#review-drawer .rv-item', { hasText: 'Update lesion size to 0.9 cm' });
+    await clinRow.locator('input[type="checkbox"]').check();
+    await tab.waitForTimeout(200);
+    const previewTxt2 = await tab.locator('#report-preview-bar').innerText();
+    assert(previewTxt2.includes('2 ticked fixes') && previewTxt2.includes('1 clinical change'), `unexpected preview bar after clinical tick: ${previewTxt2}`);
+    assert(await tab.locator('#f-A-lesionSize').inputValue() === '0.8', 'form input mutated before clicking Apply');
+
+    // Switch preview to Clean mode -> verifies untruncated clean preview text.
+    await tab.locator('#report-preview-bar .rpb-seg-btn', { hasText: 'Clean' }).click();
+    await tab.waitForTimeout(150);
+    const macroClean = await tab.locator('#report-blocks .block[data-block-key="macro"] pre').innerText();
+    assert(macroClean.includes('0.9 cm'), `Clean preview did not show 0.9 cm: ${macroClean}`);
+
+    // 5. Apply ticked (2) commits directly to form + report, and Undo restores exact prior state.
+    await tab.locator('#report-preview-bar .rpb-apply-btn').click();
+    await tab.waitForTimeout(300);
+    assert(await tab.locator('#f-A-lesionSize').inputValue() === '0.9', 'Apply ticked did not update #f-A-lesionSize to 0.9');
+    const microAfter = await tab.locator('#report-blocks .block[data-block-key="microscopy"] pre').innerText();
+    assert(/The tumou?r margin was received intact\./.test(microAfter), `Microscopy after Apply unexpected: ${microAfter}`);
+
+    await tab.click('#review-drawer .rv-undo-btn');
+    await tab.waitForTimeout(250);
+    assert(await tab.locator('#f-A-lesionSize').inputValue() === '0.8', 'Undo did not restore #f-A-lesionSize to 0.8');
+
+    // 6. Ask Neon HIGH to remember a preference -> Save preference -> syncs v2 scoped rule to Drive & shows in Preferences tab.
+    await tab.fill('#rv-chat-input', 'Remember: always report BCC margins in mm.');
+    await tab.click('#review-drawer .rv-send-btn');
+    await tab.waitForSelector('#review-drawer .rv-rule-card', { timeout: 5000 });
+    await tab.locator('#review-drawer .rv-rule-card button', { hasText: 'Save preference' }).click();
+    await tab.waitForTimeout(400);
+    assert(driveRulesSaved && driveRulesSaved.version === 2 && driveRulesSaved.rules.some((r) => /BCC margins/.test(r.text) && r.scope === 'template:skin_excision'), `Drive ai-rules.json v2 payload unexpected: ${JSON.stringify(driveRulesSaved)}`);
+
+    // 7. Check Preferences tab & Readiness tab & Esc close.
+    await tab.locator('#review-drawer .rv-tab[data-rv-tab="prefs"]').click();
+    await tab.waitForTimeout(150);
+    const prefsText = await tab.locator('#review-drawer').innerText();
+    assert(prefsText.includes('UK + US accepted') && prefsText.includes('Always report BCC margins in mm.'), `Preferences tab missing rule/Transatlantic badge: ${prefsText}`);
+
+    await tab.locator('#review-drawer .rv-tab[data-rv-tab="checks"]').click();
+    await tab.waitForTimeout(150);
+    assert(await tab.locator('#review-drawer .readiness-grid').count() === 1, 'Readiness 6-bucket grid missing in Checks tab');
+
+    await tab.keyboard.press('Escape');
+    await tab.waitForTimeout(200);
+    assert(await tab.locator('#review-drawer').isHidden() && await tab.locator('#part-panel').isVisible(), 'Escape did not close #review-drawer and restore Part form');
+
+    const fatalTabErrors = tabErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
+    assert(fatalTabErrors.length === 0, `Review drawer check console errors: ${fatalTabErrors.join(' | ')}`);
+    return 'Compact Report Bar, #review-drawer over #histo, Neon HIGH chat, Transatlantic style, Full-Report Tracked/Clean Live Preview, Apply/Undo, and Drive v2 scoped preference sync verified';
+  } finally {
+    await ctx.close();
+  }
 });
 
 await check('no console error accumulated across the whole run', async () => {

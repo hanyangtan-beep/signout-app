@@ -514,7 +514,9 @@ export async function saveDriveAiRules(config, rules = [], api = gfetch) {
   const folderId = await ensureFolder(config, api);
   const existingId = await findAiRulesFileId(config, folderId, api);
   const updatedAt = new Date().toISOString();
-  const payload = JSON.stringify({ version: 1, updatedAt, rules: Array.isArray(rules) ? rules : [] }, null, 2);
+  const list = Array.isArray(rules) ? rules : [];
+  const version = list.some((r) => r && typeof r === 'object') ? 2 : 1;
+  const payload = JSON.stringify({ version, updatedAt, rules: list }, null, 2);
 
   if (existingId) {
     await api(config, `${UPLOAD}/files/${existingId}?uploadType=media`, {
