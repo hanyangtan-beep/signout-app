@@ -40,10 +40,10 @@ export const MAX_FLAGS = 8;
 /** Whole-section rewrites in one answer, at most, and the sections that may be rewritten (prose, not lists). */
 export const MAX_REWRITES = 4;
 export const REWRITE_SECTIONS = ['macro', 'intraop', 'microscopy', 'comment'];
-const MAX_REWRITE = 4000;
-const MAX_FIND = 200;
-const MAX_REPLACE = 300;
-const MAX_WHY = 160;
+const MAX_REWRITE = 12000;
+const MAX_FIND = 600;
+const MAX_REPLACE = 800;
+const MAX_WHY = 320;
 
 /** Labels for the kinds of suggestion, as Checks shows them. */
 export const KIND_LABEL = { spelling: 'Spelling', typing: 'Typing', grammar: 'Grammar', 'house style': 'House style', check: 'Check', flagged: 'Flagged change', rewrite: 'Rewrite' };
@@ -401,7 +401,7 @@ export function vetReply(parsed, sections) {
     const text = typeof r?.text === 'string' ? r.text.replace(/\r\n?/g, '\n').replace(/\s+$/, '') : '';
     if (!s || !REWRITE_SECTIONS.includes(s.key) || !text.trim() || rewritten.has(s.key)) { dropped.rewrite++; continue; }
     if (text === s.text) { dropped.same++; continue; }
-    if (text.length > MAX_REWRITE || text.length < s.text.length * 0.5 || text.length > s.text.length * 1.6 + 40) { dropped.size++; continue; }
+    if (text.length > MAX_REWRITE || text.length < s.text.length * 0.82 || text.length > s.text.length * 1.6 + 40) { dropped.size++; continue; }
     if (!sameLayout(s.text, text)) { dropped.layout++; continue; }
     if (rewrites >= MAX_REWRITES) { dropped.extra++; continue; }
     rewrites++;
@@ -573,7 +573,7 @@ export function editBetween(text, next) {
  * The rule checks for the printed blocks: [{ source: 'rule', kind, section, find, replace, why, all }]
  * for edits and [{ source: 'rule', kind: 'check', section, quote, why }] for checks.
  */
-export function ruleChecks(sections) {
+export function ruleChecks(sections, { transatlantic = false } = {}) {
   const items = [];
   const push = (item) => {
     item.source = 'rule';
@@ -582,12 +582,14 @@ export function ruleChecks(sections) {
   };
   for (const s of sections) {
     const text = s.text;
-    // British spelling, word by word: each American form once, for all its occurrences.
-    const words = new Set(text.match(/[A-Za-z]+/g) || []);
-    for (const w of words) {
-      if (!BRITISH[w.toLowerCase()]) continue;
-      const rep = britishise(w);
-      if (rep !== w) push({ kind: 'spelling', section: s.key, find: w, replace: rep, why: 'British spelling', all: true });
+    // British spelling, word by word: skipped in Transatlantic mode (CAP templates + UK/US both accepted).
+    if (!transatlantic) {
+      const words = new Set(text.match(/[A-Za-z]+/g) || []);
+      for (const w of words) {
+        if (!BRITISH[w.toLowerCase()]) continue;
+        const rep = britishise(w);
+        if (rep !== w) push({ kind: 'spelling', section: s.key, find: w, replace: rep, why: 'British spelling', all: true });
+      }
     }
     // Plain text for the LIS: each character the LIS would not take, with the word around it.
     for (const m of text.matchAll(/[^\s]*[^\x09\x0A\x0D\x20-\x7E][^\s]*/g)) {
