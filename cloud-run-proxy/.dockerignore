@@ -4,3 +4,4 @@ README.md
 .env
 *.json
 !package.json
+!package-lock.json

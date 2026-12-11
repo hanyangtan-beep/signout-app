@@ -4,7 +4,7 @@
 
 export const DEFAULTS = {
   clientId: '834072849408-kerfr1jhg6nc05h3dpk0965juj3b9379.apps.googleusercontent.com', // public web OAuth client id (project han-signout-app); Settings can override
-  folderId: '1IDOdz37IQJaYDX7PVFlqB7VFzyfiNXMM',       // seed "Pathology reports" folder; unreachable accounts get their own (see src/drive.js)
+  folderId: '1JFJXdOXK5dqEfuwu9ihqz4t_j7iuLBdp',       // active "Pathology reports" folder; unreachable accounts get their own (see src/drive.js)
   folderName: 'Pathology reports',                    // name of the folder the app creates for an account that cannot use folderId
   sheetName: 'Sign-out cases',
   sheetId: '',                                        // filled in once the Sheet is created/found
