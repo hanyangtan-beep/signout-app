@@ -462,6 +462,63 @@
       }
     },
     {
+      "id": "borderlineFeatures",
+      "label": "Borderline tumour features",
+      "type": "multiselect",
+      "options": [
+        "Microinvasion (<5 mm)",
+        "Micropapillary / cribriform pattern",
+        "Surface involvement",
+        "Intraepithelial carcinoma",
+        "Capsular rupture / surface mucin"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "cystType",
+        "is": [
+          "Borderline tumour – see comment",
+          "Borderline tumour - see comment"
+        ]
+      }
+    },
+    {
+      "id": "caSubtype",
+      "label": "Carcinoma histotype",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "High-grade serous carcinoma",
+        "Low-grade serous carcinoma",
+        "Endometrioid carcinoma",
+        "Clear cell carcinoma",
+        "Mucinous carcinoma"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "cystType",
+        "is": [
+          "Carcinoma – see comment",
+          "Carcinoma - see comment"
+        ]
+      }
+    },
+    {
+      "id": "teratomaFeatures",
+      "label": "Additional mature tissue elements",
+      "type": "multiselect",
+      "options": [
+        "Mature neural / glial tissue",
+        "Thyroid tissue (struma ovarii)",
+        "Cartilage and bone",
+        "Respiratory / gastrointestinal epithelium"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "cystType",
+        "is": "Mature cystic teratoma"
+      }
+    },
+    {
       "id": "torsion",
       "label": "Torsion / haemorrhagic infarction",
       "type": "select",
@@ -614,6 +671,9 @@
           "tubeLength": "",
           "blocks": "4",
           "cystType": "Endometriotic cyst",
+          "borderlineFeatures": [],
+          "caSubtype": "Not specified",
+          "teratomaFeatures": [],
           "torsion": "Absent",
           "endometriosisElsewhere": "Absent",
           "ovarianStroma": "Yes",

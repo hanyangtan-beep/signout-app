@@ -79,6 +79,22 @@ const BENIGN_SENTENCE = {
   'Tornwaldt cyst': 'There is a cystic space lined by benign respiratory epithelium overlying reactive lymphoid tissue, in keeping with a Tornwaldt cyst (nasopharyngeal bursa cyst).'
 };
 
+const SALIVARY_SUBTYPE_MICRO = {
+  'Adenoid cystic carcinoma': 'There is an infiltrative salivary gland-type carcinoma composed of cribriform and tubular nests of basaloid cells surrounding basophilic pseudocysts and eosinophilic hyalinised basement membrane material, in keeping with adenoid cystic carcinoma.',
+  'Mucoepidermoid carcinoma': 'There is an infiltrative salivary gland-type carcinoma composed of an admixture of epidermoid, intermediate and mucin-producing cells forming solid nests and cystic spaces, in keeping with mucoepidermoid carcinoma.',
+  'Polymorphous adenocarcinoma': 'There is an infiltrative salivary gland-type carcinoma composed of uniform cells with oval vesicular nuclei arranged in tubules, cords, fascicles and concentric targetoid patterns, in keeping with polymorphous adenocarcinoma.',
+  'Acinic cell carcinoma': 'There is an infiltrative salivary gland-type carcinoma composed of sheets and acini of serous cells with basophilic granular cytoplasm and eccentric uniform nuclei, in keeping with acinic cell carcinoma.',
+  'Myoepithelial carcinoma': 'There is an infiltrative salivary gland-type carcinoma composed of nodules and cords of epithelioid, plasmacytoid and spindle myoepithelial cells in a myxoid to hyalinised stroma, in keeping with myoepithelial carcinoma.'
+};
+
+const SALIVARY_SUBTYPE_DX = {
+  'Adenoid cystic carcinoma': 'ADENOID CYSTIC CARCINOMA',
+  'Mucoepidermoid carcinoma': 'MUCOEPIDERMOID CARCINOMA',
+  'Polymorphous adenocarcinoma': 'POLYMORPHOUS ADENOCARCINOMA',
+  'Acinic cell carcinoma': 'ACINIC CELL CARCINOMA',
+  'Myoepithelial carcinoma': 'MYOEPITHELIAL CARCINOMA'
+};
+
 function tumourSentence(v) {
   switch (v.finding) {
     case UNDIFF:
@@ -88,11 +104,14 @@ function tumourSentence(v) {
     case KSCC:
       return 'There is an infiltrative malignant neoplasm composed of irregular nests of malignant squamous cells with keratinisation and intercellular bridges, accompanied by a desmoplastic stromal response, in keeping with keratinising squamous cell carcinoma of the nasopharynx.';
     case BSCC:
+      if (v.tumourNecrosis && v.tumourNecrosis !== 'Not stated') {
+        return 'There is an infiltrative malignant neoplasm composed of basaloid nests and lobules with peripheral palisading and basement membrane-like hyaline stromal material, in keeping with basaloid squamous cell carcinoma of the nasopharynx.';
+      }
       return 'There is an infiltrative malignant neoplasm composed of basaloid nests and lobules with peripheral palisading, central comedo-type necrosis and basement membrane-like hyaline stromal material, in keeping with basaloid squamous cell carcinoma of the nasopharynx.';
     case PAPADENO:
       return 'There is a papillary epithelial neoplasm with thin fibrovascular cores lined by pseudostratified columnar cells showing mild to moderate atypia and scattered mitoses, in keeping with nasopharyngeal papillary adenocarcinoma.';
     case SALIVARY:
-      return 'There is an infiltrative carcinoma, morphologically of salivary gland type (see additional notes for subtyping).';
+      return SALIVARY_SUBTYPE_MICRO[v.salivarySubtype] || 'There is an infiltrative carcinoma, morphologically of salivary gland type (see additional notes for subtyping).';
     default:
       return 'There is a malignant neoplasm (see additional notes).';
   }
@@ -108,10 +127,20 @@ function fragmentsSentence(v) {
   }
 }
 
-function invasionSentences(v) {
+function modifierSentences(v) {
   const s = [];
+  if (v.tumourNecrosis === 'Absent') s.push('No tumour necrosis is identified.');
+  else if (v.tumourNecrosis === 'Focal') s.push('Focal tumour necrosis is present.');
+  else if (v.tumourNecrosis === 'Extensive / comedo-type') s.push('Extensive comedo-type tumour necrosis is present.');
+
   if (v.lvi === 'Present') s.push('Lymphovascular invasion is present.');
+  else if (v.lvi === 'Not identified') s.push('Lymphovascular invasion is not identified.');
+
   if (v.pni === 'Present') s.push('Perineural invasion is present.');
+  else if (v.pni === 'Not identified') s.push('Perineural invasion is not identified.');
+
+  if (v.boneInvasion === 'Present in submitted bone fragments') s.push('Bone invasion is present in the submitted bone fragments.');
+  else if (v.boneInvasion === 'Absent in submitted bone fragments') s.push('No bone invasion is identified in the submitted bone fragments.');
   return s;
 }
 
@@ -147,8 +176,14 @@ function stainSentence(v) {
   }
 }
 
+const RT_CHANGE_SENTENCE = {
+  'Stromal fibrosis and radiation fibroblasts': 'The background stroma shows post-radiotherapy changes with dense stromal fibrosis, hyalinisation and scattered enlarged atypical radiation fibroblasts with smudgy chromatin.',
+  'Radiation epithelial and stromal atypia': 'The background mucosa and stroma show post-radiotherapy changes with stromal fibrosis, vascular hyalinisation, scattered atypical radiation fibroblasts, and reactive radiation-induced epithelial atypia characterised by enlarged, hyperchromatic smudgy nuclei with preserved nuclear-to-cytoplasmic ratio and no mitotic activity.',
+  'Ulceration, fibrinoid necrosis and radiation vasculopathy': 'The background tissue shows marked post-radiotherapy changes with mucosal ulceration, fibrinopurulent exudate, fibrinoid necrosis, stromal fibrosis, atypical radiation fibroblasts and hyalinised thick-walled vessels.'
+};
+
 function rtSentence(v) {
-  return 'The background stroma shows post-radiotherapy changes with stromal fibrosis and scattered atypical radiated fibroblasts.';
+  return RT_CHANGE_SENTENCE[v.rtChanges] || 'The background stroma shows post-radiotherapy changes with stromal fibrosis and scattered atypical radiated fibroblasts.';
 }
 
 export function microscopy(part) {
@@ -165,7 +200,7 @@ export function microscopy(part) {
     s.push(tumourSentence(v));
     const frag = fragmentsSentence(v);
     if (frag) s.push(frag);
-    s.push(...invasionSentences(v));
+    s.push(...modifierSentences(v));
     if (isNPC(v)) s.push(...ancillarySentences(v));
     if (isPostRT(v)) s.push(rtSentence(v));
   } else if (isAtypicalLymphoid(v)) {
@@ -193,6 +228,14 @@ export function microscopy(part) {
 
 // ---------- diagnosis ----------
 
+function invasionDxTags(v) {
+  const bits = [];
+  if (v.lvi === 'Present') bits.push('lymphovascular invasion present');
+  if (v.pni === 'Present') bits.push('perineural invasion present');
+  if (v.boneInvasion === 'Present in submitted bone fragments') bits.push('bone invasion present');
+  return bits;
+}
+
 function npcDxText(v) {
   const subtype = {
     [UNDIFF]: 'non-keratinising undifferentiated type',
@@ -202,8 +245,7 @@ function npcDxText(v) {
   }[v.finding];
   const bits = [`NASOPHARYNGEAL CARCINOMA, ${subtype}`];
   if (v.eber === 'Positive in the tumour cells') bits.push('EBER positive');
-  if (v.lvi === 'Present') bits.push('lymphovascular invasion present');
-  if (v.pni === 'Present') bits.push('perineural invasion present');
+  bits.push(...invasionDxTags(v));
   return bits.join('; ');
 }
 
@@ -232,9 +274,12 @@ export function diagnosisText(part) {
     const dx = npcDxText(v);
     return isRecurrence(v) ? `PERSISTENT / RECURRENT NASOPHARYNGEAL CARCINOMA, ${dx.replace(/^NASOPHARYNGEAL CARCINOMA, /, '')}` : dx;
   }
-  if (v.finding === PAPADENO) return 'NASOPHARYNGEAL PAPILLARY ADENOCARCINOMA';
-  if (v.finding === SALIVARY) return 'SALIVARY GLAND-TYPE CARCINOMA (see microscopic description)';
-  if (v.finding === OTHER_MAL) return 'MALIGNANT NEOPLASM (see microscopic description)';
+  if (v.finding === PAPADENO) return ['NASOPHARYNGEAL PAPILLARY ADENOCARCINOMA', ...invasionDxTags(v)].join('; ');
+  if (v.finding === SALIVARY) {
+    const head = SALIVARY_SUBTYPE_DX[v.salivarySubtype] || 'SALIVARY GLAND-TYPE CARCINOMA (see microscopic description)';
+    return [head, ...invasionDxTags(v)].join('; ');
+  }
+  if (v.finding === OTHER_MAL) return ['MALIGNANT NEOPLASM (see microscopic description)', ...invasionDxTags(v)].join('; ');
   if (isAtypicalLymphoid(v)) return 'ATYPICAL LYMPHOID INFILTRATE; lymphoma cannot be excluded - immunohistochemical work-up recommended (see comment)';
   if (isGranulomatous(v)) {
     const nec = v.finding === NEC_GRAN;
@@ -260,18 +305,29 @@ const partList = (parts) => {
   return l.length === 1 ? l[0] : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`;
 };
 
+function summaryType(v) {
+  if (isNPC(v)) {
+    return `nasopharyngeal carcinoma (${{
+      [UNDIFF]: 'non-keratinising undifferentiated',
+      [DIFF]: 'non-keratinising differentiated',
+      [KSCC]: 'keratinising',
+      [BSCC]: 'basaloid'
+    }[v.finding]})`;
+  }
+  if (v.finding === PAPADENO) return 'papillary adenocarcinoma';
+  if (v.finding === SALIVARY) {
+    return SALIVARY_SUBTYPE_DX[v.salivarySubtype] ? v.salivarySubtype.toLowerCase() : 'salivary gland-type carcinoma';
+  }
+  return 'malignancy';
+}
+
 export function summary(parts, ctx) {
   if (parts.length < 2 || (ctx && ctx.options && ctx.options.summary === false)) return '';
   const ca = parts.filter((p) => isCarcinoma(p.values));
   const benign = parts.filter((p) => !isCarcinoma(p.values));
   const bits = [];
   if (ca.length) {
-    const types = [...new Set(ca.map((p) => isNPC(p.values) ? `nasopharyngeal carcinoma (${{
-      [UNDIFF]: 'non-keratinising undifferentiated',
-      [DIFF]: 'non-keratinising differentiated',
-      [KSCC]: 'keratinising',
-      [BSCC]: 'basaloid'
-    }[p.values.finding]})` : p.values.finding === PAPADENO ? 'papillary adenocarcinoma' : p.values.finding === SALIVARY ? 'salivary gland-type carcinoma' : 'malignancy'))];
+    const types = [...new Set(ca.map((p) => summaryType(p.values)))];
     bits.push(`${types.join(' and ')} in ${partList(ca)}`);
   }
   if (benign.length) bits.push(`no evidence of malignancy in ${partList(benign)}`);
@@ -287,4 +343,41 @@ export function flags(parts) {
   return out;
 }
 
-export default { specimenName, microscopy, diagnosis, summary, flags };
+// ---------- checks ----------
+
+const LYMPHOID_WORKUP_RE = /\b(cd20|cd3|cd56|pax5|cd30|bcl-?2|bcl-?6|ki-?67|ihc|immunohistochem\w*|immunophenotyp\w*|lymphoid panel|work-?up)\b/i;
+
+export function validate(part) {
+  const v = part.values || {};
+  const issues = [];
+  if (isSuboptimal(v)) return issues;
+  const info = (message, field) => issues.push({ level: 'info', message, ...(field ? { field } : {}) });
+  const warn = (message, field) => issues.push({ level: 'warn', message, ...(field ? { field } : {}) });
+
+  const isNonKeratinisingNPC = v.finding === UNDIFF || v.finding === DIFF;
+  if (isNonKeratinisingNPC) {
+    if (!v.eber || v.eber === NP) {
+      info('Non-keratinising nasopharyngeal carcinoma without EBER in-situ hybridisation recorded: recommend EBER ISH confirmation of EBV association.', 'eber');
+    } else if (v.eber === 'Pending') {
+      info('Non-keratinising nasopharyngeal carcinoma with EBER in-situ hybridisation pending: confirm EBV association with EBER ISH (issue result in an addendum once available).', 'eber');
+    } else if (v.eber === 'Negative') {
+      warn('Non-keratinising nasopharyngeal carcinoma with negative EBER in-situ hybridisation: review morphology and consider HPV-associated squamous cell carcinoma (p16 / HPV testing), basaloid squamous cell carcinoma, or salivary gland-type carcinoma.', 'eber');
+    }
+  }
+
+  if (isAtypicalLymphoid(v) && !LYMPHOID_WORKUP_RE.test(String(v.additionalNotes || ''))) {
+    info('Atypical lymphoid infiltrate without lymphoid IHC work-up noted: recommend a lymphoid IHC panel (CD20, CD3, Ki-67, EBER, and CD56 for NK/T-cell lymphoma; plus CK to exclude nasopharyngeal carcinoma).', 'finding');
+  }
+
+  if (isGranulomatous(v) && (!v.afStains || v.afStains === NP)) {
+    info('Granulomatous inflammation without special stains recorded: recommend ZN and GMS special stains to exclude mycobacterial and fungal infection.', 'afStains');
+  }
+
+  if (isPostRT(v) && !isCarcinoma(v) && v.rtChanges === 'Radiation epithelial and stromal atypia') {
+    info('Post-radiotherapy epithelial and stromal atypia: consider EBER ISH and epithelial IHC (CK, p63 or p40) if focal residual or recurrent carcinoma cannot be excluded morphologically.', 'rtChanges');
+  }
+
+  return issues;
+}
+
+export default { specimenName, microscopy, diagnosis, summary, flags, validate };

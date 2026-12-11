@@ -572,6 +572,72 @@
       }
     },
     {
+      "id": "pct45",
+      "label": "% Gleason pattern 4/5",
+      "type": "text",
+      "suffix": "%",
+      "placeholder": "e.g. <5, 10, 20",
+      "default": "",
+      "help": "Recommended when Gleason score is 3+4=7 or 4+3=7.",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Present – incidental adenocarcinoma"
+          },
+          {
+            "any": [
+              {
+                "field": "primary",
+                "is": [
+                  "4",
+                  "5"
+                ]
+              },
+              {
+                "field": "secondary",
+                "is": [
+                  "4",
+                  "5"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cribriform",
+      "label": "Cribriform pattern 4",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "carcinoma",
+        "is": "Present – incidental adenocarcinoma"
+      }
+    },
+    {
+      "id": "idcp",
+      "label": "Intraductal carcinoma (IDC-P)",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Present, IDC incorporated in grade",
+        "Present, IDC not incorporated in grade"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "carcinoma",
+        "is": "Present – incidental adenocarcinoma"
+      }
+    },
+    {
       "id": "pctInvolved",
       "label": "Percentage of tissue involved (%)",
       "type": "number",
@@ -627,6 +693,21 @@
       }
     },
     {
+      "id": "lvi",
+      "label": "Lymphovascular invasion",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "carcinoma",
+        "is": "Present – incidental adenocarcinoma"
+      }
+    },
+    {
       "id": "extent",
       "label": "Extent / distribution",
       "type": "text",
@@ -635,6 +716,67 @@
       "showIf": {
         "field": "carcinoma",
         "is": "Present – incidental adenocarcinoma"
+      }
+    },
+    {
+      "id": "carcinomaFeatures",
+      "label": "Histological features",
+      "type": "multiselect",
+      "options": [
+        "Crowded infiltrative small acini",
+        "Prominent nucleoli and amphophilic cytoplasm",
+        "Intraluminal crystalloids / mucin",
+        "Fused / poorly formed glands (pattern 4)",
+        "Cribriform glands (pattern 4)",
+        "Single cells / cords / comedonecrosis (pattern 5)"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "carcinoma",
+        "is": "Present – incidental adenocarcinoma"
+      }
+    },
+    {
+      "id": "ihcProstate",
+      "label": "Immunohistochemistry",
+      "type": "multiselect",
+      "options": [
+        "p63 negative (absent basal cells)",
+        "34betaE12 negative (absent basal cells)",
+        "AMACR positive",
+        "Basal cells retained (p63 / 34betaE12 positive)"
+      ],
+      "default": [],
+      "showIf": {
+        "any": [
+          {
+            "field": "carcinoma",
+            "is": "Present – incidental adenocarcinoma"
+          },
+          {
+            "field": "hgpin",
+            "is": "Present, focal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ihcOther",
+      "label": "Additional immunohistochemistry",
+      "type": "text",
+      "placeholder": "e.g. NKX3.1 is strongly positive in the atypical glands",
+      "default": "",
+      "showIf": {
+        "any": [
+          {
+            "field": "carcinoma",
+            "is": "Present – incidental adenocarcinoma"
+          },
+          {
+            "field": "hgpin",
+            "is": "Present, focal"
+          }
+        ]
       }
     },
     {
@@ -683,11 +825,18 @@
           "carcinoma": "Absent",
           "primary": "3",
           "secondary": "3",
+          "pct45": "",
+          "cribriform": "Not stated",
+          "idcp": "Not stated",
           "pctInvolved": "",
           "chipsInvolved": "",
           "chipsTotal": "",
           "pni": "Absent",
+          "lvi": "Not stated",
           "extent": "",
+          "carcinomaFeatures": [],
+          "ihcProstate": [],
+          "ihcOther": "",
           "additionalNotes": ""
         }
       }

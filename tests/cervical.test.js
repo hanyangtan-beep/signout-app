@@ -1,7 +1,7 @@
 // Phase 4: cervical biopsy template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import { loadAll } from '../src/registry.js';
 import { squamousRank, glandularRank, organPhrase, squamousClause } from '../generators/cervical.js';
 
@@ -14,6 +14,7 @@ const one = (values, caseFields = {}) => {
   c.parts[0].values = { ...c.parts[0].values, ...values };
   return { ...c, ...caseFields };
 };
+const field = (id) => cx.schema.fields.find((f) => f.id === id);
 
 test('template is registered; third part defaults to endocervical curettings', () => {
   assert.ok(cx);
@@ -27,6 +28,11 @@ test('ranking helpers and organ phrases', () => {
   assert.equal(squamousRank({ squamous: 'HSIL (CIN III)' }), 4);
   assert.equal(squamousRank({ specimenType: 'Endocervical curettings', eccContent: 'Mucus and blood only (inadequate)', squamous: 'HSIL (CIN III)' }), 0, 'inadequate curettings carry no lesion');
   assert.equal(glandularRank({ glandular: 'Adenocarcinoma in situ, HPV-associated' }), 1);
+  assert.equal(glandularRank({ glandular: 'Adenocarcinoma, HPV-associated (mucinous / intestinal type)' }), 2);
+  assert.equal(glandularRank({ glandular: 'Adenocarcinoma, HPV-independent (clear cell type)' }), 2);
+  assert.equal(glandularRank({ glandular: 'Adenocarcinoma, HPV-independent (mesonephric type)' }), 2);
+  assert.equal(glandularRank({ glandular: 'Adenosquamous carcinoma' }), 2);
+  assert.equal(glandularRank({ glandular: 'High-grade neuroendocrine carcinoma' }), 2);
   assert.equal(organPhrase({ values: { specimenType: 'Cervical biopsy', specimenName: '12 o\'clock' } }), "CERVIX, cervical biopsy at 12 o'clock");
   assert.equal(organPhrase({ values: { specimenType: 'Cervical biopsy', specimenName: 'Cervix 3 o\'clock' } }), "CERVIX, cervical biopsy at 3 o'clock");
   assert.equal(organPhrase({ values: { specimenType: 'Endocervical curettings' } }), 'ENDOCERVICAL CURETTINGS');
@@ -97,4 +103,149 @@ test('example case renders three parts with a SUMMARY line', () => {
   const c = example();
   c.options.summary = false;
   assert.doesNotMatch(run(c).diagnosis, /SUMMARY/);
+});
+
+test('progressive visibility of enriched cervical carcinoma fields', () => {
+  const sccOnly = ['sccGrade', 'sccVariant', 'sccHpvStatus'];
+  const invasiveFields = ['pni', 'tumourNecrosis'];
+  for (const id of [...sccOnly, ...invasiveFields]) {
+    assert.ok(!isVisible(field(id), { specimenType: 'Cervical biopsy', squamous: 'Negative', glandular: 'Negative' }), `${id} hidden on negative biopsy`);
+    assert.ok(!isVisible(field(id), { specimenType: 'Cervical biopsy', squamous: 'HSIL (CIN III)', glandular: 'Negative' }), `${id} hidden on HSIL`);
+    assert.ok(isVisible(field(id), { specimenType: 'Cervical biopsy', squamous: 'Squamous cell carcinoma', glandular: 'Negative' }), `${id} visible on cervical SCC`);
+    assert.ok(!isVisible(field(id), { specimenType: 'Vulval biopsy', vulvaSquamous: 'Squamous cell carcinoma', squamous: 'Squamous cell carcinoma' }), `${id} hidden on vulval biopsy`);
+    assert.ok(!isVisible(field(id), { specimenType: 'Vaginal biopsy', vaginaSquamous: 'Squamous cell carcinoma', squamous: 'Squamous cell carcinoma' }), `${id} hidden on vaginal biopsy`);
+  }
+  for (const id of invasiveFields) {
+    assert.ok(isVisible(field(id), { specimenType: 'Cervical biopsy', squamous: 'Negative', glandular: 'Adenocarcinoma, HPV-independent (clear cell type)' }), `${id} visible on invasive glandular carcinoma`);
+    assert.ok(!isVisible(field(id), { specimenType: 'Cervical biopsy', squamous: 'Negative', glandular: 'Adenocarcinoma in situ, HPV-associated' }), `${id} hidden on AIS`);
+  }
+  for (const id of sccOnly) {
+    assert.ok(!isVisible(field(id), { specimenType: 'Cervical biopsy', squamous: 'Negative', glandular: 'Adenocarcinoma, HPV-associated' }), `${id} hidden on pure adenocarcinoma`);
+  }
+});
+
+test('enriched cervical SCC: grade, WHO 2020 variants, HPV status, necrosis, PNI and backward compatibility', () => {
+  const full = run(one({
+    squamous: 'Squamous cell carcinoma',
+    sccType: 'Non-keratinising',
+    sccGrade: 'Moderately differentiated',
+    sccVariant: 'Basaloid',
+    sccHpvStatus: 'HPV-associated',
+    invasionDepth: '4',
+    lvi: 'Present',
+    pni: 'Present',
+    tumourNecrosis: 'Extensive',
+    p16: 'Block positive',
+  }));
+  assert.equal(full.diagnosis, 'CERVIX, cervical biopsy - INVASIVE SQUAMOUS CELL CARCINOMA, moderately differentiated, non-keratinising type, basaloid variant, HPV-associated, depth of invasion at least 4 mm, with lymphovascular and perineural invasion');
+  assert.match(full.microscopy, /invasive HPV-associated moderately differentiated non-keratinising squamous cell carcinoma/);
+  assert.match(full.microscopy, /basaloid features.*peripheral palisading.*central comedonecrosis/);
+  assert.match(full.microscopy, /Lymphovascular invasion is present\. Perineural invasion is present\. Extensive tumour necrosis is present\./);
+  assert.deepEqual(full.issues, []);
+
+  // All other WHO 2020 variants & necrosis/PNI options
+  const variantExpectations = [
+    ['Warty', /warty \(condylomatous\) features.*koilocytic atypia/, /warty variant/],
+    ['Verrucous', /verrucous features.*pushing bulbous rete ridges.*keratinising/, /verrucous variant/],
+    ['Papillary', /papillary architecture with fibrovascular cores/, /papillary variant/],
+    ['Lymphoepithelioma-like', /lymphoepithelioma-like features.*syncytial sheets.*dense lymphoplasmacytic stroma/, /lymphoepithelioma-like variant/],
+  ];
+  for (const [variant, microRe, dxRe] of variantExpectations) {
+    const out = run(one({ squamous: 'Squamous cell carcinoma', sccVariant: variant }));
+    assert.match(out.microscopy, microRe, `${variant} microscopy`);
+    assert.match(out.diagnosis, dxRe, `${variant} diagnosis`);
+  }
+
+  const negFeatures = run(one({ squamous: 'Squamous cell carcinoma', sccGrade: 'Poorly differentiated', sccHpvStatus: 'HPV-independent', pni: 'Not identified', tumourNecrosis: 'Absent' }));
+  assert.match(negFeatures.microscopy, /invasive HPV-independent poorly differentiated non-keratinising squamous cell carcinoma/);
+  assert.match(negFeatures.microscopy, /No perineural invasion is identified\. No tumour necrosis is identified\./);
+  assert.match(negFeatures.diagnosis, /INVASIVE SQUAMOUS CELL CARCINOMA, poorly differentiated, non-keratinising type, HPV-independent$/);
+
+  const focalNec = run(one({ squamous: 'Squamous cell carcinoma', tumourNecrosis: 'Focal' }));
+  assert.match(focalNec.microscopy, /Focal tumour necrosis is present\./);
+
+  // Backward compatibility: legacy saved part omitting new fields entirely
+  const legacy = {
+    schemaId: cx.schema.id,
+    options: { includeHeader: false, summary: true },
+    parts: [{ label: 'A', values: { specimenType: 'Cervical biopsy', tissue: 'Transformation zone mucosa', squamous: 'Squamous cell carcinoma', sccType: 'Keratinising', invasionDepth: '3', lvi: 'Present', glandular: 'Negative', benign: 'None' } }],
+  };
+  const legacyOut = run(legacy);
+  assert.equal(legacyOut.diagnosis, 'CERVIX, cervical biopsy - INVASIVE SQUAMOUS CELL CARCINOMA, keratinising type, depth of invasion at least 3 mm, with lymphovascular invasion');
+  assert.doesNotMatch(legacyOut.microscopy, /undefined|necrosis|perineural/i);
+});
+
+test('WHO 2020 glandular carcinoma subtypes on cervical biopsy', () => {
+  const cases = [
+    [
+      'Adenocarcinoma, HPV-associated (mucinous / intestinal type)',
+      /intracytoplasmic mucin and scattered goblet cells.*mucinous \(intestinal\) type\./,
+      'CERVIX, cervical biopsy - INVASIVE ADENOCARCINOMA, HPV-associated, mucinous (intestinal) type',
+    ],
+    [
+      'Adenocarcinoma, HPV-independent (clear cell type)',
+      /tubulocystic, papillary and solid tumour nests with hyalinised fibrovascular cores.*hobnail cells.*clear cell adenocarcinoma\./,
+      'CERVIX, cervical biopsy - INVASIVE ADENOCARCINOMA, HPV-independent (clear cell type)',
+    ],
+    [
+      'Adenocarcinoma, HPV-independent (mesonephric type)',
+      /dense eosinophilic intraluminal secretions.*nuclear grooves.*mesonephric adenocarcinoma\./,
+      'CERVIX, cervical biopsy - INVASIVE ADENOCARCINOMA, HPV-independent (mesonephric type)',
+    ],
+    [
+      'Adenosquamous carcinoma',
+      /admixture of malignant glandular and malignant squamous components.*adenosquamous carcinoma\./,
+      'CERVIX, cervical biopsy - ADENOSQUAMOUS CARCINOMA',
+    ],
+    [
+      'High-grade neuroendocrine carcinoma',
+      /finely stippled chromatin, nuclear moulding, brisk mitotic activity.*high-grade neuroendocrine carcinoma\./,
+      'CERVIX, cervical biopsy - HIGH-GRADE NEUROENDOCRINE CARCINOMA',
+    ],
+  ];
+  for (const [glandular, microRe, dx] of cases) {
+    const out = run(one({ glandular }));
+    assert.match(out.microscopy, microRe, `${glandular} microscopy`);
+    assert.equal(out.diagnosis, dx, `${glandular} diagnosis`);
+    assert.doesNotMatch(out.microscopy, /no evidence of/, `${glandular} has no benign closing negative`);
+    assert.doesNotMatch(out.microscopy, /synaptophysin|FIGO|cut-off/i, `${glandular} keeps clinical guidance out of prose`);
+  }
+
+  // PNI and necrosis on invasive glandular carcinoma
+  const ccPni = run(one({ glandular: 'Adenocarcinoma, HPV-independent (clear cell type)', pni: 'Present', tumourNecrosis: 'Focal' }));
+  assert.equal(ccPni.diagnosis, 'CERVIX, cervical biopsy - INVASIVE ADENOCARCINOMA, HPV-independent (clear cell type), with perineural invasion');
+  assert.match(ccPni.microscopy, /Perineural invasion is present\. Focal tumour necrosis is present\./);
+
+  // Multi-part summary names adenosquamous / high-grade neuroendocrine carcinoma accurately
+  const multi = createCase(cx.schema, 2);
+  multi.parts[0].values.glandular = 'High-grade neuroendocrine carcinoma';
+  multi.parts[1].values.glandular = 'Negative';
+  assert.match(run(multi).diagnosis, /SUMMARY: High-grade neuroendocrine carcinoma in part A\.$/);
+});
+
+test('cervical biopsy Checks: HPV status vs p16 discordance and high-grade neuroendocrine IHC reminder', () => {
+  const sccDiscord1 = run(one({ squamous: 'Squamous cell carcinoma', sccHpvStatus: 'HPV-associated', p16: 'Negative' }));
+  assert.equal(sccDiscord1.issues.length, 1);
+  assert.equal(sccDiscord1.issues[0].level, 'warn');
+  assert.match(sccDiscord1.issues[0].message, /HPV-associated squamous cell carcinoma .* p16 is not block positive/);
+
+  const sccDiscord2 = run(one({ squamous: 'Squamous cell carcinoma', sccHpvStatus: 'HPV-independent', p16: 'Block positive' }));
+  assert.equal(sccDiscord2.issues.length, 1);
+  assert.equal(sccDiscord2.issues[0].level, 'warn');
+  assert.match(sccDiscord2.issues[0].message, /HPV-independent squamous cell carcinoma .* p16 is block positive/);
+
+  const adenoDiscord1 = run(one({ glandular: 'Adenocarcinoma, HPV-associated (mucinous / intestinal type)', p16: 'Patchy / focal' }));
+  assert.equal(adenoDiscord1.issues.length, 1);
+  assert.equal(adenoDiscord1.issues[0].level, 'warn');
+  assert.match(adenoDiscord1.issues[0].message, /HPV-associated adenocarcinoma .* p16 is not block positive/);
+
+  const adenoDiscord2 = run(one({ glandular: 'Adenocarcinoma, HPV-independent (mesonephric type)', p16: 'Block positive' }));
+  assert.equal(adenoDiscord2.issues.length, 1);
+  assert.equal(adenoDiscord2.issues[0].level, 'warn');
+  assert.match(adenoDiscord2.issues[0].message, /HPV-independent adenocarcinoma .* p16 is block positive/);
+
+  const nec = run(one({ glandular: 'High-grade neuroendocrine carcinoma' }));
+  assert.equal(nec.issues.length, 1);
+  assert.equal(nec.issues[0].level, 'info');
+  assert.match(nec.issues[0].message, /synaptophysin.*chromogranin.*INSM1.*Ki-67/);
 });

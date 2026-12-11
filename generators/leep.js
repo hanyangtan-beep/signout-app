@@ -2,10 +2,23 @@
 // Shares the squamous / glandular vocabulary of the cervical biopsy template.
 // House wording from the LEEP corpus; protected by tests/leep.test.js.
 
+import { checks } from './_house.js';
+
 const NP = 'Not performed';
 const SQ_RANK = { Negative: 0, 'LSIL (CIN I)': 1, 'HSIL (CIN II)': 2, 'HSIL (CIN III)': 3, 'Squamous cell carcinoma': 4 };
 const SQ_TEXT = { 1: 'LSIL (CIN I)', 2: 'HSIL (CIN II)', 3: 'HSIL (CIN III)', 4: 'squamous cell carcinoma' };
-const GL_RANK = { Negative: 0, 'Adenocarcinoma in situ, HPV-associated': 1, 'Adenocarcinoma in situ, HPV-independent (gastric type)': 1, 'Adenocarcinoma, HPV-associated': 2, 'Adenocarcinoma, HPV-independent (gastric type)': 2 };
+const GL_RANK = {
+  Negative: 0,
+  'Adenocarcinoma in situ, HPV-associated': 1,
+  'Adenocarcinoma in situ, HPV-independent (gastric type)': 1,
+  'Adenocarcinoma, HPV-associated': 2,
+  'Adenocarcinoma, HPV-associated (mucinous / intestinal type)': 2,
+  'Adenocarcinoma, HPV-independent (gastric type)': 2,
+  'Adenocarcinoma, HPV-independent (clear cell type)': 2,
+  'Adenocarcinoma, HPV-independent (mesonephric type)': 2,
+  'Adenosquamous carcinoma': 2,
+  'High-grade neuroendocrine carcinoma': 2,
+};
 
 export const isECC = (v) => v.specimenType === 'Endocervical curettings';
 export const isInadequateECC = (v) => isECC(v) && v.eccContent === 'Mucus and blood only (inadequate)';
@@ -15,10 +28,47 @@ export const isHSIL = (v) => squamousRank(v) === 2 || squamousRank(v) === 3;
 export const isSCC = (v) => squamousRank(v) === 4;
 export const isAIS = (v) => glandularRank(v) === 1;
 export const isAdenoCa = (v) => glandularRank(v) === 2;
+const isHpvaAdenoCa = (v) => ['Adenocarcinoma, HPV-associated', 'Adenocarcinoma, HPV-associated (mucinous / intestinal type)'].includes(v.glandular);
 const isInvolved = (m) => /^Involved/.test(m || '');
 const isNA = (m) => /^Not assessable/.test(m || '');
 
 const NOUN = { LEEP: 'LEEP', 'Cone biopsy': 'cone biopsy', 'Top-hat endocervical excision': 'top-hat endocervical excision', 'Endocervical curettings': 'endocervical curettings' };
+
+const SCC_VARIANT_SENTENCE = {
+  Basaloid: 'The tumour shows basaloid features with nests of small crowded basaloid cells with scant cytoplasm, peripheral palisading, brisk mitotic activity and central comedonecrosis.',
+  Warty: 'The tumour shows warty (condylomatous) features with an undulating papillary surface, prominent koilocytic atypia, multinucleation and dyskeratosis.',
+  Verrucous: 'The tumour shows verrucous features with broad pushing bulbous rete ridges of well-differentiated keratinising squamous cells with minimal cytological atypia and surface hyperkeratosis.',
+  Papillary: 'The tumour shows a papillary architecture with fibrovascular cores lined by stratified atypical squamous epithelium resembling high grade squamous intraepithelial lesion.',
+  'Lymphoepithelioma-like': 'The tumour shows lymphoepithelioma-like features, composed of syncytial sheets of poorly differentiated squamous cells with vesicular nuclei and prominent nucleoli set in a dense lymphoplasmacytic stroma.',
+};
+
+const NECROSIS_SENTENCE = {
+  Absent: 'No tumour necrosis is identified.',
+  Focal: 'Focal tumour necrosis is present.',
+  Extensive: 'Extensive tumour necrosis is present.',
+};
+
+const SILVA_SENTENCE = {
+  'Pattern A (well-demarcated glands, no destructive invasion)': 'The invasion shows a Silva pattern A growth pattern with well-demarcated glands and no destructive stromal invasion.',
+  'Pattern B (early/focal destructive stromal invasion)': 'The invasion shows a Silva pattern B growth pattern with early, focal destructive stromal invasion arising from well-demarcated glands.',
+  'Pattern C (diffuse destructive stromal invasion)': 'The invasion shows a Silva pattern C growth pattern with diffuse destructive stromal invasion.',
+};
+
+const SILVA_SHORT = {
+  'Pattern A (well-demarcated glands, no destructive invasion)': 'Pattern A',
+  'Pattern B (early/focal destructive stromal invasion)': 'Pattern B',
+  'Pattern C (diffuse destructive stromal invasion)': 'Pattern C',
+};
+
+const GLANDULAR_INVASIVE_SENTENCE = {
+  'Adenocarcinoma, HPV-associated': 'Invasive adenocarcinoma is present, composed of infiltrative irregular glands with a stromal response.',
+  'Adenocarcinoma, HPV-associated (mucinous / intestinal type)': 'Invasive HPV-associated adenocarcinoma of mucinous (intestinal) type is present, composed of infiltrative irregular glands lined by stratified columnar cells containing abundant intracytoplasmic mucin and scattered goblet cells, with hyperchromatic nuclei, apical mitoses and apoptotic bodies within a desmoplastic stroma.',
+  'Adenocarcinoma, HPV-independent (gastric type)': 'Invasive HPV-independent (gastric type) adenocarcinoma is present, composed of infiltrative irregular glands with a stromal response.',
+  'Adenocarcinoma, HPV-independent (clear cell type)': 'Invasive HPV-independent clear cell adenocarcinoma is present, composed of tubulocystic, papillary and solid tumour nests with hyalinised fibrovascular cores lined by polygonal and hobnail cells with abundant clear to eosinophilic cytoplasm, enlarged pleomorphic nuclei and prominent nucleoli.',
+  'Adenocarcinoma, HPV-independent (mesonephric type)': 'Invasive HPV-independent mesonephric adenocarcinoma is present, composed of closely packed infiltrating small tubules and ducts containing dense eosinophilic intraluminal secretions and lined by cuboidal to columnar cells with overlapping vesicular nuclei and nuclear grooves.',
+  'Adenosquamous carcinoma': 'Invasive adenosquamous carcinoma is present, composed of an admixture of infiltrative malignant mucin-producing glandular and malignant squamous components within a desmoplastic stroma.',
+  'High-grade neuroendocrine carcinoma': 'High-grade neuroendocrine carcinoma is present, composed of infiltrating sheets, trabeculae and nests of poorly differentiated tumour cells with high nuclear to cytoplasmic ratio, finely stippled chromatin, nuclear moulding, brisk mitotic activity, abundant apoptotic bodies and necrosis.',
+};
 
 export function specimenName(part) {
   const v = part.values;
@@ -45,8 +95,16 @@ function squamousSentences(v) {
   if (isSCC(v)) {
     const d = v.invasionDepth ? `${v.invasionDepth} mm` : 'not measurable';
     const h = v.horizontalExtent ? `${v.horizontalExtent} mm` : 'not measurable';
-    s.push(`Invasive ${(v.sccType || 'non-keratinising').toLowerCase()} squamous cell carcinoma is present${at}, composed of irregular nests and cords of atypical squamous cells infiltrating the stroma with a desmoplastic response. The depth of invasion is ${d} and the horizontal extent is ${h}.`);
+    const hpv = ['HPV-associated', 'HPV-independent'].includes(v.hpvStatus) ? v.hpvStatus : '';
+    const grade = v.sccGrade && v.sccGrade !== 'Not specified' ? v.sccGrade.toLowerCase() : '';
+    const variant = v.sccVariant && v.sccVariant !== 'Usual' ? v.sccVariant : '';
+    const prefix = [hpv, grade, (v.sccType || 'non-keratinising').toLowerCase()].filter(Boolean).join(' ');
+    s.push(`Invasive ${prefix} squamous cell carcinoma is present${at}, composed of irregular nests and cords of atypical squamous cells infiltrating the stroma with a desmoplastic response. The depth of invasion is ${d} and the horizontal extent is ${h}.`);
+    if (SCC_VARIANT_SENTENCE[variant]) s.push(SCC_VARIANT_SENTENCE[variant]);
     s.push(`Lymphovascular invasion is ${v.lvi === 'Present' ? 'present' : 'not identified'}.`);
+    if (v.pni === 'Present') s.push('Perineural invasion is present.');
+    else if (v.pni === 'Not identified') s.push('No perineural invasion is identified.');
+    if (NECROSIS_SENTENCE[v.tumourNecrosis]) s.push(NECROSIS_SENTENCE[v.tumourNecrosis]);
     s.push('Adjacent high grade squamous intraepithelial lesion (HSIL / CIN III) is present.');
   } else if (isHSIL(v)) {
     const scope = isECC(v) ? 'Detached fragments of squamous epithelium show' : 'The transformation zone shows';
@@ -71,11 +129,29 @@ function squamousSentences(v) {
 function glandularSentences(v) {
   const g = v.glandular;
   if (!g || g === 'Negative') return isECC(v) ? ['The endocervical epithelium shows no evidence of glandular dysplasia.'] : ['There is no evidence of glandular dysplasia.'];
+  const s = [];
   if (isAIS(v)) {
     const gastric = /gastric/.test(g);
-    return [`The endocervical glands show adenocarcinoma in situ${gastric ? ', HPV-independent (gastric type),' : ''} with nuclear enlargement, hyperchromasia, apical mitoses and apoptotic bodies${gastric ? ' and abundant pale mucinous cytoplasm' : ''}. No stromal invasion is identified.`];
+    s.push(`The endocervical glands show adenocarcinoma in situ${gastric ? ', HPV-independent (gastric type),' : ''} with nuclear enlargement, hyperchromasia, apical mitoses and apoptotic bodies${gastric ? ' and abundant pale mucinous cytoplasm' : ''}. No stromal invasion is identified.`);
+  } else {
+    s.push(GLANDULAR_INVASIVE_SENTENCE[g] || `Invasive ${/gastric/.test(g) ? 'HPV-independent (gastric type) ' : ''}adenocarcinoma is present, composed of infiltrative irregular glands with a stromal response.`);
+    if (!isECC(v) && isHpvaAdenoCa(v) && SILVA_SENTENCE[v.silvaPattern]) s.push(SILVA_SENTENCE[v.silvaPattern]);
+    if (!isSCC(v)) {
+      if (v.invasionDepth && v.horizontalExtent) s.push(`The depth of invasion is ${v.invasionDepth} mm and the horizontal extent is ${v.horizontalExtent} mm.`);
+      else if (v.invasionDepth) s.push(`The depth of invasion is ${v.invasionDepth} mm.`);
+      else if (v.horizontalExtent) s.push(`The horizontal extent is ${v.horizontalExtent} mm.`);
+      s.push(`Lymphovascular invasion is ${v.lvi === 'Present' ? 'present' : 'not identified'}.`);
+      if (v.pni === 'Present') s.push('Perineural invasion is present.');
+      else if (v.pni === 'Not identified') s.push('No perineural invasion is identified.');
+      if (NECROSIS_SENTENCE[v.tumourNecrosis]) s.push(NECROSIS_SENTENCE[v.tumourNecrosis]);
+    }
   }
-  return [`Invasive ${/gastric/.test(g) ? 'HPV-independent (gastric type) ' : ''}adenocarcinoma is present, composed of infiltrative irregular glands with a stromal response.`];
+  if (v.p16 && v.p16 !== NP && squamousRank(v) === 0) {
+    const target = isAdenoCa(v) ? 'tumour' : 'glandular lesion';
+    s.push(v.p16 === 'Block positive' ? `Immunostain confirms strong diffuse block positivity for p16 within the ${target}.`
+      : v.p16 === 'Negative' ? `p16 immunostain is negative within the ${target}.` : `p16 immunostain shows patchy, non-block staining within the ${target}.`);
+  }
+  return s;
 }
 
 function marginSentences(v) {
@@ -144,20 +220,50 @@ export function microscopy(part) {
 
 function squamousClause(v) {
   if (isSCC(v)) {
-    const bits = [`INVASIVE SQUAMOUS CELL CARCINOMA, ${(v.sccType || 'non-keratinising').toLowerCase()} type`];
+    const type = (v.sccType || 'non-keratinising').toLowerCase();
+    const grade = v.sccGrade && v.sccGrade !== 'Not specified' ? v.sccGrade.toLowerCase() : '';
+    const variant = v.sccVariant && v.sccVariant !== 'Usual' && v.sccVariant.toLowerCase() !== type ? v.sccVariant.toLowerCase() : '';
+    const hpv = ['HPV-associated', 'HPV-independent'].includes(v.hpvStatus) ? v.hpvStatus : '';
+    const head = [
+      'INVASIVE SQUAMOUS CELL CARCINOMA',
+      grade,
+      `${type} type`,
+      variant ? `${variant} variant` : '',
+      hpv,
+    ].filter(Boolean).join(', ');
+    const bits = [head];
     if (v.invasionDepth) bits.push(`depth of invasion ${v.invasionDepth} mm`);
     if (v.horizontalExtent) bits.push(`horizontal extent ${v.horizontalExtent} mm`);
     bits.push(v.lvi === 'Present' ? 'lymphovascular invasion present' : 'no lymphovascular invasion');
+    if (v.pni === 'Present') bits.push('perineural invasion present');
     return bits.join('; ');
   }
   if (isHSIL(v)) return `HIGH GRADE SQUAMOUS INTRAEPITHELIAL LESION (${lesionLabel(v)})${!isECC(v) && v.glandInvolvement === 'Involved' ? ' with endocervical gland involvement' : ''}`;
   if (squamousRank(v) === 1) return 'LOW GRADE SQUAMOUS INTRAEPITHELIAL LESION (LSIL / CIN I)';
   return '';
 }
+
 function glandularClause(v) {
-  if (isAdenoCa(v)) return `INVASIVE ADENOCARCINOMA, ${/gastric/.test(v.glandular) ? 'HPV-independent (gastric type)' : 'HPV-associated'}`;
   if (isAIS(v)) return `ADENOCARCINOMA IN SITU, ${/gastric/.test(v.glandular) ? 'HPV-independent (gastric type)' : 'HPV-associated'}`;
-  return '';
+  if (!isAdenoCa(v)) return '';
+  const silva = !isECC(v) && isHpvaAdenoCa(v) && SILVA_SHORT[v.silvaPattern] ? `, Silva ${SILVA_SHORT[v.silvaPattern].toLowerCase()}` : '';
+  const headMap = {
+    'Adenocarcinoma, HPV-associated': `INVASIVE ADENOCARCINOMA, HPV-associated${silva}`,
+    'Adenocarcinoma, HPV-associated (mucinous / intestinal type)': `INVASIVE ADENOCARCINOMA, HPV-associated, mucinous (intestinal) type${silva}`,
+    'Adenocarcinoma, HPV-independent (gastric type)': 'INVASIVE ADENOCARCINOMA, HPV-independent (gastric type)',
+    'Adenocarcinoma, HPV-independent (clear cell type)': 'INVASIVE ADENOCARCINOMA, HPV-independent (clear cell type)',
+    'Adenocarcinoma, HPV-independent (mesonephric type)': 'INVASIVE ADENOCARCINOMA, HPV-independent (mesonephric type)',
+    'Adenosquamous carcinoma': 'ADENOSQUAMOUS CARCINOMA',
+    'High-grade neuroendocrine carcinoma': 'HIGH-GRADE NEUROENDOCRINE CARCINOMA',
+  };
+  const bits = [headMap[v.glandular] || 'INVASIVE ADENOCARCINOMA, HPV-associated'];
+  if (!isSCC(v)) {
+    if (v.invasionDepth) bits.push(`depth of invasion ${v.invasionDepth} mm`);
+    if (v.horizontalExtent) bits.push(`horizontal extent ${v.horizontalExtent} mm`);
+    if (v.lvi === 'Present') bits.push('lymphovascular invasion present');
+    if (v.pni === 'Present') bits.push('perineural invasion present');
+  }
+  return bits.join('; ');
 }
 
 export function marginClause(v) {
@@ -212,7 +318,14 @@ export function summary(parts, ctx) {
   const sqTop = Math.max(...parts.map((p) => squamousRank(p.values)));
   if (sqTop > 0) bits.push(`highest grade squamous lesion ${SQ_TEXT[sqTop]} in ${partList(parts.filter((p) => squamousRank(p.values) === sqTop))}`);
   const glTop = Math.max(...parts.map((p) => glandularRank(p.values)));
-  if (glTop > 0) bits.push(`${glTop === 2 ? 'invasive adenocarcinoma' : 'adenocarcinoma in situ'} in ${partList(parts.filter((p) => glandularRank(p.values) === glTop))}`);
+  if (glTop > 0) {
+    const glParts = parts.filter((p) => glandularRank(p.values) === glTop);
+    const glLabel = glTop === 1 ? 'adenocarcinoma in situ'
+      : glParts.every((p) => p.values.glandular === 'Adenosquamous carcinoma') ? 'adenosquamous carcinoma'
+        : glParts.every((p) => p.values.glandular === 'High-grade neuroendocrine carcinoma') ? 'high-grade neuroendocrine carcinoma'
+          : 'invasive adenocarcinoma';
+    bits.push(`${glLabel} in ${partList(glParts)}`);
+  }
   const excisions = parts.filter((p) => !isECC(p.values));
   for (const p of excisions) {
     const m = marginClause(p.values);
@@ -226,6 +339,58 @@ export function summary(parts, ctx) {
   return `SUMMARY: ${bits.join('; ')}.`;
 }
 
+// ---------- checks ----------
+
+/** Clinical Checks for LEEP / cone excisions: depth of invasion, p16/HPV concordance, NEC IHC, and involved margins. */
+export function validate(part) {
+  const v = part.values;
+  const { out, warn, at } = checks();
+  const info = (message, field) => at('info', message, field);
+  if (isInadequateECC(v)) return out;
+
+  const invasive = isSCC(v) || isAdenoCa(v);
+  if (!isECC(v) && invasive && String(v.invasionDepth ?? '').trim() === '') {
+    warn('Invasive carcinoma without depth of invasion recorded: record depth of invasion (mm) for FIGO IA1/IA2/IB staging.', 'invasionDepth');
+  }
+
+  if (isSCC(v)) {
+    if (v.hpvStatus === 'HPV-associated' && ['Negative', 'Patchy / focal'].includes(v.p16)) {
+      warn('HPV-associated squamous cell carcinoma is chosen, but p16 is not block positive.', 'hpvStatus');
+    }
+    if (v.hpvStatus === 'HPV-independent' && v.p16 === 'Block positive') {
+      warn('HPV-independent squamous cell carcinoma is chosen, but p16 is block positive.', 'hpvStatus');
+    }
+  }
+
+  if (glandularRank(v) > 0) {
+    if (/HPV-associated/.test(v.glandular) && ['Negative', 'Patchy / focal'].includes(v.p16)) {
+      warn('HPV-associated glandular lesion is chosen, but p16 is not block positive.', 'p16');
+    }
+    if (/HPV-independent/.test(v.glandular) && v.p16 === 'Block positive') {
+      warn('HPV-independent glandular lesion is chosen, but p16 is block positive.', 'p16');
+    }
+    if (v.glandular === 'High-grade neuroendocrine carcinoma') {
+      info('High-grade neuroendocrine carcinoma: confirm neuroendocrine differentiation with synaptophysin, chromogranin, INSM1 and Ki-67.', 'glandular');
+    }
+  }
+
+  if (!isECC(v)) {
+    const ectoInv = isInvolved(v.ectoMargin);
+    const endoInv = isInvolved(v.endoMargin);
+    const deepInv = v.deepMargin === 'Involved';
+    const involvedMargins = [ectoInv && 'ectocervical', endoInv && 'endocervical', deepInv && 'deep stromal'].filter(Boolean);
+    if (involvedMargins.length) {
+      if (invasive) {
+        warn(`Invasive carcinoma with ${involvedMargins.join(' and ')} margin involvement: consider re-excision or staging resection in multidisciplinary correlation.`, deepInv ? 'deepMargin' : endoInv ? 'endoMargin' : 'ectoMargin');
+      } else if (isHSIL(v) || isAIS(v)) {
+        info(`Margin involvement noted (${involvedMargins.join(', ')}): document margin status and follow-up or re-excision per clinical guidelines.`, endoInv ? 'endoMargin' : ectoInv ? 'ectoMargin' : 'deepMargin');
+      }
+    }
+  }
+
+  return out;
+}
+
 // ---------- upgrade to the cervical carcinoma synoptic (Phase 85) ----------
 
 const stripDot = (s) => String(s || '').trim().replace(/[.;\s]+$/, '');
@@ -233,12 +398,24 @@ const UP_PROCEDURE = { LEEP: 'Loop excision (LEEP / LLETZ)', 'Cone biopsy': 'Con
 const UP_HSIL = 'High-grade squamous intraepithelial lesion (CIN 2 or 3)';
 const UP_AIS = 'Endocervical adenocarcinoma in situ';
 const UP_CANNOT = 'Cannot be assessed';
+const UP_GLANDULAR_MAP = {
+  'Adenocarcinoma, HPV-associated': 'Adenocarcinoma, HPV-associated',
+  'Adenocarcinoma, HPV-associated (mucinous / intestinal type)': 'Adenocarcinoma, HPV-associated',
+  'Adenocarcinoma, HPV-independent (gastric type)': 'Adenocarcinoma, HPV-independent, gastric type',
+  'Adenocarcinoma, HPV-independent (clear cell type)': 'Adenocarcinoma, HPV-independent, clear cell type',
+  'Adenocarcinoma, HPV-independent (mesonephric type)': 'Adenocarcinoma, HPV-independent, mesonephric type',
+  'Adenosquamous carcinoma': 'Adenosquamous carcinoma',
+  'High-grade neuroendocrine carcinoma': 'Neuroendocrine carcinoma, NOS',
+};
 
 /** One margin of the excision on the carcinoma form: the invasive status, the precursor and the site. */
 function upMargin(out, m, value, positions) {
   if (isNA(value)) {
     out[`${m}Margin`] = UP_CANNOT;
     out[`${m}MarginSite`] = /cautery/.test(value) && /denuded/.test(value) ? 'denuded / cautery artefact' : /denuded/.test(value) ? 'denuded' : 'cautery artefact';
+  } else if (value === 'Involved by invasive carcinoma') {
+    out[`${m}Margin`] = 'Involved by invasive carcinoma';
+    if (stripDot(positions)) out[`${m}MarginSite`] = stripDot(positions);
   } else if (value === 'Involved by HSIL') {
     out[`${m}Precursor`] = 'Involved by HSIL (CIN 2-3)';
     if (stripDot(positions)) out[`${m}PrecursorSite`] = stripDot(positions);
@@ -267,10 +444,13 @@ export const UPGRADE_TO = {
     if (stripDot(v.positions)) { out.tumourSite = ['Other (specify)']; out.tumourSiteOther = stripDot(v.positions); }
     // Both an invasive squamous and an invasive glandular carcinoma ticked: the type is left for the pathologist.
     if (isSCC(v) && !isAdenoCa(v)) {
-      out.histType = v.p16 === 'Block positive' ? 'Squamous cell carcinoma, HPV-associated' : 'Squamous cell carcinoma, NOS';
+      if (v.hpvStatus === 'HPV-associated') out.histType = 'Squamous cell carcinoma, HPV-associated';
+      else if (v.hpvStatus === 'HPV-independent') out.histType = 'Squamous cell carcinoma, HPV-independent';
+      else out.histType = v.p16 === 'Block positive' ? 'Squamous cell carcinoma, HPV-associated' : 'Squamous cell carcinoma, NOS';
       if (v.sccType) out.sccPattern = v.sccType;
     } else if (isAdenoCa(v) && !isSCC(v)) {
-      out.histType = v.glandular === 'Adenocarcinoma, HPV-independent (gastric type)' ? 'Adenocarcinoma, HPV-independent, gastric type' : 'Adenocarcinoma, HPV-associated';
+      out.histType = UP_GLANDULAR_MAP[v.glandular] || 'Adenocarcinoma, HPV-associated';
+      if (isHpvaAdenoCa(v) && SILVA_SHORT[v.silvaPattern]) out.silva = SILVA_SHORT[v.silvaPattern];
     }
     if (v.invasionDepth !== undefined && v.invasionDepth !== '') out.doiMm = v.invasionDepth;
     if (v.horizontalExtent !== undefined && v.horizontalExtent !== '') { out.horizontal = 'Specify (mm)'; out.horizontalMm = v.horizontalExtent; }
@@ -296,4 +476,4 @@ export const UPGRADE_TO = {
   }
 };
 
-export default { specimenName, microscopy, diagnosis, summary, UPGRADE_TO };
+export default { specimenName, microscopy, diagnosis, summary, validate, UPGRADE_TO };

@@ -522,6 +522,36 @@
    }
   },
   {
+   "id": "sccVariant",
+   "label": "Squamous cell carcinoma variant",
+   "type": "select",
+   "options": [
+    "Conventional",
+    "Basaloid",
+    "Verrucous",
+    "Spindle cell / sarcomatoid"
+   ],
+   "default": "Conventional",
+   "showIf": {
+    "all": [
+     {
+      "field": "mucosa",
+      "is": [
+       "Squamous",
+       "Squamous and columnar"
+      ]
+     },
+     {
+      "field": "squamousNeoplasia",
+      "is": [
+       "SCC (invasive)",
+       "SCC (superficial sampling)"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "columnarType",
    "label": "Columnar mucosa",
    "type": "select",
@@ -742,6 +772,36 @@
    }
   },
   {
+   "id": "adenoSubtype",
+   "label": "Adenocarcinoma subtype",
+   "type": "select",
+   "options": [
+    "Tubular / conventional",
+    "Papillary",
+    "Mucinous",
+    "Poorly cohesive / signet-ring cell"
+   ],
+   "default": "Tubular / conventional",
+   "showIf": {
+    "all": [
+     {
+      "field": "mucosa",
+      "is": [
+       "Squamous and columnar",
+       "Columnar"
+      ]
+     },
+     {
+      "field": "glandularDysplasia",
+      "is": [
+       "Intramucosal adenocarcinoma",
+       "Invasive adenocarcinoma"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "hpylori",
    "label": "Helicobacter-like organisms",
    "type": "select",
@@ -755,6 +815,569 @@
     "is": [
      "Squamous and columnar",
      "Columnar"
+    ]
+   }
+  },
+  {
+   "id": "otherMalignancy",
+   "label": "Other malignancy",
+   "type": "select",
+   "options": [
+    "None",
+    "Small cell neuroendocrine carcinoma",
+    "Large cell neuroendocrine carcinoma",
+    "Adenosquamous carcinoma"
+   ],
+   "default": "None",
+   "help": "Select when neuroendocrine carcinoma or adenosquamous carcinoma is present."
+  },
+  {
+   "id": "tumourNecrosis",
+   "label": "Tumour necrosis",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Absent",
+    "Focal",
+    "Extensive"
+   ],
+   "default": "Not stated",
+   "showIf": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous",
+         "Squamous and columnar"
+        ]
+       },
+       {
+        "field": "squamousNeoplasia",
+        "is": [
+         "SCC (invasive)",
+         "SCC (superficial sampling)"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous and columnar",
+         "Columnar"
+        ]
+       },
+       {
+        "field": "glandularDysplasia",
+        "is": [
+         "Intramucosal adenocarcinoma",
+         "Invasive adenocarcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "otherMalignancy",
+      "is": [
+       "Small cell neuroendocrine carcinoma",
+       "Large cell neuroendocrine carcinoma",
+       "Adenosquamous carcinoma"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lviBiopsy",
+   "label": "Lymphovascular invasion",
+   "type": "select",
+   "options": [
+    "Not assessable on biopsy",
+    "Not identified",
+    "Present"
+   ],
+   "default": "Not assessable on biopsy",
+   "showIf": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous",
+         "Squamous and columnar"
+        ]
+       },
+       {
+        "field": "squamousNeoplasia",
+        "is": [
+         "SCC (invasive)",
+         "SCC (superficial sampling)"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous and columnar",
+         "Columnar"
+        ]
+       },
+       {
+        "field": "glandularDysplasia",
+        "is": [
+         "Intramucosal adenocarcinoma",
+         "Invasive adenocarcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "otherMalignancy",
+      "is": [
+       "Small cell neuroendocrine carcinoma",
+       "Large cell neuroendocrine carcinoma",
+       "Adenosquamous carcinoma"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "her2",
+   "label": "HER2 IHC (4B5)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Score 0",
+    "Score 1+",
+    "Score 2+",
+    "Score 3+",
+    "Cannot be determined"
+   ],
+   "optionLabels": {
+    "Score 0": "0 (negative)",
+    "Score 1+": "1+ (negative)",
+    "Score 2+": "2+ (equivocal)",
+    "Score 3+": "3+ (positive)"
+   },
+   "default": "Not performed",
+   "showIf": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous",
+         "Squamous and columnar"
+        ]
+       },
+       {
+        "field": "squamousNeoplasia",
+        "is": [
+         "SCC (invasive)",
+         "SCC (superficial sampling)"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous and columnar",
+         "Columnar"
+        ]
+       },
+       {
+        "field": "glandularDysplasia",
+        "is": [
+         "Intramucosal adenocarcinoma",
+         "Invasive adenocarcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "otherMalignancy",
+      "is": [
+       "Small cell neuroendocrine carcinoma",
+       "Large cell neuroendocrine carcinoma",
+       "Adenosquamous carcinoma"
+      ]
+     }
+    ]
+   },
+   "help": "Biopsy scoring: a cluster of at least 5 tumour cells, whatever the percentage stained (CAP)."
+  },
+  {
+   "id": "her2Ish",
+   "label": "HER2 dual ISH",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Amplified",
+    "Not amplified",
+    "Cannot be determined"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "all": [
+     {
+      "any": [
+       {
+        "all": [
+         {
+          "field": "mucosa",
+          "is": [
+           "Squamous",
+           "Squamous and columnar"
+          ]
+         },
+         {
+          "field": "squamousNeoplasia",
+          "is": [
+           "SCC (invasive)",
+           "SCC (superficial sampling)"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "field": "mucosa",
+          "is": [
+           "Squamous and columnar",
+           "Columnar"
+          ]
+         },
+         {
+          "field": "glandularDysplasia",
+          "is": [
+           "Intramucosal adenocarcinoma",
+           "Invasive adenocarcinoma"
+          ]
+         }
+        ]
+       },
+       {
+        "field": "otherMalignancy",
+        "is": [
+         "Small cell neuroendocrine carcinoma",
+         "Large cell neuroendocrine carcinoma",
+         "Adenosquamous carcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "her2",
+      "is": [
+       "Score 2+",
+       "Cannot be determined"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mmr",
+   "label": "MMR IHC",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Retained (MLH1, PMS2, MSH2, MSH6)",
+    "Loss of MLH1 and PMS2",
+    "Loss of MSH2 and MSH6",
+    "Isolated loss of PMS2",
+    "Isolated loss of MSH6"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous",
+         "Squamous and columnar"
+        ]
+       },
+       {
+        "field": "squamousNeoplasia",
+        "is": [
+         "SCC (invasive)",
+         "SCC (superficial sampling)"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous and columnar",
+         "Columnar"
+        ]
+       },
+       {
+        "field": "glandularDysplasia",
+        "is": [
+         "Intramucosal adenocarcinoma",
+         "Invasive adenocarcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "otherMalignancy",
+      "is": [
+       "Small cell neuroendocrine carcinoma",
+       "Large cell neuroendocrine carcinoma",
+       "Adenosquamous carcinoma"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pdl1",
+   "label": "PD-L1 IHC",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Performed",
+    "Cannot be determined"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous",
+         "Squamous and columnar"
+        ]
+       },
+       {
+        "field": "squamousNeoplasia",
+        "is": [
+         "SCC (invasive)",
+         "SCC (superficial sampling)"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "field": "mucosa",
+        "is": [
+         "Squamous and columnar",
+         "Columnar"
+        ]
+       },
+       {
+        "field": "glandularDysplasia",
+        "is": [
+         "Intramucosal adenocarcinoma",
+         "Invasive adenocarcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "otherMalignancy",
+      "is": [
+       "Small cell neuroendocrine carcinoma",
+       "Large cell neuroendocrine carcinoma",
+       "Adenosquamous carcinoma"
+      ]
+     }
+    ]
+   },
+   "help": "Prints the CPS with its clone and no positive or negative label: the cut-off depends on the drug."
+  },
+  {
+   "id": "pdl1Clone",
+   "label": "PD-L1 clone",
+   "type": "select",
+   "options": [
+    "22C3",
+    "28-8",
+    "SP263"
+   ],
+   "default": "22C3",
+   "showIf": {
+    "all": [
+     {
+      "any": [
+       {
+        "all": [
+         {
+          "field": "mucosa",
+          "is": [
+           "Squamous",
+           "Squamous and columnar"
+          ]
+         },
+         {
+          "field": "squamousNeoplasia",
+          "is": [
+           "SCC (invasive)",
+           "SCC (superficial sampling)"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "field": "mucosa",
+          "is": [
+           "Squamous and columnar",
+           "Columnar"
+          ]
+         },
+         {
+          "field": "glandularDysplasia",
+          "is": [
+           "Intramucosal adenocarcinoma",
+           "Invasive adenocarcinoma"
+          ]
+         }
+        ]
+       },
+       {
+        "field": "otherMalignancy",
+        "is": [
+         "Small cell neuroendocrine carcinoma",
+         "Large cell neuroendocrine carcinoma",
+         "Adenosquamous carcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "pdl1",
+      "is": [
+       "Performed",
+       "Cannot be determined"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pdl1Cps",
+   "label": "Combined positive score (CPS)",
+   "type": "number",
+   "min": 0,
+   "step": 1,
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "any": [
+       {
+        "all": [
+         {
+          "field": "mucosa",
+          "is": [
+           "Squamous",
+           "Squamous and columnar"
+          ]
+         },
+         {
+          "field": "squamousNeoplasia",
+          "is": [
+           "SCC (invasive)",
+           "SCC (superficial sampling)"
+          ]
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "field": "mucosa",
+          "is": [
+           "Squamous and columnar",
+           "Columnar"
+          ]
+         },
+         {
+          "field": "glandularDysplasia",
+          "is": [
+           "Intramucosal adenocarcinoma",
+           "Invasive adenocarcinoma"
+          ]
+         }
+        ]
+       },
+       {
+        "field": "otherMalignancy",
+        "is": [
+         "Small cell neuroendocrine carcinoma",
+         "Large cell neuroendocrine carcinoma",
+         "Adenosquamous carcinoma"
+        ]
+       }
+      ]
+     },
+     {
+      "field": "pdl1",
+      "is": "Performed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "claudin",
+   "label": "Claudin 18.2 IHC (43-14A)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Positive",
+    "Negative",
+    "Cannot be determined"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "all": [
+     {
+      "field": "mucosa",
+      "is": [
+       "Squamous and columnar",
+       "Columnar"
+      ]
+     },
+     {
+      "field": "glandularDysplasia",
+      "is": [
+       "Intramucosal adenocarcinoma",
+       "Invasive adenocarcinoma"
+      ]
+     }
     ]
    }
   },

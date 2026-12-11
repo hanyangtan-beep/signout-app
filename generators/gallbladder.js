@@ -1,4 +1,4 @@
-import { stripDot } from './_house.js';
+import { stripDot, checks } from './_house.js';
 // Gallbladder (benign cholecystectomy) generator. Pure functions: (part, ctx) -> string.
 // Blocks produced:
 //   specimens  "Gallbladder, cholecystectomy"
@@ -122,13 +122,90 @@ export function blockKey(part, ctx) {
 
 // ---------- microscopy ----------
 
+const ICPN_MICRO = 'There is an intraluminal papillary and tubulopapillary neoplasm composed of branching arborising fibrovascular cores lined by dysplastic mucinous and biliary-type epithelium, in keeping with an intracholecystic papillary neoplasm (ICPN); see comment.';
+
 const NEOPLASIA_MICRO = {
   'Low grade dysplasia': 'The epithelium shows low grade dysplasia (BilIN-1/2) with nuclear enlargement and stratification.',
   'High grade dysplasia (BilIN-3)': 'The epithelium shows high grade dysplasia (BilIN-3) with marked nuclear pleomorphism, loss of polarity and architectural complexity.',
   'Adenocarcinoma – see comment': 'Infiltrating malignant glands are present within the gallbladder wall, in keeping with adenocarcinoma; see comment.',
   'Adenocarcinoma - see comment': 'Infiltrating malignant glands are present within the gallbladder wall, in keeping with adenocarcinoma; see comment.',
-  'Intracholecystic papillary neoplasm': 'There is an intracholecystic papillary neoplasm composed of papillary and tubular structures lined by neoplastic biliary-type epithelium; see comment.'
+  'Intracholecystic papillary neoplasm': ICPN_MICRO,
+  'Intracholecystic papillary neoplasm (ICPN) - see comment': ICPN_MICRO,
+  'Intracholecystic papillary neoplasm (ICPN) – see comment': ICPN_MICRO
 };
+
+const CA_GRADES = {
+  'Well differentiated': 'well differentiated',
+  'Moderately differentiated': 'moderately differentiated',
+  'Poorly differentiated': 'poorly differentiated'
+};
+
+function caDepthPhrase(v) {
+  switch (v.caDepth) {
+    case 'Lamina propria (pT1a)':
+      return 'invade the lamina propria';
+    case 'Muscular layer (pT1b)':
+      return 'invade the muscular layer of the gallbladder wall';
+    case 'Perimuscular connective tissue (pT2)':
+      if (v.caSide === 'Peritoneal side (pT2a)') return 'invade the perimuscular connective tissue on the peritoneal side of the gallbladder wall';
+      if (v.caSide === 'Hepatic side (pT2b)') return 'invade the perimuscular connective tissue on the hepatic side of the gallbladder wall';
+      return 'invade the perimuscular connective tissue of the gallbladder wall';
+    case 'Serosa / hepatic bed (pT3)':
+      return 'extend to the serosa / hepatic bed';
+    default:
+      return '';
+  }
+}
+
+function neoplasiaSentences(v) {
+  const neo = v.neoplasia || '';
+  const out = [];
+  if (neo === 'Low grade dysplasia' || neo === 'High grade dysplasia (BilIN-3)') {
+    const extent = v.bilinExtent === 'Focal'
+      ? 'focal '
+      : v.bilinExtent === 'Multifocal / extensive'
+        ? 'multifocal to extensive '
+        : '';
+    if (neo === 'Low grade dysplasia') {
+      out.push(`The epithelium shows ${extent}low grade dysplasia (BilIN-1/2) with nuclear enlargement and stratification.`);
+    } else {
+      out.push(`The epithelium shows ${extent}high grade dysplasia (BilIN-3) with marked nuclear pleomorphism, loss of polarity and architectural complexity.`);
+    }
+    if (v.rasDysplasia === 'Present (Rokitansky-Aschoff sinus involvement)') {
+      out.push('Dysplastic epithelium extends into Rokitansky-Aschoff sinuses without stromal desmoplasia or definite destructive invasion.');
+    } else if (v.rasDysplasia === 'Absent') {
+      out.push('No extension of dysplasia into Rokitansky-Aschoff sinuses is identified.');
+    }
+    return out;
+  }
+
+  if (/^Adenocarcinoma/.test(neo)) {
+    const grade = CA_GRADES[v.caGrade] || '';
+    const caType = grade ? `${grade} adenocarcinoma` : 'adenocarcinoma';
+    const depth = caDepthPhrase(v);
+    if (depth) {
+      out.push(`Infiltrating malignant glands ${depth}, in keeping with ${caType}; see comment.`);
+    } else {
+      out.push(`Infiltrating malignant glands are present within the gallbladder wall, in keeping with ${caType}; see comment.`);
+    }
+    const feats = Array.isArray(v.caFeatures) ? v.caFeatures : [];
+    const hasMuc = feats.includes('Mucinous / intestinal features');
+    const hasSq = feats.includes('Squamous differentiation');
+    if (hasMuc && hasSq) out.push('Areas of mucinous/intestinal-type and squamous differentiation are present.');
+    else if (hasMuc) out.push('Focal mucinous and intestinal-type features are present.');
+    else if (hasSq) out.push('Areas of squamous differentiation are present.');
+    if (feats.includes('Rokitansky-Aschoff sinus involvement')) out.push('Extension into Rokitansky-Aschoff sinuses is also seen.');
+    const hasLvi = feats.includes('Lymphovascular invasion');
+    const hasPni = feats.includes('Perineural invasion');
+    if (hasLvi && hasPni) out.push('Lymphovascular and perineural invasion are identified.');
+    else if (hasLvi) out.push('Lymphovascular invasion is identified.');
+    else if (hasPni) out.push('Perineural invasion is identified.');
+    return out;
+  }
+
+  out.push(NEOPLASIA_MICRO[neo] || `There is ${lc1(neo)}; see comment.`);
+  return out;
+}
 
 export function microscopy(part) {
   const v = part.values;
@@ -184,7 +261,7 @@ export function microscopy(part) {
   if (v.intestinalMetaplasia === 'Present') meta.push('intestinal metaplasia');
   if (meta.length) s.push(`The mucosa shows focal ${listJoin(meta)}.`);
 
-  if (hasNeoplasia(v)) s.push(NEOPLASIA_MICRO[v.neoplasia] || `There is ${lc1(v.neoplasia)}; see comment.`);
+  if (hasNeoplasia(v)) s.push(...neoplasiaSentences(v));
 
   if (v.cysticMargin === 'Inflamed') s.push('The cystic duct margin shows chronic inflammation.');
   else if (v.cysticMargin === 'Involved by dysplasia') s.push('The cystic duct margin is involved by dysplasia.');
@@ -219,7 +296,9 @@ const NEOPLASIA_DX = {
   'High grade dysplasia (BilIN-3)': 'HIGH GRADE DYSPLASIA (BilIN-3)',
   'Adenocarcinoma – see comment': 'ADENOCARCINOMA',
   'Adenocarcinoma - see comment': 'ADENOCARCINOMA',
-  'Intracholecystic papillary neoplasm': 'INTRACHOLECYSTIC PAPILLARY NEOPLASM'
+  'Intracholecystic papillary neoplasm': 'INTRACHOLECYSTIC PAPILLARY NEOPLASM',
+  'Intracholecystic papillary neoplasm (ICPN) - see comment': 'INTRACHOLECYSTIC PAPILLARY NEOPLASM',
+  'Intracholecystic papillary neoplasm (ICPN) – see comment': 'INTRACHOLECYSTIC PAPILLARY NEOPLASM'
 };
 
 export function diagnosis(part) {
@@ -241,6 +320,30 @@ export function diagnosis(part) {
   else if (v.cysticNodeResult === 'Metastatic') clauses.push('metastatic carcinoma in cystic duct lymph node (1/1)');
   if (hasNeoplasia(v)) clauses.push('see comment');
   return `(${part.label}) GALLBLADDER, cholecystectomy - ${clauses.join('; ')}`;
+}
+
+// ---------- validation (Checks panel only; never printed in report prose) ----------
+
+export function validate(part) {
+  const v = part?.values || {};
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+  const neo = v.neoplasia || '';
+  const isAdca = /^Adenocarcinoma/.test(neo);
+  const isHgBilin = /^High grade dysplasia/.test(neo);
+  const isIcpn = /^Intracholecystic papillary neoplasm/.test(neo);
+  const marginInvolved = v.cysticMargin === 'Involved by dysplasia';
+
+  if (isAdca) {
+    info('Incidental gallbladder adenocarcinoma: use the full Gallbladder Carcinoma synoptic template (gallbladder_carcinoma) for complete grading, staging and assessment of hepatic versus peritoneal side involvement (pT2a vs pT2b).', 'neoplasia');
+  }
+  if (isHgBilin || isIcpn) {
+    info('High-grade BilIN / intracholecystic papillary neoplasm: complete submission of the gallbladder is recommended to exclude occult invasive carcinoma.', 'neoplasia');
+  }
+  if ((isHgBilin || isAdca) && marginInvolved) {
+    warn('Cystic duct margin is involved in the setting of high-grade dysplasia or adenocarcinoma: correlation with further resection or bile duct margin evaluation is recommended.', 'cysticMargin');
+  }
+  return out;
 }
 
 // Cross-template upgrade: when the case turned out malignant or preinvasive, offer
@@ -269,4 +372,4 @@ export const UPGRADE_TO = {
   })
 };
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis, UPGRADE_TO };
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate, UPGRADE_TO };

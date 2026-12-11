@@ -1,4 +1,4 @@
-import { stripDot } from './_house.js';
+import { stripDot, checks } from './_house.js';
 // Ovarian cyst / cystectomy / benign adnexa generator. Pure functions: (part, ctx) -> string.
 // Blocks produced (example: right ovarian cystectomy, endometriotic cyst, 5 cm, intact):
 //   specimens  "Right ovarian cyst, cystectomy"
@@ -190,6 +190,58 @@ function papillaryNote(v) {
     : '';
 }
 
+const BORDERLINE_FEATURE_SENTENCES = {
+  'Microinvasion (<5 mm)': 'Focal stromal microinvasion by small clusters and single cells with abundant eosinophilic cytoplasm is identified without confluent destructive stromal invasion.',
+  'Micropapillary / cribriform pattern': 'Areas of elongated, non-hierarchical micropapillary and cribriform proliferation are present.',
+  'Surface involvement': 'Exophytic tumour involvement of the ovarian surface is identified.',
+  'Intraepithelial carcinoma': 'Foci of marked nuclear atypia with architectural complexity confined to the epithelium (intraepithelial carcinoma) are present.',
+  'Capsular rupture / surface mucin': 'Capsular disruption with extravasated mucin involving the ovarian surface is present.'
+};
+
+const CARCINOMA_SUBTYPE_MICRO = {
+  'High-grade serous carcinoma': {
+    open: 'Sections show a malignant epithelial tumour with destructive stromal invasion arranged in solid sheets, complex papillary fronds and slit-like glandular spaces. The tumour cells exhibit marked nuclear pleomorphism, hyperchromasia, prominent nucleoli and brisk mitotic activity with areas of tumour necrosis.',
+    close: 'Features are those of a high-grade serous carcinoma; see comment.'
+  },
+  'Low-grade serous carcinoma': {
+    open: 'Sections show an invasive malignant epithelial tumour composed of small nests, micropapillae and inverted macropapillae set within clear retraction spaces in a fibrous stroma, frequently accompanied by psammoma bodies. The tumour cells show uniform round-to-oval nuclei with mild to moderate atypia and low mitotic activity.',
+    close: 'Features are those of a low-grade serous carcinoma; see comment.'
+  },
+  'Endometrioid carcinoma': {
+    open: 'Sections show an invasive malignant epithelial tumour composed of confluent, back-to-back and cribriform endometrioid-type glands lined by stratified columnar cells with smooth luminal borders and mild to moderate nuclear atypia, with focal squamous morular metaplasia.',
+    close: 'Features are those of an endometrioid carcinoma; see comment.'
+  },
+  'Clear cell carcinoma': {
+    open: 'Sections show an invasive malignant epithelial tumour arranged in tubulocystic, papillary and solid patterns with hyalinised fibrovascular cores. The tumour cells feature clear to eosinophilic cytoplasm, hobnail forms and high-grade nuclear atypia with prominent nucleoli.',
+    close: 'Features are those of a clear cell carcinoma; see comment.'
+  },
+  'Mucinous carcinoma': {
+    open: 'Sections show an invasive malignant mucinous epithelial tumour displaying confluent glandular proliferation and destructive stromal invasion within a desmoplastic stroma. The neoplastic glands are lined by atypical gastrointestinal-type mucinous columnar cells with nuclear stratification, hyperchromasia and luminal necrotic debris.',
+    close: 'Features are those of a mucinous carcinoma; see comment.'
+  }
+};
+
+const TERATOMA_ELEMENTS = {
+  'Mature neural / glial tissue': 'mature neuroglial tissue',
+  'Thyroid tissue (struma ovarii)': 'mature thyroid tissue (struma ovarii)',
+  'Cartilage and bone': 'mature hyaline cartilage and bone',
+  'Respiratory / gastrointestinal epithelium': 'respiratory-type and gastrointestinal-type epithelium'
+};
+
+function teratomaExtraSentence(v) {
+  const feats = Array.isArray(v.teratomaFeatures) ? v.teratomaFeatures : [];
+  const items = feats.map((f) => TERATOMA_ELEMENTS[f]).filter(Boolean);
+  if (!items.length) return '';
+  if (items.length === 1) return `Additional mature tissue elements include ${items[0]}.`;
+  const joiner = items.some((x) => x.includes(' and ')) ? ', as well as ' : ' and ';
+  return `Additional mature tissue elements include ${items.slice(0, -1).join(', ')}${joiner}${items[items.length - 1]}.`;
+}
+
+function borderlineExtraSentences(v) {
+  const feats = Array.isArray(v.borderlineFeatures) ? v.borderlineFeatures : [];
+  return feats.map((f) => BORDERLINE_FEATURE_SENTENCES[f]).filter(Boolean);
+}
+
 /** Type-specific sentences: [opening..., features/closer...]. The stroma sentence is inserted between them. */
 function typeParagraph(v) {
   const t = cystType(v);
@@ -236,12 +288,14 @@ function typeParagraph(v) {
         close: ['Features are those of a seromucinous cystadenoma.'],
         negative: NO_BORDERLINE
       };
-    case TYPES.TERATOMA:
+    case TYPES.TERATOMA: {
+      const extra = teratomaExtraSentence(v);
       return {
-        open: ['Sections show a mature cystic teratoma including components from at least two lineages of differentiation, comprising keratinising squamous epithelium with underlying sebaceous glands and hair follicles, adipose tissue and smooth muscle fibres.', 'No immature neuroepithelial tissue is seen.'],
+        open: ['Sections show a mature cystic teratoma including components from at least two lineages of differentiation, comprising keratinising squamous epithelium with underlying sebaceous glands and hair follicles, adipose tissue and smooth muscle fibres.', extra, 'No immature neuroepithelial tissue is seen.'],
         close: [],
         negative: 'There is no evidence of other germ cell tumour components, borderline component, or malignancy.'
       };
+    }
     case TYPES.FIBROMA:
       return {
         open: ['Sections show a well-circumscribed spindle cell tumour composed of bland fibroblastic cells arranged in intersecting fascicles and storiform patterns with variable collagen deposition and areas of oedema. Mitotic activity is inconspicuous and there is no cytological atypia or necrosis.'],
@@ -256,16 +310,28 @@ function typeParagraph(v) {
       };
     case TYPES.BORDERLINE:
       return {
-        open: ['Sections show a cystic epithelial tumour with hierarchically branching papillae, epithelial stratification and tufting and mild to moderate nuclear atypia, without destructive stromal invasion.'],
+        open: [
+          'Sections show a cystic epithelial tumour with hierarchically branching papillae, epithelial stratification and tufting and mild to moderate nuclear atypia, without destructive stromal invasion.',
+          ...borderlineExtraSentences(v)
+        ],
         close: ['Features are those of a borderline tumour; see comment.'],
         negative: null
       };
-    case TYPES.CARCINOMA:
+    case TYPES.CARCINOMA: {
+      const sub = CARCINOMA_SUBTYPE_MICRO[v.caSubtype];
+      if (sub) {
+        return {
+          open: [sub.open],
+          close: [sub.close],
+          negative: null
+        };
+      }
       return {
         open: ['Sections show a malignant epithelial tumour with destructive stromal invasion.'],
         close: ['Features are those of a carcinoma; see comment.'],
         negative: null
       };
+    }
     default: // Endometriotic cyst
       return {
         open: ['Sections show a cyst wall lined by endometrial-type glandular epithelium with underlying endometrial-type stroma, accompanied by old haemorrhage and abundant haemosiderin-laden macrophages within the fibrotic wall.'],
@@ -330,7 +396,10 @@ export function diagnosisHeader(v) {
 export function diagnosis(part) {
   const v = part.values;
   const t = cystType(v);
-  const clauses = [MAIN[t] || String(t).toUpperCase()];
+  const headDx = t === TYPES.CARCINOMA && CARCINOMA_SUBTYPE_MICRO[v.caSubtype]
+    ? String(v.caSubtype).toUpperCase()
+    : (MAIN[t] || String(t).toUpperCase());
+  const clauses = [headDx];
   if (v.torsion === 'Present') clauses.push('haemorrhagic infarction, in keeping with torsion');
   if (v.endometriosisElsewhere === 'Present' && t !== TYPES.ENDOMETRIOTIC && t !== TYPES.BURNT_OUT) clauses.push('endometriosis');
   if (tubeIncluded(v)) {
@@ -346,4 +415,41 @@ export function diagnosis(part) {
   return `(${part.label}) ${diagnosisHeader(v)} - ${clauses.join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- validation (Checks panel only; never printed in report prose) ----------
+
+export function validate(part) {
+  const v = part?.values || {};
+  const { out, at } = checks();
+  const info = (m, f) => at('info', m, f);
+  const t = cystType(v);
+  const bf = Array.isArray(v.borderlineFeatures) ? v.borderlineFeatures : [];
+  const tf = Array.isArray(v.teratomaFeatures) ? v.teratomaFeatures : [];
+
+  if (t === TYPES.BORDERLINE) {
+    const highRisk = ['Micropapillary / cribriform pattern', 'Surface involvement', 'Microinvasion (<5 mm)'];
+    if (bf.some((f) => highRisk.includes(f))) {
+      info('Borderline tumour with micropapillary/cribriform pattern, surface involvement or microinvasion: use the Ovary, Fallopian Tube & Peritoneum synoptic template (ovary_ft_peritoneum) for full staging and reporting.', 'borderlineFeatures');
+    }
+    const isMucinousBorderline = v.contents === 'Mucinous material'
+      || bf.includes('Capsular rupture / surface mucin')
+      || bf.includes('Intraepithelial carcinoma');
+    if (isMucinousBorderline) {
+      info('Mucinous borderline tumour: ensure thorough sampling of solid or thickened areas and exclude metastatic gastrointestinal or appendiceal adenocarcinoma (CK7, CK20, CDX2, SATB2).', 'cystType');
+    }
+  }
+
+  if (t === TYPES.CARCINOMA) {
+    info('Ovarian carcinoma identified: use the full Ovary, Fallopian Tube & Peritoneum synoptic template (ovary_ft_peritoneum) for complete histotyping, grading and staging.', 'cystType');
+    if (v.caSubtype === 'Mucinous carcinoma') {
+      info('Mucinous carcinoma: ensure thorough sampling and exclude metastatic gastrointestinal or appendiceal adenocarcinoma (CK7, CK20, CDX2, SATB2).', 'caSubtype');
+    }
+  }
+
+  if (t === TYPES.TERATOMA && tf.includes('Mature neural / glial tissue')) {
+    info('Mature cystic teratoma with neural / glial tissue: ensure thorough sampling of any solid areas to exclude immature neuroectoderm.', 'teratomaFeatures');
+  }
+
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

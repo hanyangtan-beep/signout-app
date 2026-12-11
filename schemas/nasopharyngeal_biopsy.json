@@ -123,6 +123,25 @@
    "help": "Post-radiotherapy settings add the RT-change sentence and adjust the diagnosis line."
   },
   {
+   "id": "rtChanges",
+   "label": "Post-radiotherapy changes",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Stromal fibrosis and radiation fibroblasts",
+    "Radiation epithelial and stromal atypia",
+    "Ulceration, fibrinoid necrosis and radiation vasculopathy"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "setting",
+    "is": [
+     "Post-radiotherapy surveillance",
+     "Suspected recurrence / persistence"
+    ]
+   }
+  },
+  {
    "id": "finding",
    "label": "Finding",
    "type": "select",
@@ -224,6 +243,24 @@
    }
   },
   {
+   "id": "salivarySubtype",
+   "label": "Salivary gland-type subtype",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Adenoid cystic carcinoma",
+    "Mucoepidermoid carcinoma",
+    "Polymorphous adenocarcinoma",
+    "Acinic cell carcinoma",
+    "Myoepithelial carcinoma"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "finding",
+    "is": "Salivary gland-type carcinoma"
+   }
+  },
+  {
    "id": "tumourFragments",
    "label": "Fragments involved",
    "type": "select",
@@ -244,14 +281,16 @@
    }
   },
   {
-   "id": "lvi",
-   "label": "Lymphovascular invasion",
+   "id": "tumourNecrosis",
+   "label": "Tumour necrosis",
    "type": "select",
    "options": [
+    "Not stated",
     "Absent",
-    "Present"
+    "Focal",
+    "Extensive / comedo-type"
    ],
-   "default": "Absent",
+   "default": "Not stated",
    "showIf": {
     "field": "finding",
     "is": [
@@ -260,7 +299,32 @@
      "Nasopharyngeal carcinoma, keratinising squamous cell carcinoma",
      "Nasopharyngeal carcinoma, basaloid squamous cell carcinoma",
      "Nasopharyngeal papillary adenocarcinoma",
-     "Salivary gland-type carcinoma"
+     "Salivary gland-type carcinoma",
+     "Other malignancy (describe in notes)"
+    ]
+   }
+  },
+  {
+   "id": "lvi",
+   "label": "Lymphovascular invasion",
+   "type": "select",
+   "options": [
+    "Absent",
+    "Not identified",
+    "Present"
+   ],
+   "default": "Absent",
+   "help": "Leave as Absent to omit from the report, or choose Not identified to state explicitly.",
+   "showIf": {
+    "field": "finding",
+    "is": [
+     "Nasopharyngeal carcinoma, non-keratinising, undifferentiated",
+     "Nasopharyngeal carcinoma, non-keratinising, differentiated",
+     "Nasopharyngeal carcinoma, keratinising squamous cell carcinoma",
+     "Nasopharyngeal carcinoma, basaloid squamous cell carcinoma",
+     "Nasopharyngeal papillary adenocarcinoma",
+     "Salivary gland-type carcinoma",
+     "Other malignancy (describe in notes)"
     ]
    }
   },
@@ -270,9 +334,11 @@
    "type": "select",
    "options": [
     "Absent",
+    "Not identified",
     "Present"
    ],
    "default": "Absent",
+   "help": "Leave as Absent to omit from the report, or choose Not identified to state explicitly.",
    "showIf": {
     "field": "finding",
     "is": [
@@ -281,7 +347,31 @@
      "Nasopharyngeal carcinoma, keratinising squamous cell carcinoma",
      "Nasopharyngeal carcinoma, basaloid squamous cell carcinoma",
      "Nasopharyngeal papillary adenocarcinoma",
-     "Salivary gland-type carcinoma"
+     "Salivary gland-type carcinoma",
+     "Other malignancy (describe in notes)"
+    ]
+   }
+  },
+  {
+   "id": "boneInvasion",
+   "label": "Bone invasion",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Absent in submitted bone fragments",
+    "Present in submitted bone fragments"
+   ],
+   "default": "Not stated",
+   "showIf": {
+    "field": "finding",
+    "is": [
+     "Nasopharyngeal carcinoma, non-keratinising, undifferentiated",
+     "Nasopharyngeal carcinoma, non-keratinising, differentiated",
+     "Nasopharyngeal carcinoma, keratinising squamous cell carcinoma",
+     "Nasopharyngeal carcinoma, basaloid squamous cell carcinoma",
+     "Nasopharyngeal papillary adenocarcinoma",
+     "Salivary gland-type carcinoma",
+     "Other malignancy (describe in notes)"
     ]
    }
   },

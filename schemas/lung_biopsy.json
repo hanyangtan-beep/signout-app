@@ -433,6 +433,9 @@
         "None",
         "Adenocarcinoma",
         "Squamous cell carcinoma",
+        "Adenosquamous carcinoma",
+        "Pleomorphic / sarcomatoid carcinoma",
+        "SMARCA4-deficient undifferentiated tumour",
         "Non-small cell carcinoma, favour adenocarcinoma",
         "Non-small cell carcinoma, favour squamous cell carcinoma",
         "Non-small cell carcinoma, not further classifiable",
@@ -680,6 +683,38 @@
       }
     },
     {
+      "id": "adenoFeatures",
+      "label": "Adenocarcinoma features",
+      "type": "multiselect",
+      "options": [
+        "Cribriform / complex glandular pattern",
+        "Signet-ring cell features",
+        "Clear cell features",
+        "Enteric-like morphology",
+        "Spread through air spaces (STAS-like clusters)"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "neoplasia",
+        "is": "Adenocarcinoma"
+      }
+    },
+    {
+      "id": "nuclearAtypia",
+      "label": "Nuclear atypia",
+      "type": "select",
+      "options": [
+        "Default",
+        "Mild to moderate",
+        "Marked pleomorphism"
+      ],
+      "default": "Default",
+      "showIf": {
+        "field": "neoplasia",
+        "is": "Adenocarcinoma"
+      }
+    },
+    {
       "id": "sccType",
       "label": "SCC type",
       "type": "select",
@@ -689,6 +724,36 @@
         "Basaloid"
       ],
       "default": "Non-keratinising",
+      "showIf": {
+        "field": "neoplasia",
+        "is": "Squamous cell carcinoma"
+      }
+    },
+    {
+      "id": "sccGrade",
+      "label": "SCC differentiation / grade",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Well differentiated",
+        "Moderately differentiated",
+        "Poorly differentiated"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "neoplasia",
+        "is": "Squamous cell carcinoma"
+      }
+    },
+    {
+      "id": "sccSubtype",
+      "label": "SCC subtype",
+      "type": "select",
+      "options": [
+        "Conventional",
+        "Basaloid"
+      ],
+      "default": "Conventional",
       "showIf": {
         "field": "neoplasia",
         "is": "Squamous cell carcinoma"
@@ -710,6 +775,18 @@
       }
     },
     {
+      "id": "carcinoidMitoses",
+      "label": "Mitotic count",
+      "type": "text",
+      "placeholder": "<2 per 2 mm2",
+      "default": "",
+      "help": "Optional; e.g. <2 per 2 mm2 or 4 per 2 mm2.",
+      "showIf": {
+        "field": "neoplasia",
+        "is": "Carcinoid / neuroendocrine tumour"
+      }
+    },
+    {
       "id": "metastasisPrimary",
       "label": "Favoured primary",
       "type": "text",
@@ -718,6 +795,43 @@
       "showIf": {
         "field": "neoplasia",
         "is": "Metastatic carcinoma"
+      }
+    },
+    {
+      "id": "tumourNecrosis",
+      "label": "Tumour necrosis",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Focal",
+        "Extensive / geographic"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "neoplasia",
+        "not": [
+          "None",
+          "Atypical lymphoid infiltrate (lymphoma suspected)"
+        ]
+      }
+    },
+    {
+      "id": "lviBiopsy",
+      "label": "Lymphovascular invasion",
+      "type": "select",
+      "options": [
+        "Not assessable on biopsy",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not assessable on biopsy",
+      "showIf": {
+        "field": "neoplasia",
+        "not": [
+          "None",
+          "Atypical lymphoid infiltrate (lymphoma suspected)"
+        ]
       }
     },
     {
@@ -812,6 +926,25 @@
         "not": [
           "None",
           "Atypical lymphoid infiltrate (lymphoma suspected)"
+        ]
+      }
+    },
+    {
+      "id": "smarca4",
+      "label": "SMARCA4 (BRG1) IHC",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Loss (deficient)",
+        "Retained"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "field": "neoplasia",
+        "is": [
+          "SMARCA4-deficient undifferentiated tumour",
+          "Non-small cell carcinoma, not further classifiable",
+          "Pleomorphic / sarcomatoid carcinoma"
         ]
       }
     },
@@ -1025,14 +1158,22 @@
             "Lepidic",
             "Acinar"
           ],
+          "adenoFeatures": [],
+          "nuclearAtypia": "Default",
           "sccType": "Non-keratinising",
+          "sccGrade": "Not specified",
+          "sccSubtype": "Conventional",
           "carcinoidType": "Typical carcinoid",
+          "carcinoidMitoses": "",
           "metastasisPrimary": "",
+          "tumourNecrosis": "Not stated",
+          "lviBiopsy": "Not assessable on biopsy",
           "ttf1": "Positive",
           "napsin": "Positive",
           "p40": "Negative",
           "ck56": "Not performed",
           "neMarkers": "Not performed",
+          "smarca4": "Not performed",
           "ki67": "",
           "ihcOther": "",
           "pdl1": "TPS ≥ 50%",
@@ -1062,14 +1203,22 @@
           "organisms": "None",
           "neoplasia": "Adenocarcinoma",
           "adenoPattern": [],
+          "adenoFeatures": [],
+          "nuclearAtypia": "Default",
           "sccType": "Non-keratinising",
+          "sccGrade": "Not specified",
+          "sccSubtype": "Conventional",
           "carcinoidType": "Typical carcinoid",
+          "carcinoidMitoses": "",
           "metastasisPrimary": "",
+          "tumourNecrosis": "Not stated",
+          "lviBiopsy": "Not assessable on biopsy",
           "ttf1": "Positive",
           "napsin": "Not performed",
           "p40": "Negative",
           "ck56": "Not performed",
           "neMarkers": "Not performed",
+          "smarca4": "Not performed",
           "ki67": "",
           "ihcOther": "",
           "pdl1": "Not performed",

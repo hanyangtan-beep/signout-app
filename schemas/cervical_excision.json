@@ -217,8 +217,16 @@
    ],
    "default": "Not performed",
    "showIf": {
-    "field": "squamous",
-    "not": "Negative"
+    "any": [
+     {
+      "field": "squamous",
+      "not": "Negative"
+     },
+     {
+      "field": "glandular",
+      "not": "Negative"
+     }
+    ]
    }
   },
   {
@@ -237,14 +245,80 @@
    }
   },
   {
+   "id": "sccGrade",
+   "label": "Tumour differentiation",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Well differentiated",
+    "Moderately differentiated",
+    "Poorly differentiated"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "squamous",
+    "is": "Squamous cell carcinoma"
+   }
+  },
+  {
+   "id": "sccVariant",
+   "label": "Histologic variant",
+   "type": "select",
+   "options": [
+    "Usual",
+    "Basaloid",
+    "Warty",
+    "Verrucous",
+    "Papillary",
+    "Lymphoepithelioma-like"
+   ],
+   "default": "Usual",
+   "showIf": {
+    "field": "squamous",
+    "is": "Squamous cell carcinoma"
+   }
+  },
+  {
+   "id": "hpvStatus",
+   "label": "HPV status",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "HPV-associated",
+    "HPV-independent"
+   ],
+   "default": "Not stated",
+   "help": "Block-type p16 is the usual surrogate for an HPV-associated carcinoma.",
+   "showIf": {
+    "field": "squamous",
+    "is": "Squamous cell carcinoma"
+   }
+  },
+  {
    "id": "invasionDepth",
    "label": "Depth of invasion (mm)",
    "type": "number",
    "placeholder": "2",
    "default": "",
    "showIf": {
-    "field": "squamous",
-    "is": "Squamous cell carcinoma"
+    "any": [
+     {
+      "field": "squamous",
+      "is": "Squamous cell carcinoma"
+     },
+     {
+      "field": "glandular",
+      "is": [
+       "Adenocarcinoma, HPV-associated",
+       "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+       "Adenocarcinoma, HPV-independent (gastric type)",
+       "Adenocarcinoma, HPV-independent (clear cell type)",
+       "Adenocarcinoma, HPV-independent (mesonephric type)",
+       "Adenosquamous carcinoma",
+       "High-grade neuroendocrine carcinoma"
+      ]
+     }
+    ]
    }
   },
   {
@@ -254,8 +328,24 @@
    "placeholder": "5",
    "default": "",
    "showIf": {
-    "field": "squamous",
-    "is": "Squamous cell carcinoma"
+    "any": [
+     {
+      "field": "squamous",
+      "is": "Squamous cell carcinoma"
+     },
+     {
+      "field": "glandular",
+      "is": [
+       "Adenocarcinoma, HPV-associated",
+       "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+       "Adenocarcinoma, HPV-independent (gastric type)",
+       "Adenocarcinoma, HPV-independent (clear cell type)",
+       "Adenocarcinoma, HPV-independent (mesonephric type)",
+       "Adenosquamous carcinoma",
+       "High-grade neuroendocrine carcinoma"
+      ]
+     }
+    ]
    }
   },
   {
@@ -268,8 +358,87 @@
    ],
    "default": "Not identified",
    "showIf": {
-    "field": "squamous",
-    "is": "Squamous cell carcinoma"
+    "any": [
+     {
+      "field": "squamous",
+      "is": "Squamous cell carcinoma"
+     },
+     {
+      "field": "glandular",
+      "is": [
+       "Adenocarcinoma, HPV-associated",
+       "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+       "Adenocarcinoma, HPV-independent (gastric type)",
+       "Adenocarcinoma, HPV-independent (clear cell type)",
+       "Adenocarcinoma, HPV-independent (mesonephric type)",
+       "Adenosquamous carcinoma",
+       "High-grade neuroendocrine carcinoma"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pni",
+   "label": "Perineural invasion",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Not identified",
+    "Present"
+   ],
+   "default": "Not stated",
+   "showIf": {
+    "any": [
+     {
+      "field": "squamous",
+      "is": "Squamous cell carcinoma"
+     },
+     {
+      "field": "glandular",
+      "is": [
+       "Adenocarcinoma, HPV-associated",
+       "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+       "Adenocarcinoma, HPV-independent (gastric type)",
+       "Adenocarcinoma, HPV-independent (clear cell type)",
+       "Adenocarcinoma, HPV-independent (mesonephric type)",
+       "Adenosquamous carcinoma",
+       "High-grade neuroendocrine carcinoma"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tumourNecrosis",
+   "label": "Tumour necrosis",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Absent",
+    "Focal",
+    "Extensive"
+   ],
+   "default": "Not stated",
+   "showIf": {
+    "any": [
+     {
+      "field": "squamous",
+      "is": "Squamous cell carcinoma"
+     },
+     {
+      "field": "glandular",
+      "is": [
+       "Adenocarcinoma, HPV-associated",
+       "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+       "Adenocarcinoma, HPV-independent (gastric type)",
+       "Adenocarcinoma, HPV-independent (clear cell type)",
+       "Adenocarcinoma, HPV-independent (mesonephric type)",
+       "Adenosquamous carcinoma",
+       "High-grade neuroendocrine carcinoma"
+      ]
+     }
+    ]
    }
   },
   {
@@ -281,9 +450,42 @@
     "Adenocarcinoma in situ, HPV-associated",
     "Adenocarcinoma in situ, HPV-independent (gastric type)",
     "Adenocarcinoma, HPV-associated",
-    "Adenocarcinoma, HPV-independent (gastric type)"
+    "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+    "Adenocarcinoma, HPV-independent (gastric type)",
+    "Adenocarcinoma, HPV-independent (clear cell type)",
+    "Adenocarcinoma, HPV-independent (mesonephric type)",
+    "Adenosquamous carcinoma",
+    "High-grade neuroendocrine carcinoma"
    ],
    "default": "Negative"
+  },
+  {
+   "id": "silvaPattern",
+   "label": "Silva pattern of invasion",
+   "type": "select",
+   "options": [
+    "Not assessed",
+    "Pattern A (well-demarcated glands, no destructive invasion)",
+    "Pattern B (early/focal destructive stromal invasion)",
+    "Pattern C (diffuse destructive stromal invasion)"
+   ],
+   "default": "Not assessed",
+   "help": "Applies to HPV-associated invasive endocervical adenocarcinoma on excision specimens.",
+   "showIf": {
+    "all": [
+     {
+      "field": "specimenType",
+      "not": "Endocervical curettings"
+     },
+     {
+      "field": "glandular",
+      "is": [
+       "Adenocarcinoma, HPV-associated",
+       "Adenocarcinoma, HPV-associated (mucinous / intestinal type)"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ectoMargin",
@@ -293,6 +495,7 @@
     "Clear",
     "Involved by HSIL",
     "Involved by LSIL",
+    "Involved by invasive carcinoma",
     "Not assessable (denuded / cautery artefact)"
    ],
    "default": "Clear",
@@ -311,7 +514,8 @@
     "field": "ectoMargin",
     "is": [
      "Involved by HSIL",
-     "Involved by LSIL"
+     "Involved by LSIL",
+     "Involved by invasive carcinoma"
     ]
    }
   },
@@ -324,7 +528,8 @@
     "Involved by HSIL",
     "Involved by LSIL",
     "Not assessable (denuded / cautery artefact)",
-    "Involved by AIS"
+    "Involved by AIS",
+    "Involved by invasive carcinoma"
    ],
    "default": "Clear",
    "showIf": {
@@ -343,7 +548,8 @@
     "is": [
      "Involved by HSIL",
      "Involved by LSIL",
-     "Involved by AIS"
+     "Involved by AIS",
+     "Involved by invasive carcinoma"
     ]
    }
   },

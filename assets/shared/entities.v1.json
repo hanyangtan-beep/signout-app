@@ -3,7 +3,7 @@
   "source": "signout-app",
   "templateCount": 144,
   "coveredTemplateCount": 133,
-  "totalEntities": 2268,
+  "totalEntities": 2289,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -193,11 +193,36 @@
       "kind": "biopsy",
       "isCytology": false,
       "hasReference": true,
-      "primaryFieldId": "other",
+      "primaryFieldId": "adenomaType",
       "entityFields": [
+        "adenomaType",
         "other"
       ],
       "entities": [
+        {
+          "fieldId": "adenomaType",
+          "option": "Tubular (default)"
+        },
+        {
+          "fieldId": "adenomaType",
+          "option": "Tubulovillous"
+        },
+        {
+          "fieldId": "adenomaType",
+          "option": "Villous"
+        },
+        {
+          "fieldId": "adenomaType",
+          "option": "Pyloric gland adenoma"
+        },
+        {
+          "fieldId": "adenomaType",
+          "option": "Gastric foveolar-type adenoma"
+        },
+        {
+          "fieldId": "adenomaType",
+          "option": "Brunner gland adenoma / hamartoma"
+        },
         {
           "fieldId": "other",
           "option": "Lymphangiectasia"
@@ -1229,7 +1254,27 @@
         },
         {
           "fieldId": "glandular",
+          "option": "Adenocarcinoma, HPV-associated (mucinous / intestinal type)"
+        },
+        {
+          "fieldId": "glandular",
           "option": "Adenocarcinoma, HPV-independent (gastric type)"
+        },
+        {
+          "fieldId": "glandular",
+          "option": "Adenocarcinoma, HPV-independent (clear cell type)"
+        },
+        {
+          "fieldId": "glandular",
+          "option": "Adenocarcinoma, HPV-independent (mesonephric type)"
+        },
+        {
+          "fieldId": "glandular",
+          "option": "Adenosquamous carcinoma"
+        },
+        {
+          "fieldId": "glandular",
+          "option": "High-grade neuroendocrine carcinoma"
         },
         {
           "fieldId": "sccType",
@@ -1596,6 +1641,7 @@
       "primaryFieldId": "diagnosis",
       "entityFields": [
         "diagnosis",
+        "fcInvasion",
         "follicularPattern"
       ],
       "entities": [
@@ -1634,6 +1680,18 @@
         {
           "fieldId": "diagnosis",
           "option": "Other - see comment"
+        },
+        {
+          "fieldId": "fcInvasion",
+          "option": "Minimally invasive (capsular invasion only)"
+        },
+        {
+          "fieldId": "fcInvasion",
+          "option": "Encapsulated angioinvasive"
+        },
+        {
+          "fieldId": "fcInvasion",
+          "option": "Widely invasive"
         },
         {
           "fieldId": "follicularPattern",
@@ -2286,7 +2344,8 @@
       "hasReference": true,
       "primaryFieldId": "inflammation",
       "entityFields": [
-        "inflammation"
+        "inflammation",
+        "cribriform"
       ],
       "entities": [
         {
@@ -2304,6 +2363,10 @@
         {
           "fieldId": "inflammation",
           "option": "Post-BCG granulomatous prostatitis"
+        },
+        {
+          "fieldId": "cribriform",
+          "option": "Not stated"
         }
       ]
     },
@@ -2344,6 +2407,30 @@
         {
           "fieldId": "neoplasm",
           "option": "Invasive urothelial carcinoma, non-papillary"
+        },
+        {
+          "fieldId": "neoplasm",
+          "option": "Inverted urothelial papilloma"
+        },
+        {
+          "fieldId": "neoplasm",
+          "option": "Inverted papillary urothelial carcinoma, low grade"
+        },
+        {
+          "fieldId": "neoplasm",
+          "option": "Inverted papillary urothelial carcinoma, high grade"
+        },
+        {
+          "fieldId": "neoplasm",
+          "option": "Pure squamous cell carcinoma"
+        },
+        {
+          "fieldId": "neoplasm",
+          "option": "Pure adenocarcinoma (specify subtype in notes)"
+        },
+        {
+          "fieldId": "neoplasm",
+          "option": "Pure small cell neuroendocrine carcinoma"
         },
         {
           "fieldId": "cystitis",

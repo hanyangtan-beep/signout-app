@@ -441,6 +441,96 @@
       }
     },
     {
+      "id": "ptcSubtype",
+      "label": "Papillary thyroid carcinoma subtype",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Classic",
+        "Follicular variant (infiltrative)",
+        "Invasive encapsulated follicular variant",
+        "Tall cell",
+        "Oncocytic"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Papillary thyroid carcinoma - see comment"
+      }
+    },
+    {
+      "id": "ptcSizeMm",
+      "label": "Tumour size (mm)",
+      "type": "text",
+      "placeholder": "4",
+      "default": "",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Papillary thyroid carcinoma - see comment"
+      }
+    },
+    {
+      "id": "ptcFocality",
+      "label": "Focality",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Unifocal",
+        "Multifocal"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Papillary thyroid carcinoma - see comment"
+      }
+    },
+    {
+      "id": "ptcMargin",
+      "label": "Resection margin (carcinoma)",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Clear",
+        "Involved"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Papillary thyroid carcinoma - see comment"
+      }
+    },
+    {
+      "id": "ptcEte",
+      "label": "Extrathyroidal extension",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent (intrathyroidal)",
+        "Microscopic extrathyroidal extension"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Papillary thyroid carcinoma - see comment"
+      }
+    },
+    {
+      "id": "fcInvasion",
+      "label": "Follicular carcinoma invasion pattern",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Minimally invasive (capsular invasion only)",
+        "Encapsulated angioinvasive",
+        "Widely invasive"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Follicular carcinoma - see comment"
+      }
+    },
+    {
       "id": "follicularPattern",
       "label": "Follicular pattern",
       "type": "select",
