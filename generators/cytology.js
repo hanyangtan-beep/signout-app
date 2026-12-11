@@ -762,6 +762,30 @@ function respiratoryMalignantLabel(v) {
   return stripDot(v.malignantType) || 'malignancy';
 }
 
+const RESP_CELL_BLOCK_IHC_POS = {
+  'TTF-1 positive': 'TTF-1',
+  'Napsin A positive': 'napsin A',
+  'p40 positive': 'p40',
+  'CK5/6 positive': 'CK5/6',
+  'Synaptophysin / chromogranin / INSM1 positive': 'synaptophysin / chromogranin A / INSM1',
+  'ALK (D5F3) positive': 'ALK (D5F3)',
+};
+
+const RESP_INFECTIOUS_TEXT = {
+  'Pneumocystis jirovecii (GMS positive)': 'Pneumocystis jirovecii cysts (confirmed on GMS stain)',
+  'Septate branching fungal hyphae (Aspergillus-like)': 'septate branching fungal hyphae (morphologically suggestive of Aspergillus species)',
+  'Viral cytopathic inclusions (CMV / HSV)': 'viral cytopathic inclusions (consistent with CMV / HSV)',
+  'Acid-fast bacilli (ZN positive)': 'acid-fast bacilli (confirmed on ZN stain)',
+};
+
+function respiratoryInfectiousSentence(v) {
+  const selected = arr(v.respInfectious);
+  const items = Object.keys(RESP_INFECTIOUS_TEXT)
+    .filter((k) => selected.includes(k))
+    .map((k) => RESP_INFECTIOUS_TEXT[k]);
+  return items.length ? `Also identified are ${joinList(items)}.` : '';
+}
+
 function respiratoryIhcSentence(v) {
   const markers = [
     ['TTF-1', v.ihcTtf1],
@@ -781,13 +805,33 @@ function respiratoryIhcSentence(v) {
     else if (val === 'Focal positive') focal.push(name);
     else if (val === 'Negative') neg.push(name);
   }
+  const panelVisible = ['Neoplasm', 'Suspicious for malignancy', 'Malignant'].includes(v.category || '');
+  const panel = panelVisible ? arr(v.respCellBlockIhc) : [];
+  for (const key of Object.keys(RESP_CELL_BLOCK_IHC_POS)) {
+    if (panel.includes(key)) {
+      const label = RESP_CELL_BLOCK_IHC_POS[key];
+      if (!pos.includes(label)) pos.push(label);
+    }
+  }
+  const ki67High = panel.includes('Ki-67 proliferation index high');
+  const pdl1Mol = panel.includes('PD-L1 / molecular testing requested');
   const bits = [];
   if (pos.length) bits.push(`positive for ${joinList(pos)}`);
   if (focal.length) bits.push(`focally positive for ${joinList(focal)}`);
   if (neg.length) bits.push(`negative for ${joinList(neg)}`);
-  if (!bits.length) return '';
   const cell = v.category === 'Malignant' || v.category === 'Neoplasm' ? 'tumour cells' : 'atypical cells';
-  return `Immunostaining on the cell block shows the ${cell} to be ${joinList(bits)}.`;
+  const out = [];
+  if (bits.length && ki67High) {
+    out.push(`Immunostaining on the cell block shows the ${cell} to be ${joinList(bits)}, with a high Ki-67 proliferation index.`);
+  } else if (bits.length) {
+    out.push(`Immunostaining on the cell block shows the ${cell} to be ${joinList(bits)}.`);
+  } else if (ki67High) {
+    out.push(`Immunostaining on the cell block shows a high Ki-67 proliferation index in the ${cell}.`);
+  }
+  if (pdl1Mol) {
+    out.push('PD-L1 and molecular testing have been requested on the cell block.');
+  }
+  return out.join(' ');
 }
 
 const EFFUSION_MORPHOLOGY_TEXT = {
@@ -939,6 +983,27 @@ const JOINT_CRYSTAL_TEXT = {
   'Not assessed': '',
 };
 
+const SYNOVIAL_FEATURE_TEXT = {
+  'Markedly neutrophil-predominant / purulent exudate': 'a markedly neutrophil-predominant purulent exudate',
+  'Ragocytes / rheumatoid-type synovitis': 'ragocytes (consistent with rheumatoid-type synovitis)',
+  'Haemosiderin-laden macrophages': 'haemosiderin-laden macrophages',
+  'Prosthetic wear debris (metallic / polyethylene particles)': 'prosthetic wear debris (metallic / polyethylene particles)',
+};
+
+function jointSynovialFeaturesSentences(v) {
+  const selected = arr(v.synovialFeatures);
+  if (!selected.length) return [];
+  const items = Object.keys(SYNOVIAL_FEATURE_TEXT)
+    .filter((k) => selected.includes(k))
+    .map((k) => SYNOVIAL_FEATURE_TEXT[k]);
+  const out = [];
+  if (items.length) out.push(`Synovial fluid features include ${joinList(items)}.`);
+  if (selected.includes('Intracellular bacteria seen on Gram / Giemsa stain')) {
+    out.push('Intracellular bacteria are seen on Gram / Giemsa stain.');
+  }
+  return out;
+}
+
 function csfCellCountSentence(v) {
   const wbc = num(v.cellCount);
   const rbc = num(v.rbcCount);
@@ -946,6 +1011,29 @@ function csfCellCountSentence(v) {
   if (wbc !== null) return `The nucleated cell count is ${wbc}/mm3.`;
   if (rbc !== null) return `The red blood cell count is ${rbc}/mm3.`;
   return '';
+}
+
+function csfWorkupSentences(v) {
+  const selected = arr(v.csfWorkup);
+  if (!selected.length) return [];
+  const cell = v.interpretation === 'Malignant' ? 'malignant cells' : 'atypical cells';
+  const out = [];
+  if (selected.includes('Encapsulated budding yeasts (Cryptococcus, GMS / mucicarmine positive)')) {
+    out.push('Encapsulated budding yeasts morphologically consistent with Cryptococcus species are identified, confirmed on GMS and mucicarmine stains.');
+  }
+  if (selected.includes('Cytokeratin / EpCAM positive (metastatic carcinoma)')) {
+    out.push(`Immunocytochemistry shows the ${cell} to be positive for cytokeratin / EpCAM, supporting metastatic carcinoma.`);
+  }
+  if (selected.includes('Lymphoid immunophenotyping confirms B-cell or T-cell lineage')) {
+    out.push('Lymphoid immunophenotyping confirms B-cell or T-cell lineage.');
+  }
+  if (selected.includes('GFAP / OLIG2 / synaptophysin positive (primary CNS tumour)')) {
+    out.push(`Immunocytochemistry shows the ${cell} to be positive for GFAP / OLIG2 / synaptophysin, supporting a primary CNS tumour.`);
+  }
+  if (selected.includes('Flow cytometry requested')) {
+    out.push('Flow cytometry immunophenotyping has been requested.');
+  }
+  return out;
 }
 
 function csfMalignantLabel(v) {
@@ -1127,10 +1215,15 @@ export function microscopy(part, ctx) {
       const ln = lymphNodeFeaturesSentence(v);
       if (ln) sentences.push(ln);
     }
+    if (id === 'respiratory_cytology') {
+      const inf = respiratoryInfectiousSentence(v);
+      if (inf) sentences.push(inf);
+    }
   }
   if (id === 'joint_fluid_cytology') {
     const cc = jointCellCountSentence(v);
     if (cc) sentences.push(cc);
+    if (!nd) sentences.push(...jointSynovialFeaturesSentences(v));
     const cr = JOINT_CRYSTAL_TEXT[v.crystals];
     if (cr) sentences.push(cr);
   }
@@ -1147,6 +1240,9 @@ export function microscopy(part, ctx) {
   if (id === 'effusion_cytology' && !nd) {
     const ihc = effusionIhcSentence(v);
     if (ihc) sentences.push(ihc);
+  }
+  if (id === 'csf_cytology' && !nd) {
+    sentences.push(...csfWorkupSentences(v));
   }
   const anc = stripDot(v.ancillary);
   if (anc) sentences.push(`${anc}.`);
@@ -1413,8 +1509,21 @@ export function validate(part, ctx) {
     if (c === 'Malignant' && v.malignantType === 'Adenocarcinoma' && v.ihcP40 === 'Positive' && v.ihcTtf1 === 'Negative') {
       warn('Adenocarcinoma selected with p40 positive and TTF-1 negative cell-block IHC; confirm classification.');
     }
-    if (has('Pneumocystis') && !/GMS|silver|Giemsa|Toluidine|immunofluorescence/i.test(v.ancillary || '') && !v.stainsPending) {
+    const respInf = arr(v.respInfectious);
+    if (has('Pneumocystis') && !/GMS|silver|Giemsa|Toluidine|immunofluorescence/i.test(v.ancillary || '') && !v.stainsPending && !respInf.includes('Pneumocystis jirovecii (GMS positive)')) {
       info('Pneumocystis ticked: record confirmatory GMS / special stain findings in ancillary studies or tick stains pending.');
+    }
+    if (respInf.length > 0 || has('Pneumocystis') || has('Fungal elements') || has('Viral cytopathic effect')) {
+      warn('Opportunistic / infectious organisms identified in respiratory cytology: prompt clinical and microbiology communication is advised.');
+    }
+    const respIhc = arr(v.respCellBlockIhc);
+    const hasRespSubtyping = respIhc.includes('TTF-1 positive')
+      || respIhc.includes('p40 positive')
+      || respIhc.includes('PD-L1 / molecular testing requested')
+      || (v.ihcTtf1 && v.ihcTtf1 !== 'Not performed')
+      || (v.ihcP40 && v.ihcP40 !== 'Not performed');
+    if (c === 'Malignant' && !hasRespSubtyping) {
+      info('Malignant respiratory cytology without TTF-1 / p40 or molecular status recorded: confirm cell-block subtyping and preserve tissue for PD-L1 and molecular testing.');
     }
   }
   if (id === 'joint_fluid_cytology') {
@@ -1427,6 +1536,10 @@ export function validate(part, ctx) {
       info('Total nucleated cell count is >= 50,000/mm3; strongly correlate with Gram stain and microbiological culture to exclude septic arthritis.');
     }
     if (i === 'No malignant cells' && has('Malignant cells')) warn('Malignant cells are ticked while interpretation is No malignant cells.');
+    const synFeats = arr(v.synovialFeatures);
+    if (synFeats.includes('Markedly neutrophil-predominant / purulent exudate') || synFeats.includes('Intracellular bacteria seen on Gram / Giemsa stain')) {
+      warn('Markedly neutrophil-predominant / purulent exudate or intracellular bacteria identified: prompt correlation with Gram stain and microbiological culture is advised to exclude septic arthritis (note that crystal positivity does not exclude concurrent septic arthritis).');
+    }
   }
   if (id === 'csf_cytology') {
     const i = v.interpretation || 'Negative for malignancy';
@@ -1437,7 +1550,16 @@ export function validate(part, ctx) {
     if (i === 'Negative for malignancy' && (has('Malignant cells') || has('Clusters of malignant epithelial cells') || has('Discohesive atypical lymphoid / blast cells'))) {
       warn('Malignant cytomorphological features are ticked while interpretation is Negative for malignancy.');
     }
-    if ((i === 'Malignant' || i === 'Suspicious for malignancy') && v.malignantType === 'Lymphoma / leukaemic infiltrate' && !/flow|immunophenotyp|CD\d+/i.test(v.ancillary || '')) {
+    const csfWorkup = arr(v.csfWorkup);
+    if (csfWorkup.includes('Encapsulated budding yeasts (Cryptococcus, GMS / mucicarmine positive)')) {
+      warn('Encapsulated budding yeasts (Cryptococcus) identified in CSF: urgent clinical and microbiology communication is advised (correlate with cryptococcal antigen and fungal culture).');
+    }
+    const csfLymphoid = v.malignantType === 'Lymphoma / leukaemic infiltrate'
+      || has('Discohesive atypical lymphoid / blast cells');
+    const hasCsfFlow = /flow|immunophenotyp|CD\d+/i.test(v.ancillary || '')
+      || csfWorkup.includes('Flow cytometry requested')
+      || csfWorkup.includes('Lymphoid immunophenotyping confirms B-cell or T-cell lineage');
+    if ((i === 'Malignant' || i === 'Suspicious for malignancy') && csfLymphoid && !hasCsfFlow) {
       info('Lymphoma / leukaemic infiltrate selected: ensure flow cytometry immunophenotyping correlation is recorded or requested.');
     }
   }

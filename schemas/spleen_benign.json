@@ -202,6 +202,7 @@
       "default": "Traumatic rupture / laceration",
       "options": [
         "Traumatic rupture / laceration",
+        "Spontaneous / atraumatic rupture",
         "Congestive splenomegaly",
         "Splenic infarction",
         "Accessory spleen (splenunculus)",
@@ -227,6 +228,7 @@
           "label": "Non-neoplastic & traumatic",
           "options": [
             "Traumatic rupture / laceration",
+            "Spontaneous / atraumatic rupture",
             "Congestive splenomegaly",
             "Splenic infarction",
             "Accessory spleen (splenunculus)",
@@ -417,7 +419,7 @@
     },
     {
       "id": "backgroundFeatures",
-      "label": "Parenchymal & reactive features",
+      "label": "Background parenchymal changes",
       "group": "Diagnosis and morphology",
       "type": "multiselect",
       "default": [],
@@ -430,6 +432,49 @@
         "Haemosiderosis",
         "Hyaloserositis",
         "Unremarkable white and red pulp"
+      ]
+    },
+    {
+      "id": "vascularLesion",
+      "label": "Coexisting / incidental vascular lesion",
+      "group": "Diagnosis and morphology",
+      "type": "select",
+      "default": "None",
+      "options": [
+        "None",
+        "Littoral cell angioma",
+        "Sclerosing angiomatoid nodular transformation (SANT)",
+        "Splenic hamartoma (splenoma)",
+        "Haemangioma / lymphangioma"
+      ]
+    },
+    {
+      "id": "parenchymalFeatures",
+      "label": "Specific parenchymal / haematologic features",
+      "group": "Diagnosis and morphology",
+      "type": "multiselect",
+      "default": [],
+      "options": [
+        "Extramedullary haematopoiesis",
+        "Non-necrotising epithelioid granulomas",
+        "Necrotising granulomas (ZN / GMS performed)",
+        "Foamy / storage-type histiocytes (Gaucher-like / sea-blue)",
+        "Gamna-Gandy bodies (siderotic nodules)",
+        "Haemophagocytosis",
+        "Extensive red pulp congestion (ITP / haemolytic anaemia pattern)"
+      ]
+    },
+    {
+      "id": "incidentalMalignancy",
+      "label": "Incidental / suspected malignancy",
+      "group": "Diagnosis and morphology",
+      "type": "select",
+      "default": "None",
+      "options": [
+        "None",
+        "Suspected splenic lymphoma / lymphoproliferative disorder (see comment)",
+        "Metastatic carcinoma (see comment)",
+        "Angiosarcoma (see comment)"
       ]
     },
     {
@@ -472,6 +517,8 @@
         "CD35",
         "D2-40",
         "SMA",
+        "CD20",
+        "CD3",
         "Cytokeratin (AE1/AE3)",
         "Calretinin",
         "Ki-67"
@@ -525,7 +572,7 @@
       "id": "ebvFdcsNote",
       "label": "EBV+ inflammatory FDC sarcoma note",
       "when": "ebvFdcs",
-      "text": "EBV-positive inflammatory follicular dendritic cell sarcoma (WHO-HAEM5) is an indolent stroma-derived neoplasm of the spleen and liver; complete excision is usually curative, though local recurrence may occur."
+      "text": "EBV-positive inflammatory follicular dendritic cell sarcoma is an indolent stroma-derived neoplasm of the spleen and liver; complete excision is usually curative, though local recurrence may occur."
     },
     {
       "id": "angiosarcomaNote",

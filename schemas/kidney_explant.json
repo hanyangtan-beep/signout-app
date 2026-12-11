@@ -373,6 +373,23 @@
       "showIf": { "field": "context", "eq": "Failed renal allograft" }
     },
     {
+      "id": "allograftFeatures",
+      "label": "Additional allograft pathology features",
+      "group": "Banff 2022 & ancillary studies",
+      "type": "multiselect",
+      "default": [],
+      "options": [
+        "Chronic active T-cell-mediated rejection (chronic allograft arteriopathy / tubulitis)",
+        "Chronic active antibody-mediated rejection (transplant glomerulopathy / peritubular capillaritis)",
+        "C4d positive in peritubular capillaries",
+        "Polyomavirus nephropathy (SV40 positive)",
+        "Thrombotic microangiopathy",
+        "Calcineurin inhibitor nephrotoxicity (isometric tubular vacuolation / nodular arteriolar hyalinosis)",
+        "Renal vein or artery thrombosis with cortical infarction"
+      ],
+      "showIf": { "field": "context", "eq": "Failed renal allograft" }
+    },
+    {
       "id": "c4d",
       "label": "C4d immunohistochemistry (peritubular capillaries)",
       "group": "Banff 2022 & ancillary studies",
@@ -418,6 +435,21 @@
         "Acquired cystic disease-associated RCC (use Kidney Ca synoptic)",
         "Renal cell carcinoma, other subtype (use Kidney Ca synoptic)",
         "Angiomyolipoma / benign mesenchymal lesion"
+      ]
+    },
+    {
+      "id": "incidentalNeoplasia",
+      "label": "Incidental neoplasia",
+      "group": "Banff 2022 & ancillary studies",
+      "type": "select",
+      "default": "None",
+      "options": [
+        "None",
+        "Papillary adenoma",
+        "Clear cell renal cell carcinoma",
+        "Papillary renal cell carcinoma",
+        "Acquired cystic disease-associated renal cell carcinoma",
+        "Post-transplant lymphoproliferative disorder (PTLD)"
       ]
     },
     {
@@ -468,6 +500,7 @@
           "allograftDx": "Chronic active T-cell-mediated rejection",
           "dxOther": "",
           "banffFeatures": [],
+          "allograftFeatures": [],
           "c4d": "Not performed",
           "sv40": "Not performed",
           "parenchymalFeatures": [
@@ -476,6 +509,7 @@
             "Severe arteriosclerosis and arteriolosclerosis"
           ],
           "incidentalTumour": "None identified",
+          "incidentalNeoplasia": "None",
           "morphNotes": ""
         }
       }

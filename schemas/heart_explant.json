@@ -207,7 +207,7 @@
         "End-stage valvular / congenital heart disease",
         "Other (specify)"
       ],
-      "showIf": { "field": "context", "eq": "Native diseased heart" },
+      "showIf": { "field": "context", "is": "Native diseased heart" },
       "reference": {
         "title": "Heart explant reference gallery (cardiomyopathies & myocarditis)",
         "intro": "Open-licence photomicrographs and key diagnostic criteria for cardiac amyloidosis, giant cell myocarditis, lymphocytic myocarditis, HCM, ACM and cardiac allograft vasculopathy.",
@@ -286,7 +286,7 @@
         "Primary graft dysfunction / ischaemic infarction",
         "Other (specify)"
       ],
-      "showIf": { "field": "context", "eq": "Failed cardiac allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed cardiac allograft (re-transplant)" }
     },
     {
       "id": "dxOther",
@@ -296,8 +296,8 @@
       "placeholder": "e.g. Fabry disease / cardiac haemochromatosis",
       "showIf": {
         "any": [
-          { "field": "nativeDx", "eq": "Other (specify)" },
-          { "field": "allograftDx", "eq": "Other (specify)" }
+          { "field": "nativeDx", "is": "Other (specify)" },
+          { "field": "allograftDx", "is": "Other (specify)" }
         ]
       }
     },
@@ -314,10 +314,27 @@
         "Intramural small-vessel dysplasia",
         "Transmural fibrofatty replacement of RV/LV myocardium",
         "Regional healed / organising myocardial infarction",
+        "Transmural healed myocardial infarction / aneurysm",
+        "Mural thrombus",
+        "Cardiac allograft vasculopathy (concentric intimal hyperplasia)",
         "Extracellular eosinophilic amyloid deposits",
         "Non-necrotising epithelioid granulomas",
         "Multinucleated giant cells with myocyte necrosis",
         "Quilty lesion(s) (endocardial lymphoid infiltrate)"
+      ]
+    },
+    {
+      "id": "explantInfiltrate",
+      "label": "Myocardial inflammatory infiltrate / myocarditis",
+      "group": "Diagnosis and morphology",
+      "type": "select",
+      "default": "None / minimal",
+      "options": [
+        "None / minimal",
+        "Lymphocytic myocarditis",
+        "Eosinophilic myocarditis",
+        "Giant cell myocarditis",
+        "Non-necrotising granulomas (cardiac sarcoidosis)"
       ]
     },
     {
@@ -332,7 +349,7 @@
         "Grade 2R (moderate)",
         "Grade 3R (severe)"
       ],
-      "showIf": { "field": "context", "eq": "Failed cardiac allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed cardiac allograft (re-transplant)" }
     },
     {
       "id": "ishltPamr",
@@ -347,7 +364,7 @@
         "pAMR 2 (pathologic AMR)",
         "pAMR 3 (severe pathologic AMR)"
       ],
-      "showIf": { "field": "context", "eq": "Failed cardiac allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed cardiac allograft (re-transplant)" }
     },
     {
       "id": "cavGrade",
@@ -361,7 +378,7 @@
         "Moderate (50-75% luminal narrowing)",
         "Severe (diffuse concentric intimal hyperplasia, >75% luminal narrowing)"
       ],
-      "showIf": { "field": "context", "eq": "Failed cardiac allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed cardiac allograft (re-transplant)" }
     },
     {
       "id": "c4dHeart",
@@ -370,7 +387,7 @@
       "type": "select",
       "default": "Not performed",
       "options": ["Not performed", "Negative", "Focal capillary C4d+ (<50%)", "Diffuse capillary C4d+ (>50%) with intravascular CD68+ macrophages"],
-      "showIf": { "field": "context", "eq": "Failed cardiac allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed cardiac allograft (re-transplant)" }
     },
     {
       "id": "congoRed",
@@ -387,7 +404,13 @@
       "type": "select",
       "default": "Pending typing (IHC / mass spectrometry)",
       "options": ["ATTR (transthyretin)", "AL-lambda", "AL-kappa", "Pending typing (IHC / mass spectrometry)"],
-      "showIf": { "field": "congoRed", "eq": "Positive with apple-green birefringence under polarised light" }
+      "showIf": {
+        "any": [
+          { "field": "congoRed", "is": "Positive with apple-green birefringence under polarised light" },
+          { "field": "nativeDx", "is": "Cardiac amyloidosis (restrictive cardiomyopathy)" },
+          { "field": "myocardialFeatures", "is": "Extracellular eosinophilic amyloid deposits" }
+        ]
+      }
     },
     {
       "id": "specialStains",
@@ -451,6 +474,7 @@
             "Myocyte disarray (>10% of myocardium)",
             "Intramural small-vessel dysplasia"
           ],
+          "explantInfiltrate": "None / minimal",
           "ishltAcr": "Grade 0R (no rejection)",
           "ishltPamr": "pAMR 0 (negative)",
           "cavGrade": "Absent",

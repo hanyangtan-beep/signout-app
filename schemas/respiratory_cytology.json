@@ -799,6 +799,19 @@
    }
   },
   {
+   "id": "respInfectious",
+   "label": "Opportunistic / infectious organisms",
+   "type": "multiselect",
+   "options": [
+    "Pneumocystis jirovecii (GMS positive)",
+    "Septate branching fungal hyphae (Aspergillus-like)",
+    "Viral cytopathic inclusions (CMV / HSV)",
+    "Acid-fast bacilli (ZN positive)"
+   ],
+   "default": [],
+   "group": "Microscopy"
+  },
+  {
    "id": "additionalFindings",
    "label": "Additional findings (free text, appended to microscopy)",
    "type": "textarea",
@@ -963,6 +976,31 @@
     "not": [
      "Non-diagnostic",
      "Negative for malignancy"
+    ]
+   }
+  },
+  {
+   "id": "respCellBlockIhc",
+   "label": "Cell-block immunocytochemistry & molecular panel",
+   "type": "multiselect",
+   "options": [
+    "TTF-1 positive",
+    "Napsin A positive",
+    "p40 positive",
+    "CK5/6 positive",
+    "Synaptophysin / chromogranin / INSM1 positive",
+    "Ki-67 proliferation index high",
+    "ALK (D5F3) positive",
+    "PD-L1 / molecular testing requested"
+   ],
+   "default": [],
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "is": [
+     "Neoplasm",
+     "Suspicious for malignancy",
+     "Malignant"
     ]
    }
   },

@@ -3,7 +3,7 @@
   "source": "signout-app",
   "templateCount": 144,
   "coveredTemplateCount": 133,
-  "totalEntities": 2333,
+  "totalEntities": 2348,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -10646,11 +10646,40 @@
       "kind": "benign resection",
       "isCytology": false,
       "hasReference": true,
-      "primaryFieldId": "incidentalTumour",
+      "primaryFieldId": "allograftFeatures",
       "entityFields": [
+        "allograftFeatures",
         "incidentalTumour"
       ],
       "entities": [
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Chronic active T-cell-mediated rejection (chronic allograft arteriopathy / tubulitis)"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Chronic active antibody-mediated rejection (transplant glomerulopathy / peritubular capillaritis)"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "C4d positive in peritubular capillaries"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Polyomavirus nephropathy (SV40 positive)"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Thrombotic microangiopathy"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Calcineurin inhibitor nephrotoxicity (isometric tubular vacuolation / nodular arteriolar hyalinosis)"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Renal vein or artery thrombosis with cortical infarction"
+        },
         {
           "fieldId": "incidentalTumour",
           "option": "None identified"
@@ -10684,7 +10713,8 @@
       "primaryFieldId": "dx",
       "entityFields": [
         "dx",
-        "recurrentDisease"
+        "recurrentDisease",
+        "allograftFeatures"
       ],
       "entities": [
         {
@@ -10750,6 +10780,34 @@
         {
           "fieldId": "recurrentDisease",
           "option": "Recurrent HCC"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Chronic rejection — ductopenia (bile duct loss)"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Chronic rejection — foam cell obliterative arteriopathy"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Acute T-cell-mediated rejection (portal inflammation, bile duct injury, venulitis)"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Hepatic artery thrombosis with ischaemic cholangiopathy / biliary necrosis"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Portal vein thrombosis"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Central perivenulitis / veno-occlusive change"
+        },
+        {
+          "fieldId": "allograftFeatures",
+          "option": "Recurrent primary liver disease (cirrhosis / steatohepatitis / autoimmune / biliary)"
         }
       ]
     },
@@ -10824,6 +10882,10 @@
         {
           "fieldId": "dx",
           "option": "Traumatic rupture / laceration"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Spontaneous / atraumatic rupture"
         },
         {
           "fieldId": "dx",
