@@ -1,0 +1,1611 @@
+{
+ "id": "lung_benign",
+ "version": "2026.12",
+ "name": "Lung — non-neoplastic / benign resection",
+ "shortName": "Lung · non-neoplastic / benign resection",
+ "label": "Lung",
+ "organ": "LUNG",
+ "system": "Thoracic",
+ "kind": "benign resection",
+ "rank": 56,
+ "aliases": [
+  "bronchopulmonary sequestration",
+  "pulmonary sequestration",
+  "pulmonary sequestrum",
+  "lung sequestrum",
+  "intralobar sequestration",
+  "extralobar sequestration",
+  "sequestrectomy",
+  "CPAM",
+  "CCAM",
+  "congenital pulmonary airway malformation",
+  "bronchogenic cyst",
+  "congenital lobar overinflation",
+  "bullectomy",
+  "blebectomy",
+  "bullous emphysema",
+  "spontaneous pneumothorax",
+  "pleural endometriosis",
+  "bronchiectasis",
+  "aspergilloma",
+  "mycetoma",
+  "lung abscess",
+  "pulmonary hamartoma",
+  "sclerosing pneumocytoma",
+  "solitary fibrous tumour",
+  "pulmonary AVM",
+  "pulmonary infarction"
+ ],
+ "layout": {
+  "pack": true,
+  "macroGroups": [
+   "Macroscopy"
+  ],
+  "macroFields": [
+   "specimenName"
+  ]
+ },
+ "source": {
+  "template": "WHO Classification of Tumours: Thoracic Tumours (5th edition, 2021); Stocker Classification of Congenital Pulmonary Airway Malformations (CPAM) & Bronchopulmonary Sequestration; RCPath Tissue Pathways for Non-Neoplastic Thoracic Pathology.",
+  "grounding": "docs/reference/lung_benign-morphology.md"
+ },
+ "match": {
+  "site": [
+   "lung",
+   "pulmonary",
+   "bronchopulmonary",
+   "sequestration",
+   "lobe",
+   "lingula",
+   "RUL",
+   "RML",
+   "RLL",
+   "LUL",
+   "LLL",
+   "intralobar",
+   "extralobar",
+   "bulla",
+   "bullae",
+   "bleb",
+   "blebs",
+   "pneumatocele",
+   "bronchogenic cyst",
+   "CPAM",
+   "CCAM",
+   "aspergilloma",
+   "pulmonary hamartoma",
+   "sclerosing pneumocytoma"
+  ],
+  "procedure": [
+   "lobectomy",
+   "bilobectomy",
+   "segmentectomy",
+   "wedge",
+   "wedge resection",
+   "bullectomy",
+   "blebectomy",
+   "sequestrectomy",
+   "cyst excision",
+   "pneumonectomy",
+   "excision",
+   "resection"
+  ],
+  "clinical": [
+   "sequestration",
+   "sequestrum",
+   "bronchopulmonary sequestration",
+   "intralobar",
+   "extralobar",
+   "hybrid lesion",
+   "CPAM",
+   "CCAM",
+   "congenital pulmonary airway malformation",
+   "congenital cystic adenomatoid malformation",
+   "bronchogenic cyst",
+   "congenital lobar overinflation",
+   "congenital lobar emphysema",
+   "bronchial atresia",
+   "bulla",
+   "bullae",
+   "bleb",
+   "blebs",
+   "bullectomy",
+   "bullous emphysema",
+   "pneumothorax",
+   "catamenial",
+   "pneumatocele",
+   "bronchiectasis",
+   "aspergilloma",
+   "fungal ball",
+   "mycetoma",
+   "lung abscess",
+   "necrotising pneumonia",
+   "organising pneumonia",
+   "tuberculoma",
+   "hamartoma",
+   "sclerosing pneumocytoma",
+   "sclerosing haemangioma",
+   "solitary fibrous tumour",
+   "solitary fibrous tumor",
+   "inflammatory myofibroblastic tumour",
+   "inflammatory myofibroblastic tumor",
+   "pulmonary chondroma",
+   "intrapulmonary lymph node",
+   "granular cell tumour",
+   "pulmonary AVM",
+   "arteriovenous malformation",
+   "pulmonary infarction",
+   "infarct",
+   "non-neoplastic",
+   "benign"
+  ],
+  "gate": "^(?![\\s\\S]*\\b(?:biops(?:y|ies)|bx|core|cores|cryobiops\\w*|tbbx?|tblb|ebbx?|ebb|ebus|tbna|fna|cytology|washing|washings|brushing|brushings|sputum|lavage|bal|trap|effusion|fluid|frozen|fs|carcinoma|adenocarcinoma|squamous\\s+cell|small\\s+cell|nsclc|sclc|lung\\s+ca|cancer|malignan\\w*|carcinoid|neuroendocrine|mesothelioma|extrapleural|decortication|sarcoma|lymphoma|metasta\\w*|mets|ggo|ground[- ]glass|part[- ]solid|spiculated|explant\\w*|transplant\\w*|allograft|clad|rejection|osteomyelitis|bone|tibia\\w*|femur|femoral|humer\\w*|fibul\\w*|mandib\\w*|maxill\\w*|jaw|joint|knee|hip|shoulder|ankle|wrist|elbow|vertebr\\w*|spine|skull|rib|clavic\\w*|sternum|pelvi\\w*|foot|toe|finger|hand|spleen|splenic|splenectomy|orthopaed\\w*|orthoped\\w*)\\b)[\\s\\S]*(?:\\bbronchopulmonary\\s+sequestr\\w*|\\bpulmonary\\s+sequestr\\w*|\\b(?:intralobar|extralobar)\\s+sequestr\\w*|\\bsequestration\\b|\\bsequestrectomy\\b|(?:\\blung\\b|\\bpulmonary\\b|\\blobe\\b|\\blingula\\b|\\b[rl][uml]l\\b|\\bintralobar\\b|\\bextralobar\\b|\\bthoracic\\b)[\\s\\S]*\\bsequestrum\\b|\\bsequestrum\\b[\\s\\S]*(?:\\blung\\b|\\bpulmonary\\b|\\blobe\\b|\\blingula\\b|\\b[rl][uml]l\\b|\\bintralobar\\b|\\bextralobar\\b|\\bthoracic\\b)|\\bcpam\\b|\\bccam\\b|\\bcongenital\\s+pulmonary\\s+airway\\s+malformation\\b|\\bcongenital\\s+cystic\\s+adenomatoid\\b|\\bbronchogenic\\s+cyst\\b|\\bcongenital\\s+lobar\\s+(?:overinflation|emphysema)\\b|\\bbronchial\\s+atresia\\b|\\bbullectom\\w*|\\bblebectom\\w*|\\bbull(?:a|ae|ous)\\b|\\bblebs?\\b|\\bpneumothorax\\b|\\bcatamenial\\b|\\bpneumatocele\\b|\\bbronchiectas\\w*|\\baspergilloma\\b|\\bfungal\\s+ball\\b|\\bmycetoma\\b|\\blung\\s+abscess\\b|\\bnecrotis(?:ing|ed)\\s+pneumonia\\b|\\borgani[sz]ing\\s+pneumonia\\b|\\btuberculoma\\b|\\bhamartoma\\b|\\bsclerosing\\s+(?:pneumocytoma|ha?emangioma)\\b|\\bsolitary\\s+fibrous\\s+tumou?r\\b|\\binflammatory\\s+myofibroblastic\\s+tumou?r\\b|\\bpulmonary\\s+chondroma\\b|\\bintrapulmonary\\s+lymph\\s+node\\b|\\bgranular\\s+cell\\s+tumou?r\\b|\\bpulmonary\\s+avm\\b|\\barteriovenous\\s+malformation\\b|\\bpulmonary\\s+infarct\\w*|\\bnon[-\\s]?neoplastic\\b|\\bbenign\\b)",
+  "exclude": [
+   "biopsy",
+   "biopsies",
+   "bx",
+   "core",
+   "cores",
+   "cryobiopsy",
+   "transbronchial",
+   "endobronchial",
+   "TBB",
+   "TBBx",
+   "TBLB",
+   "EBB",
+   "EBBx",
+   "EBUS",
+   "TBNA",
+   "FNA",
+   "cytology",
+   "washing",
+   "washings",
+   "brushing",
+   "brushings",
+   "sputum",
+   "lavage",
+   "BAL",
+   "trap",
+   "effusion",
+   "fluid",
+   "frozen",
+   "FS",
+   "carcinoma",
+   "adenocarcinoma",
+   "squamous cell",
+   "small cell",
+   "NSCLC",
+   "SCLC",
+   "cancer",
+   "malignant",
+   "malignancy",
+   "carcinoid",
+   "mesothelioma",
+   "extrapleural",
+   "decortication",
+   "explant",
+   "transplant",
+   "allograft",
+   "bone",
+   "osteomyelitis",
+   "tibia",
+   "tibial",
+   "femur",
+   "femoral",
+   "humerus",
+   "fibula",
+   "mandible",
+   "mandibular",
+   "maxilla",
+   "maxillary",
+   "jaw",
+   "joint",
+   "knee",
+   "hip",
+   "vertebra",
+   "spine",
+   "rib",
+   "spleen",
+   "splenic",
+   "splenectomy",
+   "lymph node",
+   "LN"
+  ],
+  "bias": 5,
+  "sideFromText": true,
+  "fill": [
+   {
+    "field": "procedure",
+    "from": "map",
+    "map": [
+     [
+      "bullectom|blebectom",
+      "Bullectomy"
+     ],
+     [
+      "sequestrectom",
+      "Sequestrectomy"
+     ],
+     [
+      "bilobectom",
+      "Bilobectomy"
+     ],
+     [
+      "pneumonectom",
+      "Pneumonectomy"
+     ],
+     [
+      "segmentectom",
+      "Segmentectomy"
+     ],
+     [
+      "lobectom",
+      "Lobectomy"
+     ],
+     [
+      "wedge",
+      "Wedge resection"
+     ],
+     [
+      "bronchogenic\\s+cyst|cyst\\s+excision|cystectom",
+      "Cyst excision"
+     ]
+    ]
+   },
+   {
+    "field": "lobe",
+    "from": "map",
+    "map": [
+     [
+      "subdiaphragmatic|extrathoracic",
+      "Subdiaphragmatic / extrathoracic"
+     ],
+     [
+      "extralobar",
+      "Extralobar / separate thoracic mass"
+     ],
+     [
+      "upper\\s+and\\s+middle\\s+lobe",
+      "Upper and middle lobes"
+     ],
+     [
+      "middle\\s+and\\s+lower\\s+lobe",
+      "Middle and lower lobes"
+     ],
+     [
+      "pneumonectom|whole\\s+lung",
+      "Whole lung"
+     ],
+     [
+      "\\blingula\\b",
+      "Lingula"
+     ],
+     [
+      "\\b(?:rul|lul)\\b|upper\\s+lobe|upper\\s+lobectom",
+      "Upper lobe"
+     ],
+     [
+      "\\brml\\b|middle\\s+lobe|middle\\s+lobectom",
+      "Middle lobe"
+     ],
+     [
+      "\\b(?:rll|lll)\\b|lower\\s+lobe|lower\\s+lobectom",
+      "Lower lobe"
+     ]
+    ]
+   },
+   {
+    "field": "category",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "sequestr|hybrid\\s+lesion|\\bcpam\\b|\\bccam\\b|congenital\\s+pulmonary\\s+airway|congenital\\s+cystic\\s+adenomatoid|bronchogenic\\s+cyst|congenital\\s+lobar|bronchial\\s+atresia",
+      "Congenital malformation / sequestration"
+     ],
+     [
+      "bullectom|blebectom|\\bbull(?:a|ae|ous)\\b|\\bblebs?\\b|pneumothorax|catamenial|pneumatocele",
+      "Emphysema, bullae and pneumothorax"
+     ],
+     [
+      "bronchiectas|aspergilloma|fungal\\s+ball|mycetoma|lung\\s+abscess|necrotis(?:ing|ed)\\s+pneumonia|organi[sz]ing\\s+pneumonia|granuloma|tuberculoma|igg4",
+      "Bronchiectasis, infection and inflammatory"
+     ],
+     [
+      "hamartoma|sclerosing\\s+(?:pneumocytoma|ha?emangioma)|solitary\\s+fibrous|inflammatory\\s+myofibroblastic|chondroma|intrapulmonary\\s+lymph\\s+node|granular\\s+cell|meningothelial|pecoma|sugar\\s+tumou?r",
+      "Benign pulmonary tumour / tumour-like lesion"
+     ],
+     [
+      "\\bavm\\b|arteriovenous\\s+malformation|infarct|ha?ematoma|thromboembol",
+      "Vascular and ischaemic lesion"
+     ]
+    ]
+   },
+   {
+    "field": "malformType",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "hybrid",
+      "Hybrid lesion (bronchopulmonary sequestration with CPAM type 2)"
+     ],
+     [
+      "extralobar",
+      "Extralobar bronchopulmonary sequestration"
+     ],
+     [
+      "intralobar|sequestr",
+      "Intralobar bronchopulmonary sequestration"
+     ],
+     [
+      "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*1|type\\s*i\\b)",
+      "Congenital pulmonary airway malformation (CPAM), type 1"
+     ],
+     [
+      "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*2|type\\s*ii\\b)",
+      "Congenital pulmonary airway malformation (CPAM), type 2"
+     ],
+     [
+      "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*3|type\\s*iii\\b)",
+      "Congenital pulmonary airway malformation (CPAM), type 3"
+     ],
+     [
+      "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*4|type\\s*iv\\b)",
+      "Congenital pulmonary airway malformation (CPAM), type 4"
+     ],
+     [
+      "\\bcpam\\b|\\bccam\\b|congenital\\s+pulmonary\\s+airway|congenital\\s+cystic\\s+adenomatoid",
+      "Congenital pulmonary airway malformation (CPAM), type 1"
+     ],
+     [
+      "bronchogenic\\s+cyst",
+      "Bronchogenic cyst"
+     ],
+     [
+      "congenital\\s+lobar",
+      "Congenital lobar overinflation (emphysema)"
+     ],
+     [
+      "bronchial\\s+atresia",
+      "Bronchial atresia"
+     ]
+    ]
+   },
+   {
+    "field": "bullaPattern",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "catamenial|endometriosis",
+      "Catamenial pneumothorax / pleural endometriosis"
+     ],
+     [
+      "spontaneous\\s+pneumothorax|apical",
+      "Apical subpleural scarring with blebs (spontaneous pneumothorax)"
+     ],
+     [
+      "bullous\\s+emphysema",
+      "Bullous emphysema"
+     ],
+     [
+      "bullectom|blebectom|\\bbull(?:a|ae)\\b|\\bblebs?\\b|pneumothorax",
+      "Subpleural blebs / bullae with emphysematous change"
+     ]
+    ]
+   },
+   {
+    "field": "infectPattern",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "aspergilloma|fungal\\s+ball|mycetoma",
+      "Aspergilloma (fungal ball / mycetoma)"
+     ],
+     [
+      "bronchiectas",
+      "Bronchiectasis"
+     ],
+     [
+      "tuberculoma|necrotis(?:ing|ed)\\s+granuloma|caseat",
+      "Necrotising granulomatous inflammation"
+     ],
+     [
+      "non[-\\s]?necrotis(?:ing|ed)\\s+granuloma|sarcoid",
+      "Non-necrotising granulomatous inflammation"
+     ],
+     [
+      "abscess|necrotis(?:ing|ed)\\s+pneumonia",
+      "Lung abscess / necrotising pneumonia"
+     ],
+     [
+      "organi[sz]ing\\s+pneumonia",
+      "Organising pneumonia"
+     ],
+     [
+      "lipoid\\s+pneumonia",
+      "Chronic lipoid / endogenous obstructive pneumonia"
+     ],
+     [
+      "igg4",
+      "IgG4-related lung disease"
+     ]
+    ]
+   },
+   {
+    "field": "benignTumourType",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "hamartoma",
+      "Pulmonary hamartoma"
+     ],
+     [
+      "sclerosing\\s+(?:pneumocytoma|ha?emangioma)",
+      "Sclerosing pneumocytoma"
+     ],
+     [
+      "solitary\\s+fibrous",
+      "Solitary fibrous tumour"
+     ],
+     [
+      "intrapulmonary\\s+lymph\\s+node",
+      "Intrapulmonary lymph node"
+     ],
+     [
+      "chondroma",
+      "Pulmonary chondroma"
+     ],
+     [
+      "inflammatory\\s+myofibroblastic",
+      "Inflammatory myofibroblastic tumour"
+     ],
+     [
+      "granular\\s+cell",
+      "Granular cell tumour"
+     ],
+     [
+      "meningothelial",
+      "Pulmonary meningothelial-like nodule(s)"
+     ],
+     [
+      "pecoma|sugar\\s+tumou?r",
+      "PEComa / clear cell 'sugar' tumour"
+     ]
+    ]
+   },
+   {
+    "field": "vascularPattern",
+    "from": "map",
+    "history": true,
+    "map": [
+     [
+      "\\bavm\\b|arteriovenous\\s+malformation",
+      "Pulmonary arteriovenous malformation (AVM)"
+     ],
+     [
+      "infarct",
+      "Pulmonary infarction (haemorrhagic)"
+     ],
+     [
+      "ha?ematoma",
+      "Organising pulmonary haematoma"
+     ],
+     [
+      "thromboembol",
+      "Pulmonary thromboembolism with organising thrombus"
+     ]
+    ]
+   },
+   {
+    "field": "blockScheme",
+    "from": "map",
+    "map": [
+     [
+      "bullectom|blebectom|cyst\\s+excision|bronchogenic\\s+cyst",
+      "All embedded"
+     ]
+    ]
+   },
+   {
+    "field": "blocks",
+    "from": "map",
+    "map": [
+     [
+      "bullectom|blebectom|cyst\\s+excision|bronchogenic\\s+cyst",
+      "2"
+     ],
+     [
+      "wedge",
+      "3"
+     ],
+     [
+      "sequestrectom",
+      "4"
+     ]
+    ]
+   }
+  ]
+ },
+ "macroExtract": {
+  "weight": {
+   "concept": "weight",
+   "unit": "g"
+  },
+  "dimensions": {
+   "concept": "specimenDims",
+   "unit": "cm"
+  },
+  "blocks": {
+   "concept": "blocks",
+   "unit": "count"
+  },
+  "blockKeyText": {
+   "concept": "blockKey"
+  },
+  "blockScheme": {
+   "concept": "choice",
+   "map": [
+    [
+     "\\ball\\s+(?:the\\s+tissue\\s+)?(?:is\\s+|are\\s+|been\\s+)?embedded|\\bentirely\\s+(?:embedded|submitted)",
+     "All embedded"
+    ],
+    [
+     "representative\\s+(?:sections?|blocks?)|partially\\s+embedded",
+     "Representative sections"
+    ]
+   ]
+  }
+ },
+ "specimenNoun": "specimen",
+ "maxParts": 6,
+ "defaultParts": 1,
+ "generator": "lung_benign",
+ "style": {
+  "british": true
+ },
+ "caseFields": [],
+ "partDefaults": [],
+ "options": [
+  {
+   "$use": "includeHeader"
+  },
+  {
+   "id": "macro",
+   "label": "Generate the macroscopic description and block key",
+   "type": "checkbox",
+   "default": true
+  }
+ ],
+ "fields": [
+  {
+   "id": "specimenName",
+   "label": "Specimen as received",
+   "type": "text",
+   "placeholder": "Lung, left lower lobe, lobectomy",
+   "default": ""
+  },
+  {
+   "id": "procedure",
+   "label": "Procedure",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Lobectomy",
+    "Wedge resection",
+    "Segmentectomy",
+    "Bullectomy",
+    "Sequestrectomy",
+    "Cyst excision",
+    "Bilobectomy",
+    "Pneumonectomy",
+    "Other"
+   ],
+   "default": "Lobectomy"
+  },
+  {
+   "id": "procedureOther",
+   "label": "Procedure (specify)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. Excision of subdiaphragmatic mass",
+   "default": "",
+   "showIf": {
+    "field": "procedure",
+    "is": "Other"
+   }
+  },
+  {
+   "id": "side",
+   "label": "Side",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Left",
+    "Right",
+    "Bilateral"
+   ],
+   "default": "Not stated"
+  },
+  {
+   "id": "lobe",
+   "label": "Lobe / site",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Upper lobe",
+    "Middle lobe",
+    "Lower lobe",
+    "Lingula",
+    "Upper and middle lobes",
+    "Middle and lower lobes",
+    "Whole lung",
+    "Extralobar / separate thoracic mass",
+    "Subdiaphragmatic / extrathoracic",
+    "Other"
+   ],
+   "default": "Not stated",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Pneumonectomy": "Whole lung"
+    }
+   }
+  },
+  {
+   "id": "lobeOther",
+   "label": "Specify site",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. Posterior basal segment",
+   "default": "",
+   "showIf": {
+    "field": "lobe",
+    "is": "Other"
+   }
+  },
+  {
+   "id": "weight",
+   "label": "Weight (g)",
+   "group": "Macroscopy",
+   "type": "number",
+   "min": 1,
+   "step": 1,
+   "placeholder": "e.g. 165",
+   "default": "",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Bullectomy",
+     "Cyst excision"
+    ]
+   }
+  },
+  {
+   "id": "dimensions",
+   "label": "Dimensions (cm)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. 12.0 x 8.5 x 4.5",
+   "default": ""
+  },
+  {
+   "id": "pleuralSurface",
+   "label": "Visceral pleura / external surface",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Smooth and glistening",
+    "Fibrous adhesions / thickened pleura",
+    "Separate complete visceral pleural investment (extralobar)",
+    "Subpleural blebs / bullae",
+    "Ruptured bulla / pleural defect",
+    "Puckered / retracted overlying a lesion",
+    "Fibrinous exudate"
+   ],
+   "default": "Not specified"
+  },
+  {
+   "id": "cutSurface",
+   "label": "Cut surface",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Multicystic and consolidated parenchyma filled with mucoid / purulent material",
+    "Multiple thin-walled cysts (CPAM-like)",
+    "Unilocular cyst filled with mucoid / turbid fluid",
+    "Emphysematous parenchyma with subpleural bullae",
+    "Dilated bronchi extending to the pleura (bronchiectasis)",
+    "Cavitary lesion containing friable brown-grey fungal ball (mycetoma)",
+    "Necrotic / suppurative abscess cavity",
+    "Caseating / tan-yellow necrotic nodule(s)",
+    "Well-circumscribed glistening lobulated cartilaginous nodule",
+    "Well-circumscribed firm tan-white / haemorrhagic solid nodule",
+    "Wedge-shaped firm dark-red haemorrhagic area (infarct)",
+    "Dilated tortuous subpleural / parenchymal vessels",
+    "Spongy, unremarkable parenchyma"
+   ],
+   "default": "Not specified"
+  },
+  {
+   "id": "aberrantVesselGross",
+   "label": "Aberrant systemic feeding artery (gross)",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Not identified / not stated",
+    "Identified — systemic feeding artery present",
+    "Identified — clipped / ligated systemic feeding artery",
+    "Not applicable"
+   ],
+   "default": "Not identified / not stated",
+   "showIf": {
+    "field": "category",
+    "is": "Congenital malformation / sequestration"
+   }
+  },
+  {
+   "id": "lesionSizeCm",
+   "label": "Dominant lesion / cyst / bulla size (cm)",
+   "group": "Macroscopy",
+   "type": "text",
+   "placeholder": "e.g. 5.5",
+   "default": ""
+  },
+  {
+   "id": "blocks",
+   "label": "Blocks",
+   "group": "Macroscopy",
+   "type": "number",
+   "min": 1,
+   "step": 1,
+   "default": "5",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Bullectomy": "2",
+     "Cyst excision": "2",
+     "Wedge resection": "3",
+     "Sequestrectomy": "4"
+    }
+   }
+  },
+  {
+   "id": "blockScheme",
+   "label": "Sampling",
+   "group": "Macroscopy",
+   "type": "select",
+   "options": [
+    "Representative sections",
+    "All embedded"
+   ],
+   "default": "Representative sections",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Bullectomy": "All embedded",
+     "Cyst excision": "All embedded"
+    }
+   }
+  },
+  {
+   "id": "blockKeyText",
+   "label": "Block key (optional override)",
+   "group": "Macroscopy",
+   "type": "textarea",
+   "placeholder": "Leave blank to generate a standard block key, or enter e.g.\n1. Bronchial and vascular resection margins\n2. Aberrant systemic feeding artery\n3-5. Sequestered lung parenchyma",
+   "default": ""
+  },
+  {
+   "id": "macroNotes",
+   "label": "Additional macroscopic notes",
+   "group": "Macroscopy",
+   "type": "textarea",
+   "placeholder": "Optional gross observations (e.g. feeding artery calibre, staple line, cavity contents)",
+   "default": ""
+  },
+  {
+   "id": "category",
+   "label": "Primary pathology",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Congenital malformation / sequestration",
+    "Emphysema, bullae and pneumothorax",
+    "Bronchiectasis, infection and inflammatory",
+    "Benign pulmonary tumour / tumour-like lesion",
+    "Vascular and ischaemic lesion",
+    "No specific abnormality / descriptive"
+   ],
+   "default": "Congenital malformation / sequestration",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Bullectomy": "Emphysema, bullae and pneumothorax",
+     "Sequestrectomy": "Congenital malformation / sequestration",
+     "Cyst excision": "Congenital malformation / sequestration"
+    }
+   },
+   "reference": {
+    "title": "Non-neoplastic & benign lung resection reference gallery",
+    "intro": "Diagnostic criteria for bronchopulmonary sequestration, CPAM types 1–4, benign pulmonary tumours, and open-licence photomicrographs of key infectious, inflammatory and cystic mimics (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Bronchopulmonary sequestration & CPAM (types 1–4)",
+      "points": [
+       "Intralobar sequestration (~75%): shares visceral pleura of host lobe (classically posterior basal segment of lower lobe, L > R); dilated mucus-filled airways, chronic inflammation, foamy macrophages and hypertrophied elastic systemic artery.",
+       "Extralobar sequestration (~25%): separate complete visceral pleural investment; often shows CPAM type 2-like histology (hybrid lesion).",
+       "CPAM type 1 (>2 cm cysts lined by pseudostratified ciliated epithelium): sample mucinous clusters thoroughly to exclude KRAS-mutated mucinous adenocarcinoma.",
+       "CPAM type 4 (peripheral thin-walled cysts lined by flattened pneumocytes): sample extensively for subepithelial cambium layer / rhabdomyoblastic stroma to exclude cystic type I pleuropulmonary blastoma (DICER1)."
+      ],
+      "links": [
+       {
+        "label": "Stocker JT — Congenital pulmonary airway malformation (Mod Pathol 2002 / PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12046109/"
+       }
+      ]
+     },
+     {
+      "heading": "Aspergilloma (fungal ball) & pulmonary fungi",
+      "points": [
+       "Tangled mass of uniform narrow (3–6 µm) septate hyphae with acute-angle (~45°) dichotomous branching within a pre-existing cavity or ectatic bronchus.",
+       "Confirm absence of cavity-wall tissue invasion or angioinvasion (GMS/PAS); contrast with broad ribbon-like pauciseptate Mucorales hyphae."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lung_biopsy/aspergillus_gms.jpg",
+        "caption": "Aspergillus-type hyphae: uniform narrow septate hyphae with acute-angle branching (GMS stain; check cavity wall to exclude invasion).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Aspergillosis,_angioinvasive,_-_GMS_stain_(5390967417).jpg"
+       },
+       {
+        "src": "assets/reference/lung_biopsy/mucorales_he.jpg",
+        "caption": "Mucorales-type hyphae (differential): broad, ribbon-like, folded pauciseptate hyphae with wide-angle branching.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Zygomycosis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Necrotising & non-necrotising granulomatous inflammation",
+      "points": [
+       "Necrotising (caseous) epithelioid granulomas with Langhans giant cells favour mycobacterial or fungal infection until excluded by ZN and GMS/PAS stains plus culture/PCR.",
+       "Non-necrotising granulomas require exclusion of infection alongside sarcoidosis and hypersensitivity pneumonitis."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lung_biopsy/granuloma_necrotising.jpg",
+        "caption": "Pulmonary necrotising granuloma: central eosinophilic caseous necrosis rimmed by epithelioid histiocytes and a Langhans giant cell (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pulmonary_tuberculosis_-_Necrotizing_granuloma_(6545185917).jpg"
+       },
+       {
+        "src": "assets/reference/lung_biopsy/granuloma_non_necrotising.jpg",
+        "caption": "Discrete non-necrotising epithelioid granuloma within alveolated lung parenchyma (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pulmonary_tuberculosis_-_Non-necrotizing_granuloma_(6545181037).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Organising pneumonia & cystic mimics (LAM / UIP)",
+      "points": [
+       "Secondary organising pneumonia (pale myxoid Masson bodies) frequently accompanies sequestration, bronchiectasis or infarction.",
+       "In spontaneous pneumothorax / bullae, always inspect cyst walls to exclude lymphangioleiomyomatosis (HMB45/SMA-positive LAM cells) and pulmonary Langerhans cell histiocytosis."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lung_biopsy/organising_pneumonia.jpg",
+        "caption": "Organising pneumonia: pale myxoid fibroblastic Masson plugs filling alveolar spaces and ducts with preserved alveolar architecture (H&E).",
+        "credit": "Yale Rosen, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cryptogenic_organizing_pneumonia_(COP)_(4733382243).jpg"
+       },
+       {
+        "src": "assets/reference/lung_explant/lam_he.jpg",
+        "caption": "Lymphangioleiomyomatosis (key mimic in young women with pneumothorax): spindle-to-epithelioid smooth muscle-like LAM cells in cyst walls (H&E).",
+        "credit": "Nephron (Wikimedia Commons)",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lymphangioleiomyomatosis_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/lung_explant/uip_honeycomb.jpg",
+        "caption": "Microscopic honeycombing (UIP): remodelled cysts lined by respiratory epithelium separated by dense fibrosis — distinguish from localised sequestration/bronchiectasis.",
+        "credit": "Yale Rosen (Wikimedia Commons)",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:UIP_(Usual_interstitial_pneumonia)-Honeycomb_fibrosis.jpg"
+       }
+      ]
+     }
+    ],
+    "note": "WHO 5th edition Thoracic Tumours & Stocker CPAM/sequestration classification. Click any thumbnail to enlarge."
+   }
+  },
+  {
+   "id": "malformType",
+   "label": "Congenital malformation / sequestration type",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Intralobar bronchopulmonary sequestration",
+    "Extralobar bronchopulmonary sequestration",
+    "Hybrid lesion (bronchopulmonary sequestration with CPAM type 2)",
+    "Congenital pulmonary airway malformation (CPAM), type 1",
+    "Congenital pulmonary airway malformation (CPAM), type 2",
+    "Congenital pulmonary airway malformation (CPAM), type 3",
+    "Congenital pulmonary airway malformation (CPAM), type 4",
+    "Bronchogenic cyst",
+    "Congenital lobar overinflation (emphysema)",
+    "Bronchial atresia",
+    "Other congenital pulmonary malformation"
+   ],
+   "default": "Intralobar bronchopulmonary sequestration",
+   "defaultByField": {
+    "field": "procedure",
+    "map": {
+     "Cyst excision": "Bronchogenic cyst",
+     "Sequestrectomy": "Extralobar bronchopulmonary sequestration"
+    }
+   },
+   "showIf": {
+    "field": "category",
+    "is": "Congenital malformation / sequestration"
+   }
+  },
+  {
+   "id": "malformOther",
+   "label": "Specify congenital malformation",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Pulmonary lymphangiectasia",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Congenital malformation / sequestration"
+     },
+     {
+      "field": "malformType",
+      "is": "Other congenital pulmonary malformation"
+     }
+    ]
+   }
+  },
+  {
+   "id": "systemicArtery",
+   "label": "Aberrant systemic elastic artery (histology)",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Present (hypertrophied / atherosclerotic elastic artery)",
+    "Present (unremarkable elastic artery)",
+    "Not sampled / not identified histologically (correlate with imaging)"
+   ],
+   "default": "Present (hypertrophied / atherosclerotic elastic artery)",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Congenital malformation / sequestration"
+     },
+     {
+      "field": "malformType",
+      "is": [
+       "Intralobar bronchopulmonary sequestration",
+       "Extralobar bronchopulmonary sequestration",
+       "Hybrid lesion (bronchopulmonary sequestration with CPAM type 2)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "malformFeatures",
+   "label": "Histological features",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "Dilated mucus-filled airways / cysts lined by ciliated respiratory epithelium",
+    "Chronic inflammation and interstitial fibrosis",
+    "Intra-alveolar foamy macrophages",
+    "Acute / organising pneumonia",
+    "Focal mucinous cell hyperplasia (no atypia)",
+    "Cartilage, smooth muscle and seromucinous glands in cyst wall",
+    "Separate complete visceral pleural investment",
+    "Lymphangiectasia",
+    "Rhabdomyomatous dysplasia",
+    "Fungal colonisation / aspergilloma",
+    "No cytological atypia or cambium-like mesenchymal proliferation"
+   ],
+   "default": [
+    "Dilated mucus-filled airways / cysts lined by ciliated respiratory epithelium",
+    "Chronic inflammation and interstitial fibrosis",
+    "Intra-alveolar foamy macrophages"
+   ],
+   "showIf": {
+    "field": "category",
+    "is": "Congenital malformation / sequestration"
+   }
+  },
+  {
+   "id": "mucinousProlif",
+   "label": "Mucinous epithelial proliferation",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Absent",
+    "Focal bland mucinous cell clusters (benign)",
+    "Extensive mucinous proliferation — see comment"
+   ],
+   "default": "Absent",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Congenital malformation / sequestration"
+     },
+     {
+      "field": "malformType",
+      "is": [
+       "Intralobar bronchopulmonary sequestration",
+       "Extralobar bronchopulmonary sequestration",
+       "Hybrid lesion (bronchopulmonary sequestration with CPAM type 2)",
+       "Congenital pulmonary airway malformation (CPAM), type 1",
+       "Congenital pulmonary airway malformation (CPAM), type 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bullaPattern",
+   "label": "Primary emphysema / pleural pattern",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Subpleural blebs / bullae with emphysematous change",
+    "Bullous emphysema",
+    "Apical subpleural scarring with blebs (spontaneous pneumothorax)",
+    "Catamenial pneumothorax / pleural endometriosis",
+    "Other"
+   ],
+   "default": "Subpleural blebs / bullae with emphysematous change",
+   "showIf": {
+    "field": "category",
+    "is": "Emphysema, bullae and pneumothorax"
+   }
+  },
+  {
+   "id": "bullaOther",
+   "label": "Specify emphysema / pleural finding",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Giant pneumatocele",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Emphysema, bullae and pneumothorax"
+     },
+     {
+      "field": "bullaPattern",
+      "is": "Other"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bullaFeatures",
+   "label": "Associated features",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "Visceral pleural fibrosis",
+    "Reactive eosinophilic pleuritis",
+    "Reactive mesothelial hyperplasia",
+    "Respiratory bronchiolitis / pigmented alveolar macrophages",
+    "Focal fibroblastic proliferation / organisation",
+    "Pleural haemorrhage and fibrin",
+    "Pleural endometriosis (endometrial glands and/or stroma)",
+    "No granulomas, Langerhans cell histiocytosis or LAM cells"
+   ],
+   "default": [
+    "Visceral pleural fibrosis",
+    "Reactive eosinophilic pleuritis"
+   ],
+   "showIf": {
+    "field": "category",
+    "is": "Emphysema, bullae and pneumothorax"
+   }
+  },
+  {
+   "id": "endoIhc",
+   "label": "Endometriosis IHC (if performed)",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "ER positive",
+    "PR positive",
+    "PAX8 positive",
+    "CD10 positive"
+   ],
+   "default": [],
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Emphysema, bullae and pneumothorax"
+     },
+     {
+      "field": "bullaPattern",
+      "is": "Catamenial pneumothorax / pleural endometriosis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "infectPattern",
+   "label": "Primary inflammatory / infectious pattern",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Bronchiectasis",
+    "Aspergilloma (fungal ball / mycetoma)",
+    "Necrotising granulomatous inflammation",
+    "Non-necrotising granulomatous inflammation",
+    "Lung abscess / necrotising pneumonia",
+    "Organising pneumonia",
+    "Chronic lipoid / endogenous obstructive pneumonia",
+    "IgG4-related lung disease",
+    "Other inflammatory / infectious lesion"
+   ],
+   "default": "Bronchiectasis",
+   "showIf": {
+    "field": "category",
+    "is": "Bronchiectasis, infection and inflammatory"
+   }
+  },
+  {
+   "id": "infectOther",
+   "label": "Specify inflammatory / infectious lesion",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Pulmonary actinomycosis",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Bronchiectasis, infection and inflammatory"
+     },
+     {
+      "field": "infectPattern",
+      "is": "Other inflammatory / infectious lesion"
+     }
+    ]
+   }
+  },
+  {
+   "id": "infectFeatures",
+   "label": "Histological features",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "Bronchial dilatation with chronic mural inflammation",
+    "Peribronchial fibrosis and lymphoid aggregates",
+    "Mucopurulent intraluminal exudate",
+    "Cartilage destruction and mucosal ulceration",
+    "Squamous metaplasia of bronchial epithelium",
+    "Septate acute-angle branching fungal hyphae (Aspergillus-type)",
+    "No fungal tissue invasion or angioinvasion",
+    "Caseous / necrotising epithelioid granulomas with Langhans giant cells",
+    "Suppurative necrosis with neutrophils and granulation tissue",
+    "Intra-alveolar fibroblastic plugs (Masson bodies)",
+    "Foamy macrophages / endogenous lipoid pneumonia"
+   ],
+   "default": [
+    "Bronchial dilatation with chronic mural inflammation",
+    "Peribronchial fibrosis and lymphoid aggregates"
+   ],
+   "showIf": {
+    "field": "category",
+    "is": "Bronchiectasis, infection and inflammatory"
+   }
+  },
+  {
+   "id": "specialStains",
+   "label": "Special stains (ZN / GMS / PAS)",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Negative for acid-fast bacilli and fungal organisms",
+    "Acid-fast bacilli identified (ZN positive)",
+    "Fungal hyphae identified (GMS / PAS positive), non-invasive",
+    "Invasive fungal hyphae identified (GMS / PAS positive) — see comment",
+    "Fungal yeast forms identified (GMS / PAS positive)"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "field": "category",
+    "is": "Bronchiectasis, infection and inflammatory"
+   }
+  },
+  {
+   "id": "benignTumourType",
+   "label": "Benign tumour / lesion type",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Pulmonary hamartoma",
+    "Sclerosing pneumocytoma",
+    "Solitary fibrous tumour",
+    "Intrapulmonary lymph node",
+    "Pulmonary chondroma",
+    "Inflammatory myofibroblastic tumour",
+    "Granular cell tumour",
+    "Pulmonary meningothelial-like nodule(s)",
+    "PEComa / clear cell 'sugar' tumour",
+    "Other benign tumour / tumour-like lesion"
+   ],
+   "default": "Pulmonary hamartoma",
+   "showIf": {
+    "field": "category",
+    "is": "Benign pulmonary tumour / tumour-like lesion"
+   }
+  },
+  {
+   "id": "benignTumourOther",
+   "label": "Specify benign tumour / lesion",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Ciliated muconodular papillary tumour",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Benign pulmonary tumour / tumour-like lesion"
+     },
+     {
+      "field": "benignTumourType",
+      "is": "Other benign tumour / tumour-like lesion"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tumourSizeMm",
+   "label": "Lesion size (mm)",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. 18",
+   "default": "",
+   "showIf": {
+    "field": "category",
+    "is": "Benign pulmonary tumour / tumour-like lesion"
+   }
+  },
+  {
+   "id": "tumourMargin",
+   "label": "Excision margin",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Clear (completely excised)",
+    "Involved",
+    "Cannot be assessed / fragmented",
+    "Not applicable (lobectomy / pneumonectomy)"
+   ],
+   "default": "Clear (completely excised)",
+   "showIf": {
+    "field": "category",
+    "is": "Benign pulmonary tumour / tumour-like lesion"
+   }
+  },
+  {
+   "id": "tumourAtypia",
+   "label": "Cytological atypia / increased mitoses / necrosis",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Absent",
+    "Present — see comment"
+   ],
+   "default": "Absent",
+   "showIf": {
+    "field": "category",
+    "is": "Benign pulmonary tumour / tumour-like lesion"
+   }
+  },
+  {
+   "id": "tumourIhc",
+   "label": "Immunohistochemistry",
+   "group": "Primary pathology",
+   "type": "multiselect",
+   "options": [
+    "TTF-1 positive",
+    "EMA positive",
+    "AE1/AE3 positive (surface cells only)",
+    "AE1/AE3 negative",
+    "STAT6 positive",
+    "CD34 positive",
+    "ALK positive",
+    "SMA positive",
+    "S100 positive",
+    "HMB45 positive",
+    "Ki-67 low"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "category",
+    "is": "Benign pulmonary tumour / tumour-like lesion"
+   }
+  },
+  {
+   "id": "vascularPattern",
+   "label": "Vascular / ischaemic pattern",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Pulmonary arteriovenous malformation (AVM)",
+    "Pulmonary infarction (haemorrhagic)",
+    "Organising pulmonary haematoma",
+    "Pulmonary thromboembolism with organising thrombus",
+    "Other vascular / ischaemic lesion"
+   ],
+   "default": "Pulmonary arteriovenous malformation (AVM)",
+   "showIf": {
+    "field": "category",
+    "is": "Vascular and ischaemic lesion"
+   }
+  },
+  {
+   "id": "vascularOther",
+   "label": "Specify vascular / ischaemic lesion",
+   "group": "Primary pathology",
+   "type": "text",
+   "placeholder": "e.g. Pulmonary artery aneurysm",
+   "default": "",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "Vascular and ischaemic lesion"
+     },
+     {
+      "field": "vascularPattern",
+      "is": "Other vascular / ischaemic lesion"
+     }
+    ]
+   }
+  },
+  {
+   "id": "descriptiveFinding",
+   "label": "Descriptive finding",
+   "group": "Primary pathology",
+   "type": "select",
+   "options": [
+    "Unremarkable lung parenchyma",
+    "Mild non-specific chronic inflammation and focal fibrosis",
+    "Subpleural anthracosis and apical fibrous scar",
+    "Fibrous cyst wall without residual epithelial lining",
+    "Focal alveolar haemorrhage and oedema"
+   ],
+   "default": "Unremarkable lung parenchyma",
+   "showIf": {
+    "field": "category",
+    "is": "No specific abnormality / descriptive"
+   }
+  },
+  {
+   "id": "backgroundLung",
+   "label": "Background lung parenchyma",
+   "group": "Background, margins and malignancy screen",
+   "type": "select",
+   "options": [
+    "Unremarkable",
+    "Emphysematous change",
+    "Anthracosis and smoking-related change",
+    "Secondary obstructive / organising pneumonia",
+    "Focal interstitial fibrosis",
+    "Vascular congestion / hypertensive change",
+    "Not sampled"
+   ],
+   "default": "Unremarkable",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst excision"
+    ]
+   }
+  },
+  {
+   "id": "margins",
+   "label": "Bronchial / parenchymal margins",
+   "group": "Background, margins and malignancy screen",
+   "type": "select",
+   "options": [
+    "Unremarkable / clear",
+    "Not applicable",
+    "Chronic inflammation at bronchial margin",
+    "Lesion extends to parenchymal staple line"
+   ],
+   "default": "Unremarkable / clear",
+   "showIf": {
+    "field": "procedure",
+    "not": [
+     "Cyst excision"
+    ]
+   }
+  },
+  {
+   "id": "lymphNodes",
+   "label": "Hilar / intrapulmonary lymph nodes",
+   "group": "Background, margins and malignancy screen",
+   "type": "select",
+   "options": [
+    "Not identified / not sampled",
+    "Anthracotic and reactive, negative for malignancy",
+    "Reactive with non-necrotising granulomas",
+    "Necrotising granulomatous lymphadenitis"
+   ],
+   "default": "Not identified / not sampled"
+  },
+  {
+   "id": "malignancy",
+   "label": "Malignancy screen",
+   "group": "Background, margins and malignancy screen",
+   "type": "select",
+   "options": [
+    "No evidence of malignancy",
+    "Incidental lung carcinoma — upgrade to Lung Ca template",
+    "Incidental carcinoid / neuroendocrine tumour — upgrade to Lung Ca template",
+    "Atypical adenomatous hyperplasia (AAH) / focal AIS — see comment",
+    "Other malignancy — see comment"
+   ],
+   "default": "No evidence of malignancy"
+  },
+  {
+   "id": "additionalNotes",
+   "label": "Additional microscopy",
+   "group": "Background, margins and malignancy screen",
+   "type": "textarea",
+   "placeholder": "Free text appended to the microscopy for this part",
+   "default": ""
+  }
+ ],
+ "snippets": [
+  {
+   "id": "lung_benign_incidental_ca",
+   "label": "Incidental lung carcinoma / carcinoid — synoptic staging",
+   "auto": {
+    "flag": "incidentalLungNeoplasm"
+   },
+   "text": "An incidental pulmonary carcinoma or neuroendocrine tumour is identified ({parts}). Formal synoptic reporting and pTNM staging should be completed using the Lung carcinoma resection template."
+  },
+  {
+   "id": "lung_benign_sequestration_imaging",
+   "label": "Sequestration — correlate aberrant systemic artery with imaging",
+   "auto": {
+    "flag": "sequestrationVesselNotSampled"
+   },
+   "text": "Although an aberrant systemic feeding artery is not identified in the histological sections sampled ({parts}), the parenchymal morphology is consistent with bronchopulmonary sequestration; correlation with preoperative CT angiography and intraoperative findings is recommended."
+  },
+  {
+   "id": "lung_benign_cpam_mucinous",
+   "label": "CPAM / sequestration — extensive mucinous proliferation",
+   "auto": {
+    "flag": "extensiveMucinousProlif"
+   },
+   "text": "Extensive mucinous epithelial proliferation is noted within the cystic malformation ({parts}). Thorough sampling has been performed to evaluate for invasive mucinous adenocarcinoma; clinical and radiological correlation is advised."
+  },
+  {
+   "id": "lung_benign_cpam4_ppb",
+   "label": "CPAM type 4 — extensive sampling to exclude cystic PPB",
+   "auto": {
+    "flag": "cpamType4"
+   },
+   "text": "Extensive sampling of the thin-walled peripheral cysts ({parts}) shows no primitive subepithelial mesenchymal cambium layer or rhabdomyoblastic proliferation; correlation with clinical age, family history and DICER1 status is advised to exclude cystic type I pleuropulmonary blastoma."
+  },
+  {
+   "id": "lung_benign_granuloma_micro",
+   "label": "Granulomatous inflammation — microbiology & clinical correlation",
+   "auto": {
+    "flag": "granulomatousInflammation"
+   },
+   "text": "Correlation with mycobacterial and fungal culture, PCR and clinical/radiological findings is recommended."
+  },
+  {
+   "id": "lung_benign_sft_imt",
+   "label": "SFT / IMT — follow-up & risk stratification",
+   "auto": {
+    "flag": "sftOrImtOrAtypical"
+   },
+   "text": "Clinical follow-up and multidisciplinary team correlation are advised regarding recurrence risk and margin status ({parts})."
+  }
+ ],
+ "example": {
+  "caseTitle": "",
+  "options": {
+   "includeHeader": false,
+   "macro": true
+  },
+  "parts": [
+   {
+    "label": "A",
+    "values": {
+     "specimenName": "",
+     "procedure": "Lobectomy",
+     "procedureOther": "",
+     "side": "Left",
+     "lobe": "Lower lobe",
+     "lobeOther": "",
+     "weight": "165",
+     "dimensions": "12.0 x 8.5 x 4.5",
+     "pleuralSurface": "Fibrous adhesions / thickened pleura",
+     "cutSurface": "Multicystic and consolidated parenchyma filled with mucoid / purulent material",
+     "aberrantVesselGross": "Identified — clipped / ligated systemic feeding artery",
+     "lesionSizeCm": "5.5",
+     "blocks": "5",
+     "blockScheme": "Representative sections",
+     "blockKeyText": "",
+     "macroNotes": "",
+     "category": "Congenital malformation / sequestration",
+     "malformType": "Intralobar bronchopulmonary sequestration",
+     "malformOther": "",
+     "systemicArtery": "Present (hypertrophied / atherosclerotic elastic artery)",
+     "malformFeatures": [
+      "Dilated mucus-filled airways / cysts lined by ciliated respiratory epithelium",
+      "Chronic inflammation and interstitial fibrosis",
+      "Intra-alveolar foamy macrophages"
+     ],
+     "mucinousProlif": "Absent",
+     "bullaPattern": "Subpleural blebs / bullae with emphysematous change",
+     "bullaOther": "",
+     "bullaFeatures": [
+      "Visceral pleural fibrosis",
+      "Reactive eosinophilic pleuritis"
+     ],
+     "endoIhc": [],
+     "infectPattern": "Bronchiectasis",
+     "infectOther": "",
+     "infectFeatures": [
+      "Bronchial dilatation with chronic mural inflammation",
+      "Peribronchial fibrosis and lymphoid aggregates"
+     ],
+     "specialStains": "Not performed",
+     "benignTumourType": "Pulmonary hamartoma",
+     "benignTumourOther": "",
+     "tumourSizeMm": "",
+     "tumourMargin": "Clear (completely excised)",
+     "tumourAtypia": "Absent",
+     "tumourIhc": [],
+     "vascularPattern": "Pulmonary arteriovenous malformation (AVM)",
+     "vascularOther": "",
+     "descriptiveFinding": "Unremarkable lung parenchyma",
+     "backgroundLung": "Unremarkable",
+     "margins": "Unremarkable / clear",
+     "lymphNodes": "Anthracotic and reactive, negative for malignancy",
+     "malignancy": "No evidence of malignancy",
+     "additionalNotes": ""
+    }
+   }
+  ]
+ }
+}

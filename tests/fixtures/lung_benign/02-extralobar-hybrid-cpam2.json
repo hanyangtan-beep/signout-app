@@ -1,0 +1,31 @@
+{
+  "description": "Left extralobar sequestrectomy for hybrid bronchopulmonary sequestration with CPAM type 2",
+  "templateId": "lung_benign",
+  "values": {
+    "procedure": "Sequestrectomy",
+    "side": "Left",
+    "lobe": "Extralobar / separate thoracic mass",
+    "weight": "42",
+    "dimensions": "6.5 x 4.5 x 3.0",
+    "pleuralSurface": "Separate complete visceral pleural investment (extralobar)",
+    "cutSurface": "Multiple thin-walled cysts (CPAM-like)",
+    "aberrantVesselGross": "Identified — systemic feeding artery present",
+    "lesionSizeCm": "1.2",
+    "blocks": "4",
+    "blockScheme": "Representative sections",
+    "category": "Congenital malformation / sequestration",
+    "malformType": "Hybrid lesion (bronchopulmonary sequestration with CPAM type 2)",
+    "systemicArtery": "Present (unremarkable elastic artery)",
+    "malformFeatures": [
+      "Separate complete visceral pleural investment",
+      "No cytological atypia or cambium-like mesenchymal proliferation"
+    ],
+    "mucinousProlif": "Absent",
+    "backgroundLung": "Not sampled",
+    "margins": "Not applicable",
+    "lymphNodes": "Not identified / not sampled",
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Lung, left extralobar, sequestrectomy\n\nReceived in formalin is a left extralobar sequestrectomy specimen weighing 42 g and measuring 6.5 x 4.5 x 3.0 cm. The specimen is invested by its own separate, complete visceral pleura. On sectioning, the parenchyma contains multiple thin-walled cystic spaces. An aberrant systemic feeding artery is identified. The largest cyst measures 1.2 cm in diameter. Representative sections in 4 blocks.\n\n(1) Vascular pedicle (aberrant systemic feeding artery). (2-4) Sequestered lung parenchyma, representative sections.\n\nSections show a hybrid congenital pulmonary lesion combining features of bronchopulmonary sequestration and congenital pulmonary airway malformation (CPAM) type 2, with multiple small back-to-back cysts lined by cuboidal to columnar bronchiolar-type epithelium. An aberrant systemic elastic artery is identified. Histological features include separate complete visceral pleural investment. No cytological atypia or primitive cambium-like mesenchymal proliferation is identified. There is no evidence of malignancy.\n\nLUNG, left extralobar, sequestrectomy - BRONCHOPULMONARY SEQUESTRATION with CPAM TYPE 2-LIKE FEATURES (HYBRID LESION)",
+  "checks": []
+}

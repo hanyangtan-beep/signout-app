@@ -1,9 +1,9 @@
 {
   "schema": "signout-entities/v1",
   "source": "signout-app",
-  "templateCount": 143,
-  "coveredTemplateCount": 132,
-  "totalEntities": 2239,
+  "templateCount": 144,
+  "coveredTemplateCount": 133,
+  "totalEntities": 2268,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -6098,6 +6098,140 @@
         {
           "fieldId": "histType",
           "option": "Other histologic type not listed (specify)"
+        }
+      ]
+    },
+    {
+      "id": "lung_benign",
+      "name": "Lung — non-neoplastic / benign resection",
+      "organ": "LUNG",
+      "system": "Thoracic",
+      "kind": "benign resection",
+      "isCytology": false,
+      "hasReference": true,
+      "primaryFieldId": "category",
+      "entityFields": [
+        "category",
+        "bullaPattern",
+        "infectPattern",
+        "benignTumourType"
+      ],
+      "entities": [
+        {
+          "fieldId": "category",
+          "option": "Congenital malformation / sequestration"
+        },
+        {
+          "fieldId": "category",
+          "option": "Emphysema, bullae and pneumothorax"
+        },
+        {
+          "fieldId": "category",
+          "option": "Bronchiectasis, infection and inflammatory"
+        },
+        {
+          "fieldId": "category",
+          "option": "Benign pulmonary tumour / tumour-like lesion"
+        },
+        {
+          "fieldId": "category",
+          "option": "Vascular and ischaemic lesion"
+        },
+        {
+          "fieldId": "category",
+          "option": "No specific abnormality / descriptive"
+        },
+        {
+          "fieldId": "bullaPattern",
+          "option": "Subpleural blebs / bullae with emphysematous change"
+        },
+        {
+          "fieldId": "bullaPattern",
+          "option": "Bullous emphysema"
+        },
+        {
+          "fieldId": "bullaPattern",
+          "option": "Apical subpleural scarring with blebs (spontaneous pneumothorax)"
+        },
+        {
+          "fieldId": "bullaPattern",
+          "option": "Catamenial pneumothorax / pleural endometriosis"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Bronchiectasis"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Aspergilloma (fungal ball / mycetoma)"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Necrotising granulomatous inflammation"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Non-necrotising granulomatous inflammation"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Lung abscess / necrotising pneumonia"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Organising pneumonia"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Chronic lipoid / endogenous obstructive pneumonia"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "IgG4-related lung disease"
+        },
+        {
+          "fieldId": "infectPattern",
+          "option": "Other inflammatory / infectious lesion"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Pulmonary hamartoma"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Sclerosing pneumocytoma"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Solitary fibrous tumour"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Intrapulmonary lymph node"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Pulmonary chondroma"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Inflammatory myofibroblastic tumour"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Granular cell tumour"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Pulmonary meningothelial-like nodule(s)"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "PEComa / clear cell 'sugar' tumour"
+        },
+        {
+          "fieldId": "benignTumourType",
+          "option": "Other benign tumour / tumour-like lesion"
         }
       ]
     },

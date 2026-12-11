@@ -1,6 +1,6 @@
 {
   "generated": "scripts/build-manifest.mjs",
-  "count": 143,
+  "count": 144,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -8598,6 +8598,529 @@
       "generator": "kidney_carcinoma",
       "generatorPath": "generators/kidney_carcinoma.js",
       "schemaPath": "schemas/kidney_carcinoma.json"
+    },
+    {
+      "id": "lung_benign",
+      "name": "Lung — non-neoplastic / benign resection",
+      "shortName": "Lung · non-neoplastic / benign resection",
+      "label": "Lung",
+      "organ": "LUNG",
+      "system": "Thoracic",
+      "kind": "benign resection",
+      "rank": 56,
+      "aliases": [
+        "bronchopulmonary sequestration",
+        "pulmonary sequestration",
+        "pulmonary sequestrum",
+        "lung sequestrum",
+        "intralobar sequestration",
+        "extralobar sequestration",
+        "sequestrectomy",
+        "CPAM",
+        "CCAM",
+        "congenital pulmonary airway malformation",
+        "bronchogenic cyst",
+        "congenital lobar overinflation",
+        "bullectomy",
+        "blebectomy",
+        "bullous emphysema",
+        "spontaneous pneumothorax",
+        "pleural endometriosis",
+        "bronchiectasis",
+        "aspergilloma",
+        "mycetoma",
+        "lung abscess",
+        "pulmonary hamartoma",
+        "sclerosing pneumocytoma",
+        "solitary fibrous tumour",
+        "pulmonary AVM",
+        "pulmonary infarction"
+      ],
+      "match": {
+        "site": [
+          "lung",
+          "pulmonary",
+          "bronchopulmonary",
+          "sequestration",
+          "lobe",
+          "lingula",
+          "RUL",
+          "RML",
+          "RLL",
+          "LUL",
+          "LLL",
+          "intralobar",
+          "extralobar",
+          "bulla",
+          "bullae",
+          "bleb",
+          "blebs",
+          "pneumatocele",
+          "bronchogenic cyst",
+          "CPAM",
+          "CCAM",
+          "aspergilloma",
+          "pulmonary hamartoma",
+          "sclerosing pneumocytoma"
+        ],
+        "procedure": [
+          "lobectomy",
+          "bilobectomy",
+          "segmentectomy",
+          "wedge",
+          "wedge resection",
+          "bullectomy",
+          "blebectomy",
+          "sequestrectomy",
+          "cyst excision",
+          "pneumonectomy",
+          "excision",
+          "resection"
+        ],
+        "clinical": [
+          "sequestration",
+          "sequestrum",
+          "bronchopulmonary sequestration",
+          "intralobar",
+          "extralobar",
+          "hybrid lesion",
+          "CPAM",
+          "CCAM",
+          "congenital pulmonary airway malformation",
+          "congenital cystic adenomatoid malformation",
+          "bronchogenic cyst",
+          "congenital lobar overinflation",
+          "congenital lobar emphysema",
+          "bronchial atresia",
+          "bulla",
+          "bullae",
+          "bleb",
+          "blebs",
+          "bullectomy",
+          "bullous emphysema",
+          "pneumothorax",
+          "catamenial",
+          "pneumatocele",
+          "bronchiectasis",
+          "aspergilloma",
+          "fungal ball",
+          "mycetoma",
+          "lung abscess",
+          "necrotising pneumonia",
+          "organising pneumonia",
+          "tuberculoma",
+          "hamartoma",
+          "sclerosing pneumocytoma",
+          "sclerosing haemangioma",
+          "solitary fibrous tumour",
+          "solitary fibrous tumor",
+          "inflammatory myofibroblastic tumour",
+          "inflammatory myofibroblastic tumor",
+          "pulmonary chondroma",
+          "intrapulmonary lymph node",
+          "granular cell tumour",
+          "pulmonary AVM",
+          "arteriovenous malformation",
+          "pulmonary infarction",
+          "infarct",
+          "non-neoplastic",
+          "benign"
+        ],
+        "gate": "^(?![\\s\\S]*\\b(?:biops(?:y|ies)|bx|core|cores|cryobiops\\w*|tbbx?|tblb|ebbx?|ebb|ebus|tbna|fna|cytology|washing|washings|brushing|brushings|sputum|lavage|bal|trap|effusion|fluid|frozen|fs|carcinoma|adenocarcinoma|squamous\\s+cell|small\\s+cell|nsclc|sclc|lung\\s+ca|cancer|malignan\\w*|carcinoid|neuroendocrine|mesothelioma|extrapleural|decortication|sarcoma|lymphoma|metasta\\w*|mets|ggo|ground[- ]glass|part[- ]solid|spiculated|explant\\w*|transplant\\w*|allograft|clad|rejection|osteomyelitis|bone|tibia\\w*|femur|femoral|humer\\w*|fibul\\w*|mandib\\w*|maxill\\w*|jaw|joint|knee|hip|shoulder|ankle|wrist|elbow|vertebr\\w*|spine|skull|rib|clavic\\w*|sternum|pelvi\\w*|foot|toe|finger|hand|spleen|splenic|splenectomy|orthopaed\\w*|orthoped\\w*)\\b)[\\s\\S]*(?:\\bbronchopulmonary\\s+sequestr\\w*|\\bpulmonary\\s+sequestr\\w*|\\b(?:intralobar|extralobar)\\s+sequestr\\w*|\\bsequestration\\b|\\bsequestrectomy\\b|(?:\\blung\\b|\\bpulmonary\\b|\\blobe\\b|\\blingula\\b|\\b[rl][uml]l\\b|\\bintralobar\\b|\\bextralobar\\b|\\bthoracic\\b)[\\s\\S]*\\bsequestrum\\b|\\bsequestrum\\b[\\s\\S]*(?:\\blung\\b|\\bpulmonary\\b|\\blobe\\b|\\blingula\\b|\\b[rl][uml]l\\b|\\bintralobar\\b|\\bextralobar\\b|\\bthoracic\\b)|\\bcpam\\b|\\bccam\\b|\\bcongenital\\s+pulmonary\\s+airway\\s+malformation\\b|\\bcongenital\\s+cystic\\s+adenomatoid\\b|\\bbronchogenic\\s+cyst\\b|\\bcongenital\\s+lobar\\s+(?:overinflation|emphysema)\\b|\\bbronchial\\s+atresia\\b|\\bbullectom\\w*|\\bblebectom\\w*|\\bbull(?:a|ae|ous)\\b|\\bblebs?\\b|\\bpneumothorax\\b|\\bcatamenial\\b|\\bpneumatocele\\b|\\bbronchiectas\\w*|\\baspergilloma\\b|\\bfungal\\s+ball\\b|\\bmycetoma\\b|\\blung\\s+abscess\\b|\\bnecrotis(?:ing|ed)\\s+pneumonia\\b|\\borgani[sz]ing\\s+pneumonia\\b|\\btuberculoma\\b|\\bhamartoma\\b|\\bsclerosing\\s+(?:pneumocytoma|ha?emangioma)\\b|\\bsolitary\\s+fibrous\\s+tumou?r\\b|\\binflammatory\\s+myofibroblastic\\s+tumou?r\\b|\\bpulmonary\\s+chondroma\\b|\\bintrapulmonary\\s+lymph\\s+node\\b|\\bgranular\\s+cell\\s+tumou?r\\b|\\bpulmonary\\s+avm\\b|\\barteriovenous\\s+malformation\\b|\\bpulmonary\\s+infarct\\w*|\\bnon[-\\s]?neoplastic\\b|\\bbenign\\b)",
+        "exclude": [
+          "biopsy",
+          "biopsies",
+          "bx",
+          "core",
+          "cores",
+          "cryobiopsy",
+          "transbronchial",
+          "endobronchial",
+          "TBB",
+          "TBBx",
+          "TBLB",
+          "EBB",
+          "EBBx",
+          "EBUS",
+          "TBNA",
+          "FNA",
+          "cytology",
+          "washing",
+          "washings",
+          "brushing",
+          "brushings",
+          "sputum",
+          "lavage",
+          "BAL",
+          "trap",
+          "effusion",
+          "fluid",
+          "frozen",
+          "FS",
+          "carcinoma",
+          "adenocarcinoma",
+          "squamous cell",
+          "small cell",
+          "NSCLC",
+          "SCLC",
+          "cancer",
+          "malignant",
+          "malignancy",
+          "carcinoid",
+          "mesothelioma",
+          "extrapleural",
+          "decortication",
+          "explant",
+          "transplant",
+          "allograft",
+          "bone",
+          "osteomyelitis",
+          "tibia",
+          "tibial",
+          "femur",
+          "femoral",
+          "humerus",
+          "fibula",
+          "mandible",
+          "mandibular",
+          "maxilla",
+          "maxillary",
+          "jaw",
+          "joint",
+          "knee",
+          "hip",
+          "vertebra",
+          "spine",
+          "rib",
+          "spleen",
+          "splenic",
+          "splenectomy",
+          "lymph node",
+          "LN"
+        ],
+        "bias": 5,
+        "sideFromText": true,
+        "fill": [
+          {
+            "field": "procedure",
+            "from": "map",
+            "map": [
+              [
+                "bullectom|blebectom",
+                "Bullectomy"
+              ],
+              [
+                "sequestrectom",
+                "Sequestrectomy"
+              ],
+              [
+                "bilobectom",
+                "Bilobectomy"
+              ],
+              [
+                "pneumonectom",
+                "Pneumonectomy"
+              ],
+              [
+                "segmentectom",
+                "Segmentectomy"
+              ],
+              [
+                "lobectom",
+                "Lobectomy"
+              ],
+              [
+                "wedge",
+                "Wedge resection"
+              ],
+              [
+                "bronchogenic\\s+cyst|cyst\\s+excision|cystectom",
+                "Cyst excision"
+              ]
+            ]
+          },
+          {
+            "field": "lobe",
+            "from": "map",
+            "map": [
+              [
+                "subdiaphragmatic|extrathoracic",
+                "Subdiaphragmatic / extrathoracic"
+              ],
+              [
+                "extralobar",
+                "Extralobar / separate thoracic mass"
+              ],
+              [
+                "upper\\s+and\\s+middle\\s+lobe",
+                "Upper and middle lobes"
+              ],
+              [
+                "middle\\s+and\\s+lower\\s+lobe",
+                "Middle and lower lobes"
+              ],
+              [
+                "pneumonectom|whole\\s+lung",
+                "Whole lung"
+              ],
+              [
+                "\\blingula\\b",
+                "Lingula"
+              ],
+              [
+                "\\b(?:rul|lul)\\b|upper\\s+lobe|upper\\s+lobectom",
+                "Upper lobe"
+              ],
+              [
+                "\\brml\\b|middle\\s+lobe|middle\\s+lobectom",
+                "Middle lobe"
+              ],
+              [
+                "\\b(?:rll|lll)\\b|lower\\s+lobe|lower\\s+lobectom",
+                "Lower lobe"
+              ]
+            ]
+          },
+          {
+            "field": "category",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "sequestr|hybrid\\s+lesion|\\bcpam\\b|\\bccam\\b|congenital\\s+pulmonary\\s+airway|congenital\\s+cystic\\s+adenomatoid|bronchogenic\\s+cyst|congenital\\s+lobar|bronchial\\s+atresia",
+                "Congenital malformation / sequestration"
+              ],
+              [
+                "bullectom|blebectom|\\bbull(?:a|ae|ous)\\b|\\bblebs?\\b|pneumothorax|catamenial|pneumatocele",
+                "Emphysema, bullae and pneumothorax"
+              ],
+              [
+                "bronchiectas|aspergilloma|fungal\\s+ball|mycetoma|lung\\s+abscess|necrotis(?:ing|ed)\\s+pneumonia|organi[sz]ing\\s+pneumonia|granuloma|tuberculoma|igg4",
+                "Bronchiectasis, infection and inflammatory"
+              ],
+              [
+                "hamartoma|sclerosing\\s+(?:pneumocytoma|ha?emangioma)|solitary\\s+fibrous|inflammatory\\s+myofibroblastic|chondroma|intrapulmonary\\s+lymph\\s+node|granular\\s+cell|meningothelial|pecoma|sugar\\s+tumou?r",
+                "Benign pulmonary tumour / tumour-like lesion"
+              ],
+              [
+                "\\bavm\\b|arteriovenous\\s+malformation|infarct|ha?ematoma|thromboembol",
+                "Vascular and ischaemic lesion"
+              ]
+            ]
+          },
+          {
+            "field": "malformType",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "hybrid",
+                "Hybrid lesion (bronchopulmonary sequestration with CPAM type 2)"
+              ],
+              [
+                "extralobar",
+                "Extralobar bronchopulmonary sequestration"
+              ],
+              [
+                "intralobar|sequestr",
+                "Intralobar bronchopulmonary sequestration"
+              ],
+              [
+                "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*1|type\\s*i\\b)",
+                "Congenital pulmonary airway malformation (CPAM), type 1"
+              ],
+              [
+                "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*2|type\\s*ii\\b)",
+                "Congenital pulmonary airway malformation (CPAM), type 2"
+              ],
+              [
+                "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*3|type\\s*iii\\b)",
+                "Congenital pulmonary airway malformation (CPAM), type 3"
+              ],
+              [
+                "(?:cpam|ccam)[^\\n]{0,16}(?:type\\s*4|type\\s*iv\\b)",
+                "Congenital pulmonary airway malformation (CPAM), type 4"
+              ],
+              [
+                "\\bcpam\\b|\\bccam\\b|congenital\\s+pulmonary\\s+airway|congenital\\s+cystic\\s+adenomatoid",
+                "Congenital pulmonary airway malformation (CPAM), type 1"
+              ],
+              [
+                "bronchogenic\\s+cyst",
+                "Bronchogenic cyst"
+              ],
+              [
+                "congenital\\s+lobar",
+                "Congenital lobar overinflation (emphysema)"
+              ],
+              [
+                "bronchial\\s+atresia",
+                "Bronchial atresia"
+              ]
+            ]
+          },
+          {
+            "field": "bullaPattern",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "catamenial|endometriosis",
+                "Catamenial pneumothorax / pleural endometriosis"
+              ],
+              [
+                "spontaneous\\s+pneumothorax|apical",
+                "Apical subpleural scarring with blebs (spontaneous pneumothorax)"
+              ],
+              [
+                "bullous\\s+emphysema",
+                "Bullous emphysema"
+              ],
+              [
+                "bullectom|blebectom|\\bbull(?:a|ae)\\b|\\bblebs?\\b|pneumothorax",
+                "Subpleural blebs / bullae with emphysematous change"
+              ]
+            ]
+          },
+          {
+            "field": "infectPattern",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "aspergilloma|fungal\\s+ball|mycetoma",
+                "Aspergilloma (fungal ball / mycetoma)"
+              ],
+              [
+                "bronchiectas",
+                "Bronchiectasis"
+              ],
+              [
+                "tuberculoma|necrotis(?:ing|ed)\\s+granuloma|caseat",
+                "Necrotising granulomatous inflammation"
+              ],
+              [
+                "non[-\\s]?necrotis(?:ing|ed)\\s+granuloma|sarcoid",
+                "Non-necrotising granulomatous inflammation"
+              ],
+              [
+                "abscess|necrotis(?:ing|ed)\\s+pneumonia",
+                "Lung abscess / necrotising pneumonia"
+              ],
+              [
+                "organi[sz]ing\\s+pneumonia",
+                "Organising pneumonia"
+              ],
+              [
+                "lipoid\\s+pneumonia",
+                "Chronic lipoid / endogenous obstructive pneumonia"
+              ],
+              [
+                "igg4",
+                "IgG4-related lung disease"
+              ]
+            ]
+          },
+          {
+            "field": "benignTumourType",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "hamartoma",
+                "Pulmonary hamartoma"
+              ],
+              [
+                "sclerosing\\s+(?:pneumocytoma|ha?emangioma)",
+                "Sclerosing pneumocytoma"
+              ],
+              [
+                "solitary\\s+fibrous",
+                "Solitary fibrous tumour"
+              ],
+              [
+                "intrapulmonary\\s+lymph\\s+node",
+                "Intrapulmonary lymph node"
+              ],
+              [
+                "chondroma",
+                "Pulmonary chondroma"
+              ],
+              [
+                "inflammatory\\s+myofibroblastic",
+                "Inflammatory myofibroblastic tumour"
+              ],
+              [
+                "granular\\s+cell",
+                "Granular cell tumour"
+              ],
+              [
+                "meningothelial",
+                "Pulmonary meningothelial-like nodule(s)"
+              ],
+              [
+                "pecoma|sugar\\s+tumou?r",
+                "PEComa / clear cell 'sugar' tumour"
+              ]
+            ]
+          },
+          {
+            "field": "vascularPattern",
+            "from": "map",
+            "history": true,
+            "map": [
+              [
+                "\\bavm\\b|arteriovenous\\s+malformation",
+                "Pulmonary arteriovenous malformation (AVM)"
+              ],
+              [
+                "infarct",
+                "Pulmonary infarction (haemorrhagic)"
+              ],
+              [
+                "ha?ematoma",
+                "Organising pulmonary haematoma"
+              ],
+              [
+                "thromboembol",
+                "Pulmonary thromboembolism with organising thrombus"
+              ]
+            ]
+          },
+          {
+            "field": "blockScheme",
+            "from": "map",
+            "map": [
+              [
+                "bullectom|blebectom|cyst\\s+excision|bronchogenic\\s+cyst",
+                "All embedded"
+              ]
+            ]
+          },
+          {
+            "field": "blocks",
+            "from": "map",
+            "map": [
+              [
+                "bullectom|blebectom|cyst\\s+excision|bronchogenic\\s+cyst",
+                "2"
+              ],
+              [
+                "wedge",
+                "3"
+              ],
+              [
+                "sequestrectom",
+                "4"
+              ]
+            ]
+          }
+        ]
+      },
+      "version": "2026.12",
+      "generator": "lung_benign",
+      "generatorPath": "generators/lung_benign.js",
+      "schemaPath": "schemas/lung_benign.json"
     },
     {
       "id": "ureter_renal_pelvis_carcinoma",
