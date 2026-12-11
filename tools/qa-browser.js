@@ -4774,6 +4774,43 @@ await check('Daily sign-out flow: multi-reason On hold + QMH pending stains -> M
   }
 });
 
+// Lung — non-neoplastic / benign resection (`lung_benign`).
+await check('lung benign: sequestration and bullectomy route, render house lines, hide weight on bullectomy, and upgrade incidental carcinoma to Lung Ca', async () => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(600);
+  const shows = async (id) => (await page.locator(`.field[data-field="${id}"]:visible`).count()) > 0;
+  let routed = await pasteAndBuild('History\nIntralobar bronchopulmonary sequestration\n\nSpecimen\n(A) Lung, LLL, lobectomy');
+  assert(routed === 'lung_benign', `sequestration lobectomy routed to ${routed}`);
+  await page.fill('#f-A-dimensions', '12.0 x 8.5 x 4.5');
+  await page.waitForTimeout(300);
+  let report = await reportText();
+  assert(report.includes('LUNG, left lower lobe, lobectomy - INTRALOBAR BRONCHOPULMONARY SEQUESTRATION'), `sequestration diagnosis wrong: ${report.slice(-400)}`);
+  assert(await shows('systemicArtery') && await shows('aberrantVesselGross'), 'sequestration fields should show on sequestration lobectomy');
+
+  // Incidental lung carcinoma offers Upgrade this part into lung_carcinoma carrying mm-converted dims and lobe.
+  await pickField('malignancy', 'Incidental lung carcinoma — upgrade to Lung Ca template');
+  await page.waitForTimeout(300);
+  const up = page.locator('button', { hasText: 'Upgrade this part' }).first();
+  assert(await up.count(), 'Upgrade this part should show for incidental lung carcinoma');
+  await up.click();
+  await page.waitForTimeout(700);
+  const upgraded = await page.locator('select[aria-label="Template for part A"]').first().inputValue();
+  assert(upgraded === 'lung_carcinoma', `incidental lung carcinoma upgraded to ${upgraded}`);
+  const upgradedDims = await page.locator('#f-A-specimenDims').inputValue();
+  assert(upgradedDims === '120 x 85 x 45', `expected cm->mm dims 120 x 85 x 45, got "${upgradedDims}"`);
+
+  // Bullectomy routes cleanly, hides weight, and renders house pneumothorax line.
+  await clearMeta(page);
+  await page.waitForTimeout(300);
+  routed = await pasteAndBuild('History\nSpontaneous pneumothorax\n\nSpecimen\n(A) Lung, RUL apex, bullectomy');
+  assert(routed === 'lung_benign', `bullectomy routed to ${routed}`);
+  assert(!(await shows('weight')) && !(await shows('systemicArtery')), 'weight and systemicArtery should hide on bullectomy');
+  report = await reportText();
+  assert(report.includes('LUNG, right upper lobe, bullectomy - SUBPLEURAL BLEBS AND APICAL SCARRING with REACTIVE EOSINOPHILIC PLEURITIS'), `bullectomy diagnosis wrong: ${report.slice(-400)}`);
+  return 'sequestration and bullectomy route to lung_benign; bullectomy hides weight/sequestration fields; incidental lung carcinoma upgrades to lung_carcinoma with mm-converted dimensions';
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

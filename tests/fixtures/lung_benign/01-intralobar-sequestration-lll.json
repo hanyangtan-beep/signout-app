@@ -1,0 +1,62 @@
+{
+  "description": "Left lower lobe lobectomy for intralobar bronchopulmonary sequestration (example)",
+  "templateId": "lung_benign",
+  "values": {
+    "specimenName": "",
+    "procedure": "Lobectomy",
+    "procedureOther": "",
+    "side": "Left",
+    "lobe": "Lower lobe",
+    "lobeOther": "",
+    "weight": "165",
+    "dimensions": "12.0 x 8.5 x 4.5",
+    "pleuralSurface": "Fibrous adhesions / thickened pleura",
+    "cutSurface": "Multicystic and consolidated parenchyma filled with mucoid / purulent material",
+    "aberrantVesselGross": "Identified — clipped / ligated systemic feeding artery",
+    "lesionSizeCm": "5.5",
+    "blocks": "5",
+    "blockScheme": "Representative sections",
+    "blockKeyText": "",
+    "macroNotes": "",
+    "category": "Congenital malformation / sequestration",
+    "malformType": "Intralobar bronchopulmonary sequestration",
+    "malformOther": "",
+    "systemicArtery": "Present (hypertrophied / atherosclerotic elastic artery)",
+    "malformFeatures": [
+      "Dilated mucus-filled airways / cysts lined by ciliated respiratory epithelium",
+      "Chronic inflammation and interstitial fibrosis",
+      "Intra-alveolar foamy macrophages"
+    ],
+    "mucinousProlif": "Absent",
+    "bullaPattern": "Subpleural blebs / bullae with emphysematous change",
+    "bullaOther": "",
+    "bullaFeatures": [
+      "Visceral pleural fibrosis",
+      "Reactive eosinophilic pleuritis"
+    ],
+    "endoIhc": [],
+    "infectPattern": "Bronchiectasis",
+    "infectOther": "",
+    "infectFeatures": [
+      "Bronchial dilatation with chronic mural inflammation",
+      "Peribronchial fibrosis and lymphoid aggregates"
+    ],
+    "specialStains": "Not performed",
+    "benignTumourType": "Pulmonary hamartoma",
+    "benignTumourOther": "",
+    "tumourSizeMm": "",
+    "tumourMargin": "Clear (completely excised)",
+    "tumourAtypia": "Absent",
+    "tumourIhc": [],
+    "vascularPattern": "Pulmonary arteriovenous malformation (AVM)",
+    "vascularOther": "",
+    "descriptiveFinding": "Unremarkable lung parenchyma",
+    "backgroundLung": "Unremarkable",
+    "margins": "Unremarkable / clear",
+    "lymphNodes": "Anthracotic and reactive, negative for malignancy",
+    "malignancy": "No evidence of malignancy",
+    "additionalNotes": ""
+  },
+  "report": "Lung, left lower lobe, lobectomy\n\nReceived in formalin is a left lower lobe lobectomy specimen weighing 165 g and measuring 12.0 x 8.5 x 4.5 cm. The visceral pleura shows fibrous adhesions and focal thickening. On sectioning, the parenchyma is consolidated and multicystic, with dilated spaces containing mucoid to purulent material. A clipped/ligated aberrant systemic feeding artery is identified. The dominant lesion measures 5.5 cm in greatest dimension. Representative sections in 5 blocks.\n\n(1) Bronchial and vascular resection margins. (2) Aberrant systemic feeding artery. (3-5) Sequestered lung parenchyma, representative sections.\n\nSections show intralobar bronchopulmonary sequestration composed of maldeveloped, non-functioning pulmonary parenchyma lacking normal tracheobronchial communication. A prominent thick-walled aberrant systemic elastic artery showing intimal fibroplasia and atherosclerotic change is identified. Histological features include dilated mucus-filled airways lined by ciliated respiratory epithelium, chronic inflammation with interstitial fibrosis and intra-alveolar foamy macrophages. The background lung parenchyma is unremarkable. The bronchial and vascular resection margins are unremarkable. Hilar and intrapulmonary lymph nodes show anthracosis and reactive lymphoid hyperplasia. There is no evidence of malignancy.\n\nLUNG, left lower lobe, lobectomy - INTRALOBAR BRONCHOPULMONARY SEQUESTRATION",
+  "checks": []
+}

@@ -1,0 +1,28 @@
+{
+  "description": "Right upper lobe bullectomy for spontaneous pneumothorax with reactive eosinophilic pleuritis",
+  "templateId": "lung_benign",
+  "values": {
+    "procedure": "Bullectomy",
+    "side": "Right",
+    "lobe": "Upper lobe",
+    "dimensions": "5.5 x 3.0 x 1.5",
+    "pleuralSurface": "Subpleural blebs / bullae",
+    "cutSurface": "Emphysematous parenchyma with subpleural bullae",
+    "lesionSizeCm": "2.4",
+    "blocks": "2",
+    "blockScheme": "All embedded",
+    "category": "Emphysema, bullae and pneumothorax",
+    "bullaPattern": "Apical subpleural scarring with blebs (spontaneous pneumothorax)",
+    "bullaFeatures": [
+      "Visceral pleural fibrosis",
+      "Reactive eosinophilic pleuritis",
+      "No granulomas, Langerhans cell histiocytosis or LAM cells"
+    ],
+    "backgroundLung": "Emphysematous change",
+    "margins": "Unremarkable / clear",
+    "lymphNodes": "Not identified / not sampled",
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Lung, right upper lobe, bullectomy\n\nReceived in formalin is a right upper lobe bullectomy specimen measuring 5.5 x 3.0 x 1.5 cm. Subpleural blebs and bullae are present on the pleural surface. On sectioning, the lung parenchyma shows emphysematous change with subpleural bullae. The largest bulla measures 2.4 cm in greatest dimension. All embedded in 2 blocks.\n\n(1-2) Subpleural bullae and adjacent lung parenchyma, all embedded.\n\nSections show subpleural blebs and bullae with apical fibroelastotic pleural scarring, consistent with spontaneous pneumothorax. Associated features include visceral pleural fibrosis and reactive eosinophilic pleuritis. No granulomas, Langerhans cell histiocytosis or lymphangioleiomyomatosis (LAM) cells are identified. The background lung parenchyma shows emphysematous change. The parenchymal resection margin is unremarkable. There is no evidence of malignancy.\n\nLUNG, right upper lobe, bullectomy - SUBPLEURAL BLEBS AND APICAL SCARRING with REACTIVE EOSINOPHILIC PLEURITIS",
+  "checks": []
+}

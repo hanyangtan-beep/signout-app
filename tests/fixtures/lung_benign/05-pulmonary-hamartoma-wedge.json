@@ -1,0 +1,28 @@
+{
+  "description": "Right middle lobe wedge resection for pulmonary hamartoma with clear margin",
+  "templateId": "lung_benign",
+  "values": {
+    "procedure": "Wedge resection",
+    "side": "Right",
+    "lobe": "Middle lobe",
+    "weight": "28",
+    "dimensions": "5.0 x 3.5 x 2.5",
+    "pleuralSurface": "Smooth and glistening",
+    "cutSurface": "Well-circumscribed glistening lobulated cartilaginous nodule",
+    "lesionSizeCm": "1.8",
+    "blocks": "3",
+    "blockScheme": "Representative sections",
+    "category": "Benign pulmonary tumour / tumour-like lesion",
+    "benignTumourType": "Pulmonary hamartoma",
+    "tumourSizeMm": "18",
+    "tumourMargin": "Clear (completely excised)",
+    "tumourAtypia": "Absent",
+    "tumourIhc": [],
+    "backgroundLung": "Unremarkable",
+    "margins": "Unremarkable / clear",
+    "lymphNodes": "Not identified / not sampled",
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Lung, right middle lobe, wedge resection\n\nReceived in formalin is a right middle lobe wedge resection specimen weighing 28 g and measuring 5.0 x 3.5 x 2.5 cm. The visceral pleural surface is smooth and glistening. On sectioning, a well-circumscribed glistening lobulated pale-grey cartilaginous nodule is identified. The dominant lesion measures 1.8 cm in greatest dimension. Representative sections in 3 blocks.\n\n(1-2) Pulmonary lesion with interface and excision margin. (3) Background lung parenchyma.\n\nSections show a well-circumscribed lobulated benign mesenchymal lesion composed of mature hyaline cartilage, fibromyxoid stroma and mature adipose tissue intersected by clefts lined by entrapped bland ciliated respiratory epithelium, in keeping with a pulmonary hamartoma. The lesion measures 18 mm in greatest dimension. There is no significant cytological atypia, coagulative tumour necrosis or increased mitotic activity. The excision margin is clear. The background lung parenchyma is unremarkable. There is no evidence of malignancy.\n\nLUNG, right middle lobe, wedge resection - PULMONARY HAMARTOMA; excision margin clear",
+  "checks": []
+}

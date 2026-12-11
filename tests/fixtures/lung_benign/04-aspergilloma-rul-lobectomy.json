@@ -1,0 +1,30 @@
+{
+  "description": "Right upper lobe lobectomy for cavitary aspergilloma (fungal ball) without tissue invasion",
+  "templateId": "lung_benign",
+  "values": {
+    "procedure": "Lobectomy",
+    "side": "Right",
+    "lobe": "Upper lobe",
+    "weight": "210",
+    "dimensions": "14.5 x 9.0 x 5.5",
+    "pleuralSurface": "Fibrous adhesions / thickened pleura",
+    "cutSurface": "Cavitary lesion containing friable brown-grey fungal ball (mycetoma)",
+    "lesionSizeCm": "4.2",
+    "blocks": "6",
+    "blockScheme": "Representative sections",
+    "category": "Bronchiectasis, infection and inflammatory",
+    "infectPattern": "Aspergilloma (fungal ball / mycetoma)",
+    "infectFeatures": [
+      "Bronchial dilatation with chronic mural inflammation",
+      "Septate acute-angle branching fungal hyphae (Aspergillus-type)",
+      "No fungal tissue invasion or angioinvasion"
+    ],
+    "specialStains": "Fungal hyphae identified (GMS / PAS positive), non-invasive",
+    "backgroundLung": "Anthracosis and smoking-related change",
+    "margins": "Unremarkable / clear",
+    "lymphNodes": "Anthracotic and reactive, negative for malignancy",
+    "malignancy": "No evidence of malignancy"
+  },
+  "report": "Lung, right upper lobe, lobectomy\n\nReceived in formalin is a right upper lobe lobectomy specimen weighing 210 g and measuring 14.5 x 9.0 x 5.5 cm. The visceral pleura shows fibrous adhesions and focal thickening. On sectioning, a cavitary lesion contains a friable brown-grey mass consistent with a fungal ball. The dominant lesion measures 4.2 cm in greatest dimension. Representative sections in 6 blocks.\n\n(1) Bronchial and vascular resection margins. (2-6) Lung parenchyma and pleura, representative sections.\n\nSections show a pulmonary cavity containing a tangled mass of septate fungal hyphae with acute-angle branching morphologically consistent with Aspergillus species (aspergilloma), lined by inflamed fibrous tissue and metaplastic epithelium. Associated histological features include bronchial dilatation with chronic mural inflammation. GMS/PAS stains highlight septate fungal hyphae confined to the cavity lumen with no evidence of tissue invasion or angioinvasion. The background lung parenchyma shows anthracosis and mild smoking-related respiratory bronchiolitis. The bronchial and vascular resection margins are unremarkable. Hilar and intrapulmonary lymph nodes show anthracosis and reactive lymphoid hyperplasia. There is no evidence of malignancy.\n\nLUNG, right upper lobe, lobectomy - ASPERGILLOMA (FUNGAL BALL)",
+  "checks": []
+}
