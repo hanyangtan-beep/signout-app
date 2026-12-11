@@ -111,20 +111,50 @@ export function pogDiagnosis(v) {
   return 'chorionic villi not recorded';
 }
 
-/** Checks for a products-of-gestation part; an endometrial part has none. */
+/** Checks for products-of-gestation and carcinoma parts (Checks panel only; never printed in report). */
 export function validate(part) {
   const v = part.values;
-  if (!isPog(v)) return [];
-  const { out, err, warn } = checks();
-  if (!v.villi) err('Chorionic villi: record present or absent.', 'villi');
-  else if (v.villi === 'Absent' && v.foetalParts !== 'Present') {
-    warn('No chorionic villi, implantation-site trophoblast or foetal parts: an ectopic pregnancy should be suspected. Communicate the result to the clinical team promptly (the no-villi comment is available).', 'villi');
+  const { out, err, warn, info } = checks();
+  if (isPog(v)) {
+    if (!v.villi) err('Chorionic villi: record present or absent.', 'villi');
+    else if (v.villi === 'Absent' && v.foetalParts !== 'Present') {
+      warn('No chorionic villi, implantation-site trophoblast or foetal parts: an ectopic pregnancy should be suspected. Communicate the result to the clinical team promptly (the no-villi comment is available).', 'villi');
+    }
+    if (v.villi === 'Present' && MOLES.includes(v.gtd)) warn('Hydatidiform mole: communicate the result to the clinical team urgently if the diagnosis was not expected.', 'gtd');
+    return out;
   }
-  if (v.villi === 'Present' && MOLES.includes(v.gtd)) warn('Hydatidiform mole: communicate the result to the clinical team urgently if the diagnosis was not expected.', 'gtd');
+  if (!hasCarcinoma(v)) return out;
+  if (v.carcinoma === 'Endometrioid carcinoma') {
+    const grade = v.figoGrade || '1';
+    if (grade === '1' && v.nuclearAtypia === 'Marked (nuclear grade 3)') {
+      warn('Nuclear grade 3 in the majority of an endometrioid carcinoma raises architectural grade 1 to FIGO grade 2; consider p53 immunohistochemistry to exclude serous carcinoma or p53-abnormal molecular class.', 'figoGrade');
+    }
+    if (grade === '1' && arr(v.carcinomaArchitecture).includes('Solid (non-squamous)')) {
+      info('Solid (non-squamous) architecture selected with FIGO grade 1: confirm solid non-squamous growth is 5% or less (exclude squamous morules from the solid percentage).', 'figoGrade');
+    }
+    if ((grade === '1' || grade === '2') && /^Aberrant/.test(v.p53 || '')) {
+      warn('Aberrant p53 in a low-grade endometrioid carcinoma: review morphology to exclude serous carcinoma (glandular variant) and note p53-abnormal molecular profile.', 'p53');
+    }
+  }
+  if (v.carcinoma === 'Serous carcinoma' && v.p53 === 'Wild type') {
+    warn('Wild-type p53 is unusual in uterine serous carcinoma: review morphology and consider high-grade endometrioid or clear cell carcinoma.', 'p53');
+  }
+  if (v.carcinoma === 'Carcinosarcoma' && v.csSarcomatous === 'Heterologous, other or mixed (specify)' && !(v.csSarcomatousDetail || '').trim()) {
+    warn('Specify the heterologous sarcomatous component(s).', 'csSarcomatousDetail');
+  }
   return out;
 }
 
 // ---------- microscopy ----------
+
+const arr = (x) => (Array.isArray(x) ? x : x ? [x] : []);
+const lc1 = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
+const stripDot = (s) => String(s || '').trim().replace(/[.;]\s*$/, '');
+const listJoin = (items) => {
+  const a = items.filter(Boolean);
+  if (a.length <= 1) return a[0] || '';
+  return `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+};
 
 const AMOUNT = {
   Moderate: 'Sections show a moderate amount of fragmented endometrium.',
@@ -168,19 +198,204 @@ const POC = {
   'Implantation-site trophoblast without villi': 'Implantation-site intermediate trophoblast is present, confirming an intrauterine gestation, although no chorionic villi are identified.'
 };
 
+const MITOTIC_PHRASE = {
+  'Low / infrequent': 'infrequent mitoses',
+  'Moderate / scattered': 'scattered mitoses',
+  'Brisk with atypical forms': 'brisk mitotic activity with atypical forms'
+};
+const mitoticPhrase = (v, fallback) => MITOTIC_PHRASE[v.mitoticActivity] || fallback;
+
+const ARCH_WORD = {
+  Glandular: 'glandular',
+  Villoglandular: 'villoglandular',
+  Cribriform: 'cribriform',
+  Papillary: 'papillary',
+  'Solid (non-squamous)': 'solid',
+  Microcystic: 'microcystic'
+};
+
+const NUCLEAR_PHRASE = {
+  'Mild (nuclear grade 1)': 'mildly atypical, oval to elongated nuclei with inconspicuous nucleoli',
+  'Moderate (nuclear grade 2)': 'moderately atypical, enlarged vesicular nuclei with visible nucleoli',
+  'Marked (nuclear grade 3)': 'markedly pleomorphic, hyperchromatic nuclei with prominent nucleoli (nuclear grade 3)'
+};
+
+const DIFF_PHRASE = {
+  'Squamous differentiation': 'squamous differentiation with morules and keratinising nests',
+  'Mucinous differentiation': 'mucinous differentiation with intracytoplasmic mucin',
+  'Secretory change': 'secretory change with subnuclear and supranuclear vacuoles',
+  'Ciliated cells': 'ciliated cells lining part of the neoplastic glands',
+  'Corded and hyalinised (CHEC) pattern': 'a corded and hyalinised pattern with cords of epithelioid cells in a hyalinised stroma',
+  'Spindle cell (sarcomatoid) areas': 'low-grade spindle cell (sarcomatoid) areas merging with the glandular component',
+  'Sex cord-like elements': 'sex cord-like elements'
+};
+
+function endometrioidProse(v) {
+  const grade = v.figoGrade || '1';
+  const arch = arr(v.carcinomaArchitecture).map((a) => ARCH_WORD[a]).filter(Boolean);
+  const out = [];
+  if (arch.length) {
+    if (grade === '3') {
+      out.push(`The fragments are involved by a malignant epithelial neoplasm with a predominantly ${listJoin(arch)} architecture (more than 50% solid non-squamous growth).`);
+    } else if (grade === '2') {
+      out.push(`The fragments are involved by a malignant epithelial neoplasm with a predominantly ${listJoin(arch)} architecture of confluent glands admixed with solid non-squamous nests (6-50% of the tumour).`);
+    } else {
+      out.push(`The fragments are involved by a malignant epithelial neoplasm with a predominantly ${listJoin(arch)} architecture of confluent, back-to-back glands and minimal intervening stroma (solid non-squamous growth 5% or less).`);
+    }
+  } else if (grade === '3') {
+    out.push('The fragments are involved by a malignant epithelial neoplasm composed predominantly of solid non-squamous sheets (more than 50% of the tumour) with focal residual confluent glandular structures.');
+  } else if (grade === '2') {
+    out.push('The fragments are involved by a malignant epithelial neoplasm composed of confluent, back-to-back and cribriform glands admixed with solid non-squamous nests (6-50% of the tumour).');
+  } else {
+    out.push('The fragments are involved by a malignant epithelial neoplasm composed of confluent, back-to-back and branching cribriform glands with minimal intervening stroma and no significant solid non-squamous growth (5% or less).');
+  }
+
+  const defaultNuc = grade === '3'
+    ? 'moderate to marked nuclear pleomorphism, vesicular to hyperchromatic nuclei with prominent nucleoli'
+    : grade === '2'
+      ? 'moderately atypical, enlarged vesicular nuclei with visible nucleoli'
+      : 'oval to elongated, mildly to moderately atypical nuclei, smooth luminal borders';
+  const nuc = NUCLEAR_PHRASE[v.nuclearAtypia] || defaultNuc;
+  const defaultMito = grade === '3' ? 'brisk mitotic activity' : grade === '2' ? 'frequent mitoses' : 'scattered mitoses';
+  const mito = mitoticPhrase(v, defaultMito);
+
+  if (grade === '3') {
+    out.push(`The tumour cells display ${nuc} and ${mito}, consistent with endometrioid carcinoma, FIGO grade 3.`);
+  } else if (grade === '2') {
+    out.push(`The tumour cells are stratified columnar to polygonal, displaying ${nuc} and ${mito}, consistent with endometrioid carcinoma, FIGO grade 2.`);
+  } else {
+    out.push(`The neoplastic glands are lined by stratified columnar cells displaying ${nuc} and ${mito}, consistent with endometrioid carcinoma, FIGO grade 1.`);
+  }
+
+  const diff = arr(v.endometrioidDiff).map((d) => DIFF_PHRASE[d]).filter(Boolean);
+  if (diff.length) out.push(`There is ${listJoin(diff)}.`);
+  return out.join(' ');
+}
+
+function serousProse(v) {
+  const feats = arr(v.serousFeatures);
+  const archMap = {
+    'Complex papillary': 'complex papillary',
+    'Glandular / slit-like': 'glandular with slit-like spaces',
+    'Solid sheets': 'solid'
+  };
+  const archBits = feats.map((f) => archMap[f]).filter(Boolean);
+  const mito = mitoticPhrase(v, 'brisk mitotic activity with atypical forms');
+  const out = [
+    archBits.length
+      ? `The fragments are involved by a high-grade carcinoma showing predominantly ${listJoin(archBits)} architecture with epithelial budding and cellular tufting.`
+      : 'The fragments are involved by a high-grade carcinoma showing complex papillary and glandular architecture with slit-like spaces, epithelial budding and cellular tufting.',
+    `The tumour cells display marked nuclear pleomorphism, hyperchromasia, prominent macronucleoli, hobnailing and ${mito}, consistent with serous carcinoma.`
+  ];
+  if (feats.includes('Marked cellular budding / exfoliation')) out.push('Prominent cellular budding and exfoliation are seen.');
+  if (feats.includes('Psammoma bodies')) out.push('Psammoma bodies are present.');
+  if (feats.includes('Associated SEIC')) out.push('Adjacent surface and glandular epithelium shows serous endometrial intraepithelial carcinoma (SEIC).');
+  return out.join(' ');
+}
+
+function seicProse(v) {
+  const mito = mitoticPhrase(v, 'frequent mitoses');
+  const out = [
+    `The surface epithelium and superficial endometrial glands are abruptly replaced by markedly pleomorphic cells with enlarged hyperchromatic nuclei, prominent macronucleoli, hobnailing, epithelial tufting and ${mito}, without definite stromal invasion in the fragments examined. The features are consistent with serous endometrial intraepithelial carcinoma (SEIC).`
+  ];
+  if (v.seicSetting === 'Arising in an endometrial polyp') out.push('The lesion arises within fragments of an endometrial polyp.');
+  else if (v.seicSetting === 'Arising in atrophic endometrium') out.push('The lesion arises in a background of inactive, atrophic endometrium.');
+  return out.join(' ');
+}
+
+function clearCellProse(v) {
+  const feats = arr(v.clearCellFeatures);
+  const archMap = {
+    Tubulocystic: 'tubulocystic',
+    'Papillary with hyalinised cores': 'papillary',
+    Solid: 'solid'
+  };
+  const archBits = feats.map((f) => archMap[f]).filter(Boolean);
+  const hasHyalinisedCores = feats.includes('Papillary with hyalinised cores');
+  const mito = mitoticPhrase(v, 'modest mitotic activity');
+  const hobnail = feats.includes('Hobnail cells') ? 'prominent hobnail nuclei' : 'hobnail nuclei';
+  const out = [
+    archBits.length
+      ? `The fragments are involved by a high-grade carcinoma showing ${archBits.length > 1 ? 'an admixture of ' : ''}${listJoin(archBits)} growth ${archBits.length > 1 ? 'patterns' : 'pattern'}${hasHyalinisedCores ? ', with hyalinised papillary cores' : ''}.`
+      : 'The fragments are involved by a high-grade carcinoma showing an admixture of tubulocystic, papillary and solid growth patterns, with hyalinised papillary cores.',
+    `The tumour cells have abundant clear to eosinophilic cytoplasm, distinct cell borders, ${hobnail} with moderate to marked nuclear atypia, prominent nucleoli and ${mito}, consistent with clear cell carcinoma.`
+  ];
+  if (feats.includes('Eosinophilic hyaline globules')) out.push('Intracytoplasmic eosinophilic hyaline globules are present.');
+  if (feats.includes('Targetoid mucin')) out.push('Focal targetoid intracytoplasmic mucin is noted.');
+  return out.join(' ');
+}
+
+const CS_HETERO = {
+  rhabdomyosarcoma: 'rhabdomyoblastic differentiation (rhabdomyosarcoma)',
+  chondrosarcoma: 'malignant cartilage (chondrosarcoma)',
+  osteosarcoma: 'malignant osteoid (osteosarcoma)',
+  liposarcoma: 'lipoblastic differentiation (liposarcoma)'
+};
+
+function carcinosarcomaProse(v) {
+  const carc = arr(v.csCarcinomatous).map(lc1);
+  const carcText = carc.length ? `a high-grade carcinomatous component with ${listJoin(carc)} features` : 'a high-grade carcinomatous component';
+  const sarc = v.csSarcomatous || 'Homologous (high-grade spindle cell / pleomorphic sarcoma)';
+  let sarcText;
+  if (/^Homologous/.test(sarc)) {
+    sarcText = 'a homologous high-grade sarcomatous component of pleomorphic spindle cells';
+  } else if (/other or mixed/.test(sarc)) {
+    const detail = stripDot(v.csSarcomatousDetail);
+    sarcText = `a heterologous sarcomatous component${detail ? ` with ${lc1(detail)}` : ''}`;
+  } else {
+    const heteroKey = sarc.replace(/^Heterologous, /, '');
+    sarcText = `a heterologous sarcomatous component showing ${CS_HETERO[heteroKey] || heteroKey}`;
+  }
+  const mito = mitoticPhrase(v, 'brisk mitotic activity with atypical forms');
+  return `The fragments are involved by a biphasic high-grade malignant neoplasm composed of ${carcText} intimately admixed with ${sarcText}; there is an abrupt transition between the two components and ${mito}, consistent with carcinosarcoma.`;
+}
+
+function undifferentiatedProse(v) {
+  const isDediff = /^Dedifferentiated/.test(v.udSubtype || '');
+  const lgGrade = /grade 2/i.test(v.udSubtype || '') ? 'FIGO grade 2' : 'FIGO grade 1';
+  const mito = mitoticPhrase(v, 'brisk mitotic activity with atypical forms');
+  const explicitNecrosis = v.tumourNecrosis && v.tumourNecrosis !== 'Not stated';
+  const activityBits = [mito, 'frequent apoptotic bodies'];
+  if (!explicitNecrosis) activityBits.push('areas of geographic necrosis');
+  const activityClause = listJoin(activityBits);
+  if (isDediff) {
+    return `The fragments are involved by a biphasic malignant neoplasm in which a well-demarcated ${lgGrade} endometrioid carcinoma component is sharply juxtaposed with sheets of monotonous, discohesive small to intermediate-sized round to ovoid undifferentiated cells with vesicular nuclei, prominent nucleoli, scant cytoplasm and focal rhabdoid morphology. The undifferentiated component lacks glandular differentiation and shows ${activityClause}, consistent with dedifferentiated carcinoma.`;
+  }
+  return `The fragments are involved by sheets of monotonous, discohesive small to intermediate-sized round to ovoid cells with vesicular nuclei, prominent nucleoli, scant cytoplasm and focal rhabdoid morphology, lacking glandular, squamous or neuroendocrine differentiation. The tumour shows ${activityClause}, and no low-grade endometrioid component is identified, consistent with undifferentiated carcinoma.`;
+}
+
+function mesonephricProse(v) {
+  const mito = mitoticPhrase(v, 'scattered mitoses');
+  return `The fragments are involved by a malignant epithelial neoplasm showing an admixture of tubular, glandular, papillary and ductal growth patterns, with dense eosinophilic intraluminal secretions. The tumour cells are cuboidal to columnar with vesicular chromatin, nuclear grooves, overlapping nuclei resembling those of papillary thyroid carcinoma and ${mito}, without squamous or mucinous differentiation, consistent with mesonephric-like adenocarcinoma.`;
+}
+
 const CARC = {
-  'Endometrioid carcinoma': (v) => `The fragments feature complex crowding of tubulovillous glandular structures with no intervening stroma, consistent with endometrioid carcinoma, FIGO grade ${v.figoGrade || '1'}.`,
-  'Serous carcinoma': () => 'The tumour shows papillary and glandular architecture lined by markedly pleomorphic cells with high grade nuclei, hobnailing, prominent nucleoli and frequent mitoses, consistent with serous carcinoma.',
-  'Serous endometrial intraepithelial carcinoma (SEIC)': () => 'The surface epithelium and glands are replaced by markedly atypical cells with high grade nuclei and frequent mitoses, without stromal invasion in the fragments examined. The features are consistent with serous endometrial intraepithelial carcinoma (SEIC).',
-  'Clear cell carcinoma': () => 'The tumour shows tubulocystic and papillary architecture lined by cells with clear to eosinophilic cytoplasm, hobnailing and high grade nuclei, consistent with clear cell carcinoma.',
-  Carcinosarcoma: () => 'The tumour shows a high grade carcinomatous component intimately admixed with a malignant spindle cell (sarcomatous) component, consistent with carcinosarcoma.',
-  'Undifferentiated / dedifferentiated carcinoma': () => 'The tumour is composed of sheets of discohesive monotonous cells without glandular differentiation, consistent with undifferentiated carcinoma.',
+  'Endometrioid carcinoma': endometrioidProse,
+  'Serous carcinoma': serousProse,
+  'Serous endometrial intraepithelial carcinoma (SEIC)': seicProse,
+  'Clear cell carcinoma': clearCellProse,
+  Carcinosarcoma: carcinosarcomaProse,
+  'Undifferentiated / dedifferentiated carcinoma': undifferentiatedProse,
+  'Mesonephric-like adenocarcinoma': mesonephricProse,
+  'Mixed carcinoma (specify in notes)': () => 'The fragments are involved by a mixed endometrial carcinoma showing two distinct malignant epithelial components (see additional notes for histotypes and approximate proportions).',
   'Other malignancy (specify in notes)': () => 'The fragments are involved by a malignant neoplasm (see additional notes).'
+};
+
+const NECROSIS = {
+  Absent: 'No tumour necrosis is identified.',
+  Focal: 'Focal tumour necrosis is present.',
+  'Extensive / geographic': 'Extensive geographic tumour necrosis is present.'
 };
 
 const MI = {
   'Not identified in the fragments': 'No myometrial invasion is identified in the fragments examined.',
   'Present in fragments of myometrium': 'Tumour infiltrates the fragments of myometrium present.'
+};
+
+const LVI = {
+  'Not identified': 'Lymphovascular invasion is not identified in the fragments examined.',
+  Present: 'Lymphovascular invasion is present.',
+  Suspicious: 'Focal lymphovascular invasion is suspected.'
 };
 
 function ihcSentence(v) {
@@ -213,12 +428,18 @@ export function microscopy(part) {
   }
 
   if (hasCarcinoma(v)) {
-    s.push(CARC[v.carcinoma](v));
+    const isSeic = v.carcinoma === 'Serous endometrial intraepithelial carcinoma (SEIC)';
+    const carcFn = CARC[v.carcinoma] || CARC['Other malignancy (specify in notes)'];
+    s.push(carcFn(v));
+    if (!isSeic && NECROSIS[v.tumourNecrosis]) s.push(NECROSIS[v.tumourNecrosis]);
     if (MI[v.mi]) s.push(MI[v.mi]);
+    if (!isSeic && LVI[v.lviBiopsy]) s.push(LVI[v.lviBiopsy]);
     const ihc = ihcSentence(v);
     if (ihc) s.push(ihc);
-    if (v.phase && v.phase !== 'Not assessable (replaced by lesion)' && PHASE[v.phase]) s.push(`The background endometrium is ${PHASE_BG[v.phase] || v.phase.toLowerCase().replace(/ \(.*\)$/, '')}.`);
-    if (hasPolyp(v)) s.push('Fragments of endometrial polyp are also present.');
+    const seicCoversAtrophic = isSeic && v.seicSetting === 'Arising in atrophic endometrium' && v.phase === 'Inactive (atrophic)';
+    const seicCoversPolyp = isSeic && v.seicSetting === 'Arising in an endometrial polyp';
+    if (!seicCoversAtrophic && v.phase && v.phase !== 'Not assessable (replaced by lesion)' && PHASE[v.phase]) s.push(`The background endometrium is ${PHASE_BG[v.phase] || v.phase.toLowerCase().replace(/ \(.*\)$/, '')}.`);
+    if (!seicCoversPolyp && hasPolyp(v)) s.push('Fragments of endometrial polyp are also present.');
   } else {
     if (PHASE[v.phase]) s.push(PHASE[v.phase]);
     if (isGestational(v) && POC[v.poc]) s.push(POC[v.poc]);
@@ -265,7 +486,9 @@ const DX_CARC = {
   'Serous endometrial intraepithelial carcinoma (SEIC)': () => 'SEROUS ENDOMETRIAL INTRAEPITHELIAL CARCINOMA (SEIC); no frankly invasive component identified',
   'Clear cell carcinoma': () => 'CLEAR CELL CARCINOMA',
   Carcinosarcoma: () => 'CARCINOSARCOMA',
-  'Undifferentiated / dedifferentiated carcinoma': () => 'UNDIFFERENTIATED CARCINOMA',
+  'Undifferentiated / dedifferentiated carcinoma': (v) => (/^Dedifferentiated/.test(v.udSubtype || '') ? 'DEDIFFERENTIATED CARCINOMA' : 'UNDIFFERENTIATED CARCINOMA'),
+  'Mesonephric-like adenocarcinoma': () => 'MESONEPHRIC-LIKE ADENOCARCINOMA',
+  'Mixed carcinoma (specify in notes)': () => 'MIXED CARCINOMA, see microscopic description',
   'Other malignancy (specify in notes)': () => 'MALIGNANT NEOPLASM, see microscopic description'
 };
 
@@ -293,8 +516,10 @@ export function diagnosisText(part) {
   if (noEndometrium(v)) return 'NO ENDOMETRIUM PRESENT; MUCUS, BLOOD AND ENDOCERVICAL TISSUE ONLY (INADEQUATE FOR ASSESSMENT)';
   if (v.amount === 'Scanty (inadequate for assessment)') return 'SCANTY ENDOMETRIUM, INADEQUATE FOR ASSESSMENT';
   if (hasCarcinoma(v)) {
-    let d = DX_CARC[v.carcinoma](v);
+    const dxFn = DX_CARC[v.carcinoma] || DX_CARC['Other malignancy (specify in notes)'];
+    let d = dxFn(v);
     if (v.mi === 'Present in fragments of myometrium') d += '; myometrial invasion present in the fragments';
+    if (v.carcinoma !== 'Serous endometrial intraepithelial carcinoma (SEIC)' && v.lviBiopsy === 'Present') d += '; lymphovascular invasion present';
     return d;
   }
   const items = [];

@@ -846,6 +846,8 @@
         "Clear cell carcinoma",
         "Carcinosarcoma",
         "Undifferentiated / dedifferentiated carcinoma",
+        "Mesonephric-like adenocarcinoma",
+        "Mixed carcinoma (specify in notes)",
         "Other malignancy (specify in notes)"
       ],
       "default": "None",
@@ -1002,6 +1004,464 @@
             "is": "Endometrioid carcinoma"
           },
           {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "carcinomaArchitecture",
+      "label": "Architecture (endometrioid)",
+      "type": "multiselect",
+      "options": [
+        "Glandular",
+        "Villoglandular",
+        "Cribriform",
+        "Papillary",
+        "Solid (non-squamous)",
+        "Microcystic"
+      ],
+      "default": [],
+      "help": "Leave blank to use the standard description for the selected FIGO grade.",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Endometrioid carcinoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclearAtypia",
+      "label": "Nuclear atypia",
+      "type": "select",
+      "options": [
+        "Default for grade",
+        "Mild (nuclear grade 1)",
+        "Moderate (nuclear grade 2)",
+        "Marked (nuclear grade 3)"
+      ],
+      "default": "Default for grade",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Endometrioid carcinoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "endometrioidDiff",
+      "label": "Differentiation / variant features",
+      "type": "multiselect",
+      "options": [
+        "Squamous differentiation",
+        "Mucinous differentiation",
+        "Secretory change",
+        "Ciliated cells",
+        "Corded and hyalinised (CHEC) pattern",
+        "Spindle cell (sarcomatoid) areas",
+        "Sex cord-like elements"
+      ],
+      "default": [],
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Endometrioid carcinoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "serousFeatures",
+      "label": "Serous morphology features",
+      "type": "multiselect",
+      "options": [
+        "Complex papillary",
+        "Glandular / slit-like",
+        "Solid sheets",
+        "Psammoma bodies",
+        "Marked cellular budding / exfoliation",
+        "Associated SEIC"
+      ],
+      "default": [],
+      "help": "Optional; leave blank for the standard serous carcinoma description.",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Serous carcinoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "seicSetting",
+      "label": "SEIC background setting",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Arising in an endometrial polyp",
+        "Arising in atrophic endometrium"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Serous endometrial intraepithelial carcinoma (SEIC)"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clearCellFeatures",
+      "label": "Clear cell morphology features",
+      "type": "multiselect",
+      "options": [
+        "Tubulocystic",
+        "Papillary with hyalinised cores",
+        "Solid",
+        "Hobnail cells",
+        "Eosinophilic hyaline globules",
+        "Targetoid mucin"
+      ],
+      "default": [],
+      "help": "Optional; leave blank for the standard clear cell carcinoma description.",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Clear cell carcinoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "csCarcinomatous",
+      "label": "Carcinomatous component(s)",
+      "type": "multiselect",
+      "options": [
+        "Serous",
+        "Endometrioid",
+        "Clear cell",
+        "Undifferentiated"
+      ],
+      "default": [],
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Carcinosarcoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "csSarcomatous",
+      "label": "Sarcomatous component",
+      "type": "select",
+      "options": [
+        "Homologous (high-grade spindle cell / pleomorphic sarcoma)",
+        "Heterologous, rhabdomyosarcoma",
+        "Heterologous, chondrosarcoma",
+        "Heterologous, osteosarcoma",
+        "Heterologous, liposarcoma",
+        "Heterologous, other or mixed (specify)"
+      ],
+      "default": "Homologous (high-grade spindle cell / pleomorphic sarcoma)",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Carcinosarcoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "csSarcomatousDetail",
+      "label": "Heterologous component (specify)",
+      "type": "text",
+      "placeholder": "e.g. chondrosarcoma and rhabdomyosarcoma",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Carcinosarcoma"
+          },
+          {
+            "field": "csSarcomatous",
+            "is": "Heterologous, other or mixed (specify)"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "udSubtype",
+      "label": "Undifferentiated vs dedifferentiated",
+      "type": "select",
+      "options": [
+        "Undifferentiated carcinoma (pure)",
+        "Dedifferentiated carcinoma (with FIGO grade 1 endometrioid component)",
+        "Dedifferentiated carcinoma (with FIGO grade 2 endometrioid component)"
+      ],
+      "default": "Undifferentiated carcinoma (pure)",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "is": "Undifferentiated / dedifferentiated carcinoma"
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mitoticActivity",
+      "label": "Mitotic activity",
+      "type": "select",
+      "options": [
+        "Default for type",
+        "Low / infrequent",
+        "Moderate / scattered",
+        "Brisk with atypical forms"
+      ],
+      "default": "Default for type",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": [
+              "None",
+              "Mixed carcinoma (specify in notes)",
+              "Other malignancy (specify in notes)"
+            ]
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tumourNecrosis",
+      "label": "Tumour necrosis",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Focal",
+        "Extensive / geographic"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": [
+              "None",
+              "Serous endometrial intraepithelial carcinoma (SEIC)",
+              "Other malignancy (specify in notes)"
+            ]
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
+          },
+          {
             "field": "specimenType",
             "not": [
               "Tissue mass",
@@ -1028,6 +1488,45 @@
           {
             "field": "carcinoma",
             "not": "None"
+          },
+          {
+            "field": "specimenType",
+            "not": [
+              "Tissue mass",
+              "Tissue mass, per vaginam",
+              "Uterus, suction evacuation",
+              "Uterus, evacuation of retained products of gestation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lviBiopsy",
+      "label": "Lymphovascular invasion on biopsy",
+      "type": "select",
+      "options": [
+        "Not assessable on biopsy",
+        "Not identified",
+        "Present",
+        "Suspicious"
+      ],
+      "default": "Not assessable on biopsy",
+      "showIf": {
+        "all": [
+          {
+            "field": "carcinoma",
+            "not": [
+              "None",
+              "Serous endometrial intraepithelial carcinoma (SEIC)"
+            ]
+          },
+          {
+            "field": "amount",
+            "not": [
+              "Scanty (inadequate for assessment)",
+              "No endometrium (mucus, blood and cervical tissue only)"
+            ]
           },
           {
             "field": "specimenType",
