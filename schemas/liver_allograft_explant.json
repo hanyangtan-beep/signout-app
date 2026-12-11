@@ -342,6 +342,35 @@
       "options": ["CK7 / CK19 (duct loss)", "Masson trichrome", "C4d", "CMV IHC", "EBER ISH", "HBsAg / HBcAg"]
     },
     {
+      "id": "allograftFeatures",
+      "label": "Additional allograft pathology features",
+      "group": "Chronic rejection & ancillary",
+      "type": "multiselect",
+      "default": [],
+      "options": [
+        "Chronic rejection — ductopenia (bile duct loss)",
+        "Chronic rejection — foam cell obliterative arteriopathy",
+        "Acute T-cell-mediated rejection (portal inflammation, bile duct injury, venulitis)",
+        "Hepatic artery thrombosis with ischaemic cholangiopathy / biliary necrosis",
+        "Portal vein thrombosis",
+        "Central perivenulitis / veno-occlusive change",
+        "Recurrent primary liver disease (cirrhosis / steatohepatitis / autoimmune / biliary)"
+      ]
+    },
+    {
+      "id": "incidentalNeoplasia",
+      "label": "Incidental neoplasia",
+      "group": "Chronic rejection & ancillary",
+      "type": "select",
+      "default": "None",
+      "options": [
+        "None",
+        "Hepatocellular carcinoma (recurrent / de novo)",
+        "Intrahepatic cholangiocarcinoma",
+        "Post-transplant lymphoproliferative disorder (PTLD)"
+      ]
+    },
+    {
       "id": "morphNotes",
       "label": "Additional microscopic notes",
       "group": "Chronic rejection & ancillary",
@@ -388,6 +417,8 @@
           "fibrosis": "Perivenular / bridging fibrosis",
           "c4dLiver": "Negative (score 0)",
           "viralStains": ["CK7 / CK19 (duct loss)", "Masson trichrome", "C4d"],
+          "allograftFeatures": [],
+          "incidentalNeoplasia": "None",
           "morphNotes": "CK7 confirms absence of interlobular bile ducts in approximately 70% of portal tracts"
         }
       }

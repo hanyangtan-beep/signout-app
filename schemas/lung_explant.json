@@ -213,7 +213,7 @@
         "Connective tissue disease-associated ILD (CTD-ILD)",
         "Other (specify)"
       ],
-      "showIf": { "field": "context", "eq": "Native diseased lung" },
+      "showIf": { "field": "context", "is": "Native diseased lung" },
       "reference": {
         "title": "Lung explant reference gallery (LAM, UIP, PLCH & CLAD)",
         "intro": "Open-licence photomicrographs and key diagnostic discriminators for lymphangioleiomyomatosis, UIP/IPF, PLCH, pulmonary hypertension and CLAD.",
@@ -295,7 +295,7 @@
         "Primary graft dysfunction / diffuse alveolar damage",
         "Other (specify)"
       ],
-      "showIf": { "field": "context", "eq": "Failed lung allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed lung allograft (re-transplant)" }
     },
     {
       "id": "dxOther",
@@ -305,8 +305,8 @@
       "placeholder": "e.g. Pulmonary veno-occlusive disease (PVOD)",
       "showIf": {
         "any": [
-          { "field": "nativeDx", "eq": "Other (specify)" },
-          { "field": "allograftDx", "eq": "Other (specify)" }
+          { "field": "nativeDx", "is": "Other (specify)" },
+          { "field": "allograftDx", "is": "Other (specify)" }
         ]
       }
     },
@@ -319,10 +319,13 @@
       "options": [
         "Honeycomb change with bronchiolar metaplasia",
         "Fibroblastic foci",
+        "Uniform interstitial fibrosis / inflammation (NSIP)",
+        "Airway-centred fibrosis with poorly formed granulomas (HP-like)",
         "Constrictive / obliterative bronchiolitis",
         "Pleuroparenchymal / alveolar fibroelastosis (PPFE)",
         "LAM cell nodules in cyst walls and lymphatics",
         "Pulmonary hypertensive arteriopathy / plexiform lesions",
+        "Chronic thromboembolic vascular webs / recanalised thrombi",
         "Non-necrotising epithelioid granulomas",
         "Severe bronchiectasis with suppurative inflammation",
         "Diffuse emphysematous airspace enlargement",
@@ -337,7 +340,7 @@
       "type": "select",
       "default": "A0 (no acute rejection)",
       "options": ["A0 (no acute rejection)", "A1 (minimal)", "A2 (mild)", "A3 (moderate)", "A4 (severe)"],
-      "showIf": { "field": "context", "eq": "Failed lung allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed lung allograft (re-transplant)" }
     },
     {
       "id": "ishltB",
@@ -346,7 +349,7 @@
       "type": "select",
       "default": "B0 (none)",
       "options": ["B0 (none)", "B1R (low-grade)", "B2R (high-grade)", "BX (ungradeable)"],
-      "showIf": { "field": "context", "eq": "Failed lung allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed lung allograft (re-transplant)" }
     },
     {
       "id": "c4dLung",
@@ -355,7 +358,7 @@
       "type": "select",
       "default": "Not performed",
       "options": ["Not performed", "Negative", "Focal (<50%)", "Diffuse (>50%) linear alveolar capillary staining"],
-      "showIf": { "field": "context", "eq": "Failed lung allograft (re-transplant)" }
+      "showIf": { "field": "context", "is": "Failed lung allograft (re-transplant)" }
     },
     {
       "id": "ihcStains",
@@ -367,14 +370,31 @@
     },
     {
       "id": "incidentalTumour",
-      "label": "Incidental lung malignancy",
+      "label": "Incidental neoplasia / malignancy",
       "group": "Allograft & ancillary studies",
       "type": "select",
       "default": "None identified",
       "options": [
         "None identified",
         "Atypical adenomatous hyperplasia (AAH) / DIPNECH",
+        "Adenocarcinoma",
+        "Squamous cell carcinoma",
+        "Carcinoid / neuroendocrine tumour",
+        "Lymphoproliferative disorder / PTLD",
         "Incidental lung carcinoma (use Lung Ca synoptic)"
+      ]
+    },
+    {
+      "id": "infectiousFindings",
+      "label": "Infectious findings / superinfection",
+      "group": "Allograft & ancillary studies",
+      "type": "select",
+      "default": "None identified",
+      "options": [
+        "None identified",
+        "Aspergilloma / fungal hyphae (GMS positive)",
+        "Mycobacterial / necrotising granulomas (ZN / GMS performed)",
+        "Viral cytopathic inclusions (CMV)"
       ]
     },
     {
@@ -430,6 +450,7 @@
           "c4dLung": "Not performed",
           "ihcStains": ["HMB-45", "SMA", "ER", "PR"],
           "incidentalTumour": "None identified",
+          "infectiousFindings": "None identified",
           "morphNotes": "HMB-45 highlights patchy cytoplasmic positivity in the spindle-to-epithelioid LAM cells; SMA, ER and PR are diffusely positive"
         }
       }

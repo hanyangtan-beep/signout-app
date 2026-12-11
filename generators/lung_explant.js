@@ -62,6 +62,41 @@ const ALLOGRAFT_PROSE = {
   'Primary graft dysfunction / diffuse alveolar damage': 'Sections of the explanted lung allograft show extensive acute and organising diffuse alveolar damage with hyaline membranes and interstitial oedema.'
 };
 
+const formatLungFeature = (s) => (/^(?:LAM|CMV)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
+const INCIDENTAL_TUMOUR_PROSE = {
+  'Atypical adenomatous hyperplasia (AAH) / DIPNECH': 'Incidental finding: atypical adenomatous hyperplasia (AAH) / DIPNECH.',
+  'Adenocarcinoma': 'An incidental invasive pulmonary adenocarcinoma is identified within the explanted lung parenchyma.',
+  'Squamous cell carcinoma': 'An incidental invasive pulmonary squamous cell carcinoma is identified within the explanted lung parenchyma.',
+  'Carcinoid / neuroendocrine tumour': 'An incidental pulmonary carcinoid / neuroendocrine tumour is identified within the explanted lung parenchyma.',
+  'Lymphoproliferative disorder / PTLD': 'An atypical lymphoid proliferation consistent with lymphoproliferative disorder / post-transplant lymphoproliferative disorder (PTLD) is identified.',
+  'Incidental lung carcinoma (use Lung Ca synoptic)': 'An incidental primary lung carcinoma is identified within the explanted lung parenchyma.'
+};
+
+const INCIDENTAL_TUMOUR_DX = {
+  'Atypical adenomatous hyperplasia (AAH) / DIPNECH': 'Incidental finding: Atypical adenomatous hyperplasia (AAH) / DIPNECH',
+  'Adenocarcinoma': 'Incidental pulmonary adenocarcinoma',
+  'Squamous cell carcinoma': 'Incidental pulmonary squamous cell carcinoma',
+  'Carcinoid / neuroendocrine tumour': 'Incidental pulmonary carcinoid / neuroendocrine tumour',
+  'Lymphoproliferative disorder / PTLD': 'Lymphoproliferative disorder / PTLD',
+  'Incidental lung carcinoma (use Lung Ca synoptic)': 'Incidental primary lung carcinoma'
+};
+
+const INFECTIOUS_PROSE = {
+  'Aspergilloma / fungal hyphae (GMS positive)': 'Fungal hyphae consistent with aspergilloma are identified (confirmed on Grocott methenamine silver stain).',
+  'Mycobacterial / necrotising granulomas (ZN / GMS performed)': 'Necrotising granulomatous inflammation suspicious for mycobacterial infection is identified (Ziehl-Neelsen and Grocott stains performed).',
+  'Viral cytopathic inclusions (CMV)': 'Viral cytopathic inclusions consistent with cytomegalovirus (CMV) infection are identified.'
+};
+
+const INFECTIOUS_DX = {
+  'Aspergilloma / fungal hyphae (GMS positive)': 'Superimposed fungal infection / aspergilloma (GMS positive)',
+  'Mycobacterial / necrotising granulomas (ZN / GMS performed)': 'Necrotising granulomatous inflammation (ZN / GMS performed)',
+  'Viral cytopathic inclusions (CMV)': 'Cytomegalovirus (CMV) viral cytopathic inclusions'
+};
+
+const isIncidentalCarcinoma = (val) => ['Adenocarcinoma', 'Squamous cell carcinoma', 'Carcinoid / neuroendocrine tumour'].includes(val)
+  || /carcinoma/i.test(val || '');
+
 export function microscopy(part) {
   const v = part.values;
   const out = [];
@@ -74,7 +109,7 @@ export function microscopy(part) {
   }
 
   if (Array.isArray(v.lungFeatures) && v.lungFeatures.length) {
-    out.push(`Additional histological features include ${list(v.lungFeatures.map((x) => x.toLowerCase()))}.`);
+    out.push(`Additional histological features include ${list(v.lungFeatures.map(formatLungFeature))}.`);
   }
 
   if (isAllograft(v)) {
@@ -86,8 +121,12 @@ export function microscopy(part) {
     out.push(`Immunohistochemistry and special stains performed include ${list(v.ihcStains)}.`);
   }
 
+  if (v.infectiousFindings && v.infectiousFindings !== 'None identified') {
+    out.push(INFECTIOUS_PROSE[v.infectiousFindings] || `Infectious finding: ${v.infectiousFindings}.`);
+  }
+
   if (v.incidentalTumour && v.incidentalTumour !== 'None identified') {
-    out.push(`Incidental finding: ${v.incidentalTumour}.`);
+    out.push(INCIDENTAL_TUMOUR_PROSE[v.incidentalTumour] || `Incidental finding: ${v.incidentalTumour}.`);
   } else {
     out.push('No malignancy is identified.');
   }
@@ -107,8 +146,14 @@ export function diagnosis(part) {
   const main = dx === 'Other (specify)' ? (stripDot(v.dxOther).toUpperCase() || 'END-STAGE LUNG DISEASE (see description)') : dx.toUpperCase();
   const lines = [main];
   if (isAllograft(v)) lines.push(`ISHLT grade: ${v.ishltA}; ${v.ishltB}`);
-  if (v.incidentalTumour && v.incidentalTumour !== 'None identified') lines.push(`Incidental finding: ${v.incidentalTumour}`);
-  else lines.push('No malignancy identified');
+  if (v.infectiousFindings && v.infectiousFindings !== 'None identified') {
+    lines.push(INFECTIOUS_DX[v.infectiousFindings] || `Infectious finding: ${v.infectiousFindings}`);
+  }
+  if (v.incidentalTumour && v.incidentalTumour !== 'None identified') {
+    lines.push(INCIDENTAL_TUMOUR_DX[v.incidentalTumour] || `Incidental finding: ${v.incidentalTumour}`);
+  } else {
+    lines.push('No malignancy identified');
+  }
   return renderDiagnosis(head, lines);
 }
 
@@ -118,7 +163,7 @@ export function flags(parts) {
     const v = p.values || {};
     if (!isAllograft(v) && v.nativeDx === 'Lymphangioleiomyomatosis (LAM)') out.push('lam');
     if (isAllograft(v)) out.push('allograft');
-    if (v.incidentalTumour && /carcinoma/i.test(v.incidentalTumour)) out.push('incidentalCa');
+    if (isIncidentalCarcinoma(v.incidentalTumour)) out.push('incidentalCa');
   }
   return [...new Set(out)];
 }
@@ -142,8 +187,25 @@ export function validate(part) {
     warn('Lung antibody-mediated rejection: record alveolar capillary C4d immunohistochemistry.', 'c4dLung');
   }
 
-  if (v.incidentalTumour && /carcinoma/i.test(v.incidentalTumour)) {
-    warn('Incidental lung carcinoma identified: add the Lung carcinoma resection synoptic template for formal pTNM staging.', 'incidentalTumour');
+  if (isIncidentalCarcinoma(v.incidentalTumour)) {
+    warn(
+      'Incidental lung neoplasm identified: complete formal pTNM staging using the Lung carcinoma resection synoptic template (lung_carcinoma) and arrange prompt clinical communication for transplant immunosuppression management.',
+      'incidentalTumour'
+    );
+  } else if (v.incidentalTumour === 'Lymphoproliferative disorder / PTLD') {
+    warn(
+      'Lymphoproliferative disorder / PTLD identified: perform EBER ISH and a lymphoid immunohistochemistry panel, with prompt clinical communication.',
+      'incidentalTumour'
+    );
+  }
+
+  const hasInfection = (v.infectiousFindings && v.infectiousFindings !== 'None identified')
+    || has(v.lungFeatures, 'CMV inclusions / fungal hyphae (superinfection)');
+  if (hasInfection) {
+    warn(
+      'Infectious findings identified in lung explant: prompt clinical and microbiology communication is strongly recommended to guide post-transplant antimicrobial therapy.',
+      v.infectiousFindings && v.infectiousFindings !== 'None identified' ? 'infectiousFindings' : 'lungFeatures'
+    );
   }
 
   return out;

@@ -54,9 +54,56 @@ export function raiTotal(v) {
   return { p, b, ven, total: p + b + ven };
 }
 
+const AF_DUCTOPENIA = 'Chronic rejection — ductopenia (bile duct loss)';
+const AF_ARTERIOPATHY = 'Chronic rejection — foam cell obliterative arteriopathy';
+const AF_ATCMR = 'Acute T-cell-mediated rejection (portal inflammation, bile duct injury, venulitis)';
+const AF_HAT = 'Hepatic artery thrombosis with ischaemic cholangiopathy / biliary necrosis';
+const AF_PVT = 'Portal vein thrombosis';
+const AF_PERIVENULITIS = 'Central perivenulitis / veno-occlusive change';
+const AF_RECURRENT = 'Recurrent primary liver disease (cirrhosis / steatohepatitis / autoimmune / biliary)';
+
+const ALLOGRAFT_FEATURE_MICRO = {
+  [AF_DUCTOPENIA]: 'Features of chronic rejection are present with bile duct loss (ductopenia) and epithelial senescence.',
+  [AF_ARTERIOPATHY]: 'Medium-sized and hilar hepatic arteries show foam cell obliterative arteriopathy with marked luminal narrowing.',
+  [AF_ATCMR]: 'Features of acute T-cell-mediated rejection are present, with mixed portal inflammation, lymphocytic bile duct injury and venous endotheliitis.',
+  [AF_HAT]: 'Hepatic artery thrombosis is present with associated ischaemic cholangiopathy and biliary epithelial necrosis.',
+  [AF_PVT]: 'Portal vein thrombosis is present with associated parenchymal perfusion changes.',
+  [AF_PERIVENULITIS]: 'Central perivenulitis with perivenular hepatocyte dropout and veno-occlusive change is present.',
+  [AF_RECURRENT]: 'Histological features of recurrent primary liver disease are present in the allograft parenchyma.'
+};
+
+const ALLOGRAFT_FEATURE_DX = {
+  [AF_DUCTOPENIA]: 'Chronic rejection with ductopenia (bile duct loss)',
+  [AF_ARTERIOPATHY]: 'Chronic rejection with foam cell obliterative arteriopathy',
+  [AF_ATCMR]: 'Acute T-cell-mediated rejection',
+  [AF_HAT]: 'Hepatic artery thrombosis with ischaemic cholangiopathy',
+  [AF_PVT]: 'Portal vein thrombosis',
+  [AF_PERIVENULITIS]: 'Central perivenulitis / veno-occlusive change',
+  [AF_RECURRENT]: 'Recurrent primary liver disease'
+};
+
+const INC_HCC = 'Hepatocellular carcinoma (recurrent / de novo)';
+const INC_ICC = 'Intrahepatic cholangiocarcinoma';
+const INC_PTLD = 'Post-transplant lymphoproliferative disorder (PTLD)';
+
+const INCIDENTAL_NEOPLASIA_MICRO = {
+  [INC_HCC]: 'An incidental hepatocellular carcinoma (recurrent or de novo) is identified, composed of atypical polygonal hepatocytes arranged in thickened trabeculae and pseudoglandular structures.',
+  [INC_ICC]: 'An incidental intrahepatic cholangiocarcinoma is identified, composed of malignant infiltrating glandular and tubular structures within a desmoplastic stroma.',
+  [INC_PTLD]: 'An incidental post-transplant lymphoproliferative disorder (PTLD) is identified, composed of an atypical lymphoid infiltrate involving the hepatic parenchyma and portal tracts.'
+};
+
+const INCIDENTAL_NEOPLASIA_DX = {
+  [INC_HCC]: 'Incidental hepatocellular carcinoma (recurrent / de novo)',
+  [INC_ICC]: 'Incidental intrahepatic cholangiocarcinoma',
+  [INC_PTLD]: 'Incidental post-transplant lymphoproliferative disorder (PTLD)'
+};
+
 export function microscopy(part) {
   const v = part.values;
   const out = [];
+  const af = Array.isArray(v.allograftFeatures) ? v.allograftFeatures : [];
+  const incNeo = v.incidentalNeoplasia && v.incidentalNeoplasia !== 'None' ? v.incidentalNeoplasia : '';
+
   if (v.dx === 'Other (specify)') {
     const custom = stripDot(v.dxOther);
     out.push(custom ? `Sections of the explanted liver allograft show features of ${custom.toLowerCase()}.` : 'Sections show explanted liver allograft parenchyma.');
@@ -73,8 +120,14 @@ export function microscopy(part) {
   if (v.arteriopathy && v.arteriopathy !== 'Absent') out.push(`Vascular assessment: ${v.arteriopathy.toLowerCase()}.`);
   if (v.fibrosis) out.push(`Background fibrosis: ${v.fibrosis.toLowerCase()}.`);
   if (v.recurrentDisease && v.recurrentDisease !== 'None') out.push(`Features of ${v.recurrentDisease.toLowerCase()} are present.`);
+  for (const feat of af) {
+    out.push(ALLOGRAFT_FEATURE_MICRO[feat] || `Additional allograft feature: ${feat}.`);
+  }
   if (v.c4dLiver && v.c4dLiver !== 'Not performed') out.push(`Immunohistochemistry for C4d is ${v.c4dLiver.toLowerCase()}.`);
   if (Array.isArray(v.viralStains) && v.viralStains.length) out.push(`Ancillary stains performed include ${list(v.viralStains)}.`);
+  if (incNeo) {
+    out.push(INCIDENTAL_NEOPLASIA_MICRO[incNeo] || `An incidental ${incNeo.toLowerCase()} is identified.`);
+  }
 
   const notes = stripDot(v.morphNotes);
   if (notes) out.push(`${cap1(notes)}.`);
@@ -83,6 +136,9 @@ export function microscopy(part) {
 
 export function diagnosis(part) {
   const v = part.values;
+  const af = Array.isArray(v.allograftFeatures) ? v.allograftFeatures : [];
+  const incNeo = v.incidentalNeoplasia && v.incidentalNeoplasia !== 'None' ? v.incidentalNeoplasia : '';
+
   const head = `(${part.label}) LIVER ALLOGRAFT, explant (re-transplant hepatectomy)`;
   const main = v.dx === 'Other (specify)' ? (stripDot(v.dxOther).toUpperCase() || 'FAILED LIVER ALLOGRAFT (see description)') : v.dx.toUpperCase();
   const lines = [main];
@@ -91,6 +147,12 @@ export function diagnosis(part) {
   if (v.ductLoss && v.ductLoss !== 'None') lines.push(v.ductLoss);
   if (v.arteriopathy && v.arteriopathy !== 'Absent') lines.push(v.arteriopathy);
   if (v.recurrentDisease && v.recurrentDisease !== 'None') lines.push(v.recurrentDisease);
+  for (const feat of af) {
+    lines.push(ALLOGRAFT_FEATURE_DX[feat] || feat);
+  }
+  if (incNeo) {
+    lines.push(INCIDENTAL_NEOPLASIA_DX[incNeo] || `Incidental ${incNeo.toLowerCase()}`);
+  }
   return renderDiagnosis(head, lines);
 }
 
@@ -99,7 +161,7 @@ export function flags(parts) {
   for (const p of parts || []) {
     const v = p.values || {};
     if (v.dx === 'Antibody-mediated rejection (acute or chronic AMR)') out.push('amr');
-    if (v.dx === 'Hepatic artery thrombosis / ischaemic cholangiopathy') out.push('hat');
+    if (v.dx === 'Hepatic artery thrombosis / ischaemic cholangiopathy' || has(v.allograftFeatures, AF_HAT)) out.push('hat');
   }
   return [...new Set(out)];
 }
@@ -108,6 +170,8 @@ export function validate(part) {
   const v = part.values;
   const { out, at, err, warn } = checks();
   const info = (m, f) => at('info', m, f);
+  const af = Array.isArray(v.allograftFeatures) ? v.allograftFeatures : [];
+  const incNeo = v.incidentalNeoplasia && v.incidentalNeoplasia !== 'None' ? v.incidentalNeoplasia : '';
 
   if (v.dx === 'Other (specify)' && !stripDot(v.dxOther)) err('Specify the diagnosis.', 'dxOther');
 
@@ -122,6 +186,42 @@ export function validate(part) {
 
   if (v.dx === 'Acute / late-onset T-cell-mediated rejection (TCMR)' && raiTotal(v).total === 0) {
     warn('Acute TCMR selected with Banff RAI total 0/9; record portal, bile duct and venous scores.', 'raiPortal');
+  }
+
+  const hasHat = v.dx === 'Hepatic artery thrombosis / ischaemic cholangiopathy'
+    || v.vessels === 'Hepatic artery thrombosis'
+    || v.arteriopathy === 'Organising / recent hepatic artery thrombosis'
+    || af.includes(AF_HAT);
+  if (hasHat) {
+    const hatField = af.includes(AF_HAT)
+      ? 'allograftFeatures'
+      : (v.dx === 'Hepatic artery thrombosis / ischaemic cholangiopathy'
+        ? 'dx'
+        : (v.vessels === 'Hepatic artery thrombosis' ? 'vessels' : 'arteriopathy'));
+    info(
+      'Hepatic artery thrombosis / ischaemic cholangiopathy: correlate with vascular imaging and hepatic arterial anastomotic patency.',
+      hatField
+    );
+  }
+
+  if (incNeo === INC_HCC || v.recurrentDisease === 'Recurrent HCC') {
+    warn(
+      'Hepatocellular carcinoma identified: complete full staging using the Hepatocellular carcinoma synoptic template (hcc) and ensure prompt transplant oncology notification.',
+      incNeo === INC_HCC ? 'incidentalNeoplasia' : 'recurrentDisease'
+    );
+  }
+  if (incNeo === INC_ICC) {
+    warn(
+      'Intrahepatic cholangiocarcinoma identified: complete full staging using the Intrahepatic cholangiocarcinoma synoptic template (intrahepatic_cholangiocarcinoma) and ensure prompt transplant oncology notification.',
+      'incidentalNeoplasia'
+    );
+  }
+
+  if (incNeo === INC_PTLD || v.dx === INC_PTLD) {
+    warn(
+      'Post-transplant lymphoproliferative disorder (PTLD): perform EBER ISH and lymphoid immunophenotyping to classify the proliferation.',
+      incNeo === INC_PTLD ? 'incidentalNeoplasia' : 'dx'
+    );
   }
 
   return out;

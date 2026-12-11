@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createCase, generate, applyLinkedDefaults } from '../src/engine.js';
+import { createCase, generate, applyLinkedDefaults, isVisible } from '../src/engine.js';
 import { loadAll, loadManifest } from '../src/registry.js';
 import { parseIntake, matchParts, presetValues } from '../src/intake.js';
 import { PSC_RESPIRATORY } from '../generators/cytology.js';
@@ -301,3 +301,122 @@ test('golden fixtures reproduce byte-for-byte', () => {
     assert.equal(out.report, saved.report, `${file} changed; re-run with --update only after a deliberate wording change`);
   }
 });
+
+test('enrichment: respCellBlockIhc and respInfectious visibility, prose, Checks, and legacy backward compatibility', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  const ihcField = field('respCellBlockIhc');
+  const infField = field('respInfectious');
+  assert.ok(ihcField, 'respCellBlockIhc field exists');
+  assert.ok(infField, 'respInfectious field exists');
+  assert.deepEqual(ihcField.default, []);
+  assert.deepEqual(infField.default, []);
+
+  for (const cat of ['Non-diagnostic', 'Negative for malignancy', 'Atypical']) {
+    assert.equal(isVisible(ihcField, { category: cat }), false, `respCellBlockIhc hidden on ${cat}`);
+    assert.equal(isVisible(infField, { category: cat }), true, `respInfectious visible on ${cat}`);
+  }
+  for (const cat of ['Neoplasm', 'Suspicious for malignancy', 'Malignant']) {
+    assert.equal(isVisible(ihcField, { category: cat }), true, `respCellBlockIhc visible on ${cat}`);
+    assert.equal(isVisible(infField, { category: cat }), true, `respInfectious visible on ${cat}`);
+  }
+
+  // Adenocarcinoma panel with ALK (D5F3) and PD-L1 / molecular request
+  const adeno = run({
+    specimenType: 'Bronchial washing',
+    specimenName: 'RUL',
+    smearsAlc: 0,
+    cytospin: 2,
+    cellBlock: 1,
+    category: 'Malignant',
+    malignantType: 'Adenocarcinoma',
+    features: ['Three-dimensional glandular clusters', 'Prominent nucleoli'],
+    respCellBlockIhc: [
+      'TTF-1 positive',
+      'Napsin A positive',
+      'ALK (D5F3) positive',
+      'PD-L1 / molecular testing requested',
+    ],
+  });
+  assert.ok(!adeno.microscopy.includes('\n'), 'microscopy and quick IHC panel stay in one paragraph');
+  assert.ok(adeno.microscopy.includes('Immunostaining on the cell block shows the tumour cells to be positive for TTF-1, napsin A and ALK (D5F3). PD-L1 and molecular testing have been requested on the cell block.'));
+  assert.ok(!adeno.issues.some((i) => i.level === 'info' && /TTF-1 \/ p40/.test(i.message)), 'recorded TTF-1/molecular status clears subtyping info');
+
+  // Squamous p40 + CK5/6 panel
+  const scc = run({
+    specimenType: 'Bronchial brushing',
+    category: 'Malignant',
+    malignantType: 'Squamous cell carcinoma',
+    respCellBlockIhc: ['p40 positive', 'CK5/6 positive'],
+  });
+  assert.ok(scc.microscopy.includes('Immunostaining on the cell block shows the tumour cells to be positive for p40 and CK5/6.'));
+  assert.ok(!scc.issues.some((i) => i.level === 'info' && /TTF-1 \/ p40/.test(i.message)));
+
+  // Neuroendocrine + high Ki-67 on Suspicious uses "atypical cells"; standalone high Ki-67 also reads cleanly
+  const ne = run({
+    specimenType: 'Bronchial washing',
+    smearsAlc: 0,
+    cytospin: 2,
+    cellBlock: 1,
+    category: 'Suspicious for malignancy',
+    malignantType: 'Small cell carcinoma',
+    respCellBlockIhc: ['Synaptophysin / chromogranin / INSM1 positive', 'Ki-67 proliferation index high'],
+  });
+  assert.ok(ne.microscopy.includes('Immunostaining on the cell block shows the atypical cells to be positive for synaptophysin / chromogranin A / INSM1, with a high Ki-67 proliferation index.'));
+
+  const kiOnly = run({
+    category: 'Malignant',
+    malignantType: 'Small cell carcinoma',
+    respCellBlockIhc: ['Ki-67 proliferation index high'],
+  });
+  assert.ok(kiOnly.microscopy.includes('Immunostaining on the cell block shows a high Ki-67 proliferation index in the tumour cells.'));
+  assert.ok(kiOnly.issues.some((i) => i.level === 'info' && /subtyping.*PD-L1 and molecular testing/i.test(i.message)), 'Malignant without TTF-1/p40/molecular triggers info Check');
+  assert.ok(!kiOnly.report.includes('preserve tissue for PD-L1'), 'Checks guidance never leaks into report');
+
+  // Deduplication if both legacy ihcTtf1 and respCellBlockIhc TTF-1 positive are selected
+  const dedup = run({
+    category: 'Malignant',
+    malignantType: 'Adenocarcinoma',
+    ihcTtf1: 'Positive',
+    respCellBlockIhc: ['TTF-1 positive', 'Napsin A positive'],
+  });
+  assert.ok(dedup.microscopy.includes('positive for TTF-1 and napsin A.'), 'TTF-1 is not duplicated');
+
+  // Stale hidden respCellBlockIhc on Negative for malignancy does not leak into microscopy
+  const stale = run({
+    category: 'Negative for malignancy',
+    respCellBlockIhc: ['TTF-1 positive', 'PD-L1 / molecular testing requested'],
+  });
+  assert.ok(!stale.microscopy.includes('TTF-1'));
+  assert.ok(!stale.microscopy.includes('PD-L1'));
+
+  // Opportunistic infectious organisms prose + warn Check
+  const infAll = run({
+    specimenType: 'Bronchoalveolar lavage',
+    specimenName: 'RML',
+    smearsAlc: 0,
+    cytospin: 2,
+    cellBlock: 1,
+    category: 'Negative for malignancy',
+    features: ['Alveolar macrophages', 'Benign bronchial epithelium'],
+    respInfectious: [
+      'Pneumocystis jirovecii (GMS positive)',
+      'Septate branching fungal hyphae (Aspergillus-like)',
+      'Viral cytopathic inclusions (CMV / HSV)',
+      'Acid-fast bacilli (ZN positive)',
+    ],
+  });
+  assert.ok(infAll.microscopy.includes('Also identified are Pneumocystis jirovecii cysts (confirmed on GMS stain), septate branching fungal hyphae (morphologically suggestive of Aspergillus species), viral cytopathic inclusions (consistent with CMV / HSV) and acid-fast bacilli (confirmed on ZN stain).'));
+  assert.ok(infAll.issues.some((i) => i.level === 'warn' && /clinical and microbiology communication/i.test(i.message)));
+  assert.ok(!infAll.report.includes('microbiology communication'), 'Checks warning never leaks into report');
+
+  // Legacy saved case_json lacking respCellBlockIhc and respInfectious generates cleanly and identically
+  const fresh = createCase(schema, 1);
+  const legacy = JSON.parse(JSON.stringify(fresh));
+  delete legacy.parts[0].values.respCellBlockIhc;
+  delete legacy.parts[0].values.respInfectious;
+  const outFresh = generate(schema, generator, fresh);
+  const outLegacy = generate(schema, generator, legacy);
+  assert.equal(outLegacy.report, outFresh.report);
+  assert.deepEqual(outLegacy.issues.filter((i) => i.level === 'error'), []);
+});
+

@@ -43,3 +43,79 @@ test('liver_allograft_explant: every reference gallery image exists on disk with
   }
   assert.ok(count >= 6);
 });
+
+test('liver_allograft_explant: legacy payload without new fields matches neutral defaults byte-for-byte', () => {
+  const legacyValues = { ...schema.example.parts[0].values };
+  delete legacyValues.allograftFeatures;
+  delete legacyValues.incidentalNeoplasia;
+  const legacyOut = generateCase(registry, {
+    schemaId: 'liver_allograft_explant',
+    options: { macro: true, blockKey: true },
+    parts: [{ label: 'A', values: legacyValues }]
+  });
+  const defaultOut = generateCase(registry, {
+    schemaId: 'liver_allograft_explant',
+    options: { macro: true, blockKey: true },
+    parts: schema.example.parts
+  });
+  assert.equal(legacyOut.macro, defaultOut.macro);
+  assert.equal(legacyOut.microscopy, defaultOut.microscopy);
+  assert.equal(legacyOut.diagnosis, defaultOut.diagnosis);
+  assert.deepEqual(legacyOut.issues, defaultOut.issues);
+});
+
+test('liver_allograft_explant: allograftFeatures render prose, diagnosis lines, and HAT vascular imaging info check', () => {
+  const cs = createCase(schema);
+  cs.parts[0].values.dx = 'Hepatic artery thrombosis / ischaemic cholangiopathy';
+  cs.parts[0].values.allograftFeatures = [
+    'Chronic rejection — ductopenia (bile duct loss)',
+    'Chronic rejection — foam cell obliterative arteriopathy',
+    'Acute T-cell-mediated rejection (portal inflammation, bile duct injury, venulitis)',
+    'Hepatic artery thrombosis with ischaemic cholangiopathy / biliary necrosis',
+    'Portal vein thrombosis',
+    'Central perivenulitis / veno-occlusive change',
+    'Recurrent primary liver disease (cirrhosis / steatohepatitis / autoimmune / biliary)'
+  ];
+  const out = generateCase(registry, cs);
+  assert.match(out.microscopy, /ductopenia/i);
+  assert.match(out.microscopy, /foam cell obliterative arteriopathy/i);
+  assert.match(out.microscopy, /acute T-cell-mediated rejection/i);
+  assert.match(out.microscopy, /ischaemic cholangiopathy and biliary epithelial necrosis/i);
+  assert.match(out.microscopy, /Portal vein thrombosis/);
+  assert.match(out.microscopy, /Central perivenulitis/);
+  assert.match(out.microscopy, /recurrent primary liver disease/i);
+  assert.match(out.diagnosis, /Hepatic artery thrombosis with ischaemic cholangiopathy/);
+  assert.match(out.diagnosis, /Portal vein thrombosis/);
+  assert.ok(out.issues.some((i) => i.level === 'info' && i.field === 'allograftFeatures' && /vascular imaging/i.test(i.message) && /anastomotic patency/i.test(i.message)));
+  assert.doesNotMatch(out.microscopy, /anastomotic patency|vascular imaging/i);
+  assert.ok(gen.flags(cs.parts).includes('hat'));
+});
+
+test('liver_allograft_explant: incidental HCC, cholangiocarcinoma, and PTLD render prose, diagnosis, and Checks', () => {
+  const csHcc = createCase(schema);
+  csHcc.parts[0].values.dx = 'Recurrent primary liver disease';
+  csHcc.parts[0].values.incidentalNeoplasia = 'Hepatocellular carcinoma (recurrent / de novo)';
+  const outHcc = generateCase(registry, csHcc);
+  assert.match(outHcc.microscopy, /incidental hepatocellular carcinoma/i);
+  assert.match(outHcc.diagnosis, /Incidental hepatocellular carcinoma \(recurrent \/ de novo\)/);
+  assert.ok(outHcc.issues.some((i) => i.level === 'warn' && i.field === 'incidentalNeoplasia' && /\(hcc\)/.test(i.message) && /transplant oncology/i.test(i.message)));
+  assert.doesNotMatch(outHcc.microscopy, /\(hcc\)|transplant oncology/i);
+
+  const csIcc = createCase(schema);
+  csIcc.parts[0].values.dx = 'Recurrent primary liver disease';
+  csIcc.parts[0].values.incidentalNeoplasia = 'Intrahepatic cholangiocarcinoma';
+  const outIcc = generateCase(registry, csIcc);
+  assert.match(outIcc.microscopy, /incidental intrahepatic cholangiocarcinoma/i);
+  assert.match(outIcc.diagnosis, /Incidental intrahepatic cholangiocarcinoma/);
+  assert.ok(outIcc.issues.some((i) => i.level === 'warn' && i.field === 'incidentalNeoplasia' && /intrahepatic_cholangiocarcinoma/.test(i.message) && /transplant oncology/i.test(i.message)));
+  assert.doesNotMatch(outIcc.microscopy, /intrahepatic_cholangiocarcinoma/);
+
+  const csPtld = createCase(schema);
+  csPtld.parts[0].values.dx = 'Recurrent primary liver disease';
+  csPtld.parts[0].values.incidentalNeoplasia = 'Post-transplant lymphoproliferative disorder (PTLD)';
+  const outPtld = generateCase(registry, csPtld);
+  assert.match(outPtld.microscopy, /post-transplant lymphoproliferative disorder \(PTLD\)/i);
+  assert.match(outPtld.diagnosis, /Incidental post-transplant lymphoproliferative disorder \(PTLD\)/);
+  assert.ok(outPtld.issues.some((i) => i.level === 'warn' && i.field === 'incidentalNeoplasia' && /EBER ISH/.test(i.message) && /immunophenotyping/i.test(i.message)));
+  assert.doesNotMatch(outPtld.microscopy, /EBER ISH/);
+});

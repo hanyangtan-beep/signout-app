@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import { loadAll, loadManifest } from '../src/registry.js';
 import { parseIntake, matchParts, presetValues } from '../src/intake.js';
 
@@ -223,3 +223,66 @@ test('golden fixtures reproduce byte-for-byte', () => {
     assert.equal(out.report, saved.report, `${file} changed; re-run with --update only after a deliberate wording change`);
   }
 });
+
+test('enrichment: synovialFeatures prose without numeric cut-offs, visibility, Checks, and legacy backward compatibility', () => {
+  const synField = schema.fields.find((f) => f.id === 'synovialFeatures');
+  assert.ok(synField, 'synovialFeatures field exists');
+  assert.deepEqual(synField.default, []);
+  for (const interp of ['No malignant cells', 'Acute inflammatory exudate; no malignant cells', 'Atypical cells present', 'Malignant cells present']) {
+    assert.equal(isVisible(synField, { interpretation: interp }), true, `synovialFeatures visible on ${interp}`);
+  }
+
+  // All 5 synovial features weave cleanly into microscopy prose without numeric cut-offs
+  const all = run({
+    joint: 'Knee',
+    side: 'Right',
+    volume: '18',
+    appearance: 'Turbid',
+    crystals: 'Monosodium urate (negatively birefringent needles)',
+    features: ['Acute inflammation (neutrophils)', 'Histiocytes / macrophages'],
+    synovialFeatures: [
+      'Markedly neutrophil-predominant / purulent exudate',
+      'Ragocytes / rheumatoid-type synovitis',
+      'Haemosiderin-laden macrophages',
+      'Prosthetic wear debris (metallic / polyethylene particles)',
+      'Intracellular bacteria seen on Gram / Giemsa stain',
+    ],
+  });
+  assert.ok(!all.microscopy.includes('\n'), 'microscopy and synovial features stay in one paragraph');
+  assert.ok(all.microscopy.includes('Synovial fluid features include a markedly neutrophil-predominant purulent exudate, ragocytes (consistent with rheumatoid-type synovitis), haemosiderin-laden macrophages and prosthetic wear debris (metallic / polyethylene particles). Intracellular bacteria are seen on Gram / Giemsa stain.'));
+  assert.ok(!/>90%|90%/.test(all.report), 'numeric neutrophil cut-offs never appear in generated report prose');
+  assert.ok(all.issues.some((i) => i.level === 'warn' && /Gram stain and microbiological culture.*septic arthritis.*crystal positivity does not exclude concurrent septic arthritis/i.test(i.message)));
+  assert.ok(!all.report.includes('crystal positivity does not exclude'), 'Checks warning never leaks into report');
+
+  // Intracellular bacteria alone (even with MSU crystals) triggers septic arthritis warn Check
+  const bactWithCrystal = run({
+    appearance: 'Turbid yellow',
+    crystals: 'Monosodium urate (negatively birefringent needles)',
+    synovialFeatures: ['Intracellular bacteria seen on Gram / Giemsa stain'],
+  });
+  assert.ok(bactWithCrystal.microscopy.includes('Intracellular bacteria are seen on Gram / Giemsa stain.'));
+  assert.ok(bactWithCrystal.issues.some((i) => i.level === 'warn' && /septic arthritis/i.test(i.message)));
+
+  // Non-purulent features alone do not trigger the septic arthritis warn Check
+  const chronic = run({
+    appearance: 'Clear yellow',
+    crystals: 'None seen',
+    synovialFeatures: [
+      'Ragocytes / rheumatoid-type synovitis',
+      'Haemosiderin-laden macrophages',
+      'Prosthetic wear debris (metallic / polyethylene particles)',
+    ],
+  });
+  assert.ok(chronic.microscopy.includes('ragocytes (consistent with rheumatoid-type synovitis), haemosiderin-laden macrophages and prosthetic wear debris (metallic / polyethylene particles).'));
+  assert.ok(!chronic.issues.some((i) => i.level === 'warn' && /septic arthritis/i.test(i.message)));
+
+  // Legacy saved case_json lacking synovialFeatures generates cleanly and identically
+  const fresh = createCase(schema, 1);
+  const legacy = JSON.parse(JSON.stringify(fresh));
+  delete legacy.parts[0].values.synovialFeatures;
+  const outFresh = generate(schema, generator, fresh);
+  const outLegacy = generate(schema, generator, legacy);
+  assert.equal(outLegacy.report, outFresh.report);
+  assert.deepEqual(outLegacy.issues.filter((i) => i.level === 'error'), []);
+});
+

@@ -500,6 +500,20 @@
    }
   },
   {
+   "id": "synovialFeatures",
+   "label": "Additional synovial fluid features",
+   "type": "multiselect",
+   "options": [
+    "Markedly neutrophil-predominant / purulent exudate",
+    "Ragocytes / rheumatoid-type synovitis",
+    "Haemosiderin-laden macrophages",
+    "Prosthetic wear debris (metallic / polyethylene particles)",
+    "Intracellular bacteria seen on Gram / Giemsa stain"
+   ],
+   "default": [],
+   "group": "Microscopy"
+  },
+  {
    "id": "additionalFindings",
    "label": "Additional findings (free text, appended to microscopy)",
    "type": "textarea",

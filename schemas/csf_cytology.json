@@ -692,6 +692,20 @@
    "placeholder": "e.g. No encapsulated yeast forms or fungal elements are identified"
   },
   {
+   "id": "csfWorkup",
+   "label": "CSF ancillary workup & special findings",
+   "type": "multiselect",
+   "options": [
+    "Flow cytometry requested",
+    "Cytokeratin / EpCAM positive (metastatic carcinoma)",
+    "Lymphoid immunophenotyping confirms B-cell or T-cell lineage",
+    "GFAP / OLIG2 / synaptophysin positive (primary CNS tumour)",
+    "Encapsulated budding yeasts (Cryptococcus, GMS / mucicarmine positive)"
+   ],
+   "default": [],
+   "group": "Ancillary"
+  },
+  {
    "id": "ancillary",
    "label": "Ancillary studies (same paragraph)",
    "type": "textarea",

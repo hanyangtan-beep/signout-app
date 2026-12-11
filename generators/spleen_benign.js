@@ -30,6 +30,7 @@ const PROC_SPEC = {
 
 const DX_LINE = {
   'Traumatic rupture / laceration': 'SPLENIC RUPTURE / LACERATION WITH HAEMORRHAGE',
+  'Spontaneous / atraumatic rupture': 'SPLENIC RUPTURE (SPONTANEOUS / ATRAUMATIC)',
   'Congestive splenomegaly': 'CONGESTIVE SPLENOMEGALY',
   'Splenic infarction': 'SPLENIC INFARCTION',
   'Accessory spleen (splenunculus)': 'ACCESSORY SPLEEN (SPLENUNCULUS)',
@@ -52,6 +53,7 @@ const DX_LINE = {
 
 const DX_MICRO = {
   'Traumatic rupture / laceration': 'Sections show splenic parenchyma with capsular disruption, subcapsular and parenchymal haemorrhage, and fibrinous exudate. No underlying neoplasm is identified.',
+  'Spontaneous / atraumatic rupture': 'Sections show splenic parenchyma with capsular disruption, subcapsular and parenchymal haemorrhage, and fibrinous exudate. No underlying neoplasm is identified.',
   'Congestive splenomegaly': 'Sections show expanded, congested red pulp with dilated sinusoids, increased cordal fibrosis and relative attenuation of the white pulp.',
   'Splenic infarction': 'Sections show sharply demarcated area(s) of coagulative necrosis involving both red and white pulp, bordered by haemorrhage, fibrin and a zone of granulation tissue/fibrosis.',
   'Accessory spleen (splenunculus)': 'Sections show encapsulated splenic tissue composed of normal white pulp lymphoid follicles and red pulp cords and sinusoids.',
@@ -72,6 +74,42 @@ const DX_MICRO = {
   'Follicular dendritic cell sarcoma': 'Sections show a neoplasm composed of fascicles, storiform arrays and whorls of spindle-to-ovoid cells with eosinophilic cytoplasm, indistinct cell borders, vesicular nuclei and admixed small lymphocytes.'
 };
 
+const VASCULAR_MICRO = {
+  'Littoral cell angioma': 'In addition, sections show a splenic vascular lesion composed of anastomosing, blood-filled vascular channels with papillary projections lined by tall, plump endothelial cells with bland nuclei and intraluminal exfoliated histiocyte-like cells showing haemophagocytosis and haemosiderin pigment, without cytological atypia or mitotic activity, consistent with littoral cell angioma.',
+  'Sclerosing angiomatoid nodular transformation (SANT)': 'In addition, sections show a well-circumscribed, unencapsulated splenic lesion composed of multiple coalescing angiomatoid nodules embedded within concentric fibrosclerotic and myofibroblastic stroma containing scattered lymphocytes, plasma cells and haemosiderin-laden macrophages; the nodules comprise slit-like to irregular vascular spaces lined by plump endothelial cells without significant cytological atypia or mitotic activity, consistent with sclerosing angiomatoid nodular transformation (SANT).',
+  'Splenic hamartoma (splenoma)': 'In addition, sections show a well-demarcated, unencapsulated parenchymal nodule composed of disorganised red pulp elements, including slit-like sinusoids and fibrous cords with scattered lymphocytes and macrophages, lacking organised white pulp lymphoid follicles, consistent with splenic hamartoma (splenoma).',
+  'Haemangioma / lymphangioma': 'In addition, sections show a well-circumscribed benign vascular lesion composed of dilated, thin-walled channels containing blood and/or pale eosinophilic proteinaceous fluid and lined by a single layer of flattened, cytologically bland endothelial cells, consistent with a benign splenic haemangioma / lymphangioma.'
+};
+
+const VASCULAR_DX = {
+  'Littoral cell angioma': 'LITTORAL CELL ANGIOMA',
+  'Sclerosing angiomatoid nodular transformation (SANT)': 'SCLEROSING ANGIOMATOID NODULAR TRANSFORMATION (SANT)',
+  'Splenic hamartoma (splenoma)': 'SPLENIC HAMARTOMA (SPLENOMA)',
+  'Haemangioma / lymphangioma': 'BENIGN SPLENIC VASCULAR LESION (HAEMANGIOMA / LYMPHANGIOMA)'
+};
+
+const PARENCHYMAL_MICRO = {
+  'Extramedullary haematopoiesis': 'Foci of trilineage extramedullary haematopoiesis, including erythroid precursors, myeloid cells and megakaryocytes, are present within the splenic red pulp.',
+  'Non-necrotising epithelioid granulomas': 'Non-necrotising epithelioid granulomas with multinucleated giant cells are present within the splenic parenchyma.',
+  'Necrotising granulomas (ZN / GMS performed)': 'Necrotising epithelioid granulomas with central necrosis and multinucleated giant cells are identified within the splenic parenchyma; ZN and GMS special stains are performed.',
+  'Foamy / storage-type histiocytes (Gaucher-like / sea-blue)': 'Aggregates of foamy and storage-type histiocytes with finely fibrillary to pale blue-grey cytoplasm (Gaucher-like / sea-blue histiocytes) are present within the red pulp cords.',
+  'Gamna-Gandy bodies (siderotic nodules)': 'Gamna-Gandy bodies (siderotic nodules encrusted with iron and calcium pigment) are identified.',
+  'Haemophagocytosis': 'Prominent sinusoidal histiocytic haemophagocytosis is present within the red pulp.',
+  'Extensive red pulp congestion (ITP / haemolytic anaemia pattern)': 'There is extensive red pulp congestion with sinusoidal engorgement and prominent cordal macrophages, in keeping with an immune thrombocytopenia / haemolytic anaemia pattern.'
+};
+
+const MALIGNANCY_MICRO = {
+  'Suspected splenic lymphoma / lymphoproliferative disorder (see comment)': 'There is an atypical lymphoid infiltrate expanding the white pulp and/or infiltrating the red pulp, suspicious for splenic lymphoma / lymphoproliferative disorder; further immunophenotypic and ancillary work-up is required (see comment).',
+  'Metastatic carcinoma (see comment)': 'Deposits of metastatic carcinoma composed of cohesive nests and sheets of pleomorphic malignant epithelial cells with hyperchromatic nuclei and mitotic activity are identified within the splenic parenchyma (see comment).',
+  'Angiosarcoma (see comment)': 'A destructive malignant vasoformative neoplasm composed of irregular anastomosing vascular channels and solid sheets of markedly atypical spindle and epithelioid endothelial cells with hyperchromatic nuclei, frequent mitotic figures, haemorrhage and coagulative tumour necrosis is present, consistent with angiosarcoma (see comment).'
+};
+
+const MALIGNANCY_DX = {
+  'Suspected splenic lymphoma / lymphoproliferative disorder (see comment)': 'SUSPECTED SPLENIC LYMPHOMA / LYMPHOPROLIFERATIVE DISORDER (see comment)',
+  'Metastatic carcinoma (see comment)': 'METASTATIC CARCINOMA (see comment)',
+  'Angiosarcoma (see comment)': 'ANGIOSARCOMA (see comment)'
+};
+
 const BG_PHRASES = {
   'Red pulp congestion': 'red pulp congestion',
   'Subcapsular / parenchymal haemorrhage': 'subcapsular and parenchymal haemorrhage',
@@ -82,6 +120,35 @@ const BG_PHRASES = {
   'Hyaloserositis': 'capsular hyaloserositis',
   'Unremarkable white and red pulp': 'otherwise unremarkable white and red pulp'
 };
+
+function vascularDuplicatesDx(v) {
+  const vl = v.vascularLesion;
+  if (!vl || vl === 'None') return true;
+  if (vl === 'Littoral cell angioma' && v.dx === 'Littoral cell angioma') return true;
+  if (vl === 'Sclerosing angiomatoid nodular transformation (SANT)' && v.dx === 'Sclerosing angiomatoid nodular transformation (SANT)') return true;
+  if (vl === 'Splenic hamartoma (splenoma)' && v.dx === 'Splenic hamartoma') return true;
+  if (vl === 'Haemangioma / lymphangioma' && (v.dx === 'Cavernous haemangioma' || v.dx === 'Lymphangioma')) return true;
+  return false;
+}
+
+function hasActiveVascularLesion(v) {
+  return Boolean(v.vascularLesion && v.vascularLesion !== 'None' && !vascularDuplicatesDx(v));
+}
+
+function hasActiveMalignancy(v) {
+  const m = v.incidentalMalignancy;
+  if (!m || m === 'None') return false;
+  if (m === 'Angiosarcoma (see comment)' && v.dx === 'Splenic angiosarcoma') return false;
+  return true;
+}
+
+function isSpontaneousRupture(v) {
+  if (v.dx === 'Spontaneous / atraumatic rupture') return true;
+  if (v.capsule === 'Lacerated / ruptured with adherent blood clot' && v.dx !== 'Traumatic rupture / laceration') return true;
+  if (v.dx === 'Other (specify)' && /\b(spontaneous|atraumatic)\b/i.test(v.dxOther || '') && /\bruptur/i.test(v.dxOther || '')) return true;
+  const freeText = [v.macroNotes, v.morphNotes].filter(Boolean).join(' ');
+  return /\b(spontaneous|atraumatic)\s+(splenic\s+)?ruptur/i.test(freeText);
+}
 
 export function specimenName(part) {
   return PROC_SPEC[part.values.procedure] || 'Spleen, splenectomy';
@@ -120,11 +187,17 @@ export const blockKey = (part, ctx) => letteredBlockKey(part, ctx, { lettered, s
 export function microscopy(part) {
   const v = part.values;
   const out = [];
+  const hasAdditionalNeoplasm = hasActiveVascularLesion(v) || hasActiveMalignancy(v);
+
   if (v.dx === 'Other (specify)') {
     const custom = stripDot(v.dxOther);
     out.push(custom ? `Sections show splenic parenchyma with features of ${custom.toLowerCase()}.` : 'Sections show splenic parenchyma.');
   } else {
-    out.push(DX_MICRO[v.dx] || 'Sections show splenic parenchyma.');
+    let lead = DX_MICRO[v.dx] || 'Sections show splenic parenchyma.';
+    if (hasAdditionalNeoplasm) {
+      lead = lead.replace(/\s+No (?:underlying )?neoplasm is (?:identified|seen)\.$/, '');
+    }
+    out.push(lead);
   }
 
   if (v.dx === 'Epithelial (epidermoid / mesothelial) cyst' && v.cystLining) {
@@ -136,7 +209,27 @@ export function microscopy(part) {
     if (lining) out.push(lining);
   }
 
+  if (hasActiveVascularLesion(v) && VASCULAR_MICRO[v.vascularLesion]) {
+    out.push(VASCULAR_MICRO[v.vascularLesion]);
+  }
+
+  const pf = Array.isArray(v.parenchymalFeatures) ? v.parenchymalFeatures : [];
+  for (const feat of pf) {
+    if (feat === 'Extramedullary haematopoiesis' && v.dx === 'Extramedullary haematopoiesis') continue;
+    if (PARENCHYMAL_MICRO[feat]) out.push(PARENCHYMAL_MICRO[feat]);
+  }
+
+  if (hasActiveMalignancy(v) && MALIGNANCY_MICRO[v.incidentalMalignancy]) {
+    out.push(MALIGNANCY_MICRO[v.incidentalMalignancy]);
+  }
+
   const bg = (Array.isArray(v.backgroundFeatures) ? v.backgroundFeatures : [])
+    .filter((k) => {
+      if (k === 'Extramedullary haematopoiesis' && has(pf, 'Extramedullary haematopoiesis')) return false;
+      if (k === 'Gamna-Gandy bodies' && has(pf, 'Gamna-Gandy bodies (siderotic nodules)')) return false;
+      if (k === 'Red pulp congestion' && has(pf, 'Extensive red pulp congestion (ITP / haemolytic anaemia pattern)')) return false;
+      return true;
+    })
     .map((k) => BG_PHRASES[k])
     .filter(Boolean);
   if (bg.length) out.push(`The background splenic parenchyma shows ${list(bg)}.`);
@@ -163,6 +256,8 @@ export function diagnosis(part) {
   const head = `(${part.label}) ${PROC_HEAD[v.procedure] || 'SPLEEN, splenectomy'}`;
   const main = v.dx === 'Other (specify)' ? (stripDot(v.dxOther).toUpperCase() || 'SPLENIC LESION (see description)') : (DX_LINE[v.dx] || v.dx.toUpperCase());
   const lines = [main];
+  if (hasActiveVascularLesion(v) && VASCULAR_DX[v.vascularLesion]) lines.push(VASCULAR_DX[v.vascularLesion]);
+  if (hasActiveMalignancy(v) && MALIGNANCY_DX[v.incidentalMalignancy]) lines.push(MALIGNANCY_DX[v.incidentalMalignancy]);
   if (v.hilarNodeStatus === 'Reactive / unremarkable') lines.push('Splenic hilar lymph nodes: reactive, negative for tumour');
   else if (v.hilarNodeStatus === 'Involved by tumour') lines.push('Splenic hilar lymph nodes: INVOLVED BY TUMOUR');
   return renderDiagnosis(head, lines);
@@ -170,11 +265,14 @@ export function diagnosis(part) {
 
 export function flags(parts) {
   const out = [];
-  const dxs = (parts || []).map((p) => p.values?.dx);
-  if (dxs.includes('Sclerosing angiomatoid nodular transformation (SANT)')) out.push('sant');
-  if (dxs.includes('Littoral cell angioma')) out.push('lca');
-  if (dxs.includes('EBV-positive inflammatory follicular dendritic cell sarcoma')) out.push('ebvFdcs');
-  if (dxs.includes('Splenic angiosarcoma')) out.push('angiosarcoma');
+  const pushOnce = (f) => { if (!out.includes(f)) out.push(f); };
+  for (const p of (parts || [])) {
+    const v = p?.values || {};
+    if (v.dx === 'Sclerosing angiomatoid nodular transformation (SANT)' || v.vascularLesion === 'Sclerosing angiomatoid nodular transformation (SANT)') pushOnce('sant');
+    if (v.dx === 'Littoral cell angioma' || v.vascularLesion === 'Littoral cell angioma') pushOnce('lca');
+    if (v.dx === 'EBV-positive inflammatory follicular dendritic cell sarcoma') pushOnce('ebvFdcs');
+    if (v.dx === 'Splenic angiosarcoma' || v.incidentalMalignancy === 'Angiosarcoma (see comment)') pushOnce('angiosarcoma');
+  }
   return out;
 }
 
@@ -183,19 +281,22 @@ export function validate(part) {
   const { out, at, err, warn } = checks();
   const info = (m, f) => at('info', m, f);
   const ihc = Array.isArray(v.ihcDone) ? v.ihcDone : [];
+  const pf = Array.isArray(v.parenchymalFeatures) ? v.parenchymalFeatures : [];
 
   if (v.dx === 'Other (specify)' && !stripDot(v.dxOther)) err('Specify the diagnosis.', 'dxOther');
 
-  if (v.dx === 'Sclerosing angiomatoid nodular transformation (SANT)') {
+  if (v.dx === 'Sclerosing angiomatoid nodular transformation (SANT)' || v.vascularLesion === 'Sclerosing angiomatoid nodular transformation (SANT)') {
     const missing = ['CD31', 'CD34', 'CD8'].filter((m) => !has(ihc, m));
-    if (missing.length) info(`SANT confirmation typically demonstrates the triphasic vascular immunophenotype (CD34, CD31 and CD8); consider recording ${list(missing)}.`, 'ihcDone');
+    if (missing.length) {
+      info(`SANT confirmation typically demonstrates the triphasic vascular immunophenotype (CD34, CD31 and CD8, with CD68 highlighting stromal histiocytes); consider recording ${list(missing)} if confirmation is desired.`, 'ihcDone');
+    }
   }
 
-  if (v.dx === 'Littoral cell angioma') {
+  if (v.dx === 'Littoral cell angioma' || v.vascularLesion === 'Littoral cell angioma') {
     const hasEndo = has(ihc, 'CD31') || has(ihc, 'ERG');
     const hasHist = has(ihc, 'CD68') || has(ihc, 'CD163') || has(ihc, 'CD21');
     if (!hasEndo || !hasHist || !has(ihc, 'CD8')) {
-      info('Littoral cell angioma characteristically shows dual endothelial/histiocytic staining (CD31+, CD68+/CD163+/CD21+) with loss of CD8 and CD34.', 'ihcDone');
+      info('Littoral cell angioma characteristically shows dual endothelial/histiocytic staining (CD31+, CD68+/CD163+/CD21+) with loss of CD8 and CD34; consider CD8/CD31/CD34/CD68 IHC if confirmation is desired.', 'ihcDone');
     }
   }
 
@@ -210,8 +311,29 @@ export function validate(part) {
 
   if (v.dx === 'Splenic angiosarcoma') {
     if (!['CD31', 'ERG', 'CD34'].some((m) => has(ihc, m))) {
-      warn('Primary splenic angiosarcoma should be confirmed with endothelial markers (e.g. CD31, ERG, CD34).', 'ihcDone');
+      warn('Primary splenic angiosarcoma: prompt clinical communication is recommended and confirmation with endothelial markers (CD31, ERG, CD34) should be recorded.', 'ihcDone');
     }
+  }
+
+  if (v.incidentalMalignancy === 'Suspected splenic lymphoma / lymphoproliferative disorder (see comment)') {
+    warn('Suspected splenic lymphoma / lymphoproliferative disorder: consider switching to the Spleen Lymphoma synoptic template (spleen_lymphoma) and completing lymphoid IHC (e.g. CD20, CD3), flow cytometry and/or clonality work-up.', 'incidentalMalignancy');
+  }
+
+  if (v.incidentalMalignancy === 'Angiosarcoma (see comment)') {
+    warn('Angiosarcoma identified: prompt clinical communication is recommended; confirm with endothelial IHC panel (CD31, ERG, CD34).', 'incidentalMalignancy');
+  }
+
+  if (v.incidentalMalignancy === 'Metastatic carcinoma (see comment)') {
+    warn('Metastatic carcinoma identified: prompt clinical communication is recommended; perform cytokeratins (AE1/AE3) and site-directed IHC panel to determine primary origin.', 'incidentalMalignancy');
+  }
+
+  if (has(pf, 'Necrotising granulomas (ZN / GMS performed)')) {
+    info('Necrotising granulomas: ensure Ziehl-Neelsen (ZN) and Grocott methenamine silver (GMS) special stains are reviewed to exclude mycobacterial and fungal infection.', 'parenchymalFeatures');
+  }
+
+  if (isSpontaneousRupture(v)) {
+    const field = v.dx === 'Spontaneous / atraumatic rupture' ? 'dx' : (v.capsule === 'Lacerated / ruptured with adherent blood clot' ? 'capsule' : 'dx');
+    info('Spontaneous / atraumatic splenic rupture: exclude underlying EBV infection, malaria, or haematologic malignancy (consider EBER ISH and lymphoid IHC if clinically indicated).', field);
   }
 
   return out;

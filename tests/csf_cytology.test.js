@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import { loadAll, loadManifest } from '../src/registry.js';
 import { parseIntake, matchParts, presetValues } from '../src/intake.js';
 
@@ -228,3 +228,84 @@ test('golden fixtures reproduce byte-for-byte', () => {
     assert.equal(out.report, saved.report, `${file} changed; re-run with --update only after a deliberate wording change`);
   }
 });
+
+test('enrichment: csfWorkup prose, visibility, Checks, and legacy backward compatibility', () => {
+  const workupField = schema.fields.find((f) => f.id === 'csfWorkup');
+  assert.ok(workupField, 'csfWorkup field exists');
+  assert.deepEqual(workupField.default, []);
+  for (const interp of ['Negative for malignancy', 'Atypical cells present', 'Suspicious for malignancy', 'Malignant']) {
+    assert.equal(isVisible(workupField, { interpretation: interp }), true, `csfWorkup visible on ${interp}`);
+  }
+
+  // Cryptococcus on negative CSF -> prose + urgent warn Check (never leaking into report)
+  const crypto = run({
+    specimenType: 'Lumbar puncture',
+    volume: '4',
+    appearance: 'Slightly turbid',
+    cytospin: 2,
+    cellCount: '18',
+    features: ['Lymphocytes', 'Monocytes / macrophages'],
+    interpretation: 'Negative for malignancy',
+    csfWorkup: ['Encapsulated budding yeasts (Cryptococcus, GMS / mucicarmine positive)'],
+  });
+  assert.ok(!crypto.microscopy.includes('\n'), 'microscopy and CSF workup stay in one paragraph');
+  assert.ok(crypto.microscopy.includes('Encapsulated budding yeasts morphologically consistent with Cryptococcus species are identified, confirmed on GMS and mucicarmine stains.'));
+  assert.ok(crypto.issues.some((i) => i.level === 'warn' && /Cryptococcus.*urgent clinical and microbiology communication/i.test(i.message)));
+  assert.ok(!crypto.report.includes('urgent clinical and microbiology communication'), 'Checks warning never leaks into report');
+
+  // Metastatic carcinoma with cytokeratin / EpCAM on Malignant and Suspicious
+  const metaMal = run({
+    interpretation: 'Malignant',
+    malignantType: 'Metastatic carcinoma',
+    csfWorkup: ['Cytokeratin / EpCAM positive (metastatic carcinoma)'],
+  });
+  assert.ok(metaMal.microscopy.includes('Immunocytochemistry shows the malignant cells to be positive for cytokeratin / EpCAM, supporting metastatic carcinoma.'));
+
+  const metaSusp = run({
+    interpretation: 'Suspicious for malignancy',
+    malignantType: 'Metastatic carcinoma',
+    csfWorkup: ['Cytokeratin / EpCAM positive (metastatic carcinoma)'],
+  });
+  assert.ok(metaSusp.microscopy.includes('Immunocytochemistry shows the atypical cells to be positive for cytokeratin / EpCAM, supporting metastatic carcinoma.'));
+
+  // Primary CNS tumour with GFAP / OLIG2 / synaptophysin (British English "tumour")
+  const cns = run({
+    specimenType: 'Ventricular',
+    interpretation: 'Malignant',
+    malignantType: 'Primary CNS tumour',
+    primaryCnsDetail: 'high-grade glioma',
+    csfWorkup: ['GFAP / OLIG2 / synaptophysin positive (primary CNS tumour)'],
+  });
+  assert.ok(cns.microscopy.includes('Immunocytochemistry shows the malignant cells to be positive for GFAP / OLIG2 / synaptophysin, supporting a primary CNS tumour.'));
+
+  // Suspicious lymphoid without flow cytometry -> info Check; with Flow cytometry requested / lymphoid immunophenotyping -> prose & clears Check
+  const suspLymphNoFlow = run({
+    interpretation: 'Suspicious for malignancy',
+    malignantType: 'Lymphoma / leukaemic infiltrate',
+    features: ['Discohesive atypical lymphoid / blast cells'],
+    csfWorkup: [],
+  });
+  assert.ok(suspLymphNoFlow.issues.some((i) => i.level === 'info' && /flow cytometry/i.test(i.message)));
+
+  const lymphWithFlow = run({
+    interpretation: 'Malignant',
+    malignantType: 'Lymphoma / leukaemic infiltrate',
+    features: ['Discohesive atypical lymphoid / blast cells'],
+    csfWorkup: [
+      'Lymphoid immunophenotyping confirms B-cell or T-cell lineage',
+      'Flow cytometry requested',
+    ],
+  });
+  assert.ok(lymphWithFlow.microscopy.includes('Lymphoid immunophenotyping confirms B-cell or T-cell lineage. Flow cytometry immunophenotyping has been requested.'));
+  assert.ok(!lymphWithFlow.issues.some((i) => i.level === 'info' && /flow cytometry/i.test(i.message)), 'flow cytometry recorded in csfWorkup clears info reminder');
+
+  // Legacy saved case_json lacking csfWorkup generates cleanly and identically
+  const fresh = createCase(schema, 1);
+  const legacy = JSON.parse(JSON.stringify(fresh));
+  delete legacy.parts[0].values.csfWorkup;
+  const outFresh = generate(schema, generator, fresh);
+  const outLegacy = generate(schema, generator, legacy);
+  assert.equal(outLegacy.report, outFresh.report);
+  assert.deepEqual(outLegacy.issues.filter((i) => i.level === 'error'), []);
+});
+
