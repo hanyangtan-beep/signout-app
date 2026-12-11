@@ -2,10 +2,14 @@
 // EBUS mass and EBUS lymph node cores). WHO 5th edition small-biopsy terminology.
 // Protected by tests/lung.test.js.
 
+import { stripDot, checks } from './_house.js';
+
 const NP = 'Not performed';
 const has = (v) => v && v !== NP && v !== 'None' && v !== 'Absent';
 
 export const isNode = (v) => v.specimenType === 'EBUS lymph node core biopsy';
+const tissueWord = (v) => (isNode(v) ? 'lymphoid tissue' : 'tissue');
+const isBasaloidScc = (v) => v.sccSubtype === 'Basaloid' || v.sccType === 'Basaloid';
 
 const MUCINOUS = 'Invasive mucinous';
 const joinAnd = (a) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
@@ -105,20 +109,90 @@ const ORGANISM = {
   'Other (specify in notes)': 'Organisms are identified (see additional notes).'
 };
 
+const ADENO_FEATURE_TEXT = {
+  'Cribriform / complex glandular pattern': 'cribriform and complex fused glandular architecture',
+  'Signet-ring cell features': 'signet-ring cell features with intracytoplasmic mucin vacuoles displacing the nuclei',
+  'Clear cell features': 'foci of clear cell change with abundant clear cytoplasm',
+  'Enteric-like morphology': 'enteric-like glands lined by tall columnar pseudostratified cells with eosinophilic cytoplasm and luminal necrotic debris',
+  'Spread through air spaces (STAS-like clusters)': 'detached tumour cell clusters within adjacent alveolar air spaces (STAS-like clusters)'
+};
+
+function adenoNuclearClause(v) {
+  if (v.nuclearAtypia === 'Mild to moderate') return ', with mild to moderate nuclear atypia, inconspicuous to small nucleoli and occasional mitoses';
+  if (v.nuclearAtypia === 'Marked pleomorphism') return ', with markedly pleomorphic, enlarged hyperchromatic nuclei, prominent nucleoli and frequent mitoses';
+  return ', with enlarged hyperchromatic nuclei, prominent nucleoli and mitoses';
+}
+
 const TUMOUR = {
   Adenocarcinoma: (v) => (isMucinous(v)
-    ? `The ${isNode(v) ? 'lymphoid tissue' : 'tissue'} is infiltrated by adenocarcinoma composed of tall columnar and goblet-like cells with abundant apical mucin and basally located, mildly atypical nuclei, growing along alveolar walls and in glands with extracellular mucin, in keeping with invasive mucinous adenocarcinoma.`
-    : `The ${isNode(v) ? 'lymphoid tissue is infiltrated' : 'tissue is infiltrated'} by adenocarcinoma composed of atypical glandular cells${patternPhrase(v)}, with enlarged hyperchromatic nuclei, prominent nucleoli and mitoses.`),
-  'Squamous cell carcinoma': (v) => `The tissue is infiltrated by ${(v.sccType || 'non-keratinising').toLowerCase()} squamous cell carcinoma composed of nests of atypical polygonal cells with ${v.sccType === 'Keratinising' ? 'keratinisation, intercellular bridges' : 'dense eosinophilic cytoplasm'} and hyperchromatic nuclei.`,
+    ? `The ${tissueWord(v)} is infiltrated by adenocarcinoma composed of tall columnar and goblet-like cells with abundant apical mucin and basally located, ${v.nuclearAtypia === 'Marked pleomorphism' ? 'markedly pleomorphic nuclei' : 'mildly atypical nuclei'}, growing along alveolar walls and in glands with extracellular mucin, in keeping with invasive mucinous adenocarcinoma.`
+    : `The ${tissueWord(v)} is infiltrated by adenocarcinoma composed of atypical glandular cells${patternPhrase(v)}${adenoNuclearClause(v)}.`),
+  'Squamous cell carcinoma': (v) => {
+    const grade = v.sccGrade && v.sccGrade !== 'Not specified' ? `${v.sccGrade.toLowerCase()} ` : '';
+    if (isBasaloidScc(v)) {
+      const nec = v.tumourNecrosis && v.tumourNecrosis !== 'Not stated' ? '' : ', comedo-type necrosis';
+      return `The ${tissueWord(v)} is infiltrated by ${grade}basaloid squamous cell carcinoma composed of solid lobules and nests of small to intermediate-sized basaloid cells with scant cytoplasm, high nuclear-to-cytoplasmic ratio, prominent peripheral palisading${nec} and frequent mitoses.`;
+    }
+    const type = (v.sccType || 'Non-keratinising').toLowerCase();
+    const cyto = v.sccType === 'Keratinising' ? 'keratinisation, intercellular bridges' : 'dense eosinophilic cytoplasm';
+    return `The ${tissueWord(v)} is infiltrated by ${grade}${type} squamous cell carcinoma composed of nests of atypical polygonal cells with ${cyto} and hyperchromatic nuclei.`;
+  },
+  'Adenosquamous carcinoma': (v) => `The ${tissueWord(v)} is infiltrated by carcinoma showing both malignant glandular and squamous components, with atypical mucin-producing glands alongside nests of polygonal squamous cells with dense eosinophilic cytoplasm, intercellular bridges and foci of keratinisation; definitive classification as adenosquamous carcinoma requires examination of the resection specimen.`,
+  'Pleomorphic / sarcomatoid carcinoma': (v) => `The ${tissueWord(v)} is infiltrated by a poorly differentiated malignant neoplasm composed of pleomorphic malignant spindle cells and/or bizarre neoplastic giant cells alongside an epithelial non-small cell carcinoma component, favouring carcinoma with sarcomatoid features; definitive classification as pleomorphic carcinoma requires examination of the resection specimen.`,
+  'SMARCA4-deficient undifferentiated tumour': (v) => `The ${tissueWord(v)} is infiltrated by diffuse sheets of discohesive large epithelioid and rhabdoid cells with vesicular nuclei, prominent nucleoli, brisk mitotic activity${v.tumourNecrosis && v.tumourNecrosis !== 'Not stated' ? '' : ' and geographic necrosis'}, without glandular or squamous differentiation.`,
   'Non-small cell carcinoma, favour adenocarcinoma': () => 'The tissue is infiltrated by non-small cell carcinoma composed of nests and cords of atypical cells with moderate cytoplasm, enlarged pleomorphic nuclei and mitoses, without definite glandular or squamous differentiation on morphology.',
   'Non-small cell carcinoma, favour squamous cell carcinoma': () => 'The tissue is infiltrated by non-small cell carcinoma composed of nests of atypical cells with moderate eosinophilic cytoplasm, enlarged pleomorphic nuclei and mitoses, without definite glandular or squamous differentiation on morphology.',
   'Non-small cell carcinoma, not further classifiable': () => 'The tissue is infiltrated by non-small cell carcinoma composed of nests of atypical cells with enlarged pleomorphic nuclei and mitoses, without definite glandular or squamous differentiation on morphology.',
   'Small cell carcinoma': () => 'The tissue is infiltrated by sheets of small to intermediate-sized cells with scant cytoplasm, finely granular chromatin, inconspicuous nucleoli, nuclear moulding, frequent mitoses, apoptotic bodies and crush artefact, in keeping with small cell carcinoma.',
-  'Large cell neuroendocrine carcinoma': () => 'The tissue is infiltrated by nests and trabeculae of large cells with moderate cytoplasm, vesicular chromatin, prominent nucleoli, frequent mitoses and necrosis, with organoid and rosette-like architecture, in keeping with large cell neuroendocrine carcinoma.',
-  'Carcinoid / neuroendocrine tumour': (v) => `The tissue is infiltrated by a neuroendocrine tumour composed of organoid nests and trabeculae of uniform cells with moderate granular cytoplasm and finely granular chromatin${v.carcinoidType === 'Atypical carcinoid' ? ', with increased mitoses and focal necrosis' : v.carcinoidType === 'Typical carcinoid' ? ', without necrosis and with rare mitoses' : ''}.`,
+  'Large cell neuroendocrine carcinoma': (v) => {
+    const nec = v.tumourNecrosis && v.tumourNecrosis !== 'Not stated' ? '' : ' and necrosis';
+    return `The ${tissueWord(v)} is infiltrated by nests and trabeculae of large cells with moderate cytoplasm, vesicular chromatin, prominent nucleoli${nec ? `, frequent mitoses${nec}` : ' and frequent mitoses'}, with organoid and rosette-like architecture, in keeping with large cell neuroendocrine carcinoma.`;
+  },
+  'Carcinoid / neuroendocrine tumour': (v) => {
+    const mit = stripDot(v.carcinoidMitoses);
+    const necSet = v.tumourNecrosis && v.tumourNecrosis !== 'Not stated';
+    let tail = '';
+    if (v.carcinoidType === 'Atypical carcinoid') {
+      if (mit && necSet) tail = `, with a mitotic count of ${mit}`;
+      else if (mit) tail = `, with focal necrosis and a mitotic count of ${mit}`;
+      else if (necSet) tail = ', with increased mitoses';
+      else tail = ', with increased mitoses and focal necrosis';
+    } else if (v.carcinoidType === 'Typical carcinoid') {
+      const omitNoNec = v.tumourNecrosis === 'Focal' || v.tumourNecrosis === 'Extensive / geographic';
+      if (mit && omitNoNec) tail = `, with a mitotic count of ${mit}`;
+      else if (mit) tail = `, without necrosis and with a mitotic count of ${mit}`;
+      else if (omitNoNec) tail = ', with rare mitoses';
+      else tail = ', without necrosis and with rare mitoses';
+    } else if (mit) {
+      tail = `, with a mitotic count of ${mit}`;
+    }
+    return `The ${tissueWord(v)} is infiltrated by a neuroendocrine tumour composed of organoid nests and trabeculae of uniform cells with moderate granular cytoplasm and finely granular chromatin${tail}.`;
+  },
   'Metastatic carcinoma': (v) => `The tissue is infiltrated by carcinoma with morphology ${(v.metastasisPrimary || '').trim() ? `in keeping with metastasis from a ${v.metastasisPrimary.trim()} primary` : 'favouring a metastasis'}.`,
   'Atypical cells suspicious for carcinoma': () => 'Scattered clusters of atypical cells with enlarged hyperchromatic nuclei and increased nuclear to cytoplasmic ratio are present, suspicious for carcinoma, but the amount of tissue and crush artefact preclude a definite diagnosis.'
 };
+
+function tumourModifiers(v) {
+  const out = [];
+  if (v.neoplasia === 'Adenocarcinoma') {
+    const feats = (Array.isArray(v.adenoFeatures) ? v.adenoFeatures : [])
+      .map((f) => ADENO_FEATURE_TEXT[f])
+      .filter(Boolean);
+    if (feats.length) out.push(`Additional morphological features include ${joinAnd(feats)}.`);
+  }
+  if (v.tumourNecrosis === 'Absent') {
+    if (!(v.neoplasia === 'Carcinoid / neuroendocrine tumour' && v.carcinoidType === 'Typical carcinoid')) {
+      out.push('No tumour necrosis is identified.');
+    }
+  } else if (v.tumourNecrosis === 'Focal') {
+    out.push('Focal tumour necrosis is present.');
+  } else if (v.tumourNecrosis === 'Extensive / geographic') {
+    out.push('Extensive geographic tumour necrosis is present.');
+  }
+  if (v.lviBiopsy === 'Present') out.push('Lymphovascular invasion is present.');
+  else if (v.lviBiopsy === 'Not identified') out.push('Lymphovascular invasion is not identified.');
+  return out;
+}
 
 function ihcSentence(v) {
   const pos = [];
@@ -140,6 +214,11 @@ function ihcSentence(v) {
   if (neg.length) bits.push(`negative for ${join(neg)}`);
   const s = [];
   if (bits.length) s.push(`On immunohistochemistry, the atypical cells are ${bits.join(', ')}.`);
+  if (v.smarca4 === 'Loss (deficient)') {
+    s.push(`${bits.length ? '' : 'On immunohistochemistry, '}SMARCA4 (BRG1) shows loss of nuclear expression in the tumour cells.`);
+  } else if (v.smarca4 === 'Retained') {
+    s.push(`${bits.length ? '' : 'On immunohistochemistry, '}SMARCA4 (BRG1) nuclear expression is retained.`);
+  }
   if (v.ki67) s.push(`The Ki-67 proliferation index is approximately ${v.ki67}%.`);
   if ((v.ihcOther || '').trim()) s.push(v.ihcOther.trim().replace(/[.;]\s*$/, '') + '.');
   return s;
@@ -169,6 +248,7 @@ export function microscopy(part) {
     s.push(`Sections show ${n}lymphoid tissue${v.nodeTissue === 'Lymphoid tissue and bronchial mucosa' ? ' and fragments of bronchial mucosa' : ''}.`);
     if (v.nodeFinding === 'Metastatic carcinoma' && TUMOUR[v.neoplasia]) {
       s.push(TUMOUR[v.neoplasia](v));
+      s.push(...tumourModifiers(v));
       s.push(...ihcSentence(v));
     } else if (v.nodeFinding === 'Metastatic carcinoma') {
       s.push('The lymphoid tissue is infiltrated by metastatic carcinoma.');
@@ -185,6 +265,7 @@ export function microscopy(part) {
     s.push(`Sections show ${n}${TISSUE[v.tissue] || 'bronchial mucosa'}.`);
     if (hasTumour(v)) {
       s.push(TUMOUR[v.neoplasia](v));
+      s.push(...tumourModifiers(v));
       s.push(...ihcSentence(v));
     }
     if (BENIGN[v.benign]) s.push(BENIGN[v.benign]);
@@ -213,7 +294,14 @@ export function microscopy(part) {
 
 const DX = {
   Adenocarcinoma: (v) => (isMucinous(v) ? 'INVASIVE MUCINOUS ADENOCARCINOMA' : `ADENOCARCINOMA${patternDx(v)}`),
-  'Squamous cell carcinoma': (v) => `SQUAMOUS CELL CARCINOMA, ${(v.sccType || 'non-keratinising').toLowerCase()} type`,
+  'Squamous cell carcinoma': (v) => {
+    const type = isBasaloidScc(v) ? 'basaloid' : (v.sccType || 'Non-keratinising').toLowerCase();
+    const grade = v.sccGrade && v.sccGrade !== 'Not specified' ? `, ${v.sccGrade.toLowerCase()}` : '';
+    return `SQUAMOUS CELL CARCINOMA, ${type} type${grade}`;
+  },
+  'Adenosquamous carcinoma': () => 'NON-SMALL CELL CARCINOMA with glandular and squamous differentiation (possible adenosquamous carcinoma; definitive classification requires resection)',
+  'Pleomorphic / sarcomatoid carcinoma': () => 'NON-SMALL CELL CARCINOMA with spindle and/or giant cell features (possible pleomorphic carcinoma; definitive classification requires resection)',
+  'SMARCA4-deficient undifferentiated tumour': () => 'THORACIC SMARCA4-DEFICIENT UNDIFFERENTIATED TUMOUR',
   'Non-small cell carcinoma, favour adenocarcinoma': (v) => `NON-SMALL CELL CARCINOMA, favour adenocarcinoma${ihcTag(v)}`,
   'Non-small cell carcinoma, favour squamous cell carcinoma': (v) => `NON-SMALL CELL CARCINOMA, favour squamous cell carcinoma${ihcTag(v)}`,
   'Non-small cell carcinoma, not further classifiable': () => 'NON-SMALL CELL CARCINOMA, not otherwise specified',
@@ -314,4 +402,60 @@ export function summary(parts, ctx) {
   return `SUMMARY: ${bits.join('; ')}.`;
 }
 
-export default { specimenName, microscopy, diagnosis, summary };
+// ---------- checks ----------
+
+const NSCLC_SUBTYPE_NEEDED = [
+  'Non-small cell carcinoma, favour adenocarcinoma',
+  'Non-small cell carcinoma, favour squamous cell carcinoma',
+  'Non-small cell carcinoma, not further classifiable'
+];
+
+const HIGH_GRADE_NEC = [
+  'Small cell carcinoma',
+  'Large cell neuroendocrine carcinoma'
+];
+
+/** Clinical Checks (surfaced in the Checks panel only; never printed in report prose). */
+export function validate(part) {
+  const v = part.values;
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+  if (!hasTumour(v)) return out;
+
+  if (v.neoplasia === 'Adenocarcinoma' && v.p40 === 'Positive' && v.ttf1 === 'Negative') {
+    warn('Adenocarcinoma selected, but immunohistochemistry is p40 positive and TTF-1 negative; review morphology and IHC discordance for squamous cell carcinoma or adenosquamous differentiation.', 'p40');
+  }
+  if (v.neoplasia === 'Squamous cell carcinoma' && v.ttf1 === 'Positive' && v.p40 === 'Negative') {
+    warn('Squamous cell carcinoma selected, but immunohistochemistry is TTF-1 positive and p40 negative; review morphology and IHC discordance for adenocarcinoma or adenosquamous differentiation.', 'ttf1');
+  }
+  if (NSCLC_SUBTYPE_NEEDED.includes(v.neoplasia) && (!v.ttf1 || v.ttf1 === NP) && (!v.p40 || v.p40 === NP)) {
+    info('Neither TTF-1 nor p40 is recorded; consider a minimal IHC panel (TTF-1 and p40) to refine lineage while preserving tissue for PD-L1 and molecular testing.', 'ttf1');
+  }
+  if (HIGH_GRADE_NEC.includes(v.neoplasia) && (!v.neMarkers || v.neMarkers === NP) && !String(v.ki67 || '').trim()) {
+    info('Neither neuroendocrine markers (synaptophysin / chromogranin / INSM1) nor Ki-67 is recorded; consider confirmatory neuroendocrine IHC and Ki-67 if needed.', 'neMarkers');
+  }
+  if (v.neoplasia === 'Carcinoid / neuroendocrine tumour' && v.carcinoidType === 'Typical carcinoid') {
+    const ki = parseFloat(v.ki67);
+    const highKi67 = Number.isFinite(ki) && ki > 20;
+    const extNecrosis = v.tumourNecrosis === 'Extensive / geographic';
+    if (highKi67 || extNecrosis) {
+      const reasons = [];
+      if (highKi67) reasons.push(`Ki-67 is ${v.ki67}% (>20%)`);
+      if (extNecrosis) reasons.push('extensive / geographic tumour necrosis is recorded');
+      warn(`Typical carcinoid selected, but ${reasons.join(' and ')}; review for atypical carcinoid or high-grade neuroendocrine carcinoma.`, highKi67 ? 'ki67' : 'tumourNecrosis');
+    }
+  }
+  if (v.neoplasia === 'Adenosquamous carcinoma') {
+    info('Adenosquamous carcinoma cannot be definitively diagnosed on a small biopsy (WHO 2021 requires >=10% of each component on resection); definitive classification requires the resection specimen.', 'neoplasia');
+  }
+  if (v.neoplasia === 'Pleomorphic / sarcomatoid carcinoma') {
+    info('Pleomorphic / sarcomatoid carcinoma cannot be definitively classified on a small biopsy (WHO 2021 requires >=10% spindle and/or giant cell component on resection); definitive classification requires the resection specimen.', 'neoplasia');
+  }
+  if (v.neoplasia === 'SMARCA4-deficient undifferentiated tumour' && v.smarca4 !== 'Loss (deficient)') {
+    warn('SMARCA4-deficient undifferentiated tumour selected, but SMARCA4 (BRG1) loss is not recorded; confirm SMARCA4 (BRG1) IHC loss.', 'smarca4');
+  }
+
+  return out;
+}
+
+export default { specimenName, microscopy, diagnosis, summary, validate };

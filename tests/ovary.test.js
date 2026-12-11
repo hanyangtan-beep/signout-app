@@ -1,7 +1,7 @@
 // Phase 4b: ovarian cyst / cystectomy / benign adnexa template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/ovary.js';
 import { sizePhrase, wallPhrase, totalBlocks, diagnosisHeader } from '../generators/ovary.js';
 import { schemaSync } from './_schema.js';
@@ -234,4 +234,100 @@ test('borderline / carcinoma options give a short diagnosis line and the QMH ova
 test('additional notes are appended to the microscopy', () => {
   const r = run(one({ additionalNotes: 'A small inclusion cyst is also noted.' }));
   assert.ok(r.microscopy.endsWith('There is no evidence of malignancy. A small inclusion cyst is also noted.'));
+});
+
+test('progressive morphology fields: defaults and showIf visibility', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  assert.deepEqual(field('borderlineFeatures').default, []);
+  assert.equal(field('caSubtype').default, 'Not specified');
+  assert.deepEqual(field('teratomaFeatures').default, []);
+
+  assert.equal(isVisible(field('borderlineFeatures'), { cystType: 'Serous cystadenoma' }), false);
+  assert.equal(isVisible(field('borderlineFeatures'), { cystType: 'Borderline tumour – see comment' }), true);
+  assert.equal(isVisible(field('caSubtype'), { cystType: 'Borderline tumour – see comment' }), false);
+  assert.equal(isVisible(field('caSubtype'), { cystType: 'Carcinoma – see comment' }), true);
+  assert.equal(isVisible(field('teratomaFeatures'), { cystType: 'Endometriotic cyst' }), false);
+  assert.equal(isVisible(field('teratomaFeatures'), { cystType: 'Mature cystic teratoma' }), true);
+});
+
+test('borderlineFeatures appends WHO 2020 morphology sentences cleanly', () => {
+  const r = run(one({
+    cystType: 'Borderline tumour – see comment',
+    borderlineFeatures: ['Microinvasion (<5 mm)', 'Micropapillary / cribriform pattern', 'Surface involvement', 'Intraepithelial carcinoma', 'Capsular rupture / surface mucin']
+  }));
+  assert.ok(r.microscopy.includes('Focal stromal microinvasion by small clusters and single cells with abundant eosinophilic cytoplasm is identified without confluent destructive stromal invasion.'));
+  assert.ok(r.microscopy.includes('Areas of elongated, non-hierarchical micropapillary and cribriform proliferation are present.'));
+  assert.ok(r.microscopy.includes('Exophytic tumour involvement of the ovarian surface is identified.'));
+  assert.ok(r.microscopy.includes('Foci of marked nuclear atypia with architectural complexity confined to the epithelium (intraepithelial carcinoma) are present.'));
+  assert.ok(r.microscopy.includes('Capsular disruption with extravasated mucin involving the ovarian surface is present.'));
+  assert.ok(r.microscopy.endsWith('Features are those of a borderline tumour; see comment.'));
+  assert.ok(!r.microscopy.includes('ovary_ft_peritoneum'));
+  assert.ok(!r.microscopy.includes('SATB2'));
+});
+
+test('caSubtype produces histotype-specific carcinoma microscopy and aligned diagnosis', () => {
+  const cases = [
+    ['High-grade serous carcinoma', 'slit-like glandular spaces', 'HIGH-GRADE SEROUS CARCINOMA; see comment'],
+    ['Low-grade serous carcinoma', 'psammoma bodies', 'LOW-GRADE SEROUS CARCINOMA; see comment'],
+    ['Endometrioid carcinoma', 'back-to-back and cribriform endometrioid-type glands', 'ENDOMETRIOID CARCINOMA; see comment'],
+    ['Clear cell carcinoma', 'hyalinised fibrovascular cores', 'CLEAR CELL CARCINOMA; see comment'],
+    ['Mucinous carcinoma', 'luminal necrotic debris', 'MUCINOUS CARCINOMA; see comment']
+  ];
+  for (const [sub, needle, dxEnd] of cases) {
+    const r = run(one({ cystType: 'Carcinoma – see comment', caSubtype: sub }));
+    assert.ok(r.microscopy.includes(needle), `${sub} microscopy includes ${needle}`);
+    assert.ok(r.diagnosis.endsWith(dxEnd), `${sub} diagnosis ends with ${dxEnd}`);
+    assert.ok(!r.microscopy.includes('ovary_ft_peritoneum'));
+  }
+});
+
+test('teratomaFeatures enriches mature tissue elements without altering default wording', () => {
+  const single = run(one({ cystType: 'Mature cystic teratoma', teratomaFeatures: ['Mature neural / glial tissue'] }));
+  assert.ok(single.microscopy.includes('Additional mature tissue elements include mature neuroglial tissue. No immature neuroepithelial tissue is seen.'));
+
+  const multi = run(one({
+    cystType: 'Mature cystic teratoma',
+    teratomaFeatures: ['Mature neural / glial tissue', 'Thyroid tissue (struma ovarii)', 'Cartilage and bone', 'Respiratory / gastrointestinal epithelium']
+  }));
+  assert.ok(multi.microscopy.includes('mature neuroglial tissue, mature thyroid tissue (struma ovarii), mature hyaline cartilage and bone, as well as respiratory-type and gastrointestinal-type epithelium.'));
+  assert.ok(multi.microscopy.includes('No immature neuroepithelial tissue is seen.'));
+});
+
+test('validate() Checks for borderline, carcinoma, mucinous tumours and teratoma with neural/glial tissue', () => {
+  const mk = (values) => ({ label: 'A', values });
+  assert.deepEqual(gen.validate(mk({ cystType: 'Endometriotic cyst' })), []);
+  assert.deepEqual(gen.validate(mk({ cystType: 'Mature cystic teratoma', teratomaFeatures: ['Cartilage and bone'] })), []);
+
+  // Borderline high-risk features -> ovary_ft_peritoneum synoptic info
+  for (const feat of ['Micropapillary / cribriform pattern', 'Surface involvement', 'Microinvasion (<5 mm)']) {
+    const iss = gen.validate(mk({ cystType: 'Borderline tumour – see comment', borderlineFeatures: [feat] }));
+    assert.ok(iss.some((i) => i.level === 'info' && /ovary_ft_peritoneum/.test(i.message)), feat);
+  }
+
+  // Mucinous borderline -> GI/appendiceal exclusion & IHC reminder
+  const mucB = gen.validate(mk({ cystType: 'Borderline tumour – see comment', contents: 'Mucinous material' }));
+  assert.ok(mucB.some((i) => i.level === 'info' && /CK7, CK20, CDX2, SATB2/.test(i.message)));
+
+  const mucBSurf = gen.validate(mk({ cystType: 'Borderline tumour – see comment', borderlineFeatures: ['Capsular rupture / surface mucin'] }));
+  assert.ok(mucBSurf.some((i) => i.level === 'info' && /CK7, CK20, CDX2, SATB2/.test(i.message)));
+
+  // Carcinoma -> ovary_ft_peritoneum synoptic info; mucinous carcinoma adds metastasis exclusion info
+  const ca = gen.validate(mk({ cystType: 'Carcinoma – see comment', caSubtype: 'High-grade serous carcinoma' }));
+  assert.ok(ca.some((i) => i.level === 'info' && /ovary_ft_peritoneum/.test(i.message)));
+  assert.ok(!ca.some((i) => /SATB2/.test(i.message)));
+
+  const mucCa = gen.validate(mk({ cystType: 'Carcinoma – see comment', caSubtype: 'Mucinous carcinoma' }));
+  assert.ok(mucCa.some((i) => i.level === 'info' && /ovary_ft_peritoneum/.test(i.message)));
+  assert.ok(mucCa.some((i) => i.level === 'info' && /CK7, CK20, CDX2, SATB2/.test(i.message)));
+
+  // Teratoma with neural/glial tissue -> solid-area sampling reminder
+  const ter = gen.validate(mk({ cystType: 'Mature cystic teratoma', teratomaFeatures: ['Mature neural / glial tissue'] }));
+  assert.ok(ter.some((i) => i.level === 'info' && /immature neuroectoderm/i.test(i.message)));
+
+  // Engine wires validate() into issues and keeps guidance out of report text
+  const out = run(one({ cystType: 'Carcinoma – see comment', caSubtype: 'Mucinous carcinoma' }));
+  assert.ok(out.issues.some((i) => /ovary_ft_peritoneum/.test(i.message)));
+  assert.ok(out.issues.some((i) => /SATB2/.test(i.message)));
+  assert.ok(!out.report.includes('SATB2'));
+  assert.ok(!out.report.includes('ovary_ft_peritoneum'));
 });

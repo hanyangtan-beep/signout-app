@@ -19,6 +19,8 @@
 // adds the comment pointing to the QMH bladder cancer template; no cystectomy staging is built here.
 // Wording is protected by tests/turbt.test.js — change it only deliberately.
 
+import { checks } from './_house.js';
+
 const num = (v) => {
   const n = parseFloat(String(v ?? '').trim());
   return Number.isFinite(n) ? n : null;
@@ -45,6 +47,12 @@ export const LG = 'Low grade papillary urothelial carcinoma';
 export const HG = 'High grade papillary urothelial carcinoma';
 export const CIS_ONLY = 'Urothelial carcinoma in situ';
 export const NONPAP = 'Invasive urothelial carcinoma, non-papillary';
+export const INV_PAPILLOMA = 'Inverted urothelial papilloma';
+export const INV_LG = 'Inverted papillary urothelial carcinoma, low grade';
+export const INV_HG = 'Inverted papillary urothelial carcinoma, high grade';
+export const PURE_SCC = 'Pure squamous cell carcinoma';
+export const PURE_ADENO = 'Pure adenocarcinoma (specify subtype in notes)';
+export const PURE_SCNEC = 'Pure small cell neuroendocrine carcinoma';
 
 export const INV_TA = 'No invasion (pTa)';
 export const INV_T1 = 'Lamina propria invasion (pT1)';
@@ -55,15 +63,19 @@ export const MP_ABSENT = 'Not represented';
 export const MP_INVOLVED = 'Present and involved';
 
 export const hasNeoplasm = (v) => !!v.neoplasm && v.neoplasm !== NEOPLASM_NONE;
-/** Carcinomas that can invade (the papilloma / PUNLMP / CIS-only options are non-invasive by definition). */
-export const isCarcinoma = (v) => [LG, HG, NONPAP].includes(v.neoplasm);
+/** Carcinomas that can invade (the papilloma / inverted papilloma / PUNLMP / CIS-only options are non-invasive by definition). */
+export const isCarcinoma = (v) => [LG, HG, NONPAP, INV_LG, INV_HG, PURE_SCC, PURE_ADENO, PURE_SCNEC].includes(v.neoplasm);
+/** Non-papillary invasive carcinomas that are at least pT1 by definition. */
+export const isInvasiveOnly = (v) => [NONPAP, PURE_SCC, PURE_ADENO, PURE_SCNEC].includes(v.neoplasm);
+/** High-grade carcinomas (for repeat TURBT / muscularis propria adequacy checks). */
+export const isHighGradeCarcinoma = (v) => [HG, NONPAP, INV_HG, PURE_SCC, PURE_ADENO, PURE_SCNEC].includes(v.neoplasm);
 export const mpInvolved = (v) => isCarcinoma(v) && (v.invasion === INV_T2 || v.muscularisPropria === MP_INVOLVED);
 
-/** Effective invasion level for a carcinoma: 'ta' | 't1' | 't2'. Non-papillary invasive carcinoma is at least pT1. */
+/** Effective invasion level for a carcinoma: 'ta' | 't1' | 't2'. Non-papillary invasive carcinomas are at least pT1. */
 export function invasionLevel(v) {
   if (!isCarcinoma(v)) return 'ta';
   if (mpInvolved(v)) return 't2';
-  if (v.invasion === INV_T1 || v.neoplasm === NONPAP) return 't1';
+  if (v.invasion === INV_T1 || isInvasiveOnly(v)) return 't1';
   return 'ta';
 }
 
@@ -183,7 +195,13 @@ const NEOPLASM_MICRO = {
   [LG]: `${PAPILLARY_OPEN}thickened urothelium showing an overall orderly appearance with mild variation in nuclear size, shape and polarity; mitoses are infrequent.`,
   [HG]: `${PAPILLARY_OPEN}urothelium showing marked architectural and cytological disorder, with loss of polarity, nuclear pleomorphism and frequent mitoses.`,
   [CIS_ONLY]: 'Sections show fragments of bladder mucosa in which the flat urothelium shows marked cytological atypia with nuclear enlargement, pleomorphism, hyperchromasia and loss of polarity extending through the full thickness of the epithelium, in keeping with urothelial carcinoma in situ.',
-  [NONPAP]: 'Sections show fragments of bladder wall infiltrated by nests and cords of malignant urothelial cells with marked nuclear pleomorphism and frequent mitoses; no papillary component is identified.'
+  [NONPAP]: 'Sections show fragments of bladder wall infiltrated by nests and cords of malignant urothelial cells with marked nuclear pleomorphism and frequent mitoses; no papillary component is identified.',
+  [INV_PAPILLOMA]: 'Sections show fragments of bladder wall with an endophytic urothelial neoplasm composed of smooth-contoured anastomosing cords and trabeculae of cytologically bland urothelium with peripheral palisading and central streaming, without significant atypia or brisk mitotic activity, in keeping with inverted urothelial papilloma.',
+  [INV_LG]: 'Sections show fragments of bladder wall with an endophytic papillary urothelial neoplasm composed of thickened, irregular anastomosing cords and trabeculae lined by urothelium showing an overall orderly appearance with mild variation in nuclear size, shape and polarity; mitoses are infrequent.',
+  [INV_HG]: 'Sections show fragments of bladder wall with an endophytic papillary urothelial neoplasm composed of broad, irregular anastomosing cords and nests of urothelium showing marked architectural and cytological disorder, with loss of polarity, nuclear pleomorphism and frequent mitoses.',
+  [PURE_SCC]: 'Sections show fragments of bladder wall infiltrated by nests and sheets of malignant squamous cells showing keratinisation, keratin pearls and intercellular bridges, with moderate to marked nuclear pleomorphism and mitotic activity; no conventional urothelial carcinoma component is identified.',
+  [PURE_ADENO]: 'Sections show fragments of bladder wall infiltrated by malignant neoplastic glands lined by atypical columnar epithelial cells with nuclear stratification, hyperchromasia, mitotic activity and luminal mucin production; no conventional urothelial carcinoma component is identified.',
+  [PURE_SCNEC]: 'Sections show fragments of bladder wall infiltrated by sheets and nests of small hyperchromatic tumour cells with scant cytoplasm, stippled chromatin, nuclear moulding, crush artefact, brisk mitotic activity and frequent apoptosis and necrosis; no conventional urothelial carcinoma component is identified.'
 };
 
 const DIVERGENT = { Squamous: 'squamous', Glandular: 'glandular' };
@@ -204,6 +222,63 @@ export function variantSentence(v) {
   if (div.length) bits.push(`${listJoin(div)} divergent differentiation`);
   if (sub.length) bits.push(listJoin(sub));
   return bits.length ? `The tumour shows ${listJoin(bits)}.` : '';
+}
+
+const VARIANT_MORPH = {
+  Squamous: 'The squamous component exhibits areas of keratinisation and intercellular bridges.',
+  Glandular: 'The glandular component forms true malignant glandular lumina containing mucin.',
+  Micropapillary: 'The micropapillary component comprises small tight clusters and delicate papillary tufts without fibrovascular cores lying within prominent retraction spaces.',
+  Nested: 'The nested component consists of deceptively bland nests and tubules of urothelial cells infiltrating deeply with subtle basal atypia.',
+  Plasmacytoid: 'The plasmacytoid component comprises discohesive infiltrative tumour cells with eccentric nuclei and eosinophilic cytoplasm permeating the wall in single-file cords and sheets.',
+  Sarcomatoid: 'The sarcomatoid component comprises a pleomorphic malignant spindle cell proliferation admixed with the urothelial carcinoma.',
+  'Small cell': 'The small cell neuroendocrine carcinoma component forms sheets of small hyperchromatic cells with scant cytoplasm, nuclear moulding, high mitotic activity and frequent necrosis.'
+};
+
+/** Histological detail sentences for selected variant / divergent components (appended after LVI to preserve legacy variantSentence wording). */
+export function variantMorphologySentence(v) {
+  const list = Array.isArray(v.variant) ? v.variant : [];
+  return list.map((x) => VARIANT_MORPH[x]).filter(Boolean).join(' ');
+}
+
+const T1_EXTENT_MICRO = {
+  'Focal / microinvasive (superficial lamina propria)': 'Lamina propria invasion is focal and superficial (microinvasive).',
+  'Extensive (deep lamina propria / beyond muscularis mucosae)': 'Lamina propria invasion is extensive, involving the deep lamina propria beyond the level of the muscularis mucosae.'
+};
+
+const NECROSIS_MICRO = {
+  Absent: 'No tumour necrosis is identified.',
+  Focal: 'Focal tumour necrosis is present.',
+  Extensive: 'Extensive tumour necrosis is present.'
+};
+
+const GROWTH_FEATURE_MICRO = {
+  'Inverted growth component': 'An inverted (endophytic) growth component is present.',
+  'Prominent cautery / crush artefact': 'Prominent cautery and crush artefact is present, partially limiting histological evaluation.',
+  'von Brunn nest involvement': 'There is tumour involvement of von Brunn nests.'
+};
+
+const IHC_PHRASE = {
+  'GATA3 positive': 'GATA3 positivity',
+  'p63 positive': 'p63 positivity',
+  'CK20 diffuse full-thickness (supports CIS)': 'diffuse full-thickness CK20 positivity',
+  'CK20 umbrella cells only (supports reactive)': 'CK20 staining confined to superficial umbrella cells',
+  'p53 aberrant overexpression': 'aberrant diffuse p53 overexpression',
+  'p53 wild type': 'a wild-type p53 staining pattern',
+  'CD44 basal/diffuse (supports reactive)': 'retained basal-to-full-thickness CD44 reactivity',
+  'Synaptophysin / INSM1 positive': 'positivity for synaptophysin and INSM1'
+};
+
+/** Immunohistochemistry sentence when stains are selected or typed (active for neoplasms and reactive urothelium). */
+export function ihcSentence(v) {
+  if (!hasNeoplasm(v) && v.urothelium !== 'Reactive atypia') return '';
+  const items = (Array.isArray(v.ihcUrothelial) ? v.ihcUrothelial : [])
+    .map((x) => IHC_PHRASE[x])
+    .filter(Boolean);
+  const other = stripDot(v.ihcOther);
+  if (!items.length && !other) return '';
+  if (items.length && other) return `Immunohistochemistry demonstrates ${listJoin(items)}; ${other}.`;
+  if (items.length) return `Immunohistochemistry demonstrates ${listJoin(items)}.`;
+  return `Immunohistochemistry: ${other}.`;
 }
 
 const CYSTITIS_MICRO = {
@@ -244,8 +319,10 @@ export function microscopy(part) {
     if (isCarcinoma(v)) {
       const lvl = invasionLevel(v);
       if (lvl === 't2') s.push('Nests of tumour cells infiltrate the lamina propria and extend into the muscularis propria.');
-      else if (lvl === 't1') s.push('Nests of tumour cells infiltrate the lamina propria.');
-      else s.push('There is no evidence of invasion of the lamina propria.');
+      else if (lvl === 't1') {
+        s.push('Nests of tumour cells infiltrate the lamina propria.');
+        if (T1_EXTENT_MICRO[v.t1Extent]) s.push(T1_EXTENT_MICRO[v.t1Extent]);
+      } else s.push('There is no evidence of invasion of the lamina propria.');
       const variant = variantSentence(v);
       if (variant) s.push(variant);
       if (v.cis === 'Present') s.push('The adjacent flat urothelium shows urothelial carcinoma in situ.');
@@ -256,6 +333,13 @@ export function microscopy(part) {
     if (v.lvi === 'Present') s.push('Lymphovascular invasion is present.');
     else if (v.lvi === 'Indeterminate') s.push('Lymphovascular invasion cannot be reliably assessed in this material.');
     else s.push('There is no lymphovascular invasion.');
+    if (isCarcinoma(v)) {
+      const variantMorph = variantMorphologySentence(v);
+      if (variantMorph) s.push(variantMorph);
+      if (NECROSIS_MICRO[v.tumourNecrosis]) s.push(NECROSIS_MICRO[v.tumourNecrosis]);
+      const features = Array.isArray(v.growthFeatures) ? v.growthFeatures : [];
+      for (const f of features) if (GROWTH_FEATURE_MICRO[f]) s.push(GROWTH_FEATURE_MICRO[f]);
+    }
     if (v.urothelium === 'Reactive atypia') s.push('The background urothelium shows reactive atypia.');
     else if (v.urothelium === 'Denuded') s.push('The background urothelium is largely denuded.');
   } else {
@@ -277,6 +361,9 @@ export function microscopy(part) {
       : 'There is non-keratinising squamous metaplasia of the surface urothelium.');
   }
   if (v.nephrogenicAdenoma === 'Present') s.push('There is a nephrogenic adenoma composed of small tubules lined by cuboidal cells with hobnail nuclei within the lamina propria.');
+
+  const ihc = ihcSentence(v);
+  if (ihc) s.push(ihc);
 
   if (!hasNeoplasm(v)) s.push('There is no evidence of dysplasia or malignancy.');
 
@@ -303,22 +390,32 @@ export function variantClauses(v) {
   return out;
 }
 
+const CARCINOMA_BASE_DX = {
+  [LG]: 'LOW GRADE PAPILLARY UROTHELIAL CARCINOMA',
+  [HG]: 'HIGH GRADE PAPILLARY UROTHELIAL CARCINOMA',
+  [NONPAP]: 'INVASIVE UROTHELIAL CARCINOMA, NON-PAPILLARY',
+  [INV_LG]: 'INVERTED PAPILLARY UROTHELIAL CARCINOMA, LOW GRADE',
+  [INV_HG]: 'INVERTED PAPILLARY UROTHELIAL CARCINOMA, HIGH GRADE',
+  [PURE_SCC]: 'SQUAMOUS CELL CARCINOMA',
+  [PURE_ADENO]: 'ADENOCARCINOMA',
+  [PURE_SCNEC]: 'SMALL CELL NEUROENDOCRINE CARCINOMA'
+};
+
 export function mainDiagnosis(v) {
   switch (v.neoplasm) {
     case PAPILLOMA: return 'UROTHELIAL PAPILLOMA';
+    case INV_PAPILLOMA: return 'INVERTED UROTHELIAL PAPILLOMA';
     case PUNLMP: return 'PAPILLARY UROTHELIAL NEOPLASM OF LOW MALIGNANT POTENTIAL (PUNLMP)';
     case CIS_ONLY: return 'UROTHELIAL CARCINOMA IN SITU (pTis)';
-    case LG:
-    case HG:
-    case NONPAP: {
-      const base = v.neoplasm === NONPAP ? 'INVASIVE UROTHELIAL CARCINOMA, NON-PAPILLARY' : `${v.neoplasm === HG ? 'HIGH' : 'LOW'} GRADE PAPILLARY UROTHELIAL CARCINOMA`;
+    default: {
+      const base = CARCINOMA_BASE_DX[v.neoplasm];
+      if (!base) return '';
       switch (invasionLevel(v)) {
-        case 't2': return `${base} WITH INVASION OF MUSCULARIS PROPRIA (at least pT2)`;
-        case 't1': return `${base} WITH LAMINA PROPRIA INVASION (pT1)`;
+        case 't2': return `${base} with INVASION OF MUSCULARIS PROPRIA (at least pT2)`;
+        case 't1': return `${base} with LAMINA PROPRIA INVASION (pT1)`;
         default: return `${base}, NON-INVASIVE (pTa)`;
       }
     }
-    default: return '';
   }
 }
 
@@ -356,4 +453,47 @@ export function diagnosis(part) {
   return `(${part.label}) ${head} - ${clauses.join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- checks ----------
+
+const AGGRESSIVE_SUBTYPES = ['Micropapillary', 'Plasmacytoid', 'Sarcomatoid', 'Nested', 'Small cell'];
+const REACTIVE_IHC_PATTERNS = [
+  'CK20 umbrella cells only (supports reactive)',
+  'CD44 basal/diffuse (supports reactive)'
+];
+
+export function validate(part) {
+  const v = part?.values || {};
+  const { out, warn, at } = checks();
+  const info = (m, f) => at('info', m, f);
+
+  // High-grade carcinoma or pT1 invasion without muscularis propria represented -> repeat TURBT check.
+  if ((isHighGradeCarcinoma(v) || invasionLevel(v) === 't1') && mpStatus(v) === 'absent') {
+    warn('High-grade carcinoma or pT1 invasion without muscularis propria represented: recommend repeat TURBT / restaging resection to exclude muscle-invasive disease.', 'muscularisPropria');
+  }
+
+  // Aggressive urothelial subtype or pure small cell NEC -> multidisciplinary management info.
+  const aggressive = isCarcinoma(v) && Array.isArray(v.variant)
+    ? v.variant.filter((x) => AGGRESSIVE_SUBTYPES.includes(x))
+    : [];
+  if (v.neoplasm === PURE_SCNEC) {
+    info('Pure small cell neuroendocrine carcinoma is an aggressive histological subtype with distinct systemic chemotherapy and multidisciplinary management implications.', 'neoplasm');
+  } else if (aggressive.length) {
+    info(`Aggressive histological subtype identified (${listJoin(aggressive)}): associated with higher upstaging risk and specific multidisciplinary management implications.`, 'variant');
+  }
+
+  // Pure squamous cell carcinoma -> aetiology & exclusion of urothelial origin info.
+  if (v.neoplasm === PURE_SCC) {
+    info('Pure squamous cell carcinoma: correlate for keratinising squamous metaplasia, schistosomiasis or chronic mucosal irritation, and ensure urothelial carcinoma with extensive squamous differentiation (including adjacent urothelial CIS) has been excluded.', 'neoplasm');
+  }
+
+  // CIS with reactive IHC pattern -> IHC/morphology discordance warning.
+  const hasCis = v.neoplasm === CIS_ONLY || (isCarcinoma(v) && v.cis === 'Present');
+  const ihcList = Array.isArray(v.ihcUrothelial) ? v.ihcUrothelial : [];
+  if (hasCis && ihcList.some((x) => REACTIVE_IHC_PATTERNS.includes(x))) {
+    warn('IHC/morphology discordance: urothelial carcinoma in situ is selected alongside a reactive immunophenotype (CK20 umbrella-cell-only and/or basal/diffuse CD44); review H&E morphology and p53/Ki-67 to exclude reactive urothelial atypia.', 'ihcUrothelial');
+  }
+
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

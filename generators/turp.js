@@ -156,6 +156,68 @@ function tissueNoun(v) {
   return /^enucleated/i.test(String(v.chipsDescription || '')) ? 'enucleated prostatic tissue' : 'chips of prostatic tissue';
 }
 
+/** Format a stored pct45 value ("<5" -> "<5%", "20" -> "20%"). */
+export function formatPct(v) {
+  const s = String(v ?? '').trim();
+  if (!s) return '';
+  const ineq = s.match(/^([<>])\s*(\d+(?:\.\d+)?)\s*%?$/);
+  if (ineq) return `${ineq[1]}${fmt(parseFloat(ineq[2]))}%`;
+  const n = num(s.replace(/%$/, ''));
+  return n !== null ? `${fmt(n)}%` : '';
+}
+
+const hasPattern45 = (v) => ['4', '5'].includes(String(v.primary || '')) || ['4', '5'].includes(String(v.secondary || ''));
+
+function idcpDiagnosisPhrase(val) {
+  if (val === 'Present, IDC incorporated in grade') return 'intraductal carcinoma present (incorporated in grade)';
+  if (val === 'Present, IDC not incorporated in grade') return 'intraductal carcinoma present (not incorporated in grade)';
+  return '';
+}
+
+const ARCH_FEATURE = {
+  'Crowded infiltrative small acini': 'crowded infiltrative small acini',
+  'Fused / poorly formed glands (pattern 4)': 'fused/poorly formed glands',
+  'Cribriform glands (pattern 4)': 'cribriform glands',
+  'Single cells / cords / comedonecrosis (pattern 5)': 'areas of single cells, cords and comedonecrosis'
+};
+
+function carcinomaFeatureSentence(features) {
+  const sel = Array.isArray(features) ? features : [];
+  if (!sel.length) return '';
+  const arch = sel.map((f) => ARCH_FEATURE[f]).filter(Boolean);
+  const hasNucleoli = sel.includes('Prominent nucleoli and amphophilic cytoplasm');
+  const hasLuminal = sel.includes('Intraluminal crystalloids / mucin');
+  if (arch.length) {
+    let tail = '';
+    if (hasNucleoli && hasLuminal) tail = ' showing prominent nucleoli, amphophilic cytoplasm and intraluminal crystalloids/mucin';
+    else if (hasNucleoli) tail = ' showing prominent nucleoli and amphophilic cytoplasm';
+    else if (hasLuminal) tail = ' containing intraluminal crystalloids and mucin';
+    return `The tumour comprises ${listJoin(arch)}${tail}.`;
+  }
+  if (hasNucleoli && hasLuminal) return 'The tumour cells show prominent nucleoli and amphophilic cytoplasm, with intraluminal crystalloids and mucin.';
+  if (hasNucleoli) return 'The tumour cells show prominent nucleoli and amphophilic cytoplasm.';
+  if (hasLuminal) return 'Intraluminal crystalloids and mucin are present within the malignant glands.';
+  return '';
+}
+
+function ihcSentences(v) {
+  const s = [];
+  const sel = Array.isArray(v.ihcProstate) ? v.ihcProstate : [];
+  const negBasal = [];
+  if (sel.includes('p63 negative (absent basal cells)')) negBasal.push('p63');
+  if (sel.includes('34betaE12 negative (absent basal cells)')) negBasal.push('34betaE12');
+  const retained = sel.includes('Basal cells retained (p63 / 34betaE12 positive)');
+  const amacr = sel.includes('AMACR positive');
+  const clauses = [];
+  if (negBasal.length) clauses.push(`absence of basal cells (${listJoin(negBasal)} negative)`);
+  if (retained) clauses.push('retained basal cells (p63 and 34betaE12 positive)');
+  if (amacr) clauses.push('AMACR positivity');
+  if (clauses.length) s.push(`Immunohistochemistry shows ${listJoin(clauses)}.`);
+  const other = stripDot(v.ihcOther);
+  if (other) s.push(`${other}.`);
+  return s;
+}
+
 function carcinomaSentences(v) {
   const s = [];
   const gl = gleasonText(v.primary, v.secondary);
@@ -167,9 +229,27 @@ function carcinomaSentences(v) {
   if (pct !== null) line += `, involving approximately ${fmt(pct)}% of the tissue${chips ? ` (${chips})` : ''}`;
   else if (chips) line += `, involving ${chips}`;
   s.push(`${line}.`);
+  const feat = carcinomaFeatureSentence(v.carcinomaFeatures);
+  if (feat) s.push(feat);
+  const pct45Text = hasPattern45(v) ? formatPct(v.pct45) : '';
+  if (pct45Text) {
+    const approx = /^[<>]/.test(pct45Text) ? '' : 'approximately ';
+    s.push(`Gleason pattern 4/5 comprises ${approx}${pct45Text} of the tumour.`);
+  }
+  if (v.cribriform === 'Present') s.push('Cribriform pattern 4 architecture is present.');
+  else if (v.cribriform === 'Absent') s.push('No cribriform pattern 4 architecture is identified.');
+  if (v.idcp === 'Present, IDC incorporated in grade') {
+    s.push('Intraductal carcinoma of the prostate (IDC-P) is present and is incorporated in the Gleason grade.');
+  } else if (v.idcp === 'Present, IDC not incorporated in grade') {
+    s.push('Intraductal carcinoma of the prostate (IDC-P) is present and is not incorporated in the Gleason grade.');
+  } else if (v.idcp === 'Absent') {
+    s.push('Intraductal carcinoma of the prostate (IDC-P) is not identified.');
+  }
   const ext = stripDot(v.extent);
   if (ext) s.push(`The tumour is ${lc1(ext)}.`);
   s.push(v.pni === 'Present' ? 'Perineural invasion is present.' : 'Perineural invasion is not identified.');
+  if (v.lvi === 'Present') s.push('Lymphovascular invasion is present.');
+  else if (v.lvi === 'Not identified') s.push('Lymphovascular invasion is not identified.');
   const st = stage(v.pctInvolved);
   if (st === 'pT1a') s.push('The tumour involves 5% or less of the resected tissue (pT1a).');
   else if (st === 'pT1b') s.push('The tumour involves more than 5% of the resected tissue (pT1b).');
@@ -190,9 +270,15 @@ export function microscopy(part) {
   if (benign.length) s.push(`Foci of ${listJoin(benign)} are seen.`);
   if (TREATMENT_MICRO[v.treatmentEffect]) s.push(TREATMENT_MICRO[v.treatmentEffect]);
   if (hasHgpin(v)) s.push('A focus of high grade prostatic intraepithelial neoplasia is present.');
-  if (hasCarcinoma(v)) s.push(...carcinomaSentences(v));
-  else if (hasHgpin(v)) s.push('There is no evidence of invasive malignancy.');
-  else s.push('There is no evidence of high grade prostatic intraepithelial neoplasia or malignancy.');
+  if (hasCarcinoma(v)) {
+    s.push(...carcinomaSentences(v));
+    s.push(...ihcSentences(v));
+  } else if (hasHgpin(v)) {
+    s.push(...ihcSentences(v));
+    s.push('There is no evidence of invasive malignancy.');
+  } else {
+    s.push('There is no evidence of high grade prostatic intraepithelial neoplasia or malignancy.');
+  }
   const notes = (v.additionalNotes || '').trim();
   if (notes) s.push(notes);
   return `(${part.label}) ${s.join(' ')}`;
@@ -216,6 +302,8 @@ export function diagnosis(part) {
   if (hasCarcinoma(v)) {
     const gl = gleasonText(v.primary, v.secondary);
     let ca = `INCIDENTAL ACINAR ADENOCARCINOMA${gl ? `, Gleason score ${gl}` : ''}`;
+    const pct45Text = hasPattern45(v) ? formatPct(v.pct45) : '';
+    if (pct45Text) ca += `, pattern 4/5 ${pct45Text}`;
     const pct = num(v.pctInvolved);
     const st = stage(v.pctInvolved);
     if (pct !== null) ca += `, involving ${fmt(pct)}% of chips${st ? ` (${st})` : ''}`;
@@ -225,7 +313,11 @@ export function diagnosis(part) {
       if (inv !== null && tot !== null) ca += `, involving ${fmt(inv)} of ${fmt(tot)} chips`;
     }
     clauses.push(ca);
+    if (v.cribriform === 'Present') clauses.push('cribriform pattern 4 present');
+    const idcpDx = idcpDiagnosisPhrase(v.idcp);
+    if (idcpDx) clauses.push(idcpDx);
     if (v.pni === 'Present') clauses.push('perineural invasion present');
+    if (v.lvi === 'Present') clauses.push('lymphovascular invasion present');
   }
   if (v.infarction && v.infarction !== 'Absent') clauses.push('infarction');
   if (hasHgpin(v)) clauses.push('focal high grade prostatic intraepithelial neoplasia');
@@ -235,4 +327,68 @@ export function diagnosis(part) {
   return `(${part.label}) PROSTATE, ${p.site}, ${p.noun} - ${clauses.join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- clinical QA checks (Checks panel only) ----------
+
+/** Deterministic clinical QA checks for TURP / HoLEP (Checks panel only — never printed). */
+export function validate(part) {
+  const v = part.values || {};
+  const issues = [];
+  if (hasCarcinoma(v)) {
+    const gg = gradeGroup(v.primary, v.secondary);
+    if (gg === null) {
+      issues.push({
+        level: 'warn',
+        field: !String(v.primary || '').trim() ? 'primary' : 'secondary',
+        message: 'Incidental adenocarcinoma: record both primary and secondary Gleason patterns to establish Gleason score and Grade Group.'
+      });
+    }
+    const pct = num(v.pctInvolved);
+    if (pct === null) {
+      issues.push({
+        level: 'warn',
+        field: 'pctInvolved',
+        message: 'Incidental adenocarcinoma: record the estimated percentage of resected tissue involved for pT1a (≤5%) versus pT1b (>5%) staging.'
+      });
+    }
+    if (gg === 2 || gg === 3) {
+      const missingPct45 = !formatPct(v.pct45);
+      const missingCrib = !v.cribriform || v.cribriform === 'Not stated';
+      if (missingPct45 && missingCrib) {
+        issues.push({
+          level: 'info',
+          field: 'pct45',
+          message: `Gleason score ${v.primary}+${v.secondary}=7 (Grade Group ${gg}): consider recording percentage of Gleason pattern 4 and cribriform pattern 4 status (ISUP/WHO/CAP).`
+        });
+      } else if (missingPct45) {
+        issues.push({
+          level: 'info',
+          field: 'pct45',
+          message: `Gleason score ${v.primary}+${v.secondary}=7 (Grade Group ${gg}): consider recording percentage of Gleason pattern 4 (ISUP/WHO/CAP).`
+        });
+      } else if (missingCrib) {
+        issues.push({
+          level: 'info',
+          field: 'cribriform',
+          message: `Gleason score ${v.primary}+${v.secondary}=7 (Grade Group ${gg}): consider recording cribriform pattern 4 status (ISUP/WHO/CAP).`
+        });
+      }
+    }
+    if (isRepresentative(v) && pct !== null && pct <= 5) {
+      issues.push({
+        level: 'info',
+        field: 'sampling',
+        message: 'Representative sampling with ≤5% tumour involvement (pT1a): consider submitting the remaining prostatic chips to confirm pT1a extent and exclude higher-grade foci (CAP/RCPath).'
+      });
+    }
+  }
+  if (/granulomatous/i.test(v.inflammation || '')) {
+    issues.push({
+      level: 'info',
+      field: 'inflammation',
+      message: 'Granulomatous prostatitis: consider Ziehl-Neelsen (ZN) and GMS special stains if mycobacterial or fungal infection needs exclusion.'
+    });
+  }
+  return issues;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

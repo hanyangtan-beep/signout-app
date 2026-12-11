@@ -179,7 +179,13 @@
     "Low grade papillary urothelial carcinoma",
     "High grade papillary urothelial carcinoma",
     "Urothelial carcinoma in situ",
-    "Invasive urothelial carcinoma, non-papillary"
+    "Invasive urothelial carcinoma, non-papillary",
+    "Inverted urothelial papilloma",
+    "Inverted papillary urothelial carcinoma, low grade",
+    "Inverted papillary urothelial carcinoma, high grade",
+    "Pure squamous cell carcinoma",
+    "Pure adenocarcinoma (specify subtype in notes)",
+    "Pure small cell neuroendocrine carcinoma"
    ],
    "default": "None",
    "reference": {
@@ -317,7 +323,10 @@
     "is": [
      "Low grade papillary urothelial carcinoma",
      "High grade papillary urothelial carcinoma",
-     "Invasive urothelial carcinoma, non-papillary"
+     "Invasive urothelial carcinoma, non-papillary",
+     "Inverted papillary urothelial carcinoma, low grade",
+     "Inverted papillary urothelial carcinoma, high grade",
+     "Pure small cell neuroendocrine carcinoma"
     ]
    }
   },
@@ -336,7 +345,12 @@
     "is": [
      "Low grade papillary urothelial carcinoma",
      "High grade papillary urothelial carcinoma",
-     "Invasive urothelial carcinoma, non-papillary"
+     "Invasive urothelial carcinoma, non-papillary",
+     "Inverted papillary urothelial carcinoma, low grade",
+     "Inverted papillary urothelial carcinoma, high grade",
+     "Pure squamous cell carcinoma",
+     "Pure adenocarcinoma (specify subtype in notes)",
+     "Pure small cell neuroendocrine carcinoma"
     ]
    },
    "reference": {
@@ -402,6 +416,63 @@
         "credit": "CoRus13, Wikimedia Commons",
         "license": "CC0",
         "url": "https://commons.wikimedia.org/wiki/File:Urothelial_carcinoma_of_the_ureter,_intermed._mag.1.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t1Extent",
+   "label": "Extent of lamina propria invasion (pT1)",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Focal / microinvasive (superficial lamina propria)",
+    "Extensive (deep lamina propria / beyond muscularis mucosae)"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "all": [
+     {
+      "field": "neoplasm",
+      "is": [
+       "Low grade papillary urothelial carcinoma",
+       "High grade papillary urothelial carcinoma",
+       "Invasive urothelial carcinoma, non-papillary",
+       "Inverted papillary urothelial carcinoma, low grade",
+       "Inverted papillary urothelial carcinoma, high grade",
+       "Pure squamous cell carcinoma",
+       "Pure adenocarcinoma (specify subtype in notes)",
+       "Pure small cell neuroendocrine carcinoma"
+      ]
+     },
+     {
+      "field": "muscularisPropria",
+      "not": "Present and involved"
+     },
+     {
+      "any": [
+       {
+        "field": "invasion",
+        "is": "Lamina propria invasion (pT1)"
+       },
+       {
+        "all": [
+         {
+          "field": "neoplasm",
+          "is": [
+           "Invasive urothelial carcinoma, non-papillary",
+           "Pure squamous cell carcinoma",
+           "Pure adenocarcinoma (specify subtype in notes)",
+           "Pure small cell neuroendocrine carcinoma"
+          ]
+         },
+         {
+          "field": "invasion",
+          "not": "Muscularis propria invasion (pT2 at least)"
+         }
+        ]
        }
       ]
      }
@@ -490,7 +561,9 @@
     "is": [
      "Low grade papillary urothelial carcinoma",
      "High grade papillary urothelial carcinoma",
-     "Invasive urothelial carcinoma, non-papillary"
+     "Invasive urothelial carcinoma, non-papillary",
+     "Inverted papillary urothelial carcinoma, low grade",
+     "Inverted papillary urothelial carcinoma, high grade"
     ]
    },
    "reference": {
@@ -584,7 +657,61 @@
      "Low grade papillary urothelial carcinoma",
      "High grade papillary urothelial carcinoma",
      "Urothelial carcinoma in situ",
-     "Invasive urothelial carcinoma, non-papillary"
+     "Invasive urothelial carcinoma, non-papillary",
+     "Inverted papillary urothelial carcinoma, low grade",
+     "Inverted papillary urothelial carcinoma, high grade",
+     "Pure squamous cell carcinoma",
+     "Pure adenocarcinoma (specify subtype in notes)",
+     "Pure small cell neuroendocrine carcinoma"
+    ]
+   }
+  },
+  {
+   "id": "tumourNecrosis",
+   "label": "Tumour necrosis",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Absent",
+    "Focal",
+    "Extensive"
+   ],
+   "default": "Not stated",
+   "showIf": {
+    "field": "neoplasm",
+    "is": [
+     "Low grade papillary urothelial carcinoma",
+     "High grade papillary urothelial carcinoma",
+     "Invasive urothelial carcinoma, non-papillary",
+     "Inverted papillary urothelial carcinoma, low grade",
+     "Inverted papillary urothelial carcinoma, high grade",
+     "Pure squamous cell carcinoma",
+     "Pure adenocarcinoma (specify subtype in notes)",
+     "Pure small cell neuroendocrine carcinoma"
+    ]
+   }
+  },
+  {
+   "id": "growthFeatures",
+   "label": "Growth and technical features",
+   "type": "multiselect",
+   "options": [
+    "Inverted growth component",
+    "Prominent cautery / crush artefact",
+    "von Brunn nest involvement"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "neoplasm",
+    "is": [
+     "Low grade papillary urothelial carcinoma",
+     "High grade papillary urothelial carcinoma",
+     "Invasive urothelial carcinoma, non-papillary",
+     "Inverted papillary urothelial carcinoma, low grade",
+     "Inverted papillary urothelial carcinoma, high grade",
+     "Pure squamous cell carcinoma",
+     "Pure adenocarcinoma (specify subtype in notes)",
+     "Pure small cell neuroendocrine carcinoma"
     ]
    }
   },
@@ -716,6 +843,53 @@
    "default": "Absent"
   },
   {
+   "id": "ihcUrothelial",
+   "label": "Immunohistochemistry",
+   "type": "multiselect",
+   "options": [
+    "GATA3 positive",
+    "p63 positive",
+    "CK20 diffuse full-thickness (supports CIS)",
+    "CK20 umbrella cells only (supports reactive)",
+    "p53 aberrant overexpression",
+    "p53 wild type",
+    "CD44 basal/diffuse (supports reactive)",
+    "Synaptophysin / INSM1 positive"
+   ],
+   "default": [],
+   "showIf": {
+    "any": [
+     {
+      "field": "neoplasm",
+      "not": "None"
+     },
+     {
+      "field": "urothelium",
+      "is": "Reactive atypia"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ihcOther",
+   "label": "Other immunohistochemistry",
+   "type": "text",
+   "placeholder": "e.g. Ki-67 high proliferative index, PAX8 negative",
+   "default": "",
+   "showIf": {
+    "any": [
+     {
+      "field": "neoplasm",
+      "not": "None"
+     },
+     {
+      "field": "urothelium",
+      "is": "Reactive atypia"
+     }
+    ]
+   }
+  },
+  {
    "id": "additionalNotes",
    "label": "Additional microscopy",
    "type": "textarea",
@@ -765,12 +939,17 @@
      "neoplasm": "High grade papillary urothelial carcinoma",
      "cis": "Absent",
      "invasion": "Lamina propria invasion (pT1)",
+     "t1Extent": "Not specified",
      "muscularisPropria": "Present and uninvolved",
      "variant": [],
      "lvi": "Absent",
+     "tumourNecrosis": "Not stated",
+     "growthFeatures": [],
      "cystitis": "None",
      "squamousMetaplasia": "Absent",
      "nephrogenicAdenoma": "Absent",
+     "ihcUrothelial": [],
+     "ihcOther": "",
      "additionalNotes": ""
     }
    },
@@ -789,12 +968,17 @@
      "neoplasm": "None",
      "cis": "Absent",
      "invasion": "No invasion (pTa)",
+     "t1Extent": "Not specified",
      "muscularisPropria": "Present and uninvolved",
      "variant": [],
      "lvi": "Absent",
+     "tumourNecrosis": "Not stated",
+     "growthFeatures": [],
      "cystitis": "None",
      "squamousMetaplasia": "Absent",
      "nephrogenicAdenoma": "Absent",
+     "ihcUrothelial": [],
+     "ihcOther": "",
      "additionalNotes": ""
     }
    }

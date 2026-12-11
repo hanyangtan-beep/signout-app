@@ -136,10 +136,50 @@ export function squamousRank(v) {
 export const isHSIL = (v) => (squamousRank(v) === 3 || squamousRank(v) === 4) && !isDVIN(v);
 export const isSCC = (v) => (isVulvaOrVagina(v) ? vvSquamous(v) : v.squamous) === 'Squamous cell carcinoma' && !isInadequateECC(v);
 
-const GL_RANK = { Negative: 0, 'Adenocarcinoma in situ, HPV-associated': 1, 'Adenocarcinoma in situ, HPV-independent (gastric type)': 1, 'Adenocarcinoma, HPV-associated': 2, 'Adenocarcinoma, HPV-independent (gastric type)': 2 };
+const GL_RANK = {
+  Negative: 0,
+  'Adenocarcinoma in situ, HPV-associated': 1,
+  'Adenocarcinoma in situ, HPV-independent (gastric type)': 1,
+  'Adenocarcinoma, HPV-associated': 2,
+  'Adenocarcinoma, HPV-associated (mucinous / intestinal type)': 2,
+  'Adenocarcinoma, HPV-independent (gastric type)': 2,
+  'Adenocarcinoma, HPV-independent (clear cell type)': 2,
+  'Adenocarcinoma, HPV-independent (mesonephric type)': 2,
+  'Adenosquamous carcinoma': 2,
+  'High-grade neuroendocrine carcinoma': 2,
+};
 export const glandularRank = (v) => (isInadequateECC(v) || isVulvaOrVagina(v) ? 0 : GL_RANK[v.glandular] ?? 0);
 export const isAIS = (v) => glandularRank(v) === 1;
 export const isAdenoca = (v) => glandularRank(v) === 2;
+
+const cervixHpvStatus = (v) => {
+  const raw = v.sccHpvStatus || v.hpvStatus || '';
+  return ['HPV-associated', 'HPV-independent'].includes(raw) ? raw : '';
+};
+
+const SCC_VARIANT_SENTENCE = {
+  Basaloid: 'The tumour shows basaloid features with nests of small crowded basaloid cells with scant cytoplasm, peripheral palisading, brisk mitotic activity and central comedonecrosis.',
+  Warty: 'The tumour shows warty (condylomatous) features with an undulating papillary surface, prominent koilocytic atypia, multinucleation and dyskeratosis.',
+  Verrucous: 'The tumour shows verrucous features with broad pushing bulbous rete ridges of well-differentiated keratinising squamous cells with minimal cytological atypia and surface hyperkeratosis.',
+  Papillary: 'The tumour shows a papillary architecture with fibrovascular cores lined by stratified atypical squamous epithelium resembling high grade squamous intraepithelial lesion.',
+  'Lymphoepithelioma-like': 'The tumour shows lymphoepithelioma-like features, composed of syncytial sheets of poorly differentiated squamous cells with vesicular nuclei and prominent nucleoli set in a dense lymphoplasmacytic stroma.',
+};
+
+const NECROSIS_SENTENCE = {
+  Absent: 'No tumour necrosis is identified.',
+  Focal: 'Focal tumour necrosis is present.',
+  Extensive: 'Extensive tumour necrosis is present.',
+};
+
+const GLANDULAR_INVASIVE_SENTENCE = {
+  'Adenocarcinoma, HPV-associated': 'Infiltrating irregular glands lined by stratified columnar cells with hyperchromatic nuclei, apical mitoses and apoptotic bodies are present within the stroma with a desmoplastic response, consistent with adenocarcinoma of HPV-associated type.',
+  'Adenocarcinoma, HPV-associated (mucinous / intestinal type)': 'Infiltrating irregular glands lined by stratified columnar cells containing abundant intracytoplasmic mucin and scattered goblet cells, with hyperchromatic nuclei, apical mitoses and apoptotic bodies, are present within a desmoplastic stroma, consistent with HPV-associated adenocarcinoma of mucinous (intestinal) type.',
+  'Adenocarcinoma, HPV-independent (gastric type)': 'Infiltrating irregular and claw-like glands lined by cells with abundant clear or foamy cytoplasm, distinct cell borders and atypical nuclei are present within the stroma, consistent with adenocarcinoma of gastric type.',
+  'Adenocarcinoma, HPV-independent (clear cell type)': 'Infiltrating tubulocystic, papillary and solid tumour nests with hyalinised fibrovascular cores are present within the stroma, lined by polygonal and hobnail cells with abundant clear to eosinophilic cytoplasm, enlarged pleomorphic nuclei and prominent nucleoli, consistent with HPV-independent clear cell adenocarcinoma.',
+  'Adenocarcinoma, HPV-independent (mesonephric type)': 'Infiltrating small closely packed tubules and ducts containing dense eosinophilic intraluminal secretions are present within the stroma, lined by cuboidal to columnar cells with scant cytoplasm, overlapping vesicular nuclei, nuclear grooves and mild to moderate atypia, consistent with HPV-independent mesonephric adenocarcinoma.',
+  'Adenosquamous carcinoma': 'Infiltrating tumour composed of an admixture of malignant glandular and malignant squamous components within a desmoplastic stroma is present, showing infiltrating mucin-producing glands alongside nests of atypical squamous cells with keratinisation or intercellular bridges, consistent with adenosquamous carcinoma.',
+  'High-grade neuroendocrine carcinoma': 'Infiltrating sheets, trabeculae and nests of poorly differentiated tumour cells with high nuclear to cytoplasmic ratio, finely stippled chromatin, nuclear moulding, brisk mitotic activity, abundant apoptotic bodies and necrosis are present within the stroma, consistent with high-grade neuroendocrine carcinoma.',
+};
 
 // Vulval Paget disease: primary (cutaneous) or secondary pagetoid spread of another carcinoma.
 export const PAGET_PRIMARY = 'Primary, intraepithelial';
@@ -230,8 +270,16 @@ export function microscopy(part, ctx) {
   const koilo = v.koilocytosis === 'Present';
   if (isSCC(v)) {
     const depth = num(v.invasionDepth);
-    s.push(`There is an invasive ${v.sccType === 'Keratinising' ? 'keratinising' : 'non-keratinising'} squamous cell carcinoma infiltrating the stroma as irregular nests and cords of atypical squamous cells with a desmoplastic and inflammatory response${depth ? `, to a depth of at least ${fmt(depth)} mm in this biopsy` : ''}.`);
+    const hpv = cervixHpvStatus(v);
+    const grade = v.sccGrade && v.sccGrade !== 'Not specified' ? v.sccGrade.toLowerCase() : '';
+    const variant = v.sccVariant && v.sccVariant !== 'Usual' ? v.sccVariant : '';
+    const prefix = [hpv, grade, v.sccType === 'Keratinising' ? 'keratinising' : 'non-keratinising'].filter(Boolean).join(' ');
+    s.push(`There is an invasive ${prefix} squamous cell carcinoma infiltrating the stroma as irregular nests and cords of atypical squamous cells with a desmoplastic and inflammatory response${depth ? `, to a depth of at least ${fmt(depth)} mm in this biopsy` : ''}.`);
+    if (SCC_VARIANT_SENTENCE[variant]) s.push(SCC_VARIANT_SENTENCE[variant]);
     s.push(v.lvi === 'Present' ? 'Lymphovascular invasion is present.' : 'No lymphovascular invasion is identified.');
+    if (v.pni === 'Present') s.push('Perineural invasion is present.');
+    else if (v.pni === 'Not identified') s.push('No perineural invasion is identified.');
+    if (NECROSIS_SENTENCE[v.tumourNecrosis]) s.push(NECROSIS_SENTENCE[v.tumourNecrosis]);
   } else if (sq === 'HSIL (CIN III)') {
     s.push('The squamous epithelium shows full thickness loss of maturation with enlarged hyperchromatic pleomorphic nuclei, a high nuclear to cytoplasmic ratio and mitoses in the upper layers.');
   } else if (sq === 'HSIL (CIN II)') {
@@ -264,10 +312,13 @@ export function microscopy(part, ctx) {
     s.push('The endocervical glands are partly replaced by stratified columnar cells with elongated hyperchromatic nuclei, apical mitoses and apoptotic bodies, with preservation of the normal glandular architecture, in keeping with adenocarcinoma in situ of HPV-associated type. No stromal invasion is identified.');
   } else if (gl === 'Adenocarcinoma in situ, HPV-independent (gastric type)') {
     s.push('The endocervical glands are lined by cells with abundant pale to clear mucinous cytoplasm, distinct cell borders and enlarged irregular nuclei, with preserved glandular architecture, in keeping with adenocarcinoma in situ of gastric type. No stromal invasion is identified.');
-  } else if (gl === 'Adenocarcinoma, HPV-associated') {
-    s.push('Infiltrating irregular glands lined by stratified columnar cells with hyperchromatic nuclei, apical mitoses and apoptotic bodies are present within the stroma with a desmoplastic response, consistent with adenocarcinoma of HPV-associated type.');
-  } else if (gl === 'Adenocarcinoma, HPV-independent (gastric type)') {
-    s.push('Infiltrating irregular and claw-like glands lined by cells with abundant clear or foamy cytoplasm, distinct cell borders and atypical nuclei are present within the stroma, consistent with adenocarcinoma of gastric type.');
+  } else if (GLANDULAR_INVASIVE_SENTENCE[gl]) {
+    s.push(GLANDULAR_INVASIVE_SENTENCE[gl]);
+    if (!isSCC(v)) {
+      if (v.pni === 'Present') s.push('Perineural invasion is present.');
+      else if (v.pni === 'Not identified') s.push('No perineural invasion is identified.');
+      if (NECROSIS_SENTENCE[v.tumourNecrosis]) s.push(NECROSIS_SENTENCE[v.tumourNecrosis]);
+    }
   } else if (!isPolyp(v) && !(isHSIL(v) && v.glandInvolvement === 'Involved') && (isECC(v) || ['Endocervical mucosa', 'Ectocervical and endocervical mucosa', 'Transformation zone mucosa', 'Detached squamous epithelium and endocervical fragments'].includes(v.tissue))) {
     s.push('The endocervical glands are unremarkable.');
   }
@@ -295,7 +346,20 @@ export function microscopy(part, ctx) {
 export function squamousClause(v) {
   if (isSCC(v)) {
     const depth = num(v.invasionDepth);
-    return `INVASIVE SQUAMOUS CELL CARCINOMA, ${v.sccType === 'Keratinising' ? 'keratinising' : 'non-keratinising'} type${depth ? `, depth of invasion at least ${fmt(depth)} mm` : ''}${v.lvi === 'Present' ? ', with lymphovascular invasion' : ''}`;
+    const hpv = cervixHpvStatus(v);
+    const grade = v.sccGrade && v.sccGrade !== 'Not specified' ? v.sccGrade.toLowerCase() : '';
+    const variant = v.sccVariant && v.sccVariant !== 'Usual' ? v.sccVariant.toLowerCase() : '';
+    const parts = [
+      'INVASIVE SQUAMOUS CELL CARCINOMA',
+      grade,
+      `${v.sccType === 'Keratinising' ? 'keratinising' : 'non-keratinising'} type`,
+      variant ? `${variant} variant` : '',
+      hpv,
+      depth ? `depth of invasion at least ${fmt(depth)} mm` : '',
+    ].filter(Boolean);
+    const invasions = [v.lvi === 'Present' && 'lymphovascular', v.pni === 'Present' && 'perineural'].filter(Boolean);
+    if (invasions.length) parts.push(`with ${invasions.join(' and ')} invasion`);
+    return parts.join(', ');
   }
   const sq = v.squamous;
   const hpv = v.koilocytosis === 'Present';
@@ -312,11 +376,17 @@ export function squamousClause(v) {
 }
 
 export function glandularClause(v) {
+  const pni = !isSCC(v) && v.pni === 'Present' ? ', with perineural invasion' : '';
   switch (v.glandular) {
     case 'Adenocarcinoma in situ, HPV-associated': return 'ADENOCARCINOMA IN SITU, HPV-associated';
     case 'Adenocarcinoma in situ, HPV-independent (gastric type)': return 'ADENOCARCINOMA IN SITU, HPV-independent (gastric type)';
-    case 'Adenocarcinoma, HPV-associated': return 'INVASIVE ADENOCARCINOMA, HPV-associated';
-    case 'Adenocarcinoma, HPV-independent (gastric type)': return 'INVASIVE ADENOCARCINOMA, HPV-independent (gastric type)';
+    case 'Adenocarcinoma, HPV-associated': return `INVASIVE ADENOCARCINOMA, HPV-associated${pni}`;
+    case 'Adenocarcinoma, HPV-associated (mucinous / intestinal type)': return `INVASIVE ADENOCARCINOMA, HPV-associated, mucinous (intestinal) type${pni}`;
+    case 'Adenocarcinoma, HPV-independent (gastric type)': return `INVASIVE ADENOCARCINOMA, HPV-independent (gastric type)${pni}`;
+    case 'Adenocarcinoma, HPV-independent (clear cell type)': return `INVASIVE ADENOCARCINOMA, HPV-independent (clear cell type)${pni}`;
+    case 'Adenocarcinoma, HPV-independent (mesonephric type)': return `INVASIVE ADENOCARCINOMA, HPV-independent (mesonephric type)${pni}`;
+    case 'Adenosquamous carcinoma': return `ADENOSQUAMOUS CARCINOMA${pni}`;
+    case 'High-grade neuroendocrine carcinoma': return `HIGH-GRADE NEUROENDOCRINE CARCINOMA${pni}`;
     default: return '';
   }
 }
@@ -575,7 +645,16 @@ export function summary(parts, ctx) {
     bits.push(`highest grade squamous lesion ${byText(sqParts, (p) => (isVulvaOrVagina(p.values) && sqTop < 5 ? VV_SUMMARY_TEXT[vvSquamous(p.values)] : cervixText))}`);
   }
   const glTop = Math.max(...parts.map((p) => glandularRank(p.values)));
-  if (glTop > 0) bits.push(`${GL_TEXT[glTop]} in ${partList(parts.filter((p) => glandularRank(p.values) === glTop))}`);
+  if (glTop > 0) {
+    const glParts = parts.filter((p) => glandularRank(p.values) === glTop);
+    const glName = (p) => {
+      if (glTop === 1) return GL_TEXT[1];
+      if (p.values.glandular === 'Adenosquamous carcinoma') return 'adenosquamous carcinoma';
+      if (p.values.glandular === 'High-grade neuroendocrine carcinoma') return 'high-grade neuroendocrine carcinoma';
+      return GL_TEXT[2];
+    };
+    bits.push(byText(glParts, glName));
+  }
   const paget = parts.filter((p) => pagetOf(p.values));
   if (paget.length) bits.push(byText(paget, (p) => PAGET_SUMMARY_TEXT[pagetOf(p.values)]));
   const inadequate = parts.filter((p) => isInadequateECC(p.values));
@@ -591,14 +670,36 @@ export function summary(parts, ctx) {
   return `SUMMARY: ${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 
-// ---------- checks (vulva and vagina) ----------
+// ---------- checks ----------
 
-/** Stain and HPV-status contradictions for vulval and vaginal parts; cervical parts return none. */
+/** Stain and HPV-status contradictions for cervical carcinoma and vulval/vaginal parts. */
 export function validate(part) {
   const v = part.values;
   const { out, warn, at } = checks();
   const info = (message, field) => at('info', message, field);
-  if (!isVulvaOrVagina(v)) return out;
+  if (!isVulvaOrVagina(v)) {
+    if (isSCC(v)) {
+      const hpv = cervixHpvStatus(v);
+      if (hpv === 'HPV-associated' && ['Negative', 'Patchy / focal'].includes(v.p16)) {
+        warn('HPV-associated squamous cell carcinoma is chosen, but p16 is not block positive.', 'sccHpvStatus');
+      }
+      if (hpv === 'HPV-independent' && v.p16 === 'Block positive') {
+        warn('HPV-independent squamous cell carcinoma is chosen, but p16 is block positive.', 'sccHpvStatus');
+      }
+    }
+    if (isAdenoca(v)) {
+      if (/HPV-associated/.test(v.glandular) && ['Negative', 'Patchy / focal'].includes(v.p16)) {
+        warn('HPV-associated adenocarcinoma is chosen, but p16 is not block positive.', 'p16');
+      }
+      if (/HPV-independent/.test(v.glandular) && v.p16 === 'Block positive') {
+        warn('HPV-independent adenocarcinoma is chosen, but p16 is block positive.', 'p16');
+      }
+      if (v.glandular === 'High-grade neuroendocrine carcinoma') {
+        info('High-grade neuroendocrine carcinoma: confirm neuroendocrine differentiation with synaptophysin, chromogranin, INSM1 and Ki-67.', 'glandular');
+      }
+    }
+    return out;
+  }
   if (isDVIN(v) && v.p16 === 'Block positive') warn('Differentiated VIN is HPV-independent, but p16 is block positive: block-type p16 points to HPV-associated HSIL.', 'p16');
   if (isDVIN(v) && (v.p53 || 'Not performed') === 'Not performed') info('No p53 is recorded: a mutant-type pattern supports differentiated VIN, which can be hard to separate from lichen simplex chronicus in a punch biopsy.', 'p53');
   if (isHSIL(v) && v.p16 === 'Negative') warn(`${isVulva(v) ? 'Vulval' : 'Vaginal'} HSIL is HPV-associated, but p16 is negative.`, 'p16');

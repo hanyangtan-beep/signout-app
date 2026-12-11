@@ -30,6 +30,26 @@ function sizeText(raw) {
   return s;
 }
 
+const art = (s) => (/^(?:unifocal|uni)/i.test(s) ? 'a' : article(s));
+
+/** Parse greatest tumour dimension in mm from free text (bare numbers default to mm). */
+function parseSizeMm(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  const nums = [...s.matchAll(/\d+(?:\.\d+)?/g)].map((m) => parseFloat(m[0])).filter(Number.isFinite);
+  if (!nums.length) return null;
+  const max = Math.max(...nums);
+  return /\bcm\b/i.test(s) ? max * 10 : max;
+}
+
+/** "4" -> "4 mm"; "4 x 3" -> "4 x 3 mm"; "1.2 cm" unchanged. */
+function ptcSizeText(raw) {
+  let s = String(raw || '').trim().replace(/\s*[xX×]\s*/g, ' x ');
+  if (!s) return '';
+  if (!/cm|mm/i.test(s)) s += ' mm';
+  return s;
+}
+
 export const MALIGNANT = ['Papillary thyroid carcinoma - see comment', 'Follicular carcinoma - see comment'];
 export const isMalignant = (v) => MALIGNANT.includes(v.diagnosis);
 const isNIFTP = (v) => /NIFTP/.test(v.diagnosis || '');
@@ -176,6 +196,84 @@ const DEGEN = {
   'cholesterol clefts': 'cholesterol clefts'
 };
 
+const PTC_SUBTYPE = {
+  Classic: {
+    name: 'classic papillary thyroid carcinoma',
+    morph: 'composed of branching papillae with fibrovascular cores lined by follicular cells showing enlarged optically clear overlapping nuclei, nuclear grooves and intranuclear pseudoinclusions',
+    dx: 'classic subtype',
+    upgrade: 'Papillary carcinoma, classic subtype'
+  },
+  'Follicular variant (infiltrative)': {
+    name: 'infiltrative follicular variant of papillary thyroid carcinoma',
+    morph: 'showing infiltrative follicular architecture with characteristic papillary nuclear features including nuclear clearing, overlapping, grooves and intranuclear pseudoinclusions',
+    dx: 'infiltrative follicular variant',
+    upgrade: 'Papillary carcinoma, infiltrative follicular subtype'
+  },
+  'Invasive encapsulated follicular variant': {
+    name: 'invasive encapsulated follicular variant of papillary thyroid carcinoma',
+    morph: 'comprising an encapsulated follicular-patterned neoplasm with capsular and/or vascular invasion and papillary nuclear features',
+    dx: 'invasive encapsulated follicular variant',
+    upgrade: 'Minimally invasive follicular variant papillary carcinoma'
+  },
+  'Tall cell': {
+    name: 'tall cell subtype of papillary thyroid carcinoma',
+    morph: 'composed of elongated papillae and trabeculae lined by tall eosinophilic cells with height at least three times width and papillary nuclear features',
+    dx: 'tall cell subtype',
+    upgrade: 'Papillary carcinoma, tall cell subtype'
+  },
+  Oncocytic: {
+    name: 'oncocytic subtype of papillary thyroid carcinoma',
+    morph: 'showing papillary architecture lined by oncocytic cells with abundant granular eosinophilic cytoplasm and papillary nuclear features',
+    dx: 'oncocytic subtype',
+    upgrade: 'Papillary carcinoma, oncocytic classic subtype'
+  }
+};
+
+const FC_INVASION = {
+  'Minimally invasive (capsular invasion only)': {
+    micro: 'Sections show an encapsulated follicular-patterned neoplasm composed of microfollicles and normofollicles without papillary nuclear features, demonstrating full-thickness transcapsular invasion without lymphovascular invasion, in keeping with minimally invasive follicular carcinoma; see comment.',
+    dx: 'FOLLICULAR CARCINOMA, minimally invasive (capsular invasion only); see comment',
+    upgrade: 'Minimally invasive follicular carcinoma'
+  },
+  'Encapsulated angioinvasive': {
+    micro: 'Sections show an encapsulated follicular-patterned neoplasm without papillary nuclear features demonstrating unequivocal capsular blood vessel invasion, in keeping with encapsulated angioinvasive follicular carcinoma; see comment.',
+    dx: 'FOLLICULAR CARCINOMA, encapsulated angioinvasive; see comment',
+    upgrade: 'Encapsulated angioinvasive follicular carcinoma'
+  },
+  'Widely invasive': {
+    micro: 'Sections show a follicular-patterned malignant neoplasm lacking papillary nuclear features with extensive infiltration of the surrounding thyroid parenchyma and extrathyroidal soft tissue, in keeping with widely invasive follicular carcinoma; see comment.',
+    dx: 'FOLLICULAR CARCINOMA, widely invasive; see comment',
+    upgrade: 'Widely invasive follicular carcinoma'
+  }
+};
+
+function hasPtcDetail(v) {
+  return Boolean(
+    (v.ptcSubtype && v.ptcSubtype !== 'Not specified') ||
+    ptcSizeText(v.ptcSizeMm) ||
+    (v.ptcFocality && v.ptcFocality !== 'Not specified') ||
+    (v.ptcMargin && v.ptcMargin !== 'Not stated') ||
+    (v.ptcEte && v.ptcEte !== 'Not stated')
+  );
+}
+
+function ptcSentences(v) {
+  if (!hasPtcDetail(v)) return ['Sections show a papillary thyroid carcinoma; see comment.'];
+  const sub = PTC_SUBTYPE[v.ptcSubtype];
+  const focality = v.ptcFocality === 'Unifocal' ? 'unifocal ' : v.ptcFocality === 'Multifocal' ? 'multifocal ' : '';
+  const noun = `${focality}${sub ? sub.name : 'papillary thyroid carcinoma'}`;
+  const sz = ptcSizeText(v.ptcSizeMm);
+  const measuring = sz ? (/\bx\b/.test(sz) ? ` measuring ${sz}` : ` measuring ${sz} in greatest dimension`) : '';
+  const morph = sub ? `, ${sub.morph}` : '';
+  const out = [`Sections show ${art(noun)} ${noun}${measuring}${morph}.`];
+  if (v.ptcEte === 'Absent (intrathyroidal)') out.push('The tumour is confined to the thyroid gland with no extrathyroidal extension.');
+  else if (v.ptcEte === 'Microscopic extrathyroidal extension') out.push('Microscopic extrathyroidal extension is identified.');
+  if (v.ptcMargin === 'Clear') out.push('The surgical resection margins are clear of carcinoma.');
+  else if (v.ptcMargin === 'Involved') out.push('Carcinoma involves the surgical resection margin.');
+  out.push('See comment.');
+  return out;
+}
+
 function openingSentences(v) {
   switch (v.diagnosis) {
     case 'Hyperplastic (adenomatoid) nodule':
@@ -192,9 +290,11 @@ function openingSentences(v) {
       return [`Sections show an encapsulated, well-demarcated nodule with a follicular growth pattern composed of ${follicles(v)}.`,
         'The lining cells show nuclear enlargement, clearing and grooves without papillae, psammoma bodies or necrosis.'];
     case 'Papillary thyroid carcinoma - see comment':
-      return ['Sections show a papillary thyroid carcinoma; see comment.'];
-    case 'Follicular carcinoma - see comment':
-      return ['Sections show a follicular neoplasm with capsular and/or vascular invasion, in keeping with follicular carcinoma; see comment.'];
+      return ptcSentences(v);
+    case 'Follicular carcinoma - see comment': {
+      const fc = FC_INVASION[v.fcInvasion];
+      return [fc ? fc.micro : 'Sections show a follicular neoplasm with capsular and/or vascular invasion, in keeping with follicular carcinoma; see comment.'];
+    }
     case 'Other - see comment':
       return ['Sections show the thyroid; see comment.'];
     default:
@@ -280,9 +380,34 @@ export function organPhrase(part, ctx) {
   return `${organ}, ${side ? `${side}, ` : ''}${procedureWord(v)}`;
 }
 
+function ptcDiagnosisClauses(v) {
+  if (!hasPtcDetail(v)) return [MAIN['Papillary thyroid carcinoma - see comment']];
+  const mm = parseSizeMm(v.ptcSizeMm);
+  const sz = ptcSizeText(v.ptcSizeMm);
+  const sub = PTC_SUBTYPE[v.ptcSubtype];
+  const base = mm !== null && mm <= 10 ? 'PAPILLARY THYROID MICROCARCINOMA' : 'PAPILLARY THYROID CARCINOMA';
+  const head = `${base}${sub ? `, ${sub.dx}` : ''}${sz ? ` (${sz})` : ''}`;
+  const out = [head];
+  if (v.ptcFocality === 'Unifocal') out.push('unifocal');
+  else if (v.ptcFocality === 'Multifocal') out.push('multifocal');
+  if (v.ptcEte === 'Absent (intrathyroidal)') out.push('intrathyroidal');
+  else if (v.ptcEte === 'Microscopic extrathyroidal extension') out.push('microscopic extrathyroidal extension');
+  if (v.ptcMargin === 'Clear') out.push('margins clear');
+  else if (v.ptcMargin === 'Involved') out.push('margin involved');
+  out.push('see comment');
+  return out;
+}
+
 export function diagnosis(part, ctx) {
   const v = part.values;
-  const clauses = [MAIN[v.diagnosis] || 'NODULAR HYPERPLASIA'];
+  let clauses;
+  if (v.diagnosis === 'Papillary thyroid carcinoma - see comment') {
+    clauses = ptcDiagnosisClauses(v);
+  } else if (v.diagnosis === 'Follicular carcinoma - see comment' && FC_INVASION[v.fcInvasion]) {
+    clauses = [FC_INVASION[v.fcInvasion].dx];
+  } else {
+    clauses = [MAIN[v.diagnosis] || 'NODULAR HYPERPLASIA'];
+  }
   if (!isMalignant(v) && !isOther(v)) {
     if (v.diagnosis !== 'Lymphocytic (Hashimoto) thyroiditis') {
       if (v.thyroiditis === 'Focal') clauses.push('focal lymphocytic thyroiditis');
@@ -295,6 +420,35 @@ export function diagnosis(part, ctx) {
   else if (v.parathyroid === 'Nodular hyperplasia') clauses.push('incidental parathyroid gland with nodular hyperplasia');
   if (v.lymphNode === 'Benign') clauses.push('benign lymph node');
   return `(${part.label}) ${organPhrase(part, ctx)} - ${clauses.join('; ')}`;
+}
+
+// ---------- validation (Checks panel only) ----------
+
+export function validate(part) {
+  const v = part.values || {};
+  const issues = [];
+  const info = (message, field) => issues.push({ level: 'info', message, ...(field ? { field } : {}) });
+  const warn = (message, field) => issues.push({ level: 'warn', message, ...(field ? { field } : {}) });
+
+  if (v.diagnosis === 'Papillary thyroid carcinoma - see comment') {
+    const mm = parseSizeMm(v.ptcSizeMm);
+    if (mm !== null && mm > 10) {
+      info('Papillary thyroid carcinoma > 10 mm: switch to the full Thyroid Carcinoma synoptic template (thyroid_carcinoma) for complete AJCC staging.', 'ptcSizeMm');
+    }
+    if (v.ptcMargin === 'Involved') {
+      warn('Resection margin involved on incidental papillary thyroid carcinoma: document the site and extent of margin involvement and correlate clinically.', 'ptcMargin');
+    }
+  }
+
+  if (v.diagnosis === 'Follicular carcinoma - see comment') {
+    info('Follicular carcinoma identified: switch to the full Thyroid Carcinoma synoptic template (thyroid_carcinoma) for complete AJCC staging.', 'diagnosis');
+  }
+
+  if (isNIFTP(v)) {
+    info('NIFTP requires submission of the entire tumour capsule to exclude capsular or vascular invasion, with confirmation of <1% true papillae, no psammoma bodies and no tumour necrosis.', 'diagnosis');
+  }
+
+  return issues;
 }
 
 // ---------- upgrade to the thyroid carcinoma synoptic ----------
@@ -328,17 +482,25 @@ export const UPGRADE_TO = {
     else if (/^Left/.test(v.specimenName || '')) out.tumourSite = ['Left lobe'];
     else if (v.specimenName === 'Isthmus') out.tumourSite = ['Isthmus'];
 
-    if (v.diagnosis === 'Papillary thyroid carcinoma - see comment') out.histType = 'Papillary carcinoma, classic subtype';
-    else if (v.diagnosis === 'Follicular carcinoma - see comment') out.histType = 'Minimally invasive follicular carcinoma';
+    if (v.diagnosis === 'Papillary thyroid carcinoma - see comment') {
+      out.histType = PTC_SUBTYPE[v.ptcSubtype]?.upgrade || 'Papillary carcinoma, classic subtype';
+    } else if (v.diagnosis === 'Follicular carcinoma - see comment') {
+      out.histType = FC_INVASION[v.fcInvasion]?.upgrade || 'Minimally invasive follicular carcinoma';
+    }
 
     if (v.weight !== undefined && v.weight !== '') out.weight = v.weight;
     if (v.dimensions) out.specimenDims = v.dimensions;
     if (v.capsule) out.capsule = v.capsule;
     if (v.background) out.background = v.background;
     if (v.blocks !== undefined && v.blocks !== '') out.blocks = v.blocks;
-    // Convert dominant nodule size (cm on benign form) to greatest dimension (mm) when numeric.
-    const cm = num(String(v.noduleSize || '').split(/[xX×]/)[0]);
-    if (cm !== null) out.tumourSizeMm = String(Math.round(cm * 10));
+    // Prefer explicit PTC size (mm) when provided; else convert dominant nodule size (cm) to mm.
+    const ptcMm = parseSizeMm(v.ptcSizeMm);
+    if (ptcMm !== null) {
+      out.tumourSizeMm = String(fmt(ptcMm));
+    } else {
+      const cm = num(String(v.noduleSize || '').split(/[xX×]/)[0]);
+      if (cm !== null) out.tumourSizeMm = String(Math.round(cm * 10));
+    }
 
     const add = [];
     if (v.thyroiditis && v.thyroiditis !== 'Absent') {
@@ -356,4 +518,4 @@ export const UPGRADE_TO = {
   }
 };
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis, UPGRADE_TO };
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate, UPGRADE_TO };

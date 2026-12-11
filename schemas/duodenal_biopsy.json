@@ -534,6 +534,8 @@
     "Adenoma, high grade dysplasia",
     "Adenocarcinoma",
     "Neuroendocrine tumour",
+    "Neuroendocrine carcinoma (poorly differentiated)",
+    "Brunner gland hamartoma / adenoma",
     "Atypical lymphoid infiltrate"
    ],
    "default": "None",
@@ -582,6 +584,175 @@
       ]
      }
     ]
+   }
+  },
+  {
+   "id": "adenomaType",
+   "label": "Adenoma type",
+   "type": "select",
+   "options": [
+    "Tubular (default)",
+    "Tubulovillous",
+    "Villous",
+    "Pyloric gland adenoma",
+    "Gastric foveolar-type adenoma",
+    "Brunner gland adenoma / hamartoma"
+   ],
+   "default": "Tubular (default)",
+   "showIf": {
+    "field": "neoplasia",
+    "is": [
+     "Adenoma, low grade dysplasia",
+     "Adenoma, high grade dysplasia"
+    ]
+   }
+  },
+  {
+   "id": "adenoGrade",
+   "label": "Differentiation / grade",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Well differentiated",
+    "Moderately differentiated",
+    "Poorly differentiated"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Adenocarcinoma"
+   }
+  },
+  {
+   "id": "adenoSubtype",
+   "label": "Histological subtype",
+   "type": "select",
+   "options": [
+    "Conventional / intestinal type",
+    "Pancreatobiliary / ampullary type",
+    "Mucinous adenocarcinoma",
+    "Poorly cohesive / signet-ring cell carcinoma",
+    "Medullary carcinoma"
+   ],
+   "default": "Conventional / intestinal type",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Adenocarcinoma"
+   }
+  },
+  {
+   "id": "tumourNecrosis",
+   "label": "Tumour necrosis",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Absent",
+    "Focal",
+    "Extensive"
+   ],
+   "default": "Not stated",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Adenocarcinoma"
+   }
+  },
+  {
+   "id": "lviBiopsy",
+   "label": "Lymphovascular invasion",
+   "type": "select",
+   "options": [
+    "Not assessable on biopsy",
+    "Not identified",
+    "Present"
+   ],
+   "default": "Not assessable on biopsy",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Adenocarcinoma"
+   }
+  },
+  {
+   "id": "mmr",
+   "label": "Mismatch repair (MMR) immunohistochemistry",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Retained (MLH1, PMS2, MSH2, MSH6)",
+    "Loss of MLH1 and PMS2",
+    "Loss of MSH2 and MSH6",
+    "Isolated loss of PMS2",
+    "Isolated loss of MSH6"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Adenocarcinoma"
+   }
+  },
+  {
+   "id": "netGrade",
+   "label": "WHO grade",
+   "type": "select",
+   "options": [
+    "Not graded (pending Ki-67)",
+    "Grade 1 (G1)",
+    "Grade 2 (G2)",
+    "Grade 3 (G3)"
+   ],
+   "default": "Not graded (pending Ki-67)",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Neuroendocrine tumour"
+   }
+  },
+  {
+   "id": "netKi67",
+   "label": "Ki-67 proliferation index",
+   "type": "text",
+   "placeholder": "e.g. 2%",
+   "default": "",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Neuroendocrine tumour"
+   }
+  },
+  {
+   "id": "netMitoses",
+   "label": "Mitotic count",
+   "type": "text",
+   "placeholder": "e.g. <2 per 2 mm2",
+   "default": "",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Neuroendocrine tumour"
+   }
+  },
+  {
+   "id": "netIhc",
+   "label": "Neuroendocrine immunohistochemistry",
+   "type": "multiselect",
+   "options": [
+    "Synaptophysin positive",
+    "Chromogranin A positive",
+    "INSM1 positive",
+    "Gastrin positive",
+    "Somatostatin positive"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Neuroendocrine tumour"
+   }
+  },
+  {
+   "id": "ihcOther",
+   "label": "Additional immunohistochemistry",
+   "type": "text",
+   "placeholder": "e.g. CDX2 and CK20 positive; MUC1 negative",
+   "default": "",
+   "showIf": {
+    "field": "neoplasia",
+    "not": "None"
    }
   },
   {
@@ -636,6 +807,17 @@
      "granuloma": "Absent",
      "other": "None",
      "neoplasia": "None",
+     "adenomaType": "Tubular (default)",
+     "adenoGrade": "Not specified",
+     "adenoSubtype": "Conventional / intestinal type",
+     "tumourNecrosis": "Not stated",
+     "lviBiopsy": "Not assessable on biopsy",
+     "mmr": "Not performed",
+     "netGrade": "Not graded (pending Ki-67)",
+     "netKi67": "",
+     "netMitoses": "",
+     "netIhc": [],
+     "ihcOther": "",
      "marshOverride": "Auto",
      "additionalNotes": ""
     }
@@ -659,6 +841,17 @@
      "granuloma": "Absent",
      "other": "None",
      "neoplasia": "None",
+     "adenomaType": "Tubular (default)",
+     "adenoGrade": "Not specified",
+     "adenoSubtype": "Conventional / intestinal type",
+     "tumourNecrosis": "Not stated",
+     "lviBiopsy": "Not assessable on biopsy",
+     "mmr": "Not performed",
+     "netGrade": "Not graded (pending Ki-67)",
+     "netKi67": "",
+     "netMitoses": "",
+     "netIhc": [],
+     "ihcOther": "",
      "marshOverride": "Auto",
      "additionalNotes": ""
     }

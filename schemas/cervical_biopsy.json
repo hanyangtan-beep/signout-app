@@ -874,6 +874,89 @@
       }
     },
     {
+      "id": "sccHpvStatus",
+      "label": "HPV status",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "HPV-associated",
+        "HPV-independent"
+      ],
+      "default": "Not stated",
+      "help": "Block-type p16 is the usual surrogate for an HPV-associated carcinoma.",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "not": [
+              "Vaginal biopsy",
+              "Vulval biopsy"
+            ]
+          },
+          {
+            "field": "squamous",
+            "is": "Squamous cell carcinoma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sccGrade",
+      "label": "Tumour differentiation",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Well differentiated",
+        "Moderately differentiated",
+        "Poorly differentiated"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "not": [
+              "Vaginal biopsy",
+              "Vulval biopsy"
+            ]
+          },
+          {
+            "field": "squamous",
+            "is": "Squamous cell carcinoma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sccVariant",
+      "label": "Histologic variant",
+      "type": "select",
+      "options": [
+        "Usual",
+        "Basaloid",
+        "Warty",
+        "Verrucous",
+        "Papillary",
+        "Lymphoepithelioma-like"
+      ],
+      "default": "Usual",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "not": [
+              "Vaginal biopsy",
+              "Vulval biopsy"
+            ]
+          },
+          {
+            "field": "squamous",
+            "is": "Squamous cell carcinoma"
+          }
+        ]
+      }
+    },
+    {
       "id": "invasionDepth",
       "label": "Depth of invasion (at least, mm)",
       "type": "number",
@@ -1339,7 +1422,12 @@
         "Adenocarcinoma in situ, HPV-associated",
         "Adenocarcinoma in situ, HPV-independent (gastric type)",
         "Adenocarcinoma, HPV-associated",
-        "Adenocarcinoma, HPV-independent (gastric type)"
+        "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+        "Adenocarcinoma, HPV-independent (gastric type)",
+        "Adenocarcinoma, HPV-independent (clear cell type)",
+        "Adenocarcinoma, HPV-independent (mesonephric type)",
+        "Adenosquamous carcinoma",
+        "High-grade neuroendocrine carcinoma"
       ],
       "default": "Negative",
       "showIf": {
@@ -1397,6 +1485,91 @@
               {
                 "field": "vulvaSquamous",
                 "is": "Squamous cell carcinoma"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pni",
+      "label": "Perineural invasion",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "not": [
+              "Vaginal biopsy",
+              "Vulval biopsy"
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "squamous",
+                "is": "Squamous cell carcinoma"
+              },
+              {
+                "field": "glandular",
+                "is": [
+                  "Adenocarcinoma, HPV-associated",
+                  "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+                  "Adenocarcinoma, HPV-independent (gastric type)",
+                  "Adenocarcinoma, HPV-independent (clear cell type)",
+                  "Adenocarcinoma, HPV-independent (mesonephric type)",
+                  "Adenosquamous carcinoma",
+                  "High-grade neuroendocrine carcinoma"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tumourNecrosis",
+      "label": "Tumour necrosis",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Focal",
+        "Extensive"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "all": [
+          {
+            "field": "specimenType",
+            "not": [
+              "Vaginal biopsy",
+              "Vulval biopsy"
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "squamous",
+                "is": "Squamous cell carcinoma"
+              },
+              {
+                "field": "glandular",
+                "is": [
+                  "Adenocarcinoma, HPV-associated",
+                  "Adenocarcinoma, HPV-associated (mucinous / intestinal type)",
+                  "Adenocarcinoma, HPV-independent (gastric type)",
+                  "Adenocarcinoma, HPV-independent (clear cell type)",
+                  "Adenocarcinoma, HPV-independent (mesonephric type)",
+                  "Adenosquamous carcinoma",
+                  "High-grade neuroendocrine carcinoma"
+                ]
               }
             ]
           }

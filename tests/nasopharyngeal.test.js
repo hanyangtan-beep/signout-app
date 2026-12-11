@@ -2,7 +2,7 @@
 // Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate, snippetsFor } from '../src/engine.js';
+import { createCase, generate, isVisible, snippetsFor } from '../src/engine.js';
 import * as gen from '../generators/nasopharyngeal.js';
 import { schemaSync } from './_schema.js';
 
@@ -174,3 +174,216 @@ test('metadata: biopsy kind, NPC label, aliases and the planned-card keys', () =
   for (const id of ['specimenName', 'site', 'adequacy', 'setting', 'finding', 'tumourFragments', 'lvi', 'pni', 'epithelialMarkers', 'eber', 'afStains', 'additionalNotes']) assert.ok(ids.includes(id), id);
   assert.equal(schema.snippets.length, 4);
 });
+
+test('salivary gland-type carcinoma subtypes update microscopy, diagnosis and multi-part summary', () => {
+  const SAL = 'Salivary gland-type carcinoma';
+  const cases = [
+    ['Adenoid cystic carcinoma', 'cribriform and tubular nests of basaloid cells surrounding basophilic pseudocysts and eosinophilic hyalinised basement membrane material', 'ADENOID CYSTIC CARCINOMA'],
+    ['Mucoepidermoid carcinoma', 'admixture of epidermoid, intermediate and mucin-producing cells forming solid nests and cystic spaces', 'MUCOEPIDERMOID CARCINOMA'],
+    ['Polymorphous adenocarcinoma', 'uniform cells with oval vesicular nuclei arranged in tubules, cords, fascicles and concentric targetoid patterns', 'POLYMORPHOUS ADENOCARCINOMA'],
+    ['Acinic cell carcinoma', 'sheets and acini of serous cells with basophilic granular cytoplasm and eccentric uniform nuclei', 'ACINIC CELL CARCINOMA'],
+    ['Myoepithelial carcinoma', 'nodules and cords of epithelioid, plasmacytoid and spindle myoepithelial cells in a myxoid to hyalinised stroma', 'MYOEPITHELIAL CARCINOMA']
+  ];
+  for (const [sub, expectedMicro, expectedDx] of cases) {
+    const r = run(one({ finding: SAL, salivarySubtype: sub }));
+    assert.ok(r.microscopy.includes(expectedMicro), `${sub}: microscopy`);
+    assert.equal(r.diagnosis, `NASOPHARYNX, biopsy - ${expectedDx}`, `${sub}: diagnosis`);
+  }
+
+  // Default "Not specified" keeps original generic salivary wording verbatim.
+  const generic = run(one({ finding: SAL, salivarySubtype: 'Not specified' }));
+  assert.ok(generic.microscopy.includes('morphologically of salivary gland type (see additional notes for subtyping).'));
+  assert.equal(generic.diagnosis, 'NASOPHARYNX, biopsy - SALIVARY GLAND-TYPE CARCINOMA (see microscopic description)');
+
+  // Multi-part summary names the specific salivary subtype.
+  const two = createCase(schema, 2);
+  two.parts[0].values = { ...two.parts[0].values, finding: SAL, salivarySubtype: 'Adenoid cystic carcinoma', pni: 'Present' };
+  two.parts[1].values = { ...two.parts[1].values, finding: 'Reactive lymphoid hyperplasia' };
+  const rt = run(two);
+  assert.ok(rt.diagnosis.includes('(A) NASOPHARYNX, biopsy - ADENOID CYSTIC CARCINOMA; perineural invasion present'));
+  assert.ok(rt.diagnosis.includes('SUMMARY: adenoid cystic carcinoma in (A); no evidence of malignancy in (B).'));
+});
+
+test('cross-carcinoma progressive morphology modifiers: necrosis, LVI, PNI and bone invasion', () => {
+  // Tumour necrosis variants
+  const necNone = run(one({ finding: UNDIFF, eber: 'Positive in the tumour cells', tumourNecrosis: 'Absent' }));
+  assert.ok(necNone.microscopy.includes('No tumour necrosis is identified.'));
+  const necFocal = run(one({ finding: UNDIFF, eber: 'Positive in the tumour cells', tumourNecrosis: 'Focal' }));
+  assert.ok(necFocal.microscopy.includes('Focal tumour necrosis is present.'));
+  const necExt = run(one({ finding: UNDIFF, eber: 'Positive in the tumour cells', tumourNecrosis: 'Extensive / comedo-type' }));
+  assert.ok(necExt.microscopy.includes('Extensive comedo-type tumour necrosis is present.'));
+
+  // Basaloid SCC avoids self-contradiction when necrosis is explicitly Absent
+  const bsccNoNec = run(one({ finding: 'Nasopharyngeal carcinoma, basaloid squamous cell carcinoma', eber: 'Positive in the tumour cells', tumourNecrosis: 'Absent' }));
+  assert.ok(!bsccNoNec.microscopy.includes('central comedo-type necrosis'));
+  assert.ok(bsccNoNec.microscopy.includes('No tumour necrosis is identified.'));
+
+  // Explicit "Not identified" for LVI and PNI vs "Present"
+  const negInv = run(one({ finding: UNDIFF, eber: 'Positive in the tumour cells', lvi: 'Not identified', pni: 'Not identified' }));
+  assert.ok(negInv.microscopy.includes('Lymphovascular invasion is not identified.'));
+  assert.ok(negInv.microscopy.includes('Perineural invasion is not identified.'));
+  assert.equal(negInv.diagnosis, 'NASOPHARYNX, biopsy - NASOPHARYNGEAL CARCINOMA, non-keratinising undifferentiated type; EBER positive');
+
+  const posInv = run(one({ finding: UNDIFF, eber: 'Positive in the tumour cells', lvi: 'Present', pni: 'Present', boneInvasion: 'Present in submitted bone fragments' }));
+  assert.ok(posInv.microscopy.includes('Lymphovascular invasion is present.'));
+  assert.ok(posInv.microscopy.includes('Perineural invasion is present.'));
+  assert.ok(posInv.microscopy.includes('Bone invasion is present in the submitted bone fragments.'));
+  assert.equal(posInv.diagnosis, 'NASOPHARYNX, biopsy - NASOPHARYNGEAL CARCINOMA, non-keratinising undifferentiated type; EBER positive; lymphovascular invasion present; perineural invasion present; bone invasion present');
+
+  const negBone = run(one({ finding: 'Salivary gland-type carcinoma', salivarySubtype: 'Adenoid cystic carcinoma', boneInvasion: 'Absent in submitted bone fragments' }));
+  assert.ok(negBone.microscopy.includes('No bone invasion is identified in the submitted bone fragments.'));
+  assert.equal(negBone.diagnosis, 'NASOPHARYNX, biopsy - ADENOID CYSTIC CARCINOMA');
+});
+
+test('post-radiotherapy progressive changes enrich microscopy without breaking post-RT diagnosis', () => {
+  const atyp = run(one({
+    finding: 'Chronic nasopharyngitis with lymphoid follicles',
+    setting: 'Post-radiotherapy surveillance',
+    rtChanges: 'Radiation epithelial and stromal atypia'
+  }));
+  assert.ok(atyp.microscopy.includes('reactive radiation-induced epithelial atypia characterised by enlarged, hyperchromatic smudgy nuclei'));
+  assert.equal(atyp.diagnosis, 'NASOPHARYNX, biopsy - POST-RADIOTHERAPY CHANGES; chronic nasopharyngitis with lymphoid follicles; no evidence of recurrent carcinoma');
+
+  const ulc = run(one({
+    finding: 'Reactive lymphoid hyperplasia',
+    setting: 'Post-radiotherapy surveillance',
+    rtChanges: 'Ulceration, fibrinoid necrosis and radiation vasculopathy'
+  }));
+  assert.ok(ulc.microscopy.includes('mucosal ulceration, fibrinopurulent exudate, fibrinoid necrosis'));
+  assert.ok(ulc.microscopy.includes('hyalinised thick-walled vessels'));
+});
+
+test('Checks (validate): EBER ISH confirmation, EBER-negative warning, lymphoma panel and granuloma stains', () => {
+  // Default benign and EBER-positive NPC example have 0 Checks issues.
+  assert.deepEqual(run(one({})).issues, []);
+  assert.deepEqual(run(example()).issues, []);
+
+  // Non-keratinising NPC without EBER recorded -> info
+  for (const finding of [UNDIFF, DIFF]) {
+    const np = run(one({ finding, eber: 'Not performed' }));
+    assert.ok(np.issues.some((i) => i.level === 'info' && i.field === 'eber' && /EBER/.test(i.message)), `${finding} Not performed`);
+    const pend = run(one({ finding, eber: 'Pending' }));
+    assert.ok(pend.issues.some((i) => i.level === 'info' && i.field === 'eber' && /EBER/.test(i.message)), `${finding} Pending`);
+
+    // Non-keratinising NPC with EBER Negative -> warn (HPV-associated SCC, basaloid SCC, salivary-type)
+    const neg = run(one({ finding, eber: 'Negative' }));
+    const w = neg.issues.find((i) => i.level === 'warn' && i.field === 'eber');
+    assert.ok(w, `${finding} EBER negative warn`);
+    assert.match(w.message, /HPV-associated squamous cell carcinoma/i);
+    assert.match(w.message, /basaloid squamous cell carcinoma/i);
+    assert.match(w.message, /salivary gland-type carcinoma/i);
+    // Guidance stays in Checks panel only, never in generated report prose.
+    assert.ok(!neg.report.includes('HPV-associated'));
+  }
+
+  // Keratinising SCC with EBER Negative does not trigger the non-keratinising EBER-negative warning.
+  const ksccNeg = run(one({ finding: 'Nasopharyngeal carcinoma, keratinising squamous cell carcinoma', eber: 'Negative' }));
+  assert.deepEqual(ksccNeg.issues, []);
+
+  // Atypical lymphoid infiltrate without lymphoid IHC -> info recommending CD20, CD3, Ki-67, EBER, CD56
+  const lym = run(one({ finding: 'Atypical lymphoid infiltrate (? lymphoma)', eber: 'Not performed' }));
+  const lymInfo = lym.issues.find((i) => i.level === 'info' && /CD20/.test(i.message));
+  assert.ok(lymInfo);
+  assert.match(lymInfo.message, /CD3/);
+  assert.match(lymInfo.message, /Ki-67/);
+  assert.match(lymInfo.message, /EBER/);
+  assert.match(lymInfo.message, /CD56/);
+  assert.ok(!lym.report.includes('CD56'));
+
+  // Clears once lymphoid IHC work-up is noted in additionalNotes.
+  const lymNoted = run(one({ finding: 'Atypical lymphoid infiltrate (? lymphoma)', eber: 'Pending', additionalNotes: 'Lymphoid IHC panel (CD20, CD3, Ki-67, CD56) ordered' }));
+  assert.equal(lymNoted.issues.length, 0);
+
+  // Granulomatous inflammation without ZN/GMS -> info; clears once stains recorded.
+  for (const gf of ['Granulomatous inflammation, necrotising', 'Granulomatous inflammation, non-necrotising']) {
+    const gr = run(one({ finding: gf, afStains: 'Not performed' }));
+    assert.ok(gr.issues.some((i) => i.level === 'info' && i.field === 'afStains' && /ZN/.test(i.message) && /GMS/.test(i.message)), gf);
+    const grDone = run(one({ finding: gf, afStains: 'ZN and GMS negative' }));
+    assert.equal(grDone.issues.length, 0, `${gf} cleared`);
+  }
+
+  // Post-RT radiation epithelial atypia surfaces info check; suboptimal crushed tissue suppresses finding checks.
+  const rtAtyp = run(one({ finding: 'Reactive lymphoid hyperplasia', setting: 'Post-radiotherapy surveillance', rtChanges: 'Radiation epithelial and stromal atypia' }));
+  assert.ok(rtAtyp.issues.some((i) => i.level === 'info' && i.field === 'rtChanges'));
+  const crushed = run(one({ adequacy: 'Crushed / scant fragments only (suboptimal)', finding: UNDIFF, eber: 'Negative' }));
+  assert.deepEqual(crushed.issues, []);
+});
+
+test('progressive field visibility (showIf) gates salivarySubtype, carcinoma modifiers and rtChanges', () => {
+  const byId = Object.fromEntries(schema.fields.map((f) => [f.id, f]));
+  const benignVals = one({}).parts[0].values;
+  const npcVals = one({ finding: UNDIFF }).parts[0].values;
+  const salVals = one({ finding: 'Salivary gland-type carcinoma' }).parts[0].values;
+  const otherMalVals = one({ finding: 'Other malignancy (describe in notes)' }).parts[0].values;
+  const lymVals = one({ finding: 'Atypical lymphoid infiltrate (? lymphoma)' }).parts[0].values;
+  const postRtVals = one({ setting: 'Post-radiotherapy surveillance' }).parts[0].values;
+
+  assert.equal(isVisible(byId.salivarySubtype, benignVals), false);
+  assert.equal(isVisible(byId.salivarySubtype, npcVals), false);
+  assert.equal(isVisible(byId.salivarySubtype, salVals), true);
+
+  for (const id of ['tumourNecrosis', 'lvi', 'pni', 'boneInvasion']) {
+    assert.equal(isVisible(byId[id], benignVals), false, `${id} hidden on benign`);
+    assert.equal(isVisible(byId[id], lymVals), false, `${id} hidden on atypical lymphoid`);
+    assert.equal(isVisible(byId[id], npcVals), true, `${id} visible on NPC`);
+    assert.equal(isVisible(byId[id], salVals), true, `${id} visible on salivary`);
+    assert.equal(isVisible(byId[id], otherMalVals), true, `${id} visible on other malignancy`);
+  }
+
+  assert.equal(isVisible(byId.rtChanges, benignVals), false);
+  assert.equal(isVisible(byId.rtChanges, postRtVals), true);
+  assert.equal(isVisible(byId.rtChanges, one({ setting: 'Suspected recurrence / persistence' }).parts[0].values), true);
+});
+
+test('legacy saved case payloads omitting new fields remain byte-for-byte compatible', () => {
+  const legacyNpc = {
+    schemaId: 'nasopharyngeal_biopsy',
+    caseTitle: '',
+    options: {},
+    parts: [{
+      label: 'A',
+      values: {
+        specimenName: 'Nasopharynx, right fossa of Rosenmüller',
+        site: 'Right fossa of Rosenmüller',
+        pieces: '2',
+        adequacy: 'Epithelium and lymphoid tissue',
+        setting: 'First diagnosis',
+        finding: UNDIFF,
+        tumourFragments: 'All fragments involved',
+        lvi: 'Absent',
+        pni: 'Absent',
+        epithelialMarkers: 'Cytokeratin (AE1/AE3) and p63 positive',
+        eber: 'Positive in the tumour cells',
+        additionalNotes: ''
+      }
+    }]
+  };
+  const rLegacy = run(legacyNpc);
+  const rCurrent = run(example());
+  assert.equal(rLegacy.report, rCurrent.report);
+  assert.deepEqual(rLegacy.issues, []);
+
+  const legacySalivary = {
+    schemaId: 'nasopharyngeal_biopsy',
+    caseTitle: '',
+    options: {},
+    parts: [{
+      label: 'A',
+      values: {
+        specimenName: '',
+        site: 'Not specified',
+        pieces: '',
+        adequacy: 'Epithelium and lymphoid tissue',
+        setting: 'First diagnosis',
+        finding: 'Salivary gland-type carcinoma',
+        lvi: 'Absent',
+        pni: 'Absent',
+        additionalNotes: ''
+      }
+    }]
+  };
+  const rSal = run(legacySalivary);
+  assert.equal(rSal.diagnosis, 'NASOPHARYNX, biopsy - SALIVARY GLAND-TYPE CARCINOMA (see microscopic description)');
+  assert.ok(rSal.microscopy.includes('morphologically of salivary gland type (see additional notes for subtyping).'));
+});
+

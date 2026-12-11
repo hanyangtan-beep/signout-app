@@ -297,6 +297,127 @@
       "default": "No dysplasia or malignancy"
     },
     {
+      "id": "bilinExtent",
+      "label": "Dysplasia extent",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Focal",
+        "Multifocal / extensive"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "neoplasia",
+        "is": [
+          "Low grade dysplasia",
+          "High grade dysplasia (BilIN-3)"
+        ]
+      }
+    },
+    {
+      "id": "rasDysplasia",
+      "label": "Rokitansky-Aschoff sinus dysplasia",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Present (Rokitansky-Aschoff sinus involvement)"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "neoplasia",
+        "is": [
+          "Low grade dysplasia",
+          "High grade dysplasia (BilIN-3)"
+        ]
+      }
+    },
+    {
+      "id": "caGrade",
+      "label": "Carcinoma differentiation",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Well differentiated",
+        "Moderately differentiated",
+        "Poorly differentiated"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "neoplasia",
+        "is": [
+          "Adenocarcinoma – see comment",
+          "Adenocarcinoma - see comment"
+        ]
+      }
+    },
+    {
+      "id": "caDepth",
+      "label": "Depth of invasion",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Lamina propria (pT1a)",
+        "Muscular layer (pT1b)",
+        "Perimuscular connective tissue (pT2)",
+        "Serosa / hepatic bed (pT3)"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "neoplasia",
+        "is": [
+          "Adenocarcinoma – see comment",
+          "Adenocarcinoma - see comment"
+        ]
+      }
+    },
+    {
+      "id": "caSide",
+      "label": "Perimuscular side (pT2)",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Peritoneal side (pT2a)",
+        "Hepatic side (pT2b)"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "all": [
+          {
+            "field": "neoplasia",
+            "is": [
+              "Adenocarcinoma – see comment",
+              "Adenocarcinoma - see comment"
+            ]
+          },
+          {
+            "field": "caDepth",
+            "is": "Perimuscular connective tissue (pT2)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "caFeatures",
+      "label": "Additional carcinoma features",
+      "type": "multiselect",
+      "options": [
+        "Rokitansky-Aschoff sinus involvement",
+        "Perineural invasion",
+        "Lymphovascular invasion",
+        "Mucinous / intestinal features",
+        "Squamous differentiation"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "neoplasia",
+        "is": [
+          "Adenocarcinoma – see comment",
+          "Adenocarcinoma - see comment"
+        ]
+      }
+    },
+    {
       "id": "cysticMargin",
       "label": "Cystic duct margin",
       "type": "select",
@@ -365,6 +486,12 @@
           "intestinalMetaplasia": "Absent",
           "pyloricMetaplasia": "Absent",
           "neoplasia": "No dysplasia or malignancy",
+          "bilinExtent": "Not specified",
+          "rasDysplasia": "Not stated",
+          "caGrade": "Not specified",
+          "caDepth": "Not specified",
+          "caSide": "Not specified",
+          "caFeatures": [],
           "cysticMargin": "Unremarkable",
           "cysticNodeResult": "Not sampled",
           "additionalNotes": ""

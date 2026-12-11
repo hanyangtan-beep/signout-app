@@ -3,9 +3,11 @@
 // inline exact strings; any wording change is deliberate and edits this file.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 const schema = schemaSync('gallbladder_carcinoma');
+const benignSchema = schemaSync('gallbladder');
 import * as gen from '../generators/gallbladder_carcinoma.js';
+import * as benignGen from '../generators/gallbladder.js';
 import { UPGRADE_TO } from '../generators/gallbladder.js';
 import { schemaSync } from './_schema.js';
 
@@ -161,4 +163,112 @@ test('upgrade: benign cholecystectomy maps to the synoptic', () => {
   assert.deepEqual(m.additionalFindings.sort(), ['Cholelithiasis', 'Chronic cholecystitis', 'Intestinal metaplasia'].sort());
   const icpn = UPGRADE_TO.map({ neoplasia: 'Intracholecystic papillary neoplasm', stones: 'Absent', cholecystitis: 'None – unremarkable', intestinalMetaplasia: 'Absent' });
   assert.equal(icpn.histType, 'Intracholecystic papillary neoplasm with associated invasive carcinoma');
+});
+
+const runBenign = (over = {}) => {
+  const c = createCase(benignSchema, 1);
+  c.parts[0].values = { ...c.parts[0].values, ...over };
+  return generate(benignSchema, benignGen, c);
+};
+
+test('benign gallbladder: progressive neoplasia fields, defaults and showIf visibility', () => {
+  const field = (id) => benignSchema.fields.find((f) => f.id === id);
+  assert.equal(field('bilinExtent').default, 'Not specified');
+  assert.equal(field('rasDysplasia').default, 'Not stated');
+  assert.equal(field('caGrade').default, 'Not specified');
+  assert.equal(field('caDepth').default, 'Not specified');
+  assert.equal(field('caSide').default, 'Not specified');
+  assert.deepEqual(field('caFeatures').default, []);
+  assert.equal(benignSchema.fields[benignSchema.fields.length - 1].id, 'additionalNotes');
+
+  // Example values cover all schema fields with neutral defaults
+  const ids = new Set(benignSchema.fields.map((f) => f.id));
+  for (const id of ids) assert.ok(id in benignSchema.example.parts[0].values, `example has ${id}`);
+
+  // Visibility gates
+  assert.equal(isVisible(field('bilinExtent'), { neoplasia: 'No dysplasia or malignancy' }), false);
+  assert.equal(isVisible(field('bilinExtent'), { neoplasia: 'Low grade dysplasia' }), true);
+  assert.equal(isVisible(field('rasDysplasia'), { neoplasia: 'High grade dysplasia (BilIN-3)' }), true);
+  assert.equal(isVisible(field('caGrade'), { neoplasia: 'High grade dysplasia (BilIN-3)' }), false);
+  assert.equal(isVisible(field('caGrade'), { neoplasia: 'Adenocarcinoma – see comment' }), true);
+  assert.equal(isVisible(field('caSide'), { neoplasia: 'Adenocarcinoma – see comment', caDepth: 'Muscular layer (pT1b)' }), false);
+  assert.equal(isVisible(field('caSide'), { neoplasia: 'Adenocarcinoma – see comment', caDepth: 'Perimuscular connective tissue (pT2)' }), true);
+  assert.equal(isVisible(field('caSide'), { neoplasia: 'No dysplasia or malignancy', caDepth: 'Perimuscular connective tissue (pT2)' }), false);
+});
+
+test('benign gallbladder: ICPN, BilIN progressive fields, and incidental adenocarcinoma microscopy', () => {
+  // Default benign case stays unchanged and has zero validation issues
+  const ben = runBenign();
+  assert.ok(ben.microscopy.includes('There is no evidence of dysplasia or malignancy.'));
+  assert.equal(ben.issues.length, 0);
+
+  // Rich ICPN description
+  const icpn = runBenign({ neoplasia: 'Intracholecystic papillary neoplasm' });
+  assert.ok(icpn.microscopy.includes('intraluminal papillary and tubulopapillary neoplasm'));
+  assert.ok(icpn.microscopy.includes('dysplastic mucinous and biliary-type epithelium'));
+  assert.ok(icpn.diagnosis.includes('INTRACHOLECYSTIC PAPILLARY NEOPLASM'));
+
+  // BilIN neutral defaults keep original sentence
+  const hgdBase = runBenign({ neoplasia: 'High grade dysplasia (BilIN-3)' });
+  assert.ok(hgdBase.microscopy.includes('The epithelium shows high grade dysplasia (BilIN-3) with marked nuclear pleomorphism, loss of polarity and architectural complexity.'));
+  assert.ok(!hgdBase.microscopy.includes('Rokitansky-Aschoff sinuses without stromal'));
+
+  // BilIN with extent + RAS dysplasia
+  const hgdRich = runBenign({
+    neoplasia: 'High grade dysplasia (BilIN-3)',
+    bilinExtent: 'Multifocal / extensive',
+    rasDysplasia: 'Present (Rokitansky-Aschoff sinus involvement)'
+  });
+  assert.ok(hgdRich.microscopy.includes('The epithelium shows multifocal to extensive high grade dysplasia (BilIN-3)'));
+  assert.ok(hgdRich.microscopy.includes('Dysplastic epithelium extends into Rokitansky-Aschoff sinuses without stromal desmoplasia or definite destructive invasion.'));
+
+  const lgdFocal = runBenign({ neoplasia: 'Low grade dysplasia', bilinExtent: 'Focal', rasDysplasia: 'Absent' });
+  assert.ok(lgdFocal.microscopy.includes('The epithelium shows focal low grade dysplasia (BilIN-1/2)'));
+  assert.ok(lgdFocal.microscopy.includes('No extension of dysplasia into Rokitansky-Aschoff sinuses is identified.'));
+
+  // Adenocarcinoma neutral defaults preserve baseline prose
+  const caBase = runBenign({ neoplasia: 'Adenocarcinoma – see comment' });
+  assert.ok(caBase.microscopy.includes('Infiltrating malignant glands are present within the gallbladder wall, in keeping with adenocarcinoma; see comment.'));
+
+  // Adenocarcinoma with grade, pT2 hepatic side, and additional features
+  const caRich = runBenign({
+    neoplasia: 'Adenocarcinoma – see comment',
+    caGrade: 'Moderately differentiated',
+    caDepth: 'Perimuscular connective tissue (pT2)',
+    caSide: 'Hepatic side (pT2b)',
+    caFeatures: ['Rokitansky-Aschoff sinus involvement', 'Perineural invasion', 'Lymphovascular invasion', 'Mucinous / intestinal features']
+  });
+  assert.ok(caRich.microscopy.includes('Infiltrating malignant glands invade the perimuscular connective tissue on the hepatic side of the gallbladder wall, in keeping with moderately differentiated adenocarcinoma; see comment.'));
+  assert.ok(caRich.microscopy.includes('Focal mucinous and intestinal-type features are present.'));
+  assert.ok(caRich.microscopy.includes('Extension into Rokitansky-Aschoff sinuses is also seen.'));
+  assert.ok(caRich.microscopy.includes('Lymphovascular and perineural invasion are identified.'));
+  assert.ok(!caRich.microscopy.includes('gallbladder_carcinoma'));
+  assert.ok(!caRich.microscopy.includes('pT2b'));
+});
+
+test('benign gallbladder: validate() Checks for adenocarcinoma, high-grade BilIN, ICPN and cystic duct margin', () => {
+  const mk = (values) => ({ label: 'A', values });
+  assert.deepEqual(benignGen.validate(mk({ neoplasia: 'No dysplasia or malignancy', cysticMargin: 'Unremarkable' })), []);
+
+  const caIssues = benignGen.validate(mk({ neoplasia: 'Adenocarcinoma – see comment', cysticMargin: 'Unremarkable' }));
+  assert.ok(caIssues.some((i) => i.level === 'info' && /gallbladder_carcinoma/.test(i.message) && /hepatic.*peritoneal/i.test(i.message)));
+
+  const hgdIssues = benignGen.validate(mk({ neoplasia: 'High grade dysplasia (BilIN-3)', cysticMargin: 'Unremarkable' }));
+  assert.ok(hgdIssues.some((i) => i.level === 'info' && /complete submission/i.test(i.message)));
+  assert.ok(!hgdIssues.some((i) => i.level === 'warn'));
+
+  const icpnIssues = benignGen.validate(mk({ neoplasia: 'Intracholecystic papillary neoplasm', cysticMargin: 'Unremarkable' }));
+  assert.ok(icpnIssues.some((i) => i.level === 'info' && /complete submission/i.test(i.message)));
+
+  const marginHgd = benignGen.validate(mk({ neoplasia: 'High grade dysplasia (BilIN-3)', cysticMargin: 'Involved by dysplasia' }));
+  assert.ok(marginHgd.some((i) => i.level === 'warn' && /Cystic duct margin/i.test(i.message)));
+
+  const marginCa = benignGen.validate(mk({ neoplasia: 'Adenocarcinoma – see comment', cysticMargin: 'Involved by dysplasia' }));
+  assert.ok(marginCa.some((i) => i.level === 'warn' && /Cystic duct margin/i.test(i.message)));
+
+  // Engine surfaces validate() issues cleanly without printing guidance in report text
+  const out = runBenign({ neoplasia: 'Adenocarcinoma – see comment', cysticMargin: 'Involved by dysplasia' });
+  assert.ok(out.issues.some((i) => i.level === 'info' && /gallbladder_carcinoma/.test(i.message)));
+  assert.ok(out.issues.some((i) => i.level === 'warn' && /Cystic duct margin/i.test(i.message)));
+  assert.ok(!out.report.includes('gallbladder_carcinoma'));
 });
