@@ -9,6 +9,8 @@
 // The asymmetric-tonsil flag (atypical lymphoid infiltrate) auto-ticks the lymphoma / p16 / EBER comment.
 // Wording is protected by tests/tonsil.test.js — change it only deliberately.
 
+import { checks } from './_house.js';
+
 const num = (v) => {
   const n = parseFloat(String(v ?? '').trim());
   return Number.isFinite(n) ? n : null;
@@ -183,10 +185,73 @@ export function blockKey(part, ctx) {
 
 // ---------- microscopy ----------
 
+const ticked = (a) => (Array.isArray(a) ? a : []);
+
+const HPV_ASSOC = 'HPV-associated (non-keratinising)';
+const HPV_INDEP = 'HPV-independent (keratinising)';
+const P16_NOT_DONE = 'Not performed';
+const P16_BLOCK = 'Block positive';
+const P16_NEG = 'Negative';
+const P16_PATCHY = 'Patchy / non-block';
+
 function subject(type) {
   if (type === BILATERAL) return 'Sections of the tonsils';
   if (type === ADENOIDS) return 'Sections of the adenoids';
   return 'Sections of the tonsil';
+}
+
+function atypicalLymphoidSentences(v) {
+  const workup = ticked(v.lymphoidWorkup);
+  const expanded = workup.includes('Expanded monotonous lymphoid population');
+  const effaced = workup.includes('Effacement of follicular architecture');
+  const ihcReq = workup.includes('Lymphoid IHC panel requested (CD20, CD3, BCL2, Ki-67, EBER)');
+  const out = [];
+  if (expanded && effaced) {
+    out.push('In addition, there is an atypical lymphoid infiltrate characterised by an expanded monotonous lymphoid population with effacement of the follicular architecture (see comment).');
+  } else if (expanded) {
+    out.push('In addition, there is an atypical lymphoid infiltrate characterised by an expanded monotonous lymphoid population (see comment).');
+  } else if (effaced) {
+    out.push('In addition, there is an atypical lymphoid infiltrate with effacement of the follicular architecture (see comment).');
+  } else {
+    out.push('In addition, there is an atypical lymphoid infiltrate (see comment).');
+  }
+  if (ihcReq) {
+    out.push('A lymphoid immunohistochemistry panel (CD20, CD3, BCL2, Ki-67 and EBER in situ hybridisation) has been requested; a supplementary report will follow.');
+  }
+  return out;
+}
+
+function sccSentences(v) {
+  const out = [];
+  if (v.sccHpvStatus === HPV_ASSOC) {
+    out.push('In addition, there is an invasive non-keratinising squamous cell carcinoma (HPV-associated morphology), arranged in lobules and sheets of atypical basaloid squamous cells with high nuclear-to-cytoplasmic ratios, minimal keratinisation and brisk mitotic activity (see comment).');
+  } else if (v.sccHpvStatus === HPV_INDEP) {
+    out.push('In addition, there is an invasive keratinising squamous cell carcinoma (HPV-independent morphology), composed of infiltrating nests and cords of atypical squamous cells with abundant eosinophilic cytoplasm, keratin pearls and stromal desmoplasia (see comment).');
+  } else {
+    out.push('In addition, there is an invasive squamous cell carcinoma (see comment).');
+  }
+
+  const feats = ticked(v.sccFeatures);
+  const basaloid = feats.includes('Basaloid morphology');
+  const comedo = feats.includes('Comedo-type necrosis');
+  if (basaloid && comedo) out.push('Basaloid morphology and comedo-type necrosis are present.');
+  else if (basaloid) out.push('Basaloid morphology is noted.');
+  else if (comedo) out.push('Comedo-type necrosis is present.');
+
+  const lvi = feats.includes('Lymphovascular invasion');
+  const pni = feats.includes('Perineural invasion');
+  if (lvi && pni) out.push('Lymphovascular and perineural invasion are identified.');
+  else if (lvi) out.push('Lymphovascular invasion is identified.');
+  else if (pni) out.push('Perineural invasion is identified.');
+
+  if (v.p16 === P16_BLOCK) {
+    out.push('Immunohistochemistry for p16 shows strong, diffuse nuclear and cytoplasmic (block-type) positivity.');
+  } else if (v.p16 === P16_NEG) {
+    out.push('Immunohistochemistry for p16 is negative.');
+  } else if (v.p16 === P16_PATCHY) {
+    out.push('Immunohistochemistry for p16 shows patchy, non-block staining.');
+  }
+  return out;
 }
 
 export function microscopy(part) {
@@ -203,8 +268,8 @@ export function microscopy(part) {
   if (v.cryptitis === 'Present') s.push('The crypts contain keratinous debris and neutrophils, in keeping with cryptitis.');
   if (v.actinomyces === 'Present') s.push('A few colonies of actinomyces are noted on the surface.');
   if (v.fibrosis === 'Present') s.push(type === ADENOIDS ? 'There is stromal fibrosis.' : 'There is stromal fibrosis, in keeping with chronic tonsillitis.');
-  if (isAtypical(v)) s.push('In addition, there is an atypical lymphoid infiltrate (see comment).');
-  if (hasNeoplasm(v)) s.push('In addition, there is an invasive squamous cell carcinoma (see comment).');
+  if (isAtypical(v)) s.push(...atypicalLymphoidSentences(v));
+  if (hasNeoplasm(v)) s.push(...sccSentences(v));
   else if (!isAtypical(v)) s.push('There is no evidence of dysplasia or malignancy.');
   const notes = String(v.additionalNotes || '').trim();
   if (notes) s.push(notes);
@@ -212,6 +277,16 @@ export function microscopy(part) {
 }
 
 // ---------- diagnosis ----------
+
+function sccDiagnosisClause(v) {
+  const quals = [];
+  if (v.sccHpvStatus === HPV_ASSOC) quals.push('HPV-associated (non-keratinising)');
+  else if (v.sccHpvStatus === HPV_INDEP) quals.push('HPV-independent (keratinising)');
+  if (v.p16 === P16_BLOCK) quals.push('p16 block positive');
+  else if (v.p16 === P16_NEG) quals.push('p16 negative');
+  else if (v.p16 === P16_PATCHY) quals.push('p16 patchy / non-block');
+  return quals.length ? `SQUAMOUS CELL CARCINOMA, ${quals.join(', ')}` : 'SQUAMOUS CELL CARCINOMA';
+}
 
 /** Main entity in capitals. */
 function mainClause(v, type) {
@@ -228,7 +303,7 @@ export function diagnosis(part) {
   const type = specimenType(v);
   const clauses = [];
   if (hasNeoplasm(v)) {
-    clauses.push('SQUAMOUS CELL CARCINOMA');
+    clauses.push(sccDiagnosisClause(v));
     const main = mainClause(v, type);
     if (main) clauses.push(main.toLowerCase());
     if (v.actinomyces === 'Present') clauses.push('actinomyces colonies present');
@@ -251,4 +326,41 @@ export function diagnosis(part) {
   return `(${part.label}) ${organPhrase(part)} - ${clauses.filter(Boolean).join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- validation (Checks panel only; never printed in report prose) ----------
+
+export function validate(part) {
+  const v = part?.values || {};
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+
+  if (hasNeoplasm(v)) {
+    const p16Val = v.p16 || P16_NOT_DONE;
+    if (p16Val === P16_NOT_DONE) {
+      info(
+        'Oropharyngeal squamous cell carcinoma without p16 recorded: p16 immunohistochemistry is recommended as a surrogate marker for HPV-associated oropharyngeal SCC.',
+        'p16'
+      );
+    }
+    const discordant = (v.sccHpvStatus === HPV_ASSOC && p16Val === P16_NEG)
+      || (v.sccHpvStatus === HPV_INDEP && p16Val === P16_BLOCK);
+    if (discordant) {
+      warn(
+        'HPV morphology and p16 immunohistochemistry are discordant: review p16 staining (block-type >=70% nuclear and cytoplasmic threshold) and consider high-risk HPV ISH/PCR correlation.',
+        'p16'
+      );
+    }
+    info(
+      'Oropharyngeal carcinoma identified: use the full Hypopharynx / Oropharynx Carcinoma synoptic template (hypopharynx_oropharynx_carcinoma) if resection staging is needed.',
+      'neoplasia'
+    );
+  }
+  if (isAtypical(v)) {
+    info(
+      'Atypical lymphoid infiltrate / lymphoma suspicion: correlate with a lymphoid immunohistochemistry panel (CD20, CD3, BCL2, Ki-67, EBER ISH) and clonality studies.',
+      'atypicalInfiltrate'
+    );
+  }
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

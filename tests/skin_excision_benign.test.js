@@ -65,11 +65,13 @@ const ADDED = {
 // Phase 43 (2026-09-26) added four more from the retired Skin lesion form; their wording is tested in
 // tests/skin_excision_procedures.test.js.
 const PHASE43 = ['Irritated seborrhoeic keratosis', 'Junctional naevus', 'Congenital melanocytic naevus', 'Hypertrophic scar'];
+// Tier 3A enrichment added three BCC subtypes; their wording is tested in tests/skinexcision.test.js.
+const BCC_ENRICHED = ['Morphoeic / sclerosing BCC', 'Basosquamous carcinoma', 'Pigmented nodular BCC'];
 
 test('Phase 40 lesions join the list; the original options keep their order and the default', () => {
   const opts = field.options;
-  assert.equal(opts.length, ORIGINAL.length + Object.keys(ADDED).length + PHASE43.length);
-  for (const o of PHASE43) assert.ok(opts.includes(o), o);
+  assert.equal(opts.length, ORIGINAL.length + Object.keys(ADDED).length + PHASE43.length + BCC_ENRICHED.length);
+  for (const o of [...PHASE43, ...BCC_ENRICHED]) assert.ok(opts.includes(o), o);
   assert.equal(new Set(opts).size, opts.length, 'no duplicate options');
   assert.deepEqual(opts.filter((o) => ORIGINAL.includes(o)), ORIGINAL);
   for (const o of Object.keys(ADDED)) assert.ok(opts.includes(o), o);

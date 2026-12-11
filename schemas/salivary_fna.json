@@ -699,6 +699,29 @@
    }
   },
   {
+   "id": "milanFeatures",
+   "label": "Milan cytomorphological features",
+   "type": "multiselect",
+   "options": [
+    "Fibrillary metachromatic chondromyxoid matrix",
+    "Oncocytic sheets in a lymphoid background",
+    "Hyaline globules and basement membrane matrix",
+    "Mucinous background with intermediate and epidermoid cells",
+    "High-grade nuclear atypia and necrosis"
+   ],
+   "default": [],
+   "group": "Microscopy",
+   "showIf": {
+    "field": "category",
+    "is": [
+     "IVa. Benign neoplasm",
+     "IVb. Salivary gland neoplasm of uncertain malignant potential",
+     "V. Suspicious for malignancy",
+     "VI. Malignant"
+    ]
+   }
+  },
+  {
    "id": "additionalFindings",
    "label": "Additional findings (free text, appended to microscopy)",
    "type": "textarea",

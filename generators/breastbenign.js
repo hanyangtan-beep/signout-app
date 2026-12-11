@@ -32,12 +32,17 @@ const uc1 = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 const lc1 = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
 
 export const NEGATIVE = 'No evidence of malignancy (benign breast tissue)';
+const PASH = 'Pseudoangiomatous stromal hyperplasia (PASH)';
+const MUCOCELE = 'Mucocele-like lesion';
 const FEA = 'Flat epithelial atypia – see comment';
 const ADH = 'Atypical ductal hyperplasia – see comment';
+const ALH = 'Atypical lobular hyperplasia (ALH) – see comment';
+const LCIS = 'Lobular carcinoma in situ (LCIS) – see comment';
+const PAPILLOMA_ATYPIA = 'Intraductal papilloma with atypia (ADH / DCIS) – see comment';
 const DCIS = 'DCIS – see comment';
 const INVASIVE = 'Invasive carcinoma – see comment';
 /** Options that leave the benign pathway: short capitalised line + QMH cancer template comment. */
-export const ATYPIA = [FEA, ADH, DCIS, INVASIVE];
+export const ATYPIA = [FEA, ADH, ALH, LCIS, PAPILLOMA_ATYPIA, DCIS, INVASIVE];
 /** Accept the en-dash or a plain hyphen in the stored value. */
 const norm = (s) => String(s || '').replace(/\s*[\u2013\u2014-]\s*see comment$/, ' – see comment');
 
@@ -114,10 +119,11 @@ export function derive(values, changedId) {
   return patch;
 }
 
-/** Checks: the side and margin agree with the specimen as received, and a shave margin names both. */
+/** Checks: side/margin alignment, synoptic routing for DCIS/invasive carcinoma, E-cadherin discordance, and margin involvement. */
 export function validate(part) {
   const v = part.values || {};
-  const { out, warn } = checks();
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
   const typed = stripDot(v.specimenName);
   const m = typed ? readBreastMargin(typed) : { margin: false, side: '', name: '', other: '' };
   const side = sideWord(v);
@@ -128,6 +134,20 @@ export function validate(part) {
     if (m.name && m.name !== 'Other' && m.name !== (v.margin || 'Superior')) warn(`The specimen as received names the ${m.name.toLowerCase()} margin: choose ${m.name}.`, 'margin');
     else if (m.name === 'Other' && v.margin !== 'Other') warn(`The specimen as received names the ${m.other} margin: choose Other and type it.`, 'margin');
     else if (!marginName(v)) warn(`Name the margin: the line otherwise reads ${organPhrase(v)}.`, v.margin === 'Other' ? 'marginOther' : 'margin');
+  }
+  const r = norm(v.result);
+  if (r === DCIS) {
+    info('DCIS identified: if this is a primary excision rather than a cavity shave, use the full Breast DCIS synoptic template (breast_dcis) for complete grading, extent, margin distances and staging.', 'result');
+  } else if (r === INVASIVE) {
+    info('Invasive carcinoma identified: use the full Breast Carcinoma synoptic template (breast_carcinoma) for complete Nottingham grading, staging, margin clearance and biomarkers.', 'result');
+  }
+  if ((r === ALH || r === LCIS) && v.ecadherin === 'Retained (supports ductal phenotype)') {
+    warn('E-cadherin is retained despite lobular neoplasia morphology (ALH / LCIS): review for ductal proliferation (ADH / low-grade DCIS) or aberrant E-cadherin expression.', 'ecadherin');
+  }
+  if (!isShave(v) && /^Involved/.test(v.margins || '') && (r === DCIS || r === INVASIVE || r === PAPILLOMA_ATYPIA)) {
+    const which = lc1(stripDot(v.marginInvolved));
+    const entity = r === DCIS ? 'DCIS' : r === INVASIVE ? 'invasive carcinoma' : 'intraductal papilloma with atypia';
+    warn(`Surgical margin involved (${which || 'margin not specified'}) by ${entity}: verify inked margin involvement and correlate with cavity shaves or further excision.`, 'margins');
   }
   return out;
 }
@@ -218,11 +238,78 @@ const RESULT_MICRO = {
   'Sclerosing adenosis': 'Sections show breast tissue with sclerosing adenosis, comprising a lobulocentric proliferation of compressed and distorted glands within a sclerotic stroma. The glands retain their myoepithelial layer and show no atypia.',
   'Intraductal papilloma': 'Sections show an intraductal papilloma within a dilated duct, composed of arborising fibrovascular cores lined by ductal epithelium and an intact myoepithelial layer. There is no atypia.',
   'Radial scar': 'Sections show a radial scar with a central fibroelastotic core from which entrapped, distorted ducts and lobules radiate. The ducts retain their myoepithelial layer and show no atypia.',
+  [PASH]: `Sections show breast tissue with anastomosing slit-like spaces within a dense hyalinised collagenous stroma, lined by bland spindle cells without cytological atypia or mitotic activity, in keeping with pseudoangiomatous stromal hyperplasia. ${BENIGN_LINING}`,
+  [MUCOCELE]: 'Sections show breast tissue with dilated ducts containing abundant pale mucin with focal extravasation of acellular mucin into the surrounding stroma, in keeping with a mucocoele-like lesion. The lining epithelium is attenuated without cytological atypia, and no floating epithelial clusters are identified within the mucin pools.',
   [FEA]: 'Sections show breast tissue in which terminal duct lobular units are dilated and lined by one to several layers of monomorphic columnar cells with low grade cytological atypia, in keeping with flat epithelial atypia; see comment. There is no evidence of in-situ or invasive carcinoma.',
   [ADH]: 'Sections show breast tissue with a focal monomorphic proliferation of evenly spaced epithelial cells forming rigid cribriform spaces and micropapillae, limited in extent, in keeping with atypical ductal hyperplasia; see comment. There is no evidence of in-situ or invasive carcinoma.',
+  [ALH]: 'Sections show breast tissue in which terminal duct lobular units are partially filled by a uniform, discohesive proliferation of small, round epithelial cells with pale cytoplasm and occasional intracytoplasmic vacuoles, in keeping with atypical lobular hyperplasia; see comment. There is no evidence of ductal carcinoma in situ or invasive carcinoma.',
+  [LCIS]: 'Sections show breast tissue in which terminal duct lobular units are filled and distended by a uniform, discohesive proliferation of small, monotonous epithelial cells with occasional intracytoplasmic vacuoles, in keeping with lobular carcinoma in situ; see comment. No invasive carcinoma is identified.',
+  [PAPILLOMA_ATYPIA]: 'Sections show an intraductal papilloma within a dilated duct, composed of arborising fibrovascular cores lined by ductal epithelium and an intact myoepithelial layer, showing focal monotonous epithelial proliferation with cytological and architectural atypia; see comment. No invasive carcinoma is identified.',
   [DCIS]: 'Sections show ducts expanded by a monomorphic proliferation of atypical epithelial cells with an intact myoepithelial layer, in keeping with ductal carcinoma in situ; see comment. No invasive carcinoma is identified.',
   [INVASIVE]: 'Sections show an infiltrative proliferation of malignant epithelial cells within a desmoplastic stroma, in keeping with invasive carcinoma; see comment.'
 };
+
+const INV_MICRO = {
+  'Invasive carcinoma of no special type (NST)': 'Sections show an infiltrative proliferation of malignant epithelial cells arranged in cords, nests and sheets within a desmoplastic stroma, in keeping with invasive carcinoma of no special type (NST); see comment.',
+  'Invasive lobular carcinoma': 'Sections show small, uniform, discohesive malignant epithelial cells infiltrating the stroma in single files and concentric targetoid arrangements, in keeping with invasive lobular carcinoma; see comment.',
+  'Tubular carcinoma': 'Sections show well-formed, angulated tubules lined by a single layer of bland epithelial cells with apical snouts infiltrating a desmoplastic stroma without a myoepithelial layer, in keeping with tubular carcinoma; see comment.',
+  'Mucinous carcinoma': 'Sections show clusters of malignant epithelial cells floating within pools of extracellular mucin, in keeping with mucinous carcinoma; see comment.'
+};
+
+const extentPhrase = (raw) => {
+  const s = stripDot(raw);
+  if (!s) return '';
+  return /\b(?:mm|cm)\b/i.test(s) ? s : `${s} mm`;
+};
+
+const dcisPatterns = (v) => (Array.isArray(v.dcisPattern) ? v.dcisPattern.filter(Boolean).map((p) => p.toLowerCase()) : []);
+
+function dcisMicro(v) {
+  const grade = v.dcisGrade && v.dcisGrade !== 'Not specified' ? lc1(v.dcisGrade) : '';
+  const patterns = dcisPatterns(v);
+  const nec = v.dcisNecrosis && v.dcisNecrosis !== 'Not stated' ? v.dcisNecrosis : '';
+  const ext = extentPhrase(v.dcisExtentMm);
+  if (!grade && !patterns.length && !nec && !ext) return RESULT_MICRO[DCIS];
+  const parts = [];
+  let opener = `Sections show ducts expanded by a monomorphic proliferation of atypical epithelial cells with an intact myoepithelial layer, in keeping with ${grade ? `${grade} ` : ''}ductal carcinoma in situ`;
+  if (patterns.length) opener += `, showing ${patterns.length === 1 ? `a ${patterns[0]} pattern` : `${listJoin(patterns)} patterns`}`;
+  if (nec === 'Focal / punctate') opener += `${patterns.length ? ' and' : ','} focal punctate necrosis`;
+  else if (nec === 'Central comedo necrosis') opener += `${patterns.length ? ' and' : ','} central comedo-type necrosis`;
+  parts.push(`${opener}; see comment.`);
+  if (nec === 'Absent') parts.push('No necrosis is identified.');
+  if (ext) parts.push(`The ductal carcinoma in situ measures approximately ${ext} in extent.`);
+  parts.push('No invasive carcinoma is identified.');
+  return parts.join(' ');
+}
+
+function invasiveMicro(v) {
+  const type = v.invType && v.invType !== 'Not specified' ? v.invType : '';
+  const grade = v.invGrade && v.invGrade !== 'Not specified' ? v.invGrade : '';
+  const lvi = v.invLvi && v.invLvi !== 'Not stated' ? v.invLvi : '';
+  if (!type && !grade && !lvi) return RESULT_MICRO[INVASIVE];
+  const parts = [INV_MICRO[type] || RESULT_MICRO[INVASIVE]];
+  if (grade) parts.push(`The tumour is provisionally Nottingham ${grade.replace(/^Provisional\s+/i, '').toLowerCase()}.`);
+  if (lvi === 'Present') parts.push('Lymphovascular invasion is present.');
+  else if (lvi === 'Not identified') parts.push('Lymphovascular invasion is not identified.');
+  return parts.join(' ');
+}
+
+const isLobularEntity = (v) => {
+  const r = norm(v.result);
+  return r === ALH || r === LCIS || (r === INVASIVE && v.invType === 'Invasive lobular carcinoma');
+};
+
+function ecadherinSentence(v) {
+  if (!isLobularEntity(v)) return '';
+  const noun = norm(v.result) === INVASIVE ? 'tumour' : 'lesional';
+  if (v.ecadherin === 'Loss (supports lobular phenotype)') {
+    return `On immunohistochemistry, the ${noun} cells show loss of membranous E-cadherin expression, supporting a lobular phenotype.`;
+  }
+  if (v.ecadherin === 'Retained (supports ductal phenotype)') {
+    return `On immunohistochemistry, the ${noun} cells show retained membranous E-cadherin expression.`;
+  }
+  return '';
+}
 
 const SECONDARY_MICRO = {
   'Usual ductal hyperplasia': 'usual-type ductal hyperplasia',
@@ -254,9 +341,15 @@ function marginSentence(v) {
 export function microscopy(part) {
   const v = part.values;
   const s = [];
+  const r = norm(v.result);
   if (isNegative(v)) s.push(NEG_PARAGRAPH);
   else if (isFibroadenoma(v)) s.push(FIBROADENOMA_PARAGRAPH);
-  else s.push(RESULT_MICRO[norm(v.result)] || `Sections show breast tissue with ${lc1(v.result)}.`);
+  else if (r === DCIS) s.push(dcisMicro(v));
+  else if (r === INVASIVE) s.push(invasiveMicro(v));
+  else s.push(RESULT_MICRO[r] || `Sections show breast tissue with ${lc1(v.result)}.`);
+
+  const ecad = ecadherinSentence(v);
+  if (ecad) s.push(ecad);
 
   const sec = secondaries(v);
   if (sec.length) {
@@ -298,10 +391,22 @@ const RESULT_DX = {
   'Intraductal papilloma': 'INTRADUCTAL PAPILLOMA',
   Fibroadenoma: 'FIBROADENOMA',
   'Radial scar': 'RADIAL SCAR',
+  [PASH]: 'PSEUDOANGIOMATOUS STROMAL HYPERPLASIA',
+  [MUCOCELE]: 'MUCOCOELE-LIKE LESION',
   [FEA]: 'FLAT EPITHELIAL ATYPIA',
   [ADH]: 'ATYPICAL DUCTAL HYPERPLASIA',
+  [ALH]: 'ATYPICAL LOBULAR HYPERPLASIA',
+  [LCIS]: 'LOBULAR CARCINOMA IN SITU',
+  [PAPILLOMA_ATYPIA]: 'INTRADUCTAL PAPILLOMA with atypia',
   [DCIS]: 'DUCTAL CARCINOMA IN SITU',
   [INVASIVE]: 'INVASIVE CARCINOMA'
+};
+
+const INV_DX = {
+  'Invasive carcinoma of no special type (NST)': 'INVASIVE CARCINOMA OF NO SPECIAL TYPE (NST)',
+  'Invasive lobular carcinoma': 'INVASIVE LOBULAR CARCINOMA',
+  'Tubular carcinoma': 'TUBULAR CARCINOMA',
+  'Mucinous carcinoma': 'MUCINOUS CARCINOMA'
 };
 
 function marginClause(v) {
@@ -318,8 +423,25 @@ export function diagnosis(part) {
   const v = part.values;
   let main;
   const clauses = [];
+  const r = norm(v.result);
   if (isNegative(v)) main = 'NO EVIDENCE OF MALIGNANCY';
-  else main = RESULT_DX[norm(v.result)] || String(v.result).toUpperCase();
+  else if (r === INVASIVE && INV_DX[v.invType]) main = INV_DX[v.invType];
+  else main = RESULT_DX[r] || String(v.result).toUpperCase();
+
+  if (r === DCIS) {
+    if (v.dcisGrade && v.dcisGrade !== 'Not specified') main += `, ${lc1(v.dcisGrade)}`;
+    const patterns = dcisPatterns(v);
+    if (patterns.length) clauses.push(`${listJoin(patterns)} ${patterns.length === 1 ? 'pattern' : 'patterns'}`);
+    if (v.dcisNecrosis === 'Central comedo necrosis') clauses.push('central comedo necrosis');
+    else if (v.dcisNecrosis === 'Focal / punctate') clauses.push('focal punctate necrosis');
+    else if (v.dcisNecrosis === 'Absent') clauses.push('without necrosis');
+    const ext = extentPhrase(v.dcisExtentMm);
+    if (ext) clauses.push(`extent ${ext}`);
+  } else if (r === INVASIVE) {
+    if (v.invGrade && v.invGrade !== 'Not specified') clauses.push(lc1(v.invGrade));
+    if (v.invLvi === 'Present') clauses.push('lymphovascular invasion present');
+    else if (v.invLvi === 'Not identified') clauses.push('lymphovascular invasion not identified');
+  }
 
   const sec = secondaries(v);
   if (v.result === 'Intraductal papilloma' && sec[0] === 'Usual ductal hyperplasia') {

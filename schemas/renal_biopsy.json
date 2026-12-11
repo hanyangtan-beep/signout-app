@@ -459,8 +459,90 @@
    "default": ""
   },
   {
+   "id": "oxfordM",
+   "label": "Oxford M (mesangial hypercellularity)",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "IgA nephropathy"
+   },
+   "default": "Not scored",
+   "options": [
+    "Not scored",
+    "M0",
+    "M1"
+   ]
+  },
+  {
+   "id": "oxfordE",
+   "label": "Oxford E (endocapillary hypercellularity)",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "IgA nephropathy"
+   },
+   "default": "Not scored",
+   "options": [
+    "Not scored",
+    "E0",
+    "E1"
+   ]
+  },
+  {
+   "id": "oxfordS",
+   "label": "Oxford S (segmental glomerulosclerosis)",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "IgA nephropathy"
+   },
+   "default": "Not scored",
+   "options": [
+    "Not scored",
+    "S0",
+    "S1"
+   ]
+  },
+  {
+   "id": "oxfordT",
+   "label": "Oxford T (tubular atrophy / interstitial fibrosis)",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "IgA nephropathy"
+   },
+   "default": "Not scored",
+   "options": [
+    "Not scored",
+    "T0",
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "id": "oxfordC",
+   "label": "Oxford C (crescents)",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "IgA nephropathy"
+   },
+   "default": "Not scored",
+   "options": [
+    "Not scored",
+    "C0",
+    "C1",
+    "C2"
+   ]
+  },
+  {
    "id": "mestcScore",
-   "label": "Oxford MEST-C score (IgA nephropathy, e.g. M1 E0 S1 T0 C1)",
+   "label": "Oxford MEST-C score (free-text override, e.g. M1 E0 S1 T0 C1)",
    "group": "Diagnosis & Classification",
    "type": "text",
    "showIf": {
@@ -517,14 +599,25 @@
   },
   {
    "id": "lupusClass",
-   "label": "ISN/RPS Lupus Nephritis class & NIH AI/CI (e.g. Class IV, AI 8/24, CI 2/12)",
+   "label": "ISN/RPS Lupus Nephritis class",
    "group": "Diagnosis & Classification",
-   "type": "text",
+   "type": "select",
    "showIf": {
     "field": "primaryDx",
     "is": "Lupus nephritis (ISN/RPS)"
    },
-   "default": "",
+   "default": "Not specified",
+   "options": [
+    "Not specified",
+    "Class I (minimal mesangial)",
+    "Class II (mesangial proliferative)",
+    "Class III (focal)",
+    "Class IV (diffuse)",
+    "Class V (membranous)",
+    "Class III + V",
+    "Class IV + V",
+    "Class VI (advanced sclerosing)"
+   ],
    "reference": {
     "title": "ISN/RPS 2018 Lupus Nephritis classification & NIH indices",
     "intro": "Assign ISN/RPS Class (I–VI) alongside modified NIH Activity (/24) and Chronicity (/12) scores (never printed).",
@@ -570,6 +663,81 @@
      }
     ]
    }
+  },
+  {
+   "id": "nihActivity",
+   "label": "Modified NIH Activity Index (e.g. 6/24)",
+   "group": "Diagnosis & Classification",
+   "type": "text",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "Lupus nephritis (ISN/RPS)"
+   },
+   "default": ""
+  },
+  {
+   "id": "nihChronicity",
+   "label": "Modified NIH Chronicity Index (e.g. 2/12)",
+   "group": "Diagnosis & Classification",
+   "type": "text",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "Lupus nephritis (ISN/RPS)"
+   },
+   "default": ""
+  },
+  {
+   "id": "columbiaVariant",
+   "label": "Columbia classification variant",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "Focal segmental glomerulosclerosis (FSGS)"
+   },
+   "default": "Not specified",
+   "options": [
+    "Not specified",
+    "NOS",
+    "Tip variant",
+    "Perihilar variant",
+    "Cellular variant",
+    "Collapsing variant"
+   ]
+  },
+  {
+   "id": "pla2r",
+   "label": "PLA2R immunostaining",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "Membranous nephropathy (PLA2R-associated / secondary)"
+   },
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Positive (supports primary membranous nephropathy)",
+    "Negative"
+   ]
+  },
+  {
+   "id": "amyloidSubtyping",
+   "label": "Amyloid subtyping",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "Renal amyloidosis (AL / AA)"
+   },
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "AL (kappa light chain)",
+    "AL (lambda light chain)",
+    "AA amyloidosis",
+    "Pending mass spectrometry / IHC"
+   ]
   },
   {
    "id": "banffScores",

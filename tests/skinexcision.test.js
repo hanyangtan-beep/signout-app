@@ -1,7 +1,7 @@
 // Phase 4b: skin lesion excision with margins (BCC / keratoacanthoma / benign lesions). Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/skinexcision.js';
 import { sizePhrase, mmPhrase, closestMargin, marginBlock, marginClause } from '../generators/skinexcision.js';
 import { schemaSync } from './_schema.js';
@@ -48,8 +48,9 @@ test('metadata: skin lesion excision with search aliases and complete defaults',
   assert.equal(schema.fields.find((f) => f.id === 'blockScheme').default, 'Ellipse serially sliced and all embedded');
   // 15 to Phase 39; Phase 40 added 26 benign lesions (tests/skin_excision_benign.test.js); Phase 43 added
   // four from the retired Skin lesion form (tests/skin_excision_procedures.test.js); Phase 72 added naevus
-  // lipomatosus cutaneous superficialis (tests/skin_excision_site.test.js).
-  assert.equal(schema.fields.find((f) => f.id === 'diagnosis').options.length, 46);
+  // lipomatosus cutaneous superficialis (tests/skin_excision_site.test.js); +3 BCC subtypes (morphoeic,
+  // basosquamous, pigmented nodular).
+  assert.equal(schema.fields.find((f) => f.id === 'diagnosis').options.length, 49);
   assert.equal(schema.fields.find((f) => f.id === 'involvedMargins').type, 'multiselect');
 });
 
@@ -233,4 +234,229 @@ test('invasive SCC and melanoma give a short line and the QMH skin cancer templa
 test('additional notes are appended before the margin block', () => {
   const r = run(one({ additionalNotes: 'Solar elastosis is present in the adjacent dermis.', marginDeep: '3' }));
   assert.ok(r.microscopy.endsWith('There is no perineural invasion. Solar elastosis is present in the adjacent dermis. Excision is complete and the margins are as follows:\n- Deep: 3 mm'));
+});
+
+test('new BCC subtypes: morphoeic, basosquamous and pigmented nodular microscopy, diagnosis and flags', () => {
+  const AMERICAN = /\b(tumors?|morpheic|keratinization|artifact|hyalinized|edema)\b/i;
+  const REGISTER = /\bWHO\b|by definition|exclude|favou?r|recommend|should|prognos|suggest|probabl|cannot|consistent with/i;
+  const cases = [
+    [
+      'Morphoeic / sclerosing BCC',
+      'MORPHOEIC (SCLEROSING) BASAL CELL CARCINOMA',
+      'thin strands and cords of basaloid cells embedded in a dense sclerotic collagenous stroma with peripheral palisading',
+      'The findings are those of morphoeic (sclerosing) basal cell carcinoma.'
+    ],
+    [
+      'Basosquamous carcinoma',
+      'BASOSQUAMOUS CARCINOMA',
+      'basaloid nests with peripheral palisading merging with infiltrative zones of atypical squamous cells showing eosinophilic cytoplasm and keratinisation',
+      'The findings are those of basosquamous carcinoma.'
+    ],
+    [
+      'Pigmented nodular BCC',
+      'PIGMENTED NODULAR BASAL CELL CARCINOMA',
+      'nodular basaloid tumour is seen arising from the epidermis and infiltrating into the dermis with peripheral palisading, retraction artefact and prominent intralesional melanin pigment and melanophages',
+      'The findings are those of pigmented nodular basal cell carcinoma.'
+    ]
+  ];
+  for (const [dx, main, phrase, closer] of cases) {
+    assert.equal(gen.isBcc({ diagnosis: dx }), true, dx);
+    assert.equal(gen.isMalignant({ diagnosis: dx }), true, dx);
+    const r = run(one({ specimenName: 'nose', diagnosis: dx, ...MARGINS }));
+    assert.equal(r.diagnosis, `SKIN, nose nodule, excision - ${main}; completely excised (closest margin 1.5 mm, superior)`, dx);
+    assert.ok(r.microscopy.includes(phrase), `${dx}: ${r.microscopy}`);
+    assert.ok(r.microscopy.includes(`${closer} There is no perineural invasion. Excision is complete and the margins are as follows:`), `${dx}: ${r.microscopy}`);
+    assert.ok(!AMERICAN.test(r.microscopy) && !AMERICAN.test(r.diagnosis), `${dx}: British spelling`);
+    assert.ok(!REGISTER.test(r.microscopy) && !REGISTER.test(r.diagnosis), `${dx}: released-report register`);
+  }
+  const keratotic = run(one({ specimenName: 'nose', diagnosis: 'Morphoeic / sclerosing BCC', keratotic: true }));
+  assert.equal(keratotic.diagnosis, 'SKIN, nose nodule, excision - MORPHOEIC (SCLEROSING) BASAL CELL CARCINOMA, keratotic variant; completely excised');
+  assert.ok(keratotic.microscopy.includes('Areas of central keratinisation are seen within the tumour.'));
+});
+
+test('BCC progressive fields: bccUlceration, bccPni and bccLvi enrich prose only when set and never leak outside BCC', () => {
+  const present = run(one({
+    specimenName: 'left cheek',
+    diagnosis: 'Basosquamous carcinoma',
+    bccUlceration: 'Present',
+    bccPni: 'Present',
+    bccLvi: 'Present',
+    ...MARGINS
+  }));
+  assert.ok(present.microscopy.includes('The findings are those of basosquamous carcinoma. The overlying epidermis is ulcerated. Perineural invasion is present. Lymphovascular invasion is present. Excision is complete'));
+  assert.equal(present.diagnosis, 'SKIN, left cheek nodule, excision - BASOSQUAMOUS CARCINOMA; perineural invasion present; lymphovascular invasion present; completely excised (closest margin 1.5 mm, superior)');
+
+  const absent = run(one({
+    diagnosis: 'Pigmented nodular BCC',
+    bccUlceration: 'Absent',
+    bccPni: 'Not identified',
+    bccLvi: 'Not identified'
+  }));
+  assert.ok(absent.microscopy.includes('The findings are those of pigmented nodular basal cell carcinoma. There is no epidermal ulceration. There is no perineural invasion. There is no lymphovascular invasion. Excision is complete.'));
+  assert.equal(absent.microscopy.match(/There is no perineural invasion\./g).length, 1);
+
+  // Setting both legacy and BCC fields never duplicates sentences
+  const both = run(one({ diagnosis: 'Nodular basal cell carcinoma', ulceration: 'Present', bccUlceration: 'Present', pni: 'Present', bccPni: 'Present' }));
+  assert.equal(both.microscopy.match(/The overlying epidermis is ulcerated\./g).length, 1);
+  assert.equal(both.microscopy.match(/Perineural invasion is present\./g).length, 1);
+
+  // Hidden BCC fields do not leak if diagnosis is switched to a benign lesion
+  const leaked = run(one({ diagnosis: 'Seborrhoeic keratosis', bccUlceration: 'Present', bccPni: 'Present', bccLvi: 'Present' }));
+  assert.ok(!leaked.microscopy.includes('ulcerated'));
+  assert.ok(!leaked.microscopy.includes('Perineural'));
+  assert.ok(!leaked.microscopy.includes('Lymphovascular'));
+  assert.equal(leaked.diagnosis, 'SKIN, nodule, excision - SEBORRHOEIC KERATOSIS; completely excised');
+});
+
+test('Bowen disease features: default unchanged; ticked features enrich microscopy without duplicating ulceration', () => {
+  const plain = run(one({ diagnosis: 'Squamous cell carcinoma in situ (Bowen disease)' }));
+  assert.equal(plain.microscopy, 'Sections show full-thickness atypia of the epidermis with loss of maturation, nuclear pleomorphism, dyskeratotic cells and mitoses at all levels, with extension along adnexal structures. The basement membrane is intact and there is no evidence of invasion. The findings are those of squamous cell carcinoma in situ (Bowen disease). There is no perineural invasion. Excision is complete.');
+
+  const rich = run(one({
+    diagnosis: 'Squamous cell carcinoma in situ (Bowen disease)',
+    bowenFeatures: ['Follicular / adnexal extension', 'Ulceration', 'Pagetoid spread']
+  }));
+  assert.ok(rich.microscopy.includes('Extension along follicular and adnexal structures is present.'));
+  assert.ok(rich.microscopy.includes('Pagetoid spread of atypical keratinocytes is seen within the epidermis.'));
+  assert.ok(rich.microscopy.includes('Surface ulceration is present.'));
+  assert.ok(rich.microscopy.includes('The basement membrane is intact and there is no evidence of invasion.'));
+
+  const noDup = run(one({
+    diagnosis: 'Squamous cell carcinoma in situ (Bowen disease)',
+    bowenFeatures: ['Ulceration'],
+    ulceration: 'Present'
+  }));
+  assert.ok(!noDup.microscopy.includes('Surface ulceration is present.'));
+  assert.equal(noDup.microscopy.match(/ulcerat/gi).length, 1);
+});
+
+test('invasive SCC and melanoma handover fields enrich referral microscopy while keeping see comment', () => {
+  for (const [grade, expected] of [
+    ['Well differentiated', 'well-differentiated squamous cell carcinoma'],
+    ['Moderately differentiated', 'moderately differentiated squamous cell carcinoma'],
+    ['Poorly differentiated', 'poorly differentiated squamous cell carcinoma']
+  ]) {
+    const r = run(one({ specimenName: 'left cheek', diagnosis: 'Invasive SCC – see comment', sccHandover: grade }));
+    assert.ok(r.microscopy.includes(expected), grade);
+    assert.ok(r.microscopy.endsWith('; see comment.'), grade);
+    assert.equal(r.diagnosis, 'SKIN, left cheek nodule, excision - INVASIVE SQUAMOUS CELL CARCINOMA; see comment');
+    assert.ok(r.comment.includes('QMH skin cancer template'));
+  }
+
+  for (const [subtype, expected] of [
+    ['Melanoma in situ', 'features of melanoma in situ; see comment.'],
+    ['Superficial spreading melanoma', 'features of superficial spreading melanoma; see comment.'],
+    ['Nodular melanoma', 'features of nodular melanoma; see comment.'],
+    ['Lentigo maligna melanoma', 'features of lentigo maligna melanoma; see comment.'],
+    ['Acral lentiginous melanoma', 'features of acral lentiginous melanoma; see comment.']
+  ]) {
+    const r = run(one({ specimenName: 'back', diagnosis: 'Melanoma – see comment', melanomaHandover: subtype }));
+    assert.ok(r.microscopy.includes(expected), subtype);
+    assert.equal(r.diagnosis, 'SKIN, back nodule, excision - MELANOMA; see comment');
+    assert.ok(r.comment.includes('QMH skin cancer template'));
+  }
+});
+
+test('validate() Checks panel: high-risk BCC close/involved margins, BCC PNI, and invasive cancer template referrals', () => {
+  assert.equal(typeof gen.default.validate, 'function');
+  assert.deepEqual(run(example()).issues, [], 'standard nodular BCC with clear margins has no issues');
+
+  // High-risk BCC subtypes with involved margin or closest margin < 1 mm -> warn
+  for (const dx of ['Infiltrative BCC', 'Micronodular BCC', 'Morphoeic / sclerosing BCC', 'Basosquamous carcinoma']) {
+    const inv = run(one({ diagnosis: dx, completeness: 'Involved – which', involvedMargins: ['Deep'] }));
+    assert.ok(inv.issues.some((i) => i.level === 'warn' && i.message.includes('High-risk BCC') && i.message.includes('involved')), `${dx} involved`);
+
+    const closeNum = run(one({ diagnosis: dx, marginScheme: gen.SCHEME_UNORIENTED, marginRadial: '0.6', marginDeep: '2' }));
+    assert.ok(closeNum.issues.some((i) => i.level === 'warn' && i.message.includes('High-risk BCC') && i.message.includes('< 1 mm')), `${dx} numeric < 1 mm`);
+
+    const closeFlag = run(one({ diagnosis: dx, completeness: 'Close < 1 mm' }));
+    assert.ok(closeFlag.issues.some((i) => i.level === 'warn' && i.message.includes('High-risk BCC')), `${dx} close flag`);
+
+    const clear = run(one({ diagnosis: dx, ...MARGINS }));
+    assert.equal(clear.issues.length, 0, `${dx} with >= 1 mm margins has no warning`);
+  }
+
+  // Low-risk BCC does not fire high-risk BCC margin warning
+  const lowRisk = run(one({ diagnosis: 'Pigmented nodular BCC', completeness: 'Close < 1 mm', marginDeep: '0.5' }));
+  assert.equal(lowRisk.issues.length, 0);
+
+  // BCC with bccPni === 'Present' -> warn noting perineural invasion in BCC
+  const bccPni = run(one({ diagnosis: 'Nodular basal cell carcinoma', bccPni: 'Present' }));
+  assert.ok(bccPni.issues.some((i) => i.level === 'warn' && /perineural invasion/i.test(i.message) && /high-risk/i.test(i.message) && i.field === 'bccPni'));
+
+  // Invasive SCC referral -> info recommending skin_scc
+  const scc = run(one({ diagnosis: 'Invasive SCC – see comment' }));
+  assert.ok(scc.issues.some((i) => i.level === 'info' && i.message.includes('skin_scc')));
+
+  // Melanoma referral -> info recommending melanoma
+  const mel = run(one({ diagnosis: 'Melanoma – see comment' }));
+  assert.ok(mel.issues.some((i) => i.level === 'info' && i.message.includes('melanoma')));
+
+  // Guidance stays in Checks panel only, never printed in report prose
+  assert.ok(!bccPni.report.includes('nerve calibre'));
+  assert.ok(!scc.report.includes('skin_scc'));
+  assert.ok(!mel.report.includes('Breslow'));
+});
+
+test('progressive visibility: new fields show only for their corresponding diagnoses', () => {
+  const vis = (diagnosis) => {
+    const values = { ...createCase(schema, 1).parts[0].values, diagnosis };
+    return new Set(schema.fields.filter((f) => isVisible(f, values)).map((f) => f.id));
+  };
+  for (const bcc of gen.BCC) {
+    const v = vis(bcc);
+    for (const id of ['keratotic', 'bccUlceration', 'bccPni', 'bccLvi']) assert.ok(v.has(id), `${bcc}: ${id} visible`);
+    for (const id of ['bowenFeatures', 'sccHandover', 'melanomaHandover']) assert.ok(!v.has(id), `${bcc}: ${id} hidden`);
+  }
+  const bowen = vis('Squamous cell carcinoma in situ (Bowen disease)');
+  assert.ok(bowen.has('bowenFeatures'));
+  for (const id of ['keratotic', 'bccUlceration', 'bccPni', 'bccLvi', 'sccHandover', 'melanomaHandover']) assert.ok(!bowen.has(id), `Bowen: ${id} hidden`);
+
+  const scc = vis('Invasive SCC – see comment');
+  assert.ok(scc.has('sccHandover'));
+  for (const id of ['bccUlceration', 'bccPni', 'bccLvi', 'bowenFeatures', 'melanomaHandover']) assert.ok(!scc.has(id), `SCC: ${id} hidden`);
+
+  const mel = vis('Melanoma – see comment');
+  assert.ok(mel.has('melanomaHandover'));
+  for (const id of ['bccUlceration', 'bccPni', 'bccLvi', 'bowenFeatures', 'sccHandover']) assert.ok(!mel.has(id), `Melanoma: ${id} hidden`);
+
+  const benign = vis('Seborrhoeic keratosis');
+  for (const id of ['keratotic', 'bccUlceration', 'bccPni', 'bccLvi', 'bowenFeatures', 'sccHandover', 'melanomaHandover']) {
+    assert.ok(!benign.has(id), `Benign: ${id} hidden`);
+  }
+});
+
+test('legacy saved cases without new progressive fields generate identically with no undefined text', () => {
+  const legacy = {
+    schemaId: 'skin_excision',
+    options: { includeHeader: false, macro: true },
+    parts: [{
+      label: 'A',
+      values: {
+        specimenName: 'left cheek',
+        procedure: 'Excision',
+        clinicalLabel: 'nodule',
+        ellipseSize: '2.5 x 1.2 x 0.6',
+        lesionSize: '0.8',
+        lesionAppearance: 'Nodule',
+        orientation: "Suture at 12 o'clock = superior",
+        macroMargin: '2',
+        inking: 'Deep surface inked',
+        blocks: '4',
+        blockScheme: 'Ellipse serially sliced and all embedded',
+        diagnosis: 'Nodular basal cell carcinoma',
+        keratotic: true,
+        pni: 'Absent',
+        ulceration: 'Absent',
+        ...MARGINS,
+        completeness: 'Complete',
+        involvedMargins: []
+      }
+    }]
+  };
+  const r = run(legacy);
+  assert.equal(r.microscopy, `${BCC_PARA} There is no perineural invasion. Excision is complete and the margins are as follows:\n${MARGIN_LINES}`);
+  assert.equal(r.diagnosis, 'SKIN, left cheek nodule, excision - NODULAR BASAL CELL CARCINOMA, keratotic variant; completely excised (closest margin 1.5 mm, superior)');
+  assert.ok(!r.report.includes('undefined'));
+  assert.deepEqual(r.issues, []);
 });

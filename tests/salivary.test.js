@@ -1,7 +1,7 @@
 // Phase 4b: salivary gland benign resection template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/salivary.js';
 import { schemaSync } from './_schema.js';
 
@@ -172,3 +172,235 @@ test('block key follows the block count', () => {
   assert.equal(run(one({ blocks: '3', noduleDescription: 'No discrete nodule' })).blockKey, '(1-3) Gland, representative sections.');
   assert.equal(run(one({ blocks: '1', noduleDescription: 'No discrete nodule', stone: true })).blockKey, '(1) Gland, representative sections.');
 });
+
+test('WHO 5th malignant subtypes render subtype-specific morphology and diagnosis clauses', () => {
+  const mec = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Mucoepidermoid carcinoma' }));
+  assert.equal(mec.diagnosis, 'PAROTID, left, superficial parotidectomy - MUCOEPIDERMOID CARCINOMA; see comment');
+  assert.ok(mec.microscopy.includes('epidermoid, intermediate and mucin-producing goblet cells forming solid nests and cystic spaces'));
+  assert.ok(mec.microscopy.includes('The features are those of mucoepidermoid carcinoma; see comment.'));
+  assert.ok(!mec.microscopy.includes('no evidence of malignancy'));
+
+  const adcc = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma' }));
+  assert.equal(adcc.diagnosis, 'PAROTID, left, superficial parotidectomy - ADENOID CYSTIC CARCINOMA; see comment');
+  assert.ok(adcc.microscopy.includes('cribriform, tubular and/or solid nests of basaloid cells surrounding basophilic pseudocysts and eosinophilic hyalinised basement membrane material'));
+  assert.ok(adcc.microscopy.includes('The features are those of adenoid cystic carcinoma; see comment.'));
+
+  const acc = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Acinic cell carcinoma' }));
+  assert.equal(acc.diagnosis, 'PAROTID, left, superficial parotidectomy - ACINIC CELL CARCINOMA; see comment');
+  assert.ok(acc.microscopy.includes('sheets, microcysts and acini of serous cells with basophilic granular cytoplasm and eccentric uniform nuclei'));
+  assert.ok(acc.microscopy.includes('The features are those of acinic cell carcinoma; see comment.'));
+
+  const sc = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Secretory carcinoma' }));
+  assert.equal(sc.diagnosis, 'PAROTID, left, superficial parotidectomy - SECRETORY CARCINOMA; see comment');
+  assert.ok(sc.microscopy.includes('microcystic, tubular and papillary-cystic proliferation of eosinophilic vacuolated cells with intraluminal eosinophilic PAS-positive secretions'));
+  assert.ok(sc.microscopy.includes('The features are those of secretory carcinoma; see comment.'));
+
+  const sdc = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Salivary duct carcinoma' }));
+  assert.equal(sdc.diagnosis, 'PAROTID, left, superficial parotidectomy - SALIVARY DUCT CARCINOMA; see comment');
+  assert.ok(sdc.microscopy.includes('high-grade apocrine-like ductal carcinoma with cribriform Roman-bridge architecture, marked nuclear pleomorphism and central comedo necrosis'));
+  assert.ok(sdc.microscopy.includes('The features are those of salivary duct carcinoma; see comment.'));
+
+  const cxpa = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Carcinoma ex pleomorphic adenoma' }));
+  assert.equal(cxpa.diagnosis, 'PAROTID, left, superficial parotidectomy - CARCINOMA EX PLEOMORPHIC ADENOMA; see comment');
+  assert.ok(cxpa.microscopy.includes('malignant epithelial component arising within a pre-existing hyalinised pleomorphic adenoma'));
+  assert.ok(cxpa.microscopy.includes('The features are those of carcinoma ex pleomorphic adenoma; see comment.'));
+});
+
+test('malignant grading and invasion qualifiers update microscopy and diagnosis without leaking cut-offs', () => {
+  for (const [grade, lc] of [['Low grade', 'low grade'], ['Intermediate grade', 'intermediate grade'], ['High grade', 'high grade']]) {
+    const r = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Mucoepidermoid carcinoma', mecGrade: grade }));
+    assert.equal(r.diagnosis, `PAROTID, left, superficial parotidectomy - MUCOEPIDERMOID CARCINOMA, ${lc}; see comment`);
+    assert.ok(r.microscopy.includes(`The features are those of ${lc} mucoepidermoid carcinoma; see comment.`));
+  }
+
+  const crib = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma', adccSolid: 'Cribriform / tubular (<30% solid)' }));
+  assert.equal(crib.diagnosis, 'PAROTID, left, superficial parotidectomy - ADENOID CYSTIC CARCINOMA, cribriform and tubular pattern; see comment');
+  assert.ok(crib.microscopy.includes('The tumour shows a predominantly cribriform and tubular growth pattern.'));
+  assert.ok(!crib.report.includes('30%'), 'cut-off rule must not leak into generated report prose');
+
+  const solid = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma', adccSolid: 'Solid component (>=30% solid, high grade)' }));
+  assert.equal(solid.diagnosis, 'PAROTID, left, superficial parotidectomy - ADENOID CYSTIC CARCINOMA, with prominent solid high-grade component; see comment');
+  assert.ok(solid.microscopy.includes('A prominent solid high-grade growth component is present.'));
+  assert.ok(!solid.report.includes('30%'), 'cut-off rule must not leak into generated report prose');
+  assert.ok(!solid.diagnosis.includes('WITH'), 'house connector "with" stays lowercase');
+
+  const intra = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Carcinoma ex pleomorphic adenoma', caExPaExtent: 'Intracapsular (non-invasive)' }));
+  assert.equal(intra.diagnosis, 'PAROTID, left, superficial parotidectomy - CARCINOMA EX PLEOMORPHIC ADENOMA, intracapsular (non-invasive); see comment');
+  assert.ok(intra.microscopy.includes('intracapsular without capsular invasion'));
+
+  const minInv = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Carcinoma ex pleomorphic adenoma', caExPaExtent: 'Minimally invasive' }));
+  assert.equal(minInv.diagnosis, 'PAROTID, left, superficial parotidectomy - CARCINOMA EX PLEOMORPHIC ADENOMA, minimally invasive; see comment');
+  assert.ok(minInv.microscopy.includes('minimally invasive beyond the capsule'));
+
+  const wide = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Carcinoma ex pleomorphic adenoma', caExPaExtent: 'Widely invasive' }));
+  assert.equal(wide.diagnosis, 'PAROTID, left, superficial parotidectomy - CARCINOMA EX PLEOMORPHIC ADENOMA, widely invasive; see comment');
+  assert.ok(wide.microscopy.includes('widely invasive beyond the capsule into the surrounding tissue'));
+});
+
+test('malignant PNI and LVI render cleanly in microscopy and diagnosis', () => {
+  const bothPos = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Salivary duct carcinoma', malPni: 'Present', malLvi: 'Present' }));
+  assert.ok(bothPos.microscopy.includes('Perineural invasion and lymphovascular invasion are present.'));
+  assert.equal(bothPos.diagnosis, 'PAROTID, left, superficial parotidectomy - SALIVARY DUCT CARCINOMA; perineural and lymphovascular invasion present; see comment');
+
+  const bothNeg = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Acinic cell carcinoma', malPni: 'Not identified', malLvi: 'Not identified' }));
+  assert.ok(bothNeg.microscopy.includes('Neither perineural invasion nor lymphovascular invasion is identified.'));
+  assert.equal(bothNeg.diagnosis, 'PAROTID, left, superficial parotidectomy - ACINIC CELL CARCINOMA; see comment');
+
+  const pniOnly = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma', malPni: 'Present', malLvi: 'Not identified' }));
+  assert.ok(pniOnly.microscopy.includes('Perineural invasion is present. Lymphovascular invasion is not identified.'));
+  assert.equal(pniOnly.diagnosis, 'PAROTID, left, superficial parotidectomy - ADENOID CYSTIC CARCINOMA; perineural invasion present; see comment');
+
+  const lviOnly = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Secretory carcinoma', malPni: 'Not stated', malLvi: 'Present' }));
+  assert.ok(lviOnly.microscopy.includes('Lymphovascular invasion is present.'));
+  assert.ok(!lviOnly.microscopy.includes('Perineural invasion'));
+  assert.equal(lviOnly.diagnosis, 'PAROTID, left, superficial parotidectomy - SECRETORY CARCINOMA; lymphovascular invasion present; see comment');
+});
+
+test('pleomorphic adenoma progressive paFeatures enrich microscopy without altering defaults', () => {
+  const empty = run(one({ paFeatures: [] }));
+  assert.equal(empty.microscopy, PA_PARAGRAPH);
+
+  const single = run(one({ paFeatures: ['Chondromyxoid stroma predominant', 'Squamous metaplasia'] }));
+  assert.ok(single.microscopy.includes('Chondromyxoid stroma is predominant.'));
+  assert.ok(single.microscopy.includes('Foci of squamous metaplasia are present.'));
+  assert.equal(single.diagnosis, 'PAROTID, left, superficial parotidectomy - PLEOMORPHIC ADENOMA; completely excised');
+
+  const combined = run(one({
+    paFeatures: [
+      'Cellular / epithelial-rich',
+      'Squamous metaplasia',
+      'Oncocytic / sebaceous metaplasia',
+      'Focal cytological atypia (no definite malignancy)'
+    ]
+  }));
+  assert.ok(combined.microscopy.includes('The tumour is cellular and epithelial-rich.'));
+  assert.ok(combined.microscopy.includes('Foci of squamous and oncocytic/sebaceous metaplasia are present.'));
+  assert.ok(combined.microscopy.includes('Focal cytological atypia is present without definite features of malignancy.'));
+});
+
+test('validate(part) emits Checks panel alerts only and never prints them in report prose', () => {
+  assert.equal(typeof gen.default.validate, 'function');
+
+  // Routine intact, completely excised PA produces no checks
+  const clean = run(one({}));
+  assert.equal(clean.issues.length, 0);
+
+  // PA with breached capsule, satellite nodules, or involved margin -> warn on recurrence risk
+  for (const vals of [
+    { microCapsule: 'Breached' },
+    { grossCapsule: 'Breached' },
+    { satellites: true },
+    { grossCapsule: 'Satellite nodule' },
+    { margin: 'Tumour reaches inked margin' },
+    { margin: 'Capsule breached at margin' }
+  ]) {
+    const r = run(one(vals));
+    const w = r.issues.find((i) => i.level === 'warn' && /local recurrence/i.test(i.message));
+    assert.ok(w, `expected recurrence warn for ${JSON.stringify(vals)}`);
+  }
+
+  // Non-PA lesion does not trigger PA recurrence warning
+  const warthin = run(one({ lesion: 'Warthin tumour', microCapsule: 'Breached', satellites: true, margin: 'Tumour reaches inked margin' }));
+  assert.equal(warthin.issues.length, 0);
+
+  // PA with focal cytological atypia -> info reminding thorough capsular sampling to exclude Ca ex PA
+  const atyp = run(one({ paFeatures: ['Focal cytological atypia (no definite malignancy)'] }));
+  const atypInfo = atyp.issues.find((i) => i.level === 'info' && /capsular/i.test(i.message) && /carcinoma ex pleomorphic adenoma/i.test(i.message));
+  assert.ok(atypInfo, 'expected sampling info for PA with focal cytological atypia');
+  assert.ok(!atyp.report.includes('ensure thorough capsular'), 'check guidance must stay out of report prose');
+
+  // Malignant salivary neoplasm -> info recommending salivary_carcinoma template
+  const mal = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Acinic cell carcinoma' }));
+  const synInfo = mal.issues.find((i) => i.level === 'info' && i.message.includes('salivary_carcinoma'));
+  assert.ok(synInfo, 'expected salivary_carcinoma info for malignant lesion');
+  assert.ok(!mal.issues.some((i) => /perineural invasion/i.test(i.message)), 'PNI reminder only applies to AdCC');
+  assert.ok(!mal.report.includes('salivary_carcinoma'), 'template id check must stay out of report prose');
+
+  // Adenoid cystic carcinoma with malPni === 'Not stated' -> PNI assessment reminder
+  const adccNotStated = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma', malPni: 'Not stated' }));
+  assert.ok(adccNotStated.issues.some((i) => i.level === 'info' && /perineural invasion/i.test(i.message)));
+  assert.ok(adccNotStated.issues.some((i) => i.level === 'info' && i.message.includes('salivary_carcinoma')));
+
+  // AdCC with PNI recorded ('Present' or 'Not identified') clears PNI reminder
+  const adccPresent = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma', malPni: 'Present' }));
+  assert.ok(!adccPresent.issues.some((i) => /perineural invasion/i.test(i.message)));
+  const adccNeg = run(one({ lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma', malPni: 'Not identified' }));
+  assert.ok(!adccNeg.issues.some((i) => /perineural invasion/i.test(i.message)));
+});
+
+test('visibility rules gate progressive PA and malignant subtype fields accurately', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+
+  const paVals = { lesion: 'Pleomorphic adenoma', salivaryMalSubtype: 'Mucoepidermoid carcinoma' };
+  assert.equal(isVisible(field('paFeatures'), paVals), true);
+  assert.equal(isVisible(field('salivaryMalSubtype'), paVals), false);
+  assert.equal(isVisible(field('mecGrade'), paVals), false, 'mecGrade stays hidden when lesion is benign even with stale subtype');
+  assert.equal(isVisible(field('adccSolid'), paVals), false);
+  assert.equal(isVisible(field('caExPaExtent'), paVals), false);
+  assert.equal(isVisible(field('malPni'), paVals), false);
+  assert.equal(isVisible(field('malLvi'), paVals), false);
+
+  const mecVals = { lesion: 'Malignant - see comment', salivaryMalSubtype: 'Mucoepidermoid carcinoma' };
+  assert.equal(isVisible(field('paFeatures'), mecVals), false);
+  assert.equal(isVisible(field('salivaryMalSubtype'), mecVals), true);
+  assert.equal(isVisible(field('mecGrade'), mecVals), true);
+  assert.equal(isVisible(field('adccSolid'), mecVals), false);
+  assert.equal(isVisible(field('caExPaExtent'), mecVals), false);
+  assert.equal(isVisible(field('malPni'), mecVals), true);
+  assert.equal(isVisible(field('malLvi'), mecVals), true);
+
+  const adccVals = { lesion: 'Malignant - see comment', salivaryMalSubtype: 'Adenoid cystic carcinoma' };
+  assert.equal(isVisible(field('adccSolid'), adccVals), true);
+  assert.equal(isVisible(field('mecGrade'), adccVals), false);
+  assert.equal(isVisible(field('caExPaExtent'), adccVals), false);
+
+  const cxpaVals = { lesion: 'Malignant - see comment', salivaryMalSubtype: 'Carcinoma ex pleomorphic adenoma' };
+  assert.equal(isVisible(field('caExPaExtent'), cxpaVals), true);
+  assert.equal(isVisible(field('mecGrade'), cxpaVals), false);
+  assert.equal(isVisible(field('adccSolid'), cxpaVals), false);
+});
+
+test('legacy saved case_json without new progressive fields loads and generates identically', () => {
+  const legacyPa = {
+    schemaId: 'salivary_benign',
+    options: { includeHeader: false, macro: true },
+    parts: [{
+      label: 'A',
+      values: {
+        gland: 'Parotid',
+        laterality: 'Left',
+        procedure: 'Superficial parotidectomy',
+        lesion: 'Pleomorphic adenoma',
+        stroma: 'Chondromyxoid',
+        microCapsule: 'Intact',
+        satellites: false,
+        margin: 'Completely excised',
+        blocks: '5'
+      }
+    }]
+  };
+  const paRes = run(legacyPa);
+  assert.equal(paRes.microscopy, PA_PARAGRAPH);
+  assert.equal(paRes.diagnosis, 'PAROTID, left, superficial parotidectomy - PLEOMORPHIC ADENOMA; completely excised');
+  assert.equal(paRes.issues.length, 0);
+
+  const legacyMal = {
+    schemaId: 'salivary_benign',
+    options: { includeHeader: false, macro: false },
+    parts: [{
+      label: 'A',
+      values: {
+        gland: 'Parotid',
+        laterality: 'Right',
+        procedure: 'Superficial parotidectomy',
+        lesion: 'Malignant - see comment',
+        whoType: 'Polymorphous adenocarcinoma'
+      }
+    }]
+  };
+  const malRes = run(legacyMal);
+  assert.equal(malRes.microscopy, 'Sections show a malignant salivary gland neoplasm, polymorphous adenocarcinoma; see comment.');
+  assert.equal(malRes.diagnosis, 'PAROTID, right, superficial parotidectomy - POLYMORPHOUS ADENOCARCINOMA; see comment');
+  assert.ok(malRes.issues.some((i) => i.level === 'info' && i.message.includes('salivary_carcinoma')));
+});
+

@@ -728,6 +728,24 @@
    }
   },
   {
+   "id": "lnFnaFeatures",
+   "label": "Sydney System cytomorphological features",
+   "type": "multiselect",
+   "options": [
+    "Polymorphous lymphoid population with tingible body macrophages",
+    "Monomorphic small-to-intermediate lymphoid cells",
+    "Large atypical lymphoid cells / Reed-Sternberg-like cells",
+    "Epithelioid granulomas with necrosis",
+    "Cohesive malignant epithelial clusters"
+   ],
+   "default": [],
+   "group": "Microscopy",
+   "showIf": {
+    "field": "category",
+    "not": "L1. Inadequate / non-diagnostic"
+   }
+  },
+  {
    "id": "additionalFindings",
    "label": "Additional findings (free text, appended to microscopy)",
    "type": "textarea",

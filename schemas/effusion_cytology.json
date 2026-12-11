@@ -629,12 +629,61 @@
    }
   },
   {
+   "id": "malignantMorphology",
+   "label": "Malignant / atypical cytomorphology",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Adenocarcinoma (three-dimensional clusters / mucin vacuoles)",
+    "Mesothelioma (morulae, scalloped borders, intercellular windows, macronucleoli)",
+    "Small cell carcinoma (nuclear moulding, finely granular chromatin)",
+    "Lymphoma (monomorphic discohesive lymphoid cells)",
+    "Melanoma (eccentric nuclei, prominent macronucleoli, melanin pigment)"
+   ],
+   "default": "Not specified",
+   "group": "Microscopy",
+   "showIf": {
+    "field": "category",
+    "is": [
+     "Atypia of undetermined significance",
+     "Suspicious for malignancy",
+     "Malignant"
+    ]
+   }
+  },
+  {
    "id": "additionalFindings",
    "label": "Additional findings (free text, appended to microscopy)",
    "type": "textarea",
    "default": "",
    "group": "Microscopy",
    "placeholder": "e.g. Occasional groups of ciliated respiratory epithelial cells are also present"
+  },
+  {
+   "id": "cellBlockIhc",
+   "label": "Cell-block immunocytochemistry panel",
+   "type": "multiselect",
+   "options": [
+    "Claudin-4 positive",
+    "Ber-EP4 / MOC-31 positive",
+    "Calretinin / WT1 positive",
+    "BAP1 loss",
+    "MTAP loss",
+    "TTF-1 positive",
+    "PAX8 positive",
+    "GATA3 positive",
+    "CDX2 positive",
+    "ER positive"
+   ],
+   "default": [],
+   "group": "Ancillary",
+   "showIf": {
+    "field": "category",
+    "not": [
+     "Non-diagnostic",
+     "Negative for malignancy"
+    ]
+   }
   },
   {
    "id": "ancillary",

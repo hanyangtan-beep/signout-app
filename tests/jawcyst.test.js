@@ -1,7 +1,7 @@
 // Phase 4b item 18: dental / jaw cyst enucleation template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/jawcyst.js';
 import { sizePhrase, regionPhrase, toothPhrase, siteWord } from '../generators/jawcyst.js';
 import { schemaSync } from './_schema.js';
@@ -46,9 +46,11 @@ test('metadata: benign head and neck resection with search aliases and complete 
   assert.equal(schema.fields[0].id, 'specimenName');
   assert.equal(schema.fields[schema.fields.length - 1].id, 'additionalNotes');
   assert.deepEqual(schema.fields.find((f) => f.id === 'site').options, ['Mandible', 'Maxilla']);
-  assert.equal(schema.fields.find((f) => f.id === 'cystType').options.length, 10);
+  assert.equal(schema.fields.find((f) => f.id === 'cystType').options.length, 12);
+  assert.equal(schema.fields.find((f) => f.id === 'tumourSubtype').options.length, 5);
   assert.deepEqual(schema.fields.find((f) => f.id === 'satelliteCysts').showIf, { field: 'cystType', is: 'Odontogenic keratocyst' });
   assert.deepEqual(schema.fields.find((f) => f.id === 'buddingBasal').showIf, { field: 'cystType', is: 'Odontogenic keratocyst' });
+  assert.deepEqual(schema.fields.find((f) => f.id === 'okcFeatures').showIf, { field: 'cystType', is: 'Odontogenic keratocyst' });
   assert.equal(schema.fields.find((f) => f.id === 'tumourSubtype').showIf.field, 'cystType');
   assert.equal(schema.snippets.length, 3);
 });
@@ -203,4 +205,287 @@ test('blank size, wall, tooth and region fields produce no dangling text', () =>
 test('additional notes are appended to the microscopy', () => {
   const r = run(one({ additionalNotes: 'Fragments of vital lamellar bone are included.' }));
   assert.ok(r.microscopy.endsWith('There is no evidence of dysplasia or malignancy. Fragments of vital lamellar bone are included.'));
+});
+
+test('WHO 5th odontogenic cysts: orthokeratinised odontogenic cyst and calcifying odontogenic cyst', () => {
+  const clean = { specimenName: 'left posterior', inflammation: 'None', cholesterolClefts: false, rushtonBodies: false, foamyMacrophages: false };
+
+  const ooc = run(one({ ...clean, cystType: 'Orthokeratinised odontogenic cyst' }));
+  assert.equal(ooc.diagnosis, 'MANDIBLE, left posterior, enucleation - ORTHOKERATINISED ODONTOGENIC CYST');
+  assert.equal(
+    ooc.microscopy,
+    'Sections show a cyst lined by orthokeratinised stratified squamous epithelium with a prominent granular cell layer and a flat, non-palisaded basal layer, supported by a fibrous wall. The findings are those of an orthokeratinised odontogenic cyst. There is no evidence of dysplasia or malignancy.'
+  );
+  assert.equal(ooc.comment, '');
+  assert.ok(!ooc.microscopy.includes('distinct from OKC'));
+
+  const coc = run(one({ ...clean, cystType: 'Calcifying odontogenic cyst' }));
+  assert.equal(coc.diagnosis, 'MANDIBLE, left posterior, enucleation - CALCIFYING ODONTOGENIC CYST');
+  assert.equal(
+    coc.microscopy,
+    'Sections show a cyst lined by odontogenic epithelium with a palisaded basal layer of ameloblast-like cells, stellate reticulum-like suprabasal cells, ghost cell keratinisation and dystrophic calcification, supported by a fibrous wall. The findings are those of a calcifying odontogenic cyst. There is no evidence of dysplasia or malignancy.'
+  );
+  assert.equal(coc.comment, '');
+});
+
+test('WHO 5th odontogenic tumour: adenomatoid odontogenic tumour', () => {
+  const aot = run(one({
+    site: 'Maxilla',
+    specimenName: 'anterior',
+    cystType: 'Odontogenic tumour – see comment',
+    tumourSubtype: 'Adenomatoid odontogenic tumour'
+  }));
+  assert.equal(aot.diagnosis, 'MAXILLA, anterior, enucleation - ADENOMATOID ODONTOGENIC TUMOUR; see comment');
+  assert.equal(
+    aot.microscopy,
+    'Sections show an encapsulated proliferation of whorled spindle epithelial cells forming duct-like and rosette-like structures with eosinophilic amorphous droplets. The features are those of an adenomatoid odontogenic tumour; see comment.'
+  );
+  assert.ok(aot.comment.includes('An odontogenic tumour is identified.'));
+  assert.equal(aot.issues.length, 0);
+});
+
+test('OKC progressive okcFeatures multiselect integrates and deduplicates with legacy checkboxes', () => {
+  const clean = { specimenName: 'left posterior', cystType: 'Odontogenic keratocyst', inflammation: 'None', cholesterolClefts: false, rushtonBodies: false, foamyMacrophages: false };
+
+  const feat = run(one({
+    ...clean,
+    okcFeatures: [
+      'Daughter (satellite) cysts in wall',
+      'Basal epithelial budding',
+      'Focal inflammation with loss of characteristic lining'
+    ]
+  }));
+  assert.equal(feat.diagnosis, 'MANDIBLE, left posterior, enucleation - ODONTOGENIC KERATOCYST; satellite cysts present');
+  assert.ok(feat.microscopy.includes('Satellite (daughter) cysts are present within the wall.'));
+  assert.ok(feat.microscopy.includes('Budding of the basal layer into the wall is seen.'));
+  assert.ok(feat.microscopy.includes('Focal inflammation is associated with loss of the characteristic parakeratinised lining.'));
+
+  // No duplication when both legacy checkboxes and okcFeatures are selected
+  const both = run(one({
+    ...clean,
+    satelliteCysts: true,
+    buddingBasal: true,
+    okcFeatures: ['Daughter (satellite) cysts in wall', 'Basal epithelial budding']
+  }));
+  assert.equal(both.microscopy.match(/Satellite \(daughter\) cysts/g).length, 1);
+  assert.equal(both.microscopy.match(/Budding of the basal layer/g).length, 1);
+  assert.equal(both.diagnosis.match(/satellite cysts present/g).length, 1);
+
+  // OKC features ignored for other cyst types even if left populated
+  const other = run(one({
+    ...clean,
+    cystType: 'Orthokeratinised odontogenic cyst',
+    okcFeatures: ['Daughter (satellite) cysts in wall', 'Focal inflammation with loss of characteristic lining']
+  }));
+  assert.ok(!other.microscopy.includes('Satellite'));
+  assert.ok(!other.microscopy.includes('loss of the characteristic'));
+  assert.ok(!other.diagnosis.includes('satellite cysts present'));
+});
+
+test('unicystic ameloblastoma progressive subtypes render crisp microscopy and diagnosis qualifiers', () => {
+  const uni = (unicysticType) => run(one({
+    specimenName: 'left posterior',
+    cystType: 'Odontogenic tumour – see comment',
+    tumourSubtype: 'Unicystic ameloblastoma',
+    unicysticType
+  }));
+
+  const ns = uni('Not specified');
+  assert.equal(ns.diagnosis, 'MANDIBLE, left posterior, enucleation - UNICYSTIC AMELOBLASTOMA; see comment');
+  assert.ok(ns.microscopy.endsWith('The features are those of a unicystic ameloblastoma; see comment.'));
+
+  const lum = uni('Luminal');
+  assert.equal(lum.diagnosis, 'MANDIBLE, left posterior, enucleation - UNICYSTIC AMELOBLASTOMA, luminal type; see comment');
+  assert.ok(lum.microscopy.includes('confined to the luminal surface of the cyst without intraluminal proliferation or wall invasion.'));
+  assert.ok(lum.microscopy.endsWith('The features are those of a unicystic ameloblastoma (luminal type); see comment.'));
+
+  const intra = uni('Intraluminal');
+  assert.equal(intra.diagnosis, 'MANDIBLE, left posterior, enucleation - UNICYSTIC AMELOBLASTOMA, intraluminal type; see comment');
+  assert.ok(intra.microscopy.includes('projects into the cyst lumen in an intraluminal growth pattern, without invasion of the fibrous wall.'));
+  assert.ok(intra.microscopy.endsWith('The features are those of a unicystic ameloblastoma (intraluminal type); see comment.'));
+
+  const mural = uni('Mural (wall invasion)');
+  assert.equal(mural.diagnosis, 'MANDIBLE, left posterior, enucleation - UNICYSTIC AMELOBLASTOMA, mural type; see comment');
+  assert.ok(mural.microscopy.includes('Infiltrating islands and strands of ameloblastomatous epithelium invade the fibrous cyst wall (mural invasion).'));
+  assert.ok(mural.microscopy.endsWith('The features are those of a unicystic ameloblastoma (mural type); see comment.'));
+  assert.ok(!mural.microscopy.includes('higher risk of local recurrence'));
+});
+
+test('conventional ameloblastoma progressive growth patterns render cleanly', () => {
+  const conv = (ameloPattern) => run(one({
+    specimenName: 'left posterior',
+    cystType: 'Odontogenic tumour – see comment',
+    tumourSubtype: 'Conventional ameloblastoma',
+    ameloPattern
+  }));
+
+  const none = conv([]);
+  assert.equal(none.diagnosis, 'MANDIBLE, left posterior, enucleation - AMELOBLASTOMA, CONVENTIONAL; see comment');
+  assert.ok(!none.microscopy.includes('growth pattern'));
+
+  const single = conv(['Follicular']);
+  assert.equal(single.diagnosis, 'MANDIBLE, left posterior, enucleation - AMELOBLASTOMA, CONVENTIONAL, follicular pattern; see comment');
+  assert.ok(single.microscopy.includes('The tumour shows a follicular growth pattern.'));
+
+  const vowel = conv(['Acanthomatous']);
+  assert.equal(vowel.diagnosis, 'MANDIBLE, left posterior, enucleation - AMELOBLASTOMA, CONVENTIONAL, acanthomatous pattern; see comment');
+  assert.ok(vowel.microscopy.includes('The tumour shows an acanthomatous growth pattern.'));
+
+  const multi = conv(['Follicular', 'Plexiform', 'Granular cell']);
+  assert.equal(multi.diagnosis, 'MANDIBLE, left posterior, enucleation - AMELOBLASTOMA, CONVENTIONAL, follicular, plexiform and granular cell patterns; see comment');
+  assert.ok(multi.microscopy.includes('The tumour shows follicular, plexiform and granular cell growth patterns.'));
+
+  const rare = conv(['Basaloid', 'Desmoplastic']);
+  assert.equal(rare.diagnosis, 'MANDIBLE, left posterior, enucleation - AMELOBLASTOMA, CONVENTIONAL, basaloid and desmoplastic patterns; see comment');
+  assert.ok(rare.microscopy.includes('The tumour shows basaloid and desmoplastic growth patterns.'));
+});
+
+test('validate() Checks panel rules: OKC recurrence/Gorlin info, mural unicystic warn, conventional ameloblastoma info', () => {
+  assert.equal(typeof gen.validate, 'function');
+  assert.equal(gen.default.validate, gen.validate);
+
+  // OKC without daughter cysts or basal budding -> no check
+  const plainOkc = run(one({ cystType: 'Odontogenic keratocyst' }));
+  assert.equal(plainOkc.issues.length, 0);
+
+  // OKC with only focal inflammation loss -> no recurrence/Gorlin check
+  const inflamOnlyOkc = run(one({
+    cystType: 'Odontogenic keratocyst',
+    okcFeatures: ['Focal inflammation with loss of characteristic lining']
+  }));
+  assert.equal(inflamOnlyOkc.issues.length, 0);
+
+  // OKC with daughter cysts via okcFeatures -> info check
+  const okcDaughter = run(one({
+    cystType: 'Odontogenic keratocyst',
+    okcFeatures: ['Daughter (satellite) cysts in wall']
+  }));
+  assert.equal(okcDaughter.issues.length, 1);
+  assert.equal(okcDaughter.issues[0].level, 'info');
+  assert.match(okcDaughter.issues[0].message, /local recurrence risk/i);
+  assert.match(okcDaughter.issues[0].message, /Gorlin-Goltz/i);
+  assert.ok(!okcDaughter.microscopy.includes('Gorlin-Goltz'));
+
+  // OKC with legacy buddingBasal checkbox -> same info check
+  const okcBudding = run(one({ cystType: 'Odontogenic keratocyst', buddingBasal: true }));
+  assert.equal(okcBudding.issues.length, 1);
+  assert.equal(okcBudding.issues[0].level, 'info');
+
+  // Non-OKC with stray OKC checkboxes -> no check
+  const radWithStray = run(one({ cystType: 'Radicular (periapical) cyst', satelliteCysts: true, buddingBasal: true }));
+  assert.equal(radWithStray.issues.length, 0);
+
+  // Unicystic ameloblastoma: Mural -> warn; Luminal / Intraluminal / Not specified -> none
+  const mural = run(one({
+    cystType: 'Odontogenic tumour – see comment',
+    tumourSubtype: 'Unicystic ameloblastoma',
+    unicysticType: 'Mural (wall invasion)'
+  }));
+  assert.equal(mural.issues.length, 1);
+  assert.equal(mural.issues[0].level, 'warn');
+  assert.equal(mural.issues[0].field, 'unicysticType');
+  assert.match(mural.issues[0].message, /conventional ameloblastoma/i);
+  assert.match(mural.issues[0].message, /enucleation alone/i);
+
+  for (const sub of ['Not specified', 'Luminal', 'Intraluminal']) {
+    const r = run(one({
+      cystType: 'Odontogenic tumour – see comment',
+      tumourSubtype: 'Unicystic ameloblastoma',
+      unicysticType: sub
+    }));
+    assert.equal(r.issues.length, 0, `no check for unicysticType=${sub}`);
+  }
+
+  // Conventional ameloblastoma -> info check
+  const conv = run(one({
+    cystType: 'Odontogenic tumour – see comment',
+    tumourSubtype: 'Conventional ameloblastoma'
+  }));
+  assert.equal(conv.issues.length, 1);
+  assert.equal(conv.issues[0].level, 'info');
+  assert.equal(conv.issues[0].field, 'tumourSubtype');
+  assert.match(conv.issues[0].message, /curettage alone/i);
+  assert.match(conv.issues[0].message, /margin/i);
+  assert.ok(!conv.microscopy.includes('curettage alone'));
+
+  // Odontoma -> no check
+  const odontoma = run(one({
+    cystType: 'Odontogenic tumour – see comment',
+    tumourSubtype: 'Odontoma'
+  }));
+  assert.equal(odontoma.issues.length, 0);
+});
+
+test('progressive-disclosure visibility rules for okcFeatures, unicysticType and ameloPattern', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  const okcF = field('okcFeatures');
+  const uniF = field('unicysticType');
+  const ameloF = field('ameloPattern');
+
+  assert.equal(isVisible(okcF, { cystType: 'Odontogenic keratocyst' }), true);
+  assert.equal(isVisible(okcF, { cystType: 'Orthokeratinised odontogenic cyst' }), false);
+  assert.equal(isVisible(okcF, { cystType: 'Radicular (periapical) cyst' }), false);
+
+  assert.equal(isVisible(uniF, { cystType: 'Odontogenic tumour – see comment', tumourSubtype: 'Unicystic ameloblastoma' }), true);
+  assert.equal(isVisible(uniF, { cystType: 'Odontogenic tumour – see comment', tumourSubtype: 'Conventional ameloblastoma' }), false);
+  assert.equal(isVisible(uniF, { cystType: 'Radicular (periapical) cyst', tumourSubtype: 'Unicystic ameloblastoma' }), false);
+
+  assert.equal(isVisible(ameloF, { cystType: 'Odontogenic tumour – see comment', tumourSubtype: 'Conventional ameloblastoma' }), true);
+  assert.equal(isVisible(ameloF, { cystType: 'Odontogenic tumour – see comment', tumourSubtype: 'Unicystic ameloblastoma' }), false);
+  assert.equal(isVisible(ameloF, { cystType: 'Odontogenic tumour – see comment', tumourSubtype: 'Adenomatoid odontogenic tumour' }), false);
+  assert.equal(isVisible(ameloF, { cystType: 'Dentigerous cyst', tumourSubtype: 'Conventional ameloblastoma' }), false);
+});
+
+test('legacy backward compatibility: saved case_json lacking new progressive fields generates and validates cleanly', () => {
+  const legacyCase = {
+    schemaId: 'jaw_cyst',
+    caseTitle: '',
+    options: { includeHeader: false, macro: true },
+    parts: [
+      {
+        label: 'A',
+        values: {
+          specimenName: 'left posterior',
+          site: 'Mandible',
+          toothNumber: '36',
+          procedure: 'Enucleation',
+          fragments: 'multiple',
+          aggregateSize: '1.5 x 1 x 0.3',
+          wallThickness: '',
+          contents: [],
+          toothIncluded: true,
+          toothPart: 'Root',
+          blocks: '1',
+          cystType: 'Radicular (periapical) cyst',
+          tumourSubtype: 'Unicystic ameloblastoma',
+          inflammation: 'Moderate',
+          cholesterolClefts: true,
+          rushtonBodies: true,
+          foamyMacrophages: true,
+          satelliteCysts: false,
+          buddingBasal: false,
+          additionalNotes: ''
+        }
+      }
+    ]
+  };
+  const r = run(legacyCase);
+  assert.equal(r.microscopy, RADICULAR_MICRO);
+  assert.equal(r.diagnosis, 'MANDIBLE, left posterior, enucleation - RADICULAR CYST');
+  assert.equal(r.issues.length, 0);
+  assert.ok(!r.report.includes('undefined'));
+
+  const legacyUni = JSON.parse(JSON.stringify(legacyCase));
+  legacyUni.parts[0].values.cystType = 'Odontogenic tumour – see comment';
+  const ru = run(legacyUni);
+  assert.equal(ru.diagnosis, 'MANDIBLE, left posterior, enucleation - UNICYSTIC AMELOBLASTOMA; see comment');
+  assert.equal(ru.issues.length, 0);
+
+  const legacyOkc = JSON.parse(JSON.stringify(legacyCase));
+  legacyOkc.parts[0].values.cystType = 'Odontogenic keratocyst';
+  legacyOkc.parts[0].values.satelliteCysts = true;
+  const ro = run(legacyOkc);
+  assert.equal(ro.diagnosis, 'MANDIBLE, left posterior, enucleation - ODONTOGENIC KERATOCYST; satellite cysts present');
+  assert.equal(ro.issues.length, 1);
+  assert.equal(ro.issues[0].level, 'info');
 });

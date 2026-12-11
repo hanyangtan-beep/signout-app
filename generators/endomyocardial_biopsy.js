@@ -44,14 +44,45 @@ const NATIVE_MORPH = {
   'Non-specific myocyte hypertrophy and interstitial fibrosis (cardiomyopathy pattern)': 'Myocytes display nuclear enlargement, hyperchromasia ("box-car" nuclei) and sarcoplasmic hypertrophy with patchy interstitial and replacement fibrosis.'
 };
 
+const MYOCARDITIS_MORPH = {
+  'Lymphocytic myocarditis': NATIVE_MORPH['Active lymphocytic myocarditis (Dallas criteria)'],
+  'Borderline myocarditis': NATIVE_MORPH['Borderline myocarditis (infiltrate without myocyte necrosis)'],
+  'Giant cell myocarditis': NATIVE_MORPH['Giant cell myocarditis'],
+  'Eosinophilic myocarditis': NATIVE_MORPH['Eosinophilic myocarditis'],
+  'Granulomatous myocarditis (cardiac sarcoidosis)': NATIVE_MORPH['Cardiac sarcoidosis (granulomatous myocarditis)']
+};
+
+const joinList = (arr) => (arr.length <= 1 ? (arr[0] || '') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`);
+const lcLead = (s) => (/^(?:C4d|CD\d+)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
+const myocarditisSubtype = (v) => (v?.myocarditisType && !/^Not specified$/i.test(v.myocarditisType) ? v.myocarditisType : '');
+const amyloidResult = (v) => (v?.amyloidStatus && !/^Not suspected/i.test(v.amyloidStatus) ? v.amyloidStatus : '');
+const pamrMarkerList = (v) => (Array.isArray(v?.pamrMarkers) ? v.pamrMarkers.filter(Boolean) : []);
+
 function autoMicroscopy(v) {
   if (isTransplant(v)) {
     const bits = [ACR_MORPH[v.acrGrade || 'Grade 0R: No acute cellular rejection'] || ''];
     if (/pAMR [123]/i.test(v.pamrGrade || '')) bits.push(`Antibody-mediated rejection features (${v.pamrGrade.split(':')[0]}) are noted.`);
+    const markers = pamrMarkerList(v);
+    if (markers.length) bits.push(`pAMR features identified include ${joinList(markers.map(lcLead))}.`);
     if (/Quilty/i.test(v.quilty || '')) bits.push(`Endocardial lymphocytic infiltrate (${v.quilty.replace(/^Present,\s*/i, '')}) is present.`);
     return bits.filter(Boolean).join(' ');
   }
-  return NATIVE_MORPH[v.nativeDx || 'No active myocarditis or infiltrative disease'] || '';
+  const defaultNeg = !v.nativeDx || v.nativeDx === 'No active myocarditis or infiltrative disease';
+  const myoType = myocarditisSubtype(v);
+  const amy = amyloidResult(v);
+  const amyPos = amy && !/^Congo red negative$/i.test(amy);
+  const bits = [];
+  if (defaultNeg && (myoType || amyPos)) {
+    if (myoType && MYOCARDITIS_MORPH[myoType]) bits.push(MYOCARDITIS_MORPH[myoType]);
+    if (amyPos) bits.push(NATIVE_MORPH['Cardiac amyloidosis (Congo red positive — specify AL / ATTR)']);
+  } else {
+    const base = NATIVE_MORPH[v.nativeDx || 'No active myocarditis or infiltrative disease'] || '';
+    if (base) bits.push(base);
+    if (amyPos && !/amyloid/i.test(v.nativeDx || '')) bits.push(NATIVE_MORPH['Cardiac amyloidosis (Congo red positive — specify AL / ATTR)']);
+  }
+  if (amy === 'Congo red negative') bits.push('Congo red stain is negative for amyloid deposition.');
+  return bits.filter(Boolean).join(' ');
 }
 
 export function synoptic(part, ctx) {
@@ -60,6 +91,9 @@ export function synoptic(part, ctx) {
   const tot = int(v.fragmentsTotal);
   const myo = int(v.fragmentsMyocardium);
   const micro = stripDot(v.microSummary) || autoMicroscopy(v);
+  const markers = isTransplant(v) ? pamrMarkerList(v) : [];
+  const myoType = !isTransplant(v) ? myocarditisSubtype(v) : '';
+  const amy = !isTransplant(v) ? amyloidResult(v) : '';
 
   const sections = [
     { heading: 'Specimen adequacy', items: [
@@ -72,10 +106,13 @@ export function synoptic(part, ctx) {
         item('Acute cellular rejection (ISHLT 2004)', v.acrGrade || 'Grade 0R: No acute cellular rejection'),
         item('Antibody-mediated rejection (ISHLT 2013)', v.pamrGrade || 'pAMR 0: Negative for pathologic antibody-mediated rejection'),
         item('C4d / CD68 immunostaining', v.c4dIhc || 'Not performed'),
+        markers.length ? item('pAMR features', markers.join('; ')) : null,
         item('Quilty lesion', v.quilty || 'Not identified')
       ] }
       : { heading: 'Native myocardial assessment', items: [
         item('Primary finding', v.nativeDx || 'No active myocarditis or infiltrative disease'),
+        myoType ? item('Myocarditis subtype', myoType) : null,
+        amy ? item('Cardiac amyloidosis / Congo red status', amy) : null,
         stripDot(v.nativeDxOther) ? item('Specification', stripDot(v.nativeDxOther)) : null
       ] },
     { heading: 'Microscopic examination', items: [
@@ -103,8 +140,21 @@ export function diagnosis(part, ctx) {
     if (v.pamrGrade && !/Not assessed/i.test(v.pamrGrade)) clauses.push(v.pamrGrade.replace(/\s*\([^)]*\)/, ''));
     if (v.quilty && !/Not identified/i.test(v.quilty)) clauses.push(v.quilty);
   } else {
-    const base = (v.nativeDx || 'No active myocarditis or infiltrative disease').replace(/\s*\([^)]*\)/, '');
-    clauses.push(stripDot(v.nativeDxOther) ? `${base.toUpperCase()} (${stripDot(v.nativeDxOther)})` : base.toUpperCase());
+    const defaultNeg = !v.nativeDx || v.nativeDx === 'No active myocarditis or infiltrative disease';
+    const myoType = myocarditisSubtype(v);
+    const amy = amyloidResult(v);
+    const amyPos = amy && !/^Congo red negative$/i.test(amy);
+    if (defaultNeg && (myoType || amyPos)) {
+      if (myoType) clauses.push(myoType.toUpperCase());
+      if (amyPos) clauses.push(amy.toUpperCase());
+      if (stripDot(v.nativeDxOther)) clauses.push(stripDot(v.nativeDxOther));
+    } else {
+      const base = (v.nativeDx || 'No active myocarditis or infiltrative disease').replace(/\s*\([^)]*\)/, '');
+      clauses.push(stripDot(v.nativeDxOther) ? `${base.toUpperCase()} (${stripDot(v.nativeDxOther)})` : base.toUpperCase());
+      const myoCore = myoType.replace(/\s*\([^)]*\)/, '').trim().toLowerCase();
+      if (myoType && !base.toLowerCase().includes(myoCore)) clauses.push(myoType);
+      if (amy) clauses.push(amy === 'Congo red negative' ? 'Congo red negative for amyloid' : amy);
+    }
   }
   return renderDiagnosis(head, clauses.map((c, i) => (i === clauses.length - 1 ? `${c}.` : c)));
 }
@@ -115,6 +165,19 @@ export function validate(part) {
   const myo = int(v.fragmentsMyocardium);
   if (isTransplant(v) && myo !== null && myo < 3) {
     warn(`Only ${myo} evaluable myocardial fragment(s) sampled (ISHLT adequacy requires >= 3).`, 'fragmentsMyocardium');
+  }
+  if (isTransplant(v)) {
+    if (/^Grade [23]R\b/i.test(v.acrGrade || '')) {
+      warn(`${v.acrGrade.split(':')[0]} acute cellular rejection: urgent clinical communication to transplant team recommended.`, 'acrGrade');
+    }
+    if (/^pAMR\s*[23]\b/i.test(v.pamrGrade || '')) {
+      warn(`${v.pamrGrade.split(':')[0]} antibody-mediated rejection: urgent clinical communication to transplant team recommended.`, 'pamrGrade');
+    }
+  } else if (/Giant cell myocarditis/i.test(v.nativeDx || '') || /Giant cell myocarditis/i.test(v.myocarditisType || '')) {
+    warn(
+      'Giant cell myocarditis: URGENT clinical communication recommended (fulminant course requiring immediate immunosuppression).',
+      /Giant cell myocarditis/i.test(v.myocarditisType || '') ? 'myocarditisType' : 'nativeDx'
+    );
   }
   return out;
 }

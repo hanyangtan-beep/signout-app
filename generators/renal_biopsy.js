@@ -60,6 +60,25 @@ const DX_MORPH = {
   'Allograft: Calcineurin inhibitor (CNI) nephrotoxicity': 'Proximal tubules show isometric cytoplasmic vacuolation and arterioles display nodular peripheral arteriolar hyalinosis (replacing medial smooth muscle cells), with or without striped cortical IFTA.'
 };
 
+const isAllograft = (v) => /transplant|allograft/i.test(v?.biopsyContext || '');
+const isIga = (v) => (v?.primaryDx || 'IgA nephropathy') === 'IgA nephropathy';
+const isLupus = (v) => v?.primaryDx === 'Lupus nephritis (ISN/RPS)';
+const isFsgs = (v) => v?.primaryDx === 'Focal segmental glomerulosclerosis (FSGS)';
+const isMembranous = (v) => v?.primaryDx === 'Membranous nephropathy (PLA2R-associated / secondary)';
+const isAmyloid = (v) => v?.primaryDx === 'Renal amyloidosis (AL / AA)';
+const isPauciImmune = (v) => /Pauci-immune crescentic/i.test(v?.primaryDx || '');
+
+function oxfordScore(v) {
+  const parts = [v.oxfordM, v.oxfordE, v.oxfordS, v.oxfordT, v.oxfordC]
+    .filter((x) => x && !/^Not scored$/i.test(x));
+  return parts.length ? parts.join(' ') : stripDot(v.mestcScore);
+}
+
+function lupusClassValue(v) {
+  const lc = stripDot(v.lupusClass);
+  return lc && !/^Not specified$/i.test(lc) ? lc : '';
+}
+
 export function synoptic(part, ctx) {
   const v = part.values;
   const item = (label, value) => (value !== '' && value !== null && value !== undefined ? { label, value } : null);
@@ -70,6 +89,14 @@ export function synoptic(part, ctx) {
   const art = int(v.arteriesCount);
   const ifta = num(v.iftaPct);
   const lm = stripDot(v.lmSummary) || DX_MORPH[v.primaryDx || ''] || '';
+
+  const mestc = isIga(v) ? oxfordScore(v) : '';
+  const lc = isLupus(v) ? lupusClassValue(v) : '';
+  const ai = isLupus(v) ? stripDot(v.nihActivity) : '';
+  const ci = isLupus(v) ? stripDot(v.nihChronicity) : '';
+  const columbia = isFsgs(v) && v.columbiaVariant && !/^Not specified$/i.test(v.columbiaVariant) ? v.columbiaVariant : '';
+  const pla2rVal = isMembranous(v) && v.pla2r && !/^Not performed$/i.test(v.pla2r) ? v.pla2r : '';
+  const amyloidType = isAmyloid(v) && v.amyloidSubtyping && !/^Not performed$/i.test(v.amyloidSubtyping) ? v.amyloidSubtyping : '';
 
   const sections = [
     { heading: 'Specimen adequacy', items: [
@@ -83,8 +110,13 @@ export function synoptic(part, ctx) {
     ] },
     { heading: 'Classification & scoring', items: [
       item('Primary diagnosis', dxLabel(v)),
-      stripDot(v.mestcScore) ? item('Oxford MEST-C score', stripDot(v.mestcScore)) : null,
-      stripDot(v.lupusClass) ? item('ISN/RPS class & NIH indices', stripDot(v.lupusClass)) : null,
+      mestc ? item('Oxford MEST-C score', mestc) : null,
+      lc ? item('ISN/RPS Lupus Nephritis class', lc) : null,
+      ai ? item('Modified NIH Activity Index', ai) : null,
+      ci ? item('Modified NIH Chronicity Index', ci) : null,
+      columbia ? item('Columbia variant', columbia) : null,
+      pla2rVal ? item('PLA2R immunostaining', pla2rVal) : null,
+      amyloidType ? item('Amyloid subtyping', amyloidType) : null,
       stripDot(v.banffScores) ? item('Banff lesion scores', stripDot(v.banffScores)) : null
     ] },
     { heading: 'Microscopic examination', items: [
@@ -108,8 +140,26 @@ export function diagnosis(part, ctx) {
   const v = part.values;
   const head = `${lettered(part, ctx) ? `(${part.label}) ` : ''}${headOf(specimenName(part))}:`;
   const clauses = [dxLabel(v).toUpperCase()];
-  if (stripDot(v.mestcScore)) clauses.push(`Oxford classification ${stripDot(v.mestcScore)}`);
-  if (stripDot(v.lupusClass)) clauses.push(stripDot(v.lupusClass));
+  const mestc = isIga(v) ? oxfordScore(v) : '';
+  if (mestc) clauses.push(`Oxford classification ${mestc}`);
+  if (isLupus(v)) {
+    const lc = lupusClassValue(v);
+    if (lc) clauses.push(lc);
+    const ai = stripDot(v.nihActivity);
+    const ci = stripDot(v.nihChronicity);
+    if (ai || ci) {
+      clauses.push([ai ? `NIH Activity Index ${ai}` : '', ci ? `NIH Chronicity Index ${ci}` : ''].filter(Boolean).join(', '));
+    }
+  }
+  if (isFsgs(v) && v.columbiaVariant && !/^Not specified$/i.test(v.columbiaVariant)) {
+    clauses.push(`Columbia classification: ${v.columbiaVariant}`);
+  }
+  if (isMembranous(v) && v.pla2r && !/^Not performed$/i.test(v.pla2r)) {
+    clauses.push(/^Positive/i.test(v.pla2r) ? 'PLA2R positive' : 'PLA2R negative');
+  }
+  if (isAmyloid(v) && v.amyloidSubtyping && !/^Not performed$/i.test(v.amyloidSubtyping)) {
+    clauses.push(`Amyloid subtyping: ${v.amyloidSubtyping}`);
+  }
   if (stripDot(v.banffScores)) clauses.push(`Banff scores: ${stripDot(v.banffScores)}`);
   const ifta = num(v.iftaPct);
   if (ifta !== null) clauses.push(`Interstitial fibrosis and tubular atrophy approximately ${fmt(ifta)}%`);
@@ -118,15 +168,38 @@ export function diagnosis(part, ctx) {
 
 export function validate(part) {
   const v = part.values;
-  const { out, err, warn } = checks();
+  const { out, at, err, warn } = checks();
+  const info = (m, f) => at('info', m, f);
   if (!v.primaryDx) err('Primary diagnosis not recorded.', 'primaryDx');
   const tot = int(v.glomTotal);
   const art = int(v.arteriesCount);
-  if (/transplant/i.test(v.biopsyContext || '') && ((tot !== null && tot < 10) || (art !== null && art < 2))) {
-    warn('Banff adequacy threshold (< 10 glomeruli or < 2 arteries): specimen is marginal / inadequate.', 'glomTotal');
+  if (isAllograft(v)) {
+    if (tot !== null && tot < 7) {
+      warn(`Limited glomerular sampling adequacy (${tot} glomeruli; Banff adequacy requires >= 10 glomeruli and >= 2 arteries, < 7 glomeruli is inadequate).`, 'glomTotal');
+    } else if ((tot !== null && tot < 10) || (art !== null && art < 2)) {
+      warn('Banff adequacy threshold (< 10 glomeruli or < 2 arteries): specimen is marginal / inadequate.', 'glomTotal');
+    }
+  } else if (tot !== null && tot < 10) {
+    warn(`Limited glomerular sampling adequacy (${tot} glomeruli on light microscopy; native renal biopsy typically requires >= 10 glomeruli).`, 'glomTotal');
   }
   const gs = int(v.glomGlobalScl);
   if (tot !== null && gs !== null && gs > tot) err(`Globally sclerosed glomeruli (${gs}) exceeds total glomeruli (${tot}).`, 'glomGlobalScl');
+  if (isPauciImmune(v)) {
+    warn('Pauci-immune crescentic glomerulonephritis: prompt clinical communication recommended (rapidly progressive glomerulonephritis).', 'primaryDx');
+  }
+  if (isLupus(v)) {
+    const lc = lupusClassValue(v);
+    if (/Class\s+(?:III|IV)\b/i.test(lc)) {
+      const hasAi = Boolean(stripDot(v.nihActivity)) || /\bAI\b/i.test(lc);
+      const hasCi = Boolean(stripDot(v.nihChronicity)) || /\bCI\b/i.test(lc);
+      if (!hasAi || !hasCi) {
+        info('Lupus nephritis Class III/IV: record modified NIH Activity Index (/24) and Chronicity Index (/12).', !hasAi ? 'nihActivity' : 'nihChronicity');
+      }
+    }
+  }
+  if (isIga(v) && !oxfordScore(v)) {
+    info('IgA nephropathy: record Oxford MEST-C score (M, E, S, T, C).', 'oxfordM');
+  }
   return out;
 }
 

@@ -1,7 +1,7 @@
 // Phase 4b: breast benign excision and cavity shave margins template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/breastbenign.js';
 import { sizePhrase, marginName, organPhrase, secondaries } from '../generators/breastbenign.js';
 import { schemaSync } from './_schema.js';
@@ -49,7 +49,7 @@ test('metadata: benign breast resection with search aliases and complete default
   assert.equal(schema.fields[0].id, 'specimenName');
   assert.equal(schema.fields[schema.fields.length - 1].id, 'additionalNotes');
   const result = schema.fields.find((f) => f.id === 'result');
-  assert.equal(result.options.length, 13);
+  assert.equal(result.options.length, 18);
   assert.equal(result.default, 'No evidence of malignancy (benign breast tissue)');
 });
 
@@ -266,4 +266,292 @@ test('checks: a side or margin that disagrees with the specimen as received', ()
   assert.deepEqual(warns({ side: 'Not stated', specimenName: 'Breast, superior margin' }), [['side', 'Choose the side: the line otherwise reads BREAST, superior margin, resection.']]);
   assert.deepEqual(warns({ side: 'Not stated', partType: 'Breast lesion excision', site: 'L3H breast mass' }), [], 'a lesion names its side in the site');
   assert.deepEqual(run(example()).issues, [], 'the worked example raises no checks');
+});
+
+test('new benign & B3 results: PASH, mucocele-like lesion, ALH, LCIS and papilloma with atypia', () => {
+  const head = 'RIGHT BREAST, superior margin, resection - ';
+
+  const pash = run(one({ result: 'Pseudoangiomatous stromal hyperplasia (PASH)' }));
+  assert.equal(pash.diagnosis, `${head}PSEUDOANGIOMATOUS STROMAL HYPERPLASIA`);
+  assert.ok(pash.microscopy.includes('hyalinised collagenous stroma'));
+  assert.ok(pash.microscopy.includes('in keeping with pseudoangiomatous stromal hyperplasia.'));
+  assert.ok(pash.microscopy.endsWith('There is no evidence of atypical hyperplasia, in-situ or invasive carcinoma.'));
+  assert.equal(pash.comment, '');
+
+  const muc = run(one({ result: 'Mucocele-like lesion' }));
+  assert.equal(muc.diagnosis, `${head}MUCOCOELE-LIKE LESION`);
+  assert.ok(muc.microscopy.includes('mucocoele-like lesion'));
+  assert.ok(muc.microscopy.endsWith('There is no evidence of atypical hyperplasia, in-situ or invasive carcinoma.'));
+  assert.equal(muc.comment, '');
+
+  const alh = run(one({ result: 'Atypical lobular hyperplasia (ALH) – see comment' }));
+  assert.equal(alh.diagnosis, `${head}ATYPICAL LOBULAR HYPERPLASIA; see comment`);
+  assert.ok(alh.microscopy.includes('in keeping with atypical lobular hyperplasia; see comment.'));
+  assert.ok(!alh.microscopy.includes('no evidence of atypical hyperplasia'));
+  assert.ok(!alh.microscopy.includes('50%'), 'no textbook cut-off printed in report prose');
+  assert.ok(alh.comment.includes('QMH breast cancer template'));
+
+  const lcis = run(lesion({ result: 'Lobular carcinoma in situ (LCIS) – see comment' }));
+  assert.equal(lcis.diagnosis, 'BREAST, L3H breast mass, excision - LOBULAR CARCINOMA IN SITU; margins clear; see comment');
+  assert.ok(lcis.microscopy.includes('in keeping with lobular carcinoma in situ; see comment.'));
+  assert.ok(!lcis.microscopy.includes('no evidence of atypical hyperplasia'));
+  assert.ok(lcis.comment.includes('QMH breast cancer template'));
+
+  const pap = run(lesion({ result: 'Intraductal papilloma with atypia (ADH / DCIS) – see comment' }));
+  assert.equal(pap.diagnosis, 'BREAST, L3H breast mass, excision - INTRADUCTAL PAPILLOMA with atypia; margins clear; see comment');
+  assert.ok(pap.microscopy.includes('arborising fibrovascular cores'));
+  assert.ok(pap.microscopy.includes('cytological and architectural atypia; see comment.'));
+  assert.ok(!pap.microscopy.includes('3 mm'), 'no textbook cut-off printed in report prose');
+  assert.ok(pap.comment.includes('QMH breast cancer template'));
+
+  // Plain-hyphen dash normalisation works for new atypia options too.
+  const alhHyphen = run(one({ result: 'Atypical lobular hyperplasia (ALH) - see comment' }));
+  assert.equal(alhHyphen.diagnosis, `${head}ATYPICAL LOBULAR HYPERPLASIA; see comment`);
+});
+
+test('DCIS progressive fields: nuclear grade, architectural patterns, necrosis and extent', () => {
+  const full = run(lesion({
+    result: 'DCIS – see comment',
+    dcisGrade: 'High nuclear grade',
+    dcisPattern: ['Cribriform', 'Solid'],
+    dcisNecrosis: 'Central comedo necrosis',
+    dcisExtentMm: '8',
+    calcification: 'Present, in DCIS'
+  }));
+  assert.equal(
+    full.diagnosis,
+    'BREAST, L3H breast mass, excision - DUCTAL CARCINOMA IN SITU, high nuclear grade; cribriform and solid patterns; central comedo necrosis; extent 8 mm; microcalcification in DCIS; margins clear; see comment'
+  );
+  assert.ok(full.microscopy.includes('in keeping with high nuclear grade ductal carcinoma in situ, showing cribriform and solid patterns and central comedo-type necrosis; see comment.'));
+  assert.ok(full.microscopy.includes('The ductal carcinoma in situ measures approximately 8 mm in extent.'));
+  assert.ok(full.microscopy.includes('No invasive carcinoma is identified.'));
+
+  const low = run(one({
+    result: 'DCIS – see comment',
+    dcisGrade: 'Low nuclear grade',
+    dcisPattern: ['Cribriform'],
+    dcisNecrosis: 'Absent',
+    dcisExtentMm: '4.5 mm'
+  }));
+  assert.equal(
+    low.diagnosis,
+    'RIGHT BREAST, superior margin, resection - DUCTAL CARCINOMA IN SITU, low nuclear grade; cribriform pattern; without necrosis; extent 4.5 mm; see comment'
+  );
+  assert.ok(low.microscopy.includes('in keeping with low nuclear grade ductal carcinoma in situ, showing a cribriform pattern; see comment. No necrosis is identified. The ductal carcinoma in situ measures approximately 4.5 mm in extent.'));
+
+  const focal = run(one({
+    result: 'DCIS – see comment',
+    dcisGrade: 'Intermediate nuclear grade',
+    dcisNecrosis: 'Focal / punctate'
+  }));
+  assert.equal(
+    focal.diagnosis,
+    'RIGHT BREAST, superior margin, resection - DUCTAL CARCINOMA IN SITU, intermediate nuclear grade; focal punctate necrosis; see comment'
+  );
+  assert.ok(focal.microscopy.includes('intermediate nuclear grade ductal carcinoma in situ, focal punctate necrosis; see comment.'));
+});
+
+test('invasive carcinoma progressive fields: histological type, provisional grade, LVI and E-cadherin', () => {
+  const nst = run(lesion({
+    result: 'Invasive carcinoma – see comment',
+    invType: 'Invasive carcinoma of no special type (NST)',
+    invGrade: 'Provisional grade 2',
+    invLvi: 'Present'
+  }));
+  assert.equal(
+    nst.diagnosis,
+    'BREAST, L3H breast mass, excision - INVASIVE CARCINOMA OF NO SPECIAL TYPE (NST); provisional grade 2; lymphovascular invasion present; margins clear; see comment'
+  );
+  assert.ok(nst.microscopy.includes('invasive carcinoma of no special type (NST); see comment.'));
+  assert.ok(nst.microscopy.includes('The tumour is provisionally Nottingham grade 2.'));
+  assert.ok(nst.microscopy.includes('Lymphovascular invasion is present.'));
+
+  const ilc = run(lesion({
+    result: 'Invasive carcinoma – see comment',
+    invType: 'Invasive lobular carcinoma',
+    invGrade: 'Provisional grade 2',
+    invLvi: 'Not identified',
+    ecadherin: 'Loss (supports lobular phenotype)'
+  }));
+  assert.equal(
+    ilc.diagnosis,
+    'BREAST, L3H breast mass, excision - INVASIVE LOBULAR CARCINOMA; provisional grade 2; lymphovascular invasion not identified; margins clear; see comment'
+  );
+  assert.ok(ilc.microscopy.includes('single files and concentric targetoid arrangements, in keeping with invasive lobular carcinoma; see comment.'));
+  assert.ok(ilc.microscopy.includes('Lymphovascular invasion is not identified.'));
+  assert.ok(ilc.microscopy.includes('On immunohistochemistry, the tumour cells show loss of membranous E-cadherin expression, supporting a lobular phenotype.'));
+
+  const tub = run(one({ result: 'Invasive carcinoma – see comment', invType: 'Tubular carcinoma', invGrade: 'Provisional grade 1' }));
+  assert.equal(tub.diagnosis, 'RIGHT BREAST, superior margin, resection - TUBULAR CARCINOMA; provisional grade 1; see comment');
+  assert.ok(tub.microscopy.includes('well-formed, angulated tubules'));
+
+  const muc = run(one({ result: 'Invasive carcinoma – see comment', invType: 'Mucinous carcinoma' }));
+  assert.equal(muc.diagnosis, 'RIGHT BREAST, superior margin, resection - MUCINOUS CARCINOMA; see comment');
+  assert.ok(muc.microscopy.includes('pools of extracellular mucin'));
+});
+
+test('E-cadherin IHC prose on ALH/LCIS and non-leakage into unrelated results', () => {
+  const alhLoss = run(one({
+    result: 'Atypical lobular hyperplasia (ALH) – see comment',
+    ecadherin: 'Loss (supports lobular phenotype)'
+  }));
+  assert.ok(alhLoss.microscopy.includes('On immunohistochemistry, the lesional cells show loss of membranous E-cadherin expression, supporting a lobular phenotype.'));
+
+  const lcisRetained = run(one({
+    result: 'Lobular carcinoma in situ (LCIS) – see comment',
+    ecadherin: 'Retained (supports ductal phenotype)'
+  }));
+  assert.ok(lcisRetained.microscopy.includes('On immunohistochemistry, the lesional cells show retained membranous E-cadherin expression.'));
+
+  // Stale E-cadherin value must never print when result is benign or invasive NST.
+  const benignStale = run(one({ result: 'Fibroadenoma', ecadherin: 'Loss (supports lobular phenotype)' }));
+  assert.ok(!benignStale.microscopy.includes('E-cadherin'));
+
+  const nstStale = run(one({
+    result: 'Invasive carcinoma – see comment',
+    invType: 'Invasive carcinoma of no special type (NST)',
+    ecadherin: 'Loss (supports lobular phenotype)'
+  }));
+  assert.ok(!nstStale.microscopy.includes('E-cadherin'));
+});
+
+test('checks: DCIS/invasive synoptic info, E-cadherin discordance warn, and involved margin warn', () => {
+  const dcisIssues = run(one({ result: 'DCIS – see comment' })).issues;
+  assert.equal(dcisIssues.length, 1);
+  assert.equal(dcisIssues[0].level, 'info');
+  assert.equal(dcisIssues[0].field, 'result');
+  assert.ok(dcisIssues[0].message.includes('breast_dcis'));
+
+  const invIssues = run(one({ result: 'Invasive carcinoma – see comment' })).issues;
+  assert.equal(invIssues.length, 1);
+  assert.equal(invIssues[0].level, 'info');
+  assert.equal(invIssues[0].field, 'result');
+  assert.ok(invIssues[0].message.includes('breast_carcinoma'));
+
+  const alhDiscord = run(one({
+    result: 'Atypical lobular hyperplasia (ALH) – see comment',
+    ecadherin: 'Retained (supports ductal phenotype)'
+  })).issues;
+  assert.equal(alhDiscord.length, 1);
+  assert.equal(alhDiscord[0].level, 'warn');
+  assert.equal(alhDiscord[0].field, 'ecadherin');
+  assert.ok(alhDiscord[0].message.includes('E-cadherin'));
+
+  const lcisDiscord = run(one({
+    result: 'Lobular carcinoma in situ (LCIS) – see comment',
+    ecadherin: 'Retained (supports ductal phenotype)'
+  })).issues;
+  assert.equal(lcisDiscord.length, 1);
+  assert.equal(lcisDiscord[0].level, 'warn');
+  assert.equal(lcisDiscord[0].field, 'ecadherin');
+
+  assert.deepEqual(
+    run(one({ result: 'Lobular carcinoma in situ (LCIS) – see comment', ecadherin: 'Loss (supports lobular phenotype)' })).issues,
+    [],
+    'concordant E-cadherin loss raises no warning'
+  );
+
+  // Involved surgical margin warnings on DCIS, Invasive carcinoma, and Intraductal papilloma with atypia.
+  const dcisInvolved = run(lesion({
+    result: 'DCIS – see comment',
+    margins: 'Involved – which',
+    marginInvolved: 'medial'
+  })).issues;
+  assert.ok(dcisInvolved.some((i) => i.level === 'info' && i.field === 'result'));
+  assert.ok(dcisInvolved.some((i) => i.level === 'warn' && i.field === 'margins' && i.message.includes('medial') && i.message.includes('DCIS')));
+
+  const invInvolved = run(lesion({
+    result: 'Invasive carcinoma – see comment',
+    margins: 'Involved – which',
+    marginInvolved: 'posterior'
+  })).issues;
+  assert.ok(invInvolved.some((i) => i.level === 'info' && i.field === 'result'));
+  assert.ok(invInvolved.some((i) => i.level === 'warn' && i.field === 'margins' && i.message.includes('posterior') && i.message.includes('invasive carcinoma')));
+
+  const papInvolved = run(lesion({
+    result: 'Intraductal papilloma with atypia (ADH / DCIS) – see comment',
+    margins: 'Involved – which',
+    marginInvolved: 'anterior'
+  })).issues;
+  assert.equal(papInvolved.length, 1);
+  assert.equal(papInvolved[0].level, 'warn');
+  assert.equal(papInvolved[0].field, 'margins');
+  assert.ok(papInvolved[0].message.includes('anterior'));
+
+  // Clear margins on papilloma with atypia and involved margin on benign fibroadenoma do not fire the atypia/carcinoma margin warning.
+  assert.deepEqual(run(lesion({ result: 'Intraductal papilloma with atypia (ADH / DCIS) – see comment', margins: 'Clear' })).issues, []);
+  assert.deepEqual(run(lesion({ result: 'Fibroadenoma', margins: 'Involved – which', marginInvolved: 'medial' })).issues, []);
+});
+
+test('showIf visibility rules for DCIS, invasive carcinoma and E-cadherin progressive fields', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  const dcisIds = ['dcisGrade', 'dcisPattern', 'dcisNecrosis', 'dcisExtentMm'];
+  const invIds = ['invType', 'invGrade', 'invLvi'];
+  const ecad = field('ecadherin');
+
+  for (const id of dcisIds) {
+    assert.equal(isVisible(field(id), { result: 'DCIS – see comment' }), true, `${id} visible on DCIS`);
+    assert.equal(isVisible(field(id), { result: 'Invasive carcinoma – see comment' }), false, `${id} hidden on invasive`);
+    assert.equal(isVisible(field(id), { result: 'Fibroadenoma' }), false, `${id} hidden on benign`);
+  }
+  for (const id of invIds) {
+    assert.equal(isVisible(field(id), { result: 'Invasive carcinoma – see comment' }), true, `${id} visible on invasive`);
+    assert.equal(isVisible(field(id), { result: 'DCIS – see comment' }), false, `${id} hidden on DCIS`);
+    assert.equal(isVisible(field(id), { result: 'Fibroadenoma' }), false, `${id} hidden on benign`);
+  }
+
+  assert.equal(isVisible(ecad, { result: 'Atypical lobular hyperplasia (ALH) – see comment', invType: 'Not specified' }), true);
+  assert.equal(isVisible(ecad, { result: 'Lobular carcinoma in situ (LCIS) – see comment', invType: 'Not specified' }), true);
+  assert.equal(isVisible(ecad, { result: 'Invasive carcinoma – see comment', invType: 'Invasive lobular carcinoma' }), true);
+  assert.equal(isVisible(ecad, { result: 'Invasive carcinoma – see comment', invType: 'Not specified' }), false);
+  assert.equal(isVisible(ecad, { result: 'Invasive carcinoma – see comment', invType: 'Invasive carcinoma of no special type (NST)' }), false);
+  assert.equal(isVisible(ecad, { result: 'DCIS – see comment', invType: 'Invasive lobular carcinoma' }), false);
+  assert.equal(isVisible(ecad, { result: 'Fibroadenoma', invType: 'Invasive lobular carcinoma' }), false);
+});
+
+test('legacy case_json payloads without new progressive fields generate byte-identically', () => {
+  const legacyCase = (values) => ({
+    schemaId: 'breast_excision',
+    caseTitle: '',
+    options: { includeHeader: false, macro: true },
+    parts: [{
+      label: 'A',
+      values: {
+        specimenName: '',
+        partType: 'Cavity shave margin',
+        side: 'Right',
+        margin: 'Superior',
+        marginOther: '',
+        site: '',
+        procedure: 'Excision',
+        dimensions: '4 x 3 x 1',
+        orientation: 'Suture marks new margin',
+        lesion: 'None seen',
+        lesionSize: '',
+        blocks: '3',
+        blockKeyText: '',
+        result: 'No evidence of malignancy (benign breast tissue)',
+        secondary: ['None'],
+        calcification: 'Absent',
+        biopsySite: 'Absent',
+        margins: 'Clear',
+        marginInvolved: '',
+        additionalNotes: '',
+        ...values
+      }
+    }]
+  });
+
+  const neg = run(legacyCase({}));
+  assert.equal(neg.microscopy, NEG_MICRO);
+  assert.equal(neg.diagnosis, 'RIGHT BREAST, superior margin, resection - NO EVIDENCE OF MALIGNANCY');
+  assert.ok(!neg.report.includes('undefined'));
+
+  const dcis = run(legacyCase({ result: 'DCIS – see comment' }));
+  assert.equal(dcis.microscopy, 'Sections show ducts expanded by a monomorphic proliferation of atypical epithelial cells with an intact myoepithelial layer, in keeping with ductal carcinoma in situ; see comment. No invasive carcinoma is identified.');
+  assert.equal(dcis.diagnosis, 'RIGHT BREAST, superior margin, resection - DUCTAL CARCINOMA IN SITU; see comment');
+
+  const inv = run(legacyCase({ result: 'Invasive carcinoma – see comment' }));
+  assert.equal(inv.microscopy, 'Sections show an infiltrative proliferation of malignant epithelial cells within a desmoplastic stroma, in keeping with invasive carcinoma; see comment.');
+  assert.equal(inv.diagnosis, 'RIGHT BREAST, superior margin, resection - INVASIVE CARCINOMA; see comment');
 });

@@ -446,6 +446,23 @@
       }
     },
     {
+      "id": "paFeatures",
+      "label": "Additional histological features",
+      "type": "multiselect",
+      "options": [
+        "Chondromyxoid stroma predominant",
+        "Cellular / epithelial-rich",
+        "Squamous metaplasia",
+        "Oncocytic / sebaceous metaplasia",
+        "Focal cytological atypia (no definite malignancy)"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "lesion",
+        "is": "Pleomorphic adenoma"
+      }
+    },
+    {
       "id": "sialolithiasis",
       "label": "Sialolithiasis",
       "type": "checkbox",
@@ -469,6 +486,126 @@
           "Chronic sialadenitis",
           "Küttner tumour (chronic sclerosing sialadenitis)"
         ]
+      }
+    },
+    {
+      "id": "salivaryMalSubtype",
+      "label": "Malignant subtype (WHO 5th)",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Mucoepidermoid carcinoma",
+        "Adenoid cystic carcinoma",
+        "Acinic cell carcinoma",
+        "Secretory carcinoma",
+        "Salivary duct carcinoma",
+        "Carcinoma ex pleomorphic adenoma"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "lesion",
+        "is": "Malignant - see comment"
+      }
+    },
+    {
+      "id": "mecGrade",
+      "label": "Mucoepidermoid carcinoma grade",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Low grade",
+        "Intermediate grade",
+        "High grade"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "all": [
+          {
+            "field": "lesion",
+            "is": "Malignant - see comment"
+          },
+          {
+            "field": "salivaryMalSubtype",
+            "is": "Mucoepidermoid carcinoma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "adccSolid",
+      "label": "Adenoid cystic carcinoma pattern",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Cribriform / tubular (<30% solid)",
+        "Solid component (>=30% solid, high grade)"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "all": [
+          {
+            "field": "lesion",
+            "is": "Malignant - see comment"
+          },
+          {
+            "field": "salivaryMalSubtype",
+            "is": "Adenoid cystic carcinoma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "caExPaExtent",
+      "label": "Carcinoma ex pleomorphic adenoma extent",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Intracapsular (non-invasive)",
+        "Minimally invasive",
+        "Widely invasive"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "all": [
+          {
+            "field": "lesion",
+            "is": "Malignant - see comment"
+          },
+          {
+            "field": "salivaryMalSubtype",
+            "is": "Carcinoma ex pleomorphic adenoma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "malPni",
+      "label": "Perineural invasion",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "lesion",
+        "is": "Malignant - see comment"
+      }
+    },
+    {
+      "id": "malLvi",
+      "label": "Lymphovascular invasion",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "lesion",
+        "is": "Malignant - see comment"
       }
     },
     {
@@ -573,8 +710,15 @@
           "stroma": "Chondromyxoid",
           "microCapsule": "Intact",
           "satellites": false,
+          "paFeatures": [],
           "sialolithiasis": false,
           "igg4": false,
+          "salivaryMalSubtype": "Not specified",
+          "mecGrade": "Not specified",
+          "adccSolid": "Not specified",
+          "caExPaExtent": "Not specified",
+          "malPni": "Not stated",
+          "malLvi": "Not stated",
           "whoType": "",
           "margin": "Completely excised",
           "lymphNodes": true,

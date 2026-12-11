@@ -483,6 +483,37 @@
    }
   },
   {
+   "id": "parisFeatures",
+   "label": "Paris System cytomorphological features",
+   "type": "multiselect",
+   "options": [
+    "Markedly increased N:C ratio",
+    "Nuclear hyperchromasia",
+    "Irregular nuclear membranes",
+    "Coarse clumped chromatin",
+    "Marked nuclear pleomorphism / mitoses",
+    "Necrotic background"
+   ],
+   "default": [],
+   "group": "Microscopy",
+   "showIf": {
+    "any": [
+     {
+      "field": "category",
+      "is": [
+       "Atypical urothelial cells",
+       "Suspicious for high grade urothelial carcinoma",
+       "High grade urothelial carcinoma"
+      ]
+     },
+     {
+      "field": "lgun",
+      "truthy": true
+     }
+    ]
+   }
+  },
+  {
    "id": "additionalFindings",
    "label": "Additional findings (free text, appended to microscopy)",
    "type": "textarea",
