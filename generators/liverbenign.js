@@ -1,4 +1,4 @@
-import { stripDot } from './_house.js';
+import { checks, stripDot } from './_house.js';
 // Liver (benign lesion / abscess resection) generator. Pure functions: (part, ctx) -> string.
 // Blocks produced:
 //   specimens  "Liver, segment VI, wedge resection"
@@ -42,13 +42,24 @@ const adenomaKey = (s) => {
   if (/^Unclassified/i.test(t)) return 'Unclassified';
   return '';
 };
+const hcaIhcList = (v) => (Array.isArray(v.hcaIhc) ? v.hcaIhc : []);
+const hasHcaSubtype = (v) => Boolean(v.hcaSubtype && v.hcaSubtype !== 'Not specified');
+const isBetaCateninHcaSubtype = (s) => /^beta-?catenin/i.test(String(s || ''));
+const hasBetaCateninIhc = (v) => {
+  const list = hcaIhcList(v);
+  return list.includes('Glutamine synthetase diffuse strong') || list.includes('Beta-catenin nuclear positivity');
+};
 
 export const MCN = 'Mucinous cystic neoplasm – see comment';
 export const MALIGNANT = 'Malignant – see comment';
 export const isMCN = (v) => norm(v.lesionType) === norm(MCN);
 export const isMalignant = (v) => norm(v.lesionType) === norm(MALIGNANT);
 export const needsComment = (v) => isMCN(v) || isMalignant(v);
-export const isBetaCatenin = (v) => v.lesionType === 'Hepatocellular adenoma' && adenomaKey(v.adenomaSubtype) === 'betaCatenin';
+export const isBetaCatenin = (v) => {
+  if (v.lesionType !== 'Hepatocellular adenoma') return false;
+  if (hasHcaSubtype(v)) return isBetaCateninHcaSubtype(v.hcaSubtype) || hasBetaCateninIhc(v);
+  return adenomaKey(v.adenomaSubtype) === 'betaCatenin' || hasBetaCateninIhc(v);
+};
 export const marginsComplete = (v) => v.margin === 'Completely excised';
 export const marginsInvolved = (v) => /reaches/.test(v.margin || '');
 
@@ -195,6 +206,58 @@ const ADENOMA_DX = {
   Unclassified: 'HEPATOCELLULAR ADENOMA, UNCLASSIFIED'
 };
 
+const HCA_SUBTYPE_MICRO = {
+  'HNF1A-inactivated (steatotic)': 'The lesional hepatocytes show prominent diffuse macrovesicular steatosis without significant inflammatory infiltrate or sinusoidal dilatation, in keeping with an HNF1A-inactivated hepatocellular adenoma.',
+  'Inflammatory (SAA / CRP positive)': 'The lesion shows sinusoidal dilatation, patchy chronic inflammatory infiltrates and a ductular reaction around thick-walled unpaired arteries, in keeping with an inflammatory hepatocellular adenoma.',
+  'Beta-catenin-activated (exon 3)': 'The lesional hepatocytes show mild focal cytological atypia and occasional pseudoglandular formations without overt features of hepatocellular carcinoma, in keeping with a beta-catenin-activated (exon 3) hepatocellular adenoma; see comment.',
+  'Beta-catenin-activated (exon 7/8)': 'The lesional hepatocytes show bland cytology with a well-differentiated trabecular architecture, in keeping with a beta-catenin-activated (exon 7/8) hepatocellular adenoma; see comment.',
+  'Sonic hedgehog-activated': 'The lesion comprises well-differentiated hepatocytes with areas of sinusoidal dilatation and focal haemorrhage, in keeping with a sonic hedgehog-activated hepatocellular adenoma.',
+  Unclassified: 'No specific morphological or immunohistochemical subtype features are identified, in keeping with an unclassified hepatocellular adenoma.'
+};
+
+const HCA_SUBTYPE_DX = {
+  'HNF1A-inactivated (steatotic)': 'HEPATOCELLULAR ADENOMA, HNF1A-INACTIVATED',
+  'Inflammatory (SAA / CRP positive)': 'HEPATOCELLULAR ADENOMA, INFLAMMATORY TYPE',
+  'Beta-catenin-activated (exon 3)': 'HEPATOCELLULAR ADENOMA, BETA-CATENIN-ACTIVATED (EXON 3)',
+  'Beta-catenin-activated (exon 7/8)': 'HEPATOCELLULAR ADENOMA, BETA-CATENIN-ACTIVATED (EXON 7/8)',
+  'Sonic hedgehog-activated': 'HEPATOCELLULAR ADENOMA, SONIC HEDGEHOG-ACTIVATED',
+  Unclassified: 'HEPATOCELLULAR ADENOMA, UNCLASSIFIED'
+};
+
+const HCA_IHC_PHRASE = {
+  'LFABP loss': 'loss of LFABP expression',
+  'SAA / CRP diffuse positive': 'diffuse positivity for SAA and CRP',
+  'Glutamine synthetase diffuse strong': 'diffuse, strong glutamine synthetase positivity',
+  'Beta-catenin nuclear positivity': 'nuclear beta-catenin positivity',
+  'CD34 patchy / focal capillarisation': 'patchy, focal sinusoidal CD34 capillarisation'
+};
+
+const MAL_SUBTYPE_MICRO = {
+  'Hepatocellular carcinoma': 'Sections show a malignant hepatocellular neoplasm arranged in thickened trabeculae and pseudoglandular structures with cytological atypia, sinusoidal capillarisation and loss of the reticulin framework, in keeping with hepatocellular carcinoma; see comment.',
+  'Intrahepatic cholangiocarcinoma': 'Sections show an infiltrating glandular neoplasm composed of atypical cuboidal to columnar cells forming irregular tubules and cords within a dense desmoplastic stroma, in keeping with intrahepatic cholangiocarcinoma; see comment.',
+  'Metastatic adenocarcinoma': 'Sections show infiltrating malignant glands lined by atypical epithelial cells with nuclear pleomorphism, mitotic activity and focal tumour necrosis within a desmoplastic stroma, in keeping with metastatic adenocarcinoma; see comment.'
+};
+
+const MAL_SUBTYPE_DX = {
+  'Hepatocellular carcinoma': 'HEPATOCELLULAR CARCINOMA',
+  'Intrahepatic cholangiocarcinoma': 'INTRAHEPATIC CHOLANGIOCARCINOMA',
+  'Metastatic adenocarcinoma': 'METASTATIC ADENOCARCINOMA'
+};
+
+function hcaIhcSentences(v) {
+  const list = hcaIhcList(v);
+  if (!list.length) return [];
+  const out = [];
+  const ihc = Object.keys(HCA_IHC_PHRASE)
+    .filter((k) => list.includes(k))
+    .map((k) => HCA_IHC_PHRASE[k]);
+  if (ihc.length) out.push(`On immunohistochemistry, the lesional hepatocytes show ${listJoin(ihc)}.`);
+  if (list.includes('Reticulin framework preserved')) {
+    out.push('Reticulin staining demonstrates a preserved reticulin framework.');
+  }
+  return out;
+}
+
 function lesionSentences(v) {
   const s = [];
   switch (v.lesionType) {
@@ -221,14 +284,33 @@ function lesionSentences(v) {
         s.push('Sections show a well-circumscribed, unencapsulated nodular lesion composed of benign hepatocytes arranged in nodules separated by fibrous septa radiating from a central stellate scar, which contains thick-walled dystrophic arteries, a ductular reaction and a chronic inflammatory infiltrate.');
       }
       s.push('No portal tracts are present within the lesion.');
-      if (v.fnhGlutamineSynthetase === true) s.push('Glutamine synthetase immunostaining shows a map-like pattern.');
+      if (v.fnhGs !== 'Map-like positivity (supports FNH)' && v.fnhGlutamineSynthetase === true) {
+        s.push('Glutamine synthetase immunostaining shows a map-like pattern.');
+      }
       s.push('The features are consistent with focal nodular hyperplasia.');
+      if (v.fnhGs === 'Map-like positivity (supports FNH)') {
+        s.push('On immunohistochemistry, glutamine synthetase shows a map-like staining pattern, supporting focal nodular hyperplasia.');
+      }
       break;
-    case 'Hepatocellular adenoma':
+    case 'Hepatocellular adenoma': {
       s.push('Sections show a well-circumscribed, unencapsulated proliferation of benign-appearing hepatocytes arranged in plates one to two cells thick, with unpaired arteries and an absence of portal tracts.');
-      s.push('No significant cytological atypia, pseudoglandular formation or loss of the reticulin framework is seen.');
-      s.push(ADENOMA_SUBTYPE[adenomaKey(v.adenomaSubtype)] || 'The features are consistent with a hepatocellular adenoma.');
+      const hasRet = hcaIhcList(v).includes('Reticulin framework preserved');
+      if (hasHcaSubtype(v)) {
+        if (v.hcaSubtype !== 'Beta-catenin-activated (exon 3)') {
+          s.push(hasRet
+            ? 'No significant cytological atypia or pseudoglandular formation is seen.'
+            : 'No significant cytological atypia, pseudoglandular formation or loss of the reticulin framework is seen.');
+        }
+        s.push(HCA_SUBTYPE_MICRO[v.hcaSubtype] || 'The features are consistent with a hepatocellular adenoma.');
+      } else {
+        s.push(hasRet
+          ? 'No significant cytological atypia or pseudoglandular formation is seen.'
+          : 'No significant cytological atypia, pseudoglandular formation or loss of the reticulin framework is seen.');
+        s.push(ADENOMA_SUBTYPE[adenomaKey(v.adenomaSubtype)] || 'The features are consistent with a hepatocellular adenoma.');
+      }
+      s.push(...hcaIhcSentences(v));
       break;
+    }
     case 'Hydatid cyst':
       s.push('Sections show a cyst with an acellular, laminated eosinophilic membrane and an inner germinal layer, surrounded by a fibrous pericyst with a chronic inflammatory infiltrate including eosinophils and palisading histiocytes.');
       s.push(v.protoscolices === true ? 'Protoscolices with hooklets are identified.' : 'No protoscolices are identified in the sections examined.');
@@ -240,7 +322,7 @@ function lesionSentences(v) {
         if (v.mcnIhc !== false) s.push('The stromal cells are positive for ER, PR and inhibin on immunohistochemistry.');
         s.push('The features are those of a mucinous cystic neoplasm; see comment.');
       } else if (isMalignant(v)) {
-        s.push('Sections show a malignant neoplasm within the liver parenchyma; see comment.');
+        s.push(MAL_SUBTYPE_MICRO[v.malSubtype] || 'Sections show a malignant neoplasm within the liver parenchyma; see comment.');
       } else {
         // Cavernous haemangioma (default)
         s.push('Sections show a well-circumscribed lesion composed of dilated, thin-walled vascular channels lined by flattened endothelium and separated by fibrous septa, consistent with a cavernous haemangioma.');
@@ -326,9 +408,15 @@ export function diagnosis(part) {
   const v = part.values;
   const clauses = [];
   if (isMCN(v)) clauses.push('MUCINOUS CYSTIC NEOPLASM');
-  else if (isMalignant(v)) clauses.push('MALIGNANT NEOPLASM');
-  else if (v.lesionType === 'Hepatocellular adenoma') clauses.push(ADENOMA_DX[adenomaKey(v.adenomaSubtype)] || 'HEPATOCELLULAR ADENOMA');
-  else clauses.push(MAIN[v.lesionType] || String(v.lesionType || 'CAVERNOUS HAEMANGIOMA').toUpperCase());
+  else if (isMalignant(v)) clauses.push(MAL_SUBTYPE_DX[v.malSubtype] || 'MALIGNANT NEOPLASM');
+  else if (v.lesionType === 'Hepatocellular adenoma') {
+    const dx = hasHcaSubtype(v)
+      ? (HCA_SUBTYPE_DX[v.hcaSubtype] || 'HEPATOCELLULAR ADENOMA')
+      : (ADENOMA_DX[adenomaKey(v.adenomaSubtype)] || 'HEPATOCELLULAR ADENOMA');
+    clauses.push(dx);
+  } else {
+    clauses.push(MAIN[v.lesionType] || String(v.lesionType || 'CAVERNOUS HAEMANGIOMA').toUpperCase());
+  }
   if (v.lesionType === 'Pyogenic abscess' && v.amoebic === true) clauses.push('features suggestive of amoebic abscess');
   if (marginsComplete(v)) clauses.push('completely excised');
   else if (marginsInvolved(v)) clauses.push('lesion reaches the parenchymal margin');
@@ -348,4 +436,51 @@ export function flags(parts) {
   return out;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis, flags };
+// ---------- checks ----------
+
+/** Largest lesion dimension in cm parsed from free text ("6", "6 x 4", "55 mm"); null when blank/unparseable. */
+export function maxLesionSizeCm(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  const nums = s.match(/\d+(?:\.\d+)?/g);
+  if (!nums || !nums.length) return null;
+  const max = Math.max(...nums.map(Number).filter(Number.isFinite));
+  if (!Number.isFinite(max)) return null;
+  if (/\bmm\b/i.test(s) && !/\bcm\b/i.test(s)) return max / 10;
+  return max;
+}
+
+/** Checks beside the report, never printed. */
+export function validate(part) {
+  const v = part.values || {};
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+  if (v.lesionType === 'Hepatocellular adenoma') {
+    if (isBetaCatenin(v)) {
+      const field = hasHcaSubtype(v) && isBetaCateninHcaSubtype(v.hcaSubtype)
+        ? 'hcaSubtype'
+        : hasBetaCateninIhc(v)
+          ? 'hcaIhc'
+          : 'adenomaSubtype';
+      warn('Beta-catenin-activated hepatocellular adenoma carries an increased risk of malignant transformation to hepatocellular carcinoma (HCC): ensure thorough sampling and consider reticulin, glypican-3, HSP70 and glutamine synthetase (GS) staining to exclude well-differentiated HCC.', field);
+    }
+    const cm = maxLesionSizeCm(v.lesionSize);
+    if (cm !== null && cm > 5) {
+      info('Hepatocellular adenoma >5 cm carries an elevated risk of haemorrhage and malignant transformation; verify thorough sampling and clear excision margins.', 'lesionSize');
+    }
+  }
+  if (isMalignant(v)) {
+    if (v.malSubtype === 'Hepatocellular carcinoma') {
+      info('Incidental hepatocellular carcinoma identified: use the full synoptic Hepatocellular Carcinoma (hcc) template for complete grading, vascular invasion and staging.', 'lesionType');
+    } else if (v.malSubtype === 'Intrahepatic cholangiocarcinoma') {
+      info('Incidental intrahepatic cholangiocarcinoma identified: use the full synoptic Intrahepatic Cholangiocarcinoma (intrahepatic_cholangiocarcinoma) template for complete grading, invasion and staging.', 'lesionType');
+    } else if (v.malSubtype === 'Metastatic adenocarcinoma') {
+      info('Incidental malignancy identified (metastatic adenocarcinoma): confirm primary origin with immunohistochemistry and clinical correlation; if a primary hepatic carcinoma is favoured, use the full synoptic Hepatocellular Carcinoma (hcc) or Intrahepatic Cholangiocarcinoma (intrahepatic_cholangiocarcinoma) template.', 'lesionType');
+    } else {
+      info('Incidental malignancy identified: use the full synoptic Hepatocellular Carcinoma (hcc) or Intrahepatic Cholangiocarcinoma (intrahepatic_cholangiocarcinoma) template for complete typing, grading and staging.', 'lesionType');
+    }
+  }
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, flags, validate };

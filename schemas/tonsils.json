@@ -331,6 +331,21 @@
    "default": "Absent"
   },
   {
+   "id": "lymphoidWorkup",
+   "label": "Atypical lymphoid features / work-up",
+   "type": "multiselect",
+   "options": [
+    "Expanded monotonous lymphoid population",
+    "Effacement of follicular architecture",
+    "Lymphoid IHC panel requested (CD20, CD3, BCL2, Ki-67, EBER)"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "atypicalInfiltrate",
+    "is": "Present - see comment"
+   }
+  },
+  {
    "id": "neoplasia",
    "label": "Dysplasia / malignancy",
    "type": "select",
@@ -339,6 +354,53 @@
     "Squamous cell carcinoma - see comment (QMH head and neck template)"
    ],
    "default": "No evidence of dysplasia or malignancy"
+  },
+  {
+   "id": "sccHpvStatus",
+   "label": "SCC HPV association / morphology",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "HPV-associated (non-keratinising)",
+    "HPV-independent (keratinising)"
+   ],
+   "default": "Not stated",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Squamous cell carcinoma - see comment (QMH head and neck template)"
+   }
+  },
+  {
+   "id": "p16",
+   "label": "p16 immunohistochemistry",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Block positive",
+    "Negative",
+    "Patchy / non-block"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Squamous cell carcinoma - see comment (QMH head and neck template)"
+   }
+  },
+  {
+   "id": "sccFeatures",
+   "label": "SCC histologic features",
+   "type": "multiselect",
+   "options": [
+    "Basaloid morphology",
+    "Comedo-type necrosis",
+    "Lymphovascular invasion",
+    "Perineural invasion"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "neoplasia",
+    "is": "Squamous cell carcinoma - see comment (QMH head and neck template)"
+   }
   },
   {
    "id": "additionalNotes",
@@ -397,7 +459,11 @@
      "fibrosis": "Absent",
      "epithelium": "Benign squamous",
      "atypicalInfiltrate": "Absent",
+     "lymphoidWorkup": [],
      "neoplasia": "No evidence of dysplasia or malignancy",
+     "sccHpvStatus": "Not stated",
+     "p16": "Not performed",
+     "sccFeatures": [],
      "additionalNotes": ""
     }
    }

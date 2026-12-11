@@ -269,8 +269,13 @@
         "Intraductal papilloma",
         "Fibroadenoma",
         "Radial scar",
+        "Pseudoangiomatous stromal hyperplasia (PASH)",
+        "Mucocele-like lesion",
         "Flat epithelial atypia – see comment",
         "Atypical ductal hyperplasia – see comment",
+        "Atypical lobular hyperplasia (ALH) – see comment",
+        "Lobular carcinoma in situ (LCIS) – see comment",
+        "Intraductal papilloma with atypia (ADH / DCIS) – see comment",
         "DCIS – see comment",
         "Invasive carcinoma – see comment"
       ],
@@ -524,6 +529,148 @@
       }
     },
     {
+      "id": "dcisGrade",
+      "label": "DCIS nuclear grade",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Low nuclear grade",
+        "Intermediate nuclear grade",
+        "High nuclear grade"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "result",
+        "is": "DCIS – see comment"
+      }
+    },
+    {
+      "id": "dcisPattern",
+      "label": "DCIS architectural pattern",
+      "type": "multiselect",
+      "options": [
+        "Cribriform",
+        "Solid",
+        "Micropapillary",
+        "Papillary",
+        "Comedo"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "result",
+        "is": "DCIS – see comment"
+      }
+    },
+    {
+      "id": "dcisNecrosis",
+      "label": "DCIS necrosis",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Focal / punctate",
+        "Central comedo necrosis"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "result",
+        "is": "DCIS – see comment"
+      }
+    },
+    {
+      "id": "dcisExtentMm",
+      "label": "DCIS extent (mm)",
+      "type": "text",
+      "placeholder": "e.g. 6",
+      "default": "",
+      "showIf": {
+        "field": "result",
+        "is": "DCIS – see comment"
+      }
+    },
+    {
+      "id": "invType",
+      "label": "Invasive carcinoma histological type",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Invasive carcinoma of no special type (NST)",
+        "Invasive lobular carcinoma",
+        "Tubular carcinoma",
+        "Mucinous carcinoma"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "result",
+        "is": "Invasive carcinoma – see comment"
+      }
+    },
+    {
+      "id": "invGrade",
+      "label": "Provisional Nottingham grade",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Provisional grade 1",
+        "Provisional grade 2",
+        "Provisional grade 3"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "result",
+        "is": "Invasive carcinoma – see comment"
+      }
+    },
+    {
+      "id": "invLvi",
+      "label": "Lymphovascular invasion",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "result",
+        "is": "Invasive carcinoma – see comment"
+      }
+    },
+    {
+      "id": "ecadherin",
+      "label": "E-cadherin immunohistochemistry",
+      "type": "select",
+      "options": [
+        "Not performed",
+        "Loss (supports lobular phenotype)",
+        "Retained (supports ductal phenotype)"
+      ],
+      "default": "Not performed",
+      "showIf": {
+        "any": [
+          {
+            "field": "result",
+            "is": [
+              "Atypical lobular hyperplasia (ALH) – see comment",
+              "Lobular carcinoma in situ (LCIS) – see comment"
+            ]
+          },
+          {
+            "all": [
+              {
+                "field": "result",
+                "is": "Invasive carcinoma – see comment"
+              },
+              {
+                "field": "invType",
+                "is": "Invasive lobular carcinoma"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "secondary",
       "label": "Background / secondary findings",
       "type": "multiselect",
@@ -742,6 +889,9 @@
         "is": [
           "Flat epithelial atypia – see comment",
           "Atypical ductal hyperplasia – see comment",
+          "Atypical lobular hyperplasia (ALH) – see comment",
+          "Lobular carcinoma in situ (LCIS) – see comment",
+          "Intraductal papilloma with atypia (ADH / DCIS) – see comment",
           "DCIS – see comment",
           "Invasive carcinoma – see comment"
         ]
@@ -773,6 +923,14 @@
           "blocks": "4",
           "blockKeyText": "",
           "result": "No evidence of malignancy (benign breast tissue)",
+          "dcisGrade": "Not specified",
+          "dcisPattern": [],
+          "dcisNecrosis": "Not stated",
+          "dcisExtentMm": "",
+          "invType": "Not specified",
+          "invGrade": "Not specified",
+          "invLvi": "Not stated",
+          "ecadherin": "Not performed",
           "secondary": [
             "None"
           ],
@@ -800,6 +958,14 @@
           "blocks": "5",
           "blockKeyText": "",
           "result": "Fat necrosis",
+          "dcisGrade": "Not specified",
+          "dcisPattern": [],
+          "dcisNecrosis": "Not stated",
+          "dcisExtentMm": "",
+          "invType": "Not specified",
+          "invGrade": "Not specified",
+          "invLvi": "Not stated",
+          "ecadherin": "Not performed",
           "secondary": [
             "None"
           ],
@@ -827,6 +993,14 @@
           "blocks": "4",
           "blockKeyText": "",
           "result": "Fibroadenoma",
+          "dcisGrade": "Not specified",
+          "dcisPattern": [],
+          "dcisNecrosis": "Not stated",
+          "dcisExtentMm": "",
+          "invType": "Not specified",
+          "invGrade": "Not specified",
+          "invLvi": "Not stated",
+          "ecadherin": "Not performed",
           "secondary": [
             "None"
           ],

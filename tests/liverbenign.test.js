@@ -1,9 +1,9 @@
 // Phase 4b item 17: liver (benign lesion / abscess) template. Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/liverbenign.js';
-import { sizePhrase, marginPhrase, segmentPhrase, backgroundClause, flags } from '../generators/liverbenign.js';
+import { sizePhrase, marginPhrase, segmentPhrase, backgroundClause, flags, maxLesionSizeCm, validate } from '../generators/liverbenign.js';
 import { schemaSync } from './_schema.js';
 
 const schema = schemaSync('liver_benign');
@@ -264,3 +264,222 @@ test('margin options and additional notes', () => {
   const r = run(one({ additionalNotes: 'Foci of extramedullary haematopoiesis are noted.' }));
   assert.ok(r.microscopy.endsWith('There is no evidence of malignancy. Foci of extramedullary haematopoiesis are noted.'));
 });
+
+test('WHO 5th HCA molecular subtypes drive microscopy prose, diagnosis qualifiers and beta-catenin flagging', () => {
+  const hnf = run(one({ lesionType: 'Hepatocellular adenoma', segment: 'segment VI', hcaSubtype: 'HNF1A-inactivated (steatotic)' }));
+  assert.ok(hnf.microscopy.includes('prominent diffuse macrovesicular steatosis'));
+  assert.ok(hnf.microscopy.includes('in keeping with an HNF1A-inactivated hepatocellular adenoma.'));
+  assert.equal(hnf.diagnosis, 'LIVER, segment VI, wedge resection - HEPATOCELLULAR ADENOMA, HNF1A-INACTIVATED; completely excised');
+  assert.equal(hnf.comment, '');
+
+  const inf = run(one({ lesionType: 'Hepatocellular adenoma', segment: 'segment VI', hcaSubtype: 'Inflammatory (SAA / CRP positive)' }));
+  assert.ok(inf.microscopy.includes('sinusoidal dilatation, patchy chronic inflammatory infiltrates and a ductular reaction'));
+  assert.equal(inf.diagnosis, 'LIVER, segment VI, wedge resection - HEPATOCELLULAR ADENOMA, INFLAMMATORY TYPE; completely excised');
+  assert.equal(inf.comment, '');
+
+  const ex3 = run(one({ lesionType: 'Hepatocellular adenoma', segment: 'segment VI', hcaSubtype: 'Beta-catenin-activated (exon 3)' }));
+  assert.ok(ex3.microscopy.includes('mild focal cytological atypia and occasional pseudoglandular formations'));
+  assert.ok(!ex3.microscopy.includes('No significant cytological atypia'));
+  assert.ok(ex3.microscopy.includes('beta-catenin-activated (exon 3) hepatocellular adenoma; see comment.'));
+  assert.equal(ex3.diagnosis, 'LIVER, segment VI, wedge resection - HEPATOCELLULAR ADENOMA, BETA-CATENIN-ACTIVATED (EXON 3); completely excised; see comment');
+  assert.ok(ex3.comment.includes('beta-catenin activation'));
+  assert.deepEqual(flags([{ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Beta-catenin-activated (exon 3)' } }]), ['betaCateninAdenoma']);
+
+  const ex78 = run(one({ lesionType: 'Hepatocellular adenoma', segment: 'segment VI', hcaSubtype: 'Beta-catenin-activated (exon 7/8)' }));
+  assert.ok(ex78.microscopy.includes('beta-catenin-activated (exon 7/8) hepatocellular adenoma; see comment.'));
+  assert.equal(ex78.diagnosis, 'LIVER, segment VI, wedge resection - HEPATOCELLULAR ADENOMA, BETA-CATENIN-ACTIVATED (EXON 7/8); completely excised; see comment');
+  assert.ok(ex78.comment.includes('beta-catenin activation'));
+  assert.deepEqual(flags([{ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Beta-catenin-activated (exon 7/8)' } }]), ['betaCateninAdenoma']);
+
+  const shh = run(one({ lesionType: 'Hepatocellular adenoma', segment: 'segment VI', hcaSubtype: 'Sonic hedgehog-activated' }));
+  assert.ok(shh.microscopy.includes('focal haemorrhage, in keeping with a sonic hedgehog-activated hepatocellular adenoma.'));
+  assert.equal(shh.diagnosis, 'LIVER, segment VI, wedge resection - HEPATOCELLULAR ADENOMA, SONIC HEDGEHOG-ACTIVATED; completely excised');
+  assert.equal(shh.comment, '');
+
+  const unc = run(one({ lesionType: 'Hepatocellular adenoma', segment: 'segment VI', hcaSubtype: 'Unclassified' }));
+  assert.ok(unc.microscopy.includes('in keeping with an unclassified hepatocellular adenoma.'));
+  assert.equal(unc.diagnosis, 'LIVER, segment VI, wedge resection - HEPATOCELLULAR ADENOMA, UNCLASSIFIED; completely excised');
+  assert.equal(unc.comment, '');
+});
+
+test('HCA immunohistochemistry and reticulin multiselect renders standard stain prose and flags beta-catenin IHC', () => {
+  const r = run(one({
+    lesionType: 'Hepatocellular adenoma',
+    hcaSubtype: 'HNF1A-inactivated (steatotic)',
+    hcaIhc: ['LFABP loss', 'Reticulin framework preserved', 'CD34 patchy / focal capillarisation']
+  }));
+  assert.ok(r.microscopy.includes('On immunohistochemistry, the lesional hepatocytes show loss of LFABP expression and patchy, focal sinusoidal CD34 capillarisation.'));
+  assert.ok(r.microscopy.includes('Reticulin staining demonstrates a preserved reticulin framework.'));
+  assert.ok(!r.microscopy.includes('loss of the reticulin framework is seen'));
+
+  const retOnly = run(one({
+    lesionType: 'Hepatocellular adenoma',
+    hcaSubtype: 'Sonic hedgehog-activated',
+    hcaIhc: ['Reticulin framework preserved']
+  }));
+  assert.ok(!retOnly.microscopy.includes('On immunohistochemistry,'));
+  assert.ok(retOnly.microscopy.includes('Reticulin staining demonstrates a preserved reticulin framework.'));
+
+  const bIhca = run(one({
+    lesionType: 'Hepatocellular adenoma',
+    hcaSubtype: 'Inflammatory (SAA / CRP positive)',
+    hcaIhc: ['SAA / CRP diffuse positive', 'Glutamine synthetase diffuse strong', 'Beta-catenin nuclear positivity']
+  }));
+  assert.ok(bIhca.microscopy.includes('On immunohistochemistry, the lesional hepatocytes show diffuse positivity for SAA and CRP, diffuse, strong glutamine synthetase positivity and nuclear beta-catenin positivity.'));
+  assert.ok(bIhca.diagnosis.endsWith('; see comment'));
+  assert.ok(bIhca.comment.includes('beta-catenin activation'));
+  assert.deepEqual(flags([{ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Inflammatory (SAA / CRP positive)', hcaIhc: ['Glutamine synthetase diffuse strong'] } }]), ['betaCateninAdenoma']);
+  assert.deepEqual(flags([{ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Unclassified', hcaIhc: ['Beta-catenin nuclear positivity'] } }]), ['betaCateninAdenoma']);
+});
+
+test('FNH glutamine synthetase select appends map-like IHC sentence without duplicating legacy checkbox', () => {
+  const gs = run(one({ lesionType: 'Focal nodular hyperplasia', fnhGs: 'Map-like positivity (supports FNH)' }));
+  assert.ok(gs.microscopy.includes('The features are consistent with focal nodular hyperplasia. On immunohistochemistry, glutamine synthetase shows a map-like staining pattern, supporting focal nodular hyperplasia.'));
+  assert.ok(!gs.microscopy.includes('Glutamine synthetase immunostaining shows a map-like pattern.'));
+
+  const both = run(one({ lesionType: 'Focal nodular hyperplasia', fnhGlutamineSynthetase: true, fnhGs: 'Map-like positivity (supports FNH)' }));
+  assert.equal(both.microscopy.match(/glutamine synthetase/gi).length, 1);
+
+  const np = run(one({ lesionType: 'Focal nodular hyperplasia', fnhGs: 'Not performed' }));
+  assert.ok(!np.microscopy.includes('glutamine synthetase'));
+});
+
+test('incidental malignancy subtypes emit rich histotype microscopy and qualified diagnosis while retaining see comment', () => {
+  const hcc = run(one({ lesionType: 'Malignant – see comment', segment: 'segment VI', malSubtype: 'Hepatocellular carcinoma' }));
+  assert.ok(hcc.microscopy.includes('thickened trabeculae and pseudoglandular structures'));
+  assert.ok(hcc.microscopy.includes('sinusoidal capillarisation'));
+  assert.ok(hcc.microscopy.includes('in keeping with hepatocellular carcinoma; see comment.'));
+  assert.ok(!hcc.microscopy.includes('no evidence of malignancy'));
+  assert.equal(hcc.diagnosis, 'LIVER, segment VI, wedge resection - HEPATOCELLULAR CARCINOMA; completely excised; see comment');
+  assert.ok(hcc.comment.includes('QMH liver cancer template'));
+
+  const icc = run(one({ lesionType: 'Malignant – see comment', segment: 'segment VI', malSubtype: 'Intrahepatic cholangiocarcinoma' }));
+  assert.ok(icc.microscopy.includes('dense desmoplastic stroma, in keeping with intrahepatic cholangiocarcinoma; see comment.'));
+  assert.equal(icc.diagnosis, 'LIVER, segment VI, wedge resection - INTRAHEPATIC CHOLANGIOCARCINOMA; completely excised; see comment');
+
+  const met = run(one({ lesionType: 'Malignant – see comment', segment: 'segment VI', malSubtype: 'Metastatic adenocarcinoma' }));
+  assert.ok(met.microscopy.includes('focal tumour necrosis within a desmoplastic stroma, in keeping with metastatic adenocarcinoma; see comment.'));
+  assert.equal(met.diagnosis, 'LIVER, segment VI, wedge resection - METASTATIC ADENOCARCINOMA; completely excised; see comment');
+});
+
+test('validate() Checks panel: beta-catenin HCA warn, HCA >5 cm info, incidental malignancy info, and clean benign default', () => {
+  assert.equal(gen.default.validate, validate);
+  assert.equal(maxLesionSizeCm('6 x 4 x 3'), 6);
+  assert.equal(maxLesionSizeCm('55 mm'), 5.5);
+  assert.equal(maxLesionSizeCm('45 mm'), 4.5);
+  assert.equal(maxLesionSizeCm(''), null);
+
+  // Default cavernous haemangioma produces no Checks.
+  const def = run(createCase(schema, 1));
+  assert.deepEqual(def.issues, []);
+
+  // Non-HCA >5 cm does not trigger HCA size check.
+  const bigHaem = run(one({ lesionType: 'Cavernous haemangioma', lesionSize: '8' }));
+  assert.deepEqual(bigHaem.issues, []);
+
+  // Beta-catenin exon 3 HCA -> warn with HCC risk + reticulin / glypican-3 / HSP70 / GS panel, never printed in report.
+  const ex3 = run(one({ lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Beta-catenin-activated (exon 3)', lesionSize: '4.5' }));
+  const ex3Warn = ex3.issues.find((i) => i.level === 'warn');
+  assert.ok(ex3Warn);
+  assert.equal(ex3Warn.field, 'hcaSubtype');
+  assert.match(ex3Warn.message, /malignant transformation/i);
+  assert.match(ex3Warn.message, /reticulin.*glypican-3.*HSP70.*glutamine synthetase/i);
+  assert.ok(!ex3.report.includes('HSP70'));
+  assert.ok(!ex3.report.includes('glypican-3'));
+  assert.equal(ex3.issues.some((i) => i.level === 'info'), false);
+
+  // Beta-catenin exon 7/8 HCA -> warn.
+  const ex78Issues = validate({ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Beta-catenin-activated (exon 7/8)' } });
+  assert.equal(ex78Issues.length, 1);
+  assert.equal(ex78Issues[0].level, 'warn');
+
+  // Diffuse strong GS or nuclear beta-catenin in HCA -> warn pointing to hcaIhc.
+  const gsIssues = validate({ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Inflammatory (SAA / CRP positive)', hcaIhc: ['Glutamine synthetase diffuse strong'] } });
+  assert.equal(gsIssues.length, 1);
+  assert.equal(gsIssues[0].level, 'warn');
+  assert.equal(gsIssues[0].field, 'hcaIhc');
+
+  const nucIssues = validate({ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'Unclassified', hcaIhc: ['Beta-catenin nuclear positivity'] } });
+  assert.equal(nucIssues.length, 1);
+  assert.equal(nucIssues[0].level, 'warn');
+  assert.equal(nucIssues[0].field, 'hcaIhc');
+
+  // HCA >5 cm (single value, 3D, and mm) -> info; <=5 cm -> no size info.
+  const bigHca = run(one({ lesionType: 'Hepatocellular adenoma', hcaSubtype: 'HNF1A-inactivated (steatotic)', lesionSize: '6.2' }));
+  const sizeInfo = bigHca.issues.find((i) => i.level === 'info' && i.field === 'lesionSize');
+  assert.ok(sizeInfo);
+  assert.match(sizeInfo.message, />5 cm/);
+  assert.match(sizeInfo.message, /haemorrhage/i);
+  assert.match(sizeInfo.message, /malignant transformation/i);
+  assert.ok(!bigHca.report.includes('>5 cm'));
+  assert.equal(validate({ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'HNF1A-inactivated (steatotic)', lesionSize: '55 mm' } }).length, 1);
+  assert.equal(validate({ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'HNF1A-inactivated (steatotic)', lesionSize: '6 x 4 x 3' } }).length, 1);
+  assert.equal(validate({ values: { lesionType: 'Hepatocellular adenoma', hcaSubtype: 'HNF1A-inactivated (steatotic)', lesionSize: '5' } }).length, 0);
+
+  // Incidental malignancy -> info recommending synoptic hcc / intrahepatic_cholangiocarcinoma template.
+  const malBase = run(one({ lesionType: 'Malignant – see comment' }));
+  assert.equal(malBase.issues.length, 1);
+  assert.equal(malBase.issues[0].level, 'info');
+  assert.match(malBase.issues[0].message, /\(hcc\)/);
+  assert.match(malBase.issues[0].message, /\(intrahepatic_cholangiocarcinoma\)/);
+  assert.ok(!malBase.report.includes('intrahepatic_cholangiocarcinoma'));
+
+  const malHcc = validate({ values: { lesionType: 'Malignant – see comment', malSubtype: 'Hepatocellular carcinoma' } });
+  assert.equal(malHcc.length, 1);
+  assert.equal(malHcc[0].level, 'info');
+  assert.match(malHcc[0].message, /\(hcc\)/);
+
+  const malIcc = validate({ values: { lesionType: 'Malignant – see comment', malSubtype: 'Intrahepatic cholangiocarcinoma' } });
+  assert.equal(malIcc.length, 1);
+  assert.equal(malIcc[0].level, 'info');
+  assert.match(malIcc[0].message, /\(intrahepatic_cholangiocarcinoma\)/);
+
+  const malMet = validate({ values: { lesionType: 'Malignant – see comment', malSubtype: 'Metastatic adenocarcinoma' } });
+  assert.equal(malMet.length, 1);
+  assert.equal(malMet[0].level, 'info');
+  assert.match(malMet[0].message, /\(hcc\)/);
+});
+
+test('progressive-disclosure visibility rules scope new fields to their lesion types', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  const fnhGs = field('fnhGs');
+  const hcaSubtype = field('hcaSubtype');
+  const hcaIhc = field('hcaIhc');
+  const malSubtype = field('malSubtype');
+
+  assert.equal(isVisible(fnhGs, { lesionType: 'Focal nodular hyperplasia' }), true);
+  assert.equal(isVisible(fnhGs, { lesionType: 'Cavernous haemangioma' }), false);
+
+  assert.equal(isVisible(hcaSubtype, { lesionType: 'Hepatocellular adenoma' }), true);
+  assert.equal(isVisible(hcaIhc, { lesionType: 'Hepatocellular adenoma' }), true);
+  assert.equal(isVisible(hcaSubtype, { lesionType: 'Focal nodular hyperplasia' }), false);
+  assert.equal(isVisible(hcaIhc, { lesionType: 'Cavernous haemangioma' }), false);
+
+  assert.equal(isVisible(malSubtype, { lesionType: 'Malignant – see comment' }), true);
+  assert.equal(isVisible(malSubtype, { lesionType: 'Hepatocellular adenoma' }), false);
+});
+
+test('legacy saved case_json payloads without new fields load, generate and validate cleanly', () => {
+  const stripNew = (c) => {
+    for (const p of c.parts) {
+      delete p.values.fnhGs;
+      delete p.values.hcaSubtype;
+      delete p.values.hcaIhc;
+      delete p.values.malSubtype;
+    }
+    return c;
+  };
+  const legacyFnh = run(stripNew(one({ lesionType: 'Focal nodular hyperplasia', fnhGlutamineSynthetase: true })));
+  assert.ok(legacyFnh.microscopy.includes('Glutamine synthetase immunostaining shows a map-like pattern.'));
+  assert.ok(!legacyFnh.report.includes('undefined'));
+
+  const legacyBeta = run(stripNew(one({ lesionType: 'Hepatocellular adenoma', adenomaSubtype: BETA })));
+  assert.equal(legacyBeta.diagnosis, 'LIVER, wedge resection - HEPATOCELLULAR ADENOMA, BETA-CATENIN-ACTIVATED; completely excised; see comment');
+  assert.ok(legacyBeta.comment.includes('beta-catenin activation'));
+  assert.equal(legacyBeta.issues.some((i) => i.level === 'warn' && i.field === 'adenomaSubtype'), true);
+
+  const legacyMal = run(stripNew(one({ lesionType: 'Malignant – see comment' })));
+  assert.equal(legacyMal.diagnosis, 'LIVER, wedge resection - MALIGNANT NEOPLASM; completely excised; see comment');
+  assert.equal(legacyMal.issues.some((i) => i.level === 'info'), true);
+});
+

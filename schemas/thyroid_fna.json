@@ -737,6 +737,24 @@
    }
   },
   {
+   "id": "bethesdaFeatures",
+   "label": "Bethesda cytomorphological features",
+   "type": "multiselect",
+   "options": [
+    "Microfollicular architecture with scant colloid",
+    "Oncocytic (Hurthle) cell predominance",
+    "Papillary nuclear features (clearing, grooves, pseudoinclusions)",
+    "Cystic degeneration with haemosiderin-laden macrophages",
+    "Plasmacytoid / spindle cells with amyloid-like matrix"
+   ],
+   "default": [],
+   "group": "Microscopy",
+   "showIf": {
+    "field": "category",
+    "not": "I. Nondiagnostic"
+   }
+  },
+  {
    "id": "additionalFindings",
    "label": "Additional findings (free text, appended to microscopy)",
    "type": "textarea",

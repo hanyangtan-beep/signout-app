@@ -3,7 +3,7 @@
   "source": "signout-app",
   "templateCount": 144,
   "coveredTemplateCount": 133,
-  "totalEntities": 2289,
+  "totalEntities": 2326,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -2118,7 +2118,8 @@
       "hasReference": true,
       "primaryFieldId": "diagnosis",
       "entityFields": [
-        "diagnosis"
+        "diagnosis",
+        "bowenFeatures"
       ],
       "entities": [
         {
@@ -2136,6 +2137,18 @@
         {
           "fieldId": "diagnosis",
           "option": "Micronodular BCC"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Morphoeic / sclerosing BCC"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Basosquamous carcinoma"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Pigmented nodular BCC"
         },
         {
           "fieldId": "diagnosis",
@@ -2304,6 +2317,18 @@
         {
           "fieldId": "diagnosis",
           "option": "Skin lesion, other"
+        },
+        {
+          "fieldId": "bowenFeatures",
+          "option": "Follicular / adnexal extension"
+        },
+        {
+          "fieldId": "bowenFeatures",
+          "option": "Ulceration"
+        },
+        {
+          "fieldId": "bowenFeatures",
+          "option": "Pagetoid spread"
         }
       ]
     },
@@ -2317,7 +2342,9 @@
       "hasReference": true,
       "primaryFieldId": "lesion",
       "entityFields": [
-        "lesion"
+        "lesion",
+        "dcisPattern",
+        "invType"
       ],
       "entities": [
         {
@@ -2331,6 +2358,42 @@
         {
           "fieldId": "lesion",
           "option": "Cavity wall"
+        },
+        {
+          "fieldId": "dcisPattern",
+          "option": "Cribriform"
+        },
+        {
+          "fieldId": "dcisPattern",
+          "option": "Solid"
+        },
+        {
+          "fieldId": "dcisPattern",
+          "option": "Micropapillary"
+        },
+        {
+          "fieldId": "dcisPattern",
+          "option": "Papillary"
+        },
+        {
+          "fieldId": "dcisPattern",
+          "option": "Comedo"
+        },
+        {
+          "fieldId": "invType",
+          "option": "Invasive carcinoma of no special type (NST)"
+        },
+        {
+          "fieldId": "invType",
+          "option": "Invasive lobular carcinoma"
+        },
+        {
+          "fieldId": "invType",
+          "option": "Tubular carcinoma"
+        },
+        {
+          "fieldId": "invType",
+          "option": "Mucinous carcinoma"
         }
       ]
     },
@@ -2680,7 +2743,8 @@
       "primaryFieldId": "lesion",
       "entityFields": [
         "lesion",
-        "granulomaPattern"
+        "granulomaPattern",
+        "sccType"
       ],
       "entities": [
         {
@@ -2730,6 +2794,14 @@
         {
           "fieldId": "granulomaPattern",
           "option": "TB - AFB"
+        },
+        {
+          "fieldId": "sccType",
+          "option": "Keratinising"
+        },
+        {
+          "fieldId": "sccType",
+          "option": "Non-keratinising"
         }
       ]
     },
@@ -3341,7 +3413,8 @@
       "hasReference": true,
       "primaryFieldId": "cystType",
       "entityFields": [
-        "cystType"
+        "cystType",
+        "ameloPattern"
       ],
       "entities": [
         {
@@ -3362,6 +3435,10 @@
         },
         {
           "fieldId": "cystType",
+          "option": "Orthokeratinised odontogenic cyst"
+        },
+        {
+          "fieldId": "cystType",
           "option": "Lateral periodontal cyst"
         },
         {
@@ -3374,6 +3451,10 @@
         },
         {
           "fieldId": "cystType",
+          "option": "Calcifying odontogenic cyst"
+        },
+        {
+          "fieldId": "cystType",
           "option": "Nasopalatine duct cyst"
         },
         {
@@ -3383,6 +3464,30 @@
         {
           "fieldId": "cystType",
           "option": "Odontogenic tumour – see comment"
+        },
+        {
+          "fieldId": "ameloPattern",
+          "option": "Follicular"
+        },
+        {
+          "fieldId": "ameloPattern",
+          "option": "Plexiform"
+        },
+        {
+          "fieldId": "ameloPattern",
+          "option": "Acanthomatous"
+        },
+        {
+          "fieldId": "ameloPattern",
+          "option": "Granular cell"
+        },
+        {
+          "fieldId": "ameloPattern",
+          "option": "Basaloid"
+        },
+        {
+          "fieldId": "ameloPattern",
+          "option": "Desmoplastic"
         }
       ]
     },
@@ -3419,7 +3524,8 @@
       "hasReference": true,
       "primaryFieldId": "lesion",
       "entityFields": [
-        "lesion"
+        "lesion",
+        "adccSolid"
       ],
       "entities": [
         {
@@ -3465,6 +3571,14 @@
         {
           "fieldId": "lesion",
           "option": "Malignant - see comment"
+        },
+        {
+          "fieldId": "adccSolid",
+          "option": "Cribriform / tubular (<30% solid)"
+        },
+        {
+          "fieldId": "adccSolid",
+          "option": "Solid component (>=30% solid, high grade)"
         }
       ]
     },
@@ -8808,7 +8922,8 @@
       "hasReference": true,
       "primaryFieldId": "primaryDx",
       "entityFields": [
-        "primaryDx"
+        "primaryDx",
+        "columbiaVariant"
       ],
       "entities": [
         {
@@ -8902,6 +9017,26 @@
         {
           "fieldId": "primaryDx",
           "option": "Other medical renal diagnosis (specify)"
+        },
+        {
+          "fieldId": "columbiaVariant",
+          "option": "NOS"
+        },
+        {
+          "fieldId": "columbiaVariant",
+          "option": "Tip variant"
+        },
+        {
+          "fieldId": "columbiaVariant",
+          "option": "Perihilar variant"
+        },
+        {
+          "fieldId": "columbiaVariant",
+          "option": "Cellular variant"
+        },
+        {
+          "fieldId": "columbiaVariant",
+          "option": "Collapsing variant"
         }
       ]
     },
@@ -10998,7 +11133,8 @@
       "hasReference": true,
       "primaryFieldId": "category",
       "entityFields": [
-        "category"
+        "category",
+        "lnFnaFeatures"
       ],
       "entities": [
         {
@@ -11020,6 +11156,26 @@
         {
           "fieldId": "category",
           "option": "L5. Malignant"
+        },
+        {
+          "fieldId": "lnFnaFeatures",
+          "option": "Polymorphous lymphoid population with tingible body macrophages"
+        },
+        {
+          "fieldId": "lnFnaFeatures",
+          "option": "Monomorphic small-to-intermediate lymphoid cells"
+        },
+        {
+          "fieldId": "lnFnaFeatures",
+          "option": "Large atypical lymphoid cells / Reed-Sternberg-like cells"
+        },
+        {
+          "fieldId": "lnFnaFeatures",
+          "option": "Epithelioid granulomas with necrosis"
+        },
+        {
+          "fieldId": "lnFnaFeatures",
+          "option": "Cohesive malignant epithelial clusters"
         }
       ]
     },

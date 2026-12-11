@@ -321,6 +321,22 @@
    ]
   },
   {
+   "id": "pamrMarkers",
+   "label": "pAMR immunopathological / histological features",
+   "group": "ISHLT & Native Findings",
+   "type": "multiselect",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Cardiac allograft surveillance (ISHLT)"
+   },
+   "default": [],
+   "options": [
+    "C4d capillary positivity",
+    "CD68 intravascular macrophages",
+    "Endothelial swelling / microvascular inflammation"
+   ]
+  },
+  {
    "id": "quilty",
    "label": "Endocardial lymphocytic infiltrate (Quilty effect)",
    "group": "ISHLT & Native Findings",
@@ -457,6 +473,43 @@
      }
     ]
    }
+  },
+  {
+   "id": "myocarditisType",
+   "label": "Myocarditis subtype",
+   "group": "ISHLT & Native Findings",
+   "type": "select",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Native endomyocardial biopsy"
+   },
+   "default": "Not specified",
+   "options": [
+    "Not specified",
+    "Lymphocytic myocarditis",
+    "Eosinophilic myocarditis",
+    "Giant cell myocarditis",
+    "Granulomatous myocarditis (cardiac sarcoidosis)",
+    "Borderline myocarditis"
+   ]
+  },
+  {
+   "id": "amyloidStatus",
+   "label": "Cardiac amyloidosis / Congo red status",
+   "group": "ISHLT & Native Findings",
+   "type": "select",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Native endomyocardial biopsy"
+   },
+   "default": "Not suspected / not performed",
+   "options": [
+    "Not suspected / not performed",
+    "Congo red negative",
+    "Congo red positive (subtyping pending)",
+    "ATTR amyloidosis",
+    "AL amyloidosis"
+   ]
   },
   {
    "id": "nativeDxOther",

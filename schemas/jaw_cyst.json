@@ -234,9 +234,11 @@
         "Residual cyst",
         "Dentigerous cyst",
         "Odontogenic keratocyst",
+        "Orthokeratinised odontogenic cyst",
         "Lateral periodontal cyst",
         "Botryoid odontogenic cyst",
         "Glandular odontogenic cyst",
+        "Calcifying odontogenic cyst",
         "Nasopalatine duct cyst",
         "Periapical granuloma (no lining)",
         "Odontogenic tumour – see comment"
@@ -336,6 +338,7 @@
         "Unicystic ameloblastoma",
         "Conventional ameloblastoma",
         "Odontoma",
+        "Adenomatoid odontogenic tumour",
         "Other"
       ],
       "default": "Unicystic ameloblastoma",
@@ -370,6 +373,56 @@
                 "url": "https://commons.wikimedia.org/wiki/File:Ameloblastoma_-_high_mag.jpg"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unicysticType",
+      "label": "Unicystic ameloblastoma subtype",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Luminal",
+        "Intraluminal",
+        "Mural (wall invasion)"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "all": [
+          {
+            "field": "cystType",
+            "is": "Odontogenic tumour – see comment"
+          },
+          {
+            "field": "tumourSubtype",
+            "is": "Unicystic ameloblastoma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ameloPattern",
+      "label": "Ameloblastoma growth pattern",
+      "type": "multiselect",
+      "options": [
+        "Follicular",
+        "Plexiform",
+        "Acanthomatous",
+        "Granular cell",
+        "Basaloid",
+        "Desmoplastic"
+      ],
+      "default": [],
+      "showIf": {
+        "all": [
+          {
+            "field": "cystType",
+            "is": "Odontogenic tumour – see comment"
+          },
+          {
+            "field": "tumourSubtype",
+            "is": "Conventional ameloblastoma"
           }
         ]
       }
@@ -419,6 +472,21 @@
       "label": "Budding of the basal layer",
       "type": "checkbox",
       "default": false,
+      "showIf": {
+        "field": "cystType",
+        "is": "Odontogenic keratocyst"
+      }
+    },
+    {
+      "id": "okcFeatures",
+      "label": "OKC histological features",
+      "type": "multiselect",
+      "options": [
+        "Daughter (satellite) cysts in wall",
+        "Basal epithelial budding",
+        "Focal inflammation with loss of characteristic lining"
+      ],
+      "default": [],
       "showIf": {
         "field": "cystType",
         "is": "Odontogenic keratocyst"
@@ -484,12 +552,15 @@
           "blocks": "1",
           "cystType": "Radicular (periapical) cyst",
           "tumourSubtype": "Unicystic ameloblastoma",
+          "unicysticType": "Not specified",
+          "ameloPattern": [],
           "inflammation": "Moderate",
           "cholesterolClefts": true,
           "rushtonBodies": true,
           "foamyMacrophages": true,
           "satelliteCysts": false,
           "buddingBasal": false,
+          "okcFeatures": [],
           "additionalNotes": ""
         }
       }

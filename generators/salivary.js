@@ -1,3 +1,4 @@
+import { checks } from './_house.js';
 // Salivary gland benign resection generator (parotidectomy / submandibular gland excision / minor gland excision).
 // Pure functions: (part, ctx) -> string.
 //   specimenName "Left parotid, superficial parotidectomy"
@@ -199,12 +200,30 @@ function marginSentence(v) {
   }
 }
 
+function paFeatureSentences(v) {
+  const feat = Array.isArray(v.paFeatures) ? v.paFeatures : [];
+  if (!feat.length) return [];
+  const s = [];
+  if (feat.includes('Chondromyxoid stroma predominant')) s.push('Chondromyxoid stroma is predominant.');
+  if (feat.includes('Cellular / epithelial-rich')) s.push('The tumour is cellular and epithelial-rich.');
+  const sq = feat.includes('Squamous metaplasia');
+  const on = feat.includes('Oncocytic / sebaceous metaplasia');
+  if (sq && on) s.push('Foci of squamous and oncocytic/sebaceous metaplasia are present.');
+  else if (sq) s.push('Foci of squamous metaplasia are present.');
+  else if (on) s.push('Foci of oncocytic/sebaceous metaplasia are present.');
+  if (feat.includes('Focal cytological atypia (no definite malignancy)')) {
+    s.push('Focal cytological atypia is present without definite features of malignancy.');
+  }
+  return s;
+}
+
 function paSentences(v) {
   const s = [
     'Sections show a well circumscribed, thinly encapsulated tumour composed of a mixture of epithelial elements, myoepithelial elements, and stromal elements.',
     'The epithelial cells show tubules and nests, with streaming of spindle or stellate shaped myoepithelial elements.',
     'Eosinophilic luminal secretions are seen.',
-    v.stroma === 'Hyalinised' ? 'The stroma is hyalinised.' : 'The stroma is chondromyxoid.'
+    v.stroma === 'Hyalinised' ? 'The stroma is hyalinised.' : 'The stroma is chondromyxoid.',
+    ...paFeatureSentences(v)
   ];
   let capsule;
   if (v.microCapsule === 'Focally thin') capsule = 'The capsule is focally thin';
@@ -216,6 +235,64 @@ function paSentences(v) {
     if (!v.satellites) s.push(`${capsule}.`);
     s.push(marginSentence(v));
   }
+  return s;
+}
+
+const MAL_SUBTYPE_MICRO = {
+  'Mucoepidermoid carcinoma': 'Sections show a malignant salivary gland neoplasm composed of an admixture of epidermoid, intermediate and mucin-producing goblet cells forming solid nests and cystic spaces.',
+  'Adenoid cystic carcinoma': 'Sections show a malignant salivary gland neoplasm composed of cribriform, tubular and/or solid nests of basaloid cells surrounding basophilic pseudocysts and eosinophilic hyalinised basement membrane material.',
+  'Acinic cell carcinoma': 'Sections show a malignant salivary gland neoplasm composed of sheets, microcysts and acini of serous cells with basophilic granular cytoplasm and eccentric uniform nuclei.',
+  'Secretory carcinoma': 'Sections show a malignant salivary gland neoplasm composed of a microcystic, tubular and papillary-cystic proliferation of eosinophilic vacuolated cells with intraluminal eosinophilic PAS-positive secretions.',
+  'Salivary duct carcinoma': 'Sections show a high-grade apocrine-like ductal carcinoma with cribriform Roman-bridge architecture, marked nuclear pleomorphism and central comedo necrosis.',
+  'Carcinoma ex pleomorphic adenoma': 'Sections show a malignant epithelial component arising within a pre-existing hyalinised pleomorphic adenoma.'
+};
+
+const MEC_GRADES = ['Low grade', 'Intermediate grade', 'High grade'];
+const CA_EX_PA_EXTENTS = ['Intracapsular (non-invasive)', 'Minimally invasive', 'Widely invasive'];
+
+function malInvasionSentences(v) {
+  const pni = v.malPni || 'Not stated';
+  const lvi = v.malLvi || 'Not stated';
+  if (pni === 'Present' && lvi === 'Present') return ['Perineural invasion and lymphovascular invasion are present.'];
+  if (pni === 'Not identified' && lvi === 'Not identified') return ['Neither perineural invasion nor lymphovascular invasion is identified.'];
+  const s = [];
+  if (pni === 'Present') s.push('Perineural invasion is present.');
+  else if (pni === 'Not identified') s.push('Perineural invasion is not identified.');
+  if (lvi === 'Present') s.push('Lymphovascular invasion is present.');
+  else if (lvi === 'Not identified') s.push('Lymphovascular invasion is not identified.');
+  return s;
+}
+
+function malignantSentences(v) {
+  const sub = v.salivaryMalSubtype || 'Not specified';
+  const base = MAL_SUBTYPE_MICRO[sub];
+  if (!base) {
+    const type = (v.whoType || '').trim().replace(/\.$/, '');
+    const head = type ? `Sections show a malignant salivary gland neoplasm, ${lc1(type)}; see comment.` : 'Sections show a malignant salivary gland neoplasm; see comment.';
+    return [head, ...malInvasionSentences(v)];
+  }
+  const s = [base];
+  let conclusion = `The features are those of ${lc1(sub)}; see comment.`;
+  if (sub === 'Mucoepidermoid carcinoma' && MEC_GRADES.includes(v.mecGrade)) {
+    conclusion = `The features are those of ${lc1(v.mecGrade)} mucoepidermoid carcinoma; see comment.`;
+  } else if (sub === 'Adenoid cystic carcinoma') {
+    if (v.adccSolid === 'Cribriform / tubular (<30% solid)') {
+      s.push('The tumour shows a predominantly cribriform and tubular growth pattern.');
+    } else if (v.adccSolid === 'Solid component (>=30% solid, high grade)') {
+      s.push('A prominent solid high-grade growth component is present.');
+      conclusion = 'The features are those of adenoid cystic carcinoma with a prominent solid high-grade component; see comment.';
+    }
+  } else if (sub === 'Carcinoma ex pleomorphic adenoma' && CA_EX_PA_EXTENTS.includes(v.caExPaExtent)) {
+    if (v.caExPaExtent === 'Intracapsular (non-invasive)') {
+      s.push('The malignant component is intracapsular without capsular invasion.');
+    } else if (v.caExPaExtent === 'Minimally invasive') {
+      s.push('The malignant component is minimally invasive beyond the capsule.');
+    } else if (v.caExPaExtent === 'Widely invasive') {
+      s.push('The malignant component is widely invasive beyond the capsule into the surrounding tissue.');
+    }
+    conclusion = `The features are those of ${lc1(v.caExPaExtent)} carcinoma ex pleomorphic adenoma; see comment.`;
+  }
+  s.push(...malInvasionSentences(v), conclusion);
   return s;
 }
 
@@ -257,10 +334,7 @@ function lesionSentences(v) {
     case 'Mucocoele / ranula':
       return ['Sections show a cystic space filled with mucin and muciphages, lined by granulation tissue rather than epithelium, adjacent to minor salivary gland tissue showing chronic inflammation and ductal dilatation.',
         'The features are those of a mucocoele (mucus extravasation cyst).', marginSentence(v)];
-    case MALIGNANT: {
-      const type = (v.whoType || '').trim().replace(/\.$/, '');
-      return [type ? `Sections show a malignant salivary gland neoplasm, ${lc1(type)}; see comment.` : 'Sections show a malignant salivary gland neoplasm; see comment.'];
-    }
+    case MALIGNANT: return malignantSentences(v);
     default: return paSentences(v);
   }
 }
@@ -322,12 +396,38 @@ function nodeClause(v) {
   return `${where} lymph node${t === 1 ? '' : 's'} with no evidence of malignancy (${p}/${t})`;
 }
 
+function malignantDiagnosisClauses(v) {
+  const sub = v.salivaryMalSubtype || 'Not specified';
+  const clauses = [];
+  if (MAL_SUBTYPE_MICRO[sub]) {
+    let head = sub.toUpperCase();
+    if (sub === 'Mucoepidermoid carcinoma' && MEC_GRADES.includes(v.mecGrade)) {
+      head = `${head}, ${lc1(v.mecGrade)}`;
+    } else if (sub === 'Adenoid cystic carcinoma') {
+      if (v.adccSolid === 'Cribriform / tubular (<30% solid)') head = `${head}, cribriform and tubular pattern`;
+      else if (v.adccSolid === 'Solid component (>=30% solid, high grade)') head = `${head}, with prominent solid high-grade component`;
+    } else if (sub === 'Carcinoma ex pleomorphic adenoma' && CA_EX_PA_EXTENTS.includes(v.caExPaExtent)) {
+      head = `${head}, ${lc1(v.caExPaExtent)}`;
+    }
+    clauses.push(head);
+  } else {
+    const type = (v.whoType || '').trim().replace(/\.$/, '');
+    clauses.push(type ? type.toUpperCase() : 'MALIGNANT SALIVARY GLAND NEOPLASM');
+  }
+  const pni = v.malPni === 'Present';
+  const lvi = v.malLvi === 'Present';
+  if (pni && lvi) clauses.push('perineural and lymphovascular invasion present');
+  else if (pni) clauses.push('perineural invasion present');
+  else if (lvi) clauses.push('lymphovascular invasion present');
+  clauses.push('see comment');
+  return clauses;
+}
+
 export function diagnosis(part) {
   const v = part.values;
   const clauses = [];
   if (isMalignant(v)) {
-    const type = (v.whoType || '').trim().replace(/\.$/, '');
-    clauses.push(`${type ? type.toUpperCase() : 'MALIGNANT SALIVARY GLAND NEOPLASM'}; see comment`);
+    clauses.push(...malignantDiagnosisClauses(v));
   } else {
     clauses.push(MAIN[v.lesion] || 'PLEOMORPHIC ADENOMA');
     if (isPA(v) && v.satellites) clauses.push('satellite nodules present');
@@ -349,4 +449,37 @@ export function flags(parts) {
   return out;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis, flags };
+// ---------- validation (Checks panel only; never printed in report prose) ----------
+
+export function validate(part) {
+  const v = part?.values || {};
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+  const feat = Array.isArray(v.paFeatures) ? v.paFeatures : [];
+
+  if (isPA(v)) {
+    const breached = v.microCapsule === 'Breached'
+      || v.grossCapsule === 'Breached'
+      || v.margin === 'Capsule breached at margin';
+    const hasSatellites = !!v.satellites || v.grossCapsule === 'Satellite nodule';
+    const involvedMargin = v.margin === 'Tumour reaches inked margin' || v.margin === 'Capsule breached at margin';
+    if (breached || hasSatellites || involvedMargin) {
+      const field = breached ? 'microCapsule' : hasSatellites ? 'satellites' : 'margin';
+      warn('Pleomorphic adenoma with capsular breach, satellite nodules or an involved margin carries an increased risk of local recurrence; correlate with excision margin adequacy.', field);
+    }
+    if (feat.includes('Focal cytological atypia (no definite malignancy)')) {
+      info('Pleomorphic adenoma with focal cytological atypia: ensure thorough capsular and tumour sampling to exclude carcinoma ex pleomorphic adenoma.', 'paFeatures');
+    }
+  }
+
+  if (isMalignant(v)) {
+    info('Malignant salivary gland neoplasm identified: use the full Salivary Carcinoma synoptic template (salivary_carcinoma) for complete WHO 5th edition histotyping, grading and AJCC staging.', 'lesion');
+    if (v.salivaryMalSubtype === 'Adenoid cystic carcinoma' && (v.malPni || 'Not stated') === 'Not stated') {
+      info('Adenoid cystic carcinoma has a high propensity for neurotropism; assess and record perineural invasion status.', 'malPni');
+    }
+  }
+
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, flags, validate };

@@ -452,6 +452,9 @@
         "Superficial BCC",
         "Infiltrative BCC",
         "Micronodular BCC",
+        "Morphoeic / sclerosing BCC",
+        "Basosquamous carcinoma",
+        "Pigmented nodular BCC",
         "Keratoacanthoma",
         "Seborrhoeic keratosis",
         "Irritated seborrhoeic keratosis",
@@ -502,7 +505,10 @@
             "Nodular basal cell carcinoma",
             "Superficial BCC",
             "Infiltrative BCC",
-            "Micronodular BCC"
+            "Micronodular BCC",
+            "Morphoeic / sclerosing BCC",
+            "Basosquamous carcinoma",
+            "Pigmented nodular BCC"
           ]
         },
         {
@@ -838,8 +844,129 @@
           "Nodular basal cell carcinoma",
           "Superficial BCC",
           "Infiltrative BCC",
-          "Micronodular BCC"
+          "Micronodular BCC",
+          "Morphoeic / sclerosing BCC",
+          "Basosquamous carcinoma",
+          "Pigmented nodular BCC"
         ]
+      }
+    },
+    {
+      "id": "bccUlceration",
+      "label": "Ulceration (BCC)",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "diagnosis",
+        "is": [
+          "Nodular basal cell carcinoma",
+          "Superficial BCC",
+          "Infiltrative BCC",
+          "Micronodular BCC",
+          "Morphoeic / sclerosing BCC",
+          "Basosquamous carcinoma",
+          "Pigmented nodular BCC"
+        ]
+      }
+    },
+    {
+      "id": "bccPni",
+      "label": "Perineural invasion (BCC)",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "diagnosis",
+        "is": [
+          "Nodular basal cell carcinoma",
+          "Superficial BCC",
+          "Infiltrative BCC",
+          "Micronodular BCC",
+          "Morphoeic / sclerosing BCC",
+          "Basosquamous carcinoma",
+          "Pigmented nodular BCC"
+        ]
+      }
+    },
+    {
+      "id": "bccLvi",
+      "label": "Lymphovascular invasion (BCC)",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "field": "diagnosis",
+        "is": [
+          "Nodular basal cell carcinoma",
+          "Superficial BCC",
+          "Infiltrative BCC",
+          "Micronodular BCC",
+          "Morphoeic / sclerosing BCC",
+          "Basosquamous carcinoma",
+          "Pigmented nodular BCC"
+        ]
+      }
+    },
+    {
+      "id": "bowenFeatures",
+      "label": "Bowen disease features",
+      "type": "multiselect",
+      "options": [
+        "Follicular / adnexal extension",
+        "Ulceration",
+        "Pagetoid spread"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Squamous cell carcinoma in situ (Bowen disease)"
+      }
+    },
+    {
+      "id": "sccHandover",
+      "label": "Invasive SCC differentiation (handover)",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Well differentiated",
+        "Moderately differentiated",
+        "Poorly differentiated"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Invasive SCC – see comment"
+      }
+    },
+    {
+      "id": "melanomaHandover",
+      "label": "Melanoma subtype (handover)",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Melanoma in situ",
+        "Superficial spreading melanoma",
+        "Nodular melanoma",
+        "Lentigo maligna melanoma",
+        "Acral lentiginous melanoma"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Melanoma – see comment"
       }
     },
     {

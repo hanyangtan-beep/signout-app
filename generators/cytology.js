@@ -790,6 +790,135 @@ function respiratoryIhcSentence(v) {
   return `Immunostaining on the cell block shows the ${cell} to be ${joinList(bits)}.`;
 }
 
+const EFFUSION_MORPHOLOGY_TEXT = {
+  'Adenocarcinoma (three-dimensional clusters / mucin vacuoles)': (cell) => `The ${cell} form cohesive three-dimensional clusters with intracytoplasmic mucin vacuoles.`,
+  'Mesothelioma (morulae, scalloped borders, intercellular windows, macronucleoli)': (cell) => `The ${cell} form large morulae with scalloped peripheral borders, intercellular windows and prominent macronucleoli.`,
+  'Small cell carcinoma (nuclear moulding, finely granular chromatin)': (cell) => `The ${cell} show prominent nuclear moulding and finely granular chromatin.`,
+  'Lymphoma (monomorphic discohesive lymphoid cells)': () => 'There is a monomorphic population of discohesive atypical lymphoid cells.',
+  'Melanoma (eccentric nuclei, prominent macronucleoli, melanin pigment)': (cell) => `The ${cell} show eccentric nuclei, prominent macronucleoli and intracytoplasmic melanin pigment.`,
+};
+
+const EFFUSION_IHC_POS = {
+  'Claudin-4 positive': 'Claudin-4',
+  'Ber-EP4 / MOC-31 positive': 'Ber-EP4 / MOC-31',
+  'Calretinin / WT1 positive': 'calretinin / WT1',
+  'TTF-1 positive': 'TTF-1',
+  'PAX8 positive': 'PAX8',
+  'GATA3 positive': 'GATA3',
+  'CDX2 positive': 'CDX2',
+  'ER positive': 'ER',
+};
+
+const EFFUSION_IHC_LOSS = {
+  'BAP1 loss': 'BAP1',
+  'MTAP loss': 'MTAP',
+};
+
+function effusionMorphologySentence(v) {
+  const c = v.category || '';
+  if (!['Atypia of undetermined significance', 'Suspicious for malignancy', 'Malignant'].includes(c)) return '';
+  const m = v.malignantMorphology;
+  if (!m || m === 'Not specified') return '';
+  const fn = EFFUSION_MORPHOLOGY_TEXT[m];
+  if (!fn) return '';
+  const cell = c === 'Malignant' ? 'malignant cells' : 'atypical cells';
+  return fn(cell);
+}
+
+function effusionIhcSentence(v) {
+  const c = v.category || '';
+  if (!['Atypia of undetermined significance', 'Suspicious for malignancy', 'Malignant'].includes(c)) return '';
+  const selected = arr(v.cellBlockIhc);
+  if (!selected.length) return '';
+  const pos = Object.keys(EFFUSION_IHC_POS).filter((k) => selected.includes(k)).map((k) => EFFUSION_IHC_POS[k]);
+  const loss = Object.keys(EFFUSION_IHC_LOSS).filter((k) => selected.includes(k)).map((k) => EFFUSION_IHC_LOSS[k]);
+  if (!pos.length && !loss.length) return '';
+  const cell = c === 'Malignant' ? 'malignant cells' : 'atypical cells';
+  if (pos.length && loss.length) {
+    return `Immunostaining on the cell block shows the ${cell} to be positive for ${joinList(pos)}, with loss of ${joinList(loss)} expression.`;
+  }
+  if (pos.length) {
+    return `Immunostaining on the cell block shows the ${cell} to be positive for ${joinList(pos)}.`;
+  }
+  return `Immunostaining on the cell block shows loss of ${joinList(loss)} expression in the ${cell}.`;
+}
+
+const PARIS_CELL_FEATURES = {
+  'Markedly increased N:C ratio': 'a markedly increased nuclear-to-cytoplasmic ratio',
+  'Nuclear hyperchromasia': 'nuclear hyperchromasia',
+  'Irregular nuclear membranes': 'irregular nuclear membranes',
+  'Coarse clumped chromatin': 'coarse, clumped chromatin',
+  'Marked nuclear pleomorphism / mitoses': 'marked nuclear pleomorphism and mitotic figures',
+};
+
+function urineParisSentence(v) {
+  const c = v.category || '';
+  const visible = ['Atypical urothelial cells', 'Suspicious for high grade urothelial carcinoma', 'High grade urothelial carcinoma'].includes(c) || !!v.lgun;
+  if (!visible) return '';
+  const selected = arr(v.parisFeatures);
+  if (!selected.length) return '';
+  const cellFeats = Object.keys(PARIS_CELL_FEATURES).filter((k) => selected.includes(k)).map((k) => PARIS_CELL_FEATURES[k]);
+  const necrotic = selected.includes('Necrotic background');
+  if (cellFeats.length && necrotic) {
+    return `The atypical urothelial cells show ${joinList(cellFeats)}, in a necrotic background.`;
+  }
+  if (cellFeats.length) {
+    return `The atypical urothelial cells show ${joinList(cellFeats)}.`;
+  }
+  if (necrotic) {
+    return 'A necrotic background is present.';
+  }
+  return '';
+}
+
+const MILAN_FEATURE_TEXT = {
+  'Fibrillary metachromatic chondromyxoid matrix': 'fibrillary metachromatic chondromyxoid matrix',
+  'Oncocytic sheets in a lymphoid background': 'cohesive oncocytic sheets in a lymphoid background',
+  'Hyaline globules and basement membrane matrix': 'hyaline globules with basement membrane matrix',
+  'Mucinous background with intermediate and epidermoid cells': 'a mucinous background with intermediate and epidermoid cells',
+  'High-grade nuclear atypia and necrosis': 'high-grade nuclear atypia with necrosis',
+};
+
+function salivaryMilanSentence(v) {
+  const c = v.category || '';
+  if (!['IVa. Benign neoplasm', 'IVb. Salivary gland neoplasm of uncertain malignant potential', 'V. Suspicious for malignancy', 'VI. Malignant'].includes(c)) return '';
+  const selected = arr(v.milanFeatures);
+  const items = Object.keys(MILAN_FEATURE_TEXT).filter((k) => selected.includes(k)).map((k) => MILAN_FEATURE_TEXT[k]);
+  return items.length ? `Cytomorphological features include ${joinList(items)}.` : '';
+}
+
+const BETHESDA_FEATURE_TEXT = {
+  'Microfollicular architecture with scant colloid': 'predominantly microfollicular architecture with scant colloid',
+  'Oncocytic (Hurthle) cell predominance': 'a predominance of oncocytic (Hurthle) cells',
+  'Papillary nuclear features (clearing, grooves, pseudoinclusions)': 'papillary nuclear features including chromatin clearing, nuclear grooves and intranuclear pseudoinclusions',
+  'Cystic degeneration with haemosiderin-laden macrophages': 'cystic degeneration with haemosiderin-laden macrophages',
+  'Plasmacytoid / spindle cells with amyloid-like matrix': 'dispersed plasmacytoid and spindle cells with amorphous amyloid-like matrix',
+};
+
+function thyroidBethesdaSentence(v) {
+  const c = v.category || '';
+  if (!c || c.startsWith('I.')) return '';
+  const selected = arr(v.bethesdaFeatures);
+  const items = Object.keys(BETHESDA_FEATURE_TEXT).filter((k) => selected.includes(k)).map((k) => BETHESDA_FEATURE_TEXT[k]);
+  return items.length ? `Cytomorphological features include ${joinList(items)}.` : '';
+}
+
+const LN_FNA_FEATURE_TEXT = {
+  'Polymorphous lymphoid population with tingible body macrophages': 'a polymorphous lymphoid population with tingible-body macrophages',
+  'Monomorphic small-to-intermediate lymphoid cells': 'a monomorphic population of small-to-intermediate lymphoid cells',
+  'Large atypical lymphoid cells / Reed-Sternberg-like cells': 'large atypical lymphoid cells including Reed-Sternberg-like cells',
+  'Epithelioid granulomas with necrosis': 'epithelioid granulomas with necrosis',
+  'Cohesive malignant epithelial clusters': 'cohesive clusters of malignant epithelial cells',
+};
+
+function lymphNodeFeaturesSentence(v) {
+  const c = v.category || '';
+  if (!c || c.startsWith('L1.')) return '';
+  const selected = arr(v.lnFnaFeatures);
+  const items = Object.keys(LN_FNA_FEATURE_TEXT).filter((k) => selected.includes(k)).map((k) => LN_FNA_FEATURE_TEXT[k]);
+  return items.length ? `Cytomorphological features include ${joinList(items)}.` : '';
+}
+
 function jointCellCountSentence(v) {
   const total = num(v.wbcCount);
   const diff = [];
@@ -977,6 +1106,28 @@ export function microscopy(part, ctx) {
     if (feats) first += ` and ${verb.shows} ${feats}`;
     sentences.push(`${first.replace(/,$/, '')}.`);
   }
+  if (!nd) {
+    if (id === 'effusion_cytology') {
+      const morph = effusionMorphologySentence(v);
+      if (morph) sentences.push(morph);
+    }
+    if (id === 'urine_cytology') {
+      const paris = urineParisSentence(v);
+      if (paris) sentences.push(paris);
+    }
+    if (id === 'salivary_fna') {
+      const milan = salivaryMilanSentence(v);
+      if (milan) sentences.push(milan);
+    }
+    if (id === 'thyroid_fna') {
+      const beth = thyroidBethesdaSentence(v);
+      if (beth) sentences.push(beth);
+    }
+    if (id === 'lymph_node_fna') {
+      const ln = lymphNodeFeaturesSentence(v);
+      if (ln) sentences.push(ln);
+    }
+  }
   if (id === 'joint_fluid_cytology') {
     const cc = jointCellCountSentence(v);
     if (cc) sentences.push(cc);
@@ -991,6 +1142,10 @@ export function microscopy(part, ctx) {
   if (extra) sentences.push(`${extra}.`);
   if (id === 'respiratory_cytology' && !nd) {
     const ihc = respiratoryIhcSentence(v);
+    if (ihc) sentences.push(ihc);
+  }
+  if (id === 'effusion_cytology' && !nd) {
+    const ihc = effusionIhcSentence(v);
     if (ihc) sentences.push(ihc);
   }
   const anc = stripDot(v.ancillary);
@@ -1192,6 +1347,10 @@ export function validate(part, ctx) {
     if (c.startsWith('VI.') && v.malignantDx === 'Papillary thyroid carcinoma' && ptcFeats.length === 0) warn('Papillary carcinoma diagnosed without any papillary nuclear features ticked.');
     if (c.startsWith('IV.') && has('Abundant colloid')) warn('Abundant colloid is unusual for a follicular neoplasm.');
     if (c.startsWith('I.') && v.inadequacyReason === 'Cyst fluid only' && (has('Microfollicles') || has('Follicular cells in flat sheets'))) warn('Cyst fluid only is inconsistent with follicular cells being present.');
+    const bFeats = arr(v.bethesdaFeatures);
+    if (c.startsWith('II.') && bFeats.includes('Papillary nuclear features (clearing, grooves, pseudoinclusions)')) {
+      warn('Papillary nuclear features (clearing, grooves, pseudoinclusions) are selected on Benign (Bethesda II); review Bethesda category (III/V/VI).');
+    }
   }
   if (id === 'salivary_fna') {
     if (c.startsWith('IVa.') && v.benignNeoplasmDx === 'Pleomorphic adenoma' && !has('Chondromyxoid fibrillary matrix')) warn('Pleomorphic adenoma without chondromyxoid matrix ticked; consider IVb (cellular neoplasm) if matrix is scant.');
@@ -1202,10 +1361,24 @@ export function validate(part, ctx) {
     if (c === 'Negative for high grade urothelial carcinoma' && hg >= 3) warn('Three or more high grade features are ticked but the category is NHGUC.');
     if (c === 'High grade urothelial carcinoma' && hg < 2) warn('HGUC requires a high N:C ratio plus at least two of hyperchromasia, irregular membranes and coarse chromatin.');
     if (v.lgun && c !== 'Negative for high grade urothelial carcinoma') warn('Low grade urothelial neoplasm is reported under NHGUC in the Paris System 2.0.');
+    const pFeats = arr(v.parisFeatures);
+    if (c === 'High grade urothelial carcinoma' && pFeats.length > 0 && (!pFeats.includes('Markedly increased N:C ratio') || !pFeats.includes('Nuclear hyperchromasia'))) {
+      warn('Paris System HGUC requires markedly increased N:C ratio (>=0.7) and nuclear hyperchromasia; review selected Paris cytomorphology or category.');
+    }
   }
   if (id === 'effusion_cytology') {
     if (c === 'Negative for malignancy' && (has('Foreign cell population') || has('Signet-ring cells'))) warn('A foreign cell population or signet-ring cells are ticked but the category is negative.');
     if (c === 'Malignant' && !stripDot(v.malignantType)) warn('State the type of malignancy.');
+    const ihc = arr(v.cellBlockIhc);
+    const hasIhc = (x) => ihc.includes(x);
+    if (!nd && c !== 'Negative for malignancy' && (hasIhc('BAP1 loss') || hasIhc('MTAP loss'))) {
+      info('Homozygous loss of BAP1 or MTAP on cell-block immunostaining supports malignant mesothelioma over reactive mesothelial proliferation.');
+    }
+    const mesoMorph = v.malignantMorphology === 'Mesothelioma (morulae, scalloped borders, intercellular windows, macronucleoli)';
+    const mesoType = (c === 'Malignant' || c === 'Suspicious for malignancy') && v.malignantType === 'Mesothelioma';
+    if (!nd && c !== 'Negative for malignancy' && hasIhc('Claudin-4 positive') && (mesoMorph || mesoType)) {
+      warn('IHC/morphology discordance: Claudin-4 positivity strongly favours carcinoma over mesothelioma; review cell-block panel and classification.');
+    }
   }
   if (id === 'lymph_node_fna') {
     if (c.startsWith('L2.') && (has('Cohesive epithelial clusters') || has('Keratinisation') || has('Monotonous medium to large lymphoid population'))) warn('Epithelial clusters, keratinisation or a monotonous large-cell population are ticked in a benign category.');

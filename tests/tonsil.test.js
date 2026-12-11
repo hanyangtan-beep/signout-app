@@ -1,7 +1,7 @@
 // Phase 4b: tonsils / adenoids template (roadmap item 19). Wording is deliberate; update the strings only on purpose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/tonsil.js';
 import { schemaSync } from './_schema.js';
 
@@ -159,4 +159,107 @@ test('metadata and example integrity', () => {
   assert.equal(gen.default.macro, gen.macro);
   assert.equal(gen.default.blockKey, gen.blockKey);
   assert.equal(gen.default.specimenName, gen.specimenName);
+  assert.equal(gen.default.validate, gen.validate);
+});
+
+test('progressive disclosure visibility for SCC and atypical lymphoid fields', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  for (const id of ['sccHpvStatus', 'p16', 'sccFeatures']) {
+    assert.equal(isVisible(field(id), { neoplasia: 'No evidence of dysplasia or malignancy' }), false, `${id} hidden when benign`);
+    assert.equal(isVisible(field(id), { neoplasia: SCC }), true, `${id} visible for SCC`);
+  }
+  assert.equal(isVisible(field('lymphoidWorkup'), { atypicalInfiltrate: 'Absent' }), false);
+  assert.equal(isVisible(field('lymphoidWorkup'), { atypicalInfiltrate: 'Present - see comment' }), true);
+});
+
+test('enriched tonsil SCC prose and diagnosis for HPV status, p16 and histologic features', () => {
+  const hpvPos = run(one({
+    specimenName: 'Left tonsil, tonsillectomy',
+    neoplasia: SCC,
+    sccHpvStatus: 'HPV-associated (non-keratinising)',
+    p16: 'Block positive',
+    sccFeatures: ['Basaloid morphology', 'Comedo-type necrosis', 'Lymphovascular invasion', 'Perineural invasion']
+  }));
+  assert.ok(hpvPos.microscopy.includes('invasive non-keratinising squamous cell carcinoma (HPV-associated morphology)'));
+  assert.ok(hpvPos.microscopy.includes('Basaloid morphology and comedo-type necrosis are present.'));
+  assert.ok(hpvPos.microscopy.includes('Lymphovascular and perineural invasion are identified.'));
+  assert.ok(hpvPos.microscopy.includes('Immunohistochemistry for p16 shows strong, diffuse nuclear and cytoplasmic (block-type) positivity.'));
+  assert.equal(hpvPos.diagnosis, 'LEFT TONSIL, tonsillectomy - SQUAMOUS CELL CARCINOMA, HPV-associated (non-keratinising), p16 block positive; reactive follicular lymphoid hyperplasia; see comment');
+  // Released-report register: cut-offs and synoptic IDs stay in Checks only, never in prose.
+  assert.ok(!hpvPos.microscopy.includes('70%'));
+  assert.ok(!hpvPos.microscopy.includes('hypopharynx_oropharynx_carcinoma'));
+
+  const hpvNeg = run(one({
+    specimenName: 'Right tonsil, tonsillectomy',
+    neoplasia: SCC,
+    sccHpvStatus: 'HPV-independent (keratinising)',
+    p16: 'Negative',
+    sccFeatures: ['Perineural invasion']
+  }));
+  assert.ok(hpvNeg.microscopy.includes('invasive keratinising squamous cell carcinoma (HPV-independent morphology)'));
+  assert.ok(hpvNeg.microscopy.includes('Perineural invasion is identified.'));
+  assert.ok(hpvNeg.microscopy.includes('Immunohistochemistry for p16 is negative.'));
+  assert.equal(hpvNeg.diagnosis, 'RIGHT TONSIL, tonsillectomy - SQUAMOUS CELL CARCINOMA, HPV-independent (keratinising), p16 negative; reactive follicular lymphoid hyperplasia; see comment');
+
+  const patchy = run(one({ neoplasia: SCC, p16: 'Patchy / non-block' }));
+  assert.ok(patchy.microscopy.includes('Immunohistochemistry for p16 shows patchy, non-block staining.'));
+  assert.ok(patchy.diagnosis.includes('SQUAMOUS CELL CARCINOMA, p16 patchy / non-block'));
+});
+
+test('enriched atypical lymphoid infiltrate work-up prose', () => {
+  const r = run(one({
+    atypicalInfiltrate: 'Present - see comment',
+    lymphoidWorkup: [
+      'Expanded monotonous lymphoid population',
+      'Effacement of follicular architecture',
+      'Lymphoid IHC panel requested (CD20, CD3, BCL2, Ki-67, EBER)'
+    ]
+  }));
+  assert.ok(r.microscopy.includes('atypical lymphoid infiltrate characterised by an expanded monotonous lymphoid population with effacement of the follicular architecture (see comment).'));
+  assert.ok(r.microscopy.includes('lymphoid immunohistochemistry panel (CD20, CD3, BCL2, Ki-67 and EBER in situ hybridisation) has been requested; a supplementary report will follow.'));
+});
+
+test('validate() Checks panel: p16 surrogate info, HPV/p16 discordance warn, synoptic info and lymphoid IHC info', () => {
+  // Default benign tonsils have zero checks
+  assert.equal(run(one({})).issues.length, 0);
+
+  // Oropharyngeal SCC without p16 recorded -> info for p16 + info for hypopharynx_oropharynx_carcinoma
+  const sccNoP16 = run(one({ neoplasia: SCC }));
+  assert.ok(sccNoP16.issues.some((i) => i.level === 'info' && i.field === 'p16' && /p16/i.test(i.message)));
+  assert.ok(sccNoP16.issues.some((i) => i.level === 'info' && i.message.includes('hypopharynx_oropharynx_carcinoma')));
+  assert.ok(!sccNoP16.issues.some((i) => i.level === 'warn'));
+
+  // Concordant HPV-associated + p16 Block positive -> no p16 missing info and no discordance warn
+  const concordant = run(one({ neoplasia: SCC, sccHpvStatus: 'HPV-associated (non-keratinising)', p16: 'Block positive' }));
+  assert.equal(concordant.issues.filter((i) => i.level === 'warn').length, 0);
+  assert.equal(concordant.issues.filter((i) => i.field === 'p16').length, 0);
+  assert.ok(concordant.issues.some((i) => i.level === 'info' && i.message.includes('hypopharynx_oropharynx_carcinoma')));
+
+  // Discordant: HPV-associated + p16 Negative -> warn
+  const disc1 = run(one({ neoplasia: SCC, sccHpvStatus: 'HPV-associated (non-keratinising)', p16: 'Negative' }));
+  assert.ok(disc1.issues.some((i) => i.level === 'warn' && i.field === 'p16' && /discordant/i.test(i.message)));
+
+  // Discordant: HPV-independent + p16 Block positive -> warn
+  const disc2 = run(one({ neoplasia: SCC, sccHpvStatus: 'HPV-independent (keratinising)', p16: 'Block positive' }));
+  assert.ok(disc2.issues.some((i) => i.level === 'warn' && i.field === 'p16' && /discordant/i.test(i.message)));
+
+  // Atypical lymphoid infiltrate -> info reminding lymphoid IHC & clonality
+  const atyp = run(one({ atypicalInfiltrate: 'Present - see comment' }));
+  const atypCheck = atyp.issues.find((i) => i.level === 'info' && i.field === 'atypicalInfiltrate');
+  assert.ok(atypCheck);
+  assert.ok(/clonality/i.test(atypCheck.message));
+  for (const stain of ['CD20', 'CD3', 'BCL2', 'Ki-67', 'EBER']) {
+    assert.ok(atypCheck.message.includes(stain), `lymphoid check mentions ${stain}`);
+  }
+
+  // Legacy saved case without new fields generates and validates cleanly
+  const legacy = {
+    schemaId: schema.id,
+    options: { includeHeader: false, macro: true },
+    parts: [{ label: 'A', values: { specimenName: 'Left tonsil, tonsillectomy', neoplasia: SCC, atypicalInfiltrate: 'Absent', lymphoidHyperplasia: 'Reactive follicular lymphoid hyperplasia', epithelium: 'Benign squamous' } }]
+  };
+  const legacyOut = run(legacy);
+  assert.ok(!legacyOut.report.includes('undefined'));
+  assert.equal(legacyOut.diagnosis, 'LEFT TONSIL, tonsillectomy - SQUAMOUS CELL CARCINOMA; reactive follicular lymphoid hyperplasia; see comment');
+  assert.ok(legacyOut.issues.some((i) => i.level === 'info' && i.field === 'p16'));
 });

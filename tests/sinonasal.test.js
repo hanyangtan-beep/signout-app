@@ -2,7 +2,7 @@
 // Phase 45: the papilloma paragraphs and diagnosis lines follow the released reports (docs/specs/sinonasal-papilloma.md).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import * as gen from '../generators/sinonasal.js';
 import { schemaSync } from './_schema.js';
 
@@ -241,18 +241,18 @@ test('metadata and example integrity', () => {
   assert.ok(schema.options.some((o) => o.id === 'includeHeader'));
   assert.ok(schema.options.some((o) => o.id === 'macro' && o.default === true));
   const ids = new Set(schema.fields.map((f) => f.id));
+  // Rule fields may be plain or compound any / all.
+  const ruleFields = (r) => (r.any || r.all ? (r.any || r.all).flatMap(ruleFields) : [r.field]);
   for (const f of schema.fields) {
     assert.ok('default' in f, `field ${f.id} needs a default`);
     assert.ok(f.id && f.label && f.type, `field ${f.id} needs id, label and type`);
     if (f.type === 'select') assert.ok(f.options.includes(f.default), `default of ${f.id} is an option`);
-    if (f.showIf) assert.ok(ids.has(f.showIf.field), `showIf of ${f.id} points at a field`);
+    if (f.showIf) for (const rf of ruleFields(f.showIf)) assert.ok(ids.has(rf), `showIf of ${f.id} points at a field`);
   }
   for (const p of schema.example.parts) {
     for (const k of Object.keys(p.values)) assert.ok(ids.has(k), `example key ${k} is not a field`);
     for (const id of ids) assert.ok(id in p.values, `example lacks field ${id}`);
   }
-  // Snippet rules may be plain, any / all (the carcinoma-arising rule), or absent (ticked by hand).
-  const ruleFields = (r) => (r.any || r.all ? (r.any || r.all).flatMap(ruleFields) : [r.field]);
   for (const sn of schema.snippets) for (const f of sn.auto ? ruleFields(sn.auto) : []) assert.ok(ids.has(f), `snippet ${sn.id} auto field ${f} exists`);
   assert.equal(schema.snippets.find((sn) => sn.id === 'inverted_papilloma').auto, undefined);
   const macroFields = schema.fields.filter((f) => f.group === 'Macroscopy').map((f) => f.id);
@@ -265,4 +265,135 @@ test('metadata and example integrity', () => {
   assert.equal(gen.default.specimenName, gen.specimenName);
   assert.equal(gen.default.microscopy, gen.microscopy);
   assert.equal(gen.default.diagnosis, gen.diagnosis);
+  assert.equal(gen.default.validate, gen.validate);
+});
+
+test('progressive disclosure visibility for fungal, malignancy subtype and SCC detail fields', () => {
+  const field = (id) => schema.fields.find((f) => f.id === id);
+  assert.equal(isVisible(field('fungalFeatures'), { fungus: 'None' }), false);
+  assert.equal(isVisible(field('fungalFeatures'), { fungus: AFS }), true);
+  assert.equal(isVisible(field('fungalFeatures'), { fungus: 'Invasive, angioinvasion' }), true);
+
+  assert.equal(isVisible(field('malignancyType'), { lesion: 'Inflammatory polyp, oedematous' }), false);
+  assert.equal(isVisible(field('malignancyType'), { lesion: 'Sinonasal papilloma, inverted', dysplasia: 'Squamous cell carcinoma arising' }), false);
+  assert.equal(isVisible(field('malignancyType'), { lesion: MALIGNANT }), true);
+
+  for (const id of ['sccType', 'sccGrade', 'tumourNecrosis', 'boneInvasion']) {
+    assert.equal(isVisible(field(id), { lesion: 'Inflammatory polyp, oedematous', dysplasia: 'None' }), false, `${id} hidden on benign polyp`);
+    assert.equal(isVisible(field(id), { lesion: 'Inflammatory polyp, oedematous', dysplasia: 'Squamous cell carcinoma arising' }), false, `${id} hidden on benign polyp with stale dysplasia`);
+    assert.equal(isVisible(field(id), { lesion: 'Sinonasal papilloma, inverted', dysplasia: 'High grade' }), false, `${id} hidden on papilloma without SCC`);
+    assert.equal(isVisible(field(id), { lesion: 'Sinonasal papilloma, inverted', dysplasia: 'Squamous cell carcinoma arising' }), true, `${id} visible on papilloma SCC`);
+    assert.equal(isVisible(field(id), { lesion: MALIGNANT, dysplasia: 'None' }), true, `${id} visible on malignant lesion`);
+  }
+});
+
+test('enriched fungal morphology and invasion details produce crisp GMS/PAS prose', () => {
+  const asp = run(one({
+    fungus: 'Fungal ball',
+    fungalFeatures: ['Septate branching hyphae (Aspergillus-like)']
+  }));
+  assert.ok(asp.microscopy.includes('uniform, narrow and septate with acute-angle dichotomous branching (Aspergillus-like)'));
+
+  const mucor = run(one({
+    fungus: 'Invasive, angioinvasion',
+    fungalFeatures: ['Broad pauciseptate hyphae (Mucorales-like)', 'Angioinvasion present', 'Tissue necrosis present']
+  }));
+  assert.ok(mucor.microscopy.includes('broad, irregular and pauciseptate with right-angle branching (Mucorales-like)'));
+  assert.ok(mucor.microscopy.includes('invade blood vessel walls with luminal thrombosis and extensive tissue necrosis'));
+
+  // Stale fungalFeatures when fungus is None changes nothing.
+  const stale = run(one({ fungus: 'None', fungalFeatures: ['Angioinvasion present', 'Broad pauciseptate hyphae (Mucorales-like)'] }));
+  assert.ok(!stale.microscopy.includes('Mucorales-like'));
+  assert.ok(!stale.microscopy.includes('Angioinvasion'));
+  assert.equal(stale.issues.length, 0);
+});
+
+test('enriched SCC arising in papilloma and WHO 5th malignant sinonasal subtypes', () => {
+  const papScc = run(one({
+    lesion: 'Sinonasal papilloma, inverted',
+    dysplasia: 'Squamous cell carcinoma arising',
+    sccType: 'Keratinising',
+    sccGrade: 'Moderately differentiated',
+    tumourNecrosis: 'Focal',
+    boneInvasion: 'Present in submitted bone'
+  }));
+  assert.ok(papScc.microscopy.includes('Invasive moderately differentiated keratinising squamous cell carcinoma arising in the papilloma is present (see comment).'));
+  assert.ok(papScc.microscopy.includes('intercellular bridges, keratin pearls and stromal desmoplasia'));
+  assert.ok(papScc.microscopy.includes('Focal tumour necrosis is present.'));
+  assert.ok(papScc.microscopy.includes('Invasion into submitted bone is present.'));
+  assert.equal(papScc.diagnosis, 'NASAL CAVITY, polyps, polypectomy - SQUAMOUS CELL CARCINOMA (keratinising, moderately differentiated) ARISING IN SINONASAL PAPILLOMA, INVERTED TYPE - SEE COMMENT');
+
+  const scc = run(one({
+    lesion: MALIGNANT,
+    malignancyType: 'Sinonasal squamous cell carcinoma',
+    sccType: 'Non-keratinising',
+    sccGrade: 'Poorly differentiated',
+    tumourNecrosis: 'Extensive',
+    boneInvasion: 'Absent in submitted bone'
+  }));
+  assert.ok(scc.microscopy.includes('invasive poorly differentiated non-keratinising squamous cell carcinoma'));
+  assert.ok(scc.microscopy.includes('Extensive tumour necrosis is present.'));
+  assert.ok(scc.microscopy.includes('No bone invasion is identified in the submitted bone.'));
+  assert.equal(scc.diagnosis, 'NASAL CAVITY, polyps, polypectomy - SINONASAL SQUAMOUS CELL CARCINOMA, non-keratinising, poorly differentiated - SEE COMMENT');
+
+  const itac = run(one({ lesion: MALIGNANT, malignancyType: 'Intestinal-type adenocarcinoma (ITAC)', sccGrade: 'Moderately differentiated' }));
+  assert.ok(itac.microscopy.includes('intestinal-type adenocarcinoma'));
+  assert.ok(itac.microscopy.includes('goblet cells'));
+  assert.equal(itac.diagnosis, 'NASAL CAVITY, polyps, polypectomy - SINONASAL INTESTINAL-TYPE ADENOCARCINOMA, moderately differentiated - SEE COMMENT');
+
+  const snuc = run(one({ lesion: MALIGNANT, malignancyType: 'Sinonasal undifferentiated carcinoma (SNUC)' }));
+  assert.ok(snuc.microscopy.includes('sinonasal undifferentiated carcinoma'));
+  assert.equal(snuc.diagnosis, 'NASAL CAVITY, polyps, polypectomy - SINONASAL UNDIFFERENTIATED CARCINOMA - SEE COMMENT');
+
+  const smarcb1 = run(one({ lesion: MALIGNANT, malignancyType: 'SMARCB1 (INI1)-deficient sinonasal carcinoma' }));
+  assert.ok(smarcb1.microscopy.includes('SMARCB1 (INI1) nuclear expression'));
+  assert.equal(smarcb1.diagnosis, 'NASAL CAVITY, polyps, polypectomy - SMARCB1 (INI1)-DEFICIENT SINONASAL CARCINOMA - SEE COMMENT');
+
+  const onb = run(one({ lesion: MALIGNANT, malignancyType: 'Olfactory neuroblastoma' }));
+  assert.ok(onb.microscopy.includes('olfactory neuroblastoma'));
+  assert.ok(onb.microscopy.includes('neurofibrillary matrix'));
+  assert.equal(onb.diagnosis, 'NASAL CAVITY, polyps, polypectomy - OLFACTORY NEUROBLASTOMA - SEE COMMENT');
+
+  // Released-report register: synoptic template ID stays in Checks only, never in prose.
+  assert.ok(!scc.microscopy.includes('sinonasal_carcinoma'));
+});
+
+test('validate() Checks panel: invasive fungus warn, malignancy synoptic info, lymphoma IHC info', () => {
+  // Default benign polyp has zero checks
+  assert.equal(run(one({})).issues.length, 0);
+
+  // Invasive fungal sinusitis -> warn
+  const invFungus = run(one({ fungus: 'Invasive, angioinvasion' }));
+  assert.ok(invFungus.issues.some((i) => i.level === 'warn' && /invasive fungal rhinosinusitis/i.test(i.message)));
+
+  // Non-invasive option with angioinvasion ticked -> warn
+  const angioTicked = run(one({ fungus: 'Fungal ball', fungalFeatures: ['Angioinvasion present'] }));
+  assert.ok(angioTicked.issues.some((i) => i.level === 'warn' && i.field === 'fungalFeatures'));
+
+  // SCC arising in papilloma -> info recommending sinonasal_carcinoma
+  const papScc = run(one({ lesion: 'Sinonasal papilloma, inverted', dysplasia: 'Squamous cell carcinoma arising' }));
+  assert.ok(papScc.issues.some((i) => i.level === 'info' && i.message.includes('sinonasal_carcinoma')));
+
+  // Malignant lesion -> info recommending sinonasal_carcinoma
+  const mal = run(one({ lesion: MALIGNANT }));
+  assert.ok(mal.issues.some((i) => i.level === 'info' && i.message.includes('sinonasal_carcinoma')));
+
+  // Lymphoma suspicion -> info reminding lymphoid/NK-T IHC work-up
+  const lymph = run(one({ lymphomaSuspicion: true }));
+  const lymphCheck = lymph.issues.find((i) => i.level === 'info' && i.field === 'lymphomaSuspicion');
+  assert.ok(lymphCheck);
+  for (const stain of ['CD20', 'CD3', 'CD56', 'Ki-67', 'EBER']) {
+    assert.ok(lymphCheck.message.includes(stain), `lymphoma check mentions ${stain}`);
+  }
+
+  // Legacy saved case without new fields generates and validates cleanly
+  const legacy = {
+    schemaId: schema.id,
+    options: { includeHeader: false, macro: true },
+    parts: [{ label: 'A', values: { specimenName: 'Nasal polyps', procedure: 'Polypectomy', lesion: MALIGNANT, fungus: 'None', lymphomaSuspicion: false } }]
+  };
+  const legacyOut = run(legacy);
+  assert.ok(!legacyOut.report.includes('undefined'));
+  assert.equal(legacyOut.diagnosis, 'NASAL CAVITY, polyps, polypectomy - MALIGNANT NEOPLASM - SEE COMMENT');
+  assert.ok(legacyOut.issues.some((i) => i.level === 'info' && i.message.includes('sinonasal_carcinoma')));
 });

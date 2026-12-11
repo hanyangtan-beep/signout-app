@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createCase, generate } from '../src/engine.js';
+import { createCase, generate, isVisible } from '../src/engine.js';
 import { loadAll } from '../src/registry.js';
 import { BETHESDA, MILAN, TIS } from '../generators/cytology.js';
 
@@ -194,3 +194,254 @@ test('golden fixtures reproduce byte-for-byte', () => {
     assert.equal(out.report, saved.report, `${file} changed; re-run with --update only after a deliberate wording change`);
   });
 });
+
+test('effusion enrichment: malignantMorphology and cellBlockIhc prose, visibility, and Checks', () => {
+  const { schema } = registry.effusion_cytology;
+  const field = (id) => schema.fields.find((f) => f.id === id);
+
+  // Visibility rules & neutral defaults
+  const morphField = field('malignantMorphology');
+  const ihcField = field('cellBlockIhc');
+  assert.equal(morphField.default, 'Not specified');
+  assert.deepEqual(ihcField.default, []);
+  for (const cat of ['Non-diagnostic', 'Negative for malignancy']) {
+    assert.equal(isVisible(morphField, { category: cat }), false, `malignantMorphology hidden on ${cat}`);
+    assert.equal(isVisible(ihcField, { category: cat }), false, `cellBlockIhc hidden on ${cat}`);
+  }
+  for (const cat of ['Atypia of undetermined significance', 'Suspicious for malignancy', 'Malignant']) {
+    assert.equal(isVisible(morphField, { category: cat }), true, `malignantMorphology visible on ${cat}`);
+    assert.equal(isVisible(ihcField, { category: cat }), true, `cellBlockIhc visible on ${cat}`);
+  }
+
+  // Adenocarcinoma + epithelial/site-specific IHC
+  const adeno = run('effusion_cytology', {
+    category: 'Malignant',
+    malignantType: 'Metastatic adenocarcinoma',
+    malignantMorphology: 'Adenocarcinoma (three-dimensional clusters / mucin vacuoles)',
+    cellBlockIhc: ['Claudin-4 positive', 'Ber-EP4 / MOC-31 positive', 'TTF-1 positive'],
+  });
+  assert.ok(!adeno.microscopy.includes('\n'), 'microscopy and cell-block IHC remain in one paragraph');
+  assert.ok(adeno.microscopy.includes('The malignant cells form cohesive three-dimensional clusters with intracytoplasmic mucin vacuoles.'));
+  assert.ok(adeno.microscopy.includes('Immunostaining on the cell block shows the malignant cells to be positive for Claudin-4, Ber-EP4 / MOC-31 and TTF-1.'));
+  assert.ok(!adeno.issues.some((i) => i.level === 'warn' && /discordance/.test(i.message)));
+
+  // Mesothelioma + calretinin/WT1 + BAP1/MTAP loss -> prose + info Check
+  const meso = run('effusion_cytology', {
+    category: 'Malignant',
+    malignantType: 'Mesothelioma',
+    malignantMorphology: 'Mesothelioma (morulae, scalloped borders, intercellular windows, macronucleoli)',
+    cellBlockIhc: ['Calretinin / WT1 positive', 'BAP1 loss', 'MTAP loss'],
+  });
+  assert.ok(meso.microscopy.includes('The malignant cells form large morulae with scalloped peripheral borders, intercellular windows and prominent macronucleoli.'));
+  assert.ok(meso.microscopy.includes('Immunostaining on the cell block shows the malignant cells to be positive for calretinin / WT1, with loss of BAP1 and MTAP expression.'));
+  assert.ok(meso.issues.some((i) => i.level === 'info' && /Homozygous loss.*mesothelioma over reactive/i.test(i.message)));
+  assert.ok(!meso.report.includes('reactive mesothelial proliferation'), 'Checks guidance never leaks into released report');
+
+  // Loss-only IHC on Suspicious uses "atypical cells"
+  const lossOnly = run('effusion_cytology', {
+    category: 'Suspicious for malignancy',
+    malignantType: 'Mesothelioma',
+    cellBlockIhc: ['BAP1 loss'],
+  });
+  assert.ok(lossOnly.microscopy.includes('Immunostaining on the cell block shows loss of BAP1 expression in the atypical cells.'));
+  assert.ok(lossOnly.issues.some((i) => i.level === 'info' && /loss of BAP1 or MTAP/.test(i.message)));
+
+  // Remaining morphology options (British spelling "moulding", lymphoma, melanoma) + site markers
+  const sclc = run('effusion_cytology', {
+    category: 'Malignant',
+    malignantType: 'Metastatic small cell neuroendocrine carcinoma',
+    malignantMorphology: 'Small cell carcinoma (nuclear moulding, finely granular chromatin)',
+  });
+  assert.ok(sclc.microscopy.includes('The malignant cells show prominent nuclear moulding and finely granular chromatin.'));
+
+  const lymph = run('effusion_cytology', {
+    category: 'Malignant',
+    malignantType: 'Lymphoma',
+    malignantMorphology: 'Lymphoma (monomorphic discohesive lymphoid cells)',
+  });
+  assert.ok(lymph.microscopy.includes('There is a monomorphic population of discohesive atypical lymphoid cells.'));
+
+  const mel = run('effusion_cytology', {
+    category: 'Malignant',
+    malignantType: 'Metastatic melanoma',
+    malignantMorphology: 'Melanoma (eccentric nuclei, prominent macronucleoli, melanin pigment)',
+    cellBlockIhc: ['PAX8 positive', 'GATA3 positive', 'CDX2 positive', 'ER positive'],
+  });
+  assert.ok(mel.microscopy.includes('The malignant cells show eccentric nuclei, prominent macronucleoli and intracytoplasmic melanin pigment.'));
+  assert.ok(mel.microscopy.includes('positive for PAX8, GATA3, CDX2 and ER.'));
+
+  // Claudin-4 + Mesothelioma morphology -> warn discordance
+  const disc = run('effusion_cytology', {
+    category: 'Suspicious for malignancy',
+    malignantType: 'Metastatic carcinoma, type undetermined',
+    malignantMorphology: 'Mesothelioma (morulae, scalloped borders, intercellular windows, macronucleoli)',
+    cellBlockIhc: ['Claudin-4 positive'],
+  });
+  assert.ok(disc.issues.some((i) => i.level === 'warn' && /Claudin-4.*carcinoma over mesothelioma/i.test(i.message)));
+
+  // Hidden stale values on Negative for malignancy do not leak into report or Checks
+  const stale = run('effusion_cytology', {
+    category: 'Negative for malignancy',
+    malignantMorphology: 'Mesothelioma (morulae, scalloped borders, intercellular windows, macronucleoli)',
+    cellBlockIhc: ['Claudin-4 positive', 'BAP1 loss'],
+  });
+  assert.ok(!stale.microscopy.includes('morulae'));
+  assert.ok(!stale.microscopy.includes('Claudin-4'));
+  assert.ok(!stale.issues.some((i) => /Claudin-4|BAP1/.test(i.message)));
+});
+
+test('urine enrichment: parisFeatures prose without numeric cut-offs, visibility, and Checks', () => {
+  const { schema } = registry.urine_cytology;
+  const pf = schema.fields.find((f) => f.id === 'parisFeatures');
+  assert.deepEqual(pf.default, []);
+  assert.equal(isVisible(pf, { category: 'Non-diagnostic / unsatisfactory', lgun: false }), false);
+  assert.equal(isVisible(pf, { category: 'Negative for high grade urothelial carcinoma', lgun: false }), false);
+  assert.equal(isVisible(pf, { category: 'Negative for high grade urothelial carcinoma', lgun: true }), true);
+  assert.equal(isVisible(pf, { category: 'Atypical urothelial cells', lgun: false }), true);
+  assert.equal(isVisible(pf, { category: 'Suspicious for high grade urothelial carcinoma', lgun: false }), true);
+  assert.equal(isVisible(pf, { category: 'High grade urothelial carcinoma', lgun: false }), true);
+  assert.equal(isVisible(pf, { category: 'Other malignancy', lgun: false }), false);
+
+  const hg = run('urine_cytology', {
+    category: 'High grade urothelial carcinoma',
+    features: ['Benign urothelial cells'],
+    parisFeatures: [
+      'Markedly increased N:C ratio',
+      'Nuclear hyperchromasia',
+      'Irregular nuclear membranes',
+      'Coarse clumped chromatin',
+      'Marked nuclear pleomorphism / mitoses',
+      'Necrotic background',
+    ],
+  });
+  assert.ok(hg.microscopy.includes('The atypical urothelial cells show a markedly increased nuclear-to-cytoplasmic ratio, nuclear hyperchromasia, irregular nuclear membranes, coarse, clumped chromatin and marked nuclear pleomorphism and mitotic figures, in a necrotic background.'));
+  assert.ok(!/>0\.7|>=0\.7|\b0\.7\b/.test(hg.report), 'numeric N:C cut-offs stay out of released report prose');
+  assert.ok(!hg.issues.some((i) => /Paris System HGUC requires/.test(i.message)));
+
+  // Standalone necrotic background
+  const necOnly = run('urine_cytology', {
+    category: 'Suspicious for high grade urothelial carcinoma',
+    parisFeatures: ['Necrotic background'],
+  });
+  assert.ok(necOnly.microscopy.includes('A necrotic background is present.'));
+
+  // HGUC check fires only when parisFeatures is non-empty and omits mandatory major/minor criteria
+  const incomplete = run('urine_cytology', {
+    category: 'High grade urothelial carcinoma',
+    features: ['N:C ratio 0.7 or more', 'Hyperchromasia', 'Irregular nuclear membranes'],
+    parisFeatures: ['Irregular nuclear membranes'],
+  });
+  assert.ok(incomplete.issues.some((i) => i.level === 'warn' && /Paris System HGUC requires/.test(i.message)));
+
+  const emptyParis = run('urine_cytology', {
+    category: 'High grade urothelial carcinoma',
+    features: ['N:C ratio 0.7 or more', 'Hyperchromasia', 'Irregular nuclear membranes'],
+    parisFeatures: [],
+  });
+  assert.ok(!emptyParis.issues.some((i) => /Paris System HGUC requires/.test(i.message)), 'no extra noise when parisFeatures is empty');
+});
+
+test('salivary, thyroid, and lymph node enrichment: cytomorphology prose, visibility, and thyroid Check', () => {
+  // Salivary FNA (milanFeatures)
+  const salSchema = registry.salivary_fna.schema;
+  const mf = salSchema.fields.find((f) => f.id === 'milanFeatures');
+  assert.deepEqual(mf.default, []);
+  for (const cat of ['I. Non-diagnostic', 'II. Non-neoplastic', 'III. Atypia of undetermined significance']) {
+    assert.equal(isVisible(mf, { category: cat }), false, `milanFeatures hidden on ${cat}`);
+  }
+  for (const cat of ['IVa. Benign neoplasm', 'IVb. Salivary gland neoplasm of uncertain malignant potential', 'V. Suspicious for malignancy', 'VI. Malignant']) {
+    assert.equal(isVisible(mf, { category: cat }), true, `milanFeatures visible on ${cat}`);
+  }
+  const sal = run('salivary_fna', {
+    category: 'VI. Malignant',
+    malignantDx: 'Adenoid cystic carcinoma',
+    milanFeatures: [
+      'Hyaline globules and basement membrane matrix',
+      'High-grade nuclear atypia and necrosis',
+    ],
+  });
+  assert.ok(sal.microscopy.includes('Cytomorphological features include hyaline globules with basement membrane matrix and high-grade nuclear atypia with necrosis.'));
+
+  const salPa = run('salivary_fna', {
+    category: 'IVa. Benign neoplasm',
+    milanFeatures: [
+      'Fibrillary metachromatic chondromyxoid matrix',
+      'Oncocytic sheets in a lymphoid background',
+      'Mucinous background with intermediate and epidermoid cells',
+    ],
+  });
+  assert.ok(salPa.microscopy.includes('fibrillary metachromatic chondromyxoid matrix, cohesive oncocytic sheets in a lymphoid background and a mucinous background with intermediate and epidermoid cells.'));
+
+  // Thyroid FNA (bethesdaFeatures + Benign PTC nuclear features Check)
+  const thySchema = registry.thyroid_fna.schema;
+  const bf = thySchema.fields.find((f) => f.id === 'bethesdaFeatures');
+  assert.deepEqual(bf.default, []);
+  assert.equal(isVisible(bf, { category: 'I. Nondiagnostic' }), false);
+  for (const cat of ['II. Benign', 'III. Atypia of undetermined significance', 'IV. Follicular neoplasm', 'V. Suspicious for malignancy', 'VI. Malignant']) {
+    assert.equal(isVisible(bf, { category: cat }), true, `bethesdaFeatures visible on ${cat}`);
+  }
+  const thyWarn = run('thyroid_fna', {
+    category: 'II. Benign',
+    bethesdaFeatures: [
+      'Papillary nuclear features (clearing, grooves, pseudoinclusions)',
+      'Cystic degeneration with haemosiderin-laden macrophages',
+    ],
+  });
+  assert.ok(thyWarn.microscopy.includes('Cytomorphological features include papillary nuclear features including chromatin clearing, nuclear grooves and intranuclear pseudoinclusions and cystic degeneration with haemosiderin-laden macrophages.'));
+  assert.ok(thyWarn.issues.some((i) => i.level === 'warn' && /review Bethesda category \(III\/V\/VI\)/.test(i.message)));
+
+  const thyMal = run('thyroid_fna', {
+    category: 'VI. Malignant',
+    malignantDx: 'Medullary thyroid carcinoma',
+    bethesdaFeatures: [
+      'Microfollicular architecture with scant colloid',
+      'Oncocytic (Hurthle) cell predominance',
+      'Plasmacytoid / spindle cells with amyloid-like matrix',
+    ],
+  });
+  assert.ok(thyMal.microscopy.includes('predominantly microfollicular architecture with scant colloid, a predominance of oncocytic (Hurthle) cells and dispersed plasmacytoid and spindle cells with amorphous amyloid-like matrix.'));
+  assert.ok(!thyMal.issues.some((i) => /review Bethesda category/.test(i.message)));
+
+  // Lymph node FNA (lnFnaFeatures)
+  const lnSchema = registry.lymph_node_fna.schema;
+  const lnf = lnSchema.fields.find((f) => f.id === 'lnFnaFeatures');
+  assert.deepEqual(lnf.default, []);
+  assert.equal(isVisible(lnf, { category: 'L1. Inadequate / non-diagnostic' }), false);
+  for (const cat of ['L2. Benign', 'L3. Atypical cells of undetermined significance', 'L4. Suspicious for malignancy', 'L5. Malignant']) {
+    assert.equal(isVisible(lnf, { category: cat }), true, `lnFnaFeatures visible on ${cat}`);
+  }
+  const ln = run('lymph_node_fna', {
+    category: 'L5. Malignant',
+    malignantDx: 'Hodgkin lymphoma, favour',
+    lnFnaFeatures: [
+      'Polymorphous lymphoid population with tingible body macrophages',
+      'Large atypical lymphoid cells / Reed-Sternberg-like cells',
+    ],
+  });
+  assert.ok(ln.microscopy.includes('Cytomorphological features include a polymorphous lymphoid population with tingible-body macrophages and large atypical lymphoid cells including Reed-Sternberg-like cells.'));
+
+  const lnAll = run('lymph_node_fna', {
+    category: 'L5. Malignant',
+    lnFnaFeatures: [
+      'Monomorphic small-to-intermediate lymphoid cells',
+      'Epithelioid granulomas with necrosis',
+      'Cohesive malignant epithelial clusters',
+    ],
+  });
+  assert.ok(lnAll.microscopy.includes('a monomorphic population of small-to-intermediate lymphoid cells, epithelioid granulomas with necrosis and cohesive clusters of malignant epithelial cells.'));
+});
+
+test('legacy saved case_json payloads lacking all new enrichment fields generate cleanly and identically', () => {
+  const newKeys = ['malignantMorphology', 'cellBlockIhc', 'parisFeatures', 'milanFeatures', 'bethesdaFeatures', 'lnFnaFeatures'];
+  for (const id of ['effusion_cytology', 'urine_cytology', 'salivary_fna', 'thyroid_fna', 'lymph_node_fna']) {
+    const { schema, generator } = registry[id];
+    const fresh = createCase(schema, 1);
+    const legacy = JSON.parse(JSON.stringify(fresh));
+    for (const k of newKeys) delete legacy.parts[0].values[k];
+    const outFresh = generate(schema, generator, fresh);
+    const outLegacy = generate(schema, generator, legacy);
+    assert.equal(outLegacy.report, outFresh.report, `${id}: legacy payload matches default report byte-for-byte`);
+    assert.deepEqual((outLegacy.issues || []).filter((i) => i.level === 'error'), [], `${id}: no errors on legacy payload`);
+  }
+});
+

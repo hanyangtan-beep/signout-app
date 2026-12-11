@@ -580,6 +580,182 @@
       "default": false
     },
     {
+      "id": "fungalFeatures",
+      "label": "Fungal morphology / invasion details",
+      "type": "multiselect",
+      "options": [
+        "Angioinvasion present",
+        "Tissue necrosis present",
+        "Septate branching hyphae (Aspergillus-like)",
+        "Broad pauciseptate hyphae (Mucorales-like)"
+      ],
+      "default": [],
+      "showIf": {
+        "field": "fungus",
+        "not": "None"
+      }
+    },
+    {
+      "id": "malignancyType",
+      "label": "Malignancy subtype",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Sinonasal squamous cell carcinoma",
+        "Intestinal-type adenocarcinoma (ITAC)",
+        "Sinonasal undifferentiated carcinoma (SNUC)",
+        "SMARCB1 (INI1)-deficient sinonasal carcinoma",
+        "Olfactory neuroblastoma"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "lesion",
+        "is": "Malignant - see comment (QMH head and neck template)"
+      }
+    },
+    {
+      "id": "sccType",
+      "label": "SCC histologic type",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Keratinising",
+        "Non-keratinising"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "any": [
+          {
+            "field": "lesion",
+            "is": "Malignant - see comment (QMH head and neck template)"
+          },
+          {
+            "all": [
+              {
+                "field": "lesion",
+                "is": [
+                  "Sinonasal papilloma, inverted",
+                  "Sinonasal papilloma, exophytic",
+                  "Sinonasal papilloma, oncocytic"
+                ]
+              },
+              {
+                "field": "dysplasia",
+                "is": "Squamous cell carcinoma arising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sccGrade",
+      "label": "Histologic grade",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Well differentiated",
+        "Moderately differentiated",
+        "Poorly differentiated"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "any": [
+          {
+            "field": "lesion",
+            "is": "Malignant - see comment (QMH head and neck template)"
+          },
+          {
+            "all": [
+              {
+                "field": "lesion",
+                "is": [
+                  "Sinonasal papilloma, inverted",
+                  "Sinonasal papilloma, exophytic",
+                  "Sinonasal papilloma, oncocytic"
+                ]
+              },
+              {
+                "field": "dysplasia",
+                "is": "Squamous cell carcinoma arising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tumourNecrosis",
+      "label": "Tumour necrosis",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent",
+        "Focal",
+        "Extensive"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "any": [
+          {
+            "field": "lesion",
+            "is": "Malignant - see comment (QMH head and neck template)"
+          },
+          {
+            "all": [
+              {
+                "field": "lesion",
+                "is": [
+                  "Sinonasal papilloma, inverted",
+                  "Sinonasal papilloma, exophytic",
+                  "Sinonasal papilloma, oncocytic"
+                ]
+              },
+              {
+                "field": "dysplasia",
+                "is": "Squamous cell carcinoma arising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "boneInvasion",
+      "label": "Bone invasion",
+      "type": "select",
+      "options": [
+        "Not stated",
+        "Absent in submitted bone",
+        "Present in submitted bone"
+      ],
+      "default": "Not stated",
+      "showIf": {
+        "any": [
+          {
+            "field": "lesion",
+            "is": "Malignant - see comment (QMH head and neck template)"
+          },
+          {
+            "all": [
+              {
+                "field": "lesion",
+                "is": [
+                  "Sinonasal papilloma, inverted",
+                  "Sinonasal papilloma, exophytic",
+                  "Sinonasal papilloma, oncocytic"
+                ]
+              },
+              {
+                "field": "dysplasia",
+                "is": "Squamous cell carcinoma arising"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "additionalNotes",
       "label": "Additional microscopy",
       "type": "textarea",
@@ -668,6 +844,12 @@
           "dysplasia": "None",
           "granulomaPattern": "GPA-type necrotising",
           "lymphomaSuspicion": false,
+          "fungalFeatures": [],
+          "malignancyType": "Not specified",
+          "sccType": "Not specified",
+          "sccGrade": "Not specified",
+          "tumourNecrosis": "Not stated",
+          "boneInvasion": "Not stated",
           "additionalNotes": ""
         }
       }

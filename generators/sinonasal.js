@@ -23,6 +23,8 @@
 // stays in the spec: no released report prints it and the report register excludes it.
 // Wording is protected by tests/sinonasal.test.js — change it only deliberately.
 
+import { checks } from './_house.js';
+
 const num = (v) => {
   const n = parseFloat(String(v ?? '').trim());
   return Number.isFinite(n) ? n : null;
@@ -189,18 +191,52 @@ function stromaSentence(v, stromaWord) {
   return `The ${stromaWord} stroma contains ${infiltratePhrase(v)}${glands}.`;
 }
 
+const ticked = (a) => (Array.isArray(a) ? a : []);
+
+function fungalFeatureSentences(v) {
+  const feats = ticked(v.fungalFeatures);
+  if (!feats.length) return [];
+  const out = [];
+  const septate = feats.includes('Septate branching hyphae (Aspergillus-like)');
+  const broad = feats.includes('Broad pauciseptate hyphae (Mucorales-like)');
+  if (septate && broad) {
+    out.push('On GMS and PAS stains, both narrow septate acute-angle branching fungal hyphae (Aspergillus-like) and broad pauciseptate ribbon-like hyphae (Mucorales-like) are identified.');
+  } else if (septate) {
+    out.push('On GMS and PAS stains, the fungal hyphae are uniform, narrow and septate with acute-angle dichotomous branching (Aspergillus-like).');
+  } else if (broad) {
+    out.push('On GMS and PAS stains, the fungal hyphae are broad, irregular and pauciseptate with right-angle branching (Mucorales-like).');
+  }
+  const angio = feats.includes('Angioinvasion present');
+  const necrosis = feats.includes('Tissue necrosis present');
+  if (v.fungus === FUNGUS_INVASIVE) {
+    if (angio && necrosis) out.push('Fungal hyphae invade blood vessel walls with luminal thrombosis and extensive tissue necrosis.');
+    else if (angio) out.push('Fungal hyphae invade blood vessel walls with associated vascular thrombosis.');
+    else if (necrosis) out.push('Extensive mucosal and submucosal tissue necrosis is present.');
+  } else if (angio && necrosis) {
+    out.push('Angioinvasion by fungal hyphae and associated tissue necrosis are present (see comment).');
+  } else if (angio) {
+    out.push('Angioinvasion by fungal hyphae is present (see comment).');
+  } else if (necrosis) {
+    out.push('Associated mucosal and submucosal tissue necrosis is present.');
+  }
+  return out;
+}
+
 function mucinSentences(v) {
   const s = [];
   if (mucin(v)) s.push('Allergic mucin containing degenerating eosinophils and Charcot-Leyden crystals is present.');
   switch (v.fungus) {
     case FUNGUS_AFS:
       s.push(`GMS and PAS stains demonstrate non-invasive fungal hyphae within the ${mucin(v) ? 'allergic ' : ''}mucin; there is no tissue invasion. The features are in keeping with allergic fungal sinusitis.`);
+      s.push(...fungalFeatureSentences(v));
       break;
     case FUNGUS_BALL:
       s.push('A dense mat of tangled fungal hyphae is present, highlighted by GMS and PAS stains, without tissue invasion, in keeping with a fungal ball (mycetoma).');
+      s.push(...fungalFeatureSentences(v));
       break;
     case FUNGUS_INVASIVE:
       s.push('GMS and PAS stains demonstrate fungal hyphae invading the mucosa with angioinvasion and associated necrosis, in keeping with invasive fungal sinusitis (see comment).');
+      s.push(...fungalFeatureSentences(v));
       break;
     default:
       s.push('No fungal hyphae are seen on GMS.');
@@ -219,6 +255,63 @@ function granulomaSentences(v) {
   }
 }
 
+// ---------- malignancy & SCC progressive detail ----------
+
+const specified = (val) => !!val && val !== 'Not specified' && val !== 'Not stated';
+
+function tumourFeatureSentences(v) {
+  const out = [];
+  if (v.tumourNecrosis === 'Absent') out.push('No tumour necrosis is identified.');
+  else if (v.tumourNecrosis === 'Focal') out.push('Focal tumour necrosis is present.');
+  else if (v.tumourNecrosis === 'Extensive') out.push('Extensive tumour necrosis is present.');
+  if (v.boneInvasion === 'Absent in submitted bone') out.push('No bone invasion is identified in the submitted bone.');
+  else if (v.boneInvasion === 'Present in submitted bone') out.push('Invasion into submitted bone is present.');
+  return out;
+}
+
+function sccMorphologySentence(sccType) {
+  if (sccType === 'Keratinising') {
+    return 'The invasive component comprises infiltrating nests and cords of atypical squamous cells with intercellular bridges, keratin pearls and stromal desmoplasia.';
+  }
+  if (sccType === 'Non-keratinising') {
+    return 'The invasive component forms irregular ribbon-like and lobulated nests of basaloid to non-keratinising squamous cells with high nuclear-to-cytoplasmic ratios, minimal keratinisation and brisk mitotic activity.';
+  }
+  return '';
+}
+
+function malignantSentences(v) {
+  const mType = specified(v.malignancyType) ? v.malignancyType : '';
+  const sType = specified(v.sccType) ? v.sccType : '';
+  const sGrade = specified(v.sccGrade) ? v.sccGrade.toLowerCase() : '';
+  const gradePrefix = sGrade ? ` ${sGrade}` : '';
+  const out = [];
+
+  if (mType === 'Sinonasal squamous cell carcinoma' || (!mType && sType)) {
+    if (sType === 'Keratinising') {
+      out.push(`In addition, there is an invasive${gradePrefix} keratinising squamous cell carcinoma composed of irregular infiltrating nests and cords of atypical squamous cells with abundant eosinophilic cytoplasm, intercellular bridges, keratin pearls and desmoplastic stroma (see comment).`);
+    } else if (sType === 'Non-keratinising') {
+      out.push(`In addition, there is an invasive${gradePrefix} non-keratinising squamous cell carcinoma arranged in broad ribbons, lobules and nests of atypical basaloid to polygonal squamous cells with high nuclear-to-cytoplasmic ratios, minimal keratinisation and frequent mitoses (see comment).`);
+    } else {
+      out.push(`In addition, there is an invasive${gradePrefix} sinonasal squamous cell carcinoma composed of infiltrating nests and sheets of atypical squamous cells with nuclear pleomorphism and mitotic activity (see comment).`);
+    }
+  } else if (mType === 'Intestinal-type adenocarcinoma (ITAC)') {
+    out.push(`In addition, there is an invasive${gradePrefix} intestinal-type adenocarcinoma composed of papillary and glandular structures lined by tall columnar mucinous cells with pseudostratified hyperchromatic elongated nuclei, goblet cells and variable extracellular mucin (see comment).`);
+  } else if (mType === 'Sinonasal undifferentiated carcinoma (SNUC)') {
+    out.push('In addition, there is a sinonasal undifferentiated carcinoma composed of sheets, nests and trabeculae of pleomorphic medium-to-large undifferentiated cells with high nuclear-to-cytoplasmic ratios, prominent nucleoli and brisk mitotic activity, without squamous or glandular differentiation (see comment).');
+  } else if (mType === 'SMARCB1 (INI1)-deficient sinonasal carcinoma') {
+    out.push('In addition, there is a high-grade infiltrative carcinoma composed of basaloid and rhabdoid cells with eccentric nuclei, prominent nucleoli and eosinophilic cytoplasmic inclusions, showing loss of SMARCB1 (INI1) nuclear expression on immunohistochemistry, in keeping with SMARCB1 (INI1)-deficient sinonasal carcinoma (see comment).');
+  } else if (mType === 'Olfactory neuroblastoma') {
+    out.push('In addition, there is an olfactory neuroblastoma arranged in well-delineated lobules and nests separated by fibrovascular stroma, composed of uniform small round blue cells with salt-and-pepper chromatin, neurofibrillary matrix and rosette formations (see comment).');
+  } else if (sGrade) {
+    out.push(`In addition, there is a ${sGrade} malignant neoplasm (see comment).`);
+  } else {
+    out.push('In addition, there is a malignant neoplasm (see comment).');
+  }
+
+  out.push(...tumourFeatureSentences(v));
+  return out;
+}
+
 // ---------- papilloma paragraphs (house wording, docs/specs/sinonasal-papilloma.md) ----------
 
 const PAPILLOMA_TYPE = { [INVERTED]: 'inverted type', [EXOPHYTIC]: 'exophytic type', [ONCOCYTIC]: 'oncocytic subtype' };
@@ -234,7 +327,18 @@ function papillomaGradeSentences(v) {
   const onco = v.lesion === ONCOCYTIC;
   const noInvasion = onco ? 'No destructive stromal invasion is present.' : 'No invasion is identified.';
   switch (v.dysplasia) {
-    case PAPILLOMA_SCC: return ['Invasive squamous cell carcinoma arising in the papilloma is present (see comment).'];
+    case PAPILLOMA_SCC: {
+      const sType = specified(v.sccType) ? v.sccType : '';
+      const sGrade = specified(v.sccGrade) ? v.sccGrade.toLowerCase() : '';
+      const qual = [sGrade, sType ? sType.toLowerCase() : ''].filter(Boolean).join(' ');
+      const out = [qual
+        ? `Invasive ${qual} squamous cell carcinoma arising in the papilloma is present (see comment).`
+        : 'Invasive squamous cell carcinoma arising in the papilloma is present (see comment).'];
+      const morph = sccMorphologySentence(sType);
+      if (morph) out.push(morph);
+      out.push(...tumourFeatureSentences(v));
+      return out;
+    }
     case 'High grade': return ['High grade dysplasia is present.', noInvasion];
     case 'Low grade': return ['Low grade dysplasia is present.', onco ? noInvasion : 'No high grade cytological atypia or invasion is identified.'];
     default: return onco
@@ -317,7 +421,7 @@ export function microscopy(part) {
   }
 
   if (suspicious(v)) s.push('In addition, there is an atypical lymphoid infiltrate with angiocentric growth and necrosis (see comment).');
-  if (isMalignant(v)) s.push('In addition, there is a malignant neoplasm (see comment).');
+  if (isMalignant(v)) s.push(...malignantSentences(v));
   else if (!suspicious(v) && !isPapilloma(v)) s.push('There is no evidence of dysplasia or malignancy.');
 
   const notes = String(v.additionalNotes || '').trim();
@@ -326,6 +430,31 @@ export function microscopy(part) {
 }
 
 // ---------- diagnosis ----------
+
+function malignantDiagnosisClause(v) {
+  const mType = specified(v.malignancyType) ? v.malignancyType : '';
+  const sType = specified(v.sccType) ? v.sccType.toLowerCase() : '';
+  const sGrade = specified(v.sccGrade) ? v.sccGrade.toLowerCase() : '';
+  const qual = [sType, sGrade].filter(Boolean).join(', ');
+  if (mType === 'Sinonasal squamous cell carcinoma') {
+    return qual ? `SINONASAL SQUAMOUS CELL CARCINOMA, ${qual} - SEE COMMENT` : 'SINONASAL SQUAMOUS CELL CARCINOMA - SEE COMMENT';
+  }
+  if (mType === 'Intestinal-type adenocarcinoma (ITAC)') {
+    return sGrade ? `SINONASAL INTESTINAL-TYPE ADENOCARCINOMA, ${sGrade} - SEE COMMENT` : 'SINONASAL INTESTINAL-TYPE ADENOCARCINOMA - SEE COMMENT';
+  }
+  if (mType === 'Sinonasal undifferentiated carcinoma (SNUC)') {
+    return 'SINONASAL UNDIFFERENTIATED CARCINOMA - SEE COMMENT';
+  }
+  if (mType === 'SMARCB1 (INI1)-deficient sinonasal carcinoma') {
+    return 'SMARCB1 (INI1)-DEFICIENT SINONASAL CARCINOMA - SEE COMMENT';
+  }
+  if (mType === 'Olfactory neuroblastoma') {
+    return 'OLFACTORY NEUROBLASTOMA - SEE COMMENT';
+  }
+  if (sType) return `SQUAMOUS CELL CARCINOMA, ${qual} - SEE COMMENT`;
+  if (sGrade) return `MALIGNANT NEOPLASM, ${sGrade} - SEE COMMENT`;
+  return 'MALIGNANT NEOPLASM - SEE COMMENT';
+}
 
 /** Main entity in capitals. */
 export function mainClause(v) {
@@ -341,7 +470,7 @@ export function mainClause(v) {
       if (v.granulomaPattern === 'Sarcoid-type') return 'NON-NECROTISING GRANULOMATOUS INFLAMMATION, sarcoid-type';
       if (v.granulomaPattern === 'TB - AFB') return 'NECROTISING GRANULOMATOUS INFLAMMATION; tuberculosis to be excluded (AFB / culture)';
       return 'NECROTISING GRANULOMATOUS INFLAMMATION WITH VASCULITIS; features suggestive of granulomatosis with polyangiitis - correlate with ANCA serology';
-    case MALIGNANT: return 'MALIGNANT NEOPLASM - SEE COMMENT';
+    case MALIGNANT: return malignantDiagnosisClause(v);
     default: return `INFLAMMATORY (OEDEMATOUS) SINONASAL ${plural}`;
   }
 }
@@ -358,7 +487,15 @@ function fungalClause(v) {
 /** "SINONASAL PAPILLOMA, INVERTED TYPE with HIGH GRADE DYSPLASIA" / "SQUAMOUS CELL CARCINOMA ARISING IN ... - SEE COMMENT". */
 function papillomaClause(v) {
   const entity = mainClause(v);
-  if (v.dysplasia === PAPILLOMA_SCC) return `SQUAMOUS CELL CARCINOMA ARISING IN ${entity} - SEE COMMENT`;
+  if (v.dysplasia === PAPILLOMA_SCC) {
+    const qual = [
+      specified(v.sccType) ? v.sccType.toLowerCase() : '',
+      specified(v.sccGrade) ? v.sccGrade.toLowerCase() : ''
+    ].filter(Boolean).join(', ');
+    return qual
+      ? `SQUAMOUS CELL CARCINOMA (${qual}) ARISING IN ${entity} - SEE COMMENT`
+      : `SQUAMOUS CELL CARCINOMA ARISING IN ${entity} - SEE COMMENT`;
+  }
   if (v.dysplasia === 'High grade') return `${entity} with HIGH GRADE DYSPLASIA`;
   if (v.dysplasia === 'Low grade') return `${entity} with LOW GRADE DYSPLASIA`;
   return entity;
@@ -389,4 +526,34 @@ export function diagnosis(part) {
   return `(${part.label}) ${organPhrase(part)} - ${clauses.filter(Boolean).join('; ')}`;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis };
+// ---------- validation (Checks panel only; never printed in report prose) ----------
+
+export function validate(part) {
+  const v = part?.values || {};
+  const { out, at, warn } = checks();
+  const info = (m, f) => at('info', m, f);
+  const fungalFeats = ticked(v.fungalFeatures);
+  const hasAngio = v.fungus !== FUNGUS_NONE && fungalFeats.includes('Angioinvasion present');
+
+  if (v.fungus === FUNGUS_INVASIVE || hasAngio) {
+    warn(
+      'Invasive fungal rhinosinusitis / angioinvasion identified: prompt direct clinical communication with the surgical and infectious diseases teams is advised.',
+      v.fungus === FUNGUS_INVASIVE ? 'fungus' : 'fungalFeatures'
+    );
+  }
+  if (isMalignant(v) || (isPapilloma(v) && v.dysplasia === PAPILLOMA_SCC)) {
+    info(
+      'Malignant sinonasal neoplasm / carcinoma arising in papilloma: use the full Sinonasal Carcinoma synoptic template (sinonasal_carcinoma) if this is a resection specimen requiring staging.',
+      isMalignant(v) ? 'lesion' : 'dysplasia'
+    );
+  }
+  if (suspicious(v)) {
+    info(
+      'Atypical lymphoid infiltrate / NK/T-cell lymphoma suspicion: lymphoid and NK/T-cell IHC work-up (CD20, CD3, CD56, Ki-67, EBER ISH) is recommended.',
+      'lymphomaSuspicion'
+    );
+  }
+  return out;
+}
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate };

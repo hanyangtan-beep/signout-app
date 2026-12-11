@@ -326,6 +326,20 @@
    }
   },
   {
+   "id": "fnhGs",
+   "label": "Glutamine synthetase IHC",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Map-like positivity (supports FNH)"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "field": "lesionType",
+    "is": "Focal nodular hyperplasia"
+   }
+  },
+  {
    "id": "adenomaSubtype",
    "label": "Adenoma subtype",
    "type": "select",
@@ -342,6 +356,43 @@
    }
   },
   {
+   "id": "hcaSubtype",
+   "label": "WHO 5th HCA molecular / IHC subtype",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "HNF1A-inactivated (steatotic)",
+    "Inflammatory (SAA / CRP positive)",
+    "Beta-catenin-activated (exon 3)",
+    "Beta-catenin-activated (exon 7/8)",
+    "Sonic hedgehog-activated",
+    "Unclassified"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "lesionType",
+    "is": "Hepatocellular adenoma"
+   }
+  },
+  {
+   "id": "hcaIhc",
+   "label": "HCA immunohistochemistry / reticulin",
+   "type": "multiselect",
+   "options": [
+    "LFABP loss",
+    "SAA / CRP diffuse positive",
+    "Glutamine synthetase diffuse strong",
+    "Beta-catenin nuclear positivity",
+    "Reticulin framework preserved",
+    "CD34 patchy / focal capillarisation"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "lesionType",
+    "is": "Hepatocellular adenoma"
+   }
+  },
+  {
    "id": "protoscolices",
    "label": "Protoscolices / hooklets seen",
    "type": "checkbox",
@@ -349,6 +400,22 @@
    "showIf": {
     "field": "lesionType",
     "is": "Hydatid cyst"
+   }
+  },
+  {
+   "id": "malSubtype",
+   "label": "Malignant histotype (provisional)",
+   "type": "select",
+   "options": [
+    "Not specified",
+    "Hepatocellular carcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Metastatic adenocarcinoma"
+   ],
+   "default": "Not specified",
+   "showIf": {
+    "field": "lesionType",
+    "is": "Malignant – see comment"
    }
   },
   {
@@ -459,8 +526,12 @@
      "mcnIhc": true,
      "fnhScar": true,
      "fnhGlutamineSynthetase": false,
+     "fnhGs": "Not performed",
      "adenomaSubtype": "HNF1A-inactivated – LFABP loss",
+     "hcaSubtype": "Not specified",
+     "hcaIhc": [],
      "protoscolices": false,
+     "malSubtype": "Not specified",
      "steatosis": "Mild (<33%)",
      "fibrosis": "None",
      "inflammation": false,

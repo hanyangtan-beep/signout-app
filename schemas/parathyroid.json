@@ -171,6 +171,22 @@
    "default": "Adenoma"
   },
   {
+   "id": "adenomaVariant",
+   "label": "Adenoma variant",
+   "type": "select",
+   "options": [
+    "Chief cell (conventional)",
+    "Oxyphil (oncocytic) adenoma",
+    "Water-clear cell adenoma",
+    "Lipoadenoma"
+   ],
+   "default": "Chief cell (conventional)",
+   "showIf": {
+    "field": "diagnosis",
+    "is": "Adenoma"
+   }
+  },
+  {
    "id": "cellType",
    "label": "Predominant cell type",
    "type": "select",
@@ -294,6 +310,76 @@
    }
   },
   {
+   "id": "whoFeatures",
+   "label": "Atypical features (WHO 2022)",
+   "type": "multiselect",
+   "options": [
+    "Broad fibrous bands",
+    "Trabecular / sheet-like growth",
+    "Coagulative tumour necrosis",
+    "Increased / atypical mitoses",
+    "Capsular adherence / incomplete capsular penetration"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "diagnosis",
+    "is": [
+     "Atypical parathyroid tumour - see comment",
+     "Parathyroid carcinoma - see comment"
+    ]
+   }
+  },
+  {
+   "id": "invasionCriteria",
+   "label": "Definitive invasion criteria",
+   "type": "multiselect",
+   "options": [
+    "Angioinvasion (vascular invasion)",
+    "Perineural invasion",
+    "Full-thickness capsular invasion into adjacent thyroid / soft tissue"
+   ],
+   "default": [],
+   "showIf": {
+    "field": "diagnosis",
+    "is": [
+     "Atypical parathyroid tumour - see comment",
+     "Parathyroid carcinoma - see comment"
+    ]
+   }
+  },
+  {
+   "id": "parafibromin",
+   "label": "Parafibromin IHC",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Retained (normal)",
+    "Loss (deficient)"
+   ],
+   "default": "Not performed",
+   "showIf": {
+    "field": "diagnosis",
+    "is": [
+     "Atypical parathyroid tumour - see comment",
+     "Parathyroid carcinoma - see comment"
+    ]
+   }
+  },
+  {
+   "id": "ki67Pct",
+   "label": "Ki-67 proliferation index (%)",
+   "type": "text",
+   "placeholder": "8%",
+   "default": "",
+   "showIf": {
+    "field": "diagnosis",
+    "is": [
+     "Atypical parathyroid tumour - see comment",
+     "Parathyroid carcinoma - see comment"
+    ]
+   }
+  },
+  {
    "id": "frozen",
    "label": "Intraoperative frozen section",
    "type": "select",
@@ -339,6 +425,7 @@
      "appearance": "Tan, smooth, encapsulated",
      "blocks": "2",
      "diagnosis": "Adenoma",
+     "adenomaVariant": "Chief cell (conventional)",
      "cellType": "Chief cells",
      "architecture": [
       "solid sheets",
@@ -349,6 +436,10 @@
      "stromalFat": "Markedly decreased",
      "invasion": "Absent",
      "mitoses": "Not increased",
+     "whoFeatures": [],
+     "invasionCriteria": [],
+     "parafibromin": "Not performed",
+     "ki67Pct": "",
      "frozen": "No",
      "fsBlock": "",
      "additionalNotes": ""
