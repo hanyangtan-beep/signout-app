@@ -495,4 +495,17 @@ export function contribution(part) {
   };
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis, validate, contribution };
+export const UPGRADE_TO = {
+  to: 'lymphoma_node',
+  label: 'Switch to Lymphoma',
+  when: (v = {}) => v.result === 'Lymphoma - see comment',
+  map: (v = {}) => ({
+    specimenName: stripDot(v.specimenName),
+    procedure: v.procedure === 'Excision' || v.procedure === 'Sentinel lymph node biopsy' ? 'Excisional biopsy' : 'Resection',
+    size: stripDot(v.largestNode || v.tissueSize),
+    blocks: v.blocks ? String(v.blocks) : '1',
+    notes: stripDot(v.additionalNotes)
+  })
+};
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, validate, contribution, UPGRADE_TO };

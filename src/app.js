@@ -202,7 +202,7 @@ async function loadFestive() {
 }
 
 // Subspecialty Diagnostic Algorithm engines and the shared Layout-B Slide-over Algorithm Drawer
-// (`src/algodrawer.js`) load lazily per template only when one of the 5 algorithmic templates opens,
+// (`src/algodrawer.js`) load lazily per template only when one of the 12 algorithmic templates opens,
 // adding 0 bytes to start-up bundle downloads.
 let cns = null;
 const ALGO_TEMPLATE_LOADERS = {
@@ -248,6 +248,62 @@ const ALGO_TEMPLATE_LOADERS = {
       badge: 'Medical Liver Algorithm',
       buildView: mod.buildLiverAlgoView,
       renderDrawer: mod.renderLiverAlgoDrawer,
+    };
+  },
+  skin_inflammatory: async () => {
+    const mod = await import('./skinalgo.js');
+    return {
+      badge: 'Dermatopathology & DIF Algorithm',
+      buildView: mod.buildSkinAlgoView,
+      renderDrawer: mod.renderSkinAlgoDrawer,
+    };
+  },
+  liver_lesion_biopsy: async () => {
+    const mod = await import('./cupalgo.js');
+    return {
+      badge: 'Liver Mass / CUP Algorithm',
+      buildView: mod.buildLiverLesionAlgoView,
+      renderDrawer: mod.renderLiverLesionAlgoDrawer,
+    };
+  },
+  peritoneal_nodule: async () => {
+    const mod = await import('./cupalgo.js');
+    return {
+      badge: 'Peritoneal / IMIG / PSOGI Algorithm',
+      buildView: mod.buildPeritonealAlgoView,
+      renderDrawer: mod.renderPeritonealAlgoDrawer,
+    };
+  },
+  lymph_node: async () => {
+    const mod = await import('./cupalgo.js');
+    return {
+      badge: 'SLN & Nodal CUP Algorithm',
+      buildView: mod.buildLymphNodeAlgoView,
+      renderDrawer: mod.renderLymphNodeAlgoDrawer,
+    };
+  },
+  bone_tumour: async () => {
+    const mod = await import('./bonealgo.js');
+    return {
+      badge: 'WHO 5e / AJCC 8th Bone',
+      buildView: mod.buildBoneAlgoView,
+      renderDrawer: mod.renderBoneAlgoDrawer,
+    };
+  },
+  salivary_carcinoma: async () => {
+    const mod = await import('./salivaryalgo.js');
+    return {
+      badge: 'WHO 5e / AJCC 9th Salivary Ca',
+      buildView: mod.buildSalivaryCarcinomaAlgoView,
+      renderDrawer: mod.renderSalivaryCarcinomaAlgoDrawer,
+    };
+  },
+  salivary_benign: async () => {
+    const mod = await import('./salivaryalgo.js');
+    return {
+      badge: 'WHO 5e Salivary Benign & Triage',
+      buildView: mod.buildSalivaryBenignAlgoView,
+      renderDrawer: mod.renderSalivaryBenignAlgoDrawer,
     };
   },
 };
@@ -3131,7 +3187,7 @@ async function queueAlgoHold(part, hold) {
 function buildAlgoStrip(s, part, i) {
   const algo = s?.id ? algoRegistry[s.id] : null;
   if (!algo) return null;
-  const view = algo.buildView(part.values || {}, cnsAlgoDrawerState);
+  const view = algo.buildView(part.values || {}, cnsAlgoDrawerState, s);
   const isOpen = isCnsAlgoDrawerOpenFor(part);
   const steps = Array.isArray(view.funnelSteps) ? view.funnelSteps : [];
   const settled = steps.filter((st) => st.state === 'settled').length;
@@ -3256,7 +3312,7 @@ function renderCnsAlgoDrawerView() {
   }
   const partIdx = state.activePart;
   const upHit = canUpgrade(partIdx);
-  const view = algo.buildView(part.values || {}, cnsAlgoDrawerState);
+  const view = algo.buildView(part.values || {}, cnsAlgoDrawerState, sc);
   nodes.cnsAlgoDrawer.setAttribute('aria-label', view.badge || algo.badge || 'Diagnostic Algorithm');
 
   algo.renderDrawer(nodes.cnsAlgoDrawer, {

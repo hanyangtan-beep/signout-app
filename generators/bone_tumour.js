@@ -123,33 +123,171 @@ export function histTypeName(v) {
   return t;
 }
 
-const TYPE_MORPH = {
+// ---------- QMH immunohistochemistry panel ----------
+
+export const BONE_MARKERS = Object.freeze([
+  ['SATB2', 'SATB2'],
+  ['H3.3 G34W', 'H33G34W'],
+  ['Brachyury', 'Brachyury'],
+  ['CD99', 'CD99'],
+  ['BCOR', 'BCOR'],
+  ['FLI-1', 'FLI1'],
+  ['INI1', 'INI1'],
+  ['SMARCA4', 'SMARCA4'],
+  ['IDH1 R132H', 'IDH1R132H'],
+  ['S100', 'S100'],
+  ['SOX10', 'SOX10'],
+  ['CD1a', 'CD1a'],
+  ['ERG', 'ERG'],
+  ['CD31', 'CD31'],
+  ['CD34', 'CD34'],
+  ['AE1/AE3', 'AE1AE3'],
+  ['MNF116', 'MNF116'],
+  ['MUC4', 'MUC4'],
+  ['STAT6', 'STAT6'],
+  ['SMA', 'SMA'],
+  ['Desmin', 'Desmin'],
+  ['MyoD1', 'MyoD1'],
+  ['Myogenin', 'Myogenin'],
+  ['Pan-TRK', 'PanTRK'],
+  ['BRAF V600E', 'BRAFV600E'],
+  ['Beta-catenin', 'BetaCatenin'],
+  ['p53', 'p53'],
+  ['Ki-67', 'Ki67']
+]);
+
+export const BONE_LOSS_MARKERS = Object.freeze(['INI1', 'SMARCA4']);
+
+const BONE_MARKER_KEYS = new Map(BONE_MARKERS);
+const BONE_PROSE_NAME = {
+  Brachyury: 'brachyury',
+  Desmin: 'desmin',
+  Myogenin: 'myogenin',
+  'Pan-TRK': 'pan-TRK',
+  'Beta-catenin': 'beta-catenin'
+};
+
+export function boneResultField(marker) {
+  const hit = BONE_MARKERS.find(([m, k]) => m === marker || k === marker);
+  return hit ? `r_bt_${hit[1]}` : '';
+}
+
+export function boneIhcSentence(v = {}) {
+  const selected = [...new Set(arr(v.bonePanel))].filter((m) => BONE_MARKER_KEYS.has(m));
+  if (!selected.length) return '';
+  const pos = [];
+  const focal = [];
+  const weak = [];
+  const neg = [];
+  const loss = [];
+  const mosaic = [];
+  const retained = [];
+
+  for (const m of selected) {
+    const fid = boneResultField(m);
+    const isLossMarker = BONE_LOSS_MARKERS.includes(m);
+    const res = v[fid] || (isLossMarker ? 'Loss of nuclear expression' : 'Positive');
+    const prose = BONE_PROSE_NAME[m] || m;
+    if (isLossMarker) {
+      if (res === 'Loss of nuclear expression') loss.push(prose);
+      else if (res === 'Mosaic / reduced') mosaic.push(prose);
+      else if (res === 'Retained (intact nuclear)') retained.push(prose);
+    } else if (res === 'Positive') {
+      pos.push(prose);
+    } else if (res === 'Focal / patchy positive') {
+      focal.push(prose);
+    } else if (res === 'Weak positive') {
+      weak.push(prose);
+    } else if (res === 'Negative') {
+      neg.push(prose);
+    }
+  }
+
+  const mainClauses = [];
+  if (pos.length) mainClauses.push(`positive for ${listJoin(pos)}`);
+  if (focal.length) mainClauses.push(`focally positive for ${listJoin(focal)}`);
+  if (weak.length) mainClauses.push(`weakly positive for ${listJoin(weak)}`);
+  if (neg.length) mainClauses.push(`negative for ${listJoin(neg)}`);
+
+  const tailClauses = [];
+  if (loss.length) tailClauses.push(`loss of nuclear ${listJoin(loss)} expression`);
+  if (mosaic.length) tailClauses.push(`mosaic or reduced nuclear ${listJoin(mosaic)} expression`);
+  if (retained.length) tailClauses.push(`retained nuclear ${listJoin(retained)} expression`);
+
+  if (!mainClauses.length && !tailClauses.length) return '';
+  if (!mainClauses.length) return `On immunohistochemistry, the tumour cells show ${listJoin(tailClauses)}.`;
+
+  let mainStr = mainClauses[0];
+  if (mainClauses.length === 2) {
+    const sep = mainClauses.some((c) => c.includes(' and ')) ? ', and ' : ' and ';
+    mainStr = `${mainClauses[0]}${sep}${mainClauses[1]}`;
+  } else if (mainClauses.length >= 3) {
+    mainStr = `${mainClauses.slice(0, -1).join(', ')}, and ${mainClauses[mainClauses.length - 1]}`;
+  }
+
+  return tailClauses.length
+    ? `On immunohistochemistry, the tumour cells are ${mainStr}, with ${listJoin(tailClauses)}.`
+    : `On immunohistochemistry, the tumour cells are ${mainStr}.`;
+}
+
+export const TYPE_MORPH = {
   'Conventional osteosarcoma': 'Proliferating pleomorphic, hyperchromatic malignant mesenchymal cells directly produce irregular lace-like and trabecular neoplastic osteoid.',
   'Telangiectatic osteosarcoma': 'Large blood-filled cystic spaces are lined by septa containing markedly atypical malignant cells with fine lace-like osteoid production.',
   'Small cell osteosarcoma': 'Sheets of uniform small round blue cells are accompanied by focal lace-like malignant osteoid deposition.',
   'Parosteal osteosarcoma': 'Well-formed parallel woven and lamellar bone trabeculae are separated by a bland, low-grade fibroblastic spindle cell stroma with minimal cytological atypia.',
   'Low-grade central osteosarcoma': 'Long anastomosing woven bone trabeculae lie within a mildly atypical, hypocellular fibroblastic spindle cell stroma permeating native lamellar bone.',
+  'Osteoblastoma': 'Interconnecting trabeculae of woven bone and osteoid are rimmed by a single layer of plump, uniform osteoblasts within a richly vascularised loose fibrovascular stroma without permeation of host lamellar bone.',
+  'Periosteal osteosarcoma': 'A juxtacortical lobulated proliferation shows predominant chondroblastic matrix admixed with atypical spindle cells and fine lace-like neoplastic osteoid radiating perpendicular to the cortical surface.',
+  'High-grade surface osteosarcoma': 'Sheets and fascicles of markedly pleomorphic malignant mesenchymal cells arise on the outer cortical surface and directly deposit irregular lace-like neoplastic osteoid.',
+  'Low-grade central osteosarcoma with high-grade transformation': 'Areas of bland fibroblastic spindle cells with anastomosing woven bone trabeculae permeating host bone transition to a cellular, mitotically active high-grade pleomorphic osteogenic sarcoma.',
+  'Parosteal osteosarcoma with high-grade transformation': 'Parallel trabeculae of woven and lamellar bone in a low-grade fibroblastic stroma show juxtaposed zones of high-grade pleomorphic spindle-cell sarcoma with brisk mitotic activity.',
+  'Secondary osteosarcoma (specify)': 'Markedly pleomorphic malignant mesenchymal cells directly deposit irregular lace-like neoplastic osteoid within abnormal pre-existing bone.',
+  'Synovial chondromatosis': 'Discrete lobules of cellular hyaline cartilage with clustered chondrocytes embedded within synovium and subsynovial connective tissue show mild nuclear variation without permeation of native lamellar bone.',
   'Atypical cartilaginous tumour': 'Lobules of hyaline cartilage show mildly increased cellularity, binucleate chondrocytes and focal permeation of host lamellar bone without high-grade atypia or mitotic activity.',
   'Chondrosarcoma': 'Lobules of malignant hyaline cartilage show increased cellularity, nuclear atypia, binucleation and permeation of host bone trabeculae with entrapment of pre-existing bone.',
+  'Chondrosarcoma, secondary (specify)': 'Lobules of malignant hyaline cartilage show increased cellularity, nuclear atypia and permeation of underlying bone arising from a pre-existing benign cartilaginous lesion.',
+  'Periosteal chondrosarcoma': 'Well-demarcated lobules of moderately cellular hyaline cartilage sit on the external cortical surface with focal cortical erosion and endosteal reaction.',
   'Dedifferentiated chondrosarcoma': 'A well-differentiated cartilaginous neoplasm shows an abrupt transition to a high-grade non-cartilaginous sarcoma.',
   'Mesenchymal chondrosarcoma': 'A biphasic proliferation consists of sheets of undifferentiated small round cells intimately admixed with islands of well-differentiated hyaline cartilage and staghorn vessels.',
   'Clear cell chondrosarcoma': 'Lobules of neoplastic chondrocytes with abundant clear to pale eosinophilic cytoplasm, distinct cell borders and central round nuclei are admixed with woven bone trabeculae and osteoclast-like giant cells.',
   'Ewing sarcoma': 'Diffuse sheets of uniform small round cells with scant clear to amphophilic cytoplasm and finely stippled chromatin show minimal pleomorphism.',
+  'Round cell sarcoma with EWSR1::non-ETS fusions (specify)': 'Nests, cords and sheets of round to epithelioid cells with variably abundant eosinophilic to clear cytoplasm sit within a fibrous to myxohyaline stroma.',
+  'CIC-rearranged sarcoma': 'Diffuse sheets and lobules of round to ovoid cells show mild nuclear pleomorphism, vesicular chromatin, prominent nucleoli and geographic areas of necrosis within a variably myxoid stroma.',
+  'Sarcoma with BCOR genetic alterations': 'Solid sheets and short fascicles of uniform round to ovoid and plump spindle cells with delicate capillary vasculature lie within a variably myxoid matrix.',
+  'Sclerosing epithelioid fibrosarcoma': 'Cords, nests and single-file strands of uniform round to epithelioid cells with clear to pale eosinophilic cytoplasm are embedded within densely hyalinised, sclerotic collagenous stroma.',
+  'Primary malignant giant cell tumour of bone': 'Zones of conventional osteoclast-rich giant cell tumour with uniform mononuclear stromal cells coexist directly with an overt high-grade pleomorphic mononuclear sarcoma.',
+  'Secondary malignant giant cell tumour of bone': 'Sheets and fascicles of markedly atypical, mitotically active pleomorphic spindle and epithelioid sarcomatous cells infiltrate bone at the site of a previously treated giant cell tumour.',
+  'Giant cell tumour of bone': 'Numerous evenly distributed large osteoclast-like multinucleated giant cells lie in a background of uniform oval to plump spindle mononuclear stromal cells.',
+  'Langerhans cell histiocytosis': 'Sheets of oval Langerhans cells with pale eosinophilic cytoplasm and folded, longitudinally grooved coffee-bean nuclei are admixed with abundant eosinophils, lymphocytes, macrophages and multinucleated giant cells.',
+  'Desmoplastic fibroma': 'Long sweeping fascicles of uniform, bland myofibroblastic spindle cells without hyperchromasia or atypical mitoses lie within an abundant dense collagenous stroma infiltrating bone trabeculae.',
   'Conventional chordoma': 'Lobules of cords and nests of epithelioid cells with prominent intracytoplasmic vacuoles (physaliphorous cells) lie within an abundant basophilic myxoid stroma.',
   'Poorly differentiated chordoma': 'Sheets of epithelioid to rhabdoid tumour cells with brisk mitotic activity and necrosis show characteristic loss of SMARCB1 (INI1).',
-  'Giant cell tumour of bone': 'Numerous evenly distributed large osteoclast-like multinucleated giant cells lie in a background of uniform oval to plump spindle mononuclear stromal cells.',
+  'Dedifferentiated chordoma': 'Lobules of conventional vacuolated physaliphorous chordoma cells in myxoid stroma show an abrupt transition to a high-grade spindle and pleomorphic sarcoma.',
+  'Epithelioid haemangioma': 'A lobular proliferation of well-formed capillary-sized vessels is lined by plump epithelioid endothelial cells with amphophilic cytoplasm projecting into vascular lumina, accompanied by stromal eosinophils.',
+  'Pseudomyogenic haemangioendothelioma': 'Loose fascicles and sheets of plump spindle and epithelioid cells with abundant bright eosinophilic cytoplasm resembling rhabdomyoblasts are accompanied by scattered stromal neutrophils.',
+  'Epithelioid haemangioendothelioma': 'Cords, strands and single epithelioid endothelial cells with eosinophilic cytoplasm and intracytoplasmic lumina lie within a distinctive basophilic myxohyaline to chondroid stroma.',
+  'Angiosarcoma': 'Irregular anastomosing vasoformative channels and solid sheets are composed of markedly atypical, pleomorphic epithelioid and spindle endothelial cells with prominent nucleoli and brisk mitotic activity.',
   'Adamantinoma of long bones': 'Nests, cords and basaloid or tubular islands of epithelial cells are embedded in a bland osteofibrous stroma.',
+  'Osteofibrous dysplasia-like adamantinoma': 'Predominant storiform fibro-osseous tissue with woven bone trabeculae rimmed by osteoblasts contains small scattered clusters and delicate strands of bland epithelial cells.',
+  'Dedifferentiated adamantinoma': 'Islands of classic epithelial adamantinoma within osteofibrous stroma transition to a high-grade pleomorphic and spindle-cell sarcomatous component.',
+  'Leiomyosarcoma of bone': 'Intersecting right-angle fascicles of eosinophilic spindle cells with blunt-ended cigar-shaped hyperchromatic nuclei show nuclear pleomorphism and mitotic activity without neoplastic osteoid or chondroid matrix.',
+  'Rhabdomyosarcoma of bone (specify)': 'Sheets and fascicles of primitive round to spindle mesenchymal cells are admixed with differentiating rhabdomyoblasts showing eccentric nuclei and brightly eosinophilic cytoplasm.',
+  'TK-fusion (NTRK, ALK, BRAF) tumour, primary intraosseous (specify)': 'Intersecting fascicles of monomorphic spindle cells infiltrate medullary bone around thin-walled blood vessels with perivascular and stromal hyalinisation.',
   'Undifferentiated pleomorphic sarcoma': 'Sheets and fascicles of markedly pleomorphic spindle and epithelioid cells show brisk mitotic activity without specific osteoid, cartilaginous or other line of differentiation.'
 };
 
+const KEEP_CAP_TYPE_RE = /^(?:Ewing\b|Langerhans\b|CIC\b|TK-fusion\b)/;
+
 export function histologyPara(v) {
   if (stripDot(v.histologyNotes)) return `${stripDot(v.histologyNotes)}.`;
-  const what = lc1(histTypeName(v));
+  const rawName = histTypeName(v);
+  const what = KEEP_CAP_TYPE_RE.test(rawName) ? rawName : lc1(rawName);
   const site = lcw(stripDot(v.site));
   let s = `Sections of the ${site || 'bone'} show ${what}.`;
   const morph = TYPE_MORPH[v.histType || ''] || '';
+  const panelIhc = boneIhcSentence(v);
   const ihc = stripDot(v.ihcText);
-  for (const x of [morph, ihc ? `${uc1(ihc)}.` : '']) if (x) s += ` ${x}`;
+  for (const x of [morph, panelIhc, ihc ? `${uc1(ihc)}.` : '']) if (x) s += ` ${x}`;
   return s;
 }
 
@@ -343,6 +481,7 @@ export function molecular(part) {
   if (v.ewsr1 && v.ewsr1 !== 'Not performed') items.push({ label: 'EWSR1 rearrangement', value: v.ewsr1 });
   if (v.mdm2 && v.mdm2 !== 'Not performed') items.push({ label: 'MDM2 amplification (FISH)', value: v.mdm2 });
   if (v.idh && v.idh !== 'Not performed') items.push({ label: 'IDH1 / IDH2', value: v.idh });
+  if (v.fusionBone && v.fusionBone !== 'Not performed') items.push({ label: 'Gene fusion / mutation study', value: v.fusionBone });
   if (stripDot(v.molecularOther)) items.push({ label: 'Other molecular studies', value: uc1(stripDot(v.molecularOther)) });
   if (!items.length) return '';
   return renderSynoptic([{ heading: 'Molecular studies', items }], '');
@@ -408,7 +547,7 @@ export function diagnosis(part, ctx) {
 
 // ---------- checks ----------
 
-const HIGH_GRADE_BY_DEF = new Set([
+export const HIGH_GRADE_BY_DEF = new Set([
   'Conventional osteosarcoma',
   'Telangiectatic osteosarcoma',
   'Small cell osteosarcoma',
@@ -420,8 +559,11 @@ const HIGH_GRADE_BY_DEF = new Set([
   'Ewing sarcoma',
   'CIC-rearranged sarcoma',
   'Sarcoma with BCOR genetic alterations',
+  'Primary malignant giant cell tumour of bone',
+  'Secondary malignant giant cell tumour of bone',
   'Poorly differentiated chordoma',
   'Dedifferentiated chordoma',
+  'Angiosarcoma',
   'Dedifferentiated adamantinoma',
   'Undifferentiated pleomorphic sarcoma'
 ]);
@@ -449,6 +591,66 @@ export function validate(part, ctx) {
   }
   if (['Parosteal osteosarcoma', 'Low-grade central osteosarcoma'].includes(v.histType || '') && (g === 'G2' || g === 'G3')) {
     warn(`${v.histType} is low grade (G1); if high-grade dedifferentiation is present, select the high-grade transformation option.`, 'histType');
+  }
+
+  // Surrogate IHC & molecular contradiction checks (fire ONLY when panel / FISH / fusion findings are recorded):
+  const t = v.histType || '';
+  const panel = arr(v.bonePanel);
+  const ihcRes = (m) => {
+    if (!panel.includes(m)) return '';
+    const fid = boneResultField(m);
+    return v[fid] || (BONE_LOSS_MARKERS.includes(m) ? 'Loss of nuclear expression' : 'Positive');
+  };
+  const isPos = (m) => ['Positive', 'Focal / patchy positive', 'Weak positive'].includes(ihcRes(m));
+  const fusion = v.fusionBone || 'Not performed';
+
+  if (['Giant cell tumour of bone', 'Primary malignant giant cell tumour of bone', 'Secondary malignant giant cell tumour of bone'].includes(t)) {
+    if (ihcRes('H3.3 G34W') === 'Negative' && fusion !== 'H3-3A (H3F3A) p.G34W / G34 mutation detected') {
+      warn(`${t} with negative H3.3 G34W: check for primary aneurysmal bone cyst (USP6 rearrangement), chondroblastoma, brown tumour of hyperparathyroidism, giant-cell-rich osteosarcoma or rare non-G34W H3-3A variant.`, 'r_bt_H33G34W');
+    }
+    if (fusion === 'USP6 rearrangement detected') {
+      warn(`USP6 rearrangement detected with ${t}: USP6 rearrangement favours primary aneurysmal bone cyst rather than giant cell tumour of bone.`, 'fusionBone');
+    }
+  }
+
+  if (['Conventional chordoma', 'Poorly differentiated chordoma', 'Dedifferentiated chordoma'].includes(t) && ihcRes('Brachyury') === 'Negative') {
+    warn(`${t} with negative brachyury: confirm notochordal lineage and exclude chondrosarcoma, metastatic carcinoma or myoepithelial tumour.`, 'r_bt_Brachyury');
+  }
+  if (t === 'Poorly differentiated chordoma' && ihcRes('INI1') === 'Retained (intact nuclear)') {
+    warn('Poorly differentiated chordoma with retained nuclear INI1 (SMARCB1): poorly differentiated chordoma is characterised by SMARCB1 (INI1) loss; reconsider conventional chordoma or non-notochordal mimic.', 'r_bt_INI1');
+  }
+
+  if (['Parosteal osteosarcoma', 'Parosteal osteosarcoma with high-grade transformation', 'Low-grade central osteosarcoma', 'Low-grade central osteosarcoma with high-grade transformation'].includes(t)) {
+    if (v.mdm2 === 'No amplification detected') {
+      warn(`${t} with no MDM2 amplification detected: consider fibrous dysplasia (GNAS mutation), osteoblastoma (FOS/FOSB rearrangement) or benign fibro-osseous mimic.`, 'mdm2');
+    }
+    if (fusion === 'GNAS activating mutation detected') {
+      warn(`${t} with GNAS activating mutation: GNAS mutation supports fibrous dysplasia rather than low-grade osteosarcoma.`, 'fusionBone');
+    }
+  }
+
+  if (t === 'Ewing sarcoma') {
+    if (ihcRes('CD99') === 'Negative') {
+      warn('Ewing sarcoma with negative CD99: classic Ewing sarcoma shows diffuse membranous CD99; consider CIC-rearranged sarcoma, BCOR-altered sarcoma, small cell osteosarcoma or lymphoma.', 'r_bt_CD99');
+    }
+    if (v.ewsr1 === 'No EWSR1 rearrangement detected') {
+      warn('Ewing sarcoma with no EWSR1 rearrangement detected: consider CIC-rearranged sarcoma, BCOR-altered sarcoma, FUS::ERG Ewing sarcoma or mesenchymal chondrosarcoma.', 'ewsr1');
+    }
+    if (['CIC::DUX4 rearrangement detected', 'BCOR::CCNB3 or BCOR alteration detected', 'EWSR1::NFATC2 or FUS::NFATC2 fusion detected', 'HEY1::NCOA2 fusion detected'].includes(fusion)) {
+      warn(`Ewing sarcoma selected with ${fusion}: WHO 5th edition classifies CIC, BCOR, EWSR1::non-ETS and HEY1::NCOA2 sarcomas as distinct entities.`, 'fusionBone');
+    }
+  }
+
+  if (t === 'Sclerosing epithelioid fibrosarcoma' && ihcRes('MUC4') === 'Negative') {
+    warn('Sclerosing epithelioid fibrosarcoma with negative MUC4: confirm EWSR1::CREB3L1 / FUS::CREB3L2 rearrangement and exclude osteosarcoma or metastatic carcinoma.', 'r_bt_MUC4');
+  }
+
+  if (['Adamantinoma of long bones', 'Osteofibrous dysplasia-like adamantinoma', 'Dedifferentiated adamantinoma'].includes(t)) {
+    const anyCkNeg = ihcRes('AE1/AE3') === 'Negative' || ihcRes('MNF116') === 'Negative';
+    const anyCkPos = isPos('AE1/AE3') || isPos('MNF116');
+    if (anyCkNeg && !anyCkPos) {
+      warn(`${t} with negative pan-cytokeratin (AE1/AE3 / MNF116): epithelial cells in adamantinoma are cytokeratin positive; exclude osteofibrous dysplasia or fibrous dysplasia.`, ihcRes('AE1/AE3') === 'Negative' ? 'r_bt_AE1AE3' : 'r_bt_MNF116');
+    }
   }
 
   // Treatment effect vs preresection therapy:

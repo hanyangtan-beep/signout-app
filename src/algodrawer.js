@@ -1,12 +1,19 @@
 /**
  * Shared Layout-B Slide-over Subspecialty Diagnostic Algorithm Drawer (`#cns-algo-drawer`).
  *
- * Powers all 5 algorithmic workstations:
+ * Powers all 12 algorithmic workstations:
  *   - `cns_tumour`          (`src/cnsalgo.js`)
  *   - `lymphoma_node`       (`src/lymphomaalgo.js`)
  *   - `soft_tissue_sarcoma` (`src/softtissuealgo.js`)
  *   - `renal_biopsy`        (`src/renalalgo.js`)
  *   - `liver_biopsy`        (`src/liveralgo.js`)
+ *   - `skin_inflammatory`   (`src/skinalgo.js`)
+ *   - `liver_lesion_biopsy` (`src/cupalgo.js`)
+ *   - `peritoneal_nodule`   (`src/cupalgo.js`)
+ *   - `lymph_node`          (`src/cupalgo.js`)
+ *   - `bone_tumour`         (`src/bonealgo.js`)
+ *   - `salivary_carcinoma`  (`src/salivaryalgo.js`)
+ *   - `salivary_benign`     (`src/salivaryalgo.js`)
  *
  * Docked over the right-hand Report column (closed by default; opened via `Algorithm` / `Alt+A`,
  * dismissed via `Report ×` or `Esc`) so the middle Histology form stays 100% stationary and
@@ -25,6 +32,13 @@ export const ALGO_TEMPLATE_IDS = Object.freeze([
   'soft_tissue_sarcoma',
   'renal_biopsy',
   'liver_biopsy',
+  'skin_inflammatory',
+  'liver_lesion_biopsy',
+  'peritoneal_nodule',
+  'lymph_node',
+  'bone_tumour',
+  'salivary_carcinoma',
+  'salivary_benign',
 ]);
 
 export function isAlgoTemplate(schemaOrId) {

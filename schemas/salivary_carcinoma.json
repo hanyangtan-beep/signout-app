@@ -700,6 +700,445 @@
    }
   },
   {
+   "id": "morphArch",
+   "label": "Dominant architectural / cytological pattern",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "",
+   "options": [
+    "",
+    "Mucinous, intermediate & squamoid (cystic/solid)",
+    "Biphasic cribriform / tubular basaloid",
+    "Serous acinar / microcystic / secretory",
+    "High-grade apocrine / comedo-cribriform",
+    "Clear-cell predominant",
+    "Myoepithelial / polymorphous / targetoid",
+    "Oncocytic / eosinophilic",
+    "Carcinoma arising in pleomorphic adenoma"
+   ],
+   "optionLabels": {
+    "": "Auto / from histologic type"
+   }
+  },
+  {
+   "id": "salPanel",
+   "label": "Immunohistochemistry panel",
+   "group": "Histology & Grade",
+   "type": "multiselect",
+   "default": [],
+   "options": [
+    "DOG1",
+    "SOX10",
+    "S100",
+    "Pan-TRK",
+    "GCDFP-15",
+    "p63",
+    "p40",
+    "Calponin",
+    "SMA",
+    "CD117",
+    "AR",
+    "HER2",
+    "GATA3",
+    "CK7",
+    "CK5/6",
+    "AE1/AE3",
+    "Beta-catenin",
+    "EBER ISH",
+    "Synaptophysin",
+    "Chromogranin A",
+    "p53",
+    "Ki-67"
+   ]
+  },
+  {
+   "id": "r_sal_DOG1",
+   "label": "DOG1",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "DOG1"
+   }
+  },
+  {
+   "id": "r_sal_SOX10",
+   "label": "SOX10",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "SOX10"
+   }
+  },
+  {
+   "id": "r_sal_S100",
+   "label": "S100",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "S100"
+   }
+  },
+  {
+   "id": "r_sal_PanTRK",
+   "label": "Pan-TRK",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "Pan-TRK"
+   }
+  },
+  {
+   "id": "r_sal_GCDFP15",
+   "label": "GCDFP-15",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "GCDFP-15"
+   }
+  },
+  {
+   "id": "r_sal_p63",
+   "label": "p63",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "p63"
+   }
+  },
+  {
+   "id": "r_sal_p40",
+   "label": "p40",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "p40"
+   }
+  },
+  {
+   "id": "r_sal_Calponin",
+   "label": "Calponin",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "Calponin"
+   }
+  },
+  {
+   "id": "r_sal_SMA",
+   "label": "SMA",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "SMA"
+   }
+  },
+  {
+   "id": "r_sal_CD117",
+   "label": "CD117",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "CD117"
+   }
+  },
+  {
+   "id": "r_sal_AR",
+   "label": "AR",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "AR"
+   }
+  },
+  {
+   "id": "r_sal_HER2",
+   "label": "HER2",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "HER2"
+   }
+  },
+  {
+   "id": "r_sal_GATA3",
+   "label": "GATA3",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "GATA3"
+   }
+  },
+  {
+   "id": "r_sal_CK7",
+   "label": "CK7",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "CK7"
+   }
+  },
+  {
+   "id": "r_sal_CK56",
+   "label": "CK5/6",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "CK5/6"
+   }
+  },
+  {
+   "id": "r_sal_AE1AE3",
+   "label": "AE1/AE3",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "AE1/AE3"
+   }
+  },
+  {
+   "id": "r_sal_BetaCatenin",
+   "label": "Beta-catenin",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "Beta-catenin"
+   }
+  },
+  {
+   "id": "r_sal_EBERISH",
+   "label": "EBER ISH",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "EBER ISH"
+   }
+  },
+  {
+   "id": "r_sal_Synaptophysin",
+   "label": "Synaptophysin",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "Synaptophysin"
+   }
+  },
+  {
+   "id": "r_sal_ChromograninA",
+   "label": "Chromogranin A",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "Chromogranin A"
+   }
+  },
+  {
+   "id": "r_sal_p53",
+   "label": "p53",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "p53"
+   }
+  },
+  {
+   "id": "r_sal_Ki67",
+   "label": "Ki-67",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "salPanel",
+    "is": "Ki-67"
+   }
+  },
+  {
+   "id": "mucinStain",
+   "label": "Mucin special stain (AB-PAS / mucicarmine)",
+   "group": "Histology & Grade",
+   "type": "select",
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Positive (intracytoplasmic mucocytes)",
+    "Positive (luminal / extracellular only)",
+    "Negative"
+   ]
+  },
+  {
    "id": "ihcText",
    "label": "Immunohistochemistry / molecular",
    "group": "Histology & Grade",
@@ -869,6 +1308,30 @@
     "Tumour necrosis"
    ],
    "default": []
+  },
+  {
+   "id": "fusionSalivary",
+   "label": "Gene fusion / molecular study",
+   "group": "Additional & Molecular",
+   "type": "select",
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Pending",
+    "CRTC1::MAML2 or CRTC3::MAML2 fusion detected",
+    "MYB::NFIB or MYBL1::NFIB fusion detected",
+    "ETV6::NTRK3 or ETV6::RET fusion detected",
+    "NR4A3 rearrangement / overexpression detected",
+    "EWSR1::ATF1 fusion detected",
+    "PRKD1 / PRKD2 / PRKD3 alteration detected",
+    "MEF2C::SS18 fusion detected",
+    "PLAG1 or HMGA2 rearrangement detected",
+    "HRAS activating mutation detected",
+    "RET or NTRK fusion (intraductal carcinoma) detected",
+    "CTNNB1 activating mutation detected",
+    "AKT1 p.E17K mutation detected",
+    "No pathogenic fusion or mutation detected"
+   ]
   },
   {
    "id": "additionalNotes",
