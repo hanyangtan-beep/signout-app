@@ -267,6 +267,111 @@ export function dxType(v) {
   return v.recurrent === true ? `Recurrent ${s}` : s;
 }
 
+// ---------- QMH immunohistochemistry panel ----------
+
+export const ST_MARKERS = Object.freeze([
+  ['SMA', 'SMA'],
+  ['Desmin', 'Desmin'],
+  ['Caldesmon', 'Caldesmon'],
+  ['Myogenin', 'Myogenin'],
+  ['MyoD1', 'MyoD1'],
+  ['STAT6', 'STAT6'],
+  ['MUC4', 'MUC4'],
+  ['SS18-SSX', 'SS18SSX'],
+  ['DDIT3', 'DDIT3'],
+  ['H3K27me3', 'H3K27me3'],
+  ['INI1', 'INI1'],
+  ['SMARCA4', 'SMARCA4'],
+  ['SOX10', 'SOX10'],
+  ['S100', 'S100'],
+  ['CD34', 'CD34'],
+  ['CD31', 'CD31'],
+  ['ERG', 'ERG'],
+  ['HHV8', 'HHV8'],
+  ['CD99', 'CD99'],
+  ['BCOR', 'BCOR'],
+  ['WT1', 'WT1'],
+  ['Pan-TRK', 'PanTRK'],
+  ['ALK', 'ALK'],
+  ['Beta-catenin', 'BetaCatenin'],
+  ['CD117', 'CD117'],
+  ['DOG1', 'DOG1'],
+  ['Cathepsin K', 'CathepsinK'],
+  ['AE1/AE3', 'AE1AE3'],
+  ['EMA', 'EMA']
+]);
+
+export const ST_LOSS_MARKERS = Object.freeze(['H3K27me3', 'INI1', 'SMARCA4']);
+
+const ST_MARKER_KEYS = new Map(ST_MARKERS);
+const ST_PROSE_NAME = {
+  Desmin: 'desmin',
+  Caldesmon: 'caldesmon',
+  Myogenin: 'myogenin',
+  'Pan-TRK': 'pan-TRK',
+  'Beta-catenin': 'beta-catenin',
+  'Cathepsin K': 'cathepsin K'
+};
+
+export function stResultField(marker) {
+  const hit = ST_MARKERS.find(([m, k]) => m === marker || k === marker);
+  return hit ? `r_st_${hit[1]}` : '';
+}
+
+export function stIhcSentence(v = {}) {
+  const selected = [...new Set(arr(v.stPanel))].filter((m) => ST_MARKER_KEYS.has(m));
+  if (!selected.length) return '';
+  const pos = [];
+  const focal = [];
+  const neg = [];
+  const loss = [];
+  const mosaic = [];
+  const retained = [];
+
+  for (const m of selected) {
+    const fid = stResultField(m);
+    const isLossMarker = ST_LOSS_MARKERS.includes(m);
+    const res = v[fid] || (isLossMarker ? 'Loss of nuclear expression' : 'Positive');
+    const prose = ST_PROSE_NAME[m] || m;
+    if (isLossMarker) {
+      if (res === 'Loss of nuclear expression') loss.push(prose);
+      else if (res === 'Mosaic / partial loss') mosaic.push(prose);
+      else if (res === 'Retained nuclear expression') retained.push(prose);
+    } else if (res === 'Positive') {
+      pos.push(prose);
+    } else if (res === 'Focal / patchy positive') {
+      focal.push(prose);
+    } else if (res === 'Negative') {
+      neg.push(prose);
+    }
+  }
+
+  const mainClauses = [];
+  if (pos.length) mainClauses.push(`positive for ${listJoin(pos)}`);
+  if (focal.length) mainClauses.push(`focally positive for ${listJoin(focal)}`);
+  if (neg.length) mainClauses.push(`negative for ${listJoin(neg)}`);
+
+  const tailClauses = [];
+  if (loss.length) tailClauses.push(`loss of nuclear ${listJoin(loss)} expression`);
+  if (mosaic.length) tailClauses.push(`mosaic loss of nuclear ${listJoin(mosaic)} expression`);
+  if (retained.length) tailClauses.push(`retained nuclear ${listJoin(retained)} expression`);
+
+  if (!mainClauses.length && !tailClauses.length) return '';
+  if (!mainClauses.length) return `On immunohistochemistry, the tumour cells show ${listJoin(tailClauses)}.`;
+
+  let mainStr = mainClauses[0];
+  if (mainClauses.length === 2) {
+    const sep = mainClauses.some((c) => c.includes(' and ')) ? ', and ' : ' and ';
+    mainStr = `${mainClauses[0]}${sep}${mainClauses[1]}`;
+  } else if (mainClauses.length >= 3) {
+    mainStr = `${mainClauses.slice(0, -1).join(', ')}, and ${mainClauses[mainClauses.length - 1]}`;
+  }
+
+  return tailClauses.length
+    ? `On immunohistochemistry, the tumour cells are ${mainStr}, with ${listJoin(tailClauses)}.`
+    : `On immunohistochemistry, the tumour cells are ${mainStr}.`;
+}
+
 // What is seen, by type, in the words of the user's reports where there is one (docs/reference/soft-tissue-sources.md).
 export const MORPH = {
   [UPS]: 'The tumour is composed of pleomorphic spindle and polygonal cells arranged in sheets and short, haphazard fascicles. The tumour cells have enlarged, hyperchromatic nuclei with bizarre and multinucleated forms.',
@@ -276,7 +381,35 @@ export const MORPH = {
   [PLPS]: 'The tumour is composed of sheets of pleomorphic spindle and polygonal cells with bizarre and multinucleated forms, among which are scattered pleomorphic, multivacuolated lipoblasts with scalloped nuclei.',
   [LMS]: 'The tumour is composed of spindle cells arranged in interlacing fascicles, with eosinophilic cytoplasm and elongated nuclei showing nuclear pleomorphism and coarse chromatin.',
   [MFS]: 'The tumour is composed of atypical spindle and stellate cells with hyperchromatic nuclei in a myxoid stroma with elongated, curvilinear blood vessels.',
-  [SYNOVIAL]: 'The tumour contains uniform spindle cells arranged in fascicles, with ovoid, overlapping nuclei and scanty cytoplasm.'
+  [SYNOVIAL]: 'The tumour contains uniform spindle cells arranged in fascicles, with ovoid, overlapping nuclei and scanty cytoplasm.',
+  'Solitary fibrous tumour': 'The tumour is composed of uniform ovoid to spindle cells arranged in a patternless architecture around branching, thin-walled, staghorn-shaped blood vessels within a variably collagenous stroma.',
+  'Malignant peripheral nerve sheath tumour, NOS': 'The tumour is composed of spindle cells with tapered, buckled, hyperchromatic nuclei arranged in alternating hypercellular and hypocellular myxoid fascicles with a herringbone architecture.',
+  'Malignant Triton tumour': 'The tumour is composed of alternating cellular and hypocellular fascicles of atypical spindle cells with tapered hyperchromatic nuclei, admixed with scattered rhabdomyoblasts showing abundant brightly eosinophilic cytoplasm.',
+  'Low-grade fibromyxoid sarcoma': 'The tumour is composed of bland spindle cells with uniform ovoid nuclei arranged in whirling growth patterns within alternating collagenous and abrupt myxoid zones containing arcades of small blood vessels.',
+  'Sclerosing epithelioid fibrosarcoma': 'The tumour is composed of cords, nests and single-file arrays of uniform round to epithelioid cells with clear to eosinophilic cytoplasm embedded within densely hyalinised, sclerotic collagenous stroma.',
+  'Dermatofibrosarcoma protuberans': 'The tumour is composed of uniform slender spindle cells arranged in a prominent storiform architecture, infiltrating subcutaneous adipose tissue in a characteristic honeycomb pattern.',
+  'Fibrosarcomatous dermatofibrosarcoma protuberans': 'The tumour shows areas of storiform uniform spindle-cell proliferation transitioning to cellular, mitotically active herringbone fascicles of atypical spindle cells.',
+  'Desmoid-type fibromatosis': 'The tumour is composed of uniform, bland myofibroblastic spindle cells arranged in long sweeping fascicles within a collagenous stroma containing thin-walled blood vessels, infiltrating adjacent soft tissue at the periphery.',
+  'Inflammatory myofibroblastic tumour': 'The tumour is composed of plump myofibroblastic spindle cells with vesicular nuclei arranged in loose fascicles within an oedematous to collagenous stroma containing a prominent lymphoplasmacytic and eosinophilic infiltrate.',
+  'Adult fibrosarcoma': 'The tumour is composed of monomorphic spindle cells with tapered nuclei and scant cytoplasm arranged in intersecting herringbone fascicles within variably collagenous stroma.',
+  'Angiosarcoma, NOS': 'The tumour is composed of irregular, anastomosing vascular channels dissecting through collagen bundles and lined by multilayered, pleomorphic, hyperchromatic endothelial cells, with solid cellular areas and extravasated red blood cells.',
+  'Epithelioid angiosarcoma': 'The tumour is composed of sheets and vasoformative nests of large, atypical epithelioid endothelial cells with abundant eosinophilic cytoplasm, vesicular nuclei, prominent nucleoli and intracytoplasmic lumina containing red blood cells.',
+  'Epithelioid haemangioendothelioma, NOS': 'The tumour is composed of cords, strands and small nests of epithelioid endothelial cells with eosinophilic cytoplasm and intracytoplasmic vacuoles embedded within a distinctive myxohyaline stroma.',
+  'Epithelioid haemangioendothelioma with WWTR1::CAMTA1 fusion': 'The tumour is composed of cords and single cells of epithelioid endothelial cells with intracytoplasmic blister-like lumina set within a chondromyxoid to hyalinised stroma.',
+  'Epithelioid haemangioendothelioma with YAP1::TFE3 fusion': 'The tumour is composed of nests and well-formed vasoformative channels lined by large epithelioid endothelial cells with voluminous eosinophilic cytoplasm and vesicular nuclei.',
+  'Kaposi sarcoma': 'The tumour is composed of intersecting fascicles of uniform spindle cells forming slit-like vascular spaces containing extravasated erythrocytes, accompanied by hyaline globules, haemosiderin deposition and a peripheral plasma-cell infiltrate.',
+  'Epithelioid sarcoma, distal (classic) type': 'The tumour is composed of coalescing nodules of uniform polygonal epithelioid and plump spindle cells with abundant eosinophilic cytoplasm surrounding central geographic necrosis, mimicking a necrobiotic granulomatous process.',
+  'Epithelioid sarcoma, proximal (large cell) type': 'The tumour is composed of sheets of large pleomorphic epithelioid cells with vesicular nuclei, prominent macronucleoli and frequent rhabdoid paranuclear eosinophilic inclusions.',
+  'Alveolar soft part sarcoma': 'The tumour is composed of uniform organoid and pseudoalveolar nests of large polygonal cells with abundant granular eosinophilic cytoplasm, vesicular nuclei and prominent central nucleoli, separated by a delicate sinusoidal capillary network.',
+  'Clear cell sarcoma of soft tissue': 'The tumour is composed of uniform nests and short fascicles of polygonal to fusiform cells with clear to pale eosinophilic cytoplasm, vesicular nuclei and prominent basophilic nucleoli, separated by dense fibrous septa, with scattered wreath-like multinucleated giant cells.',
+  'Extraskeletal myxoid chondrosarcoma': 'The tumour is composed of multinodular lobules of uniform ovoid to short spindle cells with eosinophilic cytoplasm arranged in anastomosing cords, trabeculae and reticular networks within abundant myxoid matrix.',
+  'Embryonal rhabdomyosarcoma': 'The tumour is composed of alternating cellular and myxoid zones of primitive round to spindle mesenchymal cells admixed with differentiating rhabdomyoblasts showing eccentric nuclei and brightly eosinophilic fibrillary cytoplasm.',
+  'Alveolar rhabdomyosarcoma': 'The tumour is composed of fibrovascular septa partitioning nests of primitive round cells with hyperchromatic nuclei and scant eosinophilic cytoplasm, showing central discohesion creating a pseudoalveolar architecture and scattered multinucleated wreath-like rhabdomyoblasts.',
+  'Pleomorphic rhabdomyosarcoma': 'The tumour is composed of sheets and haphazard fascicles of large, bizarre pleomorphic polygonal, racquet-shaped and strap-like rhabdomyoblasts with abundant deeply eosinophilic cytoplasm.',
+  'Spindle cell / sclerosing rhabdomyosarcoma, NOS': 'The tumour is composed of cellular intersecting fascicles of atypical spindle cells and cords or microalveolar nests embedded within prominent hyalinised, pseudovascular sclerosing collagenous stroma.',
+  'Extraskeletal Ewing sarcoma': 'The tumour is composed of lobular sheets of uniform small round cells with finely dispersed chromatin, inconspicuous nucleoli and scant clear to pale cytoplasm.',
+  'Desmoplastic small round cell tumour': 'The tumour is composed of sharply demarcated nests of uniform small round hyperchromatic cells with scant cytoplasm embedded within an abundant desmoplastic fibroblastic stroma.',
+  'Extrarenal rhabdoid tumour': 'The tumour is composed of discohesive sheets of large polygonal cells with eccentric vesicular nuclei, prominent eosinophilic nucleoli and globular paranuclear hyaline cytoplasmic inclusions.'
 };
 MORPH[WDLPS] = MORPH[ALT];
 export const WD_COMPONENT = 'The dedifferentiated liposarcoma is surrounded by well-differentiated liposarcoma, comprising adipocytes that vary in size, separated by fibrous septa containing atypical stromal cells with hyperchromatic nuclei.';
@@ -301,6 +434,8 @@ export function histologyPara(v) {
     if (p === 0) bits.push('No hypercellular (round cell) areas are seen.');
     else if (p !== null) bits.push(`Hypercellular (round cell) areas account for about ${fmt(p)}% of the tumour.`);
   }
+  const panelIhc = stIhcSentence(v);
+  if (panelIhc) bits.push(panelIhc);
   const ihc = stripDot(v.ihcText);
   if (ihc) bits.push(`${uc1(ihc)}.`);
   for (const x of bits) if (x) s += ` ${x}`;
@@ -367,6 +502,68 @@ export function gradeItem(v) {
     { label: 'Mitotic rate', value: `${mitoticText(v)} (score ${f.mitotic.score})` },
     { label: 'Tumour necrosis', value: necrosisText(f) }
   ] };
+}
+
+/**
+ * Modified 4-variable Demicco metastasis risk score for solitary fibrous tumour (Demicco et al., Mod Pathol 2017;
+ * CAP Soft Tissue 4.2.0.0, Note F, Table 3): age (<55 = 0, >=55 = 1) + tumour size (<5 cm = 0, 5 to <10 cm = 1,
+ * 10 to <15 cm = 2, >=15 cm = 3) + mitotic count (0 = 0, 1-3 / 10 HPF = 1, >=4 / 10 HPF = 2) + tumour necrosis
+ * (<10% = 0, >=10% = 1). Score 0-3 Low, 4-5 Intermediate, 6-7 High risk. Surfaced in Checks / Algorithm only.
+ */
+export function demiccoRisk(v = {}) {
+  const age = num(v.patientAge);
+  const mm = S.sizeMm(v);
+  const sizeCm = mm !== null ? Math.round((mm / 10) * 100) / 100 : null;
+  const mitCount = S.mitoticCount(v);
+  const perMm2 = v.mitoticUnit === S.MITOTIC_UNITS[1];
+  const necPct = num(v.necrosisPct);
+  const necOpt = v.necrosis || '';
+
+  const ageScore = age === null ? null : (age >= 55 ? 1 : 0);
+  const sizeScore = mm === null ? null : (mm >= 150 ? 3 : mm >= 100 ? 2 : mm >= 50 ? 1 : 0);
+  const mitoticScore = mitCount === null ? null : (
+    mitCount === 0 ? 0 : (perMm2 ? (mitCount >= 2 ? 2 : 1) : (mitCount >= 4 ? 2 : 1))
+  );
+
+  let necrosisScore = null;
+  let missingNecLabel = 'tumour necrosis';
+  let missingNecField = 'necrosis';
+  if (necPct !== null) {
+    necrosisScore = necPct >= 10 ? 1 : 0;
+  } else if (necOpt === 'No tumour necrosis') {
+    necrosisScore = 0;
+  } else if (necOpt === '50% or more tumour necrosis') {
+    necrosisScore = 1;
+  } else if (necOpt === 'Less than 50% tumour necrosis') {
+    missingNecLabel = 'tumour necrosis percentage (<10% vs >=10%)';
+    missingNecField = 'necrosisPct';
+  }
+
+  const missing = [];
+  if (ageScore === null) missing.push(['patient age', 'patientAge']);
+  if (sizeScore === null) missing.push(['tumour size', 'tumourSizeMm']);
+  if (mitoticScore === null) missing.push(['mitotic count', 'mitoticCount']);
+  if (necrosisScore === null) missing.push([missingNecLabel, missingNecField]);
+
+  const complete = missing.length === 0;
+  const score = complete ? (ageScore + sizeScore + mitoticScore + necrosisScore) : null;
+  const risk = score === null ? '' : (score >= 6 ? 'High' : score >= 4 ? 'Intermediate' : 'Low');
+
+  return {
+    complete,
+    score,
+    maxScore: 7,
+    risk,
+    riskLower: risk.toLowerCase(),
+    sizeCm,
+    components: {
+      age: ageScore,
+      size: sizeScore,
+      mitotic: mitoticScore,
+      necrosis: necrosisScore
+    },
+    missing
+  };
 }
 
 // ---------- margins ----------
@@ -575,6 +772,8 @@ export function molecular(part, ctx) {
   if (m !== 'Not performed') items.push({ label: 'MDM2 amplification (FISH)', value: m });
   const d = v.ddit3 || 'Not performed';
   if (d !== 'Not performed') items.push({ label: 'DDIT3 / FUS rearrangement (FISH)', value: d });
+  const fs = v.fusionStudy || 'Not performed';
+  if (fs !== 'Not performed') items.push({ label: 'Gene fusion / molecular study', value: fs });
   if (stripDot(v.ancillaryOther)) items.push({ label: 'Other ancillary studies', value: uc1(stripDot(v.ancillaryOther)) });
   return items.length ? renderSynoptic([{ heading: 'Ancillary studies', items }], lettered(part, ctx) ? `(${part.label})` : '') : '';
 }
@@ -611,6 +810,85 @@ export function diagnosis(part, ctx) {
 // ---------- checks ----------
 
 const CAP_REPEAT = 'CAP: "If the mitotic rate is close to the cutoff between mitotic scores, the count should be repeated."';
+
+const FUSION_EXPECTED = Object.freeze({
+  'NAB2::STAT6 fusion detected': {
+    types: ['Solitary fibrous tumour'],
+    label: 'solitary fibrous tumour'
+  },
+  'SS18::SSX rearrangement detected': {
+    types: ['Synovial sarcoma'],
+    label: 'synovial sarcoma'
+  },
+  'FUS::CREB3L2 / CREB3L1 rearrangement detected': {
+    types: ['Low-grade fibromyxoid sarcoma', 'Sclerosing epithelioid fibrosarcoma'],
+    label: 'low-grade fibromyxoid sarcoma or sclerosing epithelioid fibrosarcoma'
+  },
+  'EWSR1::CREB3L1 rearrangement detected': {
+    types: ['Sclerosing epithelioid fibrosarcoma', 'Low-grade fibromyxoid sarcoma'],
+    label: 'sclerosing epithelioid fibrosarcoma or low-grade fibromyxoid sarcoma'
+  },
+  'COL1A1::PDGFB fusion detected': {
+    types: ['Dermatofibrosarcoma protuberans', 'Fibrosarcomatous dermatofibrosarcoma protuberans', 'Giant cell fibroblastoma'],
+    label: 'dermatofibrosarcoma protuberans or giant cell fibroblastoma'
+  },
+  'WWTR1::CAMTA1 fusion detected': {
+    types: ['Epithelioid haemangioendothelioma with WWTR1::CAMTA1 fusion', 'Epithelioid haemangioendothelioma, NOS'],
+    label: 'epithelioid haemangioendothelioma with WWTR1::CAMTA1 fusion'
+  },
+  'YAP1::TFE3 fusion detected': {
+    types: ['Epithelioid haemangioendothelioma with YAP1::TFE3 fusion', 'Epithelioid haemangioendothelioma, NOS'],
+    label: 'epithelioid haemangioendothelioma with YAP1::TFE3 fusion'
+  },
+  'ASPSCR1::TFE3 fusion detected': {
+    types: ['Alveolar soft part sarcoma', 'PEComa, TFE3 rearranged'],
+    label: 'alveolar soft part sarcoma or TFE3-rearranged PEComa'
+  },
+  'EWSR1::ATF1 / CREB1 rearrangement detected': {
+    types: ['Clear cell sarcoma of soft tissue', 'Angiomatoid fibrous histiocytoma'],
+    label: 'clear cell sarcoma of soft tissue or angiomatoid fibrous histiocytoma'
+  },
+  'NR4A3 rearrangement detected': {
+    types: ['Extraskeletal myxoid chondrosarcoma'],
+    label: 'extraskeletal myxoid chondrosarcoma'
+  },
+  'PAX3::FOXO1 / PAX7::FOXO1 fusion detected': {
+    types: ['Alveolar rhabdomyosarcoma'],
+    label: 'alveolar rhabdomyosarcoma'
+  },
+  'MYOD1 p.L122R mutation detected': {
+    types: ['Spindle cell / sclerosing rhabdomyosarcoma with MYOD1 mutation', 'Spindle cell / sclerosing rhabdomyosarcoma, NOS'],
+    label: 'spindle cell / sclerosing rhabdomyosarcoma with MYOD1 mutation'
+  },
+  'EWSR1::FLI1 / ERG rearrangement detected': {
+    types: ['Extraskeletal Ewing sarcoma'],
+    label: 'extraskeletal Ewing sarcoma'
+  },
+  'EWSR1::WT1 fusion detected': {
+    types: ['Desmoplastic small round cell tumour'],
+    label: 'desmoplastic small round cell tumour'
+  },
+  'CIC::DUX4 rearrangement detected': {
+    types: ['CIC-rearranged sarcoma'],
+    label: 'CIC-rearranged sarcoma'
+  },
+  'BCOR rearrangement / internal tandem duplication detected': {
+    types: ['Sarcoma with BCOR genetic alterations'],
+    label: 'sarcoma with BCOR genetic alterations'
+  },
+  'ALK rearrangement detected': {
+    types: ['Inflammatory myofibroblastic tumour', 'Epithelioid inflammatory myofibroblastic sarcoma', 'ALK fusion tumour, NOS'],
+    label: 'inflammatory myofibroblastic tumour or ALK fusion tumour'
+  },
+  'NTRK1/2/3 fusion detected': {
+    types: ['NTRK 1/2/3 fusion tumour', 'Infantile fibrosarcoma'],
+    label: 'NTRK fusion tumour or infantile fibrosarcoma'
+  },
+  'CTNNB1 mutation detected': {
+    types: ['Desmoid-type fibromatosis'],
+    label: 'desmoid-type fibromatosis'
+  }
+});
 
 export function validate(part, ctx) {
   const v = part.values;
@@ -653,6 +931,15 @@ export function validate(part, ctx) {
   if (f.mode === 'high by definition') info(`CAP (Note G): ${lc1(t)} is high grade by definition and takes no FNCLCC grade; the stage group reads it as high grade.`, 'gradeMode');
   if (S.hadTherapy(v) && f.mode === 'fnclcc') info('Preresection therapy is recorded: CAP notes that an adequate sample for accurate grading "is not always available ... in tumors previously treated with radiation or chemotherapy" (Note G), and "In problematic cases, the grade of the pretreatment specimen (if available) should take precedence" (Note D).', 'gradeMode');
   if (v.gradeMode === 'Not graded' && t && S.differentiation({ histType: t }) && f.mode === 'not graded') info(`Not graded is chosen, but ${lc1(t)} takes an FNCLCC grade (CAP, Note G); the stage group needs it.`, 'gradeMode');
+  // Solitary fibrous tumour modified 4-variable Demicco risk model (only when patientAge is recorded).
+  if (t === SFT && String(v.patientAge ?? '').trim() !== '') {
+    const dr = demiccoRisk(v);
+    if (dr.complete) {
+      info(`Solitary fibrous tumour, modified Demicco 4-variable metastasis risk score: ${dr.score}/7 (${dr.risk} risk; age ${dr.components.age}, size ${dr.components.size}, mitoses ${dr.components.mitotic}, necrosis ${dr.components.necrosis}; Low 0-3, Intermediate 4-5, High 6-7).`, 'patientAge');
+    } else if (dr.missing.length) {
+      info(`Solitary fibrous tumour, modified Demicco risk model incomplete: record ${listJoin(dr.missing.map(([l]) => l))} to compute the 4-variable metastasis risk score (0-7).`, dr.missing[0][1]);
+    }
+  }
   // Staging (CAP, Note F).
   if (NOT_STAGED.includes(t)) info(`CAP (Note F): AJCC staging is not considered clinically relevant for ${lc1(t)}; the pTNM still prints while the block is on.`, 'histType');
   if (v.siteGroup === S.SITE.HN && RMS_HN.includes(t)) info(`CAP (Note F): AJCC staging is not considered clinically relevant for head and neck ${lc1(t)}.`, 'histType');
@@ -682,6 +969,29 @@ export function validate(part, ctx) {
   if (t === MLPS && ddit3 === 'No DDIT3 or FUS rearrangement detected') warn('No DDIT3 or FUS rearrangement in a myxoid liposarcoma: review the type.', 'ddit3');
   if (t === MLPS && num(v.hypercellularPct) === null) info('Myxoid liposarcoma: record the percentage of hypercellular (round cell) areas (CAP). The WHO 5th edition makes the tumour high grade when they exceed 5%, and the differentiation score follows it.', 'hypercellularPct');
   if (t === DDLPS && !v.wdComponent) info('Dedifferentiated liposarcoma: record whether a well-differentiated component is present.', 'wdComponent');
+  // QMH surrogate IHC & gene-fusion consistency checks (active only when stPanel / fusionStudy is populated).
+  const panel = arr(v.stPanel);
+  if (panel.length) {
+    const stRes = (m) => (panel.includes(m) ? (v[stResultField(m)] || (ST_LOSS_MARKERS.includes(m) ? 'Loss of nuclear expression' : 'Positive')) : '');
+    const isPos = (m) => ['Positive', 'Focal / patchy positive'].includes(stRes(m));
+    const isNeg = (m) => stRes(m) === 'Negative';
+
+    if (t === SFT && isNeg('STAT6')) warn('Solitary fibrous tumour with negative STAT6 immunohistochemistry: diffuse nuclear STAT6 expression (NAB2::STAT6 surrogate) is expected in >95% of cases (dedifferentiated SFT may lose STAT6). Confirm NAB2::STAT6 fusion or review the type.', 'r_st_STAT6');
+    if (t === 'Low-grade fibromyxoid sarcoma' && isNeg('MUC4')) warn('Low-grade fibromyxoid sarcoma with negative MUC4 immunohistochemistry: strong diffuse cytoplasmic MUC4 expression is expected in >95% of cases. Confirm FUS::CREB3L2 / CREB3L1 rearrangement or review the type.', 'r_st_MUC4');
+    if (t === SYNOVIAL && isNeg('SS18-SSX')) warn('Synovial sarcoma with negative SS18-SSX fusion-specific immunohistochemistry: confirm with SS18 rearrangement testing or review the type.', 'r_st_SS18SSX');
+    if (/^Epithelioid sarcoma/.test(t) && stRes('INI1') === 'Retained nuclear expression') warn('Epithelioid sarcoma with retained nuclear INI1 (SMARCB1) expression: >90% of distal and proximal epithelioid sarcomas show complete loss of nuclear INI1 expression. Review the diagnosis.', 'r_st_INI1');
+    if (t === 'Extrarenal rhabdoid tumour' && stRes('INI1') === 'Retained nuclear expression' && stRes('SMARCA4') !== 'Loss of nuclear expression') warn('Extrarenal rhabdoid tumour with retained nuclear INI1 expression: loss of INI1 (SMARCB1) or rarely SMARCA4 (BRG1) defines rhabdoid tumour. Review the diagnosis.', 'r_st_INI1');
+    if (t === 'Dermatofibrosarcoma protuberans' && isNeg('CD34')) warn('Dermatofibrosarcoma protuberans with negative CD34 immunohistochemistry: classic DFSP is diffusely CD34 positive. Confirm COL1A1::PDGFB fusion or review the type.', 'r_st_CD34');
+    if (t === 'Kaposi sarcoma' && isNeg('HHV8')) warn('Kaposi sarcoma with negative HHV8 immunohistochemistry: nuclear HHV8 (LANA-1) positivity is required to confirm Kaposi sarcoma.', 'r_st_HHV8');
+    if ((/angiosarcoma/i.test(t) || EHE.test(t)) && isNeg('ERG') && isNeg('CD31')) warn('Vascular neoplasm with both ERG and CD31 recorded as negative: confirm endothelial lineage before diagnosing angiosarcoma or epithelioid haemangioendothelioma.', 'r_st_ERG');
+    if (/rhabdomyosarcoma/i.test(t) && isNeg('Desmin') && isNeg('Myogenin') && isNeg('MyoD1')) warn('Rhabdomyosarcoma with negative desmin, myogenin and MyoD1 immunohistochemistry: skeletal muscle differentiation is not demonstrated.', 'r_st_MyoD1');
+    if (isPos('CD117') && isPos('DOG1')) warn('Both CD117 and DOG1 are positive: exclude gastrointestinal stromal tumour (GIST), which is staged and reported on the dedicated GIST resection protocol rather than the soft tissue sarcoma synoptic.', 'r_st_DOG1');
+    if (t === UPS && ['SS18-SSX', 'STAT6', 'MUC4', 'Myogenin', 'MyoD1', 'HHV8'].some((m) => stRes(m) === 'Positive')) warn('Undifferentiated pleomorphic sarcoma is a diagnosis of exclusion, but a lineage-defining immunostain (SS18-SSX, STAT6, MUC4, myogenin, MyoD1 or HHV8) is recorded as positive. Review the histologic type.', 'histType');
+  }
+  const fusion = v.fusionStudy || 'Not performed';
+  if (t && t !== OTHER_TYPE && t !== UNDETERMINED && FUSION_EXPECTED[fusion] && !FUSION_EXPECTED[fusion].types.includes(t)) {
+    warn(`${fusion} does not match ${lc1(t)} (characteristic of ${FUSION_EXPECTED[fusion].label}). Review the histologic type or molecular entry.`, 'fusionStudy');
+  }
   // WHO 6th edition (2026), not yet in CAP or QMH (Hornick, https://pmc.ncbi.nlm.nih.gov/articles/PMC13742349/).
   if (f.mitotic && (v.mitoticUnit || S.MITOTIC_UNITS[0]) === S.MITOTIC_UNITS[0]) {
     const c = f.mitotic.count;

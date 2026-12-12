@@ -587,6 +587,18 @@
    }
   },
   {
+   "id": "patientAge",
+   "label": "Patient age (years, for SFT Demicco risk)",
+   "type": "number",
+   "group": "Specimen and tumour",
+   "default": "",
+   "showIf": {
+    "field": "histType",
+    "is": "Solitary fibrous tumour"
+   },
+   "help": "Used for the modified Demicco 4-variable metastasis risk score in Checks (<55 vs 55 years or older; never printed)."
+  },
+  {
    "id": "specimenDims",
    "label": "Specimen dimensions (mm)",
    "type": "text",
@@ -1303,6 +1315,557 @@
    "help": "More than 5% is high grade (WHO 5th edition), and the differentiation score is then 3."
   },
   {
+   "id": "morphPattern",
+   "label": "Dominant cytomorphological pattern",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "",
+   "options": [
+    "",
+    "Adipocytic / lipomatous",
+    "Spindle cell — fascicular / herringbone",
+    "Spindle cell — storiform / haemangiopericytic",
+    "Myxoid",
+    "Epithelioid / rhabdoid",
+    "Small round blue cell",
+    "Pleomorphic",
+    "Vascular / vasoformative"
+   ],
+   "help": "Drives the WHO 5e / FNCLCC / Translocation Algorithm Funnel and QMH IHC recommendations (never printed)."
+  },
+  {
+   "id": "stPanel",
+   "label": "QMH immunohistochemistry panel",
+   "type": "multiselect",
+   "group": "Microscopic findings",
+   "default": [],
+   "options": [
+    "SMA",
+    "Desmin",
+    "Caldesmon",
+    "Myogenin",
+    "MyoD1",
+    "STAT6",
+    "MUC4",
+    "SS18-SSX",
+    "DDIT3",
+    "H3K27me3",
+    "INI1",
+    "SMARCA4",
+    "SOX10",
+    "S100",
+    "CD34",
+    "CD31",
+    "ERG",
+    "HHV8",
+    "CD99",
+    "BCOR",
+    "WT1",
+    "Pan-TRK",
+    "ALK",
+    "Beta-catenin",
+    "CD117",
+    "DOG1",
+    "Cathepsin K",
+    "AE1/AE3",
+    "EMA"
+   ],
+   "help": "Tick stains performed in-house to record structured results and build the immunohistochemistry sentence."
+  },
+  {
+   "id": "r_st_SMA",
+   "label": "SMA",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "SMA"
+   }
+  },
+  {
+   "id": "r_st_Desmin",
+   "label": "Desmin",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "Desmin"
+   }
+  },
+  {
+   "id": "r_st_Caldesmon",
+   "label": "Caldesmon",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "Caldesmon"
+   }
+  },
+  {
+   "id": "r_st_Myogenin",
+   "label": "Myogenin",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "Myogenin"
+   }
+  },
+  {
+   "id": "r_st_MyoD1",
+   "label": "MyoD1",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "MyoD1"
+   }
+  },
+  {
+   "id": "r_st_STAT6",
+   "label": "STAT6",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "STAT6"
+   }
+  },
+  {
+   "id": "r_st_MUC4",
+   "label": "MUC4",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "MUC4"
+   }
+  },
+  {
+   "id": "r_st_SS18SSX",
+   "label": "SS18-SSX",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "SS18-SSX"
+   }
+  },
+  {
+   "id": "r_st_DDIT3",
+   "label": "DDIT3",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "DDIT3"
+   }
+  },
+  {
+   "id": "r_st_H3K27me3",
+   "label": "H3K27me3",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Loss of nuclear expression",
+   "options": [
+    "Loss of nuclear expression",
+    "Retained nuclear expression",
+    "Mosaic / partial loss",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "H3K27me3"
+   }
+  },
+  {
+   "id": "r_st_INI1",
+   "label": "INI1",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Loss of nuclear expression",
+   "options": [
+    "Loss of nuclear expression",
+    "Retained nuclear expression",
+    "Mosaic / partial loss",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "INI1"
+   }
+  },
+  {
+   "id": "r_st_SMARCA4",
+   "label": "SMARCA4",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Loss of nuclear expression",
+   "options": [
+    "Loss of nuclear expression",
+    "Retained nuclear expression",
+    "Mosaic / partial loss",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "SMARCA4"
+   }
+  },
+  {
+   "id": "r_st_SOX10",
+   "label": "SOX10",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "SOX10"
+   }
+  },
+  {
+   "id": "r_st_S100",
+   "label": "S100",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "S100"
+   }
+  },
+  {
+   "id": "r_st_CD34",
+   "label": "CD34",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "CD34"
+   }
+  },
+  {
+   "id": "r_st_CD31",
+   "label": "CD31",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "CD31"
+   }
+  },
+  {
+   "id": "r_st_ERG",
+   "label": "ERG",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "ERG"
+   }
+  },
+  {
+   "id": "r_st_HHV8",
+   "label": "HHV8",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "HHV8"
+   }
+  },
+  {
+   "id": "r_st_CD99",
+   "label": "CD99",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "CD99"
+   }
+  },
+  {
+   "id": "r_st_BCOR",
+   "label": "BCOR",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "BCOR"
+   }
+  },
+  {
+   "id": "r_st_WT1",
+   "label": "WT1",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "WT1"
+   }
+  },
+  {
+   "id": "r_st_PanTRK",
+   "label": "Pan-TRK",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "Pan-TRK"
+   }
+  },
+  {
+   "id": "r_st_ALK",
+   "label": "ALK",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "ALK"
+   }
+  },
+  {
+   "id": "r_st_BetaCatenin",
+   "label": "Beta-catenin",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "Beta-catenin"
+   }
+  },
+  {
+   "id": "r_st_CD117",
+   "label": "CD117",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "CD117"
+   }
+  },
+  {
+   "id": "r_st_DOG1",
+   "label": "DOG1",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "DOG1"
+   }
+  },
+  {
+   "id": "r_st_CathepsinK",
+   "label": "Cathepsin K",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "Cathepsin K"
+   }
+  },
+  {
+   "id": "r_st_AE1AE3",
+   "label": "AE1/AE3",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "AE1/AE3"
+   }
+  },
+  {
+   "id": "r_st_EMA",
+   "label": "EMA",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Negative",
+    "Not assessable"
+   ],
+   "showIf": {
+    "field": "stPanel",
+    "is": "EMA"
+   }
+  },
+  {
    "id": "ihcText",
    "label": "Immunohistochemistry",
    "type": "text",
@@ -1869,6 +2432,37 @@
     "EWSR1::DDIT3 fusion detected",
     "No DDIT3 or FUS rearrangement detected",
     "Pending"
+   ]
+  },
+  {
+   "id": "fusionStudy",
+   "label": "Gene fusion / molecular study",
+   "type": "select",
+   "group": "Molecular findings",
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Pending",
+    "NAB2::STAT6 fusion detected",
+    "SS18::SSX rearrangement detected",
+    "FUS::CREB3L2 / CREB3L1 rearrangement detected",
+    "EWSR1::CREB3L1 rearrangement detected",
+    "COL1A1::PDGFB fusion detected",
+    "WWTR1::CAMTA1 fusion detected",
+    "YAP1::TFE3 fusion detected",
+    "ASPSCR1::TFE3 fusion detected",
+    "EWSR1::ATF1 / CREB1 rearrangement detected",
+    "NR4A3 rearrangement detected",
+    "PAX3::FOXO1 / PAX7::FOXO1 fusion detected",
+    "MYOD1 p.L122R mutation detected",
+    "EWSR1::FLI1 / ERG rearrangement detected",
+    "EWSR1::WT1 fusion detected",
+    "CIC::DUX4 rearrangement detected",
+    "BCOR rearrangement / internal tandem duplication detected",
+    "ALK rearrangement detected",
+    "NTRK1/2/3 fusion detected",
+    "CTNNB1 mutation detected",
+    "No diagnostic gene fusion detected"
    ]
   },
   {

@@ -11879,7 +11879,7 @@
           }
         ]
       },
-      "version": "2026.11",
+      "version": "2026.12",
       "generator": "renal_biopsy",
       "generatorPath": "generators/renal_biopsy.js",
       "schemaPath": "schemas/renal_biopsy.json"

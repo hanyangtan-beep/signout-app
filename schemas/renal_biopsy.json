@@ -1,6 +1,6 @@
 {
  "id": "renal_biopsy",
- "version": "2026.11",
+ "version": "2026.12",
  "name": "Renal biopsy (medical; Banff / MEST-C / ISN-RPS)",
  "shortName": "Kidney · medical renal biopsy",
  "label": "Renal",
@@ -179,11 +179,736 @@
    "default": ""
   },
   {
+   "id": "glomNecrosis",
+   "label": "Glomeruli with fibrinoid necrosis / karyorrhexis",
+   "group": "Specimen & Adequacy",
+   "type": "number",
+   "default": ""
+  },
+  {
    "id": "arteriesCount",
    "label": "Arteries sampled (Banff adequacy: >= 10 glom & >= 2 arteries)",
    "group": "Specimen & Adequacy",
    "type": "number",
    "default": ""
+  },
+  {
+   "id": "iftaPct",
+   "label": "Interstitial fibrosis and tubular atrophy (IFTA, %)",
+   "group": "Specimen & Adequacy",
+   "type": "number",
+   "default": ""
+  },
+  {
+   "id": "lmPattern",
+   "label": "Dominant glomerular pattern (LM)",
+   "group": "Light Microscopy Compartments",
+   "type": "select",
+   "span": "full",
+   "default": "",
+   "options": [
+    "",
+    "Normocellular / minimal change",
+    "Mesangial proliferative",
+    "Endocapillary proliferative / exudative",
+    "Membranoproliferative (lobular with GBM double contours)",
+    "Membranous (diffuse capillary-wall thickening / spikes)",
+    "Focal segmental glomerulosclerosis / collapse",
+    "Nodular glomerulosclerosis (Kimmelstiel-Wilson)",
+    "Crescentic / necrotising glomerulonephritis",
+    "Amorphous Congo-red positive amyloid deposits",
+    "Thrombotic microangiopathy (fibrin thrombi / mesangiolysis)",
+    "Tubulointerstitial / cast-predominant injury"
+   ]
+  },
+  {
+   "id": "tubularFindings",
+   "label": "Tubulointerstitial findings",
+   "group": "Light Microscopy Compartments",
+   "type": "multiselect",
+   "default": [],
+   "options": [
+    "Acute tubular epithelial injury / simplification",
+    "Erythrocyte casts",
+    "Fractured polychromatophilic casts with cellular reaction",
+    "Interstitial oedema and eosinophil-rich infiltrate",
+    "Lymphocytic tubulitis",
+    "Isometric proximal tubular cytoplasmic vacuolation",
+    "Basophilic ground-glass intranuclear viral inclusions",
+    "Foam cells in interstitium"
+   ]
+  },
+  {
+   "id": "vascularFindings",
+   "label": "Arterial and arteriolar findings",
+   "group": "Light Microscopy Compartments",
+   "type": "multiselect",
+   "default": [],
+   "options": [
+    "Unremarkable arteries and arterioles",
+    "Fibrointimal thickening (arteriosclerosis)",
+    "Arteriolar hyalinosis (afferent / efferent)",
+    "Nodular peripheral medial arteriolar hyalinosis",
+    "Intimal arteritis / endarteritis",
+    "Fibrinoid arterial necrosis",
+    "Intraluminal thrombi / mucoid intimal hyperplasia"
+   ]
+  },
+  {
+   "id": "congoRed",
+   "label": "Congo red special stain",
+   "group": "Light Microscopy Compartments",
+   "type": "select",
+   "span": "half",
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Negative",
+    "Positive (apple-green birefringence under polarised light)"
+   ]
+  },
+  {
+   "id": "sv40Ihc",
+   "label": "SV40 immunohistochemistry",
+   "group": "Light Microscopy Compartments",
+   "type": "select",
+   "span": "half",
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Negative",
+    "Positive (nuclear staining in tubular epithelium)"
+   ]
+  },
+  {
+   "id": "lmSummary",
+   "label": "Light microscopy (glomeruli, tubules, interstitium, vessels)",
+   "group": "Light Microscopy Compartments",
+   "type": "textarea",
+   "default": ""
+  },
+  {
+   "id": "ifGlomCount",
+   "label": "Glomeruli in IF tissue",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "number",
+   "default": ""
+  },
+  {
+   "id": "ifPattern",
+   "label": "Dominant immunofluorescence pattern",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "full",
+   "default": "",
+   "options": [
+    "",
+    "Negative / pauci-immune",
+    "Mesangial IgA-dominant / co-dominant (granular)",
+    "Granular capillary-loop (subepithelial)",
+    "Full-house mesangial and capillary-wall (IgG, IgA, IgM, C3, C1q)",
+    "Linear glomerular basement membrane (IgG)",
+    "C3-dominant (>= 2 intensities above immunoglobulins)",
+    "Granular mesangial and capillary-wall Ig-mediated MPGN",
+    "Monotypic light-chain restriction (kappa or lambda)",
+    "Linear pseudo-accentuation of GBM and tubular basement membranes"
+   ]
+  },
+  {
+   "id": "ifIgG",
+   "label": "IgG intensity",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "",
+   "options": [
+    "",
+    "Negative",
+    "Trace",
+    "1+",
+    "2+",
+    "3+"
+   ]
+  },
+  {
+   "id": "ifIgA",
+   "label": "IgA intensity",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "",
+   "options": [
+    "",
+    "Negative",
+    "Trace",
+    "1+",
+    "2+",
+    "3+"
+   ]
+  },
+  {
+   "id": "ifIgM",
+   "label": "IgM intensity",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "",
+   "options": [
+    "",
+    "Negative",
+    "Trace",
+    "1+",
+    "2+",
+    "3+"
+   ]
+  },
+  {
+   "id": "ifC3",
+   "label": "C3 intensity",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "",
+   "options": [
+    "",
+    "Negative",
+    "Trace",
+    "1+",
+    "2+",
+    "3+"
+   ]
+  },
+  {
+   "id": "ifC1q",
+   "label": "C1q intensity",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "",
+   "options": [
+    "",
+    "Negative",
+    "Trace",
+    "1+",
+    "2+",
+    "3+"
+   ]
+  },
+  {
+   "id": "ifKappa",
+   "label": "Kappa light chain intensity",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "",
+   "options": [
+    "",
+    "Negative",
+    "Trace",
+    "1+",
+    "2+",
+    "3+"
+   ]
+  },
+  {
+   "id": "ifLambda",
+   "label": "Lambda light chain intensity",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "",
+   "options": [
+    "",
+    "Negative",
+    "Trace",
+    "1+",
+    "2+",
+    "3+"
+   ]
+  },
+  {
+   "id": "ifC4d",
+   "label": "Peritubular capillary C4d (IF / IHC)",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "select",
+   "span": "half",
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Negative (C4d0)",
+    "Minimal < 10% PTC (C4d1)",
+    "Focal 10-50% PTC (C4d2)",
+    "Diffuse > 50% PTC (C4d3)"
+   ]
+  },
+  {
+   "id": "ifSummary",
+   "label": "Immunofluorescence (IgG / IgA / IgM / C3 / C1q / kappa / lambda / C4d / PLA2R)",
+   "group": "Immunofluorescence (IF & C4d)",
+   "type": "textarea",
+   "default": ""
+  },
+  {
+   "id": "emStatus",
+   "label": "Electron microscopy status",
+   "group": "Electron Microscopy (EM)",
+   "type": "select",
+   "default": "",
+   "options": [
+    "",
+    "Reported",
+    "Pending",
+    "Not performed"
+   ]
+  },
+  {
+   "id": "emFootProcess",
+   "label": "Podocyte foot processes",
+   "group": "Electron Microscopy (EM)",
+   "type": "select",
+   "showIf": {
+    "field": "emStatus",
+    "not": [
+     "Pending",
+     "Not performed"
+    ]
+   },
+   "default": "",
+   "options": [
+    "",
+    "Preserved",
+    "Focal / segmental effacement",
+    "Extensive / diffuse effacement"
+   ]
+  },
+  {
+   "id": "emGbm",
+   "label": "Glomerular basement membrane ultrastructure",
+   "group": "Electron Microscopy (EM)",
+   "type": "select",
+   "span": "full",
+   "showIf": {
+    "field": "emStatus",
+    "not": [
+     "Pending",
+     "Not performed"
+    ]
+   },
+   "default": "",
+   "options": [
+    "",
+    "Normal thickness and trilaminar architecture",
+    "Diffusely thickened lamina densa",
+    "Uniformly attenuated / thinned lamina densa",
+    "Irregular splitting and basket-weave lamination of lamina densa",
+    "Subepithelial spikes and intramembranous incorporation",
+    "Double contours with mesangial / cellular interposition",
+    "Subendothelial widening by electron-lucent fluffy material"
+   ]
+  },
+  {
+   "id": "emDeposits",
+   "label": "Ultrastructural deposits / inclusions",
+   "group": "Electron Microscopy (EM)",
+   "type": "multiselect",
+   "showIf": {
+    "field": "emStatus",
+    "not": [
+     "Pending",
+     "Not performed"
+    ]
+   },
+   "default": [],
+   "options": [
+    "No electron-dense immune-type deposits",
+    "Mesangial / paramesangial electron-dense deposits",
+    "Subepithelial discrete electron-dense deposits",
+    "Large subepithelial hump-like deposits",
+    "Subendothelial electron-dense deposits",
+    "Intramembranous ribbon-like dense transformation",
+    "Endothelial tubuloreticular inclusions",
+    "Randomly oriented non-branching 8-12 nm amyloid fibrils",
+    "Organised microtubular / fingerprint / crystalline deposits",
+    "Punctate powdery deposits along lamina rara interna / TBM"
+   ]
+  },
+  {
+   "id": "emSummary",
+   "label": "Electron microscopy (GBM, podocyte foot processes, electron-dense deposits)",
+   "group": "Electron Microscopy (EM)",
+   "type": "textarea",
+   "default": ""
+  },
+  {
+   "id": "banff_i",
+   "label": "Interstitial inflammation (i)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "i0",
+    "i1",
+    "i2",
+    "i3"
+   ]
+  },
+  {
+   "id": "banff_t",
+   "label": "Tubulitis (t)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ]
+  },
+  {
+   "id": "banff_v",
+   "label": "Intimal arteritis (v)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "v0",
+    "v1",
+    "v2",
+    "v3"
+   ]
+  },
+  {
+   "id": "banff_g",
+   "label": "Glomerulitis (g)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "g0",
+    "g1",
+    "g2",
+    "g3"
+   ]
+  },
+  {
+   "id": "banff_ptc",
+   "label": "Peritubular capillaritis (ptc)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "ptc0",
+    "ptc1",
+    "ptc2",
+    "ptc3"
+   ]
+  },
+  {
+   "id": "banff_c4d",
+   "label": "PTC C4d score (C4d)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "C4d0",
+    "C4d1",
+    "C4d2",
+    "C4d3"
+   ]
+  },
+  {
+   "id": "banff_cg",
+   "label": "Transplant glomerulopathy (cg)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "cg0",
+    "cg1a",
+    "cg1b",
+    "cg2",
+    "cg3"
+   ]
+  },
+  {
+   "id": "banff_ci",
+   "label": "Interstitial fibrosis (ci)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "ci0",
+    "ci1",
+    "ci2",
+    "ci3"
+   ]
+  },
+  {
+   "id": "banff_ct",
+   "label": "Tubular atrophy (ct)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "ct0",
+    "ct1",
+    "ct2",
+    "ct3"
+   ]
+  },
+  {
+   "id": "banff_cv",
+   "label": "Vascular fibrous intimal thickening (cv)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "cv0",
+    "cv1",
+    "cv2",
+    "cv3"
+   ]
+  },
+  {
+   "id": "banff_ah",
+   "label": "Arteriolar hyalinosis (ah)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "ah0",
+    "ah1",
+    "ah2",
+    "ah3"
+   ]
+  },
+  {
+   "id": "banff_ti",
+   "label": "Total cortical inflammation (ti)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "ti0",
+    "ti1",
+    "ti2",
+    "ti3"
+   ]
+  },
+  {
+   "id": "banff_iifta",
+   "label": "Inflammation in IFTA (i-IFTA)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "i-IFTA0",
+    "i-IFTA1",
+    "i-IFTA2",
+    "i-IFTA3"
+   ]
+  },
+  {
+   "id": "banff_pvl",
+   "label": "Polyomavirus intrarenal load (pvl)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "options": [
+    "",
+    "pvl0",
+    "pvl1",
+    "pvl2",
+    "pvl3"
+   ]
+  },
+  {
+   "id": "dsaStatus",
+   "label": "Donor-specific antibody (DSA) status",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "select",
+   "span": "half",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "Not known / pending",
+   "options": [
+    "Not known / pending",
+    "DSA positive",
+    "DSA negative"
+   ]
+  },
+  {
+   "id": "banffScores",
+   "label": "Banff lesion scores (e.g. i2 t2 v0 g0 ptc0 ci1 ct1 cv1 cg0 ah1 C4d0 pvl0)",
+   "group": "Banff Allograft Lesion Scores",
+   "type": "text",
+   "span": "full",
+   "showIf": {
+    "field": "biopsyContext",
+    "is": "Transplant allograft kidney biopsy (Banff)"
+   },
+   "default": "",
+   "reference": {
+    "title": "Banff 2022 renal allograft lesion atlas",
+    "intro": "Visual comparison of T-cell-mediated rejection, antibody-mediated rejection and BK polyomavirus nephropathy (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Acute T-cell-mediated rejection (i, t, v)",
+      "points": [
+       "Borderline (Banff Cat 3): foci of tubulitis (t1–t3) with mild interstitial inflammation (i1), or t1 with i2–i3, without intimal arteritis.",
+       "Acute TCMR IA (i2–3, t2), IB (i2–3, t3), IIA (v1 mild-moderate intimal arteritis), IIB (v2 severe intimal arteritis), III (v3 transmural arteritis)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/renal_acr_tubulitis.jpg",
+        "caption": "Acute T-cell-mediated rejection (H&E, x400): interstitial mononuclear infiltrate and lymphocytes infiltrating tubular epithelium (Banff tubulitis).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_cellular_rejection,_renal_graft_biopsy.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Antibody-mediated rejection (g, ptc, C4d, cg)",
+      "points": [
+       "Active AMR requires histological tissue injury (g + ptc >= 2, TMA, or acute tubular injury), evidence of antibody interaction (C4d positive or g + ptc >= 2), and DSA/molecular evidence.",
+       "Chronic active AMR adds glomerular basement membrane double contours (cg > 0) or severe peritubular capillary basement membrane multilayering."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_ptc_he.jpg",
+        "caption": "Active antibody-mediated rejection (H&E, x400): microvascular inflammation with peritubular capillaritis and interstitial neutrophilic infiltration.",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection,_renal_graft_biopsy.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_c4d.jpg",
+        "caption": "Antibody-mediated rejection (C4d IHC): diffuse linear circumferential brown C4d deposition along peritubular capillary endothelium.",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection_IHC_for_C4D.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/renal_amr_tg_pas.jpg",
+        "caption": "Transplant glomerulopathy / chronic active AMR (PAS): thickened glomerular capillary walls with prominent basement membrane double contours (Banff cg).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Transplant_glomerulopathy_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "BK polyomavirus nephropathy (pvl / SV40)",
+      "points": [
+       "Confirm basophilic ground-glass intranuclear viral inclusions with SV40 IHC; score Banff pvl 1 (<= 1%), pvl 2 (1–10%), or pvl 3 (> 10% positive tubules/ducts)."
+      ],
+      "images": [
+       {
+        "src": "assets/reference/kidney_explant/bk_polyoma.jpg",
+        "caption": "BK polyomavirus nephropathy (H&E): enlarged tubular epithelial nuclei containing homogeneous basophilic ground-glass intranuclear viral inclusions.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus.jpg"
+       },
+       {
+        "src": "assets/reference/renal_biopsy/bk_polyoma_sv40.jpg",
+        "caption": "BK polyomavirus nephropathy (SV40 IHC): crisp dark-brown nuclear positivity confirming polyomavirus replication within tubular epithelial cells.",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus_nephropathy_-_sv40_-_high_mag.jpg"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "primaryDx",
@@ -214,7 +939,12 @@
     "Allograft: Chronic active antibody-mediated rejection (Banff Category 2)",
     "Allograft: Polyomavirus (BK) nephropathy",
     "Allograft: Calcineurin inhibitor (CNI) nephrotoxicity",
-    "Other medical renal diagnosis (specify)"
+    "Other medical renal diagnosis (specify)",
+    "Anti-GBM glomerulonephritis",
+    "C3 glomerulopathy (C3GN / dense deposit disease)",
+    "Post-infectious / infection-related glomerulonephritis",
+    "Monoclonal immunoglobulin deposition disease / PGNMID (MGRS)",
+    "Thin basement membrane lesion / Alport spectrum"
    ],
    "reference": {
     "title": "Medical renal biopsy atlas: glomerulopathies, amyloidosis & Banff 2022 allograft pathology",
@@ -687,6 +1417,26 @@
    "default": ""
   },
   {
+   "id": "rpsDiabeticClass",
+   "label": "RPS Diabetic Nephropathy class",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "span": "full",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "Diabetic nephropathy (RPS)"
+   },
+   "default": "Not specified",
+   "options": [
+    "Not specified",
+    "RPS Class I (isolated GBM thickening on EM)",
+    "RPS Class IIa (mild mesangial expansion)",
+    "RPS Class IIb (severe mesangial expansion)",
+    "RPS Class III (nodular glomerulosclerosis / Kimmelstiel-Wilson)",
+    "RPS Class IV (advanced diabetic glomerulosclerosis, > 50% global sclerosis)"
+   ]
+  },
+  {
    "id": "columbiaVariant",
    "label": "Columbia classification variant",
    "group": "Diagnosis & Classification",
@@ -722,6 +1472,24 @@
    ]
   },
   {
+   "id": "mnAntigen",
+   "label": "Extended membranous antigen IHC",
+   "group": "Diagnosis & Classification",
+   "type": "select",
+   "showIf": {
+    "field": "primaryDx",
+    "is": "Membranous nephropathy (PLA2R-associated / secondary)"
+   },
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "THSD7A positive",
+    "NELL1 positive",
+    "EXT1/EXT2 positive",
+    "Extended antigen panel negative"
+   ]
+  },
+  {
    "id": "amyloidSubtyping",
    "label": "Amyloid subtyping",
    "group": "Diagnosis & Classification",
@@ -740,123 +1508,9 @@
    ]
   },
   {
-   "id": "banffScores",
-   "label": "Banff lesion scores (e.g. i2 t2 v0 g0 ptc0 ci1 ct1 cv1 cg0 ah1 C4d0 pvl0)",
-   "group": "Diagnosis & Classification",
-   "type": "text",
-   "showIf": {
-    "field": "biopsyContext",
-    "is": "Transplant allograft kidney biopsy (Banff)"
-   },
-   "default": "",
-   "reference": {
-    "title": "Banff 2022 renal allograft lesion atlas",
-    "intro": "Visual comparison of T-cell-mediated rejection, antibody-mediated rejection and BK polyomavirus nephropathy (never printed).",
-    "columns": 2,
-    "groups": [
-     {
-      "heading": "Acute T-cell-mediated rejection (i, t, v)",
-      "points": [
-       "Borderline (Banff Cat 3): foci of tubulitis (t1–t3) with mild interstitial inflammation (i1), or t1 with i2–i3, without intimal arteritis.",
-       "Acute TCMR IA (i2–3, t2), IB (i2–3, t3), IIA (v1 mild-moderate intimal arteritis), IIB (v2 severe intimal arteritis), III (v3 transmural arteritis)."
-      ],
-      "images": [
-       {
-        "src": "assets/reference/renal_biopsy/renal_acr_tubulitis.jpg",
-        "caption": "Acute T-cell-mediated rejection (H&E, x400): interstitial mononuclear infiltrate and lymphocytes infiltrating tubular epithelium (Banff tubulitis).",
-        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Acute_cellular_rejection,_renal_graft_biopsy.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "Antibody-mediated rejection (g, ptc, C4d, cg)",
-      "points": [
-       "Active AMR requires histological tissue injury (g + ptc >= 2, TMA, or acute tubular injury), evidence of antibody interaction (C4d positive or g + ptc >= 2), and DSA/molecular evidence.",
-       "Chronic active AMR adds glomerular basement membrane double contours (cg > 0) or severe peritubular capillary basement membrane multilayering."
-      ],
-      "images": [
-       {
-        "src": "assets/reference/renal_biopsy/renal_amr_ptc_he.jpg",
-        "caption": "Active antibody-mediated rejection (H&E, x400): microvascular inflammation with peritubular capillaritis and interstitial neutrophilic infiltration.",
-        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection,_renal_graft_biopsy.jpg"
-       },
-       {
-        "src": "assets/reference/renal_biopsy/renal_amr_c4d.jpg",
-        "caption": "Antibody-mediated rejection (C4d IHC): diffuse linear circumferential brown C4d deposition along peritubular capillary endothelium.",
-        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Acute_humoral_rejection_IHC_for_C4D.jpg"
-       },
-       {
-        "src": "assets/reference/renal_biopsy/renal_amr_tg_pas.jpg",
-        "caption": "Transplant glomerulopathy / chronic active AMR (PAS): thickened glomerular capillary walls with prominent basement membrane double contours (Banff cg).",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Transplant_glomerulopathy_-_high_mag.jpg"
-       }
-      ]
-     },
-     {
-      "heading": "BK polyomavirus nephropathy (pvl / SV40)",
-      "points": [
-       "Confirm basophilic ground-glass intranuclear viral inclusions with SV40 IHC; score Banff pvl 1 (<= 1%), pvl 2 (1–10%), or pvl 3 (> 10% positive tubules/ducts)."
-      ],
-      "images": [
-       {
-        "src": "assets/reference/kidney_explant/bk_polyoma.jpg",
-        "caption": "BK polyomavirus nephropathy (H&E): enlarged tubular epithelial nuclei containing homogeneous basophilic ground-glass intranuclear viral inclusions.",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus.jpg"
-       },
-       {
-        "src": "assets/reference/renal_biopsy/bk_polyoma_sv40.jpg",
-        "caption": "BK polyomavirus nephropathy (SV40 IHC): crisp dark-brown nuclear positivity confirming polyomavirus replication within tubular epithelial cells.",
-        "credit": "Nephron, Wikimedia Commons",
-        "license": "CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Polyomavirus_nephropathy_-_sv40_-_high_mag.jpg"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "iftaPct",
-   "label": "Interstitial fibrosis and tubular atrophy (IFTA, %)",
-   "group": "Light, IF & EM",
-   "type": "number",
-   "default": ""
-  },
-  {
-   "id": "lmSummary",
-   "label": "Light microscopy (glomeruli, tubules, interstitium, vessels)",
-   "group": "Light, IF & EM",
-   "type": "textarea",
-   "default": ""
-  },
-  {
-   "id": "ifSummary",
-   "label": "Immunofluorescence (IgG / IgA / IgM / C3 / C1q / kappa / lambda / C4d / PLA2R)",
-   "group": "Light, IF & EM",
-   "type": "textarea",
-   "default": ""
-  },
-  {
-   "id": "emSummary",
-   "label": "Electron microscopy (GBM, podocyte foot processes, electron-dense deposits)",
-   "group": "Light, IF & EM",
-   "type": "textarea",
-   "default": ""
-  },
-  {
    "id": "additionalNotes",
    "label": "Additional notes / clinicopathologic correlation",
-   "group": "Light, IF & EM",
+   "group": "Diagnosis & Classification",
    "type": "textarea",
    "default": ""
   }

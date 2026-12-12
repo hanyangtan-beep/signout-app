@@ -57,14 +57,20 @@ test('the page can version every template: its schema, generator and the chunks 
   assert.ok(data.files['templates/manifest.json'] && data.files['templates/planned.json']);
 });
 
-test('start-up loads the app and its own chunks; the CNS code is split off until a CNS form opens', () => {
+test('start-up loads the app and its own chunks; subspecialty algorithm engines split off until their forms open', async () => {
   const data = pageData(html);
   const code = (rel) => readFile(path.join(out, rel), 'utf8');
   assert.deepEqual(data.boot.modules, [`src/app.js?v=${list.files['src/app.js']}`, ...built.appChunks]);
-  const cns = Object.keys(list.files).filter((p) => /^chunks\/cns/.test(p));
-  assert.ok(cns.length >= 2, `CNS chunks: ${cns.join(', ')}`);
-  for (const c of cns) assert.ok(!built.appChunks.includes(c), `${c} loads at start-up`);
-  return Promise.all(built.appChunks.map(async (c) => assert.ok((await code(c)).length > 0)));
+  for (const prefix of ['cns', 'lymphomaalgo', 'softtissuealgo', 'renalalgo', 'liveralgo']) {
+    const hits = Object.keys(list.files).filter((p) => p.startsWith(`chunks/${prefix}`));
+    assert.ok(hits.length >= 1, `expected lazy chunk for ${prefix}, found: ${hits.join(', ') || 'none'}`);
+    for (const c of hits) assert.ok(!built.appChunks.includes(c), `${c} loads at start-up`);
+  }
+  const appSources = await Promise.all(['src/app.js', ...built.appChunks].map(code));
+  for (const src of appSources) {
+    assert.ok(src.length > 0);
+    assert.ok(!src.includes('Never printed'), 'shared algodrawer shell bundled into start-up appChunks');
+  }
 });
 
 test('the worker stores what opens the app on install, the photographs only once viewed', async () => {
