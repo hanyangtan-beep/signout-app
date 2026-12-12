@@ -196,10 +196,11 @@ test('Track B6 — zero stray hidden-parent fields across all 143 schemas on def
 
   const cns = registry.cns_tumour.schema;
   const cnsDefs = defaultValues(cns);
-  for (const id of ['h3g34w', 'h3seq', 'chr710', 'egfr']) {
+  for (const id of ['h3seq', 'chr710', 'egfr', 'mgmt']) {
     const f = cns.fields.find((x) => x.id === id);
-    assert.equal(isVisible(f, { ...cnsDefs, molStatus: 'Not performed' }), false, `cns_tumour.${id}`);
-    assert.equal(isVisible(f, { ...cnsDefs, molStatus: 'Reported', idhBranch: 'IDH-wildtype' }), true, `cns_tumour.${id}`);
+    assert.equal(isVisible(f, { ...cnsDefs, molStatus: 'Not performed' }), false, `cns_tumour.${id} hidden when molStatus=Not performed`);
+    assert.equal(isVisible(f, { ...cnsDefs, molStatus: 'Reported', dxFamily: 'Ependymal tumours' }), false, `cns_tumour.${id} hidden for Ependymal tumours`);
+    assert.equal(isVisible(f, { ...cnsDefs, molStatus: 'Reported', dxFamily: 'Adult-type diffuse gliomas' }), true, `cns_tumour.${id} visible for Adult-type diffuse gliomas`);
   }
 });
 

@@ -10183,8 +10183,8 @@
     },
     {
       "id": "cns_tumour",
-      "name": "Gliomas and ependymomas (WHO CNS5) resection",
-      "shortName": "Brain · cancer resection",
+      "name": "Gliomas and neuroepithelial tumours (WHO CNS5)",
+      "shortName": "Brain · WHO CNS5 synoptic",
       "label": "Glioma",
       "organ": "BRAIN",
       "system": "CNS",
@@ -10192,6 +10192,7 @@
       "rank": 61,
       "aliases": [
         "glioma resection",
+        "glioma biopsy",
         "glioblastoma",
         "GBM",
         "astrocytoma",
@@ -10202,7 +10203,10 @@
         "IDH",
         "CNS WHO",
         "integrated diagnosis",
-        "medulloblastoma"
+        "medulloblastoma",
+        "diffuse midline glioma",
+        "pilocytic astrocytoma",
+        "AT/RT"
       ],
       "match": {
         "site": [
@@ -10255,7 +10259,7 @@
           }
         ]
       },
-      "version": "2026.09",
+      "version": "2026.12",
       "generator": "cns_tumour",
       "generatorPath": "generators/cns_tumour.js",
       "schemaPath": "schemas/cns_tumour.json"

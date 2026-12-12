@@ -7,8 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../src/engine.js';
 import { loadAll } from '../src/registry.js';
-import { meningiomaGrade, gliomaGrade, sftGrade, smearBlock, organPhrase, diagnosisText, validate } from '../generators/cns_biopsy.js';
-import { pathway } from '../src/cnspathway.js';
+import { meningiomaGrade, gliomaGrade, sftGrade, smearBlock, organPhrase, diagnosisText, validate, UPGRADE_TO } from '../generators/cns_biopsy.js';
+import { cnsAlgoSupported } from '../src/cnsalgo.js';
 import { isVisible } from '../src/engine.js';
 import * as resection from '../generators/cns_tumour.js';
 import { upperEntity, gradeClause } from '../generators/cns_layers.js';
@@ -317,8 +317,32 @@ test('the solitary fibrous tumour block shows only for that finding, and Ki-67 s
   assert.equal(isVisible(schema.fields.find((x) => x.id === 'sftIhc'), { finding: 'Meningioma' }), false);
 });
 
-test('a solitary fibrous tumour stays off the meningioma branch of the CNS pathway', () => {
-  // A new part starts from the defaults; the example carries a glioblastoma's IDH-wildtype result.
-  const p = pathway({ ...defaults(schema), finding: 'Solitary fibrous tumour', site: 'Convexity dura' });
-  assert.equal(p.branch, 'none');
+test('cns_biopsy stays isolated from cns_tumour algorithm drawer and offers UPGRADE_TO -> cns_tumour for neuroepithelial findings', () => {
+  assert.equal(cnsAlgoSupported(schema), false);
+  assert.equal(cnsAlgoSupported(registry.cns_tumour.schema), true);
+  assert.equal(UPGRADE_TO.to, 'cns_tumour');
+  assert.equal(UPGRADE_TO.when({ finding: 'Solitary fibrous tumour' }), false);
+  assert.equal(UPGRADE_TO.when({ finding: 'Meningioma' }), false);
+  assert.equal(UPGRADE_TO.when({ finding: 'Astrocytoma, IDH-mutant' }), true);
+  assert.equal(UPGRADE_TO.when({ finding: 'Ependymoma' }), true);
+
+  const mapped = UPGRADE_TO.map({
+    finding: 'Astrocytoma, IDH-mutant',
+    site: 'Temporal lobe',
+    side: 'left',
+    procedure: 'stereotactic biopsy',
+    prep: 'Smear and paraffin sections',
+    smears: '2',
+    mitoses: '4',
+    ihc: ['GFAP positive', 'OLIG2 positive', 'IDH1 R132H positive', 'ATRX nuclear loss'],
+    molStatus: 'Sent, result pending',
+  });
+  assert.equal(mapped.dxFamily, 'Adult-type diffuse gliomas');
+  assert.equal(mapped.dxAdult, 'Astrocytoma, IDH-mutant');
+  assert.equal(mapped.procedure, 'stereotactic biopsy');
+  assert.equal(mapped.prep, 'Smear and paraffin sections');
+  assert.equal(mapped.gfapIhc, 'Positive');
+  assert.equal(mapped.idh1R132H, 'Positive');
+  assert.equal(mapped.atrx, 'Loss of nuclear expression');
+  assert.equal(mapped.signoutStage, 'Preliminary (molecular studies pending)');
 });

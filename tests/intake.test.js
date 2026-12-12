@@ -670,11 +670,12 @@ test('pasted CNS and lung parts: the lines print the site the request names, or 
   r = await run('cns_tumour', 'Brain tumour', 'Glioma');
   assert.equal(r.values.site, '');
   assert.ok(r.checks.some((m) => /^Choose the site/.test(m)));
-  for (const id of ['cns_biopsy', 'cns_tumour']) {
-    r = await run(id, null);
-    assert.match(r.head, /^BRAIN, right frontal lobe, /, `${id}: a part added by hand keeps its defaults`);
-    assert.deepEqual(r.checks.filter((m) => ask.test(m)), [], `${id}: and asks nothing`);
-  }
+  r = await run('cns_biopsy', null);
+  assert.match(r.head, /^BRAIN, right frontal lobe, /, 'cns_biopsy: a part added by hand keeps its defaults');
+  assert.deepEqual(r.checks.filter((m) => ask.test(m)), [], 'cns_biopsy: and asks nothing');
+  r = await run('cns_tumour', null);
+  assert.equal(r.head, 'BRAIN, craniotomy and excision', 'cns_tumour: starts neutral blank without fabricating right frontal lobe');
+  assert.ok(r.checks.some((m) => /^Choose the site/.test(m)), 'cns_tumour: prompts for site until chosen');
 
   r = await run('lung_carcinoma', 'Lung, left lower lobe, lobectomy');
   assert.equal(r.head, 'LUNG, left lower lobe, lobectomy', 'was "LUNG, left upper lobe"');

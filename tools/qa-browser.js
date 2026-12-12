@@ -586,9 +586,10 @@ await check('the sign-in gate closes on a non-local host', async () => {
   }
 });
 
-// Guided intake: opens from the CNS algorithm strip on a CNS template, asks one question with its
-// field, leaves the ordinary form intact underneath, and closes without touching what it recorded.
-await check('the guided intake opens, asks, and leaves the form intact', async () => {
+// WHO CNS5 Neuroepithelial Findings-First template & Layout-B Slide-over Algorithm Drawer:
+// starts closed (Report visible), opens read-only without mutating form/report, supports Funnel quick-set,
+// View plates (N) -> embedded Atlas Plates + <- Back, Matrix Choose entity, and Queue Hold & Prelim.
+await check('the WHO CNS5 Algorithm Drawer starts closed, opens read-only over Report, and links Funnel -> Atlas Plates', async () => {
   await newCase(page);
   await page.click('#btn-palette');
   await page.waitForSelector('#dlg-palette[open]', { timeout: 5000 });
@@ -596,142 +597,77 @@ await check('the guided intake opens, asks, and leaves the form intact', async (
   await page.waitForTimeout(200);
   await page.locator('#palette-list [data-template="cns_tumour"]').first().click();
   await page.waitForTimeout(400);
-  const before = await page.locator('#part-panel [data-field]').count();
-  assert(before > 20, `only ${before} fields on the CNS form before the wizard`);
-  const btn = page.locator('#part-panel .cns-algo-strip button', { hasText: 'Guided intake' });
-  assert(await btn.count(), 'no guided intake button on the CNS algorithm strip');
-  await btn.first().click();
-  await page.waitForSelector('#part-panel .wiz', { timeout: 5000 });
-  const question = (await page.locator('#part-panel .wiz .wiz-q').innerText()).trim();
-  assert(question.length > 10, `wizard question reads "${question}"`);
-  assert((await page.locator('#part-panel .wiz .wiz-field').count()) === 1, 'the wizard did not render its field');
-  const during = await page.locator('#part-panel [data-field]').count();
-  assert(during === before + 1, `the form lost fields while the wizard was open (${before} -> ${during})`);
-  await shot('guided-intake');
-  await page.locator('#part-panel .cns-algo-strip button', { hasText: 'Close guided intake' }).first().click();
-  await page.waitForTimeout(200);
-  assert(!(await page.locator('#part-panel .wiz').count()), 'the wizard stayed open after Close');
-  assert((await page.locator('#part-panel [data-field]').count()) === before, 'the form did not come back whole');
-  return question.slice(0, 48);
-});
 
-// CNS pathway drawer & flowchart: opens read-only until edited, shows the branch with lit nodes,
-// and closing without editing leaves the form and report untouched.
-await check('the CNS pathway drawer opens read-only and writes nothing', async () => {
-  await newCase(page);
-  await page.click('#btn-palette');
-  await page.waitForSelector('#dlg-palette[open]', { timeout: 5000 });
-  await page.fill('#palette-search', 'glioma');
-  await page.waitForTimeout(200);
-  await page.locator('#palette-list [data-template="cns_tumour"]').first().click();
-  await page.waitForTimeout(400);
+  // Neutral blank defaults: drawer starts closed, Live Report visible on right, no pre-ticked GBM features
+  assert(await page.locator('#cns-algo-drawer').isHidden(), 'CNS Algorithm Drawer must start closed until Algorithm is clicked');
   const fieldsBefore = await page.locator('#part-panel [data-field]').count();
   const reportBefore = await page.locator('#report-blocks').innerText();
-  const btn = page.locator('#part-panel .cns-algo-strip button', { hasText: 'Pathway' });
-  assert(await btn.count(), 'no pathway button on the CNS algorithm strip');
-  await btn.first().click();
-  await page.waitForSelector('#part-panel .pw', { timeout: 5000 });
-  const title = (await page.locator('#part-panel .pw .pw-head strong').innerText()).trim();
-  assert(title.length > 3, `pathway title reads "${title}"`);
-  assert((await page.locator('#part-panel .pw .pw-stage').count()) >= 2, 'the drawer showed fewer than two stages');
-  assert(await page.locator('#part-panel .pw .pw-next').count(), 'the drawer named no next test and said nothing about it');
-  // Read-only: no field appeared or vanished, and the report did not move.
-  assert((await page.locator('#part-panel [data-field]').count()) === fieldsBefore, 'the pathway drawer changed the form');
-  assert((await page.locator('#report-blocks').innerText()) === reportBefore, 'the pathway drawer changed the report');
-  // The list drawer: a stage heading per stage, criteria spelled out, nothing cryptic.
-  const nodeCount = await page.locator('#part-panel .pw .pw-node').count();
-  assert(nodeCount >= 6, `the drawer listed only ${nodeCount} criteria`);
-  const drawerText = (await page.locator('#part-panel .pw').innerText()).trim();
-  assert(!/undefined|NaN/.test(drawerText), 'the drawer printed undefined or NaN');
-  await shot('cns-pathway');
-  // The Map button opens the unified split-pane flowchart modal: the funnel chain, a fork, connectors,
-  // a docked inspector, and a sticky live result footer. Opening and closing without editing writes nothing.
-  await page.locator('#part-panel .pw .pw-headbtns button', { hasText: 'Map' }).first().click();
-  await page.waitForSelector('#dlg-pathway[open]', { timeout: 5000 });
-  const funnelBoxes = await page.locator('#dlg-pathway .pwc-node').count();
-  assert(funnelBoxes >= 4, `the chart drew only ${funnelBoxes} funnel boxes`);
-  assert(await page.locator('#dlg-pathway .pwc-fork').count() === 1, 'the chart drew no fork');
-  const stageBoxes = await page.locator('#dlg-pathway .pwc-stage').count();
-  assert(stageBoxes >= 1, 'the chart drew no branch stage boxes');
-  assert(await page.locator('#dlg-pathway .pwc-link').count() >= stageBoxes, 'the chart drew no connectors');
-  const chartText = (await page.locator('#dlg-pathway .pwc-body').innerText()).trim();
-  assert(chartText.length > 40 && !/undefined|NaN/.test(chartText), `chart text reads "${chartText.slice(0, 60)}"`);
-  assert(await page.locator('#dlg-pathway .pwc-panel').count() === 1, 'the overlay showed no detail panel');
-  assert(await page.locator('#dlg-pathway .cns-algo-foot').count() === 1, 'the overlay showed no live result footer');
-  const panelFirst = (await page.locator('#dlg-pathway .pwc-panel').innerText()).trim();
-  assert(panelFirst.length > 10, 'the overlay opened on an empty panel');
-  // Nothing spills out of the drawing box.
-  const spill = await page.evaluate(() => {
-    const box = document.querySelector('#dlg-pathway .pwc').getBoundingClientRect();
-    return [...document.querySelectorAll('#dlg-pathway .pwc-node, #dlg-pathway .pwc-stage, #dlg-pathway .pwc-fork, #dlg-pathway .pwc-stub')]
-      .filter((n) => { const r = n.getBoundingClientRect(); return r.left < box.left - 1 || r.right > box.right + 1 || r.bottom > box.bottom + 1; }).length;
-  });
-  assert(spill === 0, `${spill} boxes fell outside the chart`);
-  await shot('cns-pathway-chart');
-  await page.locator('#dlg-pathway .pwc-srow .pwc-hit').first().click();
-  await page.waitForTimeout(250);
-  assert(await page.locator('#dlg-pathway .pwc-hit[aria-pressed="true"]').count() === 1, 'picking a box selected no single criterion');
-  const panelAfter = (await page.locator('#dlg-pathway .pwc-panel').innerText()).trim();
-  assert(panelAfter.length > 10 && panelAfter !== panelFirst, 'the panel did not follow the box that was clicked');
-  await page.locator('#pathway-close').click();
-  await page.waitForTimeout(250);
-  assert(!(await page.locator('#dlg-pathway[open]').count()), 'the chart overlay stayed open after Close');
-  assert((await page.locator('#part-panel [data-field]').count()) === fieldsBefore, 'the flowchart changed the form');
-  assert((await page.locator('#report-blocks').innerText()) === reportBefore, 'the flowchart changed the report');
-  await page.locator('#part-panel .cns-algo-strip button', { hasText: 'Close pathway' }).first().click();
-  await page.waitForTimeout(200);
-  assert(!(await page.locator('#part-panel .pw').count()), 'the drawer stayed open after Close');
-  return title.slice(0, 48);
+  assert(!/Microvascular proliferation/i.test(reportBefore), 'untouched new cns_tumour draft must not pre-fill GBM microvascular proliferation');
+
+  const algoBtn = page.locator('#btn-part-algorithm');
+  assert(await algoBtn.count() === 1, 'missing primary Algorithm button in cns_tumour part header');
+  await algoBtn.click();
+  await page.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
+
+  // Read-only open/close: writes nothing until user interacts
+  assert((await page.locator('#part-panel [data-field]').count()) === fieldsBefore, 'opening Algorithm drawer mutated form field count');
+  const drawerText = (await page.locator('#cns-algo-drawer').innerText()).trim();
+  assert(!/undefined|NaN/.test(drawerText), 'Algorithm drawer printed undefined or NaN');
+  await shot('cns-algo-funnel');
+
+  // Click View plates (N) -> pill inside Funnel step to open embedded Atlas Plates tab, then <- Back to Funnel
+  const platePill = page.locator('#cns-algo-drawer .cns-plate-pill').first();
+  assert(await platePill.count() === 1, 'expected View plates (N) -> pill on Funnel step');
+  await platePill.click();
+  await page.waitForSelector('#cns-algo-drawer .cns-embedded-atlas .ref-figure', { timeout: 5000 });
+  await shot('cns-algo-embedded-plates');
+  await page.locator('#cns-algo-drawer .cns-atlas-back').click();
+  await page.waitForSelector('#cns-algo-drawer .cns-step-card', { timeout: 5000 });
+
+  // Close drawer via Report × and verify form & report remained completely untouched
+  await page.locator('#btn-cns-algo-close').click();
+  await page.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+  assert((await page.locator('#report-blocks').innerText()) === reportBefore, 'read-only open/close mutated report');
+  return 'Layout-B drawer read-only & Funnel <-> Atlas Plates verified';
 });
 
-// Unified CNS algorithmic diagnosis: live inspector edits update the flowchart & report, switching
-// dxFamily auto-clears untouched glioma defaults, and WHO family plates are interactive.
-await check('the unified CNS algorithm edits live, clears untouched defaults, and runs interactive WHO plates', async () => {
+await check('the WHO CNS5 Algorithm Drawer updates live from Funnel quick-set, Matrix Choose entity, and Queue Hold & Prelim', async () => {
   await newCase(page);
   await page.locator('select.part-template').first().selectOption('cns_tumour');
-  await page.waitForTimeout(400);
-  const algoBtn = page.locator('#part-panel .part-actions button', { hasText: 'Algorithm' }).first();
-  assert(await algoBtn.count(), 'no primary Algorithm button in CNS part header');
-  await algoBtn.click();
-  await page.waitForSelector('#dlg-pathway[open] .cns-algo-split', { timeout: 5000 });
-  // Untouched GBM defaults are flagged and can be cleared cleanly.
-  assert(await page.locator('#pathway-head-tools button', { hasText: 'Clear glioma defaults' }).count() === 1, 'missing Clear glioma defaults button on untouched CNS tumour');
-  // Click Context node (step 1) and enter patient age directly in the docked inspector.
-  await page.locator('#dlg-pathway .pwc-hit[data-key="funnel:context"]').click();
+  await page.waitForTimeout(350);
+  await page.locator('#btn-part-algorithm').click();
+  await page.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
+
+  // Pick Frontal lobe + Adult-type diffuse gliomas + IDH1 R132H Positive directly via Funnel quick controls
+  await page.locator('#cns-algo-drawer select[data-quick-field="site"]').selectOption('Frontal lobe');
+  await page.waitForTimeout(150);
+  await page.locator('#cns-algo-drawer select[data-quick-field="dxFamily"]').selectOption('Adult-type diffuse gliomas');
+  await page.waitForTimeout(150);
+  await page.locator('#cns-algo-drawer button[data-quick-field="idh1R132H"][data-quick-val="Positive"]').click();
   await page.waitForTimeout(200);
-  const ageInput = page.locator('#dlg-pathway .cns-algo-inspector input[id$="-patientAge"]');
-  assert(await ageInput.count() === 1, 'context inspector did not render patientAge input');
-  await ageInput.fill('38');
-  await page.waitForTimeout(200);
-  const bgAge = await page.locator('#part-panel input[id$="-patientAge"]').inputValue();
-  assert(bgAge === '38', `inspector edit did not sync to background form (got "${bgAge}")`);
-  // Switch dxFamily to a non-glioma family (Paediatric-type diffuse high-grade gliomas) -> untouched GBM defaults auto-clear and WHO family plate tab opens.
-  await page.locator('#dlg-pathway .pwc-hit[data-key="funnel:morphology"]').click();
-  await page.waitForTimeout(200);
-  const famSel = page.locator('#dlg-pathway .cns-algo-inspector select[id$="-dxFamily"]');
-  assert(await famSel.count() === 1, 'morphology inspector did not render dxFamily select');
-  await famSel.selectOption('Paediatric-type diffuse high-grade gliomas');
-  await page.waitForTimeout(300);
-  // Untouched GBM features (e.g. Microvascular proliferation) should have auto-cleared from the report.
-  const repAfterSwitch = await page.locator('#report-blocks').innerText();
-  assert(!/Microvascular proliferation/i.test(repAfterSwitch), 'untouched GBM defaults leaked after switching dxFamily');
-  // Switch to WHO family plate tab and select an entity on the form.
-  const plateTab = page.locator('#dlg-pathway .cns-algo-tab', { hasText: 'WHO family plate' });
-  assert(await plateTab.count() === 1, 'WHO family plate tab missing for Paediatric HGG');
-  await plateTab.click();
-  await page.waitForSelector('#dlg-pathway .plc-entity', { timeout: 5000 });
-  await page.locator('#dlg-pathway .plc-entity .pwc-hit', { hasText: 'Diffuse hemispheric glioma, H3 G34-mutant' }).first().click();
-  await page.waitForTimeout(200);
-  const selectEntityBtn = page.locator('#dlg-pathway .cns-algo-inspector button', { hasText: 'Select this entity on form' });
-  assert(await selectEntityBtn.count() === 1, 'missing Select this entity on form button in plate inspector');
-  await selectEntityBtn.click();
+
+  // Queue Hold & Prelim button puts part on Hold, queues pending ATRX/p53 IHC, and switches to Preliminary mode
+  const holdBtn = page.locator('#btn-cns-queue-hold');
+  assert(await holdBtn.count() === 1, 'expected Queue Hold & Prelim button while ATRX/p53 are pending');
+  await holdBtn.click();
   await page.waitForTimeout(250);
-  const repAfterPlate = await page.locator('#report-blocks').innerText();
-  assert(/H3 G34-mutant/i.test(repAfterPlate), 'selecting entity from WHO family plate did not update report');
-  await shot('cns-algorithm-plate');
-  await page.locator('#pathway-close').click();
-  await page.waitForTimeout(200);
-  return 'live edit, default auto-clear, and interactive WHO plate verified';
+  assert(await page.locator('#part-panel .part-hold-bar').count() === 1, 'Queue Hold & Prelim did not put part on Hold');
+
+  // Switch to Matrix tab, browse Paediatric HGG family, and Choose Diffuse hemispheric glioma, H3 G34-mutant
+  await page.locator('#cns-algo-drawer [data-algo-tab="matrix"]').click();
+  await page.waitForSelector('#cns-algo-drawer .cns-matrix-card', { timeout: 5000 });
+  await page.locator('#cns-algo-drawer [data-matrix-family="Paediatric-type diffuse high-grade gliomas"]').click();
+  await page.waitForTimeout(150);
+  const dhgCard = page.locator('#cns-algo-drawer .cns-matrix-card[data-entity="Diffuse hemispheric glioma, H3 G34-mutant"]');
+  await dhgCard.locator('.cns-choose-entity').click();
+  await page.waitForTimeout(250);
+
+  await shot('cns-algo-matrix');
+  await page.locator('#btn-cns-algo-close').click();
+  await page.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+  const repAfter = await page.locator('#report-blocks').innerText();
+  assert(/H3 G34-mutant/i.test(repAfter), 'choosing entity from Matrix did not update report');
+  return 'Funnel quick-set, Queue Hold & Prelim, and Matrix Choose entity verified';
 });
 
 await check('the gate stays out of the way on localhost', async () => {

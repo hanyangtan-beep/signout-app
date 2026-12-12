@@ -62,7 +62,7 @@ test('start-up loads the app and its own chunks; the CNS code is split off until
   const code = (rel) => readFile(path.join(out, rel), 'utf8');
   assert.deepEqual(data.boot.modules, [`src/app.js?v=${list.files['src/app.js']}`, ...built.appChunks]);
   const cns = Object.keys(list.files).filter((p) => /^chunks\/cns/.test(p));
-  assert.ok(cns.length >= 3, `CNS chunks: ${cns.join(', ')}`);
+  assert.ok(cns.length >= 2, `CNS chunks: ${cns.join(', ')}`);
   for (const c of cns) assert.ok(!built.appChunks.includes(c), `${c} loads at start-up`);
   return Promise.all(built.appChunks.map(async (c) => assert.ok((await code(c)).length > 0)));
 });

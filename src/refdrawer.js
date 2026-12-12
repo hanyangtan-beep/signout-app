@@ -166,7 +166,9 @@ export function renderRefDrawerContent(container, ctx) {
     onToggleCaption = () => {},
     onChooseOption = () => {},
     onOpenLightbox = () => {},
-    onClose = () => {}
+    onClose = () => {},
+    embedded = false,
+    backButton = null,
   } = ctx;
 
   const prevBody = container.querySelector('.ref-drawer-body');
@@ -175,7 +177,7 @@ export function renderRefDrawerContent(container, ctx) {
 
   container.dataset.drawerScope = `${part.label}:${field.id}`;
   container.dataset.activeField = field.id;
-  container.setAttribute('aria-label', ref?.title || `${field.label} reference`);
+  if (!embedded) container.setAttribute('aria-label', ref?.title || `${field.label} reference`);
 
   const groups = Array.isArray(ref?.groups) ? ref.groups : [];
   const flatItems = [];
@@ -209,7 +211,7 @@ export function renderRefDrawerContent(container, ctx) {
     onclick: () => onToggleCompareMode()
   }) : null;
 
-  const closeBtn = el('button', {
+  const closeBtn = embedded ? null : el('button', {
     type: 'button',
     class: 'btn ghost small ref-drawer-close',
     title: 'Return to Live Report (Esc)',
@@ -218,16 +220,21 @@ export function renderRefDrawerContent(container, ctx) {
     onclick: () => onClose()
   });
 
-  const headTop = el('div', { class: 'ref-drawer-head-top' },
-    el('div', { class: 'ref-drawer-titles' },
-      el('div', { class: 'ref-drawer-eyebrow' },
-        el('span', { class: 'ref-drawer-badge', text: 'Reference Atlas' }),
-        el('span', { class: 'ref-drawer-never', text: 'Never printed' })
-      ),
-      el('h3', { class: 'ref-drawer-title', text: ref?.title || `${field.label || field.id} — reference` })
-    ),
-    el('div', { class: 'ref-drawer-actions' }, compareBtn, closeBtn)
-  );
+  const headTop = embedded
+    ? el('div', { class: 'ref-drawer-head-top is-embedded' },
+        backButton,
+        el('span', { class: 'ref-drawer-sub-title', text: ref?.title || `${field.label || field.id} — reference` }),
+        el('div', { class: 'ref-drawer-actions' }, compareBtn))
+    : el('div', { class: 'ref-drawer-head-top' },
+        el('div', { class: 'ref-drawer-titles' },
+          el('div', { class: 'ref-drawer-eyebrow' },
+            el('span', { class: 'ref-drawer-badge', text: 'Reference Atlas' }),
+            el('span', { class: 'ref-drawer-never', text: 'Never printed' })
+          ),
+          el('h3', { class: 'ref-drawer-title', text: ref?.title || `${field.label || field.id} — reference` })
+        ),
+        el('div', { class: 'ref-drawer-actions' }, compareBtn, closeBtn)
+      );
 
   // Template-level field tabs (shown when active part has >1 illustrated/reference field)
   let fieldTabs = null;
