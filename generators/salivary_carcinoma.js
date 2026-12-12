@@ -104,6 +104,109 @@ const TYPE_MORPH = {
   'Other histologic type not listed (specify)': 'Infiltrating malignant salivary gland neoplasm is present with parenchymal invasion.'
 };
 
+export const SAL_MARKERS = Object.freeze([
+  ['DOG1', 'DOG1'],
+  ['SOX10', 'SOX10'],
+  ['S100', 'S100'],
+  ['Pan-TRK', 'PanTRK'],
+  ['GCDFP-15', 'GCDFP15'],
+  ['p63', 'p63'],
+  ['p40', 'p40'],
+  ['Calponin', 'Calponin'],
+  ['SMA', 'SMA'],
+  ['CD117', 'CD117'],
+  ['AR', 'AR'],
+  ['HER2', 'HER2'],
+  ['GATA3', 'GATA3'],
+  ['CK7', 'CK7'],
+  ['CK5/6', 'CK56'],
+  ['AE1/AE3', 'AE1AE3'],
+  ['Beta-catenin', 'BetaCatenin'],
+  ['EBER ISH', 'EBERISH'],
+  ['Synaptophysin', 'Synaptophysin'],
+  ['Chromogranin A', 'ChromograninA'],
+  ['p53', 'p53'],
+  ['Ki-67', 'Ki67']
+]);
+
+const SAL_MARKER_KEYS = new Map(SAL_MARKERS);
+const SAL_PROSE_NAME = {
+  'Pan-TRK': 'pan-TRK',
+  Calponin: 'calponin',
+  'Beta-catenin': 'beta-catenin',
+  Synaptophysin: 'synaptophysin',
+  'Chromogranin A': 'chromogranin A'
+};
+
+export function salResultField(marker) {
+  const hit = SAL_MARKERS.find(([m, k]) => m === marker || k === marker);
+  return hit ? `r_sal_${hit[1]}` : '';
+}
+
+export function salivaryIhcSentence(v = {}) {
+  const selected = [...new Set(arr(v.salPanel))].filter((m) => SAL_MARKER_KEYS.has(m));
+  if (!selected.length) return '';
+
+  const pos = [];
+  const focal = [];
+  const weak = [];
+  const neg = [];
+  let eberRes = '';
+
+  for (const m of selected) {
+    const fid = salResultField(m);
+    const res = v[fid] || 'Positive';
+    if (m === 'EBER ISH') {
+      eberRes = res;
+      continue;
+    }
+    const prose = SAL_PROSE_NAME[m] || m;
+    if (res === 'Positive') pos.push(prose);
+    else if (res === 'Focal / patchy positive') focal.push(prose);
+    else if (res === 'Weak positive') weak.push(prose);
+    else if (res === 'Negative') neg.push(prose);
+  }
+
+  const clauses = [];
+  if (pos.length) clauses.push(`positive for ${listJoin(pos)}`);
+  if (focal.length) clauses.push(`focally positive for ${listJoin(focal)}`);
+  if (weak.length) clauses.push(`weakly positive for ${listJoin(weak)}`);
+  if (neg.length) clauses.push(`negative for ${listJoin(neg)}`);
+
+  const sentences = [];
+  if (clauses.length === 1) {
+    sentences.push(`On immunohistochemistry, the tumour cells are ${clauses[0]}.`);
+  } else if (clauses.length === 2) {
+    const sep = clauses.some((c) => c.includes(' and ')) ? ', and ' : ' and ';
+    sentences.push(`On immunohistochemistry, the tumour cells are ${clauses[0]}${sep}${clauses[1]}.`);
+  } else if (clauses.length >= 3) {
+    sentences.push(`On immunohistochemistry, the tumour cells are ${clauses.slice(0, -1).join(', ')}, and ${clauses[clauses.length - 1]}.`);
+  }
+
+  if (eberRes) {
+    const eberWord = eberRes === 'Focal / patchy positive' ? 'focally positive'
+      : (eberRes === 'Weak positive' ? 'weakly positive'
+        : (eberRes === 'Negative' ? 'negative' : 'positive'));
+    sentences.push(`EBER in situ hybridisation is ${eberWord}.`);
+  }
+
+  return sentences.join(' ');
+}
+
+function mucinStainSentence(v = {}) {
+  const m = v.mucinStain || 'Not performed';
+  if (m === 'Positive (intracytoplasmic mucocytes)') {
+    return 'Mucin special staining (AB-PAS / mucicarmine) demonstrates intracytoplasmic mucin within mucocytes.';
+  }
+  if (m === 'Positive (luminal / extracellular only)') {
+    return 'Mucin special staining (AB-PAS / mucicarmine) highlights luminal and extracellular mucin only.';
+  }
+  if (m === 'Negative') {
+    return 'Mucin special staining (AB-PAS / mucicarmine) is negative.';
+  }
+  return '';
+}
+
 export function histTypeName(v) {
   const t = v.histType || 'Mucoepidermoid carcinoma';
   const extra = stripDot(v.histTypeOther);
@@ -118,8 +221,10 @@ export function histologyPara(v) {
   const morph = TYPE_MORPH[v.histType || ''] || '';
   const invMm = num(v.caExPaInvasionMm);
   const cap = invMm !== null ? `Invasion extends ${fmt(invMm)} mm beyond the pleomorphic adenoma capsule.` : '';
+  const salIhc = salivaryIhcSentence(v);
+  const mucin = mucinStainSentence(v);
   const ihc = stripDot(v.ihcText);
-  for (const x of [morph, cap, ihc ? `${uc1(ihc)}.` : '']) if (x) s += ` ${x}`;
+  for (const x of [morph, cap, salIhc, mucin, ihc ? `${uc1(ihc)}.` : '']) if (x) s += ` ${x}`;
   return s;
 }
 
@@ -200,6 +305,15 @@ export function synoptic(part, ctx) {
   return renderSynoptic(sections, heading);
 }
 
+export function molecular(part, ctx) {
+  const v = part?.values || {};
+  const fs = v.fusionSalivary || 'Not performed';
+  if (!fs || fs === 'Not performed') return '';
+  const items = [{ label: 'Gene fusion / molecular study', value: fs }];
+  const heading = lettered(part, ctx) ? `(${part.label})` : '';
+  return renderSynoptic([{ heading: 'Molecular studies', items }], heading);
+}
+
 function headOf(name) {
   const idx = name.indexOf(',');
   return idx > 0 ? `${name.slice(0, idx).toUpperCase()}${name.slice(idx)}` : name.toUpperCase();
@@ -222,6 +336,77 @@ export function diagnosis(part, ctx) {
   return renderDiagnosis(head, clauses.map((c, i) => (i === clauses.length - 1 ? `${c}.` : c)));
 }
 
+const INTRINSIC_HIGH_GRADE = new Set([
+  'Salivary duct carcinoma',
+  'Adenoid cystic carcinoma, solid pattern',
+  'Carcinosarcoma',
+  'Neuroendocrine carcinoma (small cell / large cell)'
+]);
+
+const SAL_FUSION_EXPECTED = Object.freeze({
+  'CRTC1::MAML2 or CRTC3::MAML2 fusion detected': {
+    types: ['Mucoepidermoid carcinoma'],
+    label: 'mucoepidermoid carcinoma'
+  },
+  'MYB::NFIB or MYBL1::NFIB fusion detected': {
+    types: ['Adenoid cystic carcinoma, tubular / cribriform pattern', 'Adenoid cystic carcinoma, solid pattern'],
+    label: 'adenoid cystic carcinoma'
+  },
+  'ETV6::NTRK3 or ETV6::RET fusion detected': {
+    types: ['Secretory carcinoma', 'Intraductal carcinoma'],
+    label: 'secretory carcinoma (or intercalated-duct intraductal carcinoma)'
+  },
+  'NR4A3 rearrangement / overexpression detected': {
+    types: ['Acinic cell carcinoma'],
+    label: 'acinic cell carcinoma'
+  },
+  'EWSR1::ATF1 fusion detected': {
+    types: ['Hyalinising clear cell carcinoma', 'Myoepithelial carcinoma'],
+    label: 'hyalinising clear cell carcinoma or clear-cell myoepithelial carcinoma'
+  },
+  'PRKD1 / PRKD2 / PRKD3 alteration detected': {
+    types: ['Polymorphous adenocarcinoma, conventional', 'Polymorphous adenocarcinoma, cribriform subtype'],
+    label: 'polymorphous adenocarcinoma'
+  },
+  'MEF2C::SS18 fusion detected': {
+    types: ['Microsecretory adenocarcinoma'],
+    label: 'microsecretory adenocarcinoma'
+  },
+  'PLAG1 or HMGA2 rearrangement detected': {
+    types: [
+      'Carcinoma ex pleomorphic adenoma, intracapsular (non-invasive)',
+      'Carcinoma ex pleomorphic adenoma, minimally invasive',
+      'Carcinoma ex pleomorphic adenoma, invasive',
+      'Myoepithelial carcinoma',
+      'Epithelial-myoepithelial carcinoma',
+      'Salivary duct carcinoma',
+      'Carcinosarcoma'
+    ],
+    label: 'carcinoma ex pleomorphic adenoma (or myoepithelial / epithelial-myoepithelial carcinoma)'
+  },
+  'HRAS activating mutation detected': {
+    types: ['Epithelial-myoepithelial carcinoma', 'Salivary duct carcinoma', 'Intraductal carcinoma'],
+    label: 'epithelial-myoepithelial carcinoma, salivary duct carcinoma or intraductal carcinoma'
+  },
+  'RET or NTRK fusion (intraductal carcinoma) detected': {
+    types: ['Intraductal carcinoma', 'Secretory carcinoma'],
+    label: 'intraductal carcinoma or secretory carcinoma'
+  },
+  'CTNNB1 activating mutation detected': {
+    types: ['Basal cell adenocarcinoma'],
+    label: 'basal cell adenocarcinoma'
+  },
+  'AKT1 p.E17K mutation detected': {
+    types: [
+      'Mucinous adenocarcinoma, NOS',
+      'Mucinous adenocarcinoma, intraductal papillary mucinous neoplasia subtype',
+      'Mucinous adenocarcinoma, colloid / signet-ring subtype',
+      'Salivary duct carcinoma'
+    ],
+    label: 'salivary mucinous adenocarcinoma'
+  }
+});
+
 export function validate(part, ctx) {
   const v = part.values;
   const { out, err, warn, at } = checks();
@@ -231,6 +416,54 @@ export function validate(part, ctx) {
   const ex = int(v.nodesExamined);
   const inv = int(v.nodesInvolved);
   if (ex !== null && inv !== null && inv > ex) err(`Regional lymph nodes: ${inv} involved exceeds ${ex} examined.`, 'nodesInvolved');
+
+  const panel = arr(v.salPanel);
+  const markerRes = (m) => (panel.includes(m) ? (v[salResultField(m)] || 'Positive') : '');
+  const isPos = (m) => ['Positive', 'Focal / patchy positive', 'Weak positive'].includes(markerRes(m));
+  const isNeg = (m) => markerRes(m) === 'Negative';
+  const ht = v.histType || '';
+
+  // 1. Acinic cell carcinoma vs Secretory carcinoma discriminator check
+  if (ht === 'Acinic cell carcinoma' && isNeg('DOG1') && (isPos('S100') || isPos('Pan-TRK') || isPos('GCDFP-15'))) {
+    warn('Acinic cell carcinoma selected with negative DOG1 and S100 / Pan-TRK / GCDFP-15 positivity: consider WHO 5th edition Secretory carcinoma (ETV6::NTRK3 or ETV6::RET fusion).', 'histType');
+  }
+
+  // 2. Polymorphous adenocarcinoma p63 / p40 coordinate check
+  if (/^Polymorphous adenocarcinoma/i.test(ht) && isPos('p40')) {
+    warn('Polymorphous adenocarcinoma is characteristically p63-positive and p40-negative; p40 positivity (p63+/p40+ coordinate profile) favours adenoid cystic carcinoma, mucoepidermoid carcinoma, basal cell adenocarcinoma or myoepithelial neoplasm.', 'r_sal_p40');
+  }
+
+  // 3. Salivary duct carcinoma AR-negative check
+  if (ht === 'Salivary duct carcinoma' && isNeg('AR')) {
+    warn('Salivary duct carcinoma is positive for androgen receptor (AR) in > 90% of cases; AR-negative high-grade carcinoma warrants excluding high-grade mucoepidermoid carcinoma, squamous cell carcinoma or metastasis.', 'r_sal_AR');
+  }
+
+  // 4. Carcinoma ex pleomorphic adenoma capsular invasion extent checks
+  const invMm = num(v.caExPaInvasionMm);
+  if (ht === 'Carcinoma ex pleomorphic adenoma, intracapsular (non-invasive)' && invMm !== null && invMm > 0) {
+    warn(`Intracapsular (non-invasive) carcinoma ex pleomorphic adenoma conflicts with ${fmt(invMm)} mm capsular invasion recorded; reclassify as minimally invasive or invasive if capsular breach is present.`, 'caExPaInvasionMm');
+  } else if (ht === 'Carcinoma ex pleomorphic adenoma, minimally invasive' && invMm !== null && invMm > 6) {
+    warn(`Invasion of ${fmt(invMm)} mm beyond the pleomorphic adenoma capsule exceeds the WHO 5th edition minimally invasive threshold (<= 4–6 mm); consider reclassifying as invasive carcinoma ex pleomorphic adenoma.`, 'caExPaInvasionMm');
+  }
+
+  // 5. Intrinsic high-grade tumour with Low grade selected
+  if (INTRINSIC_HIGH_GRADE.has(ht) && v.grade === 'Low grade') {
+    warn(`${ht} is intrinsically high-grade; review selected histologic grade ("Low grade").`, 'grade');
+  }
+
+  // 6. Mismatched gene fusion / molecular study vs histologic type
+  const fs = v.fusionSalivary || 'Not performed';
+  const expected = SAL_FUSION_EXPECTED[fs];
+  if (
+    expected
+    && ht
+    && ht !== 'Carcinoma, type cannot be determined'
+    && ht !== 'Other histologic type not listed (specify)'
+    && !expected.types.includes(ht)
+  ) {
+    warn(`${fs} does not match ${ht} (expected in ${expected.label}); review WHO 5th edition classification.`, 'fusionSalivary');
+  }
+
   const st = staging(part, ctx);
   for (const note of st.notes || []) info(note);
   for (const l of S.referenceLines(v, st)) info(l);
@@ -238,4 +471,4 @@ export function validate(part, ctx) {
   return out;
 }
 
-export default { specimenName, specimens, macro, blockKey, synoptic, diagnosis, validate, staging };
+export default { specimenName, specimens, macro, blockKey, synoptic, molecular, diagnosis, validate, staging };

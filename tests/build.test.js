@@ -61,7 +61,7 @@ test('start-up loads the app and its own chunks; subspecialty algorithm engines 
   const data = pageData(html);
   const code = (rel) => readFile(path.join(out, rel), 'utf8');
   assert.deepEqual(data.boot.modules, [`src/app.js?v=${list.files['src/app.js']}`, ...built.appChunks]);
-  for (const prefix of ['cns', 'lymphomaalgo', 'softtissuealgo', 'renalalgo', 'liveralgo']) {
+  for (const prefix of ['cns', 'lymphomaalgo', 'softtissuealgo', 'renalalgo', 'liveralgo', 'skinalgo', 'cupalgo', 'bonealgo', 'salivaryalgo']) {
     const hits = Object.keys(list.files).filter((p) => p.startsWith(`chunks/${prefix}`));
     assert.ok(hits.length >= 1, `expected lazy chunk for ${prefix}, found: ${hits.join(', ') || 'none'}`);
     for (const c of hits) assert.ok(!built.appChunks.includes(c), `${c} loads at start-up`);

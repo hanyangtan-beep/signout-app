@@ -3,7 +3,7 @@
   "source": "signout-app",
   "templateCount": 144,
   "coveredTemplateCount": 133,
-  "totalEntities": 2339,
+  "totalEntities": 2363,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -7330,7 +7330,9 @@
       "hasReference": true,
       "primaryFieldId": "histType",
       "entityFields": [
-        "histType"
+        "histType",
+        "radiologyPattern",
+        "matrixPattern"
       ],
       "entities": [
         {
@@ -7508,6 +7510,70 @@
         {
           "fieldId": "histType",
           "option": "Other histologic type not listed (specify)"
+        },
+        {
+          "fieldId": "radiologyPattern",
+          "option": "Lytic / geographic"
+        },
+        {
+          "fieldId": "radiologyPattern",
+          "option": "Moth-eaten / permeative"
+        },
+        {
+          "fieldId": "radiologyPattern",
+          "option": "Mineralised osteoid / cloud-like matrix"
+        },
+        {
+          "fieldId": "radiologyPattern",
+          "option": "Rings-and-arcs chondroid matrix"
+        },
+        {
+          "fieldId": "radiologyPattern",
+          "option": "Surface / juxtacortical mass"
+        },
+        {
+          "fieldId": "radiologyPattern",
+          "option": "Ground-glass / fibro-osseous"
+        },
+        {
+          "fieldId": "radiologyPattern",
+          "option": "Expansile / fluid-fluid levels"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Malignant osteoid / bone-forming"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Low-grade fibro-osseous / parallel bone trabeculae"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Hyaline or myxoid chondroid matrix"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Osteoclast-rich giant cell proliferation"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Small round blue cell sheets"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Physaliphorous / epithelioid cords in myxoid stroma"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Basaloid / epithelial nests in osteofibrous stroma"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Vascular / epithelioid vasoformative"
+        },
+        {
+          "fieldId": "matrixPattern",
+          "option": "Pleomorphic / spindle sarcoma without matrix"
         }
       ]
     },
@@ -9146,7 +9212,8 @@
       "hasReference": true,
       "primaryFieldId": "histType",
       "entityFields": [
-        "histType"
+        "histType",
+        "morphArch"
       ],
       "entities": [
         {
@@ -9260,6 +9327,38 @@
         {
           "fieldId": "histType",
           "option": "Other histologic type not listed (specify)"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "Mucinous, intermediate & squamoid (cystic/solid)"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "Biphasic cribriform / tubular basaloid"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "Serous acinar / microcystic / secretory"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "High-grade apocrine / comedo-cribriform"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "Clear-cell predominant"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "Myoepithelial / polymorphous / targetoid"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "Oncocytic / eosinophilic"
+        },
+        {
+          "fieldId": "morphArch",
+          "option": "Carcinoma arising in pleomorphic adenoma"
         }
       ]
     },

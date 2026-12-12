@@ -482,4 +482,137 @@ export function validate(part) {
   return out;
 }
 
-export default { specimenName, macro, blockKey, microscopy, diagnosis, flags, validate };
+// ---------- upgrade to the salivary gland carcinoma synoptic ----------
+
+const KNOWN_CA_TYPES = [
+  'Mucoepidermoid carcinoma',
+  'Adenoid cystic carcinoma, tubular / cribriform pattern',
+  'Adenoid cystic carcinoma, solid pattern',
+  'Acinic cell carcinoma',
+  'Secretory carcinoma',
+  'Polymorphous adenocarcinoma, conventional',
+  'Polymorphous adenocarcinoma, cribriform subtype',
+  'Salivary duct carcinoma',
+  'Carcinoma ex pleomorphic adenoma, intracapsular (non-invasive)',
+  'Carcinoma ex pleomorphic adenoma, minimally invasive',
+  'Carcinoma ex pleomorphic adenoma, invasive',
+  'Epithelial-myoepithelial carcinoma',
+  'Hyalinising clear cell carcinoma',
+  'Microsecretory adenocarcinoma',
+  'Intraductal carcinoma',
+  'Basal cell adenocarcinoma',
+  'Myoepithelial carcinoma',
+  'Mucinous adenocarcinoma, NOS',
+  'Mucinous adenocarcinoma, intraductal papillary mucinous neoplasia subtype',
+  'Mucinous adenocarcinoma, colloid / signet-ring subtype',
+  'Sclerosing microcystic adenocarcinoma',
+  'Lymphoepithelial carcinoma',
+  'Sebaceous adenocarcinoma',
+  'Carcinosarcoma',
+  'Sialoblastoma',
+  'Neuroendocrine carcinoma (small cell / large cell)'
+];
+
+function mapSalivaryMalHistType(v) {
+  const sub = v.salivaryMalSubtype || 'Not specified';
+  if (sub === 'Mucoepidermoid carcinoma') return { histType: 'Mucoepidermoid carcinoma' };
+  if (sub === 'Adenoid cystic carcinoma') {
+    return {
+      histType: v.adccSolid === 'Solid component (>=30% solid, high grade)'
+        ? 'Adenoid cystic carcinoma, solid pattern'
+        : 'Adenoid cystic carcinoma, tubular / cribriform pattern'
+    };
+  }
+  if (sub === 'Acinic cell carcinoma') return { histType: 'Acinic cell carcinoma' };
+  if (sub === 'Secretory carcinoma') return { histType: 'Secretory carcinoma' };
+  if (sub === 'Salivary duct carcinoma') return { histType: 'Salivary duct carcinoma' };
+  if (sub === 'Carcinoma ex pleomorphic adenoma') {
+    if (v.caExPaExtent === 'Intracapsular (non-invasive)') {
+      return { histType: 'Carcinoma ex pleomorphic adenoma, intracapsular (non-invasive)' };
+    }
+    if (v.caExPaExtent === 'Minimally invasive') {
+      return { histType: 'Carcinoma ex pleomorphic adenoma, minimally invasive' };
+    }
+    return { histType: 'Carcinoma ex pleomorphic adenoma, invasive' };
+  }
+  const typed = String(v.whoType ?? '').trim().replace(/\.$/, '');
+  if (typed) {
+    if (/^polymorphous\s+(?:low[- ]grade\s+)?adenocarcinoma$/i.test(typed)) {
+      return { histType: 'Polymorphous adenocarcinoma, conventional' };
+    }
+    const exact = KNOWN_CA_TYPES.find((t) => t.toLowerCase() === typed.toLowerCase());
+    if (exact) return { histType: exact };
+    return { histType: 'Other histologic type not listed (specify)', histTypeOther: typed };
+  }
+  return { histType: 'Carcinoma, type cannot be determined' };
+}
+
+export const UPGRADE_TO = {
+  to: 'salivary_carcinoma',
+  label: 'Upgrade to Salivary Ca',
+  when: (v) => v?.lesion === MALIGNANT,
+  map: (v = {}) => {
+    const out = {};
+    const specTyped = String(v.specimenName ?? '').trim().replace(/\.$/, '');
+    if (specTyped) out.specimenName = specTyped;
+
+    if (v.procedure === 'Superficial parotidectomy') out.procedure = 'Parotidectomy, superficial';
+    else if (v.procedure === 'Total parotidectomy') out.procedure = 'Parotidectomy, total';
+    else if (v.procedure === 'Submandibular gland excision') out.procedure = 'Resection, submandibular gland';
+    else out.procedure = 'Excision';
+
+    if (isMinor(v)) {
+      out.site = 'Other (specify)';
+      out.siteOther = v.gland;
+    } else if (v.gland === 'Submandibular gland') {
+      out.site = 'Submandibular gland';
+    } else {
+      out.site = v.procedure === 'Total parotidectomy'
+        ? 'Parotid gland, entire parotid gland'
+        : 'Parotid gland, superficial lobe';
+    }
+
+    out.laterality = (v.laterality === 'Left' || v.laterality === 'Right') ? v.laterality : 'Not specified';
+    out.specimenDims = String(v.dimensions ?? '').trim().replace(/\.$/, '');
+
+    const szMatch = String(v.noduleSize ?? '').match(/(\d+(?:\.\d+)?)/);
+    if (szMatch) {
+      const n = parseFloat(szMatch[1]);
+      const isMm = /\bmm\b/i.test(String(v.noduleSize ?? '')) && !/\bcm\b/i.test(String(v.noduleSize ?? ''));
+      out.sizeMm = isMm ? fmt(n) : fmt(Math.round(n * 100) / 10);
+    } else {
+      out.sizeMm = '';
+    }
+
+    out.blocks = v.blocks !== undefined && v.blocks !== null ? String(v.blocks).trim() : '';
+    out.closestMarginMm = v.marginDistance !== undefined && v.marginDistance !== null ? String(v.marginDistance).trim() : '';
+    if (v.margin === 'Tumour reaches inked margin' || v.margin === 'Capsule breached at margin') {
+      out.marginStatus = 'Involved by invasive carcinoma';
+    } else if (v.margin === 'Completely excised') {
+      out.marginStatus = 'Uninvolved by invasive carcinoma';
+    }
+
+    Object.assign(out, mapSalivaryMalHistType(v));
+
+    if (MEC_GRADES.includes(v.mecGrade)) {
+      out.grade = v.mecGrade;
+    } else if (out.histType === 'Salivary duct carcinoma' || out.histType === 'Adenoid cystic carcinoma, solid pattern') {
+      out.grade = 'High grade';
+    }
+
+    if (v.malPni === 'Present' || v.malPni === 'Not identified') out.pni = v.malPni;
+    if (v.malLvi === 'Present' || v.malLvi === 'Not identified') out.lvi = v.malLvi;
+
+    if (v.lymphNodes) {
+      out.nodesExamined = String(nodeTotal(v));
+      out.nodesInvolved = String(nodePositive(v));
+    }
+
+    const notes = String(v.additionalNotes ?? '').trim();
+    if (notes) out.additionalNotes = notes;
+
+    return out;
+  }
+};
+
+export default { specimenName, macro, blockKey, microscopy, diagnosis, flags, validate, UPGRADE_TO };

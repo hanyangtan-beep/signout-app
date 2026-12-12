@@ -495,6 +495,37 @@
    "default": false
   },
   {
+   "id": "patientAge",
+   "label": "Patient age (years, optional)",
+   "type": "number",
+   "min": 0,
+   "step": 1,
+   "group": "Specimen and tumour",
+   "default": "",
+   "help": "Correlates patient age with radiographic site and matrix pattern in the Algorithm drawer (never printed)."
+  },
+  {
+   "id": "radiologyPattern",
+   "label": "Radiological matrix / pattern (optional)",
+   "type": "select",
+   "group": "Specimen and tumour",
+   "default": "",
+   "options": [
+    "",
+    "Lytic / geographic",
+    "Moth-eaten / permeative",
+    "Mineralised osteoid / cloud-like matrix",
+    "Rings-and-arcs chondroid matrix",
+    "Surface / juxtacortical mass",
+    "Ground-glass / fibro-osseous",
+    "Expansile / fluid-fluid levels"
+   ],
+   "optionLabels": {
+    "": "Not stated"
+   },
+   "help": "Correlates plain radiograph / CT / MRI appearance with bone matrix histology in the Algorithm drawer (never printed)."
+  },
+  {
    "id": "specimenDims",
    "label": "Specimen dimensions (cm)",
    "type": "text",
@@ -1277,6 +1308,541 @@
    ]
   },
   {
+   "id": "matrixPattern",
+   "label": "Dominant matrix & cytomorphological pattern",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "",
+   "options": [
+    "",
+    "Malignant osteoid / bone-forming",
+    "Low-grade fibro-osseous / parallel bone trabeculae",
+    "Hyaline or myxoid chondroid matrix",
+    "Osteoclast-rich giant cell proliferation",
+    "Small round blue cell sheets",
+    "Physaliphorous / epithelioid cords in myxoid stroma",
+    "Basaloid / epithelial nests in osteofibrous stroma",
+    "Vascular / epithelioid vasoformative",
+    "Pleomorphic / spindle sarcoma without matrix"
+   ],
+   "optionLabels": {
+    "": "Auto / from histologic type"
+   },
+   "help": "Drives the WHO 5e / AJCC 8th Bone Algorithm Funnel and QMH IHC recommendations (never printed)."
+  },
+  {
+   "id": "bonePanel",
+   "label": "Immunohistochemistry panel",
+   "type": "multiselect",
+   "group": "Microscopic findings",
+   "default": [],
+   "options": [
+    "SATB2",
+    "H3.3 G34W",
+    "Brachyury",
+    "CD99",
+    "BCOR",
+    "FLI-1",
+    "INI1",
+    "SMARCA4",
+    "IDH1 R132H",
+    "S100",
+    "SOX10",
+    "CD1a",
+    "ERG",
+    "CD31",
+    "CD34",
+    "AE1/AE3",
+    "MNF116",
+    "MUC4",
+    "STAT6",
+    "SMA",
+    "Desmin",
+    "MyoD1",
+    "Myogenin",
+    "Pan-TRK",
+    "BRAF V600E",
+    "Beta-catenin",
+    "p53",
+    "Ki-67"
+   ],
+   "help": "Tick stains performed in-house to record structured results and build the immunohistochemistry sentence."
+  },
+  {
+   "id": "r_bt_SATB2",
+   "label": "SATB2",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "SATB2"
+   }
+  },
+  {
+   "id": "r_bt_H33G34W",
+   "label": "H3.3 G34W",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "H3.3 G34W"
+   }
+  },
+  {
+   "id": "r_bt_Brachyury",
+   "label": "Brachyury",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "Brachyury"
+   }
+  },
+  {
+   "id": "r_bt_CD99",
+   "label": "CD99",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "CD99"
+   }
+  },
+  {
+   "id": "r_bt_BCOR",
+   "label": "BCOR",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "BCOR"
+   }
+  },
+  {
+   "id": "r_bt_FLI1",
+   "label": "FLI-1",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "FLI-1"
+   }
+  },
+  {
+   "id": "r_bt_INI1",
+   "label": "INI1",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Loss of nuclear expression",
+   "options": [
+    "Loss of nuclear expression",
+    "Retained (intact nuclear)",
+    "Mosaic / reduced"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "INI1"
+   }
+  },
+  {
+   "id": "r_bt_SMARCA4",
+   "label": "SMARCA4",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Loss of nuclear expression",
+   "options": [
+    "Loss of nuclear expression",
+    "Retained (intact nuclear)",
+    "Mosaic / reduced"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "SMARCA4"
+   }
+  },
+  {
+   "id": "r_bt_IDH1R132H",
+   "label": "IDH1 R132H",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "IDH1 R132H"
+   }
+  },
+  {
+   "id": "r_bt_S100",
+   "label": "S100",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "S100"
+   }
+  },
+  {
+   "id": "r_bt_SOX10",
+   "label": "SOX10",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "SOX10"
+   }
+  },
+  {
+   "id": "r_bt_CD1a",
+   "label": "CD1a",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "CD1a"
+   }
+  },
+  {
+   "id": "r_bt_ERG",
+   "label": "ERG",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "ERG"
+   }
+  },
+  {
+   "id": "r_bt_CD31",
+   "label": "CD31",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "CD31"
+   }
+  },
+  {
+   "id": "r_bt_CD34",
+   "label": "CD34",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "CD34"
+   }
+  },
+  {
+   "id": "r_bt_AE1AE3",
+   "label": "AE1/AE3",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "AE1/AE3"
+   }
+  },
+  {
+   "id": "r_bt_MNF116",
+   "label": "MNF116",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "MNF116"
+   }
+  },
+  {
+   "id": "r_bt_MUC4",
+   "label": "MUC4",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "MUC4"
+   }
+  },
+  {
+   "id": "r_bt_STAT6",
+   "label": "STAT6",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "STAT6"
+   }
+  },
+  {
+   "id": "r_bt_SMA",
+   "label": "SMA",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "SMA"
+   }
+  },
+  {
+   "id": "r_bt_Desmin",
+   "label": "Desmin",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "Desmin"
+   }
+  },
+  {
+   "id": "r_bt_MyoD1",
+   "label": "MyoD1",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "MyoD1"
+   }
+  },
+  {
+   "id": "r_bt_Myogenin",
+   "label": "Myogenin",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "Myogenin"
+   }
+  },
+  {
+   "id": "r_bt_PanTRK",
+   "label": "Pan-TRK",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "Pan-TRK"
+   }
+  },
+  {
+   "id": "r_bt_BRAFV600E",
+   "label": "BRAF V600E",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "BRAF V600E"
+   }
+  },
+  {
+   "id": "r_bt_BetaCatenin",
+   "label": "Beta-catenin",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "Beta-catenin"
+   }
+  },
+  {
+   "id": "r_bt_p53",
+   "label": "p53",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "p53"
+   }
+  },
+  {
+   "id": "r_bt_Ki67",
+   "label": "Ki-67",
+   "type": "select",
+   "group": "Microscopic findings",
+   "default": "Positive",
+   "options": [
+    "Positive",
+    "Focal / patchy positive",
+    "Weak positive",
+    "Negative"
+   ],
+   "showIf": {
+    "field": "bonePanel",
+    "is": "Ki-67"
+   }
+  },
+  {
    "id": "ihcText",
    "label": "Immunohistochemistry (typed, one or more sentences)",
    "type": "text",
@@ -1647,6 +2213,32 @@
     "IDH2 mutation detected",
     "No IDH1 or IDH2 mutation detected",
     "Pending"
+   ]
+  },
+  {
+   "id": "fusionBone",
+   "label": "Gene fusion / mutation study",
+   "type": "select",
+   "group": "Molecular findings",
+   "default": "Not performed",
+   "options": [
+    "Not performed",
+    "Pending",
+    "H3-3A (H3F3A) p.G34W / G34 mutation detected",
+    "USP6 rearrangement detected",
+    "HEY1::NCOA2 fusion detected",
+    "CIC::DUX4 rearrangement detected",
+    "BCOR::CCNB3 or BCOR alteration detected",
+    "EWSR1::NFATC2 or FUS::NFATC2 fusion detected",
+    "WWTR1::CAMTA1 fusion detected",
+    "YAP1::TFE3 fusion detected",
+    "FOS or FOSB rearrangement detected",
+    "SERPINE1::FOSB fusion detected",
+    "GNAS activating mutation detected",
+    "CTNNB1 mutation detected",
+    "BRAF p.V600E mutation detected",
+    "NTRK / ALK / BRAF kinase fusion detected",
+    "No pathogenic fusion or mutation detected"
    ]
   },
   {
