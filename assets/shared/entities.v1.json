@@ -3,7 +3,7 @@
   "source": "signout-app",
   "templateCount": 144,
   "coveredTemplateCount": 133,
-  "totalEntities": 2348,
+  "totalEntities": 2306,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -7612,7 +7612,7 @@
     },
     {
       "id": "cns_tumour",
-      "name": "Gliomas and ependymomas (WHO CNS5) resection",
+      "name": "Gliomas and neuroepithelial tumours (WHO CNS5)",
       "organ": "BRAIN",
       "system": "CNS & Neuropathology",
       "kind": "cancer resection",
@@ -7621,23 +7621,16 @@
       "primaryFieldId": "dxFamily",
       "entityFields": [
         "dxAdult",
-        "dxPaedLow",
         "dxPaedHigh",
+        "dxPaedLow",
         "dxCircumscribed",
         "dxGlioneuronal",
         "dxEpendymal",
         "dxChoroid",
-        "dxMedMol",
-        "dxMedHist",
         "dxEmbryonal",
         "dxPineal",
-        "dxNerve",
-        "dxMesenchymal",
-        "dxMelanocytic",
-        "dxHaem",
-        "dxGerm",
         "dxSellar",
-        "dxMetastatic",
+        "dxMesenchymal",
         "dxQualifier"
       ],
       "entities": [
@@ -7658,22 +7651,6 @@
           "option": "Other entity in this family (specify)"
         },
         {
-          "fieldId": "dxPaedLow",
-          "option": "Diffuse astrocytoma, MYB- or MYBL1-altered"
-        },
-        {
-          "fieldId": "dxPaedLow",
-          "option": "Angiocentric glioma"
-        },
-        {
-          "fieldId": "dxPaedLow",
-          "option": "Polymorphous low-grade neuroepithelial tumour of the young"
-        },
-        {
-          "fieldId": "dxPaedLow",
-          "option": "Diffuse low-grade glioma, MAPK pathway-altered"
-        },
-        {
           "fieldId": "dxPaedHigh",
           "option": "Diffuse midline glioma, H3 K27-altered"
         },
@@ -7688,6 +7665,22 @@
         {
           "fieldId": "dxPaedHigh",
           "option": "Infant-type hemispheric glioma"
+        },
+        {
+          "fieldId": "dxPaedLow",
+          "option": "Diffuse astrocytoma, MYB- or MYBL1-altered"
+        },
+        {
+          "fieldId": "dxPaedLow",
+          "option": "Angiocentric glioma"
+        },
+        {
+          "fieldId": "dxPaedLow",
+          "option": "Polymorphous low-grade neuroepithelial tumour of the young"
+        },
+        {
+          "fieldId": "dxPaedLow",
+          "option": "Diffuse low-grade glioma, MAPK pathway-altered"
         },
         {
           "fieldId": "dxCircumscribed",
@@ -7822,35 +7815,35 @@
           "option": "Choroid plexus carcinoma"
         },
         {
-          "fieldId": "dxMedMol",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma, WNT-activated"
         },
         {
-          "fieldId": "dxMedMol",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma, SHH-activated and TP53-wildtype"
         },
         {
-          "fieldId": "dxMedMol",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma, SHH-activated and TP53-mutant"
         },
         {
-          "fieldId": "dxMedMol",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma, non-WNT/non-SHH"
         },
         {
-          "fieldId": "dxMedHist",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma, classic"
         },
         {
-          "fieldId": "dxMedHist",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma, desmoplastic/nodular"
         },
         {
-          "fieldId": "dxMedHist",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma with extensive nodularity"
         },
         {
-          "fieldId": "dxMedHist",
+          "fieldId": "dxEmbryonal",
           "option": "Medulloblastoma, large cell / anaplastic"
         },
         {
@@ -7898,182 +7891,6 @@
           "option": "Desmoplastic myxoid tumour of the pineal region, SMARCB1-mutant"
         },
         {
-          "fieldId": "dxNerve",
-          "option": "Schwannoma"
-        },
-        {
-          "fieldId": "dxNerve",
-          "option": "Neurofibroma"
-        },
-        {
-          "fieldId": "dxNerve",
-          "option": "Perineurioma"
-        },
-        {
-          "fieldId": "dxNerve",
-          "option": "Hybrid nerve sheath tumour"
-        },
-        {
-          "fieldId": "dxNerve",
-          "option": "Malignant melanotic nerve sheath tumour"
-        },
-        {
-          "fieldId": "dxNerve",
-          "option": "Malignant peripheral nerve sheath tumour"
-        },
-        {
-          "fieldId": "dxNerve",
-          "option": "Paraganglioma of the cauda equina"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Solitary fibrous tumour"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Meningioma"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Haemangioblastoma"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Haemangioma / vascular malformation"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Chordoma"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Chondrosarcoma"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Osteosarcoma"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Ewing sarcoma"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Intracranial mesenchymal tumour, FET-CREB fusion-positive"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "CIC-rearranged sarcoma"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Primary intracranial sarcoma, DICER1-mutant"
-        },
-        {
-          "fieldId": "dxMesenchymal",
-          "option": "Other mesenchymal tumour"
-        },
-        {
-          "fieldId": "dxMelanocytic",
-          "option": "Meningeal melanocytosis"
-        },
-        {
-          "fieldId": "dxMelanocytic",
-          "option": "Meningeal melanocytoma"
-        },
-        {
-          "fieldId": "dxMelanocytic",
-          "option": "Meningeal melanoma"
-        },
-        {
-          "fieldId": "dxMelanocytic",
-          "option": "Meningeal melanomatosis"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Primary diffuse large B-cell lymphoma of the CNS"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Immunodeficiency-associated CNS lymphoma"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Lymphomatoid granulomatosis"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Intravascular large B-cell lymphoma"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "MALT lymphoma of the dura"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Other low-grade B-cell lymphoma of the CNS"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Anaplastic large cell lymphoma"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "T-cell and NK/T-cell lymphoma"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Erdheim-Chester disease"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Rosai-Dorfman disease"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Juvenile xanthogranuloma"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Langerhans cell histiocytosis"
-        },
-        {
-          "fieldId": "dxHaem",
-          "option": "Histiocytic sarcoma"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Germinoma"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Embryonal carcinoma"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Yolk sac tumour"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Choriocarcinoma"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Teratoma, mature"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Teratoma, immature"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Teratoma with somatic-type malignancy"
-        },
-        {
-          "fieldId": "dxGerm",
-          "option": "Mixed germ cell tumour"
-        },
-        {
           "fieldId": "dxSellar",
           "option": "Adamantinomatous craniopharyngioma"
         },
@@ -8102,20 +7919,28 @@
           "option": "Pituitary blastoma"
         },
         {
-          "fieldId": "dxMetastatic",
-          "option": "Metastatic carcinoma"
+          "fieldId": "dxMesenchymal",
+          "option": "Meningioma"
         },
         {
-          "fieldId": "dxMetastatic",
-          "option": "Metastatic melanoma"
+          "fieldId": "dxMesenchymal",
+          "option": "Solitary fibrous tumour"
         },
         {
-          "fieldId": "dxMetastatic",
-          "option": "Metastatic sarcoma"
+          "fieldId": "dxMesenchymal",
+          "option": "Haemangioblastoma"
         },
         {
-          "fieldId": "dxMetastatic",
-          "option": "Metastatic tumour, type as specified"
+          "fieldId": "dxMesenchymal",
+          "option": "Chordoma"
+        },
+        {
+          "fieldId": "dxMesenchymal",
+          "option": "Chondrosarcoma"
+        },
+        {
+          "fieldId": "dxMesenchymal",
+          "option": "Other mesenchymal tumour"
         },
         {
           "fieldId": "dxQualifier",

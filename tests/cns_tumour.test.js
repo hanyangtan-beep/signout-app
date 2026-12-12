@@ -395,3 +395,70 @@ test('a recorded mismatch repair result prints in the microscopy paragraph', () 
     assert.ok(!banned.test(lossReport), `${banned} must not reach the printed report`);
   }
 });
+
+test('stereotactic/open biopsy procedures support intraoperative smear prose and omit surgical resection extent', () => {
+  const out = run({
+    specimenName: '',
+    procedure: 'stereotactic biopsy',
+    site: 'Thalamus',
+    side: 'left',
+    prep: 'Smear and paraffin sections',
+    smears: '2',
+    dxFamily: 'Paediatric-type diffuse high-grade gliomas',
+    dxPaedHigh: '',
+    h3k27m: 'Positive',
+    h3k27me3: 'Loss of nuclear expression',
+    molStatus: 'Not performed',
+  });
+  assert.match(out.report, /Brain, left thalamus lesion, stereotactic biopsy/);
+  assert.match(out.report, /Two intraoperative smear preparations are examined and show/);
+  assert.match(out.report, /All tissue is embedded; see block key\./);
+  assert.ok(!out.report.includes('Extent of resection as stated by the surgeon'));
+  assert.match(out.diagnosis, /DIFFUSE MIDLINE GLIOMA, H3 K27-altered, CNS WHO grade 4/);
+});
+
+test('Tumour histology paragraph does not repeat Layer 4 FISH/PCR/MGMT molecular bullets a second time', () => {
+  const report = run({
+    mgmt: 'Methylated',
+    tert: 'Mutation detected (specify)',
+    tertDetail: 'C228T',
+    egfr: 'Amplified',
+    chr710: 'Combined gain of chromosome 7 and loss of chromosome 10',
+  }).report;
+  const microSection = report.split('Microscopic findings')[1].split('Integrated diagnosis')[0];
+  const molSection = report.split('Molecular information')[1];
+  assert.ok(!/On molecular testing|MGMT|C228T|chromosome 7/i.test(microSection), 'Layer 4 molecular results must not duplicate inside Microscopic findings');
+  assert.match(molSection, /- MGMT promoter methylation: Methylated/);
+  assert.match(molSection, /- TERT promoter: Mutation detected \(C228T\)/);
+});
+
+test('Preliminary mode prints safe working Layer 1 diagnosis and pending grade until FISH/molecular settles', () => {
+  const out = run({
+    ...NOWT,
+    dxFamily: 'Adult-type diffuse gliomas',
+    dxAdult: '',
+    signoutStage: 'Preliminary (molecular studies pending)',
+    idh1R132H: 'Positive',
+    atrx: 'Loss of nuclear expression',
+    p53: 'Strong diffuse overexpression (>10% / mutant-pattern)',
+    mvp: 'Not identified',
+    necrosis: 'Not identified',
+    features: ['Increased cellularity', 'Nuclear atypia'],
+    mitoses: '2',
+    molStatus: 'Sent, result pending',
+    cdkn2a: 'Not performed',
+  });
+  assert.match(out.report, /Astrocytoma, IDH-mutant; pending further studies\s+\(molecular studies pending\)/);
+  assert.match(out.report, /- CNS WHO grade: Pending/);
+  assert.match(out.diagnosis, /ASTROCYTOMA, IDH-mutant; molecular studies pending; see synoptic report/);
+});
+
+test('dynamic UPGRADE_TO hands off non-neuroepithelial CNS families to their dedicated templates', () => {
+  const { UPGRADE_TO } = generator;
+  assert.equal(UPGRADE_TO.when({ dxFamily: 'Adult-type diffuse gliomas' }), false);
+  assert.equal(UPGRADE_TO.when({ dxFamily: 'Mesenchymal tumours involving the CNS' }), true);
+  assert.equal(UPGRADE_TO.to({ dxFamily: 'Mesenchymal tumours involving the CNS' }), 'meningioma');
+  assert.equal(UPGRADE_TO.to({ dxFamily: 'Tumours of the sellar region' }), 'pituitary_net');
+  assert.equal(UPGRADE_TO.to({ dxFamily: 'Haematolymphoid tumours involving the CNS' }), 'lymphoma_node');
+  assert.equal(UPGRADE_TO.to({ dxFamily: 'Germ cell tumours' }), 'extragonadal_gct');
+});

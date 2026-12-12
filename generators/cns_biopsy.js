@@ -679,4 +679,101 @@ export function sftChecks(v, warn, info) {
   }
 }
 
-export default { specimenName, microscopy, diagnosis, summary, flags, validate };
+const BX_PROCEDURE_MAP = {
+  debulking: 'craniotomy and debulking',
+  excision: 'craniotomy and excision',
+};
+
+const BX_SITE_MAP = {
+  Sellar: 'Sellar region',
+  'Sphenoid wing': 'Sphenoidal ridge',
+};
+
+const BX_FINDING_MAP = {
+  [ASTRO]: {
+    dxFamily: 'Adult-type diffuse gliomas',
+    dxAdult: ASTRO,
+    pattern: 'Diffuse fibrillary astrocytic',
+  },
+  [OLIGO]: {
+    dxFamily: 'Adult-type diffuse gliomas',
+    dxAdult: OLIGO,
+    pattern: 'Oligodendroglial (uniform round nuclei, haloes & branching capillaries)',
+  },
+  [GBM]: {
+    dxFamily: 'Adult-type diffuse gliomas',
+    dxAdult: GBM,
+    pattern: 'High-grade pleomorphic astrocytic / glioblastoma-like',
+  },
+  [DMG]: {
+    dxFamily: 'Paediatric-type diffuse high-grade gliomas',
+    dxPaedHigh: DMG,
+    pattern: 'Diffuse fibrillary astrocytic',
+  },
+  [PILOCYTIC]: {
+    dxFamily: 'Circumscribed astrocytic gliomas',
+    dxCircumscribed: PILOCYTIC,
+    pattern: 'Biphasic piloid (compact Rosenthal fibres & microcystic EGBs)',
+  },
+  [EPENDYMOMA]: {
+    dxFamily: 'Ependymal tumours',
+    pattern: 'Ependymal (perivascular pseudorosettes & ependymal rosettes)',
+  },
+};
+
+const BX_CARRY_KEYS = [
+  'specimenName', 'side', 'prep', 'smears', 'features', 'mitoses', 'ki67',
+  'mmr', 'mmrDetail', 'treatmentEffect', 'necroticPct', 'treatmentDetail',
+  'molStatus', 'idh1R132H', 'idhSeq', 'idhSeqDetail', 'atrx', 'p53',
+  'codel', 'codelDetail', 'cdkn2a', 'pdgfra', 'molHigher',
+  'h3k27me3', 'h3g34w', 'h3seq', 'h3seqDetail',
+  'braf', 'brafFusion', 'brafFusionDetail', 'mapkOther',
+  'chr710', 'egfr', 'ezhip', 'zfta', 'zftaDetail', 'yap1', 'yap1Detail',
+  'mycn', 'epCnv', 'tert', 'tertDetail', 'molOthers',
+  'methylation', 'methClassifier', 'methFamily', 'methClass', 'methScore', 'methThreshold', 'methQc', 'methQcDetail',
+  'dxQualifier', 'dxQualifierDetail', 'histClass', 'histClassOther', 'grade', 'gradeOther', 'additionalNotes',
+];
+
+export const UPGRADE_TO = {
+  to: 'cns_tumour',
+  label: 'Upgrade this part',
+  when: (v = {}) => isGlioma(v),
+  map: (v = {}) => {
+    const out = { ...(BX_FINDING_MAP[v.finding] || { dxFamily: 'Adult-type diffuse gliomas' }) };
+    for (const k of BX_CARRY_KEYS) {
+      if (v[k] !== undefined && v[k] !== '') out[k] = Array.isArray(v[k]) ? [...v[k]] : v[k];
+    }
+    if (v.procedure) out.procedure = BX_PROCEDURE_MAP[v.procedure] || v.procedure;
+    if (v.site === 'Convexity dura' || v.site === 'Falx') {
+      out.site = 'Other';
+      out.siteOther = v.site;
+    } else if (v.site === 'Other') {
+      out.site = 'Other';
+      if (v.siteOther) out.siteOther = v.siteOther;
+    } else if (v.site) {
+      out.site = BX_SITE_MAP[v.site] || v.site;
+    }
+    const ihcList = arr(v.ihc);
+    if (ihcList.includes('GFAP positive')) out.gfapIhc = 'Positive';
+    else if (ihcList.includes('GFAP negative')) out.gfapIhc = 'Negative';
+    if (ihcList.includes('OLIG2 positive')) out.olig2Ihc = 'Positive';
+    else if (ihcList.includes('OLIG2 negative')) out.olig2Ihc = 'Negative';
+    if (ihcList.includes('H3 K27M positive')) out.h3k27m = 'Positive';
+    else if (ihcList.includes('H3 K27M negative')) out.h3k27m = 'Negative';
+    if (ihcList.includes('BRAF V600E positive')) out.brafV600eIhc = 'Positive';
+    else if (ihcList.includes('BRAF V600E negative')) out.brafV600eIhc = 'Negative';
+    if (ihcList.includes('EMA dot-like perinuclear')) out.emaIhc = 'Perinuclear dot-like / ring-like positive';
+    if ((!out.idh1R132H || out.idh1R132H === NP) && ihcList.includes('IDH1 R132H positive')) out.idh1R132H = 'Positive';
+    else if ((!out.idh1R132H || out.idh1R132H === NP) && ihcList.includes('IDH1 R132H negative')) out.idh1R132H = 'Negative';
+    if ((!out.atrx || out.atrx === NP) && ihcList.includes('ATRX nuclear loss')) out.atrx = 'Loss of nuclear expression';
+    else if ((!out.atrx || out.atrx === NP) && ihcList.includes('ATRX retained')) out.atrx = 'Retained nuclear expression';
+    if ((!out.p53 || out.p53 === NP) && ihcList.includes('p53 strong diffuse nuclear')) out.p53 = 'Strong diffuse overexpression (>10% / mutant-pattern)';
+    else if ((!out.p53 || out.p53 === NP) && ihcList.includes('p53 wild-type pattern')) out.p53 = 'Normal (wild-type pattern)';
+    if ((!out.h3k27me3 || out.h3k27me3 === NP) && ihcList.includes('H3 K27me3 loss')) out.h3k27me3 = 'Loss of nuclear expression';
+    else if ((!out.h3k27me3 || out.h3k27me3 === NP) && ihcList.includes('H3 K27me3 retained')) out.h3k27me3 = 'Retained nuclear expression';
+    if (v.molStatus === 'Sent, result pending') out.signoutStage = 'Preliminary (molecular studies pending)';
+    return out;
+  },
+};
+
+export default { specimenName, microscopy, diagnosis, summary, flags, validate, UPGRADE_TO };

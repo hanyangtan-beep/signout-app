@@ -119,7 +119,7 @@ const NEW_SYNOPTICS = [
   },
   {
     id: 'cns_tumour',
-    fields: ['dxFamily', 'dxAdult', 'dxCircumscribed', 'dxEpendymal', 'dxMedHist', 'features', 'ihc', 'mgSubtype', 'mgBrain'],
+    fields: ['dxFamily', 'features', 'idh1R132H', 'atrx', 'h3k27me3', 'emaIhc', 'ini1Ihc', 'codel', 'cdkn2a', 'dxAdult', 'dxCircumscribed', 'dxEpendymal', 'dxEmbryonal'],
     folder: 'assets/reference/cns_tumour/',
     minPlacements: 40,
   },

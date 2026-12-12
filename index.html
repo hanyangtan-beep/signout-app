@@ -253,6 +253,7 @@
       </div>
       <div id="report-blocks" class="report-blocks"></div>
       <div id="ref-drawer" class="ref-drawer" role="region" aria-label="Reference Atlas" hidden></div>
+      <div id="cns-algo-drawer" class="ref-drawer cns-algo-drawer" role="region" aria-label="WHO CNS5 Diagnostic Algorithm" hidden></div>
     </section>
   </main>
   <div id="ref-drawer-backdrop" class="ref-drawer-backdrop" hidden></div>
@@ -325,28 +326,6 @@
       <div class="palette-foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> move</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span><span>&#9733; pin to the Resections row</span></div>
       <!-- Compact layout only: a phone has no Esc key and the keyboard hints above are dead weight. -->
       <button class="btn ghost palette-close" id="palette-close" value="cancel" type="submit">Close</button>
-    </form>
-  </dialog>
-
-  <dialog id="dlg-pathway" class="dialog chart cns-algo" aria-label="CNS algorithmic diagnosis">
-    <div class="dialog-body">
-      <div class="dialog-head cns-algo-head">
-        <h2 id="pathway-title">CNS algorithm</h2>
-        <span id="pathway-progress" class="cns-algo-progress" hidden></span>
-        <div id="pathway-head-tools" class="cns-algo-btns"></div>
-        <button class="btn ghost small" id="pathway-close" type="button">Close</button>
-      </div>
-      <div class="pwc-body"></div>
-    </div>
-  </dialog>
-
-  <dialog id="dlg-plate" class="dialog chart" aria-label="WHO family diagnostic algorithm">
-    <form method="dialog" class="dialog-body">
-      <div class="dialog-head">
-        <h2 id="plate-title">Family plate</h2>
-        <button class="btn ghost small" value="cancel" type="submit">Close</button>
-      </div>
-      <div class="plc-body"></div>
     </form>
   </dialog>
 

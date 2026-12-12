@@ -201,21 +201,19 @@ await check('the CNS code loads only when a CNS form opens, and the CNS tools th
   const early = asked.filter((p) => /^chunks\/cns/.test(p));
   assert(!early.length, `CNS chunks fetched at start-up: ${early.join(', ')}`);
   await page.locator('select.part-template').first().selectOption('cns_tumour');
-  const algoBtn = page.locator('#part-panel .part-actions button', { hasText: 'Algorithm' }).first();
+  const algoBtn = page.locator('#btn-part-algorithm');
   await algoBtn.waitFor({ state: 'visible', timeout: 10000 });
-  const btn = page.locator('#part-panel .cns-algo-strip button', { hasText: 'Guided intake' }).first();
-  await btn.waitFor({ state: 'visible', timeout: 10000 });
-  await btn.click();
-  await page.waitForSelector('#part-panel .wiz .wiz-q', { timeout: 5000 });
+  assert(await page.locator('#cns-algo-drawer').isHidden(), 'CNS algorithm drawer should start closed');
   await algoBtn.click();
-  await page.waitForSelector('#dlg-pathway[open] .cns-algo-split', { timeout: 5000 });
-  await page.locator('#pathway-close').click();
+  await page.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
+  await page.locator('#btn-cns-algo-close').click();
+  await page.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
   const late = asked.filter((p) => /^chunks\/cns/.test(p));
-  assert(late.length >= 3, `CNS chunks after opening the form: ${late.join(', ') || 'none'}`);
+  assert(late.length >= 2, `CNS chunks after opening the form & drawer: ${late.join(', ') || 'none'}`);
   const fatal = fatalErrors(errors);
   await ctx.close();
   assert(!fatal.length, `console errors:\n${fatal.slice(0, 5).join('\n')}`);
-  return `${late.length} CNS chunks, fetched with the form; unified algorithm and guided intake open`;
+  return `${late.length} CNS chunks, fetched lazily with the form & Layout-B Algorithm Drawer`;
 });
 
 await check('suggest a change opens its pre-filled form from the header and from a part, with the build id', async () => {
@@ -446,8 +444,8 @@ await check('offline copy: an uncached template superseded by a newer deploy aut
   await ctx.route((url) => url.hostname !== 'localhost', (route) => route.abort());
   try {
     const oldSwList = JSON.parse(await readFile(join(recDir, 'sw-files.json'), 'utf8'));
-    const cnsChunk = Object.keys(oldSwList.files).find((p) => /^chunks\/cnswizard-/.test(p));
-    assert(cnsChunk, 'expected a lazy cnswizard chunk in sw-files.json');
+    const cnsChunk = Object.keys(oldSwList.files).find((p) => /^chunks\/cnsalgo-/.test(p));
+    assert(cnsChunk, 'expected a lazy cnsalgo chunk in sw-files.json');
     // Remove cnsChunk before warm() fetches it (core install does not need cnsChunk), simulating a tab whose background warm-up did not finish before a deploy deleted old chunks:
     await rm(join(recDir, cnsChunk), { force: true });
 
