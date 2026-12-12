@@ -189,31 +189,40 @@ await check('start-up: the first report arrives in a few rounds of requests on a
   return `median ${median} ms at ${DELAY} ms a request (about ${rounds} rounds), ${requests} requests by then`;
 });
 
-await check('the CNS code loads only when a CNS form opens, and the CNS tools then work', async () => {
+await check('subspecialty algorithm chunks load only when their forms open, and all 5 Layout-B drawers work', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   const errors = watch(page);
   const asked = [];
+  const ALGO_CHUNK_RE = /^chunks\/(cns|algodrawer|lymphomaalgo|softtissuealgo|renalalgo|liveralgo)/;
   page.on('request', (r) => asked.push(pathOf(new URL(r.url()).pathname)));
   await page.goto('http://localhost:8742/');
   await ready(page);
   await page.waitForTimeout(500);
-  const early = asked.filter((p) => /^chunks\/cns/.test(p));
-  assert(!early.length, `CNS chunks fetched at start-up: ${early.join(', ')}`);
-  await page.locator('select.part-template').first().selectOption('cns_tumour');
-  const algoBtn = page.locator('#btn-part-algorithm');
-  await algoBtn.waitFor({ state: 'visible', timeout: 10000 });
-  assert(await page.locator('#cns-algo-drawer').isHidden(), 'CNS algorithm drawer should start closed');
-  await algoBtn.click();
-  await page.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
-  await page.locator('#btn-cns-algo-close').click();
-  await page.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
-  const late = asked.filter((p) => /^chunks\/cns/.test(p));
-  assert(late.length >= 2, `CNS chunks after opening the form & drawer: ${late.join(', ') || 'none'}`);
+  const early = asked.filter((p) => ALGO_CHUNK_RE.test(p));
+  assert(!early.length, `Algorithm chunks fetched at start-up: ${early.join(', ')}`);
+  for (const [tplId, badge] of [
+    ['cns_tumour', 'WHO CNS5 Algorithm'],
+    ['lymphoma_node', 'WHO-HAEM5 / ICC Algorithm'],
+    ['soft_tissue_sarcoma', 'WHO 5e / FNCLCC Sarcoma'],
+    ['renal_biopsy', 'Medical Renal / Banff Algorithm'],
+    ['liver_biopsy', 'Medical Liver Algorithm'],
+  ]) {
+    await page.locator('select.part-template').first().selectOption(tplId);
+    const algoBtn = page.locator(`#btn-part-algorithm[title*="${badge}"]`);
+    await algoBtn.waitFor({ state: 'visible', timeout: 10000 });
+    assert(await page.locator('#cns-algo-drawer').isHidden(), `${tplId}: algorithm drawer should start closed`);
+    await algoBtn.click();
+    await page.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
+    await page.locator('#btn-cns-algo-close').click();
+    await page.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+  }
+  const late = [...new Set(asked.filter((p) => ALGO_CHUNK_RE.test(p)))];
+  assert(late.length >= 6, `Algorithm chunks after opening all 5 forms & drawers: ${late.join(', ') || 'none'}`);
   const fatal = fatalErrors(errors);
   await ctx.close();
   assert(!fatal.length, `console errors:\n${fatal.slice(0, 5).join('\n')}`);
-  return `${late.length} CNS chunks, fetched lazily with the form & Layout-B Algorithm Drawer`;
+  return `${late.length} algorithm chunks fetched lazily across 5 subspecialty workstations`;
 });
 
 await check('suggest a change opens its pre-filled form from the header and from a part, with the build id', async () => {

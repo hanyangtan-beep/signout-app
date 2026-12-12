@@ -201,28 +201,78 @@ async function loadFestive() {
   return festiveMod;
 }
 
-// WHO CNS5 Neuroepithelial derivation engine (`src/cnsalgo.js`) and docked Layout-B Slide-over
-// Algorithm Drawer (`src/cnsalgodrawer.js`) load lazily only when `cns_tumour` opens.
+// Subspecialty Diagnostic Algorithm engines and the shared Layout-B Slide-over Algorithm Drawer
+// (`src/algodrawer.js`) load lazily per template only when one of the 5 algorithmic templates opens,
+// adding 0 bytes to start-up bundle downloads.
 let cns = null;
-const needsCns = (s) => s?.id === 'cns_tumour';
-async function loadCns() {
-  if (!cns) {
-    cns = await import('./cnsalgo.js').catch(async (err) => { await triggerStaleReleaseRecovery(); throw err; });
+const ALGO_TEMPLATE_LOADERS = {
+  cns_tumour: async () => {
+    const [cnsMod, drawerMod] = await Promise.all([
+      import('./cnsalgo.js'),
+      import('./cnsalgodrawer.js'),
+    ]);
+    cns = cnsMod;
+    return {
+      badge: 'WHO CNS5 Algorithm',
+      buildView: drawerMod.buildCnsAlgoView,
+      renderDrawer: drawerMod.renderCnsAlgoDrawer,
+    };
+  },
+  lymphoma_node: async () => {
+    const mod = await import('./lymphomaalgo.js');
+    return {
+      badge: 'WHO-HAEM5 / ICC Algorithm',
+      buildView: mod.buildLymphomaAlgoView,
+      renderDrawer: mod.renderLymphomaAlgoDrawer,
+    };
+  },
+  soft_tissue_sarcoma: async () => {
+    const mod = await import('./softtissuealgo.js');
+    return {
+      badge: 'WHO 5e / FNCLCC Sarcoma',
+      buildView: mod.buildSoftTissueAlgoView,
+      renderDrawer: mod.renderSoftTissueAlgoDrawer,
+    };
+  },
+  renal_biopsy: async () => {
+    const mod = await import('./renalalgo.js');
+    return {
+      badge: 'Medical Renal / Banff Algorithm',
+      buildView: mod.buildRenalAlgoView,
+      renderDrawer: mod.renderRenalAlgoDrawer,
+    };
+  },
+  liver_biopsy: async () => {
+    const mod = await import('./liveralgo.js');
+    return {
+      badge: 'Medical Liver Algorithm',
+      buildView: mod.buildLiverAlgoView,
+      renderDrawer: mod.renderLiverAlgoDrawer,
+    };
+  },
+};
+const algoRegistry = {};
+const algoLoadPromises = {};
+const needsAlgo = (s) => Boolean(s?.id && Object.prototype.hasOwnProperty.call(ALGO_TEMPLATE_LOADERS, s.id));
+async function loadAlgoForTemplate(id) {
+  if (!id || !Object.prototype.hasOwnProperty.call(ALGO_TEMPLATE_LOADERS, id)) return null;
+  if (algoRegistry[id]) return algoRegistry[id];
+  if (!algoLoadPromises[id]) {
+    algoLoadPromises[id] = ALGO_TEMPLATE_LOADERS[id]()
+      .then((entry) => {
+        algoRegistry[id] = entry;
+        return entry;
+      })
+      .catch(async (err) => {
+        delete algoLoadPromises[id];
+        await triggerStaleReleaseRecovery();
+        throw err;
+      });
   }
-  return cns;
+  return algoLoadPromises[id];
 }
-const cnsAlgoSupported = (s) => !!cns && cns.cnsAlgoSupported(s);
-
-let cnsAlgoDrawerMod = null;
-const loadCnsAlgoDrawer = makeLazyLoader(async () => {
-  const [algoMod, drawerMod] = await Promise.all([
-    loadCns(),
-    import('./cnsalgodrawer.js'),
-  ]);
-  cns = algoMod;
-  cnsAlgoDrawerMod = drawerMod;
-  return cnsAlgoDrawerMod;
-});
+const algoSupported = (s) => Boolean(s?.id && algoRegistry[s.id]);
+const cnsAlgoSupported = (s) => s?.id === 'cns_tumour' && Boolean(cns && cns.cnsAlgoSupported(s));
 
 // Session-only field-touch tracker (WeakMap per part; never persisted in case_json or printed).
 // Lets the CNS algorithm tell untouched schema defaults apart from pathologist-recorded answers
@@ -711,7 +761,7 @@ async function ensureTemplate(id) {
   if (!entryOf(id)) throw new Error(`Template ${id} is not installed`);
   const t = await loadTemplate(id);
   const extras = [];
-  if (needsCns(t.schema)) extras.push(loadCns());
+  if (needsAlgo(t.schema)) extras.push(loadAlgoForTemplate(t.schema.id));
   if (needsDishCalc(t.schema)) extras.push(loadDishCalc());
   if (needsProstateCalc(t.schema)) extras.push(loadProstateCalc());
   if (extras.length) await Promise.all(extras);
@@ -2187,11 +2237,13 @@ function renderField(field, part, index, idPrefix = 'f') {
         if (changed.length || schemaOf(part).fields.some((f) => ruleReads(f.showIf, field.id))) syncVisibility(part);
         if (field.id === 'totalCoreMm' || field.id === 'coresTotal' || field.id === 'coresPositive') refreshProstateSingleCalc(part);
         renderReport(); cacheCaseSoon(state.caseState);
-        if (cnsAlgoSupported(schemaOf(part))) {
+        if (algoSupported(schemaOf(part))) {
           const oldStrip = nodes.panel.querySelector('.cns-algo-strip');
-          if (oldStrip) oldStrip.replaceWith(cnsAlgoStrip(schemaOf(part), part, index));
-          const oldDerived = nodes.panel.querySelector('.cns-derived-card');
-          if (oldDerived) oldDerived.replaceWith(cnsDerivedLayersCard(part));
+          if (oldStrip) oldStrip.replaceWith(buildAlgoStrip(schemaOf(part), part, index));
+          if (cnsAlgoSupported(schemaOf(part))) {
+            const oldDerived = nodes.panel.querySelector('.cns-derived-card');
+            if (oldDerived) oldDerived.replaceWith(cnsDerivedLayersCard(part));
+          }
           if (cnsAlgoDrawerState.open) renderCnsAlgoDrawerView();
         }
       }
@@ -2896,8 +2948,9 @@ function focusField(fieldId) {
   });
 }
 
-// ---------- WHO CNS5 Neuroepithelial Strip, Derived Layers 1–3 Banner & Layout-B Slide-over Drawer ----------
+// ---------- Subspecialty Algorithmic Strip, CNS Layers 1–3 Banner & Layout-B Slide-over Drawer ----------
 //
+// Powers `cns_tumour`, `lymphoma_node`, `soft_tissue_sarcoma`, `renal_biopsy`, and `liver_biopsy`.
 // Closed by default so the Live Report occupies the right column until the pathologist clicks
 // `Algorithm` (or presses `Alt+A`). Docks over `#report` identically to `#ref-drawer`, leaving the
 // middle Histology column stationary and clickable throughout.
@@ -2905,10 +2958,12 @@ function focusField(fieldId) {
 const cnsAlgoDrawerState = {
   open: false,
   partLabel: '',
+  templateId: '',
   tab: 'funnel', // 'funnel' | 'matrix' | 'plates'
   fromTab: 'funnel',
   matrixFamily: '',
-  atlasFieldId: 'dxFamily',
+  matrixGroup: '',
+  atlasFieldId: '',
   activeGroupIdx: 'all',
   compareMode: false,
   comparePlates: [],
@@ -2938,17 +2993,20 @@ function closeCnsAlgoDrawer({ rerender = true } = {}) {
 }
 
 function openCnsAlgoDrawer(part, { tab = '' } = {}) {
-  if (!part || !cnsAlgoSupported(schemaOf(part))) return;
+  const sc = part ? schemaOf(part) : null;
+  if (!part || !sc || !needsAlgo(sc)) return;
   closeReferenceDrawer({ rerender: false });
   closeReviewDrawer({ rerender: false });
   if (state.hiddenCols.report) toggleColumn('report');
-  const switchingPart = cnsAlgoDrawerState.partLabel !== part.label;
+  const switchingContext = cnsAlgoDrawerState.partLabel !== part.label || cnsAlgoDrawerState.templateId !== sc.id;
   cnsAlgoDrawerState.open = true;
   cnsAlgoDrawerState.partLabel = part.label;
-  if (switchingPart) {
+  cnsAlgoDrawerState.templateId = sc.id;
+  if (switchingContext) {
     cnsAlgoDrawerState.tab = 'funnel';
     cnsAlgoDrawerState.matrixFamily = '';
-    cnsAlgoDrawerState.atlasFieldId = 'dxFamily';
+    cnsAlgoDrawerState.matrixGroup = '';
+    cnsAlgoDrawerState.atlasFieldId = '';
     cnsAlgoDrawerState.activeGroupIdx = 'all';
   }
   if (tab === 'funnel' || tab === 'matrix' || tab === 'plates') {
@@ -2965,99 +3023,140 @@ function toggleCnsAlgoDrawer(part, opts = {}) {
   }
 }
 
-function clearCnsLayerOverrides(part) {
-  if (!part || !cns) return;
-  const s = schemaOf(part);
+function applyAlgoPatch(part, patchObj, toastMsg = '') {
+  if (!part || !patchObj || typeof patchObj !== 'object') return;
+  const entries = Object.entries(patchObj);
+  if (!entries.length) return;
+  const sc = schemaOf(part);
+  const gen = templateOf(part)?.generator;
   markDirty();
   userFormEditedCases.add(state.caseState);
-  for (const fid of [...Object.values(cns.FAMILY_ENTITY_FIELD || {}), 'dxOther', 'histClass', 'histClassOther', 'grade', 'gradeOther']) {
-    if (part.values[fid] !== undefined) part.values[fid] = '';
+  const beforeMap = {};
+  for (const [fid] of entries) {
+    beforeMap[fid] = part.values[fid];
   }
-  normalisePart(s, part);
+  for (const [fid, val] of entries) {
+    markFieldTouched(part, fid);
+    part.values[fid] = val;
+  }
+  for (const [fid] of entries) {
+    applyLinkedDefaults(sc, part, fid, beforeMap[fid]);
+  }
+  // Explicit patch keys take precedence over linked defaults when both touch a field.
+  for (const [fid, val] of entries) {
+    part.values[fid] = val;
+  }
+  for (const [fid] of entries) {
+    applyDerived(gen, part, fid);
+  }
+  normalisePart(sc, part);
   render();
-  toast('Reset Layers 1\u20133 to auto-derived findings');
+  if (toastMsg) toast(toastMsg);
 }
 
-async function queueCnsHoldAndPrelim(part, partIdx, d) {
-  if (!part || !d) return;
+function clearCnsLayerOverrides(part) {
+  if (!part || !cns) return;
+  const clearPatch = { dxOther: '', histClass: 'From the findings', histClassOther: '', grade: 'From the findings', gradeOther: '' };
+  for (const fid of Object.values(cns.FAMILY_ENTITY_FIELD || {})) clearPatch[fid] = '';
+  applyAlgoPatch(part, clearPatch, 'Reset Layers 1\u20133 to auto-derived findings');
+}
+
+async function queueAlgoHold(part, hold) {
+  if (!part || !hold) return;
+  const sc = schemaOf(part);
+  const gen = templateOf(part)?.generator;
   markDirty();
   userFormEditedCases.add(state.caseState);
   part.partStatus = 'hold';
-  const curReasons = partHoldReasonsOf(part);
 
-  if (d.recommendedIhc?.length) {
-    if (!curReasons.includes('IHC')) togglePartHoldReason(part, 'IHC');
+  const ihcList = Array.isArray(hold.recommendedIhc) ? hold.recommendedIhc.filter(Boolean) : [];
+  const specialList = Array.isArray(hold.recommendedSpecial) ? hold.recommendedSpecial.filter(Boolean) : [];
+  const molList = Array.isArray(hold.recommendedMol) ? hold.recommendedMol.filter(Boolean) : [];
+  const extraReasons = Array.isArray(hold.extraReasons) ? hold.extraReasons.filter(Boolean) : [];
+
+  const allStains = [...specialList, ...ihcList];
+  if (allStains.length) {
     const mod = holdStainsMod || await loadHoldStains();
-    mod.addPendingStainsToPart(part, d.recommendedIhc.join(', '), {
+    mod.addPendingStainsToPart(part, allStains.join(', '), {
       inventory: mod.HOSPITAL_DIAGNOSTIC_STAINS || [],
       findHospitalStainFn: mod.findHospitalStain,
     });
   }
-  if (d.recommendedMol?.length) {
+  if (ihcList.length && !partHoldReasonsOf(part).includes('IHC')) {
+    togglePartHoldReason(part, 'IHC');
+  }
+  if (specialList.length && !partHoldReasonsOf(part).includes('Special stains')) {
+    togglePartHoldReason(part, 'Special stains');
+  }
+  for (const reason of extraReasons) {
+    if (!partHoldReasonsOf(part).some((r) => r.toLowerCase() === String(reason).toLowerCase())) {
+      togglePartHoldReason(part, reason);
+    }
+  }
+  if (molList.length) {
     if (!partHoldReasonsOf(part).includes('Molecular')) togglePartHoldReason(part, 'Molecular');
-    const molText = d.recommendedMol.join('; ');
+    const molText = molList.join('; ');
     const prevNote = String(part.holdNote || '').trim();
     if (!prevNote) {
       part.holdNote = molText.slice(0, 140);
-    } else if (!prevNote.toLowerCase().includes(d.recommendedMol[0].toLowerCase())) {
+    } else if (!prevNote.toLowerCase().includes(molList[0].toLowerCase())) {
       part.holdNote = `${prevNote}; ${molText}`.slice(0, 140);
     }
-    if (!part.values.molStatus || part.values.molStatus === 'Not performed') {
-      part.values.molStatus = 'Sent, result pending';
+  }
+  if (hold.patchOnHold && typeof hold.patchOnHold === 'object') {
+    const entries = Object.entries(hold.patchOnHold);
+    if (entries.length) {
+      for (const [fid, val] of entries) {
+        const before = part.values[fid];
+        markFieldTouched(part, fid);
+        part.values[fid] = val;
+        applyLinkedDefaults(sc, part, fid, before);
+        part.values[fid] = val;
+        applyDerived(gen, part, fid);
+      }
+      normalisePart(sc, part);
     }
   }
-  part.values.signoutStage = cns?.SIGNOUT_PRELIM || 'Preliminary (molecular studies pending)';
   cacheCase(state.caseState);
   render();
   const bits = [];
-  if (d.recommendedIhc?.length) bits.push(`IHC: ${d.recommendedIhc.join(', ')}`);
-  if (d.recommendedMol?.length) bits.push(`Molecular: ${d.recommendedMol.join(', ')}`);
-  toast(`Part ${part.label} on hold (${bits.join(' \u00b7 ') || 'Preliminary mode'})`);
+  if (specialList.length) bits.push(`Special: ${specialList.join(', ')}`);
+  if (ihcList.length) bits.push(`IHC: ${ihcList.join(', ')}`);
+  if (molList.length) bits.push(`Molecular: ${molList.join(', ')}`);
+  if (extraReasons.length) bits.push(extraReasons.join(', '));
+  toast(`Part ${part.label} on hold (${bits.join(' \u00b7 ') || 'Studies pending'})`);
 }
 
-/** Compact single-row WHO CNS5 summary strip at the top of `cns_tumour` part panels. */
-function cnsAlgoStrip(s, part, i) {
-  if (!cnsAlgoSupported(s)) return null;
-  const d = cns.deriveCnsTumour(part.values || {});
+/** Compact single-row algorithmic summary strip at the top of supported subspecialty part panels. */
+function buildAlgoStrip(s, part, i) {
+  const algo = s?.id ? algoRegistry[s.id] : null;
+  if (!algo) return null;
+  const view = algo.buildView(part.values || {}, cnsAlgoDrawerState);
   const isOpen = isCnsAlgoDrawerOpenFor(part);
-  const settled = d.funnelSteps.filter((st) => st.state === 'settled').length;
-  const total = d.funnelSteps.length;
-  const hasOutstanding = Boolean(d.nextTest) || settled < total;
-
-  const titleText = d.handoff
-    ? `${d.rawFamily} \u2014 dedicated template recommended`
-    : (d.effectiveEntity || d.family || 'Neuroepithelial tumour (select working family)');
-
-  const nextLine = d.handoff
-    ? d.handoff.reason
-    : (d.nextTest
-      ? `Next gate: ${d.nextTest}`
-      : (d.derivationBasis || 'All essential WHO CNS5 gates recorded'));
-
-  const upHit = canUpgrade(i);
+  const steps = Array.isArray(view.funnelSteps) ? view.funnelSteps : [];
+  const settled = steps.filter((st) => st.state === 'settled').length;
+  const total = steps.length;
+  const hasOutstanding = Boolean(view.footer?.nextTest) || settled < total;
+  const upHit = view.handoff ? canUpgrade(i) : null;
+  const badgeLabel = view.badge || algo.badge || 'Diagnostic Algorithm';
 
   return el('section', {
-    class: `cns-algo-strip${hasOutstanding ? ' has-outstanding' : ''}${d.handoff ? ' is-handoff' : ''}`,
-    'aria-label': 'WHO CNS5 algorithmic diagnosis summary',
+    class: `cns-algo-strip${hasOutstanding ? ' has-outstanding' : ''}${view.handoff ? ' is-handoff' : ''}`,
+    'aria-label': view.stripAriaLabel || `${badgeLabel} summary`,
   },
   el('div', { class: 'cns-algo-meta' },
-    el('span', { class: 'cns-algo-branch', text: titleText }),
-    d.effectiveGradeText && d.effectiveGradeText !== 'Not applicable'
-      ? el('span', { class: 'cns-grade-pill', text: d.effectiveGradeText })
-      : null,
-    d.prelim
-      ? el('span', { class: 'cns-stage-pill is-prelim', text: 'Preliminary' })
-      : null,
-    total > 0 && !d.handoff
+    el('span', { class: 'cns-algo-branch', text: view.stripTitle || view.title || s.name }),
+    ...(view.stripPills || []).map((p) => (p?.text ? el('span', { class: p.cls || 'cns-grade-pill', text: p.text }) : null)),
+    total > 0 && !view.handoff
       ? el('span', { class: 'cns-comp-pill', text: `${settled}/${total} gates` })
       : null,
-    el('span', { class: 'cns-algo-next', text: nextLine })
+    el('span', { class: 'cns-algo-next', text: view.stripNext || '' })
   ),
   el('div', { class: 'cns-algo-btns' },
-    d.handoff && upHit ? el('button', {
+    view.handoff && upHit ? el('button', {
       type: 'button',
       class: 'btn small primary',
-      text: `Switch to ${d.handoff.label} \u2192`,
+      text: `Switch to ${view.handoff.label} \u2192`,
       onclick: () => upgradeThisPart(i).catch((err) => { toast(err.message); render(); }),
     }) : null,
     el('button', {
@@ -3065,14 +3164,14 @@ function cnsAlgoStrip(s, part, i) {
       class: `btn small ${isOpen ? '' : 'primary'} cns-algo-btn${isOpen ? ' is-open' : ''}`,
       'aria-expanded': String(isOpen),
       text: isOpen ? 'Close algorithm' : 'Algorithm',
-      title: 'Toggle the docked WHO CNS5 Diagnostic Algorithm drawer (Alt+A)',
+      title: `Toggle the docked ${badgeLabel} drawer (Alt+A)`,
       onclick: () => toggleCnsAlgoDrawer(part),
     }),
-    !d.handoff ? el('button', {
+    !view.handoff ? el('button', {
       type: 'button',
       class: 'btn ghost small',
       text: 'Matrix',
-      title: 'Open the WHO CNS5 Discriminator Matrix directly in the side drawer',
+      title: `Open the ${badgeLabel} Discriminator Matrix directly in the side drawer`,
       onclick: () => openCnsAlgoDrawer(part, { tab: 'matrix' }),
     }) : null
   ));
@@ -3085,7 +3184,7 @@ function cnsDerivedLayersCard(part) {
   const d = cns.deriveCnsTumour(v);
   const hasExplicitOverride = Boolean(
     d.explicitEntity
-    || (v.histClass && v.histClass !== '')
+    || (v.histClass && v.histClass !== '' && v.histClass !== 'From the findings')
     || (v.grade && v.grade !== '' && v.grade !== 'From the findings')
   );
   return el('div', { class: 'cns-derived-card span-full', 'aria-live': 'polite' },
@@ -3126,7 +3225,7 @@ function renderCnsAlgoDrawerView() {
   }
   const part = activePart();
   const sc = part ? schemaOf(part) : null;
-  if (!part || !sc || !cnsAlgoSupported(sc) || cnsAlgoDrawerState.partLabel !== part.label) {
+  if (!part || !sc || !needsAlgo(sc) || cnsAlgoDrawerState.partLabel !== part.label) {
     cnsAlgoDrawerState.open = false;
     hideCnsAlgoDrawerDom();
     return;
@@ -3137,13 +3236,14 @@ function renderCnsAlgoDrawerView() {
   nodes.cnsAlgoDrawer.hidden = false;
   if (nodes.refDrawerBackdrop) nodes.refDrawerBackdrop.hidden = false;
 
-  if (!cnsAlgoDrawerMod || (cnsAlgoDrawerState.tab === 'plates' && !refDrawerMod)) {
-    nodes.cnsAlgoDrawer.replaceChildren(el('div', { class: 'ref-drawer-loading', text: 'Loading WHO CNS5 Algorithm\u2026' }));
+  const algo = algoRegistry[sc.id];
+  if (!algo || (cnsAlgoDrawerState.tab === 'plates' && !refDrawerMod)) {
+    nodes.cnsAlgoDrawer.replaceChildren(el('div', { class: 'ref-drawer-loading', text: 'Loading Diagnostic Algorithm\u2026' }));
     Promise.all([
-      loadCnsAlgoDrawer(),
+      loadAlgoForTemplate(sc.id),
       cnsAlgoDrawerState.tab === 'plates' ? loadRefDrawer() : Promise.resolve(),
     ]).then(() => renderCnsAlgoDrawerView()).catch((err) => {
-      toast(`Could not load CNS Algorithm drawer: ${err.message}`);
+      toast(`Could not load Diagnostic Algorithm drawer: ${err.message}`);
       closeCnsAlgoDrawer();
     });
     return;
@@ -3156,11 +3256,14 @@ function renderCnsAlgoDrawerView() {
   }
   const partIdx = state.activePart;
   const upHit = canUpgrade(partIdx);
+  const view = algo.buildView(part.values || {}, cnsAlgoDrawerState);
+  nodes.cnsAlgoDrawer.setAttribute('aria-label', view.badge || algo.badge || 'Diagnostic Algorithm');
 
-  cnsAlgoDrawerMod.renderCnsAlgoDrawer(nodes.cnsAlgoDrawer, {
+  algo.renderDrawer(nodes.cnsAlgoDrawer, {
     el,
     part,
     schema: sc,
+    view,
     allRefs,
     drawerState: cnsAlgoDrawerState,
     optionsForField: (f) => optionsFor(f, part.values),
@@ -3257,37 +3360,34 @@ function renderCnsAlgoDrawerView() {
       cnsAlgoDrawerState.tab = cnsAlgoDrawerState.fromTab === 'matrix' ? 'matrix' : 'funnel';
       renderCnsAlgoDrawerView();
     },
-    onSelectMatrixFamily: (fam) => {
-      cnsAlgoDrawerState.matrixFamily = fam;
+    onSelectMatrixGroup: (grpId) => {
+      cnsAlgoDrawerState.matrixGroup = grpId;
+      cnsAlgoDrawerState.matrixFamily = grpId;
       renderCnsAlgoDrawerView();
     },
     onSetField: (fid, val) => {
       setValue(fid, val);
     },
-    onChooseMatrixEntity: (card, fallbackFamily) => {
-      const targetFam = cnsAlgoDrawerMod.ENTITY_FIELD_TO_FAMILY[card.fieldId] || fallbackFamily;
-      markDirty();
-      userFormEditedCases.add(state.caseState);
-      if (targetFam && part.values.dxFamily !== targetFam) {
-        const beforeFam = part.values.dxFamily;
-        markFieldTouched(part, 'dxFamily');
-        part.values.dxFamily = targetFam;
-        applyLinkedDefaults(sc, part, 'dxFamily', beforeFam);
-      }
-      for (const fid of Object.values(cns.FAMILY_ENTITY_FIELD || {})) {
-        if (fid !== card.fieldId && part.values[fid]) part.values[fid] = '';
-      }
-      const beforeEnt = part.values[card.fieldId];
-      markFieldTouched(part, card.fieldId);
-      part.values[card.fieldId] = card.entity;
-      applyLinkedDefaults(sc, part, card.fieldId, beforeEnt);
-      applyDerived(templateOf(part).generator, part, card.fieldId);
-      normalisePart(sc, part);
-      render();
-      toast(`Chose "${card.entity}"`);
+    onApplyPatch: (patchObj, toastMsg) => {
+      applyAlgoPatch(part, patchObj, toastMsg);
     },
-    onClearOverrides: () => clearCnsLayerOverrides(part),
-    onQueueHoldAndPrelim: (d) => { queueCnsHoldAndPrelim(part, partIdx, d); },
+    onChooseMatrixCard: (card) => {
+      if (card?.choosePatch && typeof card.choosePatch === 'object') {
+        applyAlgoPatch(part, card.choosePatch, `Chose "${card.entity}"`);
+      } else if (card?.fieldId && card?.entity) {
+        applyAlgoPatch(part, { [card.fieldId]: card.entity }, `Chose "${card.entity}"`);
+      }
+    },
+    onClearOverrides: (clearPatch) => {
+      if (clearPatch && typeof clearPatch === 'object') {
+        applyAlgoPatch(part, clearPatch, 'Reset to auto-derived findings');
+      } else if (sc.id === 'cns_tumour') {
+        clearCnsLayerOverrides(part);
+      }
+    },
+    onQueueHold: (hold) => {
+      queueAlgoHold(part, hold);
+    },
     onUpgradePart: upHit ? () => { upgradeThisPart(partIdx).catch((err) => { toast(err.message); render(); }); } : null,
     onJumpToField: (fid) => {
       const node = fieldNode(fid);
@@ -4411,7 +4511,7 @@ function renderPanel() {
     return o;
   }))));
   syncSelectTitle(picker);
-  const algoStrip = cnsAlgoStrip(s, part, i);
+  const algoStrip = buildAlgoStrip(s, part, i);
   const draft = shorthandCard(s, part, i);
   const pStatus = partStatusOf(part);
   const statusSeg = el('div', { class: 'part-status-seg', role: 'group', 'aria-label': `Sign-out readiness for part ${part.label}` },
@@ -4430,6 +4530,7 @@ function renderPanel() {
     })));
   const holdBar = pStatus === 'hold' ? buildHoldBar(part, i, s) : null;
   const cnsDrawerOpen = isCnsAlgoDrawerOpenFor(part);
+  const algoBadge = algoRegistry[s.id]?.badge || 'Diagnostic Algorithm';
   const head = el('div', { class: 'part-head' },
     el('h3', {}, iconForPart(part), el('span', { text: part.linked ? `Part ${part.label} (synoptic, linked to ${hostNoun(state.caseState.parts[i - 1])})` : `Part ${part.label}` })),
     picker,
@@ -4450,15 +4551,15 @@ function renderPanel() {
         onclick: () => stageThisPart(i).catch((err) => { toast(err.message); render(); })
       }) : null,
       i > 0 && !part.linked ? el('button', { type: 'button', class: 'btn ghost small', text: 'Same as previous', onclick: () => copyFromPrevious(i) }) : null,
-      cnsAlgoSupported(s) ? el('button', {
+      algoSupported(s) ? el('button', {
         type: 'button',
         id: 'btn-part-algorithm',
         class: `btn small primary cns-algo-btn${cnsDrawerOpen ? ' is-open' : ''}`,
         'aria-expanded': String(cnsDrawerOpen),
         text: cnsDrawerOpen ? 'Algorithm \u00d7' : 'Algorithm',
         title: cnsDrawerOpen
-          ? 'Close WHO CNS5 Diagnostic Algorithm drawer and return to Report (Alt+A / Esc)'
-          : 'Open the docked WHO CNS5 Diagnostic Algorithm drawer: Funnel, Discriminator Matrix & Atlas Plates (Alt+A)',
+          ? `Close ${algoBadge} drawer and return to Report (Alt+A / Esc)`
+          : `Open the docked ${algoBadge} drawer: Funnel, Discriminator Matrix & Atlas Plates (Alt+A)`,
         onclick: () => toggleCnsAlgoDrawer(part)
       }) : null,
       partAtlasButton(part),
@@ -9487,7 +9588,7 @@ function initKeys() {
     else if (e.altKey && !mod && !e.shiftKey && (e.code === 'Digit3' || e.key === '3')) { e.preventDefault(); toggleColumn('report'); }
     else if (e.altKey && !mod && !e.shiftKey && (e.code === 'KeyA' || e.key === 'a' || e.key === 'A')) {
       const part = state.caseState?.parts?.[state.activePart];
-      if (part && cnsAlgoSupported(schemaOf(part))) {
+      if (part && algoSupported(schemaOf(part))) {
         e.preventDefault();
         toggleCnsAlgoDrawer(part);
       }

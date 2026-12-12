@@ -4964,6 +4964,82 @@ await check('Slide-over Review & Proofread Drawer over Part column: Neon HIGH ch
   }
 });
 
+await check('Layout-B Slide-over Subspecialty Algorithmic Drawers: Lymphoma (WHO-HAEM5), Soft Tissue Sarcoma (WHO 5e/FNCLCC), Medical Renal & Banff 2022, and Medical Liver', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+  const tab = await ctx.newPage();
+  const tabErrors = [];
+  tab.on('pageerror', (e) => tabErrors.push(e.message));
+  tab.on('console', (m) => { if (m.type() === 'error') tabErrors.push(m.text()); });
+
+  try {
+    await tab.goto(`http://localhost:${PORT}/index.html`);
+    await tab.waitForSelector('#report-blocks .block', { timeout: 15000 });
+
+    for (const spec of [
+      { id: 'lymphoma_node', badge: 'WHO-HAEM5 / ICC Algorithm', drawerPrefix: 'WHO-HAEM5' },
+      { id: 'soft_tissue_sarcoma', badge: 'WHO 5e / FNCLCC Sarcoma', drawerPrefix: 'WHO 5e' },
+      { id: 'renal_biopsy', badge: 'Medical Renal / Banff Algorithm', drawerPrefix: 'Medical Renal' },
+      { id: 'liver_biopsy', badge: 'Medical Liver Algorithm', drawerPrefix: 'Medical Liver' },
+    ]) {
+      await tab.locator('select.part-template').first().selectOption(spec.id);
+      const algoBtn = tab.locator(`#btn-part-algorithm[title*="${spec.badge}"]`);
+      await algoBtn.waitFor({ state: 'visible', timeout: 10000 });
+      assert(await tab.locator('#cns-algo-drawer').isHidden(), `${spec.id}: drawer must start closed so Live Report is visible`);
+      assert(await tab.locator('.cns-algo-strip').isVisible(), `${spec.id}: top .cns-algo-strip missing`);
+
+      // Open drawer via Algorithm button -> docks over #report while #part-panel stays stationary & visible
+      await algoBtn.click();
+      await tab.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
+      assert(await tab.locator('#report.is-cns-drawer-open').count() === 1, `${spec.id}: #report missing is-cns-drawer-open`);
+      assert(await tab.locator('#part-panel').isVisible(), `${spec.id}: middle Histology form must stay visible alongside Layout-B drawer`);
+      const badgeTxt = await tab.locator('#cns-algo-drawer .cns-algo-badge').innerText();
+      assert(badgeTxt.toLowerCase().includes(spec.drawerPrefix.toLowerCase()), `${spec.id}: unexpected badge "${badgeTxt}"`);
+
+      // Click first Funnel quick-pill if present -> mutates form state cleanly
+      const firstPill = tab.locator('#cns-algo-drawer .cns-step-card .cns-quick-pill').first();
+      if (await firstPill.count()) {
+        await firstPill.click();
+        await tab.waitForTimeout(150);
+      }
+
+      // Switch to Matrix tab -> Choose entity updates form & marks card active
+      await tab.locator('#cns-algo-drawer [data-algo-tab="matrix"]').click();
+      await tab.waitForSelector('#cns-algo-drawer .cns-matrix-card', { timeout: 5000 });
+      const chooseBtn = tab.locator('#cns-algo-drawer .cns-matrix-card .cns-choose-entity').first();
+      await chooseBtn.click();
+      await tab.waitForTimeout(150);
+      assert(await tab.locator('#cns-algo-drawer .cns-matrix-card.is-selected').count() >= 1, `${spec.id}: Matrix card did not become selected`);
+
+      // Open embedded Atlas Plates via View plates (N) -> and return cleanly
+      const platePill = tab.locator('#cns-algo-drawer .cns-plate-pill').first();
+      assert(await platePill.count() >= 1, `${spec.id}: expected View plates (N) pill in Matrix`);
+      await platePill.click();
+      await tab.waitForSelector('#cns-algo-drawer .cns-embedded-atlas .ref-figure', { timeout: 5000 });
+      await tab.locator('#cns-algo-drawer .cns-atlas-back').click();
+      await tab.waitForSelector('#cns-algo-drawer .cns-matrix-card', { timeout: 5000 });
+
+      // Queue Hold if available -> sets part on hold with pending stains/reasons
+      const holdBtn = tab.locator('#btn-cns-queue-hold');
+      if (await holdBtn.count()) {
+        await holdBtn.click();
+        await tab.waitForTimeout(200);
+        assert(await tab.locator('.part-hold-bar').isVisible(), `${spec.id}: Queue Hold did not activate .part-hold-bar`);
+      }
+
+      // Escape closes drawer and restores Live Report
+      await tab.keyboard.press('Escape');
+      await tab.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+      assert(await tab.locator('#report-blocks .block').first().isVisible(), `${spec.id}: Live Report did not return on Escape`);
+    }
+
+    const fatalTabErrors = tabErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
+    assert(fatalTabErrors.length === 0, `Subspecialty algorithm drawers console errors: ${fatalTabErrors.join(' | ')}`);
+    return 'Lymphoma, Soft Tissue Sarcoma, Medical Renal/Banff, and Medical Liver Layout-B drawers verified (closed-by-default, Funnel quickPills, Matrix Choose entity, embedded Atlas Plates, Queue Hold, Escape close)';
+  } finally {
+    await ctx.close();
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

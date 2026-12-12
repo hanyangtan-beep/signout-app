@@ -3,7 +3,7 @@
   "source": "signout-app",
   "templateCount": 144,
   "coveredTemplateCount": 133,
-  "totalEntities": 2306,
+  "totalEntities": 2339,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -6815,7 +6815,8 @@
       "hasReference": true,
       "primaryFieldId": "histType",
       "entityFields": [
-        "histType"
+        "histType",
+        "morphPattern"
       ],
       "entities": [
         {
@@ -7217,6 +7218,38 @@
         {
           "fieldId": "histType",
           "option": "Other histologic type not listed (specify)"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Adipocytic / lipomatous"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Spindle cell — fascicular / herringbone"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Spindle cell — storiform / haemangiopericytic"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Myxoid"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Epithelioid / rhabdoid"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Small round blue cell"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Pleomorphic"
+        },
+        {
+          "fieldId": "morphPattern",
+          "option": "Vascular / vasoformative"
         }
       ]
     },
@@ -8776,6 +8809,8 @@
       "primaryFieldId": "primaryDx",
       "entityFields": [
         "primaryDx",
+        "lmPattern",
+        "ifPattern",
         "columbiaVariant"
       ],
       "entities": [
@@ -8870,6 +8905,106 @@
         {
           "fieldId": "primaryDx",
           "option": "Other medical renal diagnosis (specify)"
+        },
+        {
+          "fieldId": "primaryDx",
+          "option": "Anti-GBM glomerulonephritis"
+        },
+        {
+          "fieldId": "primaryDx",
+          "option": "C3 glomerulopathy (C3GN / dense deposit disease)"
+        },
+        {
+          "fieldId": "primaryDx",
+          "option": "Post-infectious / infection-related glomerulonephritis"
+        },
+        {
+          "fieldId": "primaryDx",
+          "option": "Monoclonal immunoglobulin deposition disease / PGNMID (MGRS)"
+        },
+        {
+          "fieldId": "primaryDx",
+          "option": "Thin basement membrane lesion / Alport spectrum"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Normocellular / minimal change"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Mesangial proliferative"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Endocapillary proliferative / exudative"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Membranoproliferative (lobular with GBM double contours)"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Membranous (diffuse capillary-wall thickening / spikes)"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Focal segmental glomerulosclerosis / collapse"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Nodular glomerulosclerosis (Kimmelstiel-Wilson)"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Crescentic / necrotising glomerulonephritis"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Amorphous Congo-red positive amyloid deposits"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Thrombotic microangiopathy (fibrin thrombi / mesangiolysis)"
+        },
+        {
+          "fieldId": "lmPattern",
+          "option": "Tubulointerstitial / cast-predominant injury"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Negative / pauci-immune"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Mesangial IgA-dominant / co-dominant (granular)"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Granular capillary-loop (subepithelial)"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Full-house mesangial and capillary-wall (IgG, IgA, IgM, C3, C1q)"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Linear glomerular basement membrane (IgG)"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "C3-dominant (>= 2 intensities above immunoglobulins)"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Granular mesangial and capillary-wall Ig-mediated MPGN"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Monotypic light-chain restriction (kappa or lambda)"
+        },
+        {
+          "fieldId": "ifPattern",
+          "option": "Linear pseudo-accentuation of GBM and tubular basement membranes"
         },
         {
           "fieldId": "columbiaVariant",
