@@ -1,0 +1,27 @@
+{
+  "templateId": "breast_fna",
+  "values": {
+    "side": "Left",
+    "specimenName": "11 o'clock, 2 cm FN",
+    "procedure": "Ultrasound-guided fine needle aspiration",
+    "clinicalPresentation": "Solid mass / nodule",
+    "adequacy": "Adequate",
+    "category": "C5. Malignant",
+    "malignantDx": "Breast carcinoma, no special type",
+    "features": [
+      "Crowded three-dimensional clusters with loss of myoepithelial cells",
+      "Discohesive intact single atypical epithelial cells",
+      "High-grade nuclear pleomorphism",
+      "Mitoses"
+    ],
+    "breastFnaIhc": [
+      "p63 / SMMHC / calponin myoepithelial lost",
+      "GATA3 positive"
+    ],
+    "erStatus": "Positive",
+    "prStatus": "Positive",
+    "her2Ihc": "1+ (negative)",
+    "ki67Pct": 20
+  },
+  "report": "Breast, left, 11 o'clock, 2 cm FN, ultrasound-guided fine needle aspiration\n\nReceived are two air-dried and two alcohol-fixed smears and a needle rinse (blood-stained), processed as cytospin (1 slide) and cell block (1 block).\n\nThe smears (4 slides), cytospin (1 slide) and cell block (1 slide) are adequate for evaluation and show crowded three-dimensional epithelial clusters with loss of myoepithelial cells, discohesive intact single atypical epithelial cells, marked nuclear pleomorphism and mitotic figures. Immunostaining on the cell block demonstrates absence of myoepithelial staining on p63 / SMMHC / calponin and GATA3 positivity. Cell-block biomarker immunostaining shows the tumour cells to be ER-positive, PR-positive and HER2-negative (score 1+), with a Ki-67 proliferation index of 20%. Features are those of breast carcinoma of no special type.\n\nBREAST, left, 11 o'clock, 2 cm FN, ultrasound-guided fine needle aspiration - BREAST CARCINOMA, NO SPECIAL TYPE (IAC Yokohama C5: Malignant)\n\nA malignant result (IAC Yokohama C5) carries an estimated risk of malignancy of 99-100%. Correlation with clinical and imaging findings (triple assessment) is essential, and histological core needle biopsy is recommended when confirmation of stromal invasion or ER, PR and HER2 biomarker profiling is required prior to definitive treatment."
+}

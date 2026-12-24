@@ -95,7 +95,21 @@
     "fill": [
       {
         "field": "site",
-        "from": "options"
+        "from": "options",
+        "noGuess": true
+      },
+      {
+        "field": "specimenDetail",
+        "from": "detail",
+        "lower": true,
+        "unless": "^(?:biops(?:y|ies)|mapping|random|mucosa|tissue|fragments?|samples?|series)$"
+      },
+      {
+        "field": "specimenDetail",
+        "from": "text",
+        "strip": "\\b(?:terminal\\s+ileum|ileocaecal\\s+valve|ileocecal\\s+valve|ileal\\s+pouch|rectal\\s+cuff|anastomosis|caec(?:um|al)|cec(?:um|al)|ascending|hepatic\\s+flexure|transverse|splenic\\s+flexure|descending|sigmoid|rectosigmoid|junction|rect(?:um|al)|random|colon(?:ic)?|large\\s+(?:bowel|intestine)|ti|icv|ac|tc|dc|hf|sf|biops(?:y|ies)|bx|mapping|series|mucosa|mucosal|tissue|fragments?|samples?|cold|hot|forceps|colonoscopy|specimen|others?)\\b",
+        "lower": true,
+        "unless": "^(?:biops(?:y|ies)|mapping|random|mucosa|tissue|fragments?|samples?|series)$"
       }
     ]
   },

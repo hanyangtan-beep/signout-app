@@ -75,12 +75,20 @@
   "fill": [
    {
     "field": "site",
-    "from": "options"
+    "from": "options",
+    "noGuess": "Colon, site not specified"
    },
    {
     "field": "customSpecimen",
     "from": "detail",
     "unless": "^(polyps?|biopsy|biopsies|tissue|fragments?|lesion|mass)$"
+   },
+   {
+    "field": "customSpecimen",
+    "from": "text",
+    "strip": "\\b(?:caec(?:um|al)|cec(?:um|al)|ascending|hepatic\\s+flexure|transverse|splenic\\s+flexure|descending|sigmoid|rectosigmoid|junction|rect(?:um|al)|colon(?:ic)?|large\\s+(?:bowel|intestine)|ac|tc|dc|hf|sf|polypectomy|biops(?:y|ies)|bx|emr|esd|snare|cold|hot|forceps|endoscopic|specimen|others?)\\b",
+    "lower": true,
+    "unless": "^(polyps?|biops(?:y|ies)|tissue|fragments?|lesion|mass)$"
    },
    {
     "field": "caKind",

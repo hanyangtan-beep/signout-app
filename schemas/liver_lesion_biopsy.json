@@ -74,6 +74,13 @@
         "field": "specimenName",
         "from": "detail",
         "unless": "^(?:liver|hepatic|biops(?:y|ies)|core|needle|core biopsy|needle biopsy|\\?.*)$"
+      },
+      {
+        "field": "specimenName",
+        "from": "text",
+        "strip": "\\b(?:liver|hepatic|core|needle|trucut|tru-cut|us-?guided|ct-?guided|ultrasound|guided|biops(?:y|ies)|bx|specimen|others?)\\b|\\(?\\?.*",
+        "lower": true,
+        "unless": "^(?:liver|hepatic|biops(?:y|ies)|core|needle|core biopsy|needle biopsy|tissue|fragments?|lesion|mass|nodule|\\?.*)$"
       }
     ]
   },

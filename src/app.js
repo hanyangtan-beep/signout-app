@@ -202,7 +202,7 @@ async function loadFestive() {
 }
 
 // Subspecialty Diagnostic Algorithm engines and the shared Layout-B Slide-over Algorithm Drawer
-// (`src/algodrawer.js`) load lazily per template only when one of the 12 algorithmic templates opens,
+// (`src/algodrawer.js`) load lazily per template only when one of the 20 algorithmic templates opens,
 // adding 0 bytes to start-up bundle downloads.
 let cns = null;
 const ALGO_TEMPLATE_LOADERS = {
@@ -304,6 +304,70 @@ const ALGO_TEMPLATE_LOADERS = {
       badge: 'WHO 5e Salivary Benign & Triage',
       buildView: mod.buildSalivaryBenignAlgoView,
       renderDrawer: mod.renderSalivaryBenignAlgoDrawer,
+    };
+  },
+  thyroid_fna: async () => {
+    const mod = await import('./fnaalgo.js');
+    return {
+      badge: 'Bethesda 2023 Thyroid FNA',
+      buildView: mod.buildThyroidFnaAlgoView,
+      renderDrawer: mod.renderThyroidFnaAlgoDrawer,
+    };
+  },
+  salivary_fna: async () => {
+    const mod = await import('./fnaalgo.js');
+    return {
+      badge: 'Milan 2nd Ed. Salivary FNA',
+      buildView: mod.buildSalivaryFnaAlgoView,
+      renderDrawer: mod.renderSalivaryFnaAlgoDrawer,
+    };
+  },
+  breast_fna: async () => {
+    const mod = await import('./breastfnaalgo.js');
+    return {
+      badge: 'IAC Yokohama Breast FNA',
+      buildView: mod.buildBreastFnaAlgoView,
+      renderDrawer: mod.renderBreastFnaAlgoDrawer,
+    };
+  },
+  pancreas_biliary_fna: async () => {
+    const mod = await import('./pancreasfnaalgo.js');
+    return {
+      badge: 'WHO 2023 Pancreaticobiliary FNA',
+      buildView: mod.buildPancreasBiliaryFnaAlgoView,
+      renderDrawer: mod.renderPancreasBiliaryFnaAlgoDrawer,
+    };
+  },
+  lymph_node_fna: async () => {
+    const mod = await import('./cytoalgo.js');
+    return {
+      badge: 'WHO / Sydney Lymph Node FNA',
+      buildView: mod.buildLymphNodeFnaAlgoView,
+      renderDrawer: mod.renderLymphNodeFnaAlgoDrawer,
+    };
+  },
+  urine_cytology: async () => {
+    const mod = await import('./cytoalgo.js');
+    return {
+      badge: 'Paris System 2.0 Urine',
+      buildView: mod.buildUrineAlgoView,
+      renderDrawer: mod.renderUrineAlgoDrawer,
+    };
+  },
+  effusion_cytology: async () => {
+    const mod = await import('./cytoalgo.js');
+    return {
+      badge: 'TIS Serous Fluid & IMIG/CUP',
+      buildView: mod.buildEffusionAlgoView,
+      renderDrawer: mod.renderEffusionAlgoDrawer,
+    };
+  },
+  respiratory_cytology: async () => {
+    const mod = await import('./cytoalgo.js');
+    return {
+      badge: 'WHO / PSC Respiratory Cytology',
+      buildView: mod.buildRespiratoryAlgoView,
+      renderDrawer: mod.renderRespiratoryAlgoDrawer,
     };
   },
 };

@@ -51,8 +51,49 @@
   ],
   "fill": [
    {
+    "field": "site",
+    "from": "map",
+    "map": [
+     [
+      "right.*(?:fossa|rosenm)",
+      "Right fossa of Rosenmüller"
+     ],
+     [
+      "left.*(?:fossa|rosenm)",
+      "Left fossa of Rosenmüller"
+     ],
+     [
+      "\\broof\\b",
+      "Roof"
+     ],
+     [
+      "posterior\\s+wall",
+      "Posterior wall"
+     ],
+     [
+      "\\bbilateral\\b",
+      "Bilateral"
+     ],
+     [
+      "\\b(?:right|rt)\\b",
+      "Right side"
+     ],
+     [
+      "\\b(?:left|lt)\\b",
+      "Left side"
+     ]
+    ]
+   },
+   {
     "field": "specimenName",
     "from": "detail"
+   },
+   {
+    "field": "specimenName",
+    "from": "text",
+    "strip": "\\b(?:nasopharyn(?:x|geal)|npc|biops(?:y|ies)|bx|endoscopic|specimen|others?)\\b",
+    "lower": true,
+    "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa)$"
    }
   ]
  },

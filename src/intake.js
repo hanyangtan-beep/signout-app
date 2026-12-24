@@ -871,8 +871,9 @@ export function frozenScenario(text) {
  * whole tidied triple when a detail parsed. `alone` applies the rule only on a line
  * that `match.alone` reads (see aloneFor). `clock` writes a breast site the house way
  * (see clockSite) and, when the line is not an LIS triple, still takes its clock position and distance from
- * the whole line. `noGuess` empties an options field the line names nothing on, so the form's default site
- * ("Frontal lobe", "Upper lobe") never prints for a request that did not name it. `side` writes the side the
+ * the whole line. `noGuess` empties an options field the line names nothing on (or sets it to the given
+ * option string when present in `f.options`), so the form's default site ("Frontal lobe", "Upper lobe",
+ * "Sigmoid") never prints for a request that did not name it. `side` writes the side the
  * line names (see sideFor). `scenario` applies the rule only to a frozen part read as that scenario.
  * `when: {field, is}` applies it only when an earlier rule has set that field to that value: the donor timing and
  * sample fill only a line read as a donor biopsy (Phase 82), so "Liver, needle biopsy" presets nothing hidden. On an
@@ -898,7 +899,9 @@ function applyFill(schema, part, values, history = '') {
         continue;
       }
       const opt = matchOption(f.options, words);
-      if (opt || rule.noGuess) values[rule.field] = opt;
+      if (opt) values[rule.field] = opt;
+      else if (typeof rule.noGuess === 'string' && f.options.includes(rule.noGuess)) values[rule.field] = rule.noGuess;
+      else if (rule.noGuess) values[rule.field] = '';
     } else if (rule.from === 'side') {
       const side = sideFor(f.options, text);
       if (side) values[rule.field] = side;

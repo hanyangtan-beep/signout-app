@@ -1,0 +1,20 @@
+{
+  "templateId": "breast_fna",
+  "values": {
+    "side": "Right",
+    "specimenName": "subareolar duct",
+    "procedure": "Ultrasound-guided fine needle aspiration",
+    "clinicalPresentation": "Nipple discharge",
+    "adequacy": "Adequate",
+    "category": "C3. Atypical",
+    "atypicalDx": "Papillary neoplasm",
+    "features": [
+      "Branching papillary fronds with fibrovascular cores",
+      "Overlying myoepithelial cells on epithelial clusters"
+    ],
+    "breastFnaIhc": [
+      "p63 / SMMHC / calponin myoepithelial positive"
+    ]
+  },
+  "report": "Breast, right, subareolar duct, ultrasound-guided fine needle aspiration\n\nReceived are two air-dried and two alcohol-fixed smears and a needle rinse (blood-stained), processed as cytospin (1 slide) and cell block (1 block).\n\nThe smears (4 slides), cytospin (1 slide) and cell block (1 slide) are adequate for evaluation and show branching papillary epithelial fronds with delicate fibrovascular cores and overlying myoepithelial cells on the epithelial clusters. Immunostaining on the cell block demonstrates retained myoepithelial staining on p63 / SMMHC / calponin. Features are those of a papillary neoplasm; definitive classification requires histological examination.\n\nBREAST, right, subareolar duct, ultrasound-guided fine needle aspiration - PAPILLARY NEOPLASM (IAC Yokohama C3: Atypical)\n\nAn atypical result (IAC Yokohama C3) carries an estimated risk of malignancy of 13-15.7%. Correlation with clinical and imaging findings (triple assessment) and histological evaluation by ultrasound-guided core needle biopsy (or surgical excision) are recommended."
+}

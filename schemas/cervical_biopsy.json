@@ -47,7 +47,12 @@
       "polypectomy",
       "avulsion",
       "curetting",
-      "curettage"
+      "curettage",
+      "o'clock",
+      "o’clock",
+      "oclock",
+      "anterior lip",
+      "posterior lip"
     ],
     "clinical": [
       "CIN",
@@ -56,6 +61,13 @@
       "smear",
       "HPV",
       "colposcopy"
+    ],
+    "not": [
+      "stitch",
+      "suture",
+      "LEEP",
+      "LLETZ",
+      "trachelectomy"
     ],
     "own": {
       "site": [
@@ -116,6 +128,13 @@
         "field": "specimenName",
         "from": "detail",
         "unless": "^(?:(?:endo)?cervi(?:x|cal)\\s+)?(?:polyps?|polypectomy|avulsion|biopsy|punch biopsy|excision|removal)$"
+      },
+      {
+        "field": "specimenName",
+        "from": "text",
+        "strip": "\\b(?:(?:endo|ecto)?cervi(?:x|cal)|uterine\\s+cervix|vulva[lr]?|vagina[l]?|skin|colposcop(?:y|ic)|punch|biops(?:y|ies)|bx|polypectomy|polyps?|decidual|endometrial|curett(?:ings?|age)|ecc|avulsion|excision|removal|granulation(?:\\s+tissue)?|specimen|others?)\\b|\\(?\\?.*|(?:^|\\s)at(?=\\s+\\d)",
+        "lower": true,
+        "unless": "^(?:(?:endo)?cervi(?:x|cal)\\s+)?(?:polyps?|polypectomy|avulsion|biops(?:y|ies)|punch biopsy|excision|removal|curett(?:ings?|age)|ecc|tissue|fragments?)$"
       },
       {
         "field": "vvProcedure",

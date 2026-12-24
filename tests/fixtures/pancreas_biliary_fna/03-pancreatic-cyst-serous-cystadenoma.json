@@ -1,0 +1,27 @@
+{
+  "templateId": "pancreas_biliary_fna",
+  "values": {
+    "specimenType": "Pancreatic cyst fluid (EUS-FNA)",
+    "specimenName": "body cyst",
+    "lesionType": "Cystic lesion",
+    "giRoute": "Transgastric",
+    "smearsAir": 0,
+    "smearsAlc": 0,
+    "rinse": "Clear",
+    "fluidVolume": "2.5",
+    "cytospin": 2,
+    "cellBlock": 1,
+    "adequacy": "Adequate",
+    "category": "II. Benign / negative for malignancy",
+    "benignDx": "Serous cystadenoma",
+    "features": [
+      "Glycogen-rich cuboidal clear cells"
+    ],
+    "stringSign": "Negative (watery / non-viscous)",
+    "cystCea": 1.8,
+    "cystGlucose": 92,
+    "cystAmylase": 45,
+    "cystMolecular": "VHL alteration detected"
+  },
+  "report": "Pancreas, body cyst, EUS-FNA\n\nReceived is 2.5 ml of clear cyst fluid, processed as cytospin (2 slides) and cell block (1 block).\n\nThe cytospin (2 slides) and cell block (1 slide) are adequate for evaluation and show bland glycogen-rich cuboidal clear cells. Cyst-fluid analysis shows a negative string sign (watery, non-viscous fluid), CEA 1.8 ng/ml, glucose 92 mg/dl and amylase 45 U/L. Molecular profiling detects a VHL alteration. Features are consistent with a serous cystadenoma; there is no evidence of malignancy.\n\nPANCREAS, body cyst, EUS-FNA - SEROUS CYSTADENOMA (WHO Pancreaticobiliary: Benign)"
+}

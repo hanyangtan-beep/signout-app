@@ -1,0 +1,1136 @@
+{
+ "id": "breast_fna",
+ "version": 1,
+ "style": {
+  "british": true
+ },
+ "name": "Breast FNA (IAC Yokohama)",
+ "shortName": "Breast · FNA",
+ "label": "Breast FNA",
+ "organ": "Breast",
+ "system": "Cytology",
+ "kind": "cytology",
+ "rank": 625,
+ "aliases": [
+  "bfn",
+  "breast fna",
+  "yokohama",
+  "iac yokohama",
+  "breast cyst aspirate",
+  "breast lump fna",
+  "nipple discharge smear",
+  "mammary fna"
+ ],
+ "match": {
+  "site": [
+   "breast",
+   "mammary",
+   "nipple",
+   "areola",
+   "subareolar",
+   "axillary tail"
+  ],
+  "gate": "\\b(?:FNA|fine\\s+needle|aspirat(?:e|ion)|cyst\\s+fluid|nipple\\s+discharge|discharge\\s+smear|cytology)\\b",
+  "procedure": [
+   "FNA",
+   "fine needle aspiration",
+   "USG-guided",
+   "aspirate",
+   "aspiration",
+   "cyst fluid",
+   "nipple discharge",
+   "smear",
+   "cytology"
+  ],
+  "clinical": [
+   "breast lump",
+   "breast mass",
+   "breast cyst",
+   "BIRADS",
+   "BI-RADS",
+   "fibroadenoma",
+   "nipple discharge",
+   "mammogram"
+  ],
+  "exclude": [
+   "core",
+   "cores",
+   "biopsy",
+   "biopsies",
+   "bx",
+   "punch",
+   "vacuum",
+   "VAB",
+   "excision",
+   "re-excision",
+   "WLE",
+   "wide local excision",
+   "lumpectomy",
+   "mastectomy",
+   "segmentectomy",
+   "quadrantectomy",
+   "hookwire",
+   "microdochectomy",
+   "cavity shave",
+   "shave",
+   "margin",
+   "frozen",
+   "FS",
+   "sentinel",
+   "SLN",
+   "SLNB",
+   "lymph node",
+   "LN",
+   "axillary dissection",
+   "axillary clearance",
+   "DISH",
+   "dual-ISH",
+   "SISH",
+   "paraffin block"
+  ],
+  "sideFromText": true,
+  "bias": 3,
+  "fill": [
+   {
+    "field": "procedure",
+    "from": "map",
+    "map": [
+     [
+      "\\b(?:ultrasound|usg)[- ]?guided\\b|\\b(?:ultrasound|usg)\\b",
+      "Ultrasound-guided fine needle aspiration"
+     ],
+     [
+      "\\bcyst\\b",
+      "Cyst aspiration"
+     ],
+     [
+      "\\b(?:nipple\\s+discharge|discharge\\s+smear|discharge)\\b",
+      "Nipple discharge smear"
+     ],
+     [
+      "\\b(?:fna|fine\\s+needle|aspirat(?:e|ion))\\b",
+      "Fine needle aspiration"
+     ]
+    ]
+   },
+   {
+    "field": "specimenName",
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:breast|mammary|fine\\s+needle\\s+aspiration|fine\\s+needle|ultrasound[- ]guided|usg[- ]guided|fna|cyst\\s+aspiration|cyst\\s+fluid|aspirate|aspiration|nipple\\s+discharge|discharge\\s+smear|smear|cytology)\\b",
+    "lower": true,
+    "clock": true,
+    "unless": "^(?:cysts?|fluid|discharge)$"
+   }
+  ]
+ },
+ "specimenNoun": "aspirate",
+ "maxParts": 4,
+ "generator": "breast_fna",
+ "source": "IAC Yokohama System for Reporting Breast Fine Needle Aspiration Biopsy Cytopathology (Field et al., Acta Cytologica 2019; Springer 2020) and WHO Reporting System for Breast Cytopathology (2024). Adequacy is assessed on the final preparations only.",
+ "caseFields": [],
+ "options": [
+  {
+   "$use": "includeHeader"
+  },
+  {
+   "id": "macro",
+   "label": "Generate the preparations line (received / processed as)",
+   "type": "checkbox",
+   "default": true
+  }
+ ],
+ "fields": [
+  {
+   "id": "side",
+   "label": "Side",
+   "type": "select",
+   "options": [
+    "Left",
+    "Right",
+    "Not stated"
+   ],
+   "default": "Left"
+  },
+  {
+   "id": "specimenName",
+   "label": "Site (clock position / quadrant)",
+   "type": "text",
+   "default": "2 o'clock nodule",
+   "placeholder": "2 o'clock nodule / 11 o'clock, 2 cm FN / upper outer quadrant / subareolar"
+  },
+  {
+   "id": "procedure",
+   "label": "Procedure",
+   "type": "select",
+   "options": [
+    "Fine needle aspiration",
+    "Ultrasound-guided fine needle aspiration",
+    "Cyst aspiration",
+    "Nipple discharge smear"
+   ],
+   "default": "Ultrasound-guided fine needle aspiration"
+  },
+  {
+   "id": "clinicalPresentation",
+   "label": "Clinical / sonographic presentation",
+   "type": "select",
+   "options": [
+    "Solid mass / nodule",
+    "Cystic lesion (resolved post-aspiration)",
+    "Residual mass / complex cyst",
+    "Inflammatory / subareolar mass",
+    "Nipple discharge"
+   ],
+   "default": "Solid mass / nodule"
+  },
+  {
+   "$use": "smearsAir"
+  },
+  {
+   "$use": "smearsAlc"
+  },
+  {
+   "$use": "rinse"
+  },
+  {
+   "$use": "lbc"
+  },
+  {
+   "id": "cytospin",
+   "label": "Cytospin slides",
+   "type": "number",
+   "default": 1,
+   "group": "Preparations"
+  },
+  {
+   "$use": "cellBlock"
+  },
+  {
+   "id": "adequacy",
+   "label": "Adequacy",
+   "type": "select",
+   "options": [
+    "Adequate",
+    "Adequate, limited by low cellularity",
+    "Inadequate"
+   ],
+   "default": "Adequate",
+   "group": "Adequacy"
+  },
+  {
+   "id": "inadequacyReason",
+   "label": "Reason for inadequacy",
+   "type": "select",
+   "options": [
+    "Fewer than seven epithelial tissue fragments in a solid mass",
+    "Acellular / proteinaceous fluid without residual cyst resolution",
+    "Adipose tissue and blood only",
+    "Crush, air-drying or obscuring blood artefact"
+   ],
+   "default": "Fewer than seven epithelial tissue fragments in a solid mass",
+   "group": "Adequacy",
+   "showIf": {
+    "field": "adequacy",
+    "is": "Inadequate"
+   }
+  },
+  {
+   "id": "category",
+   "label": "IAC Yokohama category",
+   "type": "select",
+   "options": [
+    "C1. Insufficient / inadequate",
+    "C2. Benign",
+    "C3. Atypical",
+    "C4. Suspicious of malignancy",
+    "C5. Malignant"
+   ],
+   "default": "C2. Benign",
+   "group": "Category",
+   "reference": {
+    "title": "IAC Yokohama / WHO breast FNA categories (C1–C5)",
+    "intro": "Cytomorphological and histological correlates across the five-tier IAC Yokohama System for Reporting Breast Fine Needle Aspiration Biopsy Cytopathology (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "C1. Insufficient / inadequate — paucicellular solid-mass aspirates & Yokohama exceptions",
+      "points": [
+       "Solid breast masses yielding fewer than seven well-preserved epithelial tissue fragments (or only blood, adipose fragments or obscuring crush/air-drying artefact) are categorised as C1",
+       "Mandatory IAC Yokohama overrides: (1) resolved simple cyst with foamy macrophages/apocrine cells is C2; (2) abscess, fat necrosis or granuloma explaining the mass is C2; (3) any cytological atypia precludes C1 (use C3, C4 or C5)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/calcification_benign.jpg",
+        "caption": "Non-neoplastic paucicellular mammary lobular parenchyma with microcalcifications: when an FNA samples only sparse stroma or fat without representative epithelial fragments in a solid mass, classify as C1 and correlate with imaging (H&E correlate).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_microcalcifications_in_non-neoplastic_breast.jpg"
+       },
+       {
+        "src": "assets/reference/breast_excision/biopsy_site_1mo.jpg",
+        "caption": "Fibrotic reparative mammary stroma: densely sclerotic or hyalinised lesions frequently yield paucicellular C1 aspirates requiring ultrasound-guided core needle biopsy (H&E correlate).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_one_month_old_biopsy_site.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "C2. Benign — fibroadenoma, fibrocystic / apocrine cyst & inflammatory lesions",
+      "points": [
+       "Cohesive monolayered and branching staghorn sheets of uniform ductal cells with overlying oval myoepithelial nuclei, abundant bare bipolar background nuclei and fibromyxoid stroma define fibroadenoma",
+       "Sheets of benign apocrine metaplastic cells with abundant granular cytoplasm and foamy cyst macrophages characterise benign fibrocystic / cystic change"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/fibroadenoma_fna_pap.jpg",
+        "caption": "Fibroadenoma (C2) on breast FNA: cohesive flat branching ductal epithelial sheet admixed with dark oval myoepithelial nuclei and spindle-cell stromal fragments (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibroadenoma_1_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/breast_fna/fibrocystic_apocrine_fna_pap.jpg",
+        "caption": "Fibrocystic change (C2) on breast FNA: cohesive monolayered sheet of benign apocrine metaplastic cells showing abundant granular cytoplasm and regular round nuclei (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_changes_of_breast_-_cytology_1.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/fat_necrosis.jpg",
+        "caption": "Fat necrosis (C2 adequacy exception): degenerate adipocytes, lipid vacuoles and foamy histiocytes explaining a palpable or post-traumatic breast lump without requiring seven ductal fragments (H&E correlate).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_tissue_showing_fat_necrosis.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "C3. Atypical — proliferative epithelial, cellular fibroepithelial & papillary lesions",
+      "points": [
+       "Predominantly benign-appearing cohesive aspirates showing architectural crowding, three-dimensional papillary fronds with fibrovascular cores, hypercellular stromal fragments or paucity of bare bipolar nuclei",
+       "Carries a 13–15.7% risk of malignancy; core needle biopsy is recommended to separate florid UDH, papilloma, radial scar and cellular fibroadenoma from ADH/DCIS, papillary carcinoma and phyllodes tumour"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/papillary_neoplasm_fna_pap.jpg",
+        "caption": "Papillary neoplasm (C3) on breast FNA: complex branching three-dimensional papillary epithelial fronds supported by delicate fibrovascular cores (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_papillary_neoplasm_1.jpg"
+       },
+       {
+        "src": "assets/reference/breast_excision/udh_florid.jpg",
+        "caption": "Florid usual ductal hyperplasia (proliferative epithelial correlate of C3): crowded streaming heterogeneous ductal cells with slit-like peripheral spaces (H&E correlate).",
+        "credit": "Librepath, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Proliferative_fibrocystic_changes_--_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/phyllodes_benign.jpg",
+        "caption": "Cellular fibroepithelial lesion / benign phyllodes tumour (C3 correlate): leaf-like stromal fronds with increased stromal cellularity overlapping with cellular fibroadenoma on FNA (H&E correlate).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour_-_low_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "C4. Suspicious of malignancy — scant intact atypical cells, lobular & mucinous pitfalls",
+      "points": [
+       "Features strongly suggestive of carcinoma (loss of myoepithelial cells, single intact atypical epithelial cells, single-file chains with intracytoplasmic lumina or chicken-wire capillaries in mucin) that remain quantitatively scant or poorly preserved",
+       "Carries an 84.6–97.1% risk of malignancy; definitive histological confirmation by core needle biopsy is mandatory before definitive surgery"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/adh.jpg",
+        "caption": "Clonal monotonous cribriform proliferation (ADH / low-grade DCIS correlate): rigid arches of uniform round cells lacking myoepithelial interposition within the proliferation (H&E correlate).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Atypical_ductal_hyperplasia_-_very_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_lobular.jpg",
+        "caption": "Classic lobular carcinoma (major C4/C5 paucicellular trap): small uniform discohesive cells infiltrating in single-file chains with targetoid intracytoplasmic lumina (H&E correlate).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Classic_Invasive_Lobular_Carcinoma_of_the_Breast_(6959258451).jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/mucinous_carcinoma.jpg",
+        "caption": "Mucinous carcinoma: bland cohesive epithelial clusters suspended in abundant extracellular mucin; identify delicate branching capillaries on smears to avoid undercalling as C2/C3 (H&E correlate).",
+        "credit": "Mark ong, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_mucinous_carcinoma.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "C5. Malignant — breast carcinoma NST & high-grade special types",
+      "points": [
+       "Unequivocal cytomorphological criteria of malignancy (99–100% ROM): cellular aspirate combining crowded three-dimensional clusters lacking myoepithelial cells, discohesive intact single malignant epithelial cells and nuclear pleomorphism",
+       "Note that FNA cytology cannot reliably separate high-grade DCIS from invasive carcinoma; correlate with triple assessment and core biopsy"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/ductal_carcinoma_fna_pap.jpg",
+        "caption": "Breast carcinoma, no special type (C5) on FNA: crowded three-dimensional clusters with complete loss of bare bipolar myoepithelial nuclei and dispersed intact single malignant cells (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ductal_carcinoma_2_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+        "caption": "Invasive breast carcinoma NST (histological correlate): irregular infiltrative cords and nests without a peripheral myoepithelial rim (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/breast_carcinoma/apocrine_carcinoma.jpg",
+        "caption": "Apocrine carcinoma (C5): large pleomorphic granular eosinophilic cells with coarse chromatin and prominent multiple macronucleoli, contrasting with uniform C2 apocrine metaplasia (H&E correlate).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_ApocrineCarcinoma_HP_CTR.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Cell-block myoepithelial & receptor immunohistochemistry (ER, PR, HER2)",
+      "points": [
+       "On cell-block sections, p63 / Calponin / SMA highlight retained myoepithelial cells in papillary and proliferative fragments, while mosaic CK5/6 supports benign UDH over clonal negative ADH/low-grade DCIS",
+       "Cell-block ER, PR, HER2 (with reflex dual ISH on 2+ equivocal cases) and Ki-67 provide biomarker profiling when core biopsy tissue is unavailable"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_excision/intraductal_papilloma_p63.jpg",
+        "caption": "p63 immunohistochemistry: continuous nuclear myoepithelial staining along papillary fibrovascular cores confirms a benign myoepithelial layer.",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Intraductal_papilloma_histopathology_(3)_p63.JPG"
+       },
+       {
+        "src": "assets/reference/gyn_biomarkers/er_ihc_positive.jpg",
+        "caption": "Oestrogen receptor (ER) immunohistochemistry: crisp diffuse strong nuclear positivity in breast carcinoma cells.",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Stomach_Metastatic_Breast_Carcinoma,_IHC_for_Estrogen_Receptor_(5610737866).jpg"
+       },
+       {
+        "src": "assets/reference/breast_biomarkers/her2_ihc_3plus.jpg",
+        "caption": "HER2 immunohistochemistry (score 3+ positive): uniform intense complete circumferential membrane staining in breast carcinoma cells.",
+        "credit": "Sandi Shen, Gaofang Xiao, Richang Du, Ningdong Hu, Xu Xia, Haibo Zhou, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Positive_immunohistochemistry_of_HER2_in_invasive_breast_cancer.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "benignDx",
+   "label": "Benign diagnosis",
+   "type": "select",
+   "options": [
+    "Fibroadenoma",
+    "Fibrocystic change",
+    "Benign cyst contents",
+    "Apocrine cyst / metaplasia",
+    "Acute mastitis / breast abscess",
+    "Subareolar abscess / duct ectasia",
+    "Fat necrosis",
+    "Lactational / pregnancy change",
+    "Gynaecomastia",
+    "Granulomatous mastitis",
+    "Intramammary reactive lymph node",
+    "Benign breast tissue"
+   ],
+   "default": "Fibroadenoma",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "C2. Benign"
+   },
+   "reference": {
+    "title": "IAC Yokohama C2 benign breast entities",
+    "intro": "Key cytomorphological patterns and pitfalls across benign breast FNA diagnoses (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Fibroadenoma",
+      "points": [
+       "Classic triad: cohesive monolayered / branching staghorn ductal sheets, numerous bare bipolar oval nuclei in the background and metachromatic fibromyxoid stromal fragments",
+       "Inspect stromal cellularity carefully: hypercellular stromal fragments with nuclear atypia warrant C3 (cellular fibroepithelial lesion) to exclude phyllodes tumour"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/fibroadenoma_fna_pap.jpg",
+        "caption": "Fibroadenoma on breast FNA: flat cohesive epithelial sheet with intermingled dark oval myoepithelial nuclei and bland spindle-cell stromal fragments (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibroadenoma_1_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/fibroadenoma.jpg",
+        "caption": "Fibroadenoma (histological correlate): compressed slit-like bilayered ducts within bland hypocellular myxoid-to-fibrous intralobular stroma (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_proliferating_stroma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_excision/fibroadenoma_excision.jpg",
+        "caption": "Fibroadenoma on excision: well-circumscribed pericanalicular and intracanalicular benign ducts without leaf-like stromal overgrowth (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_variable_gland_compression.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Fibrocystic change & apocrine cyst / metaplasia",
+      "points": [
+       "Proteinaceous fluid background containing foamy macrophages, small cohesive honeycomb ductal sheets, bare bipolar nuclei and flat sheets of apocrine metaplastic cells",
+       "Benign apocrine cells carry abundant granular cytoplasm, well-defined cell borders and uniform round nuclei with single prominent central nucleoli (normal in apocrine change)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/fibrocystic_apocrine_fna_pap.jpg",
+        "caption": "Fibrocystic change on breast FNA: cohesive sheet of uniform apocrine metaplastic cells with abundant granular cytoplasm and regular nuclei (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_changes_of_breast_-_cytology_1.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/fibrocystic_apocrine.jpg",
+        "caption": "Fibrocystic change (histological correlate): dilated cysts, stromal fibrosis and benign apocrine-lined spaces (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_change_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/apocrine_metaplasia.jpg",
+        "caption": "Benign apocrine metaplasia: granular eosinophilic cytoplasm, apical snouts and uniform round nuclei with single central nucleoli (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_change_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Fat necrosis, subareolar duct ectasia & granulomatous mastitis",
+      "points": [
+       "Fat necrosis yields lipid-laden foamy macrophages, multinucleated foreign-body giant cells and degenerate adipocytes — beware reactive reparative fibroblasts mimicking malignancy",
+       "Granulomatous mastitis shows epithelioid histiocyte aggregates with neutrophils and giant cells; screen cell-block sections with ZN, GMS and Gram stains (for Corynebacterium kroppenstedtii within lipid vacuoles)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/fat_necrosis.jpg",
+        "caption": "Fat necrosis: anucleate degenerate adipocytes rimmed by foamy lipophages and chronic inflammatory cells (H&E).",
+        "credit": "Department of Pathology, Calicut Medical College, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_tissue_showing_fat_necrosis.jpg"
+       },
+       {
+        "src": "assets/reference/breast_excision/duct_ectasia.jpg",
+        "caption": "Mammary duct ectasia: dilated subareolar duct packed with foamy macrophages and inspissated lipid-rich secretions surrounded by chronic periductal inflammation (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_DuctEctasia_MP_PA.JPG"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/mastitis_granulomatous.jpg",
+        "caption": "Cystic neutrophilic granulomatous mastitis: lobulocentric granulomas with central lipid vacuoles rimmed by neutrophils — check Gram stain for Corynebacterium bacilli (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_cystic_neutrophilic_granulomatous_mastitis,_low_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/granuloma_epithelioid_cytology.jpg",
+        "caption": "Epithelioid granuloma on FNA cytology: syncytial aggregate of curved/footprint-shaped epithelioid histiocyte nuclei in an inflammatory background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Granuloma_cytology.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Intramammary reactive lymph node",
+      "points": [
+       "Well-circumscribed reniform outer-quadrant nodule yielding a polymorphous lymphoid maturation spectrum (small mature lymphocytes, centroblasts, plasma cells) with tingible-body macrophages and lymphoglandular bodies"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/reactive_polymorphous_a.jpg",
+        "caption": "Reactive lymph node FNA: polymorphous lymphoid population spanning small lymphocytes to germinal-centre cells and follicular dendritic cells.",
+        "credit": "Jiménez-Heffernan et al., Wikimedia Commons (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytological_features_of_follicular_dendritic_cells_(FDCs)_in_fine_needle_aspiration_samples_of_reactive_lymph_nodes.png"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/reactive_polymorphous_b.jpg",
+        "caption": "Reactive lymphoid hyperplasia on FNA: mixed small and transformed lymphoid cells without monotonous clonal expansion.",
+        "credit": "Jiménez-Heffernan et al., Wikimedia Commons (cropped)",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytological_features_of_follicular_dendritic_cells_(FDCs)_in_fine_needle_aspiration_samples_of_reactive_lymph_nodes.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "atypicalDx",
+   "label": "Atypical interpretation",
+   "type": "select",
+   "options": [
+    "Proliferative epithelial lesion with mild atypia",
+    "Cellular fibroepithelial lesion (phyllodes tumour cannot be excluded)",
+    "Papillary neoplasm",
+    "Mucinous lesion of uncertain nature",
+    "Radial scar / complex sclerosing lesion cannot be excluded"
+   ],
+   "default": "Proliferative epithelial lesion with mild atypia",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "C3. Atypical"
+   }
+  },
+  {
+   "id": "suspDx",
+   "label": "Suspicious for",
+   "type": "select",
+   "options": [
+    "Invasive breast carcinoma",
+    "Ductal carcinoma in situ / invasive carcinoma",
+    "Lobular carcinoma",
+    "Mucinous carcinoma",
+    "Papillary carcinoma",
+    "Phyllodes tumour",
+    "Malignancy, type undetermined"
+   ],
+   "default": "Invasive breast carcinoma",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "C4. Suspicious of malignancy"
+   }
+  },
+  {
+   "id": "malignantDx",
+   "label": "Malignant diagnosis",
+   "type": "select",
+   "options": [
+    "Breast carcinoma, no special type",
+    "Invasive lobular carcinoma",
+    "Mucinous carcinoma",
+    "Papillary carcinoma",
+    "Apocrine carcinoma",
+    "High-grade carcinoma with medullary-like features",
+    "Metaplastic carcinoma",
+    "Metastatic carcinoma",
+    "Lymphoma",
+    "Other malignancy"
+   ],
+   "default": "Breast carcinoma, no special type",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "C5. Malignant"
+   },
+   "reference": {
+    "title": "IAC Yokohama C5 malignant breast diagnoses",
+    "intro": "Cytomorphological and cell-block immunohistochemical distinctions among primary breast carcinoma subtypes, lymphoma and metastases (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Breast carcinoma, no special type (NST)",
+      "points": [
+       "Hypercellular aspirate of loosely cohesive crowded three-dimensional clusters lacking overlying myoepithelial cells, paired with numerous discohesive intact single malignant epithelial cells",
+       "Enlarged eccentric irregular nuclei, coarse chromatin, prominent nucleoli and absence of bare bipolar background nuclei"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/ductal_carcinoma_fna_pap.jpg",
+        "caption": "Breast carcinoma, no special type (C5) on FNA: crowded three-dimensional malignant clusters with loss of cohesion, nuclear overlapping and single intact tumour cells (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ductal_carcinoma_2_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_nst.jpg",
+        "caption": "Invasive breast carcinoma NST (histological correlate): irregular infiltrative nests and cords in desmoplastic stroma (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_nst_grade3.jpg",
+        "caption": "High-grade breast carcinoma NST: marked nuclear pleomorphism, vesicular chromatin and prominent nucleoli lacking tubule formation (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_high_magnification.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Invasive lobular carcinoma",
+      "points": [
+       "Often deceptively paucicellular: dispersed small-to-medium uniform cells with eccentric round/ovoid nuclei, short single-file ('Indian-file') chains and targetoid intracytoplasmic mucin lumina",
+       "Loss of membranous E-cadherin (with cytoplasmic p120) on cell block confirms lobular phenotype; pleomorphic lobular carcinoma exhibits plasmacytoid high-grade nuclei"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_lobular.jpg",
+        "caption": "Classic invasive lobular carcinoma: uniform discohesive cells arranged in single-file cords and concentric rings around a native duct (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Classic_Invasive_Lobular_Carcinoma_of_the_Breast_(6959258451).jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_lobular_ecadherin.jpg",
+        "caption": "E-cadherin immunohistochemistry in invasive lobular carcinoma: complete loss of membranous staining in tumour cells with positive internal control in an adjacent benign duct.",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chromogenic_immunohistochemistry_for_E-cadherin_in_invasive_lobular_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_carcinoma/pleomorphic_ilc.jpg",
+        "caption": "Pleomorphic invasive lobular carcinoma: discohesive plasmacytoid cells with eccentric high-grade pleomorphic nuclei (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pleomorphic_lobular_carcinoma_with_plasmacytoid_cells.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Mucinous & papillary carcinomas",
+      "points": [
+       "Mucinous carcinoma displays abundant pools of extracellular mucin traversed by delicate branching ('chicken-wire') capillaries with floating three-dimensional clusters and single intact low-grade atypical cells",
+       "Papillary carcinoma yields hypercellular branching fronds and tall columnar discohesive cells lacking myoepithelial nuclei along fibrovascular stalks"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/mucinous_carcinoma.jpg",
+        "caption": "Mucinous carcinoma: uniform low-to-intermediate grade epithelial clusters floating within abundant lakes of pale extracellular mucin (H&E).",
+        "credit": "Mark ong, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_mucinous_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_fna/papillary_neoplasm_fna_pap.jpg",
+        "caption": "Papillary breast neoplasm on FNA: complex branching papillary fronds with fibrovascular cores; loss of myoepithelial cells and tall columnar monotony favour papillary carcinoma (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_papillary_neoplasm_1.jpg"
+       },
+       {
+        "src": "assets/reference/breast_dcis/epc_high.jpg",
+        "caption": "Encapsulated papillary carcinoma (histological correlate): monotonous columnar epithelial papillae lacking myoepithelial cells along the fibrovascular cores (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_PapillaryCarcinomaEncysted_PA.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Apocrine, medullary-like & metaplastic carcinomas",
+      "points": [
+       "Apocrine carcinoma shows discohesive large granular cells with >3x nuclear size variation, coarse chromatin, macronucleoli and necrosis (typically ER-/PR-/AR+/GCDFP-15+)",
+       "High-grade triple-negative / medullary-like carcinomas pair syncytial pleomorphic sheets with brisk lymphocytes; metaplastic carcinoma adds malignant spindle, squamoid or heterologous matrix components (check AE1/AE3, p63, SOX10)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_carcinoma/apocrine_carcinoma.jpg",
+        "caption": "Apocrine carcinoma: markedly pleomorphic granular eosinophilic tumour cells with vesicular nuclei and prominent macronucleoli (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_ApocrineCarcinoma_HP_CTR.jpg"
+       },
+       {
+        "src": "assets/reference/breast_carcinoma/medullary_pattern.jpg",
+        "caption": "High-grade breast carcinoma with medullary-like features: syncytial sheets of high-grade pleomorphic cells intimately admixed with tumour-infiltrating lymphocytes (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_medullary_breast_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_carcinoma/metaplastic_squamoid.jpg",
+        "caption": "Metaplastic breast carcinoma (squamoid/spindle): high-grade malignant squamoid and spindle proliferation requiring broad cytokeratin, p63 and SOX10 confirmation (H&E).",
+        "credit": "Mark ong, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_metaplastic_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_carcinoma/metaplastic_spindle.jpg",
+        "caption": "Spindle-cell metaplastic breast carcinoma: fascicles of atypical spindle cells infiltrating breast parenchyma (H&E).",
+        "credit": "Rakha EA, Brogi E, Castellano I, Quinn C, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibromatosis-like_metaplastic_carcinoma.png"
+       }
+      ]
+     },
+     {
+      "heading": "Lymphoma & metastatic malignancy to the breast",
+      "points": [
+       "Lymphoma yields a discohesive monotonous lymphoid population with lymphoglandular bodies and no epithelial cohesion (confirm with CD20, CD3, Ki-67 and flow cytometry / excision)",
+       "Consider non-mammary metastasis (melanoma, lung adenocarcinoma, high-grade serous carcinoma) when morphology is unusual or GATA3/ER/SOX10 are discordant; check SOX10, TTF-1 and PAX8 on cell block"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/lymph_node_fna/nhl_dlbcl_fna_high.jpg",
+        "caption": "Diffuse large B-cell lymphoma on FNA cytology: dispersed monotonous large atypical lymphoid cells with coarse chromatin and lymphoglandular background (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Large_b_cell_lymphoma_-_cytology_small.jpg"
+       },
+       {
+        "src": "assets/reference/lymph_node_fna/met_adeno_hilar_ln_1.jpg",
+        "caption": "Metastatic adenocarcinoma on FNA: three-dimensional foreign glandular cluster requiring clinical correlation and site-of-origin cell-block panel (Pap stain).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_in_Hilar_Lymph_Node,_FNA_(4706648708).jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "otherMalignancy",
+   "label": "Specify other malignancy",
+   "type": "text",
+   "default": "",
+   "placeholder": "e.g. Malignant phyllodes tumour / angiosarcoma",
+   "group": "Category",
+   "showIf": {
+    "field": "malignantDx",
+    "is": "Other malignancy"
+   }
+  },
+  {
+   "id": "features",
+   "label": "Cytological features",
+   "type": "multiselect",
+   "options": [
+    "Cohesive monolayered / staghorn ductal sheets",
+    "Numerous bare bipolar oval myoepithelial nuclei",
+    "Overlying myoepithelial cells on epithelial clusters",
+    "Fibromyxoid stromal fragments",
+    "Hypercellular stromal fragments with stromal atypia",
+    "Apocrine metaplastic sheets",
+    "Foamy macrophages and proteinaceous cyst fluid",
+    "Lipid-laden macrophages and multinucleated giant cells (fat necrosis)",
+    "Acute inflammatory exudate (neutrophils)",
+    "Epithelioid granulomas",
+    "Fragile vacuolated cytoplasm with lipid-rich background (lactational)",
+    "Branching papillary fronds with fibrovascular cores",
+    "Abundant extracellular mucin",
+    "Delicate branching capillaries traversing mucin",
+    "Crowded three-dimensional clusters with loss of myoepithelial cells",
+    "Discohesive intact single atypical epithelial cells",
+    "Small uniform cells in single-file chains with intracytoplasmic lumina",
+    "High-grade nuclear pleomorphism",
+    "Necrosis",
+    "Mitoses"
+   ],
+   "default": [
+    "Cohesive monolayered / staghorn ductal sheets",
+    "Numerous bare bipolar oval myoepithelial nuclei",
+    "Fibromyxoid stromal fragments"
+   ],
+   "group": "Microscopy",
+   "reference": {
+    "title": "Breast FNA cytomorphological discriminator patterns",
+    "intro": "Visual guide to the four core architectural and cellular discriminators in IAC Yokohama breast FNA reporting (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Staghorn sheets, bare bipolar nuclei & fibromyxoid stroma",
+      "points": [
+       "Tightly cohesive flat monolayered and antler-like staghorn sheets paired with abundant stripped oval bipolar myoepithelial nuclei and hypocellular fibromyxoid stroma anchor C2 fibroadenoma",
+       "Hypercellular stromal fragments containing plump atypical spindle cells shift the differential to C3/C4 cellular fibroepithelial lesion / phyllodes tumour"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/fibroadenoma_fna_pap.jpg",
+        "caption": "Fibroadenoma on breast FNA: cohesive flat ductal sheet with dark oval myoepithelial nuclei and bland stromal spindle cells (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibroadenoma_1_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/fibroadenoma.jpg",
+        "caption": "Fibroadenoma (histological correlate): compressed cleft-like benign ducts in uniform bland intralobular stroma (H&E).",
+        "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_fibroadenoma_with_proliferating_stroma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/phyllodes_benign.jpg",
+        "caption": "Phyllodes tumour (histological correlate): leaf-like stromal fronds with increased stromal cellularity requiring C3/C4 triage on FNA (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Phyllodes_tumour_-_low_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Branching papillary fronds with fibrovascular cores",
+      "points": [
+       "Three-dimensional arborising epithelial fronds wrapped around slender fibrovascular cores (often with haemosiderophages and columnar cells) warrant C3 papillary neoplasm unless overt high-grade malignant features are present",
+       "Confirm myoepithelial retention or loss on cell-block p63 / Calponin / SMA and recommend histological core biopsy or excision"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/papillary_neoplasm_fna_pap.jpg",
+        "caption": "Papillary neoplasm on breast FNA: branching three-dimensional papillary epithelial fronds traversed by fibrovascular cores (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_papillary_neoplasm_1.jpg"
+       },
+       {
+        "src": "assets/reference/breast_excision/intraductal_papilloma_high.jpg",
+        "caption": "Intraductal papilloma (histological correlate): fibrovascular papillae lined by benign bilayered luminal and myoepithelial cells (H&E).",
+        "credit": "Mikael Häggström, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intraductal_papilloma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_excision/intraductal_papilloma_p63.jpg",
+        "caption": "p63 immunohistochemistry in intraductal papilloma: intact nuclear myoepithelial staining along the papillary fibrovascular stalks.",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Intraductal_papilloma_histopathology_(3)_p63.JPG"
+       }
+      ]
+     },
+     {
+      "heading": "Extracellular mucin & delicate branching (chicken-wire) vessels",
+      "points": [
+       "Abundant filmy extracellular mucin traversed by slender branching capillaries ('chicken-wire' vessels) with suspended bland epithelial balls and single intact cells distinguishes C4/C5 mucinous carcinoma from benign mucocoele-like lesions",
+       "Do not confuse proteinaceous cyst fluid and benign apocrine metaplastic sheets with true extracellular mucin"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_biopsy_core/mucinous_carcinoma.jpg",
+        "caption": "Mucinous carcinoma: cohesive low-grade tumour cell clusters floating in abundant extracellular mucin pools (H&E correlate).",
+        "credit": "Mark ong, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Breast_mucinous_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/breast_fna/fibrocystic_apocrine_fna_pap.jpg",
+        "caption": "Benign apocrine metaplastic sheet in fibrocystic change on FNA: granular cytoplasm and clean cystic background lacking true extracellular mucin or chicken-wire capillaries (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fibrocystic_changes_of_breast_-_cytology_1.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Discohesive intact single malignant cells & loss of myoepithelial cells",
+      "points": [
+       "Unlike benign bare bipolar nuclei (stripped of cytoplasm), malignant aspirates shed discohesive intact single epithelial cells with preserved cytoplasm and eccentric irregular nuclei alongside crowded three-dimensional clusters",
+       "Watch for subtle single-file chains of small uniform cells with intracytoplasmic lumina in classic invasive lobular carcinoma"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/breast_fna/ductal_carcinoma_fna_pap.jpg",
+        "caption": "Breast carcinoma NST on FNA: crowded three-dimensional clusters without bare bipolar nuclei, shedding discohesive intact single malignant epithelial cells (Pap stain).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Ductal_carcinoma_2_-_cytology.jpg"
+       },
+       {
+        "src": "assets/reference/breast_biopsy_core/invasive_lobular.jpg",
+        "caption": "Classic invasive lobular carcinoma: small uniform discohesive cells arranged in single-file chains with targetoid intracytoplasmic lumina (H&E correlate).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Classic_Invasive_Lobular_Carcinoma_of_the_Breast_(6959258451).jpg"
+       },
+       {
+        "src": "assets/reference/breast_carcinoma/mitosis_tripolar.jpg",
+        "caption": "High-grade nuclear pleomorphism and atypical tripolar mitotic figure in breast carcinoma (H&E correlate).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tripolar_Mitosis_-_breast_carcinoma.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "additionalFindings",
+   "label": "Additional findings (free text, appended to microscopy)",
+   "type": "textarea",
+   "default": "",
+   "group": "Microscopy",
+   "placeholder": "e.g. Scattered haemosiderin-laden macrophages and calcific debris are also noted"
+  },
+  {
+   "id": "breastFnaIhc",
+   "label": "Cell-block immunocytochemistry",
+   "type": "multiselect",
+   "options": [
+    "p63 / SMMHC / calponin myoepithelial positive",
+    "p63 / SMMHC / calponin myoepithelial lost",
+    "CK5/6 mosaic pattern (UDH)",
+    "CK5/6 clonal negative (atypical / low-grade neoplastic)",
+    "E-cadherin lost (lobular phenotype)",
+    "GATA3 positive"
+   ],
+   "default": [],
+   "group": "Ancillary"
+  },
+  {
+   "id": "erStatus",
+   "label": "Cell-block ER",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary"
+  },
+  {
+   "id": "prStatus",
+   "label": "Cell-block PR",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "Positive",
+    "Negative"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary"
+  },
+  {
+   "id": "her2Ihc",
+   "label": "Cell-block HER2 IHC",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "0 (negative)",
+    "1+ (negative)",
+    "2+ (equivocal, DISH requested)",
+    "3+ (positive)"
+   ],
+   "default": "Not performed",
+   "group": "Ancillary"
+  },
+  {
+   "id": "ki67Pct",
+   "label": "Cell-block Ki-67 (%)",
+   "type": "number",
+   "min": 0,
+   "max": 100,
+   "default": "",
+   "placeholder": "e.g. 15",
+   "group": "Ancillary"
+  },
+  {
+   "id": "ancillary",
+   "label": "Ancillary studies (same paragraph)",
+   "type": "textarea",
+   "default": "",
+   "group": "Ancillary",
+   "placeholder": "e.g. ZN, GMS and Gram stains on the cell block are negative for acid-fast bacilli, fungi and bacteria"
+  }
+ ],
+ "snippets": [
+  {
+   "id": "yokohama_rom_c1",
+   "label": "IAC Yokohama C1: ROM & repeat sampling / core biopsy",
+   "auto": {
+    "field": "category",
+    "is": "C1. Insufficient / inadequate"
+   },
+   "text": "An insufficient / inadequate result (IAC Yokohama C1) carries an estimated risk of malignancy of 2.6-4.8%. Correlation with clinical and imaging findings (triple assessment) is required, with repeat ultrasound-guided aspiration or core needle biopsy recommended if a clinical or sonographic lesion persists."
+  },
+  {
+   "id": "yokohama_rom_c2",
+   "label": "IAC Yokohama C2: Triple assessment concordance",
+   "auto": {
+    "field": "category",
+    "is": "C2. Benign"
+   },
+   "text": "A benign result (IAC Yokohama C2) carries an estimated risk of malignancy of 1.4-2.3%. Correlation with clinical and imaging findings (triple assessment) is recommended; if discordant with clinical or radiological suspicion, ultrasound-guided core needle biopsy is advised."
+  },
+  {
+   "id": "yokohama_rom_c3",
+   "label": "IAC Yokohama C3: ROM & core needle biopsy correlation",
+   "auto": {
+    "field": "category",
+    "is": "C3. Atypical"
+   },
+   "text": "An atypical result (IAC Yokohama C3) carries an estimated risk of malignancy of 13-15.7%. Correlation with clinical and imaging findings (triple assessment) and histological evaluation by ultrasound-guided core needle biopsy (or surgical excision) are recommended."
+  },
+  {
+   "id": "yokohama_rom_c4",
+   "label": "IAC Yokohama C4: ROM & mandatory histological core biopsy",
+   "auto": {
+    "field": "category",
+    "is": "C4. Suspicious of malignancy"
+   },
+   "text": "A suspicious of malignancy result (IAC Yokohama C4) carries an estimated risk of malignancy of 84.6-97.1%. Definitive histological confirmation by core needle biopsy (with hormone receptor and HER2 biomarker profiling) is mandatory prior to definitive surgical or systemic management."
+  },
+  {
+   "id": "yokohama_rom_c5",
+   "label": "IAC Yokohama C5: ROM, triple assessment & receptor/invasion confirmation",
+   "auto": {
+    "field": "category",
+    "is": "C5. Malignant"
+   },
+   "text": "A malignant result (IAC Yokohama C5) carries an estimated risk of malignancy of 99-100%. Correlation with clinical and imaging findings (triple assessment) is essential, and histological core needle biopsy is recommended when confirmation of stromal invasion or ER, PR and HER2 biomarker profiling is required prior to definitive treatment."
+  }
+ ],
+ "example": {
+  "caseTitle": "",
+  "options": {
+   "includeHeader": false,
+   "macro": true
+  },
+  "parts": [
+   {
+    "label": "A",
+    "values": {
+     "side": "Left",
+     "specimenName": "2 o'clock nodule",
+     "procedure": "Ultrasound-guided fine needle aspiration",
+     "clinicalPresentation": "Solid mass / nodule",
+     "smearsAir": 2,
+     "smearsAlc": 2,
+     "rinse": "Blood-stained",
+     "lbc": false,
+     "cytospin": 1,
+     "cellBlock": 1,
+     "adequacy": "Adequate",
+     "inadequacyReason": "Fewer than seven epithelial tissue fragments in a solid mass",
+     "category": "C2. Benign",
+     "benignDx": "Fibroadenoma",
+     "features": [
+      "Cohesive monolayered / staghorn ductal sheets",
+      "Numerous bare bipolar oval myoepithelial nuclei",
+      "Fibromyxoid stromal fragments"
+     ],
+     "breastFnaIhc": [],
+     "erStatus": "Not performed",
+     "prStatus": "Not performed",
+     "her2Ihc": "Not performed",
+     "ki67Pct": "",
+     "additionalFindings": "",
+     "ancillary": ""
+    }
+   }
+  ]
+ }
+}

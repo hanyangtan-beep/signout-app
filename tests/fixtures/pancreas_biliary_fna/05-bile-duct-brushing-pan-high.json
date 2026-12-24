@@ -1,0 +1,26 @@
+{
+  "templateId": "pancreas_biliary_fna",
+  "values": {
+    "specimenType": "Bile duct brushing",
+    "specimenName": "common bile duct",
+    "lesionType": "Ductal stricture / brushing",
+    "giRoute": "ERCP intraductal",
+    "smearsAir": 2,
+    "smearsAlc": 2,
+    "rinse": "Blood-stained",
+    "cytospin": 1,
+    "cellBlock": 1,
+    "adequacy": "Adequate",
+    "category": "V. Pancreaticobiliary neoplasm, high-risk / high-grade (PaN-high)",
+    "panHighDx": "High-grade biliary dysplasia / intraductal papillary neoplasm (BilIN-3 / IPNB)",
+    "features": [
+      "Small high-N:C atypical epithelial cells (<12 um)",
+      "Irregular nuclear membranes",
+      "Coarse chromatin or parachromatin clearing"
+    ],
+    "pbIhc": [
+      "p53 aberrant (overexpression or null)"
+    ]
+  },
+  "report": "Bile duct, common bile duct, brushing\n\nReceived are two air-dried and two alcohol-fixed smears and a brush rinse (blood-stained), processed as cytospin (1 slide) and cell block (1 block).\n\nThe smears (4 slides), cytospin (1 slide) and cell block (1 slide) are adequate for evaluation and show tight clusters and single small atypical epithelial cells with a high nuclear-to-cytoplasmic ratio and atypical cells showing irregular nuclear membranes and coarse chromatin with parachromatin clearing. Immunostaining on the cell block demonstrates aberrant p53 expression. Features are those of high-grade biliary epithelial dysplasia / intraductal papillary neoplasm; an associated invasive cholangiocarcinoma cannot be excluded on cytology.\n\nBILE DUCT, common bile duct, brushing - HIGH-GRADE BILIARY DYSPLASIA / INTRADUCTAL PAPILLARY NEOPLASM (BILIN-3 / IPNB) (WHO Pancreaticobiliary: PaN-high)\n\nPancreaticobiliary neoplasm, high-risk / high-grade (WHO Category V, PaN-high) carries a high estimated risk of high-grade dysplasia or associated invasive carcinoma (60-95%). Surgical consultation and multidisciplinary review are recommended."
+}

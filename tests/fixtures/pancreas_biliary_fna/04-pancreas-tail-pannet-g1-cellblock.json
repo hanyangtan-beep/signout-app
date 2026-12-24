@@ -1,0 +1,26 @@
+{
+  "templateId": "pancreas_biliary_fna",
+  "values": {
+    "specimenType": "Pancreas EUS-FNA",
+    "specimenName": "tail mass",
+    "lesionType": "Solid mass",
+    "giRoute": "Transgastric",
+    "smearsAir": 2,
+    "smearsAlc": 2,
+    "rinse": "Blood-stained",
+    "cytospin": 1,
+    "cellBlock": 1,
+    "adequacy": "Adequate",
+    "category": "VII. Malignant",
+    "malignantDx": "Pancreatic neuroendocrine tumour (PanNET)",
+    "pannetGrade": "WHO Grade 1 (Ki-67 <3%)",
+    "features": [
+      "Plasmacytoid cells with salt-and-pepper chromatin"
+    ],
+    "pbIhc": [
+      "INSM1 / synaptophysin / chromogranin A positive"
+    ],
+    "ki67Pct": 2
+  },
+  "report": "Pancreas, tail mass, EUS-FNA\n\nReceived are two air-dried and two alcohol-fixed smears and a needle rinse (blood-stained), processed as cytospin (1 slide) and cell block (1 block).\n\nThe smears (4 slides), cytospin (1 slide) and cell block (1 slide) are adequate for evaluation and show monotonous plasmacytoid cells with finely stippled salt-and-pepper chromatin. Immunostaining on the cell block demonstrates positivity for INSM1, synaptophysin and chromogranin A, with a Ki-67 proliferation index of 2%. Features are those of a well-differentiated pancreatic neuroendocrine tumour (WHO Grade 1).\n\nPANCREAS, tail mass, EUS-FNA - PANCREATIC NEUROENDOCRINE TUMOUR, WHO GRADE 1 (WHO Pancreaticobiliary: Malignant)"
+}
