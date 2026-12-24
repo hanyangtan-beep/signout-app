@@ -1,6 +1,6 @@
 {
   "generated": "scripts/build-manifest.mjs",
-  "count": 146,
+  "count": 147,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -9392,6 +9392,107 @@
       "generator": "ureter_renal_pelvis_carcinoma",
       "generatorPath": "generators/ureter_renal_pelvis_carcinoma.js",
       "schemaPath": "schemas/ureter_renal_pelvis_carcinoma.json"
+    },
+    {
+      "id": "renal_mass_biopsy",
+      "name": "Renal biopsy (mass / neoplastic)",
+      "shortName": "Kidney · targeted mass biopsy",
+      "label": "Kidney (mass)",
+      "organ": "KIDNEY",
+      "system": "GU",
+      "kind": "biopsy",
+      "rank": 56.5,
+      "aliases": [
+        "rmb",
+        "renal mass",
+        "kidney mass",
+        "renal tumour biopsy",
+        "renal tumor biopsy",
+        "RCC biopsy",
+        "oncocytoma biopsy",
+        "AML biopsy",
+        "Bosniak",
+        "targeted renal biopsy"
+      ],
+      "match": {
+        "site": [
+          "kidney",
+          "renal"
+        ],
+        "procedure": [
+          "biopsy",
+          "biopsies",
+          "core",
+          "cores",
+          "needle",
+          "tru-cut",
+          "trucut"
+        ],
+        "clinical": [
+          "renal mass",
+          "kidney mass",
+          "renal tumour",
+          "renal tumor",
+          "kidney tumour",
+          "kidney tumor",
+          "RCC",
+          "renal cell carcinoma",
+          "oncocytoma",
+          "angiomyolipoma",
+          "AML",
+          "Bosniak"
+        ],
+        "gate": "^(?=[\\s\\S]*\\b(?:biops(?:y|ies)|bx|cores?|needle|tru-?cut|trucut)\\b)(?=[\\s\\S]*(?:\\b(?:mass(?:es)?|lesions?|nodules?|SOL|RCC|renal\\s+cell\\s+carcinoma|carcinoma|tumou?rs?|neoplasm\\w*|oncocytoma|angiomyolipoma|AML|Bosniak|targeted|(?:upper|mid|lower|inter)\\s*-?\\s*pole)\\b|\\?\\s*(?:RCC|ca|carcinoma|tumou?r|oncocytoma|AML)\\b))(?![\\s\\S]*\\b(?:nephrectomy|nephroureterectomy|resection|explant|native|allograft|transplant|medical|nephrotic|nephritic|proteinuria|glomerulonephritis|Banff|rejection|donor|FNA|aspirat\\w*|cytology|frozen|FS|pelvis|ureter)\\b)",
+        "exclude": [
+          "nephrectomy",
+          "nephroureterectomy",
+          "resection",
+          "explant",
+          "native",
+          "allograft",
+          "transplant",
+          "medical",
+          "nephrotic",
+          "nephritic",
+          "proteinuria",
+          "glomerulonephritis",
+          "Banff",
+          "rejection",
+          "donor",
+          "FNA",
+          "aspirate",
+          "aspiration",
+          "cytology",
+          "frozen",
+          "FS",
+          "ureter",
+          "renal pelvis"
+        ],
+        "bias": 2,
+        "fill": [
+          {
+            "field": "side",
+            "from": "side"
+          },
+          {
+            "field": "specimenName",
+            "from": "detail",
+            "lower": true,
+            "unless": "^(?:(?:left|right)\\s+)?(?:kidney|renal|biops(?:y|ies)|core|needle|core biopsy|needle biopsy|\\?.*)$"
+          },
+          {
+            "field": "specimenName",
+            "from": "text",
+            "strip": "\\b(?:left|right|lt|rt|kidney|renal|core|cores|needle|trucut|tru-cut|ct-?guided|us-?guided|ultrasound|guided|biops(?:y|ies)|bx|specimen|others?)\\b|\\(?\\?.*",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|core|needle|tissue|fragments?|\\?.*)$"
+          }
+        ]
+      },
+      "version": "2026.12",
+      "generator": "renal_mass_biopsy",
+      "generatorPath": "generators/renal_mass_biopsy.js",
+      "schemaPath": "schemas/renal_mass_biopsy.json"
     },
     {
       "id": "bladder_carcinoma",

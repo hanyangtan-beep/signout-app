@@ -1,11 +1,12 @@
 /**
  * Shared Layout-B Slide-over Subspecialty Diagnostic Algorithm Drawer (`#cns-algo-drawer`).
  *
- * Powers all 20 algorithmic workstations:
+ * Powers all 21 algorithmic workstations:
  *   - `cns_tumour`           (`src/cnsalgo.js`)
  *   - `lymphoma_node`        (`src/lymphomaalgo.js`)
  *   - `soft_tissue_sarcoma`  (`src/softtissuealgo.js`)
  *   - `renal_biopsy`         (`src/renalalgo.js`)
+ *   - `renal_mass_biopsy`    (`src/renalmassalgo.js`)
  *   - `liver_biopsy`         (`src/liveralgo.js`)
  *   - `skin_inflammatory`    (`src/skinalgo.js`)
  *   - `liver_lesion_biopsy`  (`src/cupalgo.js`)
@@ -39,6 +40,7 @@ export const ALGO_TEMPLATE_IDS = Object.freeze([
   'lymphoma_node',
   'soft_tissue_sarcoma',
   'renal_biopsy',
+  'renal_mass_biopsy',
   'liver_biopsy',
   'skin_inflammatory',
   'liver_lesion_biopsy',

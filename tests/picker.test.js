@@ -55,7 +55,8 @@ test('small-biopsy row lists exactly the kind: biopsy templates in frequency ord
   // Phase 70 (2026-10-12), deliberate: the cervical form also takes vaginal and vulval biopsies, so its label is
   // "Cervix / vagina / vulva"; it keeps its place.
   // Phase 71 (2026-10-14), deliberate: GI and oral GVHD biopsy (rank 64) appended last; the others keep their order.
-  assert.deepEqual(row, ['Gastric', 'Colonic polyp', 'Duodenum', 'Oesophagus', 'IBD', 'Prostate', 'Breast', 'Cervix / vagina / vulva', 'Endometrium', 'Lung', 'NPC', 'Oral cavity', 'Dermatoses', 'Brain', 'Liver (medical)', 'Liver (mass)', 'Hirschsprung', 'Peritoneum', 'GVHD', 'Renal', 'Endomyocardial']);
+  // 2026-12-24, deliberate: Kidney (mass) neoplastic core biopsy (rank 56.5) sits after Dermatoses and before Brain.
+  assert.deepEqual(row, ['Gastric', 'Colonic polyp', 'Duodenum', 'Oesophagus', 'IBD', 'Prostate', 'Breast', 'Cervix / vagina / vulva', 'Endometrium', 'Lung', 'NPC', 'Oral cavity', 'Dermatoses', 'Kidney (mass)', 'Brain', 'Liver (medical)', 'Liver (mass)', 'Hirschsprung', 'Peritoneum', 'GVHD', 'Renal', 'Endomyocardial']);
   assert.ok(!row.includes('LEEP') && !row.includes('Frozen'));
   assert.deepEqual(pushRecent(['a', 'b'], 'b'), ['b', 'a']);
   assert.deepEqual(togglePin(togglePin([], 'x'), 'x'), []);
@@ -197,7 +198,7 @@ test('grouped browse and the part selector put Small biopsy first, systems in ca
   assert.deepEqual(gyn.items.slice(2).map(labelOf), ['LEEP', 'Placenta', 'Uterus', 'Morcellated / hysteroscopic', 'Ovarian cyst', 'Tube and ovary', 'Ectopic', 'Endometrial Ca', 'Ovary / tube / peritoneum Ca', 'Vulva Ca', 'Cervix Ca', 'Vagina Ca', 'Uterine sarcoma', 'GTD'], 'rank order within a kind');
   const sel = selectorGroups(manifest);
   assert.equal(sel[0].label, 'Small biopsy');
-  assert.equal(sel[0].items.length, 21); // + renal_biopsy, endomyocardial_biopsy
+  assert.equal(sel[0].items.length, 22); // + renal_biopsy, endomyocardial_biopsy, renal_mass_biopsy
   // The CNS biopsy sits in the Small biopsy group; the CNS system group holds the resection.
   assert.deepEqual(sel.slice(1).map((g) => g.label), ['GI', 'Hepatobiliary', 'GU', 'Gynae', 'Breast', 'Thoracic', 'Head and neck', 'CNS', 'Skin', 'Cardiovascular', 'Lymphoid', 'Soft tissue', 'Endocrine', 'Frozen', 'Biomarkers', 'Cytology', 'General']);
 });
