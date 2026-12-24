@@ -1,5 +1,5 @@
 // AI-assisted shorthand-to-report drafting (Generic parts) and shorthand-to-form autofill
-// (any structured template) via Vertex AI (gemini-3.8-flash).
+// (any structured template) via Vertex AI (gemini-helium).
 //
 // Pure functions:
 // 1. Generic parts: expands consultant shorthand into British-English, LIS-ready Microscopy and

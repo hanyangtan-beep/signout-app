@@ -7,13 +7,13 @@
 //   - PHI guard: blocks HKIDs, patient honorifics, HK phone numbers, DOB mentions, and accession
 //     numbers with HTTP 400 before Vertex AI is ever called.
 //   - Tiered routing + explicit thinking caps + automatic fallback on 403/429/503:
-//       * intake / macro / extract -> gemini-3.5-flash-lite (LOW) -> gemini-3.8-flash (LOW)
-//       * label (Han Slide 768 px JPEG vision) -> gemini-3.8-flash (LOW) -> gemini-3.5-flash-lite (LOW)
-//       * block_key (Han Slide reconciliation) -> gemini-3.8-flash (LOW) -> gemini-4-hydrogen (MEDIUM)
-//       * block_key_complex (multi-part escalation) -> gemini-4-neon (MEDIUM) -> gemini-3.8-flash (MEDIUM) -> gemini-4-hydrogen (MEDIUM)
-//       * proofread (biopsy/benign) -> gemini-3.8-flash (LOW) -> gemini-4-hydrogen (MEDIUM)
+//       * intake / macro / extract -> gemini-3.5-flash-lite (LOW) -> gemini-helium (MINIMAL)
+//       * label (Han Slide 768 px JPEG vision) -> gemini-helium (MINIMAL) -> gemini-3.5-flash-lite (LOW)
+//       * block_key (Han Slide reconciliation) -> gemini-helium (LOW) -> gemini-3.8-flash (LOW)
+//       * block_key_complex (multi-part escalation) -> gemini-4-neon (MEDIUM) -> gemini-helium (MEDIUM) -> gemini-3.8-flash (MEDIUM)
+//       * proofread (biopsy/benign) -> gemini-helium (LOW) -> gemini-3.8-flash (LOW)
 //       * proofread (cancer resection / biomarker) or audit ->
-//           gemini-4-neon (MEDIUM) -> gemini-3.8-flash (MEDIUM) -> gemini-4-hydrogen (MEDIUM)
+//           gemini-4-neon (MEDIUM) -> gemini-helium (MEDIUM) -> gemini-3.8-flash (MEDIUM)
 //   - Zero prompt/image logging: stdout records only timing, model, token counts, and HTTP status.
 
 import http from 'node:http';
@@ -126,8 +126,8 @@ export function isAllowedOrigin(origin) {
  */
 export function routeChain({ task = 'proofread', kind = '', modelTier = '' } = {}) {
   const flashLite = process.env.MODEL_FLASH_LITE || 'gemini-3.5-flash-lite';
+  const helium = process.env.MODEL_HELIUM || 'gemini-helium';
   const flash38 = process.env.MODEL_FLASH_38 || 'gemini-3.8-flash';
-  const hydrogen = process.env.MODEL_HYDROGEN || 'gemini-4-hydrogen';
   const neon = process.env.MODEL_NEON || 'gemini-4-neon';
   const carbon = process.env.MODEL_CARBON || 'gemini-4-carbon';
 
@@ -140,51 +140,53 @@ export function routeChain({ task = 'proofread', kind = '', modelTier = '' } = {
     if (tier === 'neon') {
       return [
         { model: neon, thinkingLevel: 'HIGH', maxOutputTokens: 12000 },
+        { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
         { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
       ];
     }
     if (tier === 'fast' || tier === 'flash') {
       return [
-        { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
+        { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
         { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
       ];
     }
     return [
       { model: carbon, thinkingLevel: 'HIGH', maxOutputTokens: 12000 },
       { model: neon, thinkingLevel: 'HIGH', maxOutputTokens: 12000 },
-      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+      { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
     ];
   }
   if (t === 'exam_viva_debrief') {
     if (tier === 'neon') {
       return [
         { model: neon, thinkingLevel: 'HIGH', maxOutputTokens: 8192 },
+        { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
         { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
       ];
     }
     return [
       { model: carbon, thinkingLevel: 'HIGH', maxOutputTokens: 8192 },
       { model: neon, thinkingLevel: 'HIGH', maxOutputTokens: 8192 },
-      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+      { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
     ];
   }
   if (t === 'exam_mcq_emq') {
     if (tier === 'fast' || tier === 'flash') {
       return [
-        { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
+        { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
         { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
       ];
     }
     if (tier === 'neon') {
       return [
         { model: neon, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
-        { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+        { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
       ];
     }
     return [
       { model: carbon, thinkingLevel: 'HIGH', maxOutputTokens: 8192 },
       { model: neon, thinkingLevel: 'HIGH', maxOutputTokens: 8192 },
-      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+      { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
     ];
   }
   if (t === 'exam_answer_diff' || t === 'exam_note_draft') {
@@ -192,70 +194,70 @@ export function routeChain({ task = 'proofread', kind = '', modelTier = '' } = {
       return [
         { model: carbon, thinkingLevel: 'HIGH', maxOutputTokens: 4096 },
         { model: neon, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
-        { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
+        { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
       ];
     }
     if (tier === 'fast' || tier === 'flash') {
       return [
-        { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
+        { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
         { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
       ];
     }
     return [
       { model: neon, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
-      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
-      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
+      { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
+      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
     ];
   }
 
   if (t === 'label') {
     return [
-      { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 1024 },
+      { model: helium, thinkingLevel: 'MINIMAL', maxOutputTokens: 1024 },
       { model: flashLite, thinkingLevel: 'LOW', maxOutputTokens: 1024 }
     ];
   }
   if (t === 'block_key') {
     return [
-      { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 2048 },
-      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
+      { model: helium, thinkingLevel: 'LOW', maxOutputTokens: 2048 },
+      { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 2048 }
     ];
   }
   if (t === 'block_key_complex') {
     return [
       { model: neon, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
-      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
-      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
+      { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 },
+      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 4096 }
     ];
   }
   if (t === 'intake' || t === 'macro' || t === 'extract') {
     return [
       { model: flashLite, thinkingLevel: 'LOW', maxOutputTokens: 2048 },
-      { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 4096 }
+      { model: helium, thinkingLevel: 'MINIMAL', maxOutputTokens: 4096 }
     ];
   }
   if (t === 'review_chat') {
     if (tier === 'fast' || tier === 'flash') {
       return [
-        { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 8192 },
-        { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+        { model: helium, thinkingLevel: 'LOW', maxOutputTokens: 8192 },
+        { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 8192 }
       ];
     }
     return [
       { model: neon, thinkingLevel: 'HIGH', maxOutputTokens: 16384 },
-      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 12000 },
-      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 12000 }
+      { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 12000 },
+      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 12000 }
     ];
   }
   if (isComplex) {
     return [
       { model: neon, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
-      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
-      { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+      { model: helium, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 },
+      { model: flash38, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
     ];
   }
   return [
-    { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 4096 },
-    { model: hydrogen, thinkingLevel: 'MEDIUM', maxOutputTokens: 8192 }
+    { model: helium, thinkingLevel: 'LOW', maxOutputTokens: 4096 },
+    { model: flash38, thinkingLevel: 'LOW', maxOutputTokens: 4096 }
   ];
 }
 
@@ -278,7 +280,8 @@ export async function callWithFallback(aiClient, { task, kind, modelTier = '', s
 
   for (let i = 0; i < chain.length; i++) {
     const step = chain[i];
-    const level = thinkingLevel && ['LOW', 'MEDIUM', 'HIGH'].includes(thinkingLevel) ? thinkingLevel : step.thinkingLevel;
+    let level = thinkingLevel && ['MINIMAL', 'LOW', 'MEDIUM', 'HIGH'].includes(thinkingLevel) ? thinkingLevel : step.thinkingLevel;
+    if (level === 'MINIMAL' && !/helium/i.test(step.model)) level = 'LOW';
     const cap = Math.min(Number(maxOutputTokens) || step.maxOutputTokens, 16384);
 
     // Try up to 2 attempts on the primary model for transient 403/429 before stepping down.

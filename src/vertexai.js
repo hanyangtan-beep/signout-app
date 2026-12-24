@@ -3,7 +3,7 @@
 // Reuses the user's existing Google OAuth access token from src/gauth.js so no API keys ever ship
 // in dist/. The proxy verifies the caller against src/gate.js's BUILT_IN_ALLOWED digests, blocks
 // PHI server-side, and routes cancer resections to gemini-4-neon (with automatic fallback to
-// gemini-3.8-flash and gemini-4-hydrogen) while routing biopsies and extraction to faster tiers.
+// gemini-helium and gemini-3.8-flash) while routing biopsies and extraction to faster tiers.
 
 export const DEFAULT_PROXY_URL = 'https://signout-vertex-proxy-834072849408.us-central1.run.app';
 export const BACKENDS = ['hanslide', 'vertex', 'hybrid'];
@@ -147,7 +147,7 @@ export function vertexStatus(options = {}) {
 }
 
 /**
- * Clinical-QA-first system prompt for Vertex AI (Gemini 4 Neon / 3.8 Flash).
+ * Clinical-QA-first system prompt for Vertex AI (Gemini 4 Neon / Gemini Helium).
  * Unlike local copy-editing, this suppresses nitpicky grammar/style tweaks on clean
  * telegraphic pathology prose and focuses on diagnostic safety and cross-section accuracy.
  */
@@ -269,7 +269,7 @@ export async function vertexAudit({
 /**
  * Interactive Review & Proofread Chat via Vertex AI.
  * Defaults to Gemini 4 Neon (HIGH thinking, 12k tokens) using the existing `audit` route
- * so it works immediately on deployed proxies; `tier: 'fast'` routes to 3.8 Flash (LOW).
+ * so it works immediately on deployed proxies; `tier: 'fast'` routes to Gemini Helium (LOW).
  */
 export async function vertexReviewChat({
   system,
@@ -303,7 +303,7 @@ export async function vertexReviewChat({
   return data;
 }
 
-/** Run shorthand-to-report drafting via Vertex AI (gemini-3.8-flash, LOW thinking). */
+/** Run shorthand-to-report drafting via Vertex AI (gemini-helium, LOW thinking). */
 export async function vertexDraft({
   system,
   prompt,
@@ -359,6 +359,6 @@ export async function vertexIhc({
 
 export function describeVertexStatus(s) {
   const cancer = s?.routes?.proofreadCancer?.[0] || 'gemini-4-neon';
-  const biopsy = s?.routes?.proofreadBiopsy?.[0] || 'gemini-3.8-flash';
+  const biopsy = s?.routes?.proofreadBiopsy?.[0] || 'gemini-helium';
   return `Connected to Vertex AI (${s?.project || 'han-signout-app'}): ready (${cancer} for cancer resections, ${biopsy} for biopsies).`;
 }
