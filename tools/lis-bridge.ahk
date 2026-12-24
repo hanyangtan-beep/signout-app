@@ -130,11 +130,34 @@ LoadAccessionPos() {
         ACC_X := Integer(x), ACC_Y := Integer(y)
 }
 
+MoveCursorScreen(x, y) {
+    oldDpi := DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
+    try {
+        ; Calling SetCursorPos twice avoids Windows' first-hop DPI scaling warp
+        ; when moving the cursor across monitors with different Display Scale %.
+        DllCall("SetCursorPos", "int", x, "int", y)
+        DllCall("SetCursorPos", "int", x, "int", y)
+    } finally {
+        if oldDpi
+            DllCall("SetThreadDpiAwarenessContext", "ptr", oldDpi, "ptr")
+    }
+}
+
 SetAccessionPos() {
-    global ACC_X, ACC_Y, ACC_INI
-    CoordMode "Mouse", "Client"
-    MouseGetPos &mx, &my
-    ACC_X := mx, ACC_Y := my
+    global ACC_X, ACC_Y, ACC_INI, LIS_WIN
+    hwnd := WinActive(LIS_WIN)
+    if !hwnd
+        return
+    oldDpi := DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
+    try {
+        CoordMode "Mouse", "Screen"
+        MouseGetPos &mx, &my
+        WinGetClientPos &cx, &cy, , , hwnd
+        ACC_X := mx - cx, ACC_Y := my - cy
+    } finally {
+        if oldDpi
+            DllCall("SetThreadDpiAwarenessContext", "ptr", oldDpi, "ptr")
+    }
     try {
         IniWrite ACC_X, ACC_INI, "Accession", "X"
         IniWrite ACC_Y, ACC_INI, "Accession", "Y"
@@ -196,22 +219,37 @@ ReadField(timeout := 2) {
 ; Tries Click + Ctrl+A + Ctrl+C first (keeps hyphens like S26-01234 intact), falling back to
 ; double-click + Ctrl+C if Ctrl+A returns empty or grabs multiple lines.
 ReadAccession() {
-    global ACC_X, ACC_Y
+    global ACC_X, ACC_Y, LIS_WIN
     if (ACC_X <= 0 || ACC_Y <= 0)
         return ""
-    CoordMode "Mouse", "Client"
-    MouseGetPos &mx, &my
-    Click ACC_X, ACC_Y
+    hwnd := WinActive(LIS_WIN)
+    if !hwnd
+        return ""
+    oldDpi := DllCall("SetThreadDpiAwarenessContext", "ptr", -4, "ptr")
+    try {
+        CoordMode "Mouse", "Screen"
+        MouseGetPos &mx, &my
+        WinGetClientPos &cx, &cy, , , hwnd
+        tx := cx + ACC_X, ty := cy + ACC_Y
+    } finally {
+        if oldDpi
+            DllCall("SetThreadDpiAwarenessContext", "ptr", oldDpi, "ptr")
+    }
+    MoveCursorScreen(tx, ty)
+    Sleep 60
+    Click
     Sleep 120
     got := ReadField(1.5)
     if (got = "" || InStr(got, "`n") || StrLen(got) > 40) {
         A_Clipboard := ""
-        Click ACC_X, ACC_Y, 2
+        MoveCursorScreen(tx, ty)
+        Sleep 60
+        Click 2
         Sleep 120
         Send "^c"
         got := ClipWait(1.5) ? Trim(A_Clipboard, " `t`r`n") : ""
     }
-    MouseMove mx, my, 0
+    MoveCursorScreen(mx, my)
     return (InStr(got, "`n") || StrLen(got) > 40) ? "" : got
 }
 
