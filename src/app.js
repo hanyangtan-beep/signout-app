@@ -4191,7 +4191,7 @@ async function runGenericDraft(part, i, key) {
     const parsed = parseDraftReply(ans.text);
     if (!parsed.readable) throw new Error('Gemini returned an unreadable draft; try again.');
     const vetted = vetDraftReply(parsed, part);
-    recordAiEvent({ workflow: 'draft', action: 'run', templateId: GENERIC_ID, model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: Object.keys(vetted.patch).length });
+    recordAiEvent({ workflow: 'draft', action: 'run', templateId: GENERIC_ID, model: ans.model || 'gemini-helium', seconds: ans.seconds || 0, count: Object.keys(vetted.patch).length });
     if (!Object.keys(vetted.patch).length) {
       aiDraft.note = `Gemini (${ans.seconds || 0}s) returned no draft text.`;
       return toast(aiDraft.note);
@@ -4200,7 +4200,7 @@ async function runGenericDraft(part, i, key) {
     const snap = applyDraftToPart(part, vetted);
     if (vetted.comment && !prevComment.trim()) cs.comment = vetted.comment;
     aiDraft.undo = { caseState: cs, partIndex: i, workflow: 'draft', prevComment, ...snap };
-    aiDraft.note = `Drafted Part ${part.label} (${ans.model || 'gemini-3.8-flash'}, ${ans.seconds || 0}s) — edit freely below.`;
+    aiDraft.note = `Drafted Part ${part.label} (${ans.model || 'gemini-helium'}, ${ans.seconds || 0}s) — edit freely below.`;
     markDirty();
     render();
     toast(`Drafted Part ${part.label} from shorthand`);
@@ -4247,7 +4247,7 @@ async function runFormFill(s, part, i, key) {
     const parsed = parseFormFillReply(ans.text);
     if (!parsed.readable) throw new Error('Gemini returned an unreadable form fill; try again.');
     const vetted = vetFormFillReply(parsed, s, part);
-    recordAiEvent({ workflow: 'form-fill', action: 'run', templateId: s.id, model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: vetted.applied.length });
+    recordAiEvent({ workflow: 'form-fill', action: 'run', templateId: s.id, model: ans.model || 'gemini-helium', seconds: ans.seconds || 0, count: vetted.applied.length });
     if (!vetted.applied.length && !vetted.comment) {
       aiDraft.note = `Gemini (${ans.seconds || 0}s) found no matching form fields to update.`;
       return toast(aiDraft.note);
@@ -5207,7 +5207,7 @@ async function runReviewChatTurn(userMessage = '') {
     const msgId = `a_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const modelLabel = ans.model
       ? `${ans.model}${ans.thinkingLevel ? ` \u00b7 ${ans.thinkingLevel}` : ''}`
-      : (reviewDrawerState.tier === 'fast' ? 'Gemini 3.8 Flash \u00b7 LOW' : 'Gemini 4 Neon \u00b7 HIGH');
+      : (reviewDrawerState.tier === 'fast' ? 'Gemini Helium \u00b7 LOW' : 'Gemini 4 Neon \u00b7 HIGH');
 
     reviewDrawerState.messages.push({
       id: msgId,
@@ -5230,7 +5230,7 @@ async function runReviewChatTurn(userMessage = '') {
       workflow: 'review_chat',
       action: 'run',
       templateId: activeTemplateId(),
-      model: ans.model || (reviewDrawerState.tier === 'fast' ? 'gemini-3.8-flash' : 'gemini-4-neon'),
+      model: ans.model || (reviewDrawerState.tier === 'fast' ? 'gemini-helium' : 'gemini-4-neon'),
       seconds: ans.seconds || 0,
       count: vetted.items.length
     });
@@ -7423,7 +7423,7 @@ function renderBlockCheckBox() {
   const box = el('details', { class: cls },
     el('summary', {}, el('div', { class: 'checks-head' }, el('h3', { text: 'Gross-to-slide check' }), el('span', { class: 'muted', text: summary }))));
   const line = busy ? `Cleaning block key and reconciling cassettes against the form at ${clock(state.blockCheck.startedAt)}.`
-    : result ? `${result.summary} (${result.model || 'gemini-3.8-flash'}, ${result.seconds || 0}s)` : '';
+    : result ? `${result.summary} (${result.model || 'gemini-helium'}, ${result.seconds || 0}s)` : '';
   if (line) box.append(el('p', { class: 'proof-line', text: line }));
   if (error) box.append(el('p', { class: 'proof-error', role: 'alert', text: error }));
   if (note) {
@@ -7465,7 +7465,7 @@ function blockCheckRow(c) {
   const fKey = `block:${c.key}`;
   actions.append(el('button', { type: 'button', class: 'btn ghost small', text: 'Flag', title: 'Flag bad block-key item or save a personal rule', onclick: () => { aiFlag.key = aiFlag.key === fKey ? '' : fKey; renderReport(); } }));
   actions.append(el('button', { type: 'button', class: 'btn ghost small', text: 'Dismiss', onclick: () => { state.blockCheck.dismissed.add(c.key); recordAiEvent({ workflow: 'block-key', action: 'dismissed', templateId: activeTemplateId(), tag: c.category }); renderReport(); } }));
-  const picker = flagPickerRow({ workflow: 'block-key', key: fKey, model: state.blockCheck.result?.model || 'gemini-3.8-flash', tag: c.category, suggestedRule: `In block-key check, do not flag: ${c.title}` });
+  const picker = flagPickerRow({ workflow: 'block-key', key: fKey, model: state.blockCheck.result?.model || 'gemini-helium', tag: c.category, suggestedRule: `In block-key check, do not flag: ${c.title}` });
   const itemCls = c.severity === 'critical' ? 'flag' : c.fieldPatch ? 'edit' : 'look';
   return el('li', { class: `proof-item ${itemCls}` }, head, body, actions, picker);
 }
@@ -7510,8 +7510,8 @@ async function runBlockKeyAi() {
       if (ui.aiUndo) ui.aiUndo.hidden = false;
       markDirty();
     }
-    state.blockCheck.result = { ...vetted, model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0 };
-    recordAiEvent({ workflow: 'block-key', action: 'run', templateId: activeTemplateId(), model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: vetted.checks.length });
+    state.blockCheck.result = { ...vetted, model: ans.model || 'gemini-helium', seconds: ans.seconds || 0 };
+    recordAiEvent({ workflow: 'block-key', action: 'run', templateId: activeTemplateId(), model: ans.model || 'gemini-helium', seconds: ans.seconds || 0, count: vetted.checks.length });
     const n = vetted.checks.length;
     toast(n ? `Block key checked: ${n} item${n === 1 ? '' : 's'} to review` : 'Block key cleaned and reconciled');
   } catch (err) {
@@ -7896,7 +7896,7 @@ async function parseIntakeWithAi() {
   }
   const complex = isComplexIntake({ raw, clinical: meta.clinical || '', macro: meta.macro || '', parsedParts: parseIntake(raw).parts });
   intake.aiBusy = true;
-  intake.aiNote = complex ? 'Asking Gemini 4 Neon (complex multi-part)\u2026' : 'Asking Gemini 3.8 Flash to split parts and match templates\u2026';
+  intake.aiNote = complex ? 'Asking Gemini 4 Neon (complex multi-part)\u2026' : 'Asking Gemini Helium to split parts and match templates\u2026';
   renderIntake();
   try {
     const callOpts = {
@@ -7915,7 +7915,7 @@ async function parseIntakeWithAi() {
     const parsedReply = parseIntakeReply(ans.text);
     if (!parsedReply.readable) throw new Error('Gemini returned an unreadable specimen list; try again.');
     const { parsed, rows } = vetIntakeParts(parsedReply, state.manifest, meta.clinical || '');
-    recordAiEvent({ workflow: 'intake', action: 'run', model: ans.model || (complex ? 'gemini-4-neon' : 'gemini-3.8-flash'), seconds: ans.seconds || 0, count: rows.length });
+    recordAiEvent({ workflow: 'intake', action: 'run', model: ans.model || (complex ? 'gemini-4-neon' : 'gemini-helium'), seconds: ans.seconds || 0, count: rows.length });
     if (!rows.length) {
       intake.aiNote = `Gemini (${ans.seconds || 0}s) found no specimen parts.`;
       return toast(intake.aiNote);
@@ -9215,7 +9215,7 @@ async function parseFrozenBatchWithAi() {
   }
   fb.busy = true;
   if (aiBtn) { aiBtn.disabled = true; aiBtn.textContent = 'Parsing…'; }
-  if (progress) progress.textContent = 'Asking Gemini 3.8 Flash to parse transcript and format gross into house style…';
+  if (progress) progress.textContent = 'Asking Gemini Helium to parse transcript and format gross into house style…';
   renderFrozenBatch();
   try {
     const ans = await vertexDraft({
@@ -9230,7 +9230,7 @@ async function parseFrozenBatchWithAi() {
     const parsedReply = mod.parseFrozenBatchAiReply(ans.text);
     if (!parsedReply.readable) throw new Error('Gemini returned an unreadable batch transcript; try again.');
     const vetted = mod.vetFrozenBatchAiReply(parsedReply);
-    recordAiEvent({ workflow: 'frozen-batch', action: 'run', templateId: 'frozen_section', model: ans.model || 'gemini-3.8-flash', seconds: ans.seconds || 0, count: vetted.cases.length });
+    recordAiEvent({ workflow: 'frozen-batch', action: 'run', templateId: 'frozen_section', model: ans.model || 'gemini-helium', seconds: ans.seconds || 0, count: vetted.cases.length });
     if (!vetted.cases.length) {
       const msg = `Gemini (${ans.seconds || 0}s) found no cases in that transcript.`;
       if (progress) progress.textContent = msg;

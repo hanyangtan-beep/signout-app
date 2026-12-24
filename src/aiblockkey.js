@@ -1,4 +1,4 @@
-// AI-assisted Block-Key Parser & Gross-to-Slide Reconciliation Check via Vertex AI (gemini-3.8-flash).
+// AI-assisted Block-Key Parser & Gross-to-Slide Reconciliation Check via Vertex AI (gemini-helium).
 //
 // Pure functions:
 // 1. Cleans messy LIS block keys (or extracts block key lines embedded in Macroscopic text) into

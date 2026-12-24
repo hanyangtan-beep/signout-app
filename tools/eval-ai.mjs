@@ -27,6 +27,9 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 
 const PROFILES = {
   flash: { label: 'Flash-Lite (LOW)', model: 'gemini-3.5-flash-lite', thinkingLevel: 'LOW', maxOutputTokens: 4096, inRate: 0.30, outRate: 2.50 },
+  'helium-minimal': { label: 'Helium (MINIMAL)', model: 'gemini-helium', thinkingLevel: 'MINIMAL', maxOutputTokens: 4096, inRate: 1.50, outRate: 7.50 },
+  'helium-low': { label: 'Helium (LOW)', model: 'gemini-helium', thinkingLevel: 'LOW', maxOutputTokens: 4096, inRate: 1.50, outRate: 7.50 },
+  helium: { label: 'Helium (MED)', model: 'gemini-helium', thinkingLevel: 'MEDIUM', maxOutputTokens: 8192, inRate: 1.50, outRate: 7.50 },
   flash38: { label: '3.8 Flash (MED)', model: 'gemini-3.8-flash', thinkingLevel: 'MEDIUM', maxOutputTokens: 8192, inRate: 0.75, outRate: 3.75 },
   'flash38-low': { label: '3.8 Flash (LOW)', model: 'gemini-3.8-flash', thinkingLevel: 'LOW', maxOutputTokens: 4096, inRate: 0.75, outRate: 3.75 },
   hydrogen: { label: 'Hydrogen (MED)', model: 'gemini-4-hydrogen', thinkingLevel: 'MEDIUM', maxOutputTokens: 8192, inRate: 1.50, outRate: 7.50 },

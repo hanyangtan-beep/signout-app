@@ -139,7 +139,7 @@ export function renderReviewDrawerContent(container, ctx) {
         type: 'button',
         class: `rv-tier-btn${drawerState.tier === 'fast' ? ' is-active' : ''}`,
         'aria-pressed': String(drawerState.tier === 'fast'),
-        title: 'Gemini 3.8 Flash LOW thinking (faster lightweight pass)',
+        title: 'Gemini Helium LOW thinking (faster lightweight pass)',
         text: 'Fast',
         onclick: () => onSelectTier('fast')
       })
@@ -555,7 +555,7 @@ function renderChatTab(body, ctx) {
     feed.append(el('div', { class: 'rv-msg is-assistant is-busy' },
       el('div', { class: 'rv-bubble is-assistant is-busy' },
         el('span', { class: 'rv-spinner', 'aria-hidden': 'true' }),
-        el('span', { text: drawerState.tier === 'fast' ? 'Gemini 3.8 Flash is reviewing the full report\u2026' : 'Gemini 4 Neon (HIGH) is reviewing staging, concordance & prose\u2026' })
+        el('span', { text: drawerState.tier === 'fast' ? 'Gemini Helium is reviewing the full report\u2026' : 'Gemini 4 Neon (HIGH) is reviewing staging, concordance & prose\u2026' })
       )
     ));
   }

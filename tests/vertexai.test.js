@@ -79,18 +79,18 @@ describe('Batch 2.16 — Cloud Run proxy label vision & block_key routes', () =>
   it('routeChain configures label, block_key, and block_key_complex tiers', async () => {
     const { routeChain } = await import('../cloud-run-proxy/server.mjs');
     const label = routeChain({ task: 'label' });
-    assert.equal(label[0].model, 'gemini-3.8-flash');
-    assert.equal(label[0].thinkingLevel, 'LOW');
+    assert.equal(label[0].model, 'gemini-helium');
+    assert.equal(label[0].thinkingLevel, 'MINIMAL');
     assert.equal(label[1].model, 'gemini-3.5-flash-lite');
 
     const bk = routeChain({ task: 'block_key' });
-    assert.equal(bk[0].model, 'gemini-3.8-flash');
+    assert.equal(bk[0].model, 'gemini-helium');
     assert.equal(bk[0].thinkingLevel, 'LOW');
 
     const bkc = routeChain({ task: 'block_key_complex' });
     assert.equal(bkc[0].model, 'gemini-4-neon');
     assert.equal(bkc[0].thinkingLevel, 'MEDIUM');
-    assert.equal(bkc[1].model, 'gemini-3.8-flash');
+    assert.equal(bkc[1].model, 'gemini-helium');
   });
 
   it('validateImage accepts JPEG/PNG base64 and rejects invalid types or encoding', async () => {
@@ -110,8 +110,10 @@ describe('Batch 2.16 — Cloud Run proxy label vision & block_key routes', () =>
     assert.ok(checkPhi('Mr Chan A123456(7)', { allowAccession: true }).length >= 2);
   });
 
-  it('callWithFallback sends multimodal inlineData parts for label vision', async () => {
+  it('callWithFallback sends multimodal inlineData parts for label vision and clamps MINIMAL on fallback', async () => {
     const { callWithFallback } = await import('../cloud-run-proxy/server.mjs');
+    const { describeVertexStatus } = await import('../src/vertexai.js');
+    assert.match(describeVertexStatus({}), /gemini-helium for biopsies/);
     const calls = [];
     const aiClient = {
       models: {
@@ -127,16 +129,36 @@ describe('Batch 2.16 — Cloud Run proxy label vision & block_key routes', () =>
       prompt: 'Read this slide label.',
       image: { mimeType: 'image/jpeg', data: b64 }
     });
-    assert.equal(out.model, 'gemini-3.8-flash');
+    assert.equal(out.model, 'gemini-helium');
+    assert.equal(out.thinkingLevel, 'MINIMAL');
     assert.equal(calls.length, 1);
     assert.ok(Array.isArray(calls[0].contents));
     assert.equal(calls[0].contents[0].text, 'Read this slide label.');
     assert.deepEqual(calls[0].contents[1], { inlineData: { mimeType: 'image/jpeg', data: b64 } });
+
+    const fallbackCalls = [];
+    const fallbackClient = {
+      models: {
+        async generateContent(req) {
+          fallbackCalls.push({ model: req.model, level: req.config.thinkingConfig.thinkingLevel });
+          if (req.model === 'gemini-helium') {
+            const err = new Error('UNAVAILABLE');
+            err.status = 503;
+            throw err;
+          }
+          return { text: '{"lines":[]}', usageMetadata: {} };
+        }
+      }
+    };
+    const fb = await callWithFallback(fallbackClient, { task: 'label', prompt: 'Read label', thinkingLevel: 'MINIMAL' });
+    assert.equal(fb.model, 'gemini-3.5-flash-lite');
+    assert.equal(fb.thinkingLevel, 'LOW');
+    assert.equal(fallbackCalls[fallbackCalls.length - 1].level, 'LOW');
   });
 });
 
 describe('Han Bridge v2 — Exam REST routing, compact accession PHI guard & Live Viva helpers', () => {
-  it('routeChain routes exam_* tasks to Gemini 4 Carbon/Neon/Hydrogen with tier overrides', async () => {
+  it('routeChain routes exam_* tasks to Gemini Carbon/Neon/Helium with tier overrides', async () => {
     const { routeChain } = await import('../cloud-run-proxy/server.mjs');
     const essay = routeChain({ task: 'exam_essay' });
     assert.equal(essay[0].model, 'gemini-4-carbon');
@@ -148,7 +170,7 @@ describe('Han Bridge v2 — Exam REST routing, compact accession PHI guard & Liv
     assert.equal(debrief[0].thinkingLevel, 'HIGH');
 
     const mcqFast = routeChain({ task: 'exam_mcq_emq', modelTier: 'fast' });
-    assert.equal(mcqFast[0].model, 'gemini-4-hydrogen');
+    assert.equal(mcqFast[0].model, 'gemini-helium');
 
     const diff = routeChain({ task: 'exam_answer_diff' });
     assert.equal(diff[0].model, 'gemini-4-neon');

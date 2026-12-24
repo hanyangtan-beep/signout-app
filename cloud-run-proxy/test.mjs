@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import WebSocket from 'ws';
-import { createServer, checkPhi, routeChain, isAllowedOrigin } from './server.mjs';
+import { createServer, checkPhi, routeChain, callWithFallback, isAllowedOrigin } from './server.mjs';
 import { clampSessionSeconds, validateVivaSetup, buildVivaSystemInstruction, translateLiveServerMessage } from './live-viva.mjs';
 
 const ALLOW_AUTH = async (header) => {
@@ -102,16 +102,41 @@ describe('Han Bridge v2 — Vertex proxy unit helpers', () => {
     assert.equal(routeChain({ task: 'exam_essay' })[0].thinkingLevel, 'HIGH');
     assert.equal(routeChain({ task: 'exam_viva_debrief' })[0].model, 'gemini-4-carbon');
     assert.equal(routeChain({ task: 'exam_mcq_emq' })[0].model, 'gemini-4-carbon');
-    assert.equal(routeChain({ task: 'exam_mcq_emq', modelTier: 'fast' })[0].model, 'gemini-4-hydrogen');
-    assert.equal(routeChain({ task: 'exam_mcq_emq', modelTier: 'flash' })[0].model, 'gemini-4-hydrogen');
+    assert.equal(routeChain({ task: 'exam_mcq_emq', modelTier: 'fast' })[0].model, 'gemini-helium');
+    assert.equal(routeChain({ task: 'exam_mcq_emq', modelTier: 'flash' })[0].model, 'gemini-helium');
     assert.equal(routeChain({ task: 'exam_answer_diff' })[0].model, 'gemini-4-neon');
     assert.equal(routeChain({ task: 'exam_note_draft' })[0].model, 'gemini-4-neon');
     assert.equal(routeChain({ task: 'exam_answer_diff', modelTier: 'highest' })[0].model, 'gemini-4-carbon');
     assert.equal(routeChain({ task: 'review_chat' })[0].model, 'gemini-4-neon');
     assert.equal(routeChain({ task: 'review_chat' })[0].thinkingLevel, 'HIGH');
     assert.equal(routeChain({ task: 'review_chat' })[0].maxOutputTokens, 16384);
-    assert.equal(routeChain({ task: 'review_chat', modelTier: 'fast' })[0].model, 'gemini-3.8-flash');
+    assert.equal(routeChain({ task: 'review_chat', modelTier: 'fast' })[0].model, 'gemini-helium');
     assert.equal(routeChain({ task: 'review_chat', modelTier: 'fast' })[0].thinkingLevel, 'LOW');
+    assert.equal(routeChain({ task: 'label' })[0].model, 'gemini-helium');
+    assert.equal(routeChain({ task: 'label' })[0].thinkingLevel, 'MINIMAL');
+  });
+
+  it('callWithFallback clamps MINIMAL thinking down to LOW on non-Helium fallback', async () => {
+    const seen = [];
+    const aiClient = {
+      models: {
+        async generateContent(req) {
+          seen.push({ model: req.model, thinkingLevel: req.config.thinkingConfig.thinkingLevel });
+          if (req.model === 'gemini-helium') {
+            const err = new Error('RESOURCE_EXHAUSTED');
+            err.status = 429;
+            throw err;
+          }
+          return { text: '{"lines":[]}', usageMetadata: {} };
+        }
+      }
+    };
+    const out = await callWithFallback(aiClient, { task: 'label', prompt: 'Read label', thinkingLevel: 'MINIMAL' });
+    assert.equal(out.model, 'gemini-3.5-flash-lite');
+    assert.equal(out.thinkingLevel, 'LOW');
+    assert.equal(out.fallbackUsed, true);
+    assert.equal(seen[0].thinkingLevel, 'MINIMAL');
+    assert.equal(seen[seen.length - 1].thinkingLevel, 'LOW');
   });
 
   it('isAllowedOrigin supports EXTRA_ALLOWED_ORIGINS without allowing untrusted sites', () => {
