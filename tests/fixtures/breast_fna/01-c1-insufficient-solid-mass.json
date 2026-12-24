@@ -1,0 +1,14 @@
+{
+  "templateId": "breast_fna",
+  "values": {
+    "side": "Left",
+    "specimenName": "3 o'clock nodule",
+    "procedure": "Ultrasound-guided fine needle aspiration",
+    "clinicalPresentation": "Solid mass / nodule",
+    "adequacy": "Inadequate",
+    "inadequacyReason": "Fewer than seven epithelial tissue fragments in a solid mass",
+    "category": "C1. Insufficient / inadequate",
+    "features": []
+  },
+  "report": "Breast, left, 3 o'clock nodule, ultrasound-guided fine needle aspiration\n\nReceived are two air-dried and two alcohol-fixed smears and a needle rinse (blood-stained), processed as cytospin (1 slide) and cell block (1 block).\n\nThe smears (4 slides), cytospin (1 slide) and cell block (1 slide) are inadequate for evaluation (scant epithelial cellularity).\n\nBREAST, left, 3 o'clock nodule, ultrasound-guided fine needle aspiration - INSUFFICIENT, SCANT EPITHELIAL CELLULARITY (IAC Yokohama C1: Insufficient)\n\nAn insufficient / inadequate result (IAC Yokohama C1) carries an estimated risk of malignancy of 2.6-4.8%. Correlation with clinical and imaging findings (triple assessment) is required, with repeat ultrasound-guided aspiration or core needle biopsy recommended if a clinical or sonographic lesion persists."
+}

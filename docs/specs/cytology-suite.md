@@ -1,6 +1,6 @@
 # Cytology suite — build record
 
-Shipped 2026-09-11 (initial 6 templates) and extended 2026-12-05 (Cytology Completion Batch: `respiratory_cytology`, `joint_fluid_cytology`, `csf_cytology` — 9 cytology templates total, kind `cytology`, system `Cytology`, one shared generator `generators/cytology.js`). The three newer schemas (`respiratory_cytology.json`, `joint_fluid_cytology.json`, `csf_cytology.json`) and `cervical_cytology.json` are maintained directly as JSON; no rapid on-site evaluation fields are included (adequacy is assessed on the final preparations only).
+Shipped 2026-09-11 (initial 6 templates), extended 2026-12-05 (`respiratory_cytology`, `joint_fluid_cytology`, `csf_cytology`), and extended 2026-12-12 (`breast_fna`, `pancreas_biliary_fna` + 8 Layout-B Cytopathology Algorithmic Workstations — 11 cytology templates total, kind `cytology`, system `Cytology`; dedicated generators `generators/breast_fna.js` and `generators/pancreas_biliary_fna.js` alongside shared `generators/cytology.js`). No rapid on-site evaluation fields are included (adequacy is assessed on the final preparations only).
 
 ## Templates
 
@@ -8,7 +8,9 @@ Shipped 2026-09-11 (initial 6 templates) and extended 2026-12-05 (Cytology Compl
 | --- | --- | --- | --- |
 | `thyroid_fna` | Bethesda 2023 (I–VI) | `(Bethesda II: Benign)` | I 13% (5–20), II 4% (2–7), III 22% (13–30), IV 30% (23–34), V 74% (67–83), VI 97% (97–100) |
 | `salivary_fna` | Milan 2nd edition (I, II, III, IVa, IVb SUMP, V, VI) | `(Milan IVb: SUMP)` | I 15%, II 11%, III 30%, IVa < 3%, IVb 35%, V 83%, VI 98% |
+| `breast_fna` | IAC Yokohama System (C1–C5) | `(IAC Yokohama C2: Benign)` | C1 2.6–4.8%, C2 1.4%, C3 13–15.7%, C4 84.6–97.1%, C5 99–100%; triple-assessment & CNB correlation snippets |
 | `lymph_node_fna` | Sydney System L1–L5; procedures FNA / US-FNA / EBUS-TBNA / EUS-FNA | `(Sydney System L5: Malignant)` | none (staging caveat snippet for L2) |
+| `pancreas_biliary_fna` | WHO Pancreaticobiliary 2023 (I–VII; PaN-low IV / PaN-high V) | `(WHO Pancreaticobiliary: Malignant)` | I 5–25%, II 1–5%, III 30–40%, IV PaN-low 5–15%, V PaN-high 60–85%, VI 85–95%, VII >97%; cyst CEA/glucose/amylase/NGS & GI contamination checks |
 | `effusion_cytology` | International System (ND / NFM / AUS / SFM / MAL) | `(TIS: Malignant)` | ND 17%, NFM 21%, AUS 66%, SFM 82%, MAL 99% |
 | `urine_cytology` | Paris System 2.0 (ND / NHGUC / AUC / SHGUC / HGUC / Other); LGUN as a flag under NHGUC | `(Paris System: NHGUC)` | none by design — Paris 2.0 gives ranges, not point estimates; follow-up snippet for AUC instead |
 | `cervical_cytology` | Bethesda 2014; LBC or conventional; HPV result line | `(NILM)` / `(HSIL)` | none; colposcopy / co-test snippets |

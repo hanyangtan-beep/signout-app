@@ -59,6 +59,7 @@ export function organPhrase(site, detail = '') {
   else if (site === 'Random colon') base = 'COLON, random';
   else base = `COLON, ${low(site)}`;
   const d = stripDot(detail);
+  if (!site) return d ? `COLON, ${d}` : 'COLON';
   return d ? `${base} (${d})` : base;
 }
 
@@ -90,9 +91,10 @@ export function nancyIndex(v) {
 }
 
 export function specimenName(part) {
-  const site = part.values.site || `Part ${part.label}`;
+  const site = part.values.site || '';
   const detail = stripDot(part.values.specimenDetail);
-  return detail ? `${site}, ${detail}` : site;
+  if (site) return detail ? `${site}, ${detail}` : site;
+  return detail ? `Colon, ${detail}` : `Part ${part.label}`;
 }
 
 function joinList(items) {

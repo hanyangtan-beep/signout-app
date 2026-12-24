@@ -51,6 +51,13 @@
    {
     "field": "specimenName",
     "from": "detail"
+   },
+   {
+    "field": "specimenName",
+    "from": "text",
+    "strip": "\\b(?:o?esophag(?:us|eal)|biops(?:y|ies)|bx|endoscopic|forceps|cold|hot|mucosal?|tissue|fragments?|specimen|others?)\\b",
+    "lower": true,
+    "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa)$"
    }
   ]
  },

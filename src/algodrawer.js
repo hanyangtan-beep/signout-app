@@ -1,19 +1,27 @@
 /**
  * Shared Layout-B Slide-over Subspecialty Diagnostic Algorithm Drawer (`#cns-algo-drawer`).
  *
- * Powers all 12 algorithmic workstations:
- *   - `cns_tumour`          (`src/cnsalgo.js`)
- *   - `lymphoma_node`       (`src/lymphomaalgo.js`)
- *   - `soft_tissue_sarcoma` (`src/softtissuealgo.js`)
- *   - `renal_biopsy`        (`src/renalalgo.js`)
- *   - `liver_biopsy`        (`src/liveralgo.js`)
- *   - `skin_inflammatory`   (`src/skinalgo.js`)
- *   - `liver_lesion_biopsy` (`src/cupalgo.js`)
- *   - `peritoneal_nodule`   (`src/cupalgo.js`)
- *   - `lymph_node`          (`src/cupalgo.js`)
- *   - `bone_tumour`         (`src/bonealgo.js`)
- *   - `salivary_carcinoma`  (`src/salivaryalgo.js`)
- *   - `salivary_benign`     (`src/salivaryalgo.js`)
+ * Powers all 20 algorithmic workstations:
+ *   - `cns_tumour`           (`src/cnsalgo.js`)
+ *   - `lymphoma_node`        (`src/lymphomaalgo.js`)
+ *   - `soft_tissue_sarcoma`  (`src/softtissuealgo.js`)
+ *   - `renal_biopsy`         (`src/renalalgo.js`)
+ *   - `liver_biopsy`         (`src/liveralgo.js`)
+ *   - `skin_inflammatory`    (`src/skinalgo.js`)
+ *   - `liver_lesion_biopsy`  (`src/cupalgo.js`)
+ *   - `peritoneal_nodule`    (`src/cupalgo.js`)
+ *   - `lymph_node`           (`src/cupalgo.js`)
+ *   - `bone_tumour`          (`src/bonealgo.js`)
+ *   - `salivary_carcinoma`   (`src/salivaryalgo.js`)
+ *   - `salivary_benign`      (`src/salivaryalgo.js`)
+ *   - `thyroid_fna`          (`src/fnaalgo.js`)
+ *   - `salivary_fna`         (`src/fnaalgo.js`)
+ *   - `breast_fna`           (`src/breastfnaalgo.js`)
+ *   - `pancreas_biliary_fna` (`src/pancreasfnaalgo.js`)
+ *   - `lymph_node_fna`       (`src/cytoalgo.js`)
+ *   - `urine_cytology`       (`src/cytoalgo.js`)
+ *   - `effusion_cytology`    (`src/cytoalgo.js`)
+ *   - `respiratory_cytology` (`src/cytoalgo.js`)
  *
  * Docked over the right-hand Report column (closed by default; opened via `Algorithm` / `Alt+A`,
  * dismissed via `Report ×` or `Esc`) so the middle Histology form stays 100% stationary and
@@ -39,6 +47,14 @@ export const ALGO_TEMPLATE_IDS = Object.freeze([
   'bone_tumour',
   'salivary_carcinoma',
   'salivary_benign',
+  'thyroid_fna',
+  'salivary_fna',
+  'breast_fna',
+  'pancreas_biliary_fna',
+  'lymph_node_fna',
+  'urine_cytology',
+  'effusion_cytology',
+  'respiratory_cytology',
 ]);
 
 export function isAlgoTemplate(schemaOrId) {

@@ -68,7 +68,7 @@ export const CONDYLOMA = 'Condyloma acuminatum';
 export const isCondyloma = (v) => benignOf(v) === CONDYLOMA;
 const CONDYLOMA_DX = 'LOW GRADE SQUAMOUS INTRAEPITHELIAL LESION (LSIL / CONDYLOMA ACUMINATUM)';
 
-const site = (v) => (v.specimenName || '').replace(/\s*\bcervi(x|cal)\b\s*/i, ' ').replace(/^[\s,]+|[\s,]+$/g, '').trim();
+const site = (v) => (v.specimenName || '').replace(/\s*\bcervi(x|cal)\b\s*/i, ' ').replace(/^[\s,]+|[\s,]+$/g, '').replace(/^at\s+/i, '').trim();
 
 /**
  * The vulval or vaginal site without the organ word the head already carries, and without a lone side the

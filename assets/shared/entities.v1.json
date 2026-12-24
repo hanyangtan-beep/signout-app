@@ -1,9 +1,9 @@
 {
   "schema": "signout-entities/v1",
   "source": "signout-app",
-  "templateCount": 144,
-  "coveredTemplateCount": 133,
-  "totalEntities": 2363,
+  "templateCount": 146,
+  "coveredTemplateCount": 135,
+  "totalEntities": 2378,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -11273,6 +11273,41 @@
       ]
     },
     {
+      "id": "breast_fna",
+      "name": "Breast FNA (IAC Yokohama)",
+      "organ": "Breast",
+      "system": "Cytology",
+      "kind": "cytology",
+      "isCytology": true,
+      "hasReference": true,
+      "primaryFieldId": "category",
+      "entityFields": [
+        "category"
+      ],
+      "entities": [
+        {
+          "fieldId": "category",
+          "option": "C1. Insufficient / inadequate"
+        },
+        {
+          "fieldId": "category",
+          "option": "C2. Benign"
+        },
+        {
+          "fieldId": "category",
+          "option": "C3. Atypical"
+        },
+        {
+          "fieldId": "category",
+          "option": "C4. Suspicious of malignancy"
+        },
+        {
+          "fieldId": "category",
+          "option": "C5. Malignant"
+        }
+      ]
+    },
+    {
       "id": "lymph_node_fna",
       "name": "Lymph node FNA / EBUS-TBNA (Sydney)",
       "organ": "Lymph node",
@@ -11325,6 +11360,62 @@
         {
           "fieldId": "lnFnaFeatures",
           "option": "Cohesive malignant epithelial clusters"
+        }
+      ]
+    },
+    {
+      "id": "pancreas_biliary_fna",
+      "name": "Pancreaticobiliary FNA / brushing (WHO 2023)",
+      "organ": "Pancreas",
+      "system": "Cytology",
+      "kind": "cytology",
+      "isCytology": true,
+      "hasReference": true,
+      "primaryFieldId": "lesionType",
+      "entityFields": [
+        "lesionType",
+        "category"
+      ],
+      "entities": [
+        {
+          "fieldId": "lesionType",
+          "option": "Solid mass"
+        },
+        {
+          "fieldId": "lesionType",
+          "option": "Cystic lesion"
+        },
+        {
+          "fieldId": "lesionType",
+          "option": "Ductal stricture / brushing"
+        },
+        {
+          "fieldId": "category",
+          "option": "I. Insufficient / inadequate / non-diagnostic"
+        },
+        {
+          "fieldId": "category",
+          "option": "II. Benign / negative for malignancy"
+        },
+        {
+          "fieldId": "category",
+          "option": "III. Atypical"
+        },
+        {
+          "fieldId": "category",
+          "option": "IV. Pancreaticobiliary neoplasm, low-risk / low-grade (PaN-low)"
+        },
+        {
+          "fieldId": "category",
+          "option": "V. Pancreaticobiliary neoplasm, high-risk / high-grade (PaN-high)"
+        },
+        {
+          "fieldId": "category",
+          "option": "VI. Suspicious for malignancy"
+        },
+        {
+          "fieldId": "category",
+          "option": "VII. Malignant"
         }
       ]
     },

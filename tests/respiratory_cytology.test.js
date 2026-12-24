@@ -221,7 +221,7 @@ test('intake maps respiratory cytology lines top-1 with presets and keeps biopsi
     ['Pleural fluid, right', 'effusion_cytology'],
     ['Peritoneal washing', 'effusion_cytology'],
     ['Bladder washing', 'urine_cytology'],
-    ['Bile duct brushing', 'generic'],
+    ['Bile duct brushing', 'pancreas_biliary_fna'],
   ]) {
     assert.equal(route(line).templateId, blocked, line);
   }

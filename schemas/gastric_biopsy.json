@@ -72,6 +72,13 @@
     "from": "detail"
    },
    {
+    "field": "specimenName",
+    "from": "text",
+    "strip": "\\b(?:stomach|gastric|biops(?:y|ies)|bx|endoscopic|forceps|cold|hot|mucosal?|tissue|fragments?|specimen|others?)\\b",
+    "lower": true,
+    "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa)$"
+   },
+   {
     "field": "biopsySite",
     "from": "options"
    }

@@ -1,6 +1,6 @@
 {
   "generated": "scripts/build-manifest.mjs",
-  "count": 144,
+  "count": 146,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -70,6 +70,13 @@
           {
             "field": "specimenName",
             "from": "detail"
+          },
+          {
+            "field": "specimenName",
+            "from": "text",
+            "strip": "\\b(?:stomach|gastric|biops(?:y|ies)|bx|endoscopic|forceps|cold|hot|mucosal?|tissue|fragments?|specimen|others?)\\b",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa)$"
           },
           {
             "field": "biopsySite",
@@ -155,12 +162,20 @@
         "fill": [
           {
             "field": "site",
-            "from": "options"
+            "from": "options",
+            "noGuess": "Colon, site not specified"
           },
           {
             "field": "customSpecimen",
             "from": "detail",
             "unless": "^(polyps?|biopsy|biopsies|tissue|fragments?|lesion|mass)$"
+          },
+          {
+            "field": "customSpecimen",
+            "from": "text",
+            "strip": "\\b(?:caec(?:um|al)|cec(?:um|al)|ascending|hepatic\\s+flexure|transverse|splenic\\s+flexure|descending|sigmoid|rectosigmoid|junction|rect(?:um|al)|colon(?:ic)?|large\\s+(?:bowel|intestine)|ac|tc|dc|hf|sf|polypectomy|biops(?:y|ies)|bx|emr|esd|snare|cold|hot|forceps|endoscopic|specimen|others?)\\b",
+            "lower": true,
+            "unless": "^(polyps?|biops(?:y|ies)|tissue|fragments?|lesion|mass)$"
           },
           {
             "field": "caKind",
@@ -231,6 +246,13 @@
           {
             "field": "specimenName",
             "from": "detail"
+          },
+          {
+            "field": "specimenName",
+            "from": "text",
+            "strip": "\\b(?:duoden(?:um|al)|biops(?:y|ies)|bx|endoscopic|forceps|cold|hot|mucosal?|tissue|fragments?|specimen|others?)\\b",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa)$"
           }
         ]
       },
@@ -291,6 +313,13 @@
           {
             "field": "specimenName",
             "from": "detail"
+          },
+          {
+            "field": "specimenName",
+            "from": "text",
+            "strip": "\\b(?:o?esophag(?:us|eal)|biops(?:y|ies)|bx|endoscopic|forceps|cold|hot|mucosal?|tissue|fragments?|specimen|others?)\\b",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa)$"
           }
         ]
       },
@@ -395,7 +424,21 @@
         "fill": [
           {
             "field": "site",
-            "from": "options"
+            "from": "options",
+            "noGuess": true
+          },
+          {
+            "field": "specimenDetail",
+            "from": "detail",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|mapping|random|mucosa|tissue|fragments?|samples?|series)$"
+          },
+          {
+            "field": "specimenDetail",
+            "from": "text",
+            "strip": "\\b(?:terminal\\s+ileum|ileocaecal\\s+valve|ileocecal\\s+valve|ileal\\s+pouch|rectal\\s+cuff|anastomosis|caec(?:um|al)|cec(?:um|al)|ascending|hepatic\\s+flexure|transverse|splenic\\s+flexure|descending|sigmoid|rectosigmoid|junction|rect(?:um|al)|random|colon(?:ic)?|large\\s+(?:bowel|intestine)|ti|icv|ac|tc|dc|hf|sf|biops(?:y|ies)|bx|mapping|series|mucosa|mucosal|tissue|fragments?|samples?|cold|hot|forceps|colonoscopy|specimen|others?)\\b",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|mapping|random|mucosa|tissue|fragments?|samples?|series)$"
           }
         ]
       },
@@ -608,7 +651,12 @@
           "polypectomy",
           "avulsion",
           "curetting",
-          "curettage"
+          "curettage",
+          "o'clock",
+          "o’clock",
+          "oclock",
+          "anterior lip",
+          "posterior lip"
         ],
         "clinical": [
           "CIN",
@@ -617,6 +665,13 @@
           "smear",
           "HPV",
           "colposcopy"
+        ],
+        "not": [
+          "stitch",
+          "suture",
+          "LEEP",
+          "LLETZ",
+          "trachelectomy"
         ],
         "own": {
           "site": [
@@ -677,6 +732,13 @@
             "field": "specimenName",
             "from": "detail",
             "unless": "^(?:(?:endo)?cervi(?:x|cal)\\s+)?(?:polyps?|polypectomy|avulsion|biopsy|punch biopsy|excision|removal)$"
+          },
+          {
+            "field": "specimenName",
+            "from": "text",
+            "strip": "\\b(?:(?:endo|ecto)?cervi(?:x|cal)|uterine\\s+cervix|vulva[lr]?|vagina[l]?|skin|colposcop(?:y|ic)|punch|biops(?:y|ies)|bx|polypectomy|polyps?|decidual|endometrial|curett(?:ings?|age)|ecc|avulsion|excision|removal|granulation(?:\\s+tissue)?|specimen|others?)\\b|\\(?\\?.*|(?:^|\\s)at(?=\\s+\\d)",
+            "lower": true,
+            "unless": "^(?:(?:endo)?cervi(?:x|cal)\\s+)?(?:polyps?|polypectomy|avulsion|biops(?:y|ies)|punch biopsy|excision|removal|curett(?:ings?|age)|ecc|tissue|fragments?)$"
           },
           {
             "field": "vvProcedure",
@@ -945,6 +1007,13 @@
           {
             "field": "site",
             "from": "detail"
+          },
+          {
+            "field": "site",
+            "from": "text",
+            "strip": "\\b(?:lung|pulmonary|bronch(?:us|ial)?|transbronchial|endobronchial|tbb|tblb|ebb|ebus|tbna|needle|core|trucut|tru-cut|ct-?guided|biops(?:y|ies)|bx|specimen|others?)\\b",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa|lesion|mass|nodule)$"
           }
         ]
       },
@@ -1002,8 +1071,49 @@
         ],
         "fill": [
           {
+            "field": "site",
+            "from": "map",
+            "map": [
+              [
+                "right.*(?:fossa|rosenm)",
+                "Right fossa of Rosenmüller"
+              ],
+              [
+                "left.*(?:fossa|rosenm)",
+                "Left fossa of Rosenmüller"
+              ],
+              [
+                "\\broof\\b",
+                "Roof"
+              ],
+              [
+                "posterior\\s+wall",
+                "Posterior wall"
+              ],
+              [
+                "\\bbilateral\\b",
+                "Bilateral"
+              ],
+              [
+                "\\b(?:right|rt)\\b",
+                "Right side"
+              ],
+              [
+                "\\b(?:left|lt)\\b",
+                "Left side"
+              ]
+            ]
+          },
+          {
             "field": "specimenName",
             "from": "detail"
+          },
+          {
+            "field": "specimenName",
+            "from": "text",
+            "strip": "\\b(?:nasopharyn(?:x|geal)|npc|biops(?:y|ies)|bx|endoscopic|specimen|others?)\\b",
+            "lower": true,
+            "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa)$"
           }
         ]
       },
@@ -10583,6 +10693,13 @@
             "field": "specimenName",
             "from": "detail",
             "unless": "^(?:liver|hepatic|biops(?:y|ies)|core|needle|core biopsy|needle biopsy|\\?.*)$"
+          },
+          {
+            "field": "specimenName",
+            "from": "text",
+            "strip": "\\b(?:liver|hepatic|core|needle|trucut|tru-cut|us-?guided|ct-?guided|ultrasound|guided|biops(?:y|ies)|bx|specimen|others?)\\b|\\(?\\?.*",
+            "lower": true,
+            "unless": "^(?:liver|hepatic|biops(?:y|ies)|core|needle|core biopsy|needle biopsy|tissue|fragments?|lesion|mass|nodule|\\?.*)$"
           }
         ]
       },
@@ -14446,6 +14563,133 @@
       "schemaPath": "schemas/thymic_tumour.json"
     },
     {
+      "id": "breast_fna",
+      "name": "Breast FNA (IAC Yokohama)",
+      "shortName": "Breast · FNA",
+      "label": "Breast FNA",
+      "organ": "Breast",
+      "system": "Cytology",
+      "kind": "cytology",
+      "rank": 625,
+      "aliases": [
+        "bfn",
+        "breast fna",
+        "yokohama",
+        "iac yokohama",
+        "breast cyst aspirate",
+        "breast lump fna",
+        "nipple discharge smear",
+        "mammary fna"
+      ],
+      "match": {
+        "site": [
+          "breast",
+          "mammary",
+          "nipple",
+          "areola",
+          "subareolar",
+          "axillary tail"
+        ],
+        "gate": "\\b(?:FNA|fine\\s+needle|aspirat(?:e|ion)|cyst\\s+fluid|nipple\\s+discharge|discharge\\s+smear|cytology)\\b",
+        "procedure": [
+          "FNA",
+          "fine needle aspiration",
+          "USG-guided",
+          "aspirate",
+          "aspiration",
+          "cyst fluid",
+          "nipple discharge",
+          "smear",
+          "cytology"
+        ],
+        "clinical": [
+          "breast lump",
+          "breast mass",
+          "breast cyst",
+          "BIRADS",
+          "BI-RADS",
+          "fibroadenoma",
+          "nipple discharge",
+          "mammogram"
+        ],
+        "exclude": [
+          "core",
+          "cores",
+          "biopsy",
+          "biopsies",
+          "bx",
+          "punch",
+          "vacuum",
+          "VAB",
+          "excision",
+          "re-excision",
+          "WLE",
+          "wide local excision",
+          "lumpectomy",
+          "mastectomy",
+          "segmentectomy",
+          "quadrantectomy",
+          "hookwire",
+          "microdochectomy",
+          "cavity shave",
+          "shave",
+          "margin",
+          "frozen",
+          "FS",
+          "sentinel",
+          "SLN",
+          "SLNB",
+          "lymph node",
+          "LN",
+          "axillary dissection",
+          "axillary clearance",
+          "DISH",
+          "dual-ISH",
+          "SISH",
+          "paraffin block"
+        ],
+        "sideFromText": true,
+        "bias": 3,
+        "fill": [
+          {
+            "field": "procedure",
+            "from": "map",
+            "map": [
+              [
+                "\\b(?:ultrasound|usg)[- ]?guided\\b|\\b(?:ultrasound|usg)\\b",
+                "Ultrasound-guided fine needle aspiration"
+              ],
+              [
+                "\\bcyst\\b",
+                "Cyst aspiration"
+              ],
+              [
+                "\\b(?:nipple\\s+discharge|discharge\\s+smear|discharge)\\b",
+                "Nipple discharge smear"
+              ],
+              [
+                "\\b(?:fna|fine\\s+needle|aspirat(?:e|ion))\\b",
+                "Fine needle aspiration"
+              ]
+            ]
+          },
+          {
+            "field": "specimenName",
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:breast|mammary|fine\\s+needle\\s+aspiration|fine\\s+needle|ultrasound[- ]guided|usg[- ]guided|fna|cyst\\s+aspiration|cyst\\s+fluid|aspirate|aspiration|nipple\\s+discharge|discharge\\s+smear|smear|cytology)\\b",
+            "lower": true,
+            "clock": true,
+            "unless": "^(?:cysts?|fluid|discharge)$"
+          }
+        ]
+      },
+      "version": 1,
+      "generator": "breast_fna",
+      "generatorPath": "generators/breast_fna.js",
+      "schemaPath": "schemas/breast_fna.json"
+    },
+    {
       "id": "lymph_node_fna",
       "name": "Lymph node FNA / EBUS-TBNA (Sydney)",
       "shortName": "Lymph node · FNA",
@@ -14494,6 +14738,195 @@
       "generator": "cytology",
       "generatorPath": "generators/cytology.js",
       "schemaPath": "schemas/lymph_node_fna.json"
+    },
+    {
+      "id": "pancreas_biliary_fna",
+      "name": "Pancreaticobiliary FNA / brushing (WHO 2023)",
+      "shortName": "Pancreaticobiliary · FNA",
+      "label": "Pancreaticobiliary FNA",
+      "organ": "Pancreas",
+      "system": "Cytology",
+      "kind": "cytology",
+      "rank": 635,
+      "aliases": [
+        "pbf",
+        "pancreas fna",
+        "pancreatic fna",
+        "eus-fna pancreas",
+        "pancreatic cyst fna",
+        "bile duct brushing",
+        "biliary brushing",
+        "cbd brushing",
+        "ercp brushing",
+        "who pancreaticobiliary"
+      ],
+      "match": {
+        "site": [
+          "pancreas",
+          "pancreatic",
+          "pancreatic head",
+          "pancreatic body",
+          "pancreatic tail",
+          "uncinate",
+          "pancreatic cyst",
+          "pancreatic duct",
+          "bile duct",
+          "common bile duct",
+          "CBD",
+          "biliary",
+          "hepatic duct",
+          "perihilar",
+          "hilar stricture",
+          "ampullary brushing"
+        ],
+        "gate": "\\b(?:EUS-?FNA|FNA|fine\\s+needle|aspirat(?:e|ion)|brush(?:ing|ings)?|cytology|cyst[\\s,]*fluid)\\b",
+        "procedure": [
+          "EUS-FNA",
+          "FNA",
+          "fine needle aspiration",
+          "aspirate",
+          "aspiration",
+          "brushing",
+          "brush",
+          "cytology",
+          "cyst fluid",
+          "fluid"
+        ],
+        "clinical": [
+          "pancreatic mass",
+          "pancreatic cyst",
+          "IPMN",
+          "MCN",
+          "PDAC",
+          "biliary stricture",
+          "obstructive jaundice",
+          "ERCP",
+          "EUS"
+        ],
+        "exclude": [
+          "biopsy",
+          "biopsies",
+          "bx",
+          "core",
+          "cores",
+          "whipple",
+          "pancreatectomy",
+          "pancreaticoduodenectomy",
+          "hepatectomy",
+          "cholecystectomy",
+          "resection",
+          "excision",
+          "enucleation",
+          "ampullectomy",
+          "frozen",
+          "FS",
+          "margin",
+          "lymph node",
+          "LN",
+          "nodes",
+          "node",
+          "station",
+          "EBUS",
+          "EBUS-TBNA",
+          "pleural",
+          "ascitic",
+          "peritoneal",
+          "pericardial",
+          "bronchial",
+          "sputum",
+          "BAL",
+          "CSF",
+          "cerebrospinal",
+          "joint",
+          "synovial",
+          "urine",
+          "bladder"
+        ],
+        "bias": 3,
+        "fill": [
+          {
+            "field": "specimenType",
+            "from": "map",
+            "map": [
+              [
+                "\\bpancreatic\\s+duct\\b.*\\bbrush(?:ing|ings)?\\b|\\bbrush(?:ing|ings)?\\b.*\\bpancreatic\\s+duct\\b|\\bmain\\s+pancreatic\\s+duct\\b",
+                "Pancreatic duct brushing"
+              ],
+              [
+                "\\b(?:bile\\s+duct|common\\s+bile\\s+duct|CBD|biliary|hepatic\\s+duct|perihilar|hilar|ampullary)\\b.*\\bbrush(?:ing|ings)?\\b|\\bbrush(?:ing|ings)?\\b",
+                "Bile duct brushing"
+              ],
+              [
+                "\\bcyst(?:ic)?\\b|\\bcyst\\s+fluid\\b",
+                "Pancreatic cyst fluid (EUS-FNA)"
+              ],
+              [
+                "\\b(?:percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided)\\b",
+                "Pancreas FNA"
+              ],
+              [
+                "\\bEUS-?FNA\\b|\\bEUS\\b",
+                "Pancreas EUS-FNA"
+              ],
+              [
+                "\\bFNA\\b|\\bfine\\s+needle\\b|\\baspirat(?:e|ion)\\b",
+                "Pancreas FNA"
+              ]
+            ]
+          },
+          {
+            "field": "lesionType",
+            "from": "map",
+            "map": [
+              [
+                "\\bbrush(?:ing|ings)?\\b|\\bstricture\\b",
+                "Ductal stricture / brushing"
+              ],
+              [
+                "\\bcyst(?:ic)?\\b|\\bcyst\\s+fluid\\b",
+                "Cystic lesion"
+              ],
+              [
+                "\\b(?:mass|nodule|tumou?r|lesion)\\b",
+                "Solid mass"
+              ]
+            ]
+          },
+          {
+            "field": "giRoute",
+            "from": "map",
+            "map": [
+              [
+                "\\btransgastric\\b",
+                "Transgastric"
+              ],
+              [
+                "\\btransduodenal\\b",
+                "Transduodenal"
+              ],
+              [
+                "\\bERCP\\b|\\bbrush(?:ing|ings)?\\b",
+                "ERCP intraductal"
+              ],
+              [
+                "\\b(?:percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided)\\b",
+                "Percutaneous"
+              ]
+            ]
+          },
+          {
+            "field": "specimenName",
+            "from": "detail",
+            "fallback": "text",
+            "lower": true,
+            "strip": "(?:(?<!common\\s)(?<!hepatic\\s)(?<!perihilar\\s)(?<!hilar\\s)(?<!extrahepatic\\s)(?<!intrahepatic\\s)(?<!distal\\s)(?<!proximal\\s)\\bbile\\s+ducts?\\b)|(?:(?<!main\\s)(?<!accessory\\s)\\bpancreatic\\s+ducts?\\b)|(?:\\bpancreatic\\b(?!\\s+ducts?\\b))|\\b(?:pancreas|biliary|ERCP|EUS-?FNA|EUS|FNA|fine\\s+needle\\s+aspiration|fine\\s+needle|aspirate|aspiration|brushing|brushings|brush|fluid|cytology|smear|specimen|percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided|transgastric|transduodenal)\\b|[/]+"
+          }
+        ]
+      },
+      "version": 1,
+      "generator": "pancreas_biliary_fna",
+      "generatorPath": "generators/pancreas_biliary_fna.js",
+      "schemaPath": "schemas/pancreas_biliary_fna.json"
     },
     {
       "id": "effusion_cytology",

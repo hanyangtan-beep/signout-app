@@ -278,12 +278,12 @@ test('presets: a house abbreviation reaches the Site field, but only where the f
   // Unchanged: a full site word, and a bare organ word that names no subsite.
   assert.equal(site(polyp, 'Descending colon polyp'), 'Descending colon');
   assert.equal(site(polyp, 'Sigmoid polyp'), 'Sigmoid');
-  assert.equal(site(polyp, 'Colonic polyp'), undefined, 'no subsite named, so nothing to fill');
+  assert.equal(site(polyp, 'Colonic polyp'), 'Colon, site not specified', 'no subsite named, so explicit unspecified rather than Sigmoid default');
   // The expansion is contained by the field: it fires only when this list offers the result. ICV is
-  // on the IBD list and not on the polyp list, so the polyp form is left for the reporter to set
-  // rather than rounded to the nearest neighbouring site.
+  // on the IBD list and not on the polyp list, so the polyp form is left as unspecified for the reporter
+  // to set rather than rounded to the nearest neighbouring site or defaulting to Sigmoid.
   assert.equal(site(ibd, 'ICV biopsy'), 'Ileocaecal valve');
-  assert.equal(site(polyp, 'ICV polyp'), undefined, 'no ileocaecal option here, so no guess');
+  assert.equal(site(polyp, 'ICV polyp'), 'Colon, site not specified', 'no ileocaecal option here, so no guess to Sigmoid');
 });
 
 test('presets: the abbreviations cannot leak onto a field that means something else by them', async () => {
@@ -1018,3 +1018,106 @@ test('Win 3c: CNS LIS triples keep the organ in specimenName while 2-part lines 
   assert.equal(run(tu, 'Brain, excision').preset.specimenName, undefined);
 });
 
+test('biopsy location preservation: cervical, colonic polyp, IBD and sibling biopsies', async () => {
+  const { generateCase, createPart } = await import('../src/engine.js');
+  const { parseHarvest } = await import('../src/lisbridge.js');
+
+  const runPart = async (id, text, history = '', opts = {}) => {
+    const t = await loadTemplate(id);
+    const parsed = parseIntake(text);
+    const rows = matchParts(parsed, history, manifest);
+    const r = rows[0];
+    const pv = presetValues(t.schema, r, { ...r, templateId: id });
+    const part = { ...createPart(t.schema, 0), label: r.label, templateId: id };
+    Object.assign(part.values, pv);
+    const out = generateCase({ [id]: t }, { schemaId: id, caseTitle: '', options: { includeHeader: false, summary: false, ...opts }, meta: {}, parts: [part] });
+    return { row: r, preset: pv, dx: out.diagnosis.split('\n')[0] };
+  };
+
+  // Exact user cervical case via LIS capture
+  const cap = parseHarvest([
+    '<<<ACCESSION>>>', '26BX036521', '',
+    '<<<HISTORY>>>', 'Dysplasia of cervix uteri', 'LSIL and hrHPV (16)', '',
+    '<<<SPECIMEN>>>', "(A) Cervix 5 o'clock, (B) Cervix 11 o'clock and (C) Cervix 2 o'clock", '',
+    '<<<MACRO>>>', '(Specimen received in formalin)', '(A) All embedded, 2 pieces, 5 x 1 mm to 3 x 2 mm. 1 cassette, tan, soft.'
+  ].join('\n'));
+  const cxParsed = parseIntake(cap.fields.specimen);
+  const cxRows = matchParts(cxParsed, cap.fields.clinical, manifest);
+  assert.deepEqual(cxRows.map((r) => [r.label, r.templateId, r.tier]), [
+    ['A', 'cervical_biopsy', 'confident'],
+    ['B', 'cervical_biopsy', 'confident'],
+    ['C', 'cervical_biopsy', 'confident']
+  ]);
+  const cx = await loadTemplate('cervical_biopsy');
+  const cxParts = cxRows.map((r) => {
+    const part = { ...createPart(cx.schema, 0), label: r.label, templateId: 'cervical_biopsy' };
+    Object.assign(part.values, presetValues(cx.schema, r, r));
+    return part;
+  });
+  const cxOut = generateCase({ cervical_biopsy: cx }, { schemaId: 'cervical_biopsy', caseTitle: '', options: { includeHeader: false, summary: false }, meta: {}, parts: cxParts });
+  assert.deepEqual(cxOut.diagnosis.split('\n'), [
+    "(A) CERVIX, cervical biopsy at 5 o'clock - NO EVIDENCE OF SQUAMOUS INTRAEPITHELIAL LESION OR MALIGNANCY",
+    "(B) CERVIX, cervical biopsy at 11 o'clock - NO EVIDENCE OF SQUAMOUS INTRAEPITHELIAL LESION OR MALIGNANCY",
+    "(C) CERVIX, cervical biopsy at 2 o'clock - NO EVIDENCE OF SQUAMOUS INTRAEPITHELIAL LESION OR MALIGNANCY"
+  ]);
+
+  // Cervical variants, excision tie-break guard, and bare Cervix guard
+  for (const [line, wantSite] of [
+    ["Cervix, 5 o'clock, punch biopsy", "5 o'clock"],
+    ["Cervical biopsy at 5 o'clock", "5 o'clock"],
+    ['Cervix 5H', '5H'],
+    ['Cervix, anterior lip', 'anterior lip'],
+    ["Cervix, 6 o'clock, polyp", "6 o'clock"]
+  ]) {
+    const res = await runPart('cervical_biopsy', line, 'Dysplasia of cervix uteri');
+    assert.equal(res.preset.specimenName, wantSite, line);
+    assert.ok(res.dx.includes(`at ${wantSite}`), `${line}: ${res.dx}`);
+  }
+  assert.equal(matchParts(parseIntake("Cervix, LEEP, suture at 12 o'clock"), 'HSIL', manifest)[0].templateId, 'cervical_excision');
+  assert.notEqual(matchParts(parseIntake('Cervix'), '', manifest)[0].tier, 'confident');
+
+  // Colonic polyp locations & no fabricated Sigmoid
+  for (const [line, wantSite, wantCustom, wantHead] of [
+    ['Colon, 30 cm from anal verge, biopsy', 'Colon, site not specified', '30 cm from anal verge', 'COLON, 30 cm from anal verge, polypectomy'],
+    ['Colon, 40 cm from anal verge, polyp', 'Colon, site not specified', '40 cm from anal verge, polyp', 'COLON, 40 cm from anal verge, polyp, polypectomy'],
+    ['Sigmoid colon polyp 1', 'Sigmoid', 'polyp 1', 'SIGMOID, polyp 1, polypectomy'],
+    ['Sigmoid colon polyp 2', 'Sigmoid', 'polyp 2', 'SIGMOID, polyp 2, polypectomy'],
+    ['Rectum 8 cm from anal verge, biopsy', 'Rectum', '8 cm from anal verge', 'RECTUM, 8 cm from anal verge, polypectomy'],
+    ['Colon, right, biopsy', 'Colon, site not specified', 'right', 'COLON, right, polypectomy'],
+    ['DC polyp 1', 'Descending colon', 'polyp 1', 'DESCENDING COLON, polyp 1, polypectomy'],
+    ['ICV polyp', 'Colon, site not specified', 'ICV polyp', 'COLON, ICV polyp, polypectomy'],
+    ['Colonic polyp', 'Colon, site not specified', undefined, 'COLON, Colon polyp, polypectomy']
+  ]) {
+    const res = await runPart('colonic_polyp', line, 'Colonoscopy, polyps');
+    assert.equal(res.preset.site, wantSite, `${line} site`);
+    assert.equal(res.preset.customSpecimen, wantCustom, `${line} customSpecimen`);
+    assert.ok(res.dx.startsWith(`${wantHead} - `), `${line} dx: ${res.dx}`);
+  }
+
+  // IBD biopsy locations & no broken empty comma or fabricated Rectum
+  for (const [line, wantSite, wantDetail, wantHead] of [
+    ['Colon 30cm', '', '30cm', 'COLON, 30cm, biopsy'],
+    ['Colon 20cm', '', '20cm', 'COLON, 20cm, biopsy'],
+    ['Sigmoid colon, ulcer edge, biopsy', 'Sigmoid colon', 'ulcer edge', 'COLON, sigmoid colon (ulcer edge), biopsy'],
+    ['Right colon, biopsy', '', 'right', 'COLON, right, biopsy'],
+    ['Rectum 10 cm, biopsy', 'Rectum', '10 cm', 'RECTUM (10 cm), biopsy']
+  ]) {
+    const res = await runPart('ibd_biopsy', line, 'Colitis');
+    assert.equal(res.preset.site, wantSite, `${line} site`);
+    assert.equal(res.preset.specimenDetail, wantDetail, `${line} specimenDetail`);
+    assert.ok(res.dx.startsWith(`${wantHead} - `), `${line} dx: ${res.dx}`);
+  }
+
+  // Sibling biopsy templates
+  const duo = await runPart('duodenal_biopsy', 'Duodenum D2');
+  assert.ok(duo.dx.startsWith('DUODENUM, D2, biopsy - '), duo.dx);
+  const oes = await runPart('oesophageal_biopsy', 'Oesophagus 35 cm');
+  assert.ok(oes.dx.startsWith('OESOPHAGUS, 35 cm, biopsy - '), oes.dx);
+  const lung = await runPart('lung_biopsy', 'Lung RLL transbronchial biopsy');
+  assert.ok(lung.dx.startsWith('LUNG, RLL, transbronchial biopsy - '), lung.dx);
+  const liv = await runPart('liver_lesion_biopsy', 'Liver segment 6 lesion biopsy');
+  assert.ok(liv.dx.startsWith('LIVER, segment 6 lesion, biopsy - '), liv.dx);
+  const npc = await runPart('nasopharyngeal_biopsy', 'Nasopharynx, left fossa of Rosenmuller, biopsy');
+  assert.equal(npc.preset.site, 'Left fossa of Rosenmüller');
+  assert.ok(npc.dx.startsWith('NASOPHARYNX, left fossa of Rosenmuller, biopsy - '), npc.dx);
+});

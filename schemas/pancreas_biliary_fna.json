@@ -1,0 +1,1254 @@
+{
+ "id": "pancreas_biliary_fna",
+ "version": 1,
+ "style": {
+  "british": true
+ },
+ "name": "Pancreaticobiliary FNA / brushing (WHO 2023)",
+ "shortName": "Pancreaticobiliary · FNA",
+ "label": "Pancreaticobiliary FNA",
+ "organ": "Pancreas",
+ "system": "Cytology",
+ "kind": "cytology",
+ "rank": 635,
+ "aliases": [
+  "pbf",
+  "pancreas fna",
+  "pancreatic fna",
+  "eus-fna pancreas",
+  "pancreatic cyst fna",
+  "bile duct brushing",
+  "biliary brushing",
+  "cbd brushing",
+  "ercp brushing",
+  "who pancreaticobiliary"
+ ],
+ "match": {
+  "site": [
+   "pancreas",
+   "pancreatic",
+   "pancreatic head",
+   "pancreatic body",
+   "pancreatic tail",
+   "uncinate",
+   "pancreatic cyst",
+   "pancreatic duct",
+   "bile duct",
+   "common bile duct",
+   "CBD",
+   "biliary",
+   "hepatic duct",
+   "perihilar",
+   "hilar stricture",
+   "ampullary brushing"
+  ],
+  "gate": "\\b(?:EUS-?FNA|FNA|fine\\s+needle|aspirat(?:e|ion)|brush(?:ing|ings)?|cytology|cyst[\\s,]*fluid)\\b",
+  "procedure": [
+   "EUS-FNA",
+   "FNA",
+   "fine needle aspiration",
+   "aspirate",
+   "aspiration",
+   "brushing",
+   "brush",
+   "cytology",
+   "cyst fluid",
+   "fluid"
+  ],
+  "clinical": [
+   "pancreatic mass",
+   "pancreatic cyst",
+   "IPMN",
+   "MCN",
+   "PDAC",
+   "biliary stricture",
+   "obstructive jaundice",
+   "ERCP",
+   "EUS"
+  ],
+  "exclude": [
+   "biopsy",
+   "biopsies",
+   "bx",
+   "core",
+   "cores",
+   "whipple",
+   "pancreatectomy",
+   "pancreaticoduodenectomy",
+   "hepatectomy",
+   "cholecystectomy",
+   "resection",
+   "excision",
+   "enucleation",
+   "ampullectomy",
+   "frozen",
+   "FS",
+   "margin",
+   "lymph node",
+   "LN",
+   "nodes",
+   "node",
+   "station",
+   "EBUS",
+   "EBUS-TBNA",
+   "pleural",
+   "ascitic",
+   "peritoneal",
+   "pericardial",
+   "bronchial",
+   "sputum",
+   "BAL",
+   "CSF",
+   "cerebrospinal",
+   "joint",
+   "synovial",
+   "urine",
+   "bladder"
+  ],
+  "bias": 3,
+  "fill": [
+   {
+    "field": "specimenType",
+    "from": "map",
+    "map": [
+     [
+      "\\bpancreatic\\s+duct\\b.*\\bbrush(?:ing|ings)?\\b|\\bbrush(?:ing|ings)?\\b.*\\bpancreatic\\s+duct\\b|\\bmain\\s+pancreatic\\s+duct\\b",
+      "Pancreatic duct brushing"
+     ],
+     [
+      "\\b(?:bile\\s+duct|common\\s+bile\\s+duct|CBD|biliary|hepatic\\s+duct|perihilar|hilar|ampullary)\\b.*\\bbrush(?:ing|ings)?\\b|\\bbrush(?:ing|ings)?\\b",
+      "Bile duct brushing"
+     ],
+     [
+      "\\bcyst(?:ic)?\\b|\\bcyst\\s+fluid\\b",
+      "Pancreatic cyst fluid (EUS-FNA)"
+     ],
+     [
+      "\\b(?:percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided)\\b",
+      "Pancreas FNA"
+     ],
+     [
+      "\\bEUS-?FNA\\b|\\bEUS\\b",
+      "Pancreas EUS-FNA"
+     ],
+     [
+      "\\bFNA\\b|\\bfine\\s+needle\\b|\\baspirat(?:e|ion)\\b",
+      "Pancreas FNA"
+     ]
+    ]
+   },
+   {
+    "field": "lesionType",
+    "from": "map",
+    "map": [
+     [
+      "\\bbrush(?:ing|ings)?\\b|\\bstricture\\b",
+      "Ductal stricture / brushing"
+     ],
+     [
+      "\\bcyst(?:ic)?\\b|\\bcyst\\s+fluid\\b",
+      "Cystic lesion"
+     ],
+     [
+      "\\b(?:mass|nodule|tumou?r|lesion)\\b",
+      "Solid mass"
+     ]
+    ]
+   },
+   {
+    "field": "giRoute",
+    "from": "map",
+    "map": [
+     [
+      "\\btransgastric\\b",
+      "Transgastric"
+     ],
+     [
+      "\\btransduodenal\\b",
+      "Transduodenal"
+     ],
+     [
+      "\\bERCP\\b|\\bbrush(?:ing|ings)?\\b",
+      "ERCP intraductal"
+     ],
+     [
+      "\\b(?:percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided)\\b",
+      "Percutaneous"
+     ]
+    ]
+   },
+   {
+    "field": "specimenName",
+    "from": "detail",
+    "fallback": "text",
+    "lower": true,
+    "strip": "(?:(?<!common\\s)(?<!hepatic\\s)(?<!perihilar\\s)(?<!hilar\\s)(?<!extrahepatic\\s)(?<!intrahepatic\\s)(?<!distal\\s)(?<!proximal\\s)\\bbile\\s+ducts?\\b)|(?:(?<!main\\s)(?<!accessory\\s)\\bpancreatic\\s+ducts?\\b)|(?:\\bpancreatic\\b(?!\\s+ducts?\\b))|\\b(?:pancreas|biliary|ERCP|EUS-?FNA|EUS|FNA|fine\\s+needle\\s+aspiration|fine\\s+needle|aspirate|aspiration|brushing|brushings|brush|fluid|cytology|smear|specimen|percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided|transgastric|transduodenal)\\b|[/]+"
+   }
+  ]
+ },
+ "specimenNoun": "aspirate",
+ "maxParts": 4,
+ "generator": "pancreas_biliary_fna",
+ "source": "WHO Reporting System for Pancreaticobiliary Cytopathology (1st edition, IARC/WHO 2022/2023; Pitman MB, Centeno BA et al.). Seven-tier classification (Categories I-VII) integrating cytomorphology, cyst-fluid chemistry (CEA, glucose, amylase), molecular profiling (KRAS, GNAS, VHL, CTNNB1, TP53, SMAD4, CDKN2A) and cell-block immunohistochemistry. Adequacy is assessed on final preparations only.",
+ "caseFields": [],
+ "options": [
+  {
+   "$use": "includeHeader"
+  },
+  {
+   "id": "macro",
+   "label": "Generate the preparations line (received / processed as)",
+   "type": "checkbox",
+   "default": true
+  }
+ ],
+ "fields": [
+  {
+   "id": "specimenType",
+   "label": "Specimen",
+   "type": "select",
+   "options": [
+    "Pancreas EUS-FNA",
+    "Pancreas FNA",
+    "Pancreatic cyst fluid (EUS-FNA)",
+    "Bile duct brushing",
+    "Pancreatic duct brushing"
+   ],
+   "optionLabels": {
+    "Pancreas FNA": "Pancreas FNA (percutaneous / US / CT)"
+   },
+   "default": "Pancreas EUS-FNA"
+  },
+  {
+   "id": "specimenName",
+   "label": "Site / target",
+   "type": "text",
+   "default": "head mass",
+   "defaultByField": {
+    "field": "specimenType",
+    "map": {
+     "Pancreas EUS-FNA": "head mass",
+     "Pancreas FNA": "head mass",
+     "Pancreatic cyst fluid (EUS-FNA)": "tail cyst",
+     "Bile duct brushing": "common bile duct",
+     "Pancreatic duct brushing": "main pancreatic duct"
+    }
+   },
+   "placeholder": "head mass / uncinate mass / tail cyst / common bile duct / perihilar stricture"
+  },
+  {
+   "id": "lesionType",
+   "label": "Lesion type",
+   "type": "select",
+   "options": [
+    "Solid mass",
+    "Cystic lesion",
+    "Ductal stricture / brushing"
+   ],
+   "default": "Solid mass",
+   "defaultByField": {
+    "field": "specimenType",
+    "map": {
+     "Pancreas EUS-FNA": "Solid mass",
+     "Pancreas FNA": "Solid mass",
+     "Pancreatic cyst fluid (EUS-FNA)": "Cystic lesion",
+     "Bile duct brushing": "Ductal stricture / brushing",
+     "Pancreatic duct brushing": "Ductal stricture / brushing"
+    }
+   }
+  },
+  {
+   "id": "giRoute",
+   "label": "Sampling route",
+   "type": "select",
+   "options": [
+    "Not stated",
+    "Transgastric",
+    "Transduodenal",
+    "ERCP intraductal",
+    "Percutaneous"
+   ],
+   "default": "Transduodenal",
+   "defaultByField": {
+    "field": "specimenType",
+    "map": {
+     "Pancreas EUS-FNA": "Transduodenal",
+     "Pancreas FNA": "Percutaneous",
+     "Pancreatic cyst fluid (EUS-FNA)": "Transgastric",
+     "Bile duct brushing": "ERCP intraductal",
+     "Pancreatic duct brushing": "ERCP intraductal"
+    }
+   },
+   "help": "Transgastric EUS (pancreatic body/tail) introduces gastric foveolar mucin and sheets; transduodenal EUS (pancreatic head/uncinate) introduces brush-border enterocytes and goblet cells."
+  },
+  {
+   "$use": "smearsAir"
+  },
+  {
+   "$use": "smearsAlc"
+  },
+  {
+   "$use": "rinse"
+  },
+  {
+   "id": "fluidVolume",
+   "label": "Cyst fluid volume (ml, optional)",
+   "type": "text",
+   "default": "",
+   "placeholder": "3.5",
+   "group": "Preparations",
+   "showIf": {
+    "any": [
+     {
+      "field": "lesionType",
+      "is": "Cystic lesion"
+     },
+     {
+      "field": "specimenType",
+      "is": "Pancreatic cyst fluid (EUS-FNA)"
+     }
+    ]
+   }
+  },
+  {
+   "$use": "lbc"
+  },
+  {
+   "id": "cytospin",
+   "label": "Cytospin slides",
+   "type": "number",
+   "default": 1,
+   "group": "Preparations"
+  },
+  {
+   "$use": "cellBlock"
+  },
+  {
+   "id": "adequacy",
+   "label": "Adequacy",
+   "type": "select",
+   "options": [
+    "Adequate",
+    "Adequate, limited by low cellularity",
+    "Adequate, limited by gastrointestinal contamination",
+    "Inadequate"
+   ],
+   "default": "Adequate",
+   "group": "Adequacy"
+  },
+  {
+   "id": "inadequacyReason",
+   "label": "Reason for inadequacy",
+   "type": "select",
+   "options": [
+    "Virtually acellular specimen",
+    "Gastrointestinal mucosal contamination only (gastric / duodenal epithelium and mucin)",
+    "Benign pancreatic acinar parenchyma only, unrepresentative of solid mass",
+    "Acellular non-mucinous cyst fluid only",
+    "Obscuring blood or poor preservation"
+   ],
+   "default": "Virtually acellular specimen",
+   "group": "Adequacy",
+   "showIf": {
+    "field": "adequacy",
+    "is": "Inadequate"
+   }
+  },
+  {
+   "id": "category",
+   "label": "WHO 2023 Pancreaticobiliary category",
+   "type": "select",
+   "options": [
+    "I. Insufficient / inadequate / non-diagnostic",
+    "II. Benign / negative for malignancy",
+    "III. Atypical",
+    "IV. Pancreaticobiliary neoplasm, low-risk / low-grade (PaN-low)",
+    "V. Pancreaticobiliary neoplasm, high-risk / high-grade (PaN-high)",
+    "VI. Suspicious for malignancy",
+    "VII. Malignant"
+   ],
+   "default": "II. Benign / negative for malignancy",
+   "group": "Category",
+   "reference": {
+    "title": "WHO Reporting System for Pancreaticobiliary Cytopathology (1st edition, 2022/2023)",
+    "intro": "Seven-tier WHO reporting classification (Categories I–VII) integrating cytomorphology, cyst-fluid CEA / glucose / amylase chemistry, NGS molecular profiling and cell-block immunohistochemistry. Reference aid only (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "I. Insufficient / inadequate / non-diagnostic — GI contamination and acinar pitfalls",
+      "points": [
+       "Assigned when qualitative or quantitative limitations preclude lesion characterisation: acellular aspirates, obscuring blood or degeneration, pure gastrointestinal tract mucosal contamination, or normal acinar parenchyma only when targeting a discrete solid mass",
+       "Transgastric EUS picks up regular honeycomb sheets of gastric foveolar cells with apical mucin caps and thin wispy mucin; transduodenal EUS picks up flat enterocyte sheets bearing a crisp striated brush border with scattered Clear 'punched-out' goblet cells",
+       "Notice: acellular cyst fluid with thick colloid-like mucin, elevated CEA (>=192 ng/ml), low glucose (<50 mg/dl) or KRAS / GNAS mutation is diagnostic of a mucinous neoplasm (Category IV PaN-low), NOT Category I"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/duodenal_biopsy/foveolar_metaplasia_he.jpg",
+        "caption": "Gastric foveolar-type epithelium (mucosal reference): uniform tall columnar cells with pale apical neutral-mucin caps — a frequent benign contaminant on transgastric pancreatic body/tail EUS-FNA that mimics low-grade gastric-type IPMN (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_duodenitis_with_gastric_foveolar_metaplasia,_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/normal_duodenum_high.jpg",
+        "caption": "Duodenal absorptive villous epithelium (mucosal reference): cohesive columnar enterocytes with a crisp luminal brush border and interspersed goblet cells — the hallmark transduodenal EUS-FNA contaminant on pancreatic head/uncinate passes (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Duodenal_biopsy,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "II. Benign / negative for malignancy — normal ducts, pancreatitis and serous cystadenoma",
+      "points": [
+       "Benign ductal epithelium forms flat, cohesive monolayered 'honeycomb' sheets of evenly spaced uniform round-to-oval nuclei with smooth contours and fine chromatin; acinar cells form tight grape-like clusters with granular zymogen-rich cytoplasm",
+       "Acute pancreatitis yields chalky fat necrosis (saponified ghost adipocytes, calcific debris, neutrophils and foamy histiocytes); chronic and autoimmune pancreatitis show fibrotic ductulo-acinar atrophy or storiform lymphoplasmacytic fragments (confirm IgG4 on cell block)",
+       "WHO 2023 reclassifies Serous cystadenoma under Category II (Benign): watery non-viscous fluid (very low CEA <5 ng/ml, VHL alteration) with sparse bland glycogen-rich cuboidal clear cells (PAS positive, diastase-labile; alpha-inhibin positive). Pseudocyst shows proteinaceous debris, histiocytes, yellow haematoidin pigment and high amylase (>=250 U/L) without epithelial lining"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_adeno_vs_normal_200x.jpg",
+        "caption": "Pancreatic FNA comparison (Pap stain, x200): flat cohesive benign honeycomb ductal sheet with uniform, evenly spaced nuclei (right) contrasted directly against a disorganised ductal adenocarcinoma cluster with >4:1 anisonucleosis (left).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_FNA;_adenocarcinoma_vs._normal_ductal_epithelium_(200x).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fat_necrosis_pancreatitis.jpg",
+        "caption": "Acute pancreatitis with enzymatic fat necrosis: saponified anucleate ghost adipocytes surrounded by acute inflammatory exudate and foamy macrophages (H&E).",
+        "credit": "Patho, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tryptic_fat_tissue_necrosis_in_severe_pancreatitis,_HE_1.JPG"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/serous_cystadenoma_he.jpg",
+        "caption": "Pancreatic serous cystadenoma (WHO Category II Benign): microcystic locules lined by a single uniform layer of bland glycogen-rich cuboidal clear cells without mucin or atypia (H&E).",
+        "credit": "KGH, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_serous_cystadenoma_(1).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/serous_cystadenoma_high.jpg",
+        "caption": "Pancreatic serous cystadenoma (high power): uniform small round central nuclei and clear glycogenated cytoplasm lacking apical mucin caps (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreatic_serous_cystadenoma_-_very_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "III. Atypical — indeterminate ductal and stent-reactive atypia",
+      "points": [
+       "Cytoplasmic, nuclear or architectural atypia exceeding clearly reactive/reparative changes, yet insufficient qualitatively or quantitatively for PaN-low, PaN-high, Suspicious or Malignant",
+       "On bile duct and pancreatic duct brushings, indwelling stents, stones and primary sclerosing cholangitis induce nuclear enlargement, prominent nucleoli and mitotic activity; streaming polarity, smooth nuclear membranes, intraepithelial neutrophils and absence of single malignant cells favour reactive atypia"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_crowded_cluster.jpg",
+        "caption": "Crowded three-dimensional ductal epithelial group with nuclear overlapping and mild-to-moderate anisonucleosis — when scant or seen in an inflamed/stented background, classify cautiously under Category III (Atypical) or VI (Suspicious) according to severity (Diff-Quik).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558642382).jpg"
+       },
+       {
+        "src": "assets/reference/bile_duct_carcinoma/ebdc_bilin_dysplasia.jpg",
+        "caption": "Biliary epithelial dysplasia spectrum (histological correlate): pseudostratified columnar biliary epithelium with basal nuclear crowding requiring separation from stent-induced reactive atypia (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_Biliary_Intraepithelial_Neoplasia_of_the_Gallbladder_(51031106572).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "IV. Pancreaticobiliary neoplasm, low-risk / low-grade (PaN-low)",
+      "points": [
+       "Covers intraductal and cystic mucinous neoplasms with low-grade epithelial dysplasia (IPMN and MCN, low-grade) and low-grade biliary intraductal dysplasia (BilIN-1/2 / low-grade IPNB)",
+       "Thick colloid-like extracellular mucin (often containing degenerating mucinophages), positive string sign, cyst-fluid CEA >=192 ng/ml, intracystic glucose <50 mg/dl, or pathogenic KRAS / GNAS mutation establishes mucinous neoplastic lineage even when bland mucinous columnar sheets are sparse",
+       "Lacks high-grade cytological criteria: nuclei remain basally oriented and uniform without <12 um high-N:C tight clusters, irregular coarse chromatin or tumour necrosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_carcinoma/ipmn_gastric_type.jpg",
+        "caption": "Low-grade IPMN (gastric-type histological correlate, WHO PaN-low): papillary fronds lined by tall mucin-filled columnar cells with bland basally oriented nuclei and abundant luminal mucin (H&E).",
+        "credit": "Shibata et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intraductal_papillary_mucinous_neoplasm_types.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/mcn_ovarian_stroma.jpg",
+        "caption": "Low-grade mucinous cystic neoplasm (MCN correlate, WHO PaN-low): bland tall mucinous columnar lining (ovarian-type stroma is rarely sampled on FNA; correlate with body/tail cyst in a female patient, elevated CEA, low glucose and absence of GNAS mutation) (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Benign_pancreatic_mucinous_cystic_neoplasm_-_intermed_mag.jpg"
+       },
+       {
+        "src": "assets/reference/bile_duct_carcinoma/ebdc_bilin_dysplasia.jpg",
+        "caption": "Low-grade biliary intraepithelial neoplasia (BilIN-1/2 correlate, WHO PaN-low on ductal brushing): mild-to-moderate nuclear stratification with preserved surface polarity (H&E).",
+        "credit": "Ed Uthman, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Low-grade_Biliary_Intraepithelial_Neoplasia_of_the_Gallbladder_(51031106572).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "V. Pancreaticobiliary neoplasm, high-risk / high-grade (PaN-high)",
+      "points": [
+       "Identifies high-grade epithelial dysplasia in mucinous pancreatic cysts (IPMN / MCN with high-grade atypia, IOPN, ITPN) and high-grade biliary dysplasia / IPNB on ductal brushings",
+       "Defining cytological hallmark on cyst fluid: small (<12 um, smaller than a duodenal enterocyte) rounded atypical epithelial cells singly or in tight budding clusters with markedly increased N:C ratio, irregular nuclear membranes, hyperchromasia or pale parachromatin clearing, and background necrosis",
+       "Supported by high-risk late molecular alterations (TP53, SMAD4, CDKN2A, PIK3CA/PTEN) alongside KRAS/GNAS; cannot exclude an associated invasive carcinoma on cytology alone"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_carcinoma/ipmn_pancreatobiliary.jpg",
+        "caption": "High-grade IPMN (pancreatobiliary-type correlate, WHO PaN-high): complex micropapillary buds shedding small high-N:C rounded cuboidal cells with loss of polarity and hyperchromatic irregular nuclei (H&E).",
+        "credit": "Shibata et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatobiliary_intraductal_papillary_mucinous_neoplasm_in_the_pancreas.jpg"
+       },
+       {
+        "src": "assets/reference/gallbladder_carcinoma/gb_icpn_hgd.jpg",
+        "caption": "High-grade biliary intraductal papillary dysplasia (WHO PaN-high correlate): crowded arborising tufts with full-thickness nuclear stratification and severe nuclear atypia (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gallbladder_IntracysticPapillaryNeoplasm_HighGradeDysplasia_MP_PA.JPG"
+       },
+       {
+        "src": "assets/reference/gallbladder_carcinoma/biliary_ipn_papillary.jpg",
+        "caption": "Intraductal papillary neoplasm of the bile duct (IPNB correlate): papillary fronds projecting into a dilated bile duct lumen (H&E).",
+        "credit": "Sarahkayb, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:BileDuct_IntraductalPapillaryNeoplasm_MP_CTR.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VI. Suspicious for malignancy — quantitatively limited malignant cytomorphology",
+      "points": [
+       "Some or most cytological features of ductal adenocarcinoma, cholangiocarcinoma, PanNET, SPN or acinar cell carcinoma are present, but sparse cellularity, poor preservation, obscuring inflammation/stent reaction or well-differentiated morphology prevents an unequivocal Category VII call",
+       "Carries a very high risk of malignancy (80–95%), yet alerts clinicians to obtain confirmatory tissue or multidisciplinary consensus before commencing systemic neoadjuvant therapy"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_adeno_vs_normal_400x.jpg",
+        "caption": "High-power comparison (Pap stain, x400): atypical ductal cluster with nuclear crowding, irregular contours and 4:1 size variation (left) next to uniform benign honeycomb ductal epithelium (right) — if only rare such atypical groups are present, report under Category VI (Suspicious).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_FNA;_adenocarcinoma_vs._normal_ductal_epithelium_(400x)_(322383635).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_crowded_cluster.jpg",
+        "caption": "Dyscohesive three-dimensional pancreatic ductal cluster showing marked nuclear crowding and overlapping without overt necrosis (Diff-Quik).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558642382).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "VII. Malignant — PDAC, cholangiocarcinoma, PanNET, SPN and acinar cell carcinoma",
+      "points": [
+       "Ductal adenocarcinoma and cholangiocarcinoma: cellular aspirates/brushings with 'drunken honeycomb' sheets, loss of polarity, >=4:1 anisonucleosis within the same sheet, irregular angulated nuclear contours, parachromatin clearing, single intact malignant cells and necrosis; cell block shows SMAD4 (DPC4) loss (~55%) and/or aberrant p53 (~75%)",
+       "WHO 2023 classifies ALL Pancreatic neuroendocrine tumours (PanNET G1–G3) and Solid pseudopapillary neoplasms (SPN) under Category VII (Malignant) because of their metastatic potential — grade PanNET on cell-block Ki-67 when >=500 tumour cells are available"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_drunken_honeycomb.jpg",
+        "caption": "Pancreatic ductal adenocarcinoma FNA ('drunken honeycomb' sheet, Diff-Quik): uneven nuclear spacing, nuclear overlapping, loss of honeycomb order and prominent nucleoli.",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558060087).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_anisonucleosis.jpg",
+        "caption": "Pancreatic ductal adenocarcinoma FNA (Diff-Quik): striking >=4:1 anisonucleosis and irregular nuclear contours within a disorganised epithelial sheet.",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558642608).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_necrosis.jpg",
+        "caption": "Pancreatic ductal adenocarcinoma FNA (Diff-Quik): cohesive malignant glandular clusters dispersed in an abundant granular necrotic tumour diathesis.",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558642298).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pannet_pap.jpg",
+        "caption": "Pancreatic neuroendocrine tumour (PanNET, WHO Category VII Malignant) cytology: uniform round-to-oval nuclei with classic coarsely stippled 'salt-and-pepper' chromatin (Pap stain).",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_pancreatic_well-differentiated_neuroendocrine_tumor_with_salt-and-pepper_chromatin,_Pap_stain.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "benignDx",
+   "label": "Benign diagnosis",
+   "type": "select",
+   "options": [
+    "Benign ductal and acinar epithelium",
+    "Acute pancreatitis / fat necrosis",
+    "Chronic pancreatitis",
+    "Autoimmune pancreatitis",
+    "Pancreatic pseudocyst",
+    "Serous cystadenoma",
+    "Lymphoepithelial cyst",
+    "Intrapancreatic accessory spleen"
+   ],
+   "default": "Benign ductal and acinar epithelium",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "II. Benign / negative for malignancy"
+   }
+  },
+  {
+   "id": "panLowDx",
+   "label": "PaN-low diagnosis",
+   "type": "select",
+   "options": [
+    "Intraductal papillary mucinous neoplasm (IPMN) / mucinous cyst, low-grade",
+    "Mucinous cystic neoplasm (MCN), low-grade",
+    "Low-grade biliary intraductal / brushed dysplasia (BilIN-1/2)"
+   ],
+   "default": "Intraductal papillary mucinous neoplasm (IPMN) / mucinous cyst, low-grade",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "IV. Pancreaticobiliary neoplasm, low-risk / low-grade (PaN-low)"
+   }
+  },
+  {
+   "id": "panHighDx",
+   "label": "PaN-high diagnosis",
+   "type": "select",
+   "options": [
+    "Intraductal papillary mucinous neoplasm (IPMN) / mucinous cyst with high-grade epithelial atypia",
+    "Mucinous cystic neoplasm (MCN) with high-grade epithelial atypia",
+    "High-grade biliary dysplasia / intraductal papillary neoplasm (BilIN-3 / IPNB)"
+   ],
+   "default": "Intraductal papillary mucinous neoplasm (IPMN) / mucinous cyst with high-grade epithelial atypia",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "V. Pancreaticobiliary neoplasm, high-risk / high-grade (PaN-high)"
+   }
+  },
+  {
+   "id": "suspDx",
+   "label": "Suspicious for",
+   "type": "select",
+   "options": [
+    "Ductal adenocarcinoma",
+    "Cholangiocarcinoma",
+    "Pancreatic neuroendocrine tumour",
+    "Solid pseudopapillary neoplasm",
+    "Acinar cell carcinoma",
+    "Malignancy, type undetermined"
+   ],
+   "default": "Ductal adenocarcinoma",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "VI. Suspicious for malignancy"
+   }
+  },
+  {
+   "id": "malignantDx",
+   "label": "Malignant diagnosis",
+   "type": "select",
+   "options": [
+    "Ductal adenocarcinoma",
+    "Cholangiocarcinoma",
+    "Pancreatic neuroendocrine tumour (PanNET)",
+    "Pancreatic neuroendocrine carcinoma (PanNEC)",
+    "Solid pseudopapillary neoplasm",
+    "Acinar cell carcinoma",
+    "Pancreatoblastoma",
+    "Metastatic carcinoma",
+    "Lymphoma",
+    "Other malignancy"
+   ],
+   "default": "Ductal adenocarcinoma",
+   "group": "Category",
+   "showIf": {
+    "field": "category",
+    "is": "VII. Malignant"
+   },
+   "reference": {
+    "title": "WHO Category VII pancreaticobiliary malignancies and cell-block IHC",
+    "intro": "Cytomorphological and immunohistochemical discriminators separating pancreatic ductal adenocarcinoma / cholangiocarcinoma, PanNET, solid pseudopapillary neoplasm, acinar cell carcinoma and PanNEC (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Ductal adenocarcinoma and cholangiocarcinoma",
+      "points": [
+       "Disorganised 'drunken honeycomb' sheets and three-dimensional clusters with loss of nuclear polarity, >=4:1 anisonucleosis, irregular nuclear membranes with notches/grooves, parachromatin clearing, cytoplasmic mucin vacuoles and single intact malignant cells",
+       "Cell block supports malignancy when SMAD4 (DPC4) is lost (~55% of PDAC) or p53 shows aberrant diffuse overexpression / complete null staining (~75%)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_drunken_honeycomb.jpg",
+        "caption": "Pancreatic ductal adenocarcinoma FNA: drunken honeycomb sheet with haphazard nuclear spacing, overlapping and macronucleoli (Diff-Quik).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558060087).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_anisonucleosis.jpg",
+        "caption": "Pancreatic ductal adenocarcinoma FNA: marked >=4:1 nuclear size variation within a single epithelial sheet (Diff-Quik).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558642608).jpg"
+       },
+       {
+        "src": "assets/reference/bile_duct_carcinoma/ebdc_cholangioca_he.jpg",
+        "caption": "Cholangiocarcinoma (cell-block / tissue correlate): angulated malignant glands with pleomorphic hyperchromatic nuclei in desmoplastic stroma (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cholangiocarcinoma_-_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Pancreatic neuroendocrine tumour (PanNET, WHO G1–G3)",
+      "points": [
+       "Cellular smears of discohesive single cells, loose rosettes and pseudopapillary vascular-associated clusters of uniform plasmacytoid cells (eccentric round-to-oval nuclei, coarsely stippled 'salt-and-pepper' chromatin, finely granular amphophilic cytoplasm)",
+       "Confirm on cell block with synaptophysin, chromogranin A and INSM1 (plus SSTR2A and DAXX/ATRX); measure Ki-67 in hot spots (>=500 cells): G1 <3%, G2 3–20%, G3 >20%"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pannet_pap.jpg",
+        "caption": "Well-differentiated PanNET cytology (Pap stain): loose cluster of uniform neuroendocrine cells with crisp 'salt-and-pepper' chromatin.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_pancreatic_well-differentiated_neuroendocrine_tumor_with_salt-and-pepper_chromatin,_Pap_stain.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannet_salt_pepper_he.jpg",
+        "caption": "Well-differentiated PanNET (cell-block / tissue correlate): plasmacytoid tumour cells with eccentric eosinophilic cytoplasm and stippled chromatin (H&E).",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatic_well-differentiated_neuroendocrine_tumor_with_vesicular_and_salt-and-pepper_chromatin.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannet_synaptophysin.jpg",
+        "caption": "Synaptophysin IHC: strong diffuse cytoplasmic staining confirming neuroendocrine differentiation.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Synaptophysin_immunohistochemistry_of_neuroendocrine_tumor.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Solid pseudopapillary neoplasm (SPN)",
+      "points": [
+       "Classic young-female body/tail solid-cystic mass yielding branching papillary fronds with delicate metachromatic myxoid/hyalinised fibrovascular stalks, dispersed bland ovoid-to-cercariform cells, longitudinal nuclear grooves ('coffee-bean' nuclei) and PAS-D+ hyaline globules",
+       "Distinguish from PanNET (which can be synaptophysin-weakly positive in SPN!) by aberrant nuclear and cytoplasmic beta-catenin, LEF1, CD10 and PR positivity (chromogranin A negative; CTNNB1 exon 3 mutation)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_carcinoma/spn_he.jpg",
+        "caption": "Solid pseudopapillary neoplasm (cell-block / tissue correlate): monomorphic ovoid cells arranged radially as pseudopapillae around hyalinised fibrovascular stalks (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Solid_pseudopapillary_tumour_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/spn_beta_catenin.jpg",
+        "caption": "Beta-catenin IHC in solid pseudopapillary neoplasm: diffuse nuclear and cytoplasmic staining confirming CTNNB1-driven Wnt activation.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Beta-catenin_immunohistochemistry_in_solid_pseudopapillary_tumor.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Acinar cell carcinoma, PanNEC and non-ductal malignancies",
+      "points": [
+       "Acinar cell carcinoma: hypercellular aspirate of loose acinar/grape-like clusters and abundant bare nuclei in a clean-to-granular background; fragilePAS-D-resistant zymogen-rich cytoplasm and uniform round nuclei with a single prominent cherry-red central nucleolus (trypsin+, BCL10+; lacks normal ductal sheets)",
+       "PanNEC (small cell or large cell): high-grade neuroendocrine carcinoma with nuclear moulding, crush artefact, geographic necrosis, brisk mitoses, Ki-67 typically >55%, aberrant p53 and RB1 loss (retained DAXX/ATRX)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_carcinoma/acinar_cell_carcinoma.jpg",
+        "caption": "Pancreatic acinar cell carcinoma (cell-block / tissue correlate): acinar nests of cells with eosinophilic granular zymogen cytoplasm and prominent single central nucleoli (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acinar_cell_carcinoma_of_the_pancreas_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannec_small_cell.jpg",
+        "caption": "Small cell neuroendocrine carcinoma pattern: hyperchromatic high-N:C tumour cells with prominent nuclear moulding and apoptotic debris (H&E).",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_small_cell_carcinoma.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_net/pannec_large_cell.jpg",
+        "caption": "Large cell neuroendocrine carcinoma pattern: organoid sheets of large pleomorphic cells with prominent nucleoli, brisk mitoses and necrosis (H&E).",
+        "credit": "Yale Rosen, MD, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Large_cell_neuroendocrine_carcinoma_(5020526910).jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pannetGrade",
+   "label": "PanNET WHO grade (cell block)",
+   "type": "select",
+   "options": [
+    "Not graded on cytology",
+    "WHO Grade 1 (Ki-67 <3%)",
+    "WHO Grade 2 (Ki-67 3-20%)",
+    "WHO Grade 3 (Ki-67 >20%)"
+   ],
+   "default": "Not graded on cytology",
+   "group": "Category",
+   "showIf": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "category",
+        "is": "VII. Malignant"
+       },
+       {
+        "field": "malignantDx",
+        "is": "Pancreatic neuroendocrine tumour (PanNET)"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "field": "category",
+        "is": "VI. Suspicious for malignancy"
+       },
+       {
+        "field": "suspDx",
+        "is": "Pancreatic neuroendocrine tumour"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "otherMalignancy",
+   "label": "Primary site / other malignancy detail (optional)",
+   "type": "text",
+   "default": "",
+   "placeholder": "e.g. consistent with renal cell carcinoma primary / diffuse large B-cell lymphoma",
+   "group": "Category",
+   "showIf": {
+    "all": [
+     {
+      "field": "category",
+      "is": "VII. Malignant"
+     },
+     {
+      "field": "malignantDx",
+      "is": [
+       "Metastatic carcinoma",
+       "Other malignancy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "features",
+   "label": "Cytomorphological features",
+   "type": "multiselect",
+   "options": [
+    "Thick colloid-like extracellular mucin",
+    "Thin wispy mucin (possible gastric contaminant)",
+    "Mucinophages",
+    "Gastric foveolar / duodenal brush-border epithelium (contaminant)",
+    "Benign honeycomb ductal sheets",
+    "Benign acinar grape-like clusters",
+    "Glycogen-rich cuboidal clear cells",
+    "Yellow hematoidin pigment and histiocytes",
+    "Drunken honeycomb sheets with loss of polarity",
+    "Anisonucleosis (4:1 or greater nuclear size variation)",
+    "Single intact malignant cells",
+    "Small high-N:C atypical epithelial cells (<12 um)",
+    "Irregular nuclear membranes",
+    "Coarse chromatin or parachromatin clearing",
+    "Plasmacytoid cells with salt-and-pepper chromatin",
+    "Branching papillary fronds with myxoid fibrovascular stalks",
+    "Nuclear grooves",
+    "Necrosis",
+    "Mitoses"
+   ],
+   "default": [
+    "Benign honeycomb ductal sheets",
+    "Benign acinar grape-like clusters"
+   ],
+   "group": "Microscopy",
+   "reference": {
+    "title": "Pancreaticobiliary cytomorphology key — mucin, drunken honeycomb 4:1 atypia and solid neoplasms",
+    "intro": "Visual discriminator key for neoplastic mucin vs gastrointestinal contamination, the 4:1 drunken honeycomb criteria of PDAC, and PanNET vs solid pseudopapillary neoplasm (never printed).",
+    "columns": 2,
+    "groups": [
+     {
+      "heading": "Neoplastic mucin and IPMN / MCN epithelium vs gastrointestinal contamination",
+      "points": [
+       "Neoplastic mucin (IPMN / MCN) is thick, dense and 'colloid-like' with sharp edges and entrapped degenerating mucinophages; thin watery/wispy mucin containing naked nuclei or regular foveolar sheets on transgastric EUS may be gastric contamination",
+       "High-grade mucinous cysts (PaN-high) shed tight clusters and single small (<12 um) rounded high-N:C atypical cells with irregular nuclear contours and necrosis"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_carcinoma/ipmn_gastric_type.jpg",
+        "caption": "Low-grade mucinous neoplastic epithelium (IPMN correlate): tall mucin-rich columnar cells with uniform basal nuclei (H&E).",
+        "credit": "Shibata et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_intraductal_papillary_mucinous_neoplasm_types.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/ipmn_pancreatobiliary.jpg",
+        "caption": "High-grade mucinous epithelial atypia (PaN-high IPMN correlate): small high-N:C cuboidal cells budding from complex micropapillae (H&E).",
+        "credit": "Shibata et al., Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatobiliary_intraductal_papillary_mucinous_neoplasm_in_the_pancreas.jpg"
+       },
+       {
+        "src": "assets/reference/duodenal_biopsy/foveolar_metaplasia_he.jpg",
+        "caption": "Benign gastric foveolar epithelium (transgastric EUS contaminant mimic): uniform apical mucin caps without nuclear irregularity — correlate with cyst CEA, glucose and KRAS/GNAS before calling PaN-low (H&E).",
+        "credit": "CoRus13, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acute_duodenitis_with_gastric_foveolar_metaplasia,_high_mag.jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Drunken honeycomb sheets and 4:1 anisonucleosis in ductal adenocarcinoma",
+      "points": [
+       "Benign ductal epithelium forms flat monolayered honeycomb sheets with equidistant uniform nuclei; well-differentiated PDAC shows 'drunken honeycomb' sheets with uneven nuclear spacing, focal nuclear overlap, >=4:1 nuclear size variation within a single sheet, irregular nuclear contours and parachromatin clearing"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_adeno_vs_normal_200x.jpg",
+        "caption": "Side-by-side pancreatic FNA comparison (Pap stain, x200): malignant ductal cluster with 4:1 anisonucleosis (left) vs benign evenly spaced honeycomb ductal sheet (right).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_FNA;_adenocarcinoma_vs._normal_ductal_epithelium_(200x).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_adeno_vs_normal_400x.jpg",
+        "caption": "High-power pancreatic FNA comparison (Pap stain, x400): coarse irregular chromatin and 4:1 nuclear enlargement in PDAC (left) vs crisp uniform honeycomb ductal cells (right).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pancreas_FNA;_adenocarcinoma_vs._normal_ductal_epithelium_(400x)_(322383635).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_drunken_honeycomb.jpg",
+        "caption": "Well-differentiated PDAC 'drunken honeycomb' sheet (Diff-Quik): loss of equidistant honeycomb polarity with overlapping nuclei and macronucleoli.",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558060087).jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pdac_necrosis.jpg",
+        "caption": "PDAC FNA with necrotic background: malignant epithelial clusters set in granular tumour necrosis (Diff-Quik).",
+        "credit": "Ed Uthman, MD, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Adenocarcinoma_of_Pancreas,_FNA_(5558642298).jpg"
+       }
+      ]
+     },
+     {
+      "heading": "Plasmacytoid salt-and-pepper PanNET vs myxoid papillary solid pseudopapillary neoplasm",
+      "points": [
+       "PanNET: dispersed plasmacytoid cells with eccentric round nuclei, coarsely stippled 'salt-and-pepper' chromatin and synaptophysin / chromogranin A / INSM1 positivity",
+       "Solid pseudopapillary neoplasm (SPN): branching myxoid/hyalinised fibrovascular stalks lined by bland grooved ovoid cells with nuclear beta-catenin, LEF1, CD10 and PR positivity (chromogranin A negative)"
+      ],
+      "images": [
+       {
+        "src": "assets/reference/pancreas_biliary_fna/fna_pannet_pap.jpg",
+        "caption": "PanNET cytology (Pap stain): coarsely stippled 'salt-and-pepper' neuroendocrine chromatin.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cytology_of_pancreatic_well-differentiated_neuroendocrine_tumor_with_salt-and-pepper_chromatin,_Pap_stain.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/spn_he.jpg",
+        "caption": "Solid pseudopapillary neoplasm: pseudopapillary fronds with delicate fibrovascular stalks and uniform bland ovoid nuclei (H&E).",
+        "credit": "Nephron, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Solid_pseudopapillary_tumour_-_high_mag.jpg"
+       },
+       {
+        "src": "assets/reference/pancreas_carcinoma/spn_beta_catenin.jpg",
+        "caption": "Solid pseudopapillary neoplasm: diffuse nuclear beta-catenin positivity separating SPN from PanNET.",
+        "credit": "Mikael Häggström, MD, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Beta-catenin_immunohistochemistry_in_solid_pseudopapillary_tumor.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "additionalFindings",
+   "label": "Additional findings (free text, appended to microscopy)",
+   "type": "textarea",
+   "default": "",
+   "group": "Microscopy",
+   "placeholder": "e.g. Scattered foamy macrophages and background lymphocytes are noted"
+  },
+  {
+   "id": "stringSign",
+   "label": "Cyst fluid string sign / viscosity",
+   "type": "select",
+   "options": [
+    "Not assessed",
+    "Positive (viscous / mucinous)",
+    "Negative (watery / non-viscous)"
+   ],
+   "default": "Not assessed",
+   "group": "Cyst fluid & molecular",
+   "showIf": {
+    "any": [
+     {
+      "field": "lesionType",
+      "is": "Cystic lesion"
+     },
+     {
+      "field": "specimenType",
+      "is": "Pancreatic cyst fluid (EUS-FNA)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cystCea",
+   "label": "Cyst fluid CEA (ng/ml)",
+   "type": "number",
+   "default": "",
+   "placeholder": "e.g. 480",
+   "group": "Cyst fluid & molecular",
+   "help": "Elevated cyst-fluid CEA (>=192 ng/ml) supports a mucinous cyst (IPMN / MCN); very low CEA (<5 ng/ml) favours serous cystadenoma or pseudocyst.",
+   "showIf": {
+    "any": [
+     {
+      "field": "lesionType",
+      "is": "Cystic lesion"
+     },
+     {
+      "field": "specimenType",
+      "is": "Pancreatic cyst fluid (EUS-FNA)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cystGlucose",
+   "label": "Cyst fluid glucose (mg/dl)",
+   "type": "number",
+   "default": "",
+   "placeholder": "e.g. 28",
+   "group": "Cyst fluid & molecular",
+   "help": "Low intracystic glucose (<50 mg/dl) supports mucinous differentiation (IPMN / MCN) with high sensitivity.",
+   "showIf": {
+    "any": [
+     {
+      "field": "lesionType",
+      "is": "Cystic lesion"
+     },
+     {
+      "field": "specimenType",
+      "is": "Pancreatic cyst fluid (EUS-FNA)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cystAmylase",
+   "label": "Cyst fluid amylase (U/L)",
+   "type": "number",
+   "default": "",
+   "placeholder": "e.g. 2500",
+   "group": "Cyst fluid & molecular",
+   "help": "Amylase <250 U/L virtually excludes pancreatic pseudocyst; high amylase occurs in pseudocysts and duct-communicating IPMNs.",
+   "showIf": {
+    "any": [
+     {
+      "field": "lesionType",
+      "is": "Cystic lesion"
+     },
+     {
+      "field": "specimenType",
+      "is": "Pancreatic cyst fluid (EUS-FNA)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cystMolecular",
+   "label": "Molecular profiling (NGS / PCR)",
+   "type": "select",
+   "options": [
+    "Not performed",
+    "Pending",
+    "KRAS mutation detected",
+    "GNAS mutation detected",
+    "KRAS and GNAS mutations detected",
+    "KRAS / GNAS with high-risk TP53, SMAD4, CDKN2A or PIK3CA alteration",
+    "VHL alteration detected",
+    "CTNNB1 mutation detected",
+    "MEN1, DAXX or ATRX alteration detected",
+    "No pathogenic alteration detected"
+   ],
+   "default": "Not performed",
+   "group": "Cyst fluid & molecular"
+  },
+  {
+   "id": "pbIhc",
+   "label": "Cell-block immunohistochemistry",
+   "type": "multiselect",
+   "options": [
+    "SMAD4 (DPC4) loss",
+    "p53 aberrant (overexpression or null)",
+    "INSM1 / synaptophysin / chromogranin A positive",
+    "Beta-catenin nuclear positive (with CD10 / LEF1)",
+    "Trypsin / BCL10 positive",
+    "IgG4-rich plasma cells",
+    "CD68 / CD8 littoral-cell positive (accessory spleen)"
+   ],
+   "default": [],
+   "group": "Ancillary"
+  },
+  {
+   "id": "ki67Pct",
+   "label": "Cell-block Ki-67 (%)",
+   "type": "number",
+   "default": "",
+   "placeholder": "e.g. 2",
+   "group": "Ancillary"
+  },
+  {
+   "id": "ancillary",
+   "label": "Other ancillary / FISH / special stains (same paragraph)",
+   "type": "textarea",
+   "default": "",
+   "group": "Ancillary",
+   "placeholder": "e.g. PAS stain (diastase-labile) highlights abundant intracytoplasmic glycogen in the cuboidal cyst-lining cells"
+  }
+ ],
+ "snippets": [
+  {
+   "id": "pb_rom_i",
+   "label": "Risk of malignancy & management: WHO I (Non-diagnostic)",
+   "auto": {
+    "field": "category",
+    "is": "I. Insufficient / inadequate / non-diagnostic"
+   },
+   "text": "An insufficient / non-diagnostic result (WHO Pancreaticobiliary Category I) carries an estimated risk of malignancy of 5-25% for solid lesions and does not exclude neoplasia. Correlation with EUS / cross-sectional imaging and repeat sampling is suggested if clinical suspicion persists."
+  },
+  {
+   "id": "pb_rom_iii",
+   "label": "Risk of malignancy & management: WHO III (Atypical)",
+   "auto": {
+    "field": "category",
+    "is": "III. Atypical"
+   },
+   "text": "An atypical result (WHO Pancreaticobiliary Category III) carries an estimated risk of malignancy of 30-40% on pancreatic EUS-FNA (and up to 60% on biliary brushing). Multidisciplinary correlation with imaging and repeat sampling or ancillary testing is advised."
+  },
+  {
+   "id": "pb_stent_iii",
+   "label": "Biliary / ductal brushing reactive stent caveat",
+   "auto": {
+    "all": [
+     {
+      "field": "category",
+      "is": "III. Atypical"
+     },
+     {
+      "field": "specimenType",
+      "is": [
+       "Bile duct brushing",
+       "Pancreatic duct brushing"
+      ]
+     }
+    ]
+   },
+   "text": "Indwelling biliary stenting, cholangitis or calculus disease can induce marked reactive epithelial atypia on ductal brushings; correlation with clinical and cholangiographic findings is recommended."
+  },
+  {
+   "id": "pb_rom_iv",
+   "label": "Risk of malignancy & management: WHO IV (PaN-low)",
+   "auto": {
+    "field": "category",
+    "is": "IV. Pancreaticobiliary neoplasm, low-risk / low-grade (PaN-low)"
+   },
+   "text": "Pancreaticobiliary neoplasm, low-risk / low-grade (WHO Category IV, PaN-low) carries a low estimated risk of high-grade dysplasia or invasive malignancy (5-20%). Conservative surveillance versus surgical management should be guided by multidisciplinary correlation with cyst size, ductal dilatation and mural nodules."
+  },
+  {
+   "id": "pb_rom_v",
+   "label": "Risk of malignancy & management: WHO V (PaN-high)",
+   "auto": {
+    "field": "category",
+    "is": "V. Pancreaticobiliary neoplasm, high-risk / high-grade (PaN-high)"
+   },
+   "text": "Pancreaticobiliary neoplasm, high-risk / high-grade (WHO Category V, PaN-high) carries a high estimated risk of high-grade dysplasia or associated invasive carcinoma (60-95%). Surgical consultation and multidisciplinary review are recommended."
+  },
+  {
+   "id": "pb_rom_vi",
+   "label": "Risk of malignancy & management: WHO VI (Suspicious)",
+   "auto": {
+    "field": "category",
+    "is": "VI. Suspicious for malignancy"
+   },
+   "text": "A suspicious for malignancy result (WHO Pancreaticobiliary Category VI) carries an estimated risk of malignancy of 80-95%, but falls short in cellularity or preservation for an unequivocal malignant diagnosis. Multidisciplinary correlation, repeat tissue acquisition or surgical management is advised before initiating definitive systemic therapy."
+  }
+ ],
+ "example": {
+  "caseTitle": "",
+  "options": {
+   "includeHeader": false,
+   "macro": true
+  },
+  "parts": [
+   {
+    "label": "A",
+    "values": {
+     "specimenType": "Pancreas EUS-FNA",
+     "specimenName": "head mass",
+     "lesionType": "Solid mass",
+     "giRoute": "Transduodenal",
+     "smearsAir": 2,
+     "smearsAlc": 2,
+     "rinse": "Blood-stained",
+     "lbc": false,
+     "cytospin": 1,
+     "cellBlock": 1,
+     "adequacy": "Adequate",
+     "category": "VII. Malignant",
+     "malignantDx": "Ductal adenocarcinoma",
+     "features": [
+      "Drunken honeycomb sheets with loss of polarity",
+      "Anisonucleosis (4:1 or greater nuclear size variation)",
+      "Single intact malignant cells",
+      "Irregular nuclear membranes",
+      "Necrosis"
+     ],
+     "pbIhc": [
+      "SMAD4 (DPC4) loss",
+      "p53 aberrant (overexpression or null)"
+     ],
+     "additionalFindings": "",
+     "ancillary": ""
+    }
+   }
+  ]
+ }
+}

@@ -58,6 +58,13 @@
       {
         "field": "site",
         "from": "detail"
+      },
+      {
+        "field": "site",
+        "from": "text",
+        "strip": "\\b(?:lung|pulmonary|bronch(?:us|ial)?|transbronchial|endobronchial|tbb|tblb|ebb|ebus|tbna|needle|core|trucut|tru-cut|ct-?guided|biops(?:y|ies)|bx|specimen|others?)\\b",
+        "lower": true,
+        "unless": "^(?:biops(?:y|ies)|tissue|fragments?|mucosa|lesion|mass|nodule)$"
       }
     ]
   },

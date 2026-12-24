@@ -5119,6 +5119,86 @@ await check('Layout-B Slide-over Subspecialty Algorithmic Drawers Wave 2: Dermat
   }
 });
 
+await check('Layout-B Slide-over Cytopathology & FNA Algorithmic Drawers Wave 3: Thyroid (Bethesda 2023), Salivary (Milan 2023), Breast (IAC Yokohama), Pancreaticobiliary (WHO 2023), Lymph Node (Sydney), Urine (Paris 2.0), Effusion (TIS/IMIG), and Respiratory (PSC)', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+  const tab = await ctx.newPage();
+  const tabErrors = [];
+  tab.on('pageerror', (e) => tabErrors.push(e.message));
+  tab.on('console', (m) => { if (m.type() === 'error') tabErrors.push(m.text()); });
+
+  try {
+    await tab.goto(`http://localhost:${PORT}/index.html`);
+    await tab.waitForSelector('#report-blocks .block', { timeout: 15000 });
+
+    for (const spec of [
+      { id: 'thyroid_fna', badge: 'Bethesda 2023 Thyroid FNA', drawerPrefix: 'Bethesda 2023' },
+      { id: 'salivary_fna', badge: 'Milan 2nd Ed. Salivary FNA', drawerPrefix: 'Milan' },
+      { id: 'breast_fna', badge: 'IAC Yokohama Breast FNA', drawerPrefix: 'Yokohama' },
+      { id: 'pancreas_biliary_fna', badge: 'WHO 2023 Pancreaticobiliary FNA', drawerPrefix: 'Pancreaticobiliary' },
+      { id: 'lymph_node_fna', badge: 'WHO / Sydney Lymph Node FNA', drawerPrefix: 'Sydney' },
+      { id: 'urine_cytology', badge: 'Paris System 2.0 Urine', drawerPrefix: 'Paris System 2.0' },
+      { id: 'effusion_cytology', badge: 'TIS Serous Fluid & IMIG/CUP', drawerPrefix: 'TIS Serous Fluid' },
+      { id: 'respiratory_cytology', badge: 'WHO / PSC Respiratory Cytology', drawerPrefix: 'Respiratory Cytology' },
+    ]) {
+      await tab.locator('select.part-template').first().selectOption(spec.id);
+      const algoBtn = tab.locator(`#btn-part-algorithm[title*="${spec.badge}"]`);
+      await algoBtn.waitFor({ state: 'visible', timeout: 10000 });
+      assert(await tab.locator('#cns-algo-drawer').isHidden(), `${spec.id}: drawer must start closed so Live Report is visible`);
+      assert(await tab.locator('.cns-algo-strip').isVisible(), `${spec.id}: top .cns-algo-strip missing`);
+
+      // Open drawer via Algorithm button -> docks over #report while #part-panel stays stationary & visible
+      await algoBtn.click();
+      await tab.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
+      assert(await tab.locator('#report.is-cns-drawer-open').count() === 1, `${spec.id}: #report missing is-cns-drawer-open`);
+      assert(await tab.locator('#part-panel').isVisible(), `${spec.id}: middle Histology form must stay visible alongside Layout-B drawer`);
+      const badgeTxt = await tab.locator('#cns-algo-drawer .cns-algo-badge').innerText();
+      assert(badgeTxt.toLowerCase().includes(spec.drawerPrefix.toLowerCase()), `${spec.id}: unexpected badge "${badgeTxt}"`);
+
+      // Click first Funnel quick-pill if present -> mutates form state cleanly
+      const firstPill = tab.locator('#cns-algo-drawer .cns-step-card .cns-quick-pill').first();
+      if (await firstPill.count()) {
+        await firstPill.click();
+        await tab.waitForTimeout(150);
+      }
+
+      // Switch to Matrix tab -> Choose entity updates form & marks card active
+      await tab.locator('#cns-algo-drawer [data-algo-tab="matrix"]').click();
+      await tab.waitForSelector('#cns-algo-drawer .cns-matrix-card', { timeout: 5000 });
+      const chooseBtn = tab.locator('#cns-algo-drawer .cns-matrix-card .cns-choose-entity').first();
+      await chooseBtn.click();
+      await tab.waitForTimeout(150);
+      assert(await tab.locator('#cns-algo-drawer .cns-matrix-card.is-selected').count() >= 1, `${spec.id}: Matrix card did not become selected`);
+
+      // Open embedded Atlas Plates via View plates (N) -> and return cleanly
+      const platePill = tab.locator('#cns-algo-drawer .cns-plate-pill').first();
+      assert(await platePill.count() >= 1, `${spec.id}: expected View plates (N) pill in Matrix`);
+      await platePill.click();
+      await tab.waitForSelector('#cns-algo-drawer .cns-embedded-atlas .ref-figure', { timeout: 5000 });
+      await tab.locator('#cns-algo-drawer .cns-atlas-back').click();
+      await tab.waitForSelector('#cns-algo-drawer .cns-matrix-card', { timeout: 5000 });
+
+      // Queue Hold if available -> sets part on hold with pending stains/reasons
+      const holdBtn = tab.locator('#btn-cns-queue-hold');
+      if (await holdBtn.count()) {
+        await holdBtn.click();
+        await tab.waitForTimeout(200);
+        assert(await tab.locator('.part-hold-bar').isVisible(), `${spec.id}: Queue Hold did not activate .part-hold-bar`);
+      }
+
+      // Escape closes drawer and restores Live Report (and single-paragraph cytology microscopy stays clean)
+      await tab.keyboard.press('Escape');
+      await tab.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+      assert(await tab.locator('#report-blocks .block').first().isVisible(), `${spec.id}: Live Report did not return on Escape`);
+    }
+
+    const fatalTabErrors = tabErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
+    assert(fatalTabErrors.length === 0, `Wave-3 cytopathology algorithm drawers console errors: ${fatalTabErrors.join(' | ')}`);
+    return 'All 8 Wave-3 FNA & Cytopathology Layout-B drawers verified (Thyroid Bethesda 2023, Salivary Milan 2023, Breast IAC Yokohama, Pancreaticobiliary WHO 2023, Lymph Node Sydney, Urine Paris 2.0, Effusion TIS/IMIG, Respiratory PSC)';
+  } finally {
+    await ctx.close();
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

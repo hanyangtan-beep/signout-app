@@ -189,12 +189,12 @@ await check('start-up: the first report arrives in a few rounds of requests on a
   return `median ${median} ms at ${DELAY} ms a request (about ${rounds} rounds), ${requests} requests by then`;
 });
 
-await check('subspecialty algorithm chunks load only when their forms open, and all 12 Layout-B drawers work', async () => {
+await check('subspecialty algorithm chunks load only when their forms open, and all 20 Layout-B drawers work', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   const errors = watch(page);
   const asked = [];
-  const ALGO_CHUNK_RE = /^chunks\/(cns|algodrawer|lymphomaalgo|softtissuealgo|renalalgo|liveralgo|skinalgo|cupalgo|bonealgo|salivaryalgo)/;
+  const ALGO_CHUNK_RE = /^chunks\/(cns|algodrawer|lymphomaalgo|softtissuealgo|renalalgo|liveralgo|skinalgo|cupalgo|bonealgo|salivaryalgo|fnaalgo|cytoalgo|breastfnaalgo|pancreasfnaalgo)/;
   page.on('request', (r) => asked.push(pathOf(new URL(r.url()).pathname)));
   await page.goto('http://localhost:8742/');
   await ready(page);
@@ -214,6 +214,14 @@ await check('subspecialty algorithm chunks load only when their forms open, and 
     ['bone_tumour', 'WHO 5e / AJCC 8th Bone'],
     ['salivary_carcinoma', 'WHO 5e / AJCC 9th Salivary Ca'],
     ['salivary_benign', 'WHO 5e Salivary Benign & Triage'],
+    ['thyroid_fna', 'Bethesda 2023 Thyroid FNA'],
+    ['salivary_fna', 'Milan 2nd Ed. Salivary FNA'],
+    ['breast_fna', 'IAC Yokohama Breast FNA'],
+    ['pancreas_biliary_fna', 'WHO 2023 Pancreaticobiliary FNA'],
+    ['lymph_node_fna', 'WHO / Sydney Lymph Node FNA'],
+    ['urine_cytology', 'Paris System 2.0 Urine'],
+    ['effusion_cytology', 'TIS Serous Fluid & IMIG/CUP'],
+    ['respiratory_cytology', 'WHO / PSC Respiratory Cytology'],
   ]) {
     await page.locator('select.part-template').first().selectOption(tplId);
     const algoBtn = page.locator(`#btn-part-algorithm[title*="${badge}"]`);
@@ -225,11 +233,11 @@ await check('subspecialty algorithm chunks load only when their forms open, and 
     await page.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
   }
   const late = [...new Set(asked.filter((p) => ALGO_CHUNK_RE.test(p)))];
-  assert(late.length >= 10, `Algorithm chunks after opening all 12 forms & drawers: ${late.join(', ') || 'none'}`);
+  assert(late.length >= 14, `Algorithm chunks after opening all 20 forms & drawers: ${late.join(', ') || 'none'}`);
   const fatal = fatalErrors(errors);
   await ctx.close();
   assert(!fatal.length, `console errors:\n${fatal.slice(0, 5).join('\n')}`);
-  return `${late.length} algorithm chunks fetched lazily across 12 subspecialty workstations`;
+  return `${late.length} algorithm chunks fetched lazily across 20 subspecialty & cytopathology workstations`;
 });
 
 await check('suggest a change opens its pre-filled form from the header and from a part, with the build id', async () => {

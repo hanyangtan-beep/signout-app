@@ -1,0 +1,18 @@
+{
+  "templateId": "breast_fna",
+  "values": {
+    "side": "Left",
+    "specimenName": "2 o'clock nodule",
+    "procedure": "Ultrasound-guided fine needle aspiration",
+    "clinicalPresentation": "Solid mass / nodule",
+    "adequacy": "Adequate",
+    "category": "C2. Benign",
+    "benignDx": "Fibroadenoma",
+    "features": [
+      "Cohesive monolayered / staghorn ductal sheets",
+      "Numerous bare bipolar oval myoepithelial nuclei",
+      "Fibromyxoid stromal fragments"
+    ]
+  },
+  "report": "Breast, left, 2 o'clock nodule, ultrasound-guided fine needle aspiration\n\nReceived are two air-dried and two alcohol-fixed smears and a needle rinse (blood-stained), processed as cytospin (1 slide) and cell block (1 block).\n\nThe smears (4 slides), cytospin (1 slide) and cell block (1 slide) are adequate for evaluation and show cohesive monolayered and branching staghorn sheets of uniform ductal epithelial cells, numerous bare bipolar oval myoepithelial nuclei in the background and fibromyxoid stromal fragments. Features are those of a fibroadenoma.\n\nBREAST, left, 2 o'clock nodule, ultrasound-guided fine needle aspiration - FIBROADENOMA (IAC Yokohama C2: Benign)\n\nA benign result (IAC Yokohama C2) carries an estimated risk of malignancy of 1.4-2.3%. Correlation with clinical and imaging findings (triple assessment) is recommended; if discordant with clinical or radiological suspicion, ultrasound-guided core needle biopsy is advised."
+}
