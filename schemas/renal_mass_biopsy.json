@@ -1,0 +1,1088 @@
+{
+  "id": "renal_mass_biopsy",
+  "version": "2026.12",
+  "name": "Renal biopsy (mass / neoplastic)",
+  "shortName": "Kidney · targeted mass biopsy",
+  "label": "Kidney (mass)",
+  "organ": "KIDNEY",
+  "system": "GU",
+  "kind": "biopsy",
+  "rank": 56.5,
+  "aliases": [
+    "rmb",
+    "renal mass",
+    "kidney mass",
+    "renal tumour biopsy",
+    "renal tumor biopsy",
+    "RCC biopsy",
+    "oncocytoma biopsy",
+    "AML biopsy",
+    "Bosniak",
+    "targeted renal biopsy"
+  ],
+  "specimenNoun": "biopsy",
+  "maxParts": 6,
+  "defaultParts": 1,
+  "generator": "renal_mass_biopsy",
+  "style": {
+    "british": true
+  },
+  "caseFields": [],
+  "partDefaults": [],
+  "options": [
+    {
+      "$use": "includeHeader"
+    }
+  ],
+  "source": {
+    "template": "WHO Classification of Urinary and Male Genital Tumours, 5th edition (2022); GUPS 2021 renal mass biopsy consensus; RCPath G099 (V3, Sept 2024); CAP Kidney 4.3.0.0.",
+    "url": "https://tumourclassification.iarc.who.int/"
+  },
+  "match": {
+    "site": [
+      "kidney",
+      "renal"
+    ],
+    "procedure": [
+      "biopsy",
+      "biopsies",
+      "core",
+      "cores",
+      "needle",
+      "tru-cut",
+      "trucut"
+    ],
+    "clinical": [
+      "renal mass",
+      "kidney mass",
+      "renal tumour",
+      "renal tumor",
+      "kidney tumour",
+      "kidney tumor",
+      "RCC",
+      "renal cell carcinoma",
+      "oncocytoma",
+      "angiomyolipoma",
+      "AML",
+      "Bosniak"
+    ],
+    "gate": "^(?=[\\s\\S]*\\b(?:biops(?:y|ies)|bx|cores?|needle|tru-?cut|trucut)\\b)(?=[\\s\\S]*(?:\\b(?:mass(?:es)?|lesions?|nodules?|SOL|RCC|renal\\s+cell\\s+carcinoma|carcinoma|tumou?rs?|neoplasm\\w*|oncocytoma|angiomyolipoma|AML|Bosniak|targeted|(?:upper|mid|lower|inter)\\s*-?\\s*pole)\\b|\\?\\s*(?:RCC|ca|carcinoma|tumou?r|oncocytoma|AML)\\b))(?![\\s\\S]*\\b(?:nephrectomy|nephroureterectomy|resection|explant|native|allograft|transplant|medical|nephrotic|nephritic|proteinuria|glomerulonephritis|Banff|rejection|donor|FNA|aspirat\\w*|cytology|frozen|FS|pelvis|ureter)\\b)",
+    "exclude": [
+      "nephrectomy",
+      "nephroureterectomy",
+      "resection",
+      "explant",
+      "native",
+      "allograft",
+      "transplant",
+      "medical",
+      "nephrotic",
+      "nephritic",
+      "proteinuria",
+      "glomerulonephritis",
+      "Banff",
+      "rejection",
+      "donor",
+      "FNA",
+      "aspirate",
+      "aspiration",
+      "cytology",
+      "frozen",
+      "FS",
+      "ureter",
+      "renal pelvis"
+    ],
+    "bias": 2,
+    "fill": [
+      {
+        "field": "side",
+        "from": "side"
+      },
+      {
+        "field": "specimenName",
+        "from": "detail",
+        "lower": true,
+        "unless": "^(?:(?:left|right)\\s+)?(?:kidney|renal|biops(?:y|ies)|core|needle|core biopsy|needle biopsy|\\?.*)$"
+      },
+      {
+        "field": "specimenName",
+        "from": "text",
+        "strip": "\\b(?:left|right|lt|rt|kidney|renal|core|cores|needle|trucut|tru-cut|ct-?guided|us-?guided|ultrasound|guided|biops(?:y|ies)|bx|specimen|others?)\\b|\\(?\\?.*",
+        "lower": true,
+        "unless": "^(?:biops(?:y|ies)|core|needle|tissue|fragments?|\\?.*)$"
+      }
+    ]
+  },
+  "fields": [
+    {
+      "id": "side",
+      "label": "Side",
+      "group": "Specimen",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Left",
+        "Right"
+      ],
+      "default": "Not specified"
+    },
+    {
+      "id": "specimenName",
+      "label": "Site as received",
+      "group": "Specimen",
+      "type": "text",
+      "default": "",
+      "placeholder": "e.g. lower pole mass, mid-pole lesion",
+      "help": "Polar or lesion detail without \"kidney\" or \"biopsy\" — heads the diagnosis line."
+    },
+    {
+      "id": "biopsyType",
+      "label": "Sampling method",
+      "group": "Specimen",
+      "type": "select",
+      "options": [
+        "Needle core biopsy",
+        "CT-guided core biopsy",
+        "Ultrasound-guided core biopsy"
+      ],
+      "default": "Needle core biopsy"
+    },
+    {
+      "id": "cores",
+      "label": "Number of cores",
+      "group": "Specimen",
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "default": ""
+    },
+    {
+      "id": "coreLength",
+      "label": "Aggregate core length (mm)",
+      "group": "Specimen",
+      "type": "number",
+      "min": 1,
+      "max": 200,
+      "default": ""
+    },
+    {
+      "id": "adequacy",
+      "label": "Adequacy",
+      "group": "Specimen",
+      "type": "select",
+      "options": [
+        "Adequate (lesional tissue present)",
+        "Limited lesional tissue",
+        "Non-diagnostic — non-lesional renal parenchyma only",
+        "Non-diagnostic — necrotic / fibrous / blood only"
+      ],
+      "default": "Adequate (lesional tissue present)"
+    },
+    {
+      "id": "dx",
+      "label": "Diagnosis / entity",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "Clear cell renal cell carcinoma",
+        "Papillary renal cell carcinoma",
+        "Chromophobe renal cell carcinoma",
+        "Clear cell papillary renal cell tumour",
+        "Mucinous tubular and spindle cell carcinoma",
+        "Tubulocystic renal cell carcinoma",
+        "Eosinophilic solid and cystic renal cell carcinoma",
+        "Acquired cystic disease-associated renal cell carcinoma",
+        "Collecting duct carcinoma",
+        "Renal cell carcinoma, NOS / unclassified",
+        "Low-grade oncocytic renal neoplasm, favour renal oncocytoma",
+        "Low-grade oncocytic renal neoplasm, favour chromophobe RCC",
+        "Oncocytic renal neoplasm of low malignant potential, not further classified",
+        "Renal oncocytoma (definitive)",
+        "TFE3-rearranged renal cell carcinoma",
+        "TFEB-altered renal cell carcinoma",
+        "FH-deficient renal cell carcinoma",
+        "SDH-deficient renal cell carcinoma",
+        "SMARCB1-deficient renal medullary carcinoma",
+        "ALK-rearranged renal cell carcinoma",
+        "ELOC-mutated renal cell carcinoma",
+        "Angiomyolipoma",
+        "Metanephric adenoma",
+        "Mixed epithelial and stromal tumour (MEST)",
+        "Invasive urothelial carcinoma involving renal parenchyma",
+        "Metastatic carcinoma / malignancy",
+        "Lymphoma / haematolymphoid infiltrate",
+        "Xanthogranulomatous pyelonephritis",
+        "Non-lesional renal parenchyma only",
+        "Necrotic / fibrous tissue only",
+        "Other (specify)"
+      ],
+      "default": "Clear cell renal cell carcinoma",
+      "reference": {
+        "title": "Renal mass biopsy — WHO 5th ed. differential atlas",
+        "intro": "Built-in open-licence reference plates (automatically overlaid by your private Drive ExpertPath/WHO Reference Atlas when signed in). Never printed.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Clear cell renal cell carcinoma",
+            "points": [
+              "Nested / alveolar polygonal cells with optically clear cytoplasm and delicate arborising capillary network.",
+              "IHC: PAX8+, CA-IX diffuse box-like membranous+, CD10+, Vimentin+, CK7- (or focal)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_clear_cell.jpg",
+                "caption": "Clear cell RCC: nests of optically clear polygonal cells separated by a delicate branching capillary network (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Clear_cell_renal_cell_carcinoma_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Papillary renal cell carcinoma",
+            "points": [
+              "True fibrovascular papillae lined by cuboidal/columnar cells with foamy macrophages in cores.",
+              "IHC: PAX8+, CK7 diffuse+, AMACR (p504s)+, CD10+, CA-IX negative or focal."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_papillary.jpg",
+                "caption": "Papillary RCC: true fibrovascular papillae lined by cuboidal cells with foamy histiocytes in the cores (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Papillary_renal_cell_carcinoma_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Chromophobe RCC vs renal oncocytoma",
+            "points": [
+              "Classic chromophobe: plant-like cell borders, raisinoid nuclei, perinuclear haloes; diffuse CK7+, CD117+.",
+              "Oncocytoma: nested regular round nuclei in loose oedematous stroma; CD117+, CK7- or rare scattered cells.",
+              "LOT (low-grade oncocytic tumour): CD117-, diffuse CK7+, GATA3+."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_chromophobe_classic.jpg",
+                "caption": "Classic chromophobe RCC: pale polygonal cells with sharp plant-like cell membranes and perinuclear haloes (H&E).",
+                "credit": "Ohashi et al. (Cancers 2019)",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_classic_chromophobe_renal_cell_carcinoma_with_pale_cells.jpg"
+              },
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_chromophobe_eosin.jpg",
+                "caption": "Eosinophilic chromophobe RCC: wrinkled raisinoid nuclei with perinuclear clearing; confirm with diffuse CK7 and CD117 (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Chromophobe_renal_cell_carcinoma,_eosinophilic_variant_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/kidney_carcinoma/renal_oncocytoma.jpg",
+                "caption": "Renal oncocytoma: nested eosinophilic cells with regular round nuclei; CK7 is negative or only focal (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Renal_oncocytoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/renal_mass_biopsy/lot_very_high.jpg",
+                "caption": "Low-grade oncocytic tumour (LOT): eosinophilic cells with uniform round nuclei and perinuclear clearing; characteristically CD117- and diffuse CK7+ (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Low_grade_oncocytic_renal_tumour_--_very_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Clear cell papillary renal cell tumour",
+            "points": [
+              "Indolent WHO 2022 entity (do NOT report as carcinoma or assign WHO/ISUP grade).",
+              "Reverse luminal nuclear polarity; cup-shaped CA-IX+, diffuse CK7+, GATA3+, 34betaE12+, CD10-."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_ccprct.jpg",
+                "caption": "Clear cell papillary renal cell tumour: low-grade clear cells with apically aligned nuclei away from the basement membrane (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Clear_cell_papillary_renal_cell_carcinoma_-_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Molecularly defined & high-grade RCC",
+            "points": [
+              "TFE3-rearranged: papillary/nested clear cells with psammoma bodies; Cathepsin K+, TFE3 FISH+.",
+              "SDH-deficient: flocculent eosinophilic intracytoplasmic inclusions; SDHB lost (ungraded!).",
+              "ESC-RCC: solid & cystic eosinophilic cells with basophilic stippling; CK20+, Cathepsin K+.",
+              "SMARCB1-deficient RMC: high-grade infiltrative with neutrophils, INI1 lost; sickle cell trait correlation."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_tfe3_translocation.jpg",
+                "caption": "TFE3-rearranged (Xp11.2 translocation) RCC: papillary architecture with voluminous clear cells and prominent psammoma bodies (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Xp11.2_translocation_renal_cell_carcinoma_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/renal_mass_biopsy/sdh_rcc_high.jpg",
+                "caption": "SDH-deficient RCC: uniform eosinophilic cells with vacuolated flocculent cytoplasm and pale cytoplasmic inclusions; SDHB lost (H&E).",
+                "credit": "Librepath",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:SDH-deficient_renal_cell_carcinoma_-_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/renal_mass_biopsy/esc_rcc_high.jpg",
+                "caption": "Eosinophilic solid and cystic (ESC) RCC: voluminous eosinophilic cytoplasm with coarse basophilic stippling; typically CK20+ and Cathepsin K+ (H&E).",
+                "credit": "Librepath",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Eosinophilic,_solid_and_cystic_renal_cell_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_medullary.jpg",
+                "caption": "SMARCB1-deficient renal medullary carcinoma: infiltrative high-grade sheets with neutrophil-rich stroma and loss of INI1 (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Renal_medullary_carcinoma_--_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "MTSCC, AML & benign renal mimics",
+            "points": [
+              "MTSCC: elongated tubules and bland spindle cells in pale basophilic mucinous stroma; CK7+, AMACR+.",
+              "Angiomyolipoma (AML): dysplastic thick-walled vessels, smooth muscle and fat; PAX8-, HMB45+, Melan-A+, SMA+, Cathepsin K+."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/renal_mass_biopsy/mtscc_high.jpg",
+                "caption": "Mucinous tubular and spindle cell carcinoma (MTSCC): bland tubules and cords merging with spindle cells in mucinous stroma (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Renal_mucinous_tubular_and_spindle_cell_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/renal_mass_biopsy/aml_triphasic.jpg",
+                "caption": "Angiomyolipoma: triphasic admixture of mature fat, smooth muscle fascicles and thick-walled dysplastic vessels; HMB45+, Melan-A+ (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Angiomyolipoma_--_low_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Invasive urothelial carcinoma involving kidney",
+            "points": [
+              "High-grade infiltrative nests with desmoplasia; PAX8- (or weak/focal), GATA3+, p63+, 34betaE12+."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/ureter_renal_pelvis_carcinoma/utuc_pt3_renal_parenchyma.jpg",
+                "caption": "Renal parenchymal invasion by high-grade urothelial carcinoma: infiltrative malignant urothelial nests among native renal tubules and glomeruli (H&E).",
+                "credit": "Loughraieb et al. (2026), Cureus (PMC13265082)",
+                "license": "CC BY 4.0",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13265082/"
+              }
+            ]
+          },
+          {
+            "heading": "Xanthogranulomatous pyelonephritis (XGP)",
+            "points": [
+              "Sheets of lipid-laden foamy macrophages mimicking clear cell RCC on needle cores.",
+              "Confirm CD68+, AE1/AE3-, PAX8-."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/renal_mass_biopsy/xgp_cd68.jpg",
+                "caption": "Xanthogranulomatous pyelonephritis: foamy histiocytes strongly highlighted by CD68 IHC (confirm AE1/AE3- and PAX8- to exclude clear cell RCC).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Xanthogranulomatous_pyelonephritis_cd68.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dxOther",
+      "label": "Specify other entity",
+      "group": "Diagnosis & Morphology",
+      "type": "text",
+      "default": "",
+      "showIf": {
+        "field": "dx",
+        "is": "Other (specify)"
+      }
+    },
+    {
+      "id": "qualifier",
+      "label": "Diagnostic certainty",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "Definitive",
+        "Favour",
+        "Suspicious for"
+      ],
+      "default": "Definitive",
+      "showIf": {
+        "field": "dx",
+        "notIn": [
+          "Low-grade oncocytic renal neoplasm, favour renal oncocytoma",
+          "Low-grade oncocytic renal neoplasm, favour chromophobe RCC",
+          "Oncocytic renal neoplasm of low malignant potential, not further classified",
+          "Non-lesional renal parenchyma only",
+          "Necrotic / fibrous tissue only",
+          "Other (specify)"
+        ]
+      }
+    },
+    {
+      "id": "amlVariant",
+      "label": "AML variant",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "Classic triphasic",
+        "Fat-poor",
+        "Epithelioid"
+      ],
+      "default": "Classic triphasic",
+      "showIf": {
+        "field": "dx",
+        "is": "Angiomyolipoma"
+      }
+    },
+    {
+      "id": "chromophobeVariant",
+      "label": "Chromophobe variant",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "Classic",
+        "Eosinophilic"
+      ],
+      "default": "Classic",
+      "showIf": {
+        "field": "dx",
+        "is": "Chromophobe renal cell carcinoma"
+      }
+    },
+    {
+      "id": "primarySite",
+      "label": "Suspected primary site",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Lung",
+        "Colorectal",
+        "Breast",
+        "Prostatic",
+        "Urothelial",
+        "Melanoma",
+        "Neuroendocrine",
+        "Gynaecological",
+        "Hepatobiliary / pancreatic",
+        "Other"
+      ],
+      "default": "Not specified",
+      "showIf": {
+        "field": "dx",
+        "is": "Metastatic carcinoma / malignancy"
+      }
+    },
+    {
+      "id": "primaryBasis",
+      "label": "Primary wording",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "In keeping with",
+        "Consistent with",
+        "Favour"
+      ],
+      "default": "In keeping with",
+      "showIf": {
+        "field": "dx",
+        "is": "Metastatic carcinoma / malignancy"
+      }
+    },
+    {
+      "id": "pattern",
+      "label": "Dominant pattern (Algorithm)",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "Not selected",
+        "Clear cell / clear-to-papillary",
+        "Papillary / tubulopapillary",
+        "Oncocytic / eosinophilic",
+        "High-grade infiltrative / medullary / sarcomatoid",
+        "Spindled / biphasic / myoid / embryonal",
+        "Inflammatory / foamy histiocytic mimic"
+      ],
+      "default": "Not selected",
+      "help": "Used by the Algorithm drawer (Alt+A); never printed directly."
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "group": "Diagnosis & Morphology",
+      "type": "multiselect",
+      "options": [
+        "Nested / alveolar",
+        "Papillary / tubulopapillary",
+        "Solid / sheets",
+        "Tubular / microcystic",
+        "Cystic",
+        "Trabecular / acinar",
+        "Spindled / fascicular",
+        "Desmoplastic infiltrative"
+      ],
+      "default": []
+    },
+    {
+      "id": "cytoplasm",
+      "label": "Cytoplasmic features",
+      "group": "Diagnosis & Morphology",
+      "type": "select",
+      "options": [
+        "Not specified",
+        "Clear",
+        "Eosinophilic / oncocytic",
+        "Mixed clear and eosinophilic",
+        "Basophilic / scant",
+        "Vacuolated / flocculent",
+        "Pale with plant-like cell borders"
+      ],
+      "default": "Not specified"
+    },
+    {
+      "id": "grade",
+      "label": "WHO/ISUP nucleolar grade",
+      "group": "Grading & High-Risk Features",
+      "type": "select",
+      "options": [
+        "Not applicable",
+        "WHO/ISUP grade 1",
+        "WHO/ISUP grade 2",
+        "WHO/ISUP grade 3",
+        "WHO/ISUP grade 4",
+        "Cannot be assessed (limited core)"
+      ],
+      "default": "Not applicable",
+      "reference": {
+        "title": "WHO/ISUP nucleolar grading — core biopsies",
+        "intro": "Never assign WHO/ISUP grade to chromophobe RCC, CCPRCT, oncocytoma/oncocytic NOS, SDH-deficient RCC, AML, or metanephric adenoma. Never printed.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Grades 1 and 2 (400x nucleolar assessment)",
+            "points": [
+              "Grade 1: absent or inconspicuous basophilic nucleoli at 400x.",
+              "Grade 2: visible eosinophilic nucleoli at 400x, inconspicuous at 100x."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_grade1.jpg",
+                "caption": "WHO/ISUP Grade 1 clear cell RCC: absent or inconspicuous basophilic nucleoli at 400x (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_clear_cell_renal_cell_carcinoma,_grade_1,_high_magnification.jpg"
+              },
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_grade2.jpg",
+                "caption": "WHO/ISUP Grade 2 clear cell RCC: eosinophilic nucleoli visible at 400x but inconspicuous at 100x (H&E).",
+                "credit": "Mikael Häggström, M.D., Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Grade_2_clear_cell_renal_cell_carcinoma,_original.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Grade 3 (100x prominent eosinophilic nucleoli)",
+            "points": [
+              "Nucleoli conspicuous and eosinophilic at 100x."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_clear_cell_g3.jpg",
+                "caption": "WHO/ISUP Grade 3 clear cell RCC: prominent cherry-red eosinophilic nucleoli easily seen at 100x (H&E).",
+                "credit": "Nephron",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Clear_cell_renal_cell_carcinoma_--_very_high_mag.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "Grade 4 (pleomorphism, sarcomatoid or rhabdoid)",
+            "points": [
+              "Any sarcomatoid or rhabdoid change or extreme pleomorphism automatically confers WHO/ISUP grade 4."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_sarcomatoid.jpg",
+                "caption": "WHO/ISUP Grade 4 — sarcomatoid differentiation: malignant spindle cell fascicles replacing epithelial RCC (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Sarcomatoid_differentiation_in_renal_cell_carcinoma_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/kidney_carcinoma/rcc_rhabdoid.jpg",
+                "caption": "WHO/ISUP Grade 4 — rhabdoid differentiation: eccentric vesicular nuclei with dense eosinophilic cytoplasmic globules (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Renal_cell_carcinoma_with_rhabdoid_change_--_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarcomatoid",
+      "label": "Sarcomatoid differentiation",
+      "group": "Grading & High-Risk Features",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "field": "dx",
+        "notIn": [
+          "Non-lesional renal parenchyma only",
+          "Necrotic / fibrous tissue only",
+          "Xanthogranulomatous pyelonephritis"
+        ]
+      }
+    },
+    {
+      "id": "rhabdoid",
+      "label": "Rhabdoid differentiation",
+      "group": "Grading & High-Risk Features",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "field": "dx",
+        "notIn": [
+          "Non-lesional renal parenchyma only",
+          "Necrotic / fibrous tissue only",
+          "Xanthogranulomatous pyelonephritis"
+        ]
+      }
+    },
+    {
+      "id": "necrosis",
+      "label": "Tumour necrosis",
+      "group": "Grading & High-Risk Features",
+      "type": "select",
+      "options": [
+        "Absent",
+        "Present"
+      ],
+      "default": "Absent",
+      "showIf": {
+        "field": "dx",
+        "notIn": [
+          "Non-lesional renal parenchyma only",
+          "Necrotic / fibrous tissue only",
+          "Xanthogranulomatous pyelonephritis"
+        ]
+      }
+    },
+    {
+      "id": "lvi",
+      "label": "Lymphovascular invasion",
+      "group": "Grading & High-Risk Features",
+      "type": "select",
+      "options": [
+        "Not identified",
+        "Present"
+      ],
+      "default": "Not identified",
+      "showIf": {
+        "field": "dx",
+        "notIn": [
+          "Non-lesional renal parenchyma only",
+          "Necrotic / fibrous tissue only",
+          "Xanthogranulomatous pyelonephritis"
+        ]
+      }
+    },
+    {
+      "id": "perinephricFat",
+      "label": "Perinephric fat",
+      "group": "Grading & High-Risk Features",
+      "type": "select",
+      "options": [
+        "Not sampled",
+        "Not involved",
+        "Involved"
+      ],
+      "default": "Not sampled",
+      "showIf": {
+        "field": "dx",
+        "notIn": [
+          "Non-lesional renal parenchyma only",
+          "Necrotic / fibrous tissue only",
+          "Xanthogranulomatous pyelonephritis"
+        ]
+      }
+    },
+    {
+      "id": "pax8",
+      "label": "PAX8",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive (diffuse)",
+        "Positive (focal)",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "caix",
+      "label": "CA-IX (Carbonic anhydrase IX)",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Diffuse membranous (box-like)",
+        "Cup-shaped (luminal-sparing)",
+        "Focal / patchy",
+        "Negative"
+      ],
+      "default": "Not done",
+      "reference": {
+        "title": "CA-IX & core renal IHC patterns",
+        "intro": "Diffuse box-like membranous staining favours clear cell RCC; cup-shaped luminal-sparing staining favours CCPRCT. Never printed.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "CA-IX diffuse membranous (box-like)",
+            "points": [
+              "Diffuse strong complete membranous (box-like) positivity across tumour nests supports clear cell RCC.",
+              "Cup-shaped (basolateral, luminal-sparing) positivity with diffuse CK7+, GATA3+ and CD10- indicates CCPRCT."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/renal_mass_biopsy/caix_high.jpg",
+                "caption": "Carbonic anhydrase IX (CA-IX) IHC: strong complete diffuse membranous (box-like) staining characteristic of clear cell RCC.",
+                "credit": "Nephron",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Carbonic_anhydrase_9_--_high_mag.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck7",
+      "label": "CK7",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive (diffuse)",
+        "Positive (focal / scattered)",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "cd10",
+      "label": "CD10",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Focal",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "amacr",
+      "label": "AMACR (p504s)",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Focal",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "cd117",
+      "label": "CD117 (c-kit)",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive (membranous)",
+        "Focal",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "gata3",
+      "label": "GATA3",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Focal",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "p63",
+      "label": "p63",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "hmb45",
+      "label": "HMB45",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Focal",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "melanA",
+      "label": "Melan-A",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Focal",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "cathepsinK",
+      "label": "Cathepsin K",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "sdhb",
+      "label": "SDHB",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Retained (intact)",
+        "Lost (deficient)"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "fh",
+      "label": "FH (Fumarate hydratase)",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Retained (intact)",
+        "Lost (deficient)"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "ini1",
+      "label": "INI1 (SMARCB1)",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Retained (intact)",
+        "Lost (deficient)"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "alk",
+      "label": "ALK",
+      "group": "IHC & Molecular",
+      "type": "select",
+      "options": [
+        "Not done",
+        "Positive",
+        "Negative"
+      ],
+      "default": "Not done"
+    },
+    {
+      "id": "ihc",
+      "label": "Additional IHC (shorthand)",
+      "group": "IHC & Molecular",
+      "type": "text",
+      "default": "",
+      "placeholder": "e.g. CK20+, SMA+, 34betaE12-, SF1-, WT1+, Ki-67 5%"
+    },
+    {
+      "id": "molecular",
+      "label": "Molecular / FISH / send-out",
+      "group": "IHC & Molecular",
+      "type": "text",
+      "default": "",
+      "placeholder": "e.g. TFE3 FISH rearranged; FH germline testing suggested"
+    },
+    {
+      "id": "backgroundKidney",
+      "label": "Non-lesional background kidney",
+      "group": "Background & Notes",
+      "type": "select",
+      "options": [
+        "Not sampled",
+        "Unremarkable renal parenchyma",
+        "Arterionephrosclerosis / interstitial fibrosis",
+        "Diabetic nephropathy features",
+        "Chronic pyelonephritis / end-stage changes"
+      ],
+      "default": "Not sampled"
+    },
+    {
+      "id": "additionalNotes",
+      "label": "Additional microscopy notes",
+      "group": "Background & Notes",
+      "type": "textarea",
+      "default": ""
+    }
+  ],
+  "snippets": [
+    {
+      "id": "oncocytic_sampling_caveat",
+      "label": "Oncocytic neoplasm — core-biopsy sampling caveat",
+      "auto": {
+        "flag": "oncocyticCaveat"
+      },
+      "text": "Given the limited sampling inherent to a needle core biopsy, definitive exclusion of eosinophilic chromophobe renal cell carcinoma or a hybrid oncocytic/chromophobe tumour elsewhere in the mass is not possible. Clinical and radiological correlation, with active surveillance or surgical excision as clinically indicated, is recommended."
+    },
+    {
+      "id": "core_grade_caveat",
+      "label": "Grade underestimation caveat (WHO/ISUP 1–2)",
+      "text": "Needle core biopsy may underestimate the final WHO/ISUP nucleolar grade or miss focal high-grade, sarcomatoid or rhabdoid areas present elsewhere in the tumour."
+    },
+    {
+      "id": "hereditary_counselling",
+      "label": "Hereditary RCC / genetic counselling correlation",
+      "auto": {
+        "flag": "hereditaryCounsel"
+      },
+      "text": "In view of the morphological and/or immunohistochemical findings, correlation with clinical and family history and consideration of genetic counselling / germline testing (e.g. FH, SDH or FLCN as appropriate) are suggested."
+    },
+    {
+      "id": "rmc_sickle_trait",
+      "label": "SMARCB1-deficient RMC — haemoglobinopathy correlation",
+      "auto": {
+        "flag": "rmcSickle"
+      },
+      "text": "SMARCB1-deficient renal medullary carcinoma is strongly associated with sickle cell trait and other haemoglobinopathies; clinical correlation and haemoglobin electrophoresis are recommended."
+    },
+    {
+      "id": "non_diagnostic_targeting",
+      "label": "Non-diagnostic biopsy — imaging correlation",
+      "auto": {
+        "flag": "nonDiagnostic"
+      },
+      "text": "No diagnostic neoplastic lesion is represented in the submitted core(s). Correlation with radiological appearances to confirm lesional targeting is recommended, with repeat biopsy or close imaging surveillance as clinically indicated."
+    },
+    {
+      "id": "lymphoma_workup",
+      "label": "Haematolymphoid infiltrate — further work-up",
+      "auto": {
+        "flag": "lymphomaWorkup"
+      },
+      "text": "Further immunohistochemical characterisation and correlation with clinical/haematological findings (and flow cytometry or molecular clonality studies as needed) are pending / recommended."
+    }
+  ],
+  "example": {
+    "options": {
+      "includeHeader": false
+    },
+    "parts": [
+      {
+        "label": "A",
+        "values": {
+          "side": "Left",
+          "specimenName": "lower pole mass",
+          "biopsyType": "CT-guided core biopsy",
+          "cores": 3,
+          "coreLength": 28,
+          "adequacy": "Adequate (lesional tissue present)",
+          "dx": "Clear cell renal cell carcinoma",
+          "qualifier": "Definitive",
+          "pattern": "Clear cell / clear-to-papillary",
+          "architecture": [
+            "Nested / alveolar"
+          ],
+          "cytoplasm": "Clear",
+          "grade": "WHO/ISUP grade 2",
+          "sarcomatoid": "Absent",
+          "rhabdoid": "Absent",
+          "necrosis": "Absent",
+          "lvi": "Not identified",
+          "perinephricFat": "Not sampled",
+          "pax8": "Positive (diffuse)",
+          "caix": "Diffuse membranous (box-like)",
+          "ck7": "Negative",
+          "cd10": "Positive",
+          "amacr": "Not done",
+          "cd117": "Negative",
+          "gata3": "Not done",
+          "p63": "Not done",
+          "hmb45": "Not done",
+          "melanA": "Not done",
+          "cathepsinK": "Not done",
+          "sdhb": "Not done",
+          "fh": "Not done",
+          "ini1": "Not done",
+          "alk": "Not done",
+          "ihc": "",
+          "molecular": "",
+          "backgroundKidney": "Unremarkable renal parenchyma",
+          "additionalNotes": ""
+        }
+      }
+    ]
+  }
+}

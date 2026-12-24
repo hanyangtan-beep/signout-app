@@ -5199,6 +5199,82 @@ await check('Layout-B Slide-over Cytopathology & FNA Algorithmic Drawers Wave 3:
   }
 });
 
+await check('renal_mass_biopsy: intake routing, GUPS oncocytic wording & warning, Atlas drawer, and Layout-B Algorithm drawer', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block' });
+  const tab = await ctx.newPage();
+  const tabErrors = [];
+  tab.on('pageerror', (e) => tabErrors.push(e.message));
+  tab.on('console', (m) => { if (m.type() === 'error') tabErrors.push(m.text()); });
+
+  try {
+    await tab.goto(`http://localhost:${PORT}/index.html`);
+    await tab.waitForSelector('#report-blocks .block', { timeout: 15000 });
+
+    // 1. Intake routing: "Left kidney, lower pole mass, core biopsy" routes to renal_mass_biopsy
+    const specBox = tab.locator('#meta-specimen');
+    await specBox.click();
+    await specBox.fill('');
+    await specBox.type('Left kidney, lower pole mass, core biopsy', { delay: 2 });
+    await tab.waitForSelector('#intake-preview table tr', { timeout: 5000 });
+    const accept = (d) => d.accept();
+    tab.on('dialog', accept);
+    await tab.click('#btn-build-parts');
+    await tab.waitForTimeout(400);
+    tab.off('dialog', accept);
+    const routed = await tab.locator('select.part-template').first().inputValue();
+    assert(routed === 'renal_mass_biopsy', `expected renal_mass_biopsy route, got ${routed}`);
+
+    // 2. Conservative GUPS oncocytic default vs definitive oncocytoma Checks warning
+    const dxSel = tab.locator('#f-A-dx');
+    await dxSel.waitFor({ state: 'visible', timeout: 5000 });
+    await dxSel.selectOption('Low-grade oncocytic renal neoplasm, favour renal oncocytoma');
+    await tab.waitForTimeout(200);
+    const repCons = await tab.locator('#report-blocks').innerText();
+    assert(/LOW-GRADE ONCOCYTIC RENAL NEOPLASM, FAVOUR RENAL ONCOCYTOMA/i.test(repCons), `missing GUPS conservative wording in report: ${repCons.slice(0, 300)}`);
+    await dxSel.selectOption('Renal oncocytoma (definitive)');
+    await tab.waitForTimeout(250);
+    const repDef = await tab.locator('#report-blocks').innerText();
+    assert(/RENAL ONCOCYTOMA/i.test(repDef), 'missing definitive oncocytoma wording in report');
+
+    // 3. Reference Atlas drawer opens cleanly with open-licence plates
+    await tab.locator('.field[data-field="dx"] .ref-toggle').first().click();
+    await tab.waitForSelector('#ref-drawer[data-active-field="dx"] .ref-panel img', { timeout: 5000 });
+    const pics = tab.locator('#ref-drawer[data-active-field="dx"] .ref-panel img');
+    await pics.first().scrollIntoViewIfNeeded();
+    await tab.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="dx"] .ref-panel img')].some((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+    await tab.keyboard.press('Escape');
+    await tab.waitForSelector('#ref-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+
+    // 4. Layout-B Algorithm Drawer: closed by default, Funnel -> Matrix -> Choose entity -> Queue Hold -> Escape
+    const algoBtn = tab.locator('#btn-part-algorithm[title*="WHO 5e / GUPS Renal Mass Biopsy"]');
+    await algoBtn.waitFor({ state: 'visible', timeout: 10000 });
+    assert(await tab.locator('#cns-algo-drawer').isHidden(), 'renal_mass_biopsy: drawer must start closed');
+    await algoBtn.click();
+    await tab.waitForSelector('#cns-algo-drawer:not([hidden]) .cns-step-card', { timeout: 5000 });
+    assert(await tab.locator('#report.is-cns-drawer-open').count() === 1, 'renal_mass_biopsy: #report missing is-cns-drawer-open');
+    await tab.locator('#cns-algo-drawer [data-algo-tab="matrix"]').click();
+    await tab.waitForSelector('#cns-algo-drawer .cns-matrix-card', { timeout: 5000 });
+    await tab.locator('#cns-algo-drawer .cns-matrix-card .cns-choose-entity').first().click();
+    await tab.waitForTimeout(150);
+    assert(await tab.locator('#cns-algo-drawer .cns-matrix-card.is-selected').count() >= 1, 'renal_mass_biopsy: Matrix card did not become selected');
+    const holdBtn = tab.locator('#btn-cns-queue-hold');
+    if (await holdBtn.count()) {
+      await holdBtn.click();
+      await tab.waitForTimeout(200);
+      assert(await tab.locator('.part-hold-bar').isVisible(), 'renal_mass_biopsy: Queue Hold did not activate .part-hold-bar');
+    }
+    await tab.keyboard.press('Escape');
+    await tab.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+    assert(await tab.locator('#report-blocks .block').first().isVisible(), 'renal_mass_biopsy: Live Report did not return on Escape');
+
+    const fatalTabErrors = tabErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
+    assert(fatalTabErrors.length === 0, `renal_mass_biopsy console errors: ${fatalTabErrors.join(' | ')}`);
+    return 'renal_mass_biopsy intake routing, GUPS wording, Atlas drawer, and Layout-B Algorithm drawer verified';
+  } finally {
+    await ctx.close();
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

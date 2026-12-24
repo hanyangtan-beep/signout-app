@@ -330,6 +330,14 @@ const ALGO_TEMPLATE_LOADERS = {
       renderDrawer: mod.renderBreastFnaAlgoDrawer,
     };
   },
+  renal_mass_biopsy: async () => {
+    const mod = await import('./renalmassalgo.js');
+    return {
+      badge: 'WHO 5e / GUPS Renal Mass Biopsy',
+      buildView: mod.buildRenalMassAlgoView,
+      renderDrawer: mod.renderRenalMassAlgoDrawer,
+    };
+  },
   pancreas_biliary_fna: async () => {
     const mod = await import('./pancreasfnaalgo.js');
     return {

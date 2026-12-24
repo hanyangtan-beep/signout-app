@@ -1,9 +1,9 @@
 {
   "schema": "signout-entities/v1",
   "source": "signout-app",
-  "templateCount": 146,
-  "coveredTemplateCount": 135,
-  "totalEntities": 2378,
+  "templateCount": 147,
+  "coveredTemplateCount": 136,
+  "totalEntities": 2415,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -6608,6 +6608,170 @@
         {
           "fieldId": "histType",
           "option": "Carcinoma, type cannot be determined"
+        }
+      ]
+    },
+    {
+      "id": "renal_mass_biopsy",
+      "name": "Renal biopsy (mass / neoplastic)",
+      "organ": "KIDNEY",
+      "system": "Genitourinary",
+      "kind": "biopsy",
+      "isCytology": false,
+      "hasReference": true,
+      "primaryFieldId": "dx",
+      "entityFields": [
+        "dx",
+        "pattern"
+      ],
+      "entities": [
+        {
+          "fieldId": "dx",
+          "option": "Clear cell renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Papillary renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Chromophobe renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Clear cell papillary renal cell tumour"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Mucinous tubular and spindle cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Tubulocystic renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Eosinophilic solid and cystic renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Acquired cystic disease-associated renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Collecting duct carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Renal cell carcinoma, NOS / unclassified"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Low-grade oncocytic renal neoplasm, favour renal oncocytoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Low-grade oncocytic renal neoplasm, favour chromophobe RCC"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Oncocytic renal neoplasm of low malignant potential, not further classified"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Renal oncocytoma (definitive)"
+        },
+        {
+          "fieldId": "dx",
+          "option": "TFE3-rearranged renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "TFEB-altered renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "FH-deficient renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "SDH-deficient renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "SMARCB1-deficient renal medullary carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "ALK-rearranged renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "ELOC-mutated renal cell carcinoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Angiomyolipoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Metanephric adenoma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Mixed epithelial and stromal tumour (MEST)"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Invasive urothelial carcinoma involving renal parenchyma"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Metastatic carcinoma / malignancy"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Lymphoma / haematolymphoid infiltrate"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Xanthogranulomatous pyelonephritis"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Non-lesional renal parenchyma only"
+        },
+        {
+          "fieldId": "dx",
+          "option": "Necrotic / fibrous tissue only"
+        },
+        {
+          "fieldId": "pattern",
+          "option": "Not selected"
+        },
+        {
+          "fieldId": "pattern",
+          "option": "Clear cell / clear-to-papillary"
+        },
+        {
+          "fieldId": "pattern",
+          "option": "Papillary / tubulopapillary"
+        },
+        {
+          "fieldId": "pattern",
+          "option": "Oncocytic / eosinophilic"
+        },
+        {
+          "fieldId": "pattern",
+          "option": "High-grade infiltrative / medullary / sarcomatoid"
+        },
+        {
+          "fieldId": "pattern",
+          "option": "Spindled / biphasic / myoid / embryonal"
+        },
+        {
+          "fieldId": "pattern",
+          "option": "Inflammatory / foamy histiocytic mimic"
         }
       ]
     },

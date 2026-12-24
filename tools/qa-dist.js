@@ -189,12 +189,12 @@ await check('start-up: the first report arrives in a few rounds of requests on a
   return `median ${median} ms at ${DELAY} ms a request (about ${rounds} rounds), ${requests} requests by then`;
 });
 
-await check('subspecialty algorithm chunks load only when their forms open, and all 20 Layout-B drawers work', async () => {
+await check('subspecialty algorithm chunks load only when their forms open, and all 21 Layout-B drawers work', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   const errors = watch(page);
   const asked = [];
-  const ALGO_CHUNK_RE = /^chunks\/(cns|algodrawer|lymphomaalgo|softtissuealgo|renalalgo|liveralgo|skinalgo|cupalgo|bonealgo|salivaryalgo|fnaalgo|cytoalgo|breastfnaalgo|pancreasfnaalgo)/;
+  const ALGO_CHUNK_RE = /^chunks\/(cns|algodrawer|lymphomaalgo|softtissuealgo|renalalgo|renalmassalgo|liveralgo|skinalgo|cupalgo|bonealgo|salivaryalgo|fnaalgo|cytoalgo|breastfnaalgo|pancreasfnaalgo)/;
   page.on('request', (r) => asked.push(pathOf(new URL(r.url()).pathname)));
   await page.goto('http://localhost:8742/');
   await ready(page);
@@ -206,6 +206,7 @@ await check('subspecialty algorithm chunks load only when their forms open, and 
     ['lymphoma_node', 'WHO-HAEM5 / ICC Algorithm'],
     ['soft_tissue_sarcoma', 'WHO 5e / FNCLCC Sarcoma'],
     ['renal_biopsy', 'Medical Renal / Banff Algorithm'],
+    ['renal_mass_biopsy', 'WHO 5e / GUPS Renal Mass Biopsy'],
     ['liver_biopsy', 'Medical Liver Algorithm'],
     ['skin_inflammatory', 'Dermatopathology & DIF Algorithm'],
     ['liver_lesion_biopsy', 'Liver Mass / CUP Algorithm'],
@@ -233,11 +234,11 @@ await check('subspecialty algorithm chunks load only when their forms open, and 
     await page.waitForSelector('#cns-algo-drawer[hidden]', { state: 'hidden', timeout: 5000 });
   }
   const late = [...new Set(asked.filter((p) => ALGO_CHUNK_RE.test(p)))];
-  assert(late.length >= 14, `Algorithm chunks after opening all 20 forms & drawers: ${late.join(', ') || 'none'}`);
+  assert(late.length >= 15, `Algorithm chunks after opening all 21 forms & drawers: ${late.join(', ') || 'none'}`);
   const fatal = fatalErrors(errors);
   await ctx.close();
   assert(!fatal.length, `console errors:\n${fatal.slice(0, 5).join('\n')}`);
-  return `${late.length} algorithm chunks fetched lazily across 20 subspecialty & cytopathology workstations`;
+  return `${late.length} algorithm chunks fetched lazily across 21 subspecialty & cytopathology workstations`;
 });
 
 await check('suggest a change opens its pre-filled form from the header and from a part, with the build id', async () => {
