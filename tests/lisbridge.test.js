@@ -372,4 +372,25 @@ test('Ctrl+Alt+F auto-loads marked clipboard payloads and routes Micro+Dx direct
   assert.equal(sends.filter((s) => s === 'FIELD_NEXT').length, 1, 'FillMicroDx must advance exactly once (Micro -> Dx, never into Comment)');
 });
 
+test('accession calibration and read use Per-Monitor DPI awareness and SetCursorPos across monitors', () => {
+  const moveBody = ahkBody('MoveCursorScreen');
+  assert.match(moveBody, /SetThreadDpiAwarenessContext/, 'MoveCursorScreen must set Per-Monitor v2 DPI awareness');
+  assert.match(moveBody, /DllCall\("SetCursorPos"/, 'MoveCursorScreen must move the cursor with SetCursorPos');
+
+  const setBody = ahkBody('SetAccessionPos');
+  assert.match(setBody, /SetThreadDpiAwarenessContext/, 'SetAccessionPos must set Per-Monitor v2 DPI awareness');
+  assert.match(setBody, /WinGetClientPos/, 'SetAccessionPos must compute client-relative offsets via WinGetClientPos');
+
+  const readBody = ahkBody('ReadAccession');
+  assert.match(readBody, /SetThreadDpiAwarenessContext/, 'ReadAccession must set Per-Monitor v2 DPI awareness');
+  assert.match(readBody, /WinGetClientPos/, 'ReadAccession must resolve window origin via WinGetClientPos');
+  assert.match(readBody, /MoveCursorScreen\(tx, ty\)/, 'ReadAccession must move to screen coords with MoveCursorScreen');
+  assert.match(readBody, /MoveCursorScreen\(mx, my\)/, 'ReadAccession must restore the cursor with MoveCursorScreen');
+  assert.match(readBody, /^\s*Click\s*$/m, 'ReadAccession must use bare Click after SetCursorPos');
+  assert.match(readBody, /^\s*Click 2\s*$/m, 'ReadAccession must use bare Click 2 for the fallback double-click');
+  assert.ok(!/Click\s+ACC_X/.test(readBody), 'ReadAccession must not pass ACC_X to AHK Click');
+  assert.ok(!/\bMouseMove\b/.test(readBody), 'ReadAccession must not use AHK MouseMove across mixed-DPI monitors');
+});
+
+
 
