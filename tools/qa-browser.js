@@ -5275,6 +5275,165 @@ await check('renal_mass_biopsy: intake routing, GUPS oncocytic wording & warning
   }
 });
 
+await check('manual Micro/Dx edits never leak into a new case across Save & new, Sign & new, LIS capture, missing accession, Replace parts, and template switch', async () => {
+  const ACCOUNT = 'qa.editleak@example.org';
+  const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, OPTIONS' };
+  const STUB = { id: 'qa-file', trashed: false, mimeType: 'application/vnd.google-apps.folder', capabilities: { canAddChildren: true }, files: [{ id: 'qa-file', name: 'qa' }], values: [], user: { emailAddress: ACCOUNT }, email: ACCOUNT };
+  const rows = [];
+  const docs = {};
+  const errors = [];
+  const json = (status, data) => ({ status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify(data) });
+  const sheetCall = (req, path, u) => {
+    const range = path.replace(/^\/v4\/spreadsheets\/[^/]+\/values/, '');
+    if (range === ':batchGet') {
+      if (u.searchParams.get('majorDimension') === 'ROWS') {
+        return json(200, { valueRanges: [{ values: rows.map((r) => r.slice(0, 7)) }, { values: rows.map((r) => r.slice(8, 11)) }] });
+      }
+      return json(200, { valueRanges: [{ values: [rows.map((r) => r[0])] }, { values: [rows.map((r) => r[6] || '')] }] });
+    }
+    if (range === '/A1:K1:append') {
+      rows.push(JSON.parse(req.postData()).values[0]);
+      return json(200, { updates: { updatedRange: `Sheet1!A${rows.length + 1}:K${rows.length + 1}` } });
+    }
+    let m = /^\/A(\d+):K(\d+)$/.exec(range);
+    if (m && req.method() === 'PUT') { rows[m[1] - 2] = JSON.parse(req.postData()).values[0]; return json(200, {}); }
+    if (m) return json(200, { values: rows[m[1] - 2] ? [rows[m[1] - 2]] : undefined });
+    m = /^\/A(\d+)$/.exec(range);
+    if (m) return json(200, { values: rows[m[1] - 2] ? [[rows[m[1] - 2][0]]] : undefined });
+    if (range === '/A2:G') return json(200, { values: rows.map((r) => r.slice(0, 7)) });
+    if (range.startsWith('/A1:K1')) return json(200, {});
+    return json(200, {});
+  };
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
+  const tab = await ctx.newPage();
+  const editBlock = async (key, text, { commit = true } = {}) => {
+    const blk = tab.locator(`#report-blocks .block[data-block-key="${key}"]`);
+    await blk.locator('button', { hasText: 'Edit' }).click();
+    const ta = blk.locator('textarea.block-editor');
+    await ta.waitFor({ state: 'visible', timeout: 4000 });
+    await ta.fill(text);
+    if (commit) {
+      await blk.locator('button', { hasText: 'Done' }).click();
+      await tab.waitForSelector(`#report-blocks .block[data-block-key="${key}"].edited`, { timeout: 4000 });
+    }
+  };
+  const assertCleanReport = async (label, ...forbidden) => {
+    const editedCount = await tab.locator('#report-blocks .block.edited').count();
+    assert(editedCount === 0, `${label}: expected 0 .block.edited, got ${editedCount}`);
+    const revertHidden = await tab.locator('#btn-revert-edits').isHidden();
+    assert(revertHidden, `${label}: expected #btn-revert-edits to be hidden`);
+    const text = await tab.locator('#report-blocks').innerText();
+    for (const s of forbidden) {
+      assert(!text.includes(s), `${label}: stale edit "${s}" leaked into report`);
+    }
+  };
+
+  try {
+    tab.on('pageerror', (e) => errors.push(String(e)));
+    tab.on('dialog', (d) => d.accept());
+    await tab.route('http://localhost:3000/**', async (route) => {
+      let p = decodeURIComponent(new URL(route.request().url()).pathname);
+      if (p === '/') p = '/index.html';
+      const file = join(ROOT, normalize(p).replace(/^(\.\.[/\\])+/, ''));
+      const data = await readFile(file).catch(() => null);
+      await route.fulfill(data ? { status: 200, contentType: MIME[extname(file)] || 'application/octet-stream', body: data } : { status: 404, body: 'not found' });
+    });
+    await tab.route((url) => url.protocol === 'https:', (route) => {
+      const req = route.request();
+      const u = new URL(req.url());
+      if (!/(^|\.)googleapis\.com$/.test(u.hostname)) return route.fulfill({ status: 404, body: '' });
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      const path = decodeURIComponent(u.pathname);
+      if (u.hostname === 'sheets.googleapis.com') return route.fulfill(sheetCall(req, path, u));
+      if (path === '/upload/drive/v3/files' && req.method() === 'POST') {
+        const id = `QA-EDIT-DOC-${Object.keys(docs).length + 1}`;
+        docs[id] = req.postData();
+        return route.fulfill(json(200, { id }));
+      }
+      const m = /^\/upload\/drive\/v3\/files\/([^/]+)$/.exec(path);
+      if (m && req.method() === 'PATCH') { docs[m[1]] = req.postData(); return route.fulfill(json(200, { id: m[1] })); }
+      return route.fulfill(json(200, STUB));
+    });
+    await tab.addInitScript((email) => {
+      if (sessionStorage.getItem('qa.planted')) return;
+      sessionStorage.setItem('qa.planted', '1');
+      sessionStorage.setItem('signout.token.v1', JSON.stringify({ access_token: 'qa', expires_at: Date.now() + 3600e3, email }));
+    }, ACCOUNT);
+
+    await tab.goto('http://localhost:3000/index.html', { waitUntil: 'networkidle' });
+    await tab.waitForSelector('#report-blocks .block[data-block-key="microscopy"]', { timeout: 15000 });
+
+    // 1. Committed Micro & Dx edits -> Save & new -> saved JSON keeps edits, new case is completely clean.
+    await tab.fill('#meta-accession', 'S2609101');
+    await editBlock('microscopy', 'CUSTOM MICRO EDIT ONE');
+    await editBlock('diagnosis', 'CUSTOM DX EDIT ONE');
+    await tab.click('#btn-save-new');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2609101'), null, { timeout: 8000 });
+    const row1 = rows.find((r) => r[0] === 'S2609101');
+    const saved1 = JSON.parse(row1[7]);
+    assert(saved1.edits?.microscopy === 'CUSTOM MICRO EDIT ONE' && saved1.edits?.diagnosis === 'CUSTOM DX EDIT ONE', 'Save & new did not persist edits in Drive JSON');
+    await assertCleanReport('Save & new', 'CUSTOM MICRO EDIT ONE', 'CUSTOM DX EDIT ONE');
+
+    // 2. Open (uncommitted) Micro edit -> Sign & new -> commits & saves open edit, then starts clean new case.
+    await tab.fill('#meta-accession', 'S2609102');
+    await editBlock('microscopy', 'OPEN MICRO EDIT TWO', { commit: false });
+    await tab.click('#btn-sign-new');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Signed & saved S2609102'), null, { timeout: 8000 });
+    const row2 = rows.find((r) => r[0] === 'S2609102');
+    const saved2 = JSON.parse(row2[7]);
+    assert(saved2.edits?.microscopy === 'OPEN MICRO EDIT TWO', `Sign & new did not commit & save open block edit: ${JSON.stringify(saved2.edits)}`);
+    await assertCleanReport('Sign & new (open editor)', 'OPEN MICRO EDIT TWO');
+
+    // 3. Saved edited case -> Capture from LIS for a different accession -> clears old edits & starts fresh case.
+    await tab.fill('#meta-accession', 'S2609103');
+    await editBlock('microscopy', 'SAVED MICRO EDIT THREE');
+    await editBlock('diagnosis', 'SAVED DX EDIT THREE');
+    await tab.click('#btn-save');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2609103'), null, { timeout: 8000 });
+    await tab.evaluate(() => navigator.clipboard.writeText('<<<ACCESSION>>>\nS26-09104\n\n<<<SPECIMEN>>>\n(A) Colon, sigmoid, biopsy'));
+    await tab.click('#btn-lis-capture');
+    await tab.waitForFunction(() => document.querySelector('#meta-accession')?.value === 'S2609104', null, { timeout: 8000 });
+    await assertCleanReport('Capture from LIS', 'SAVED MICRO EDIT THREE', 'SAVED DX EDIT THREE');
+
+    // 4. Saved edited case -> type a new non-existent accession + Enter -> starts clean case with new accession.
+    await tab.fill('#meta-accession', 'S2609105');
+    await editBlock('microscopy', 'SAVED MICRO EDIT FIVE');
+    await editBlock('diagnosis', 'SAVED DX EDIT FIVE');
+    await tab.click('#btn-save');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('Saved S2609105'), null, { timeout: 8000 });
+    await tab.fill('#meta-accession', 'S2609199');
+    await tab.press('#meta-accession', 'Enter');
+    await tab.waitForFunction(() => document.querySelector('#toast')?.textContent?.includes('new case started'), null, { timeout: 8000 });
+    assert((await tab.locator('#meta-accession').inputValue()) === 'S2609199', 'missing accession lookup did not keep S2609199');
+    await assertCleanReport('Missing accession lookup', 'SAVED MICRO EDIT FIVE', 'SAVED DX EDIT FIVE');
+
+    // 5. Edited case -> paste new specimen -> Replace parts -> clears old Micro/Dx edits.
+    await editBlock('microscopy', 'PRE-REPLACE MICRO');
+    await editBlock('diagnosis', 'PRE-REPLACE DX');
+    const specBox = tab.locator('#meta-specimen');
+    await specBox.click();
+    await specBox.fill('');
+    await specBox.type('(A) Stomach, antrum, biopsy', { delay: 2 });
+    await tab.waitForSelector('#btn-build-parts', { timeout: 5000 });
+    await tab.click('#btn-build-parts');
+    await tab.waitForTimeout(300);
+    await assertCleanReport('Replace parts', 'PRE-REPLACE MICRO', 'PRE-REPLACE DX');
+
+    // 6. Single-part edited case -> switch template via select.part-template -> clears old Micro/Dx edits.
+    await editBlock('microscopy', 'PRE-SWITCH MICRO');
+    await editBlock('diagnosis', 'PRE-SWITCH DX');
+    await tab.locator('select.part-template').first().selectOption('colonic_polyp');
+    await tab.waitForTimeout(300);
+    await assertCleanReport('Single-part template switch', 'PRE-SWITCH MICRO', 'PRE-SWITCH DX');
+
+    assert(errors.length === 0, `page errors: ${errors.join(' | ')}`);
+    return 'All 6 edit-isolation flows verified (Save & new, open-editor Sign & new, LIS capture, missing accession, Replace parts, template switch)';
+  } finally {
+    await tab.unrouteAll({ behavior: 'ignoreErrors' });
+    await ctx.close();
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

@@ -10,7 +10,9 @@ import {
   filterWorklistCases,
   findNextReadyCase,
   detectCapturedDuplicate,
-  mergeCapturedFieldsIntoCase
+  mergeCapturedFieldsIntoCase,
+  shouldStartFreshCaseOnMissingAccession,
+  shouldStartFreshCaseOnCapture
 } from '../src/caseopen.js';
 
 const ROWS = [
@@ -127,3 +129,29 @@ test('detectCapturedDuplicate flags existing Drive accessions and mergeCapturedF
   assert.deepEqual(saved.parts[0].holdReasons, ['IHC', 'Levels']);
   assert.equal(saved.parts[0].values.histType, 'Adenocarcinoma');
 });
+
+test('shouldStartFreshCaseOnMissingAccession starts a clean case from a saved case or different committed accession', () => {
+  // Unsaved blank draft with no committed accession -> keep drafting in place
+  assert.equal(shouldStartFreshCaseOnMissingAccession({ currentAccession: '', targetAccession: 'S26-09999', inDrive: false }), false);
+  // Same normalised accession (unsaved) -> keep drafting in place
+  assert.equal(shouldStartFreshCaseOnMissingAccession({ currentAccession: 'S26-04501', targetAccession: 's2604501', inDrive: false }), false);
+  // Saved Drive case (even if same/empty currentAccession) -> start fresh
+  assert.equal(shouldStartFreshCaseOnMissingAccession({ currentAccession: 'S26-04501', targetAccession: 'S26-09999', inDrive: true }), true);
+  assert.equal(shouldStartFreshCaseOnMissingAccession({ currentAccession: '', targetAccession: 'S26-09999', inDrive: true }), true);
+  // Different committed accession -> start fresh
+  assert.equal(shouldStartFreshCaseOnMissingAccession({ currentAccession: 'S26-04501', targetAccession: 'S26-09999', inDrive: false }), true);
+});
+
+test('shouldStartFreshCaseOnCapture clears only when a clean saved case is open and a different accession is captured', () => {
+  // Clean saved case + different accession (ignoring hyphens/case) -> start fresh
+  assert.equal(shouldStartFreshCaseOnCapture({ capturedAccession: 'S26-09999', currentAccession: 'S2604501', inDrive: true, dirty: false }), true);
+  // Same normalised accession -> keep current case (no false reset)
+  assert.equal(shouldStartFreshCaseOnCapture({ capturedAccession: 's26-04501', currentAccession: 'S2604501', inDrive: true, dirty: false }), false);
+  // Dirty saved case -> do not silently discard unsaved work
+  assert.equal(shouldStartFreshCaseOnCapture({ capturedAccession: 'S26-09999', currentAccession: 'S2604501', inDrive: true, dirty: true }), false);
+  // Unsaved draft -> keep drafting in place
+  assert.equal(shouldStartFreshCaseOnCapture({ capturedAccession: 'S26-09999', currentAccession: 'S2604501', inDrive: false, dirty: false }), false);
+  // Missing accession in capture -> do not clear
+  assert.equal(shouldStartFreshCaseOnCapture({ capturedAccession: '', currentAccession: 'S2604501', inDrive: true, dirty: false }), false);
+});
+

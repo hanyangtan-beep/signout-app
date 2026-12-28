@@ -183,3 +183,24 @@ export function mergeCapturedFieldsIntoCase(savedCaseState, capturedFields = {})
   return { mergedKeys };
 }
 
+/**
+ * Decide whether typing a non-existent accession into the Accession box should start a fresh
+ * blank case instead of relabelling the current case in place.
+ */
+export function shouldStartFreshCaseOnMissingAccession({ currentAccession = '', targetAccession = '', inDrive = false } = {}) {
+  if (inDrive) return true;
+  const cur = normaliseAccession(currentAccession);
+  const target = normaliseAccession(targetAccession);
+  return Boolean(cur && cur !== target);
+}
+
+/**
+ * Decide whether Capture from LIS should clear into a fresh blank case before applying the
+ * captured fields (when a clean saved Drive case is open and the capture is for another accession).
+ */
+export function shouldStartFreshCaseOnCapture({ capturedAccession = '', currentAccession = '', inDrive = false, dirty = false } = {}) {
+  if (!inDrive || dirty) return false;
+  const cap = normaliseAccession(capturedAccession);
+  const cur = normaliseAccession(currentAccession);
+  return Boolean(cap && cur && cap !== cur);
+}

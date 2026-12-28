@@ -17,7 +17,8 @@ import { buildPayload, payloadKeys, payloadLabel, parseHarvest, nextCaptureTarge
 import {
   filterAccessionMatches, findExactAccessionRow, assessAccessionSwitch, signAndNewHoldPrompt,
   OPEN_WORKLIST_FILTERS, classifyCaseWorklist, countWorklistBuckets, filterWorklistCases,
-  findNextReadyCase, detectCapturedDuplicate, mergeCapturedFieldsIntoCase
+  findNextReadyCase, detectCapturedDuplicate, mergeCapturedFieldsIntoCase,
+  shouldStartFreshCaseOnMissingAccession, shouldStartFreshCaseOnCapture
 } from './caseopen.js';
 import { parseIntake, matchParts, presetValues, deriveTitle, MAX_PARTS, GENERIC_ID } from './intake.js';
 import { applyMacroToCase } from './macroparse.js';
@@ -851,8 +852,26 @@ function setCase(caseState, activePart = 0) {
   state.caseState = ensureMeta(caseState);
   state.caseState.edits = state.caseState.edits || {};
   state.editing = null;
+  state.lastOutCase = null;
   state.lastReadiness = null;
+  state.reconcileUndo = null;
   state.proof.copyAnyway = '';
+  state.proof.ticks.clear();
+  state.proof.previewMode.clear();
+  state.proof.note = null;
+  aiDraft.text = {};
+  aiDraft.note = '';
+  aiDraft.undo = null;
+  intake.key = '';
+  intake.raw = '';
+  intake.rows = [];
+  intake.picks = {};
+  intake.userPicks = new Set();
+  intake.allFrozen = false;
+  intake.savedPicks = null;
+  intake.built = false;
+  intake.aiNote = '';
+  setCaptureStatus('');
   const savedAudit = state.caseState.audit;
   state.audit = savedAudit?.at
     ? {
@@ -988,6 +1007,14 @@ async function setPartTemplate(i, id) {
   const row = carriedRow(parts[i]);
   parts[i] = { ...createPart(s, own), label: parts[i].label, templateId: id, ...(keepLink ? { linked: true } : {}), ...(parts[i].lis ? { lis: parts[i].lis } : {}) };
   if (row) prefillFromLine(s, parts[i], row, own);
+  if (parts.length === 1) {
+    clearCaseEdits(state.caseState);
+    aiDraft.text = {};
+    aiDraft.note = '';
+    aiDraft.undo = null;
+  } else {
+    state.editing = null;
+  }
   relabel(parts);
   syncPrimary();
   applyMacro();
@@ -1121,6 +1148,14 @@ async function upgradeThisPart(i) {
   const fresh = createPart(s, 0);
   const values = { ...fresh.values, ...(typeof up.map === 'function' ? up.map(part.values) || {} : {}) };
   state.caseState.parts[i] = { ...fresh, label: part.label, templateId: targetId, values };
+  if (state.caseState.parts.length === 1) {
+    clearCaseEdits(state.caseState);
+    aiDraft.text = {};
+    aiDraft.note = '';
+    aiDraft.undo = null;
+  } else {
+    state.editing = null;
+  }
   syncPrimary();
   render();
   toast(`Part ${part.label}: upgraded to ${s.shortName || s.name}`);
@@ -1143,7 +1178,15 @@ function resetPart(i) {
   const part = state.caseState.parts[i];
   const id = templateIdOf(state.caseState, part);
   state.caseState.parts[i] = { ...createPart(schemaOf(part), i), label: part.label, templateId: id };
-  if (state.caseState.parts.length === 1) userFormEditedCases.delete(state.caseState);
+  if (state.caseState.parts.length === 1) {
+    userFormEditedCases.delete(state.caseState);
+    clearCaseEdits(state.caseState);
+    aiDraft.text = {};
+    aiDraft.note = '';
+    aiDraft.undo = null;
+  } else {
+    state.editing = null;
+  }
   render();
 }
 
@@ -1600,6 +1643,7 @@ function applyCasePreset(preset) {
   }
   markDirty();
   userFormEditedCases.delete(cs);
+  clearCaseEdits(cs);
   cs.parts = fresh.parts;
   if (fresh.caseTitle) cs.caseTitle = fresh.caseTitle;
   state.activePart = 0;
@@ -5646,6 +5690,18 @@ function renderBlock(key, name, text, tag, out, changedIdx = null, livePreview =
 }
 
 // ---------- manual edits to the final report ----------
+function clearCaseEdits(cs = state.caseState) {
+  if (!cs) return;
+  cs.edits = {};
+  delete cs.patches;
+  state.editing = null;
+}
+function commitOpenBlockEdit() {
+  if (!state.editing || !nodes.blocks) return;
+  const ta = nodes.blocks.querySelector('.block.editing textarea.block-editor');
+  if (ta) commitEdit(state.editing, ta.value);
+  else state.editing = null;
+}
 function startEdit(key) { state.editing = key; renderReport(); }
 function cancelEdit() { state.editing = null; renderReport(); }
 
@@ -7853,6 +7909,20 @@ async function captureFromLis() {
     prevAccession: state.committedAccession || normaliseAccession(state.caseState?.meta?.accession),
     prevInDrive: !!state.caseState?.drive?.savedAt
   };
+  const capAcc = normaliseAccession(fields?.accession);
+  if (shouldStartFreshCaseOnCapture({
+    capturedAccession: capAcc,
+    currentAccession: preState.prevAccession,
+    inDrive: preState.prevInDrive,
+    dirty: state.dirty
+  })) {
+    cancelPendingCache();
+    clearCase();
+    await newCase(state.caseState.schemaId);
+    preState.wasBlankBeforeCapture = true;
+    preState.prevAccession = '';
+    preState.prevInDrive = false;
+  }
   applyCapture(fields);
   const note = unknown.length ? ` Ignored: ${unknown.join(', ')}.` : '';
   setCaptureStatus(`Captured ${found.map(captureLabel).join(', ')}.${note}`, !!unknown.length);
@@ -8083,6 +8153,8 @@ function partsTouched() {
   const cs = state.caseState;
   if (!cs?.parts?.length) return false;
   if (cs.parts.length > 1) return true;
+  if (Object.keys(cs.edits || {}).length > 0) return true;
+  if (Object.values(cs.patches || {}).some((l) => Array.isArray(l) && l.length > 0)) return true;
   return cs.parts.some((p) => state.templates[templateIdOf(cs, p)] && JSON.stringify(p.values) !== JSON.stringify(createPart(schemaOf(p), 0).values));
 }
 
@@ -8104,6 +8176,10 @@ async function buildPartsFromIntake() {
   });
   cs.parts = parts;
   cs.caseTitle = deriveTitle(parsed.parts);
+  clearCaseEdits(cs);
+  aiDraft.text = {};
+  aiDraft.note = '';
+  aiDraft.undo = null;
   applyMacro();
   for (const id of new Set(ids)) noteUsed(id);
   if (!(cs.meta.clinical || '').trim() && parsed.history) {
@@ -8352,6 +8428,7 @@ async function doSave({ action = 'save', quiet = false } = {}) {
   const driveGate = checkDriveAllowed();
   if (!driveGate.allowed) { toast(driveGate.reason); return false; }
   if (state.saving) return false;
+  commitOpenBlockEdit();
   const meta = state.caseState.meta;
   if (!normaliseAccession(meta.accession)) { focusAccessionWithoutDropdown(); toast('Enter an accession number first'); return false; }
   const warnings = saveWarnings();
@@ -8462,6 +8539,7 @@ async function saveAndNew() {
   const driveGate = checkDriveAllowed();
   if (!driveGate.allowed) { toast(driveGate.reason); return; }
   if (state.saving) return;
+  commitOpenBlockEdit();
   const accession = normaliseAccession(state.caseState.meta?.accession);
   const inDrive = !state.dirty && !!state.caseState.drive?.savedAt;
   if (!inDrive && !(await doSave({ action: 'savenew', quiet: true }))) return;
@@ -8478,6 +8556,7 @@ async function signAndNew() {
   const driveGate = checkDriveAllowed();
   if (!driveGate.allowed) { toast(driveGate.reason); return; }
   if (state.saving) return;
+  commitOpenBlockEdit();
   const meta = state.caseState.meta;
   const accession = normaliseAccession(meta?.accession);
   if (!accession) {
@@ -8985,6 +9064,22 @@ async function openCaseFromAccessionBox(rawTarget) {
     toast(`Opened ${target}`);
   } catch (err) {
     if (err?.notFound) {
+      if (shouldStartFreshCaseOnMissingAccession({
+        currentAccession: state.committedAccession,
+        targetAccession: target,
+        inDrive: !!state.caseState?.drive?.savedAt
+      })) {
+        cancelPendingCache();
+        clearCase();
+        await newCase(state.caseState.schemaId);
+        state.caseState.meta.accession = target;
+        if (nodes.meta.accession) nodes.meta.accession.value = target;
+        cacheCase(state.caseState);
+        renderSaveStatus();
+        renderCaseId();
+        toast(`${target} is not saved in Drive yet — new case started`);
+        return;
+      }
       if (state.caseState?.meta) state.caseState.meta.accession = target;
       if (nodes.meta.accession) nodes.meta.accession.value = target;
       cacheCase(state.caseState);
