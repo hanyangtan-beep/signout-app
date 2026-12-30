@@ -63,7 +63,10 @@
   "fill": [
    {
     "field": "segment",
-    "from": "detail"
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:liver|hepatic|hepatectomy|segmentectomy|wedge(?:\\s+resection)?|resection|excision|enucleation|haemangioma|hemangioma|cavernous|fnh|focal\\s+nodular\\s+hyperplasia|adenoma|abscess|cysts?|biliary|hydatid|benign|lesions?|masses?|mass|nodules?|tumou?rs?|metastasis|metastases|query|specimen)\\b",
+    "lower": true
    }
   ]
  },

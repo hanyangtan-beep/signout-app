@@ -1,0 +1,17 @@
+{
+  "templateId": "melanocytic_excision",
+  "values": {
+    "specimenName": "right back",
+    "procedure": "Wide local excision",
+    "diagnosis": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+  },
+  "report": "SPECIMEN:\nSkin, right back, wide local excision\n\nMACROSCOPIC DESCRIPTION:\nReceived in formalin is a wide local excision ellipse of skin. The deep surface is inked. The specimen is serially sliced and all embedded in 2 blocks.\n\nBLOCK KEY:\n(1-2) Lesion, cross-sections.\n\nMICROSCOPIC EXAMINATION:\nSections show an invasive cutaneous melanoma; complete synoptic staging and reporting should be performed using the Melanoma excision template.\n\nDIAGNOSIS:\nSKIN, right back, wide local excision - INVASIVE MELANOMA - see comment",
+  "checks": [
+    {
+      "level": "error",
+      "message": "Invasive melanoma selected — use \"Upgrade to Melanoma excision synoptic\" for AJCC 8th edition pTNM staging.",
+      "field": "diagnosis",
+      "part": "A"
+    }
+  ]
+}

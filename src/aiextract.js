@@ -45,6 +45,7 @@ export const EXTRACT_SYSTEM_PROMPT = [
   '- For "number" fields, return a plain number string (no unit), converting units to match the field\'s required unit (e.g. 2.5 cm -> "25" when unit is mm; 15 mm -> "1.5" when unit is cm).',
   '- For "checkbox" fields, set "value" to "true" or "false".',
   '- For "text" / "textarea" fields, keep values concise, plain text, British spelling (tumour, haemorrhage, oedema, caecum, oesophagus, -ise/-isation), and match any requested unit.',
+  '- For anatomical site / specimenName fields, preserve the laterality and specific subsite from [SPECIMEN] or [MACROSCOPIC] (e.g. "right back", "left cheek"). NEVER copy the template title (e.g. "Skin cyst") or generic organ name alone into a site field.',
   '- Include a short verbatim "evidence" quote (<= 100 chars) from the source text for every extracted field.',
   '- If no fields can be confidently extracted, reply {"fields":[]}.',
   '- Reply with one JSON object matching the schema only.'
@@ -81,6 +82,9 @@ function describeField(schema, field, values) {
   const parts = [`- ${field.id}`, field.label || field.id, `type: ${field.type}`];
   const unit = unitFor(schema, field);
   if (unit) parts.push(`unit: ${unit}`);
+  if ((field.type === 'text' || field.type === 'textarea') && field.placeholder) {
+    parts.push(`example: ${field.placeholder}`);
+  }
   if (field.type === 'select' || field.type === 'multiselect') {
     const opts = optionsFor(field, values || {});
     if (opts.length) parts.push(`options: ${opts.join(' ; ')}`);
@@ -150,6 +154,22 @@ function matchOption(field, raw, opts) {
   return null;
 }
 
+const SITE_TEXT_ID_RE = /^(specimenName|site|siteDetail|siteOther|tumourSiteOther|tumourSiteDetail|subsite|location|customSpecimen|specimenDetail|biopsySite|noduleSite)$/i;
+const LATERALITY_WORD_RE = /\b(left|right|bilateral)\b/i;
+
+function normSiteCheck(val) {
+  return String(val ?? '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:]+$/, '');
+}
+
+function isTemplateNameEcho(val, schema) {
+  const n = normSiteCheck(val);
+  if (!n) return false;
+  return [schema?.name, schema?.label, schema?.shortName, schema?.organ]
+    .map(normSiteCheck)
+    .filter(Boolean)
+    .includes(n);
+}
+
 /**
  * Validate model-extracted field values against `schema` and `part`.
  * Returns { applied: [{ id, label, before, after, evidence }], skipped }.
@@ -189,6 +209,10 @@ export function vetExtractedFields(parsed, schema, part) {
     } else {
       let s = String(item.value ?? '').trim();
       if (!s) { skipped++; continue; }
+      if (SITE_TEXT_ID_RE.test(id)) {
+        if (isTemplateNameEcho(s, schema)) { skipped++; continue; }
+        if (LATERALITY_WORD_RE.test(String(values[id] ?? '')) && !LATERALITY_WORD_RE.test(s)) { skipped++; continue; }
+      }
       if (schema?.style?.british) s = britishise(s);
       next = s;
     }
@@ -414,6 +438,7 @@ export const CASE_EXTRACT_SYSTEM_PROMPT = [
   '- For "select" fields, "value" MUST be copied verbatim from that part\'s allowed options list. For "multiselect", use "values".',
   '- For "number" fields, return a plain number string (no unit), converting units to match the field\'s required unit (e.g. 2.5 cm -> "25" for mm; 15 mm -> "1.5" for cm).',
   '- For "checkbox" fields, use "true" or "false". For "text"/"textarea", use concise British English plain text.',
+  '- For anatomical site / specimenName fields, preserve the laterality and specific subsite from [SPECIMEN] or [MACROSCOPIC] (e.g. "right back", "left cheek"). NEVER copy the template title (e.g. "Skin cyst") or generic organ name alone into a site field.',
   '- Include a short verbatim "evidence" quote (<= 100 chars) for every extracted field. Omit parts with no extractable fields.',
   '- Reply with one JSON object matching the schema only.'
 ].join('\n');

@@ -31,8 +31,8 @@ export function specimenName(part) {
   const v = part.values;
   const typed = stripDot(v.specimenName);
   if (typed) return uc1(typed);
-  const site = stripDot(v.site) || 'skin';
-  return `Skin (${lc1(site)}), ${lc1(procedureValue(v))}`;
+  const site = stripDot(v.site);
+  return site ? `Skin (${lc1(site)}), ${lc1(procedureValue(v))}` : `Skin, ${lc1(procedureValue(v))}`;
 }
 
 export function specimens(parts) {

@@ -1,0 +1,36 @@
+{
+  "templateId": "melanocytic_excision",
+  "values": {
+    "specimenName": "left upper arm",
+    "procedure": "Excision",
+    "ellipseSize": "1.4 x 0.8 x 0.4",
+    "lesionSize": "0.5",
+    "blocks": "2",
+    "diagnosis": "BAP1-inactivated melanocytoma",
+    "ihcDone": true,
+    "ihcPrame": "Negative (0)",
+    "ihcSpecial": [
+      "BAP1: loss of nuclear expression in epithelioid component (retained in lymphocytes)",
+      "BRAF V600E: positive"
+    ],
+    "marginStatus": "Clear",
+    "marginScheme": "Unoriented (radial / deep)",
+    "marginRadial": "2",
+    "marginDeep": "1.5"
+  },
+  "report": "SPECIMEN:\nSkin, left upper arm, excision\n\nMACROSCOPIC DESCRIPTION:\nReceived in formalin is an ellipse of skin measuring 1.4 x 0.8 x 0.4 cm bearing a lesion measuring 0.5 cm. The deep surface is inked. The specimen is serially sliced and all embedded in 2 blocks.\n\nBLOCK KEY:\n(1-2) Lesion, cross-sections.\n\nMICROSCOPIC EXAMINATION:\nSections show skin containing a predominantly intradermal dome-shaped expansion of large epithelioid melanocytes with abundant amphophilic cytoplasm, distinct cell borders and eccentric vesicular nuclei, set beside a small peripheral rim of conventional maturing naevocytes and scattered lymphocytes. The findings are those of a BAP1-inactivated melanocytoma. Immunohistochemistry shows PRAME: negative (0); BAP1: loss of nuclear expression in epithelioid component (retained in lymphocytes); BRAF V600E: positive. Excision is complete and the margins are as follows:\n- Closest radial: 2 mm\n- Deep: 1.5 mm\n\nDIAGNOSIS:\nSKIN, left upper arm, excision - BAP1-INACTIVATED MELANOCYTOMA; completely excised (closest margin 1.5 mm, deep)",
+  "checks": [
+    {
+      "level": "info",
+      "message": "MPATH-Dx v2.0 context: Intermediate melanocytoma / uncertain potential — complete excision with clear margins and multidisciplinary correlation advised.",
+      "field": "diagnosis",
+      "part": "A"
+    },
+    {
+      "level": "info",
+      "message": "BAP1-inactivated melanocytoma: consider genetic/syndromic correlation for germline BAP1 tumour predisposition syndrome if multiple, early-onset, or family history of uveal melanoma / mesothelioma / RCC.",
+      "field": "diagnosis",
+      "part": "A"
+    }
+  ]
+}

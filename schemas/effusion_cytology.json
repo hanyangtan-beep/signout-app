@@ -42,8 +42,38 @@
   ],
   "fill": [
    {
+    "field": "specimenType",
+    "from": "map",
+    "map": [
+     [
+      "\\bpelvic\\s+wash(?:ing|ings)?\\b",
+      "Pelvic washing"
+     ],
+     [
+      "\\bperitoneal\\s+wash(?:ing|ings)?\\b",
+      "Peritoneal washing"
+     ],
+     [
+      "\\bpericardial\\b",
+      "Pericardial fluid"
+     ],
+     [
+      "\\b(?:ascitic|ascites|peritoneal)\\b",
+      "Peritoneal (ascitic) fluid"
+     ],
+     [
+      "\\bpleural\\b",
+      "Pleural fluid"
+     ]
+    ]
+   },
+   {
     "field": "specimenName",
-    "from": "detail"
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:pleural|ascitic|ascites|peritoneal|pericardial|pelvic|effusion|fluid|washings?|washing|tap|aspirat(?:e|ion)|cytology|smear|specimen)\\b",
+    "lower": true,
+    "noGuess": true
    }
   ]
  },

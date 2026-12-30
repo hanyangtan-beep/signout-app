@@ -84,6 +84,7 @@ const procedureWord = (v) => (WITH_PROCEDURE.has(v.specimen) && v.procedure ? lc
  */
 export const labelPhrase = (v) => lcWord(stripDot(v.site)
   .replace(/\b(toe|finger)\s*nails?\b(?!\s+(?:plate|bed|matrix|fold|unit))/gi, '$1')
+  .replace(/\b(toe|finger)\s+\1\b/gi, '$1')
   .replace(/\s*,\s*/g, ' ').replace(/\s+/g, ' ').trim());
 
 export function specimenName(part) {

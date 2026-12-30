@@ -1,6 +1,6 @@
 {
   "generated": "scripts/build-manifest.mjs",
-  "count": 147,
+  "count": 148,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -2627,7 +2627,8 @@
           "epididymal",
           "spermatic",
           "morgagni"
-        ]
+        ],
+        "sideFromText": true
       },
       "version": "2026.09",
       "generator": "ovary",
@@ -2682,6 +2683,45 @@
           "dermoid",
           "cyst",
           "infected cyst"
+        ],
+        "alone": {
+          "unless": "\\b(?:brain|cerebell|cerebral|intracranial|cpa\\b|cerebellopontine|dura|mening|spinal|testis|testicular|testicle|ovary|ovarian|renal|kidney|thyroglossal|branchial|odontogenic|jaw|mandib|maxill|periapical|bartholin|nabothian|bronchogenic|pancrea|salivary|parotid|submandibular|baker|ganglion|synovial|mucoid)\\b",
+          "site": [
+            "sebaceous cyst",
+            "seb cyst",
+            "epidermal cyst",
+            "epidermoid cyst",
+            "epidermal inclusion cyst",
+            "pilar cyst",
+            "trichilemmal cyst",
+            "tricholemmal cyst",
+            "steatocystoma",
+            "proliferating trichilemmal"
+          ],
+          "procedure": [
+            "sebaceous cyst",
+            "seb cyst",
+            "epidermal cyst",
+            "epidermoid cyst",
+            "epidermal inclusion cyst",
+            "pilar cyst",
+            "trichilemmal cyst",
+            "tricholemmal cyst",
+            "steatocystoma",
+            "proliferating trichilemmal"
+          ]
+        },
+        "bare": [
+          "sebaceous cyst",
+          "seb cyst",
+          "epidermal cyst",
+          "epidermoid cyst",
+          "epidermal inclusion cyst",
+          "pilar cyst",
+          "trichilemmal cyst",
+          "tricholemmal cyst",
+          "steatocystoma",
+          "proliferating trichilemmal"
         ],
         "fill": [
           {
@@ -2933,7 +2973,9 @@
           "eyelid",
           "ear",
           "lip",
-          "nose"
+          "nose",
+          "cheek",
+          "forehead"
         ],
         "procedure": [
           "excision",
@@ -3049,7 +3091,42 @@
               ]
             ]
           }
-        ]
+        ],
+        "alone": {
+          "unless": "\\b(?:oral|buccal|tongue|gingiv|palate|conjunctiv|cornea|cervix|cervical|vagina|vulva|anal|rectum|rectal|nasal\\s+cavity|sinonasal|laryn|pharyn|breast|prostate|bladder|melanoma|sarcoma|lymphoma|frozen|FS|sebaceous\\s+cyst|seb\\s+cyst|epidermal\\s+cyst|epidermoid\\s+cyst|pilar\\s+cyst|trichilemmal|mucocele|chalazion)\\b",
+          "site": [
+            "BCC",
+            "basal cell carcinoma",
+            "basal cell",
+            "seborrhoeic keratosis",
+            "seborrheic keratosis",
+            "dermatofibroma",
+            "keratoacanthoma",
+            "pyogenic granuloma",
+            "actinic keratosis",
+            "Bowen",
+            "skin tag",
+            "fibroepithelial polyp",
+            "verruca",
+            "wart"
+          ],
+          "procedure": [
+            "BCC",
+            "basal cell carcinoma",
+            "basal cell",
+            "seborrhoeic keratosis",
+            "seborrheic keratosis",
+            "dermatofibroma",
+            "keratoacanthoma",
+            "pyogenic granuloma",
+            "actinic keratosis",
+            "Bowen",
+            "skin tag",
+            "fibroepithelial polyp",
+            "verruca",
+            "wart"
+          ]
+        }
       },
       "version": "2026.11",
       "generator": "skinexcision",
@@ -3107,6 +3184,269 @@
       "generator": "breastbenign",
       "generatorPath": "generators/breastbenign.js",
       "schemaPath": "schemas/breast_excision.json"
+    },
+    {
+      "id": "melanocytic_excision",
+      "name": "Melanocytic lesion excision",
+      "shortName": "Skin · melanocytic excision, naevus, melanocytoma, MIS",
+      "label": "Melanocytic excision",
+      "organ": "SKIN",
+      "system": "Skin",
+      "kind": "benign resection",
+      "kindLabel": "Excision / biopsy",
+      "rank": 31,
+      "aliases": [
+        "naevus",
+        "nevus",
+        "mole",
+        "dysplastic naevus",
+        "dysplastic nevus",
+        "atypical naevus",
+        "Spitz",
+        "Spitz naevus",
+        "Reed naevus",
+        "blue naevus",
+        "cellular blue",
+        "halo naevus",
+        "congenital naevus",
+        "deep penetrating naevus",
+        "DPN",
+        "BAP1",
+        "melanocytoma",
+        "AST",
+        "PEM",
+        "MELTUMP",
+        "lentigo maligna",
+        "melanoma in situ",
+        "MIS",
+        "pigmented lesion",
+        "PRAME",
+        "margins"
+      ],
+      "match": {
+        "site": [
+          "skin",
+          "scalp",
+          "face",
+          "eyelid",
+          "ear",
+          "lip",
+          "nose",
+          "cheek",
+          "forehead",
+          "trunk",
+          "back",
+          "arm",
+          "forearm",
+          "leg",
+          "thigh",
+          "calf",
+          "foot",
+          "sole",
+          "palm",
+          "hand",
+          "acral"
+        ],
+        "procedure": [
+          "excision",
+          "excision biopsy",
+          "excisional biopsy",
+          "wide local excision",
+          "wide excision",
+          "re-excision",
+          "ellipse",
+          "shave",
+          "shave biopsy",
+          "punch",
+          "punch biopsy",
+          "incision",
+          "incisional biopsy"
+        ],
+        "clinical": [
+          "naevus",
+          "nevus",
+          "naevi",
+          "nevi",
+          "mole",
+          "dysplastic naevus",
+          "dysplastic nevus",
+          "atypical naevus",
+          "atypical nevus",
+          "Spitz",
+          "Spitz naevus",
+          "Spitz nevus",
+          "Reed naevus",
+          "Reed nevus",
+          "blue naevus",
+          "blue nevus",
+          "halo naevus",
+          "halo nevus",
+          "congenital naevus",
+          "congenital nevus",
+          "deep penetrating naevus",
+          "deep penetrating nevus",
+          "BAP1",
+          "melanocytoma",
+          "melanocytic",
+          "lentigo maligna",
+          "melanoma in situ",
+          "MIS",
+          "pigmented lesion",
+          "junctional naevus",
+          "compound naevus",
+          "intradermal naevus",
+          "recurrent naevus"
+        ],
+        "gate": "^(?![\\s\\S]*\\b(?:naevus\\s+sebace\\w*|nevus\\s+sebace\\w*|naevus\\s+lipomatosus|nevus\\s+lipomatosus|epidermal\\s+naev\\w*|epidermal\\s+nev\\w*|becker\\s+naev\\w*|becker\\s+nev\\w*|white\\s+sponge|basal\\s+cell\\s+nevus|gorlin|lentigo\\s+maligna\\s+melanoma|superficial\\s+spreading\\s+melanoma|nodular\\s+melanoma|acral\\s+lentiginous\\s+melanoma|desmoplastic\\s+melanoma|invasive\\s+melanoma|malignant\\s+melanoma|mucosal\\s+melanoma|uveal|choroidal|conjunctiv\\w*|frozen|\\bFS\\b|sentinel|\\bSLN\\b|lymph\\s*node)\\b)[\\s\\S]*\\b(?:naev\\w*|nev[iu]\\w*|moles?|melanocyt\\w*|spitz\\w*|reed\\s+n(?:ae|e)v\\w*|dysplastic\\s+n(?:ae|e)v\\w*|blue\\s+n(?:ae|e)v\\w*|halo\\s+n(?:ae|e)v\\w*|lentigo\\s+maligna|melanoma\\s+in\\s+situ|\\bMIS\\b|pigmented\\s+(?:lesion|macule|papule|nodule|patch))\\b",
+        "alone": {
+          "unless": "\\b(?:invasive\\s+melanoma|malignant\\s+melanoma|superficial\\s+spreading\\s+melanoma|nodular\\s+melanoma|acral\\s+lentiginous\\s+melanoma|desmoplastic\\s+melanoma|lentigo\\s+maligna\\s+melanoma|mucosal\\s+melanoma|uveal|choroidal|conjunctiv\\w*|sebaceous\\s+naev|nevus\\s+sebace|naevus\\s+sebace|naevus\\s+lipomatosus|nevus\\s+lipomatosus|epidermal\\s+naev|epidermal\\s+nevus|becker|white\\s+sponge|basal\\s+cell\\s+nevus|gorlin|frozen|\\bFS\\b|lymph\\s*node|sentinel|\\bSLN\\b)\\b",
+          "site": [
+            "naevus",
+            "nevus",
+            "naevi",
+            "nevi",
+            "mole",
+            "dysplastic naevus",
+            "dysplastic nevus",
+            "atypical naevus",
+            "atypical nevus",
+            "Spitz naevus",
+            "Spitz nevus",
+            "Spitz tumour",
+            "Spitz tumor",
+            "Spitzoid",
+            "Reed naevus",
+            "Reed nevus",
+            "blue naevus",
+            "blue nevus",
+            "cellular blue",
+            "halo naevus",
+            "halo nevus",
+            "congenital naevus",
+            "congenital nevus",
+            "deep penetrating naevus",
+            "deep penetrating nevus",
+            "melanocytoma",
+            "BAP1-inactivated",
+            "lentigo maligna",
+            "melanoma in situ",
+            "pigmented lesion",
+            "pigmented macule",
+            "pigmented papule",
+            "pigmented nodule"
+          ],
+          "procedure": [
+            "naevus",
+            "nevus",
+            "naevi",
+            "nevi",
+            "mole",
+            "dysplastic naevus",
+            "dysplastic nevus",
+            "atypical naevus",
+            "atypical nevus",
+            "Spitz naevus",
+            "Spitz nevus",
+            "Spitz tumour",
+            "Spitz tumor",
+            "Spitzoid",
+            "Reed naevus",
+            "Reed nevus",
+            "blue naevus",
+            "blue nevus",
+            "cellular blue",
+            "halo naevus",
+            "halo nevus",
+            "congenital naevus",
+            "congenital nevus",
+            "deep penetrating naevus",
+            "deep penetrating nevus",
+            "melanocytoma",
+            "BAP1-inactivated",
+            "lentigo maligna",
+            "melanoma in situ",
+            "pigmented lesion",
+            "pigmented macule",
+            "pigmented papule",
+            "pigmented nodule"
+          ]
+        },
+        "exclude": [
+          "mucosal melanoma",
+          "sinonasal",
+          "oral",
+          "conjunctiva",
+          "conjunctival",
+          "uveal",
+          "choroidal",
+          "naevus sebaceus",
+          "nevus sebaceus",
+          "naevus lipomatosus",
+          "nevus lipomatosus",
+          "epidermal naevus",
+          "epidermal nevus",
+          "becker naevus",
+          "becker nevus",
+          "white sponge",
+          "frozen",
+          "FS",
+          "sentinel",
+          "SLN",
+          "lymph node",
+          "nodular melanoma",
+          "superficial spreading melanoma",
+          "acral lentiginous melanoma",
+          "desmoplastic melanoma",
+          "lentigo maligna melanoma",
+          "invasive melanoma",
+          "malignant melanoma"
+        ],
+        "bias": 2,
+        "fill": [
+          {
+            "field": "specimenName",
+            "from": "detail",
+            "fallback": "text",
+            "strip": "^(?!.*lid\\s+margin)(?!.*\\b(?:anal|costal)\\s+margin)\\s*(?:\\S+\\s+){0,3}margins?(?:\\s+\\w{1,2}|\\s+(?:on|of|from|at)\\b.*)?\\s*$|^\\s*\\?\\s*|^\\s*(?:skin\\s+)?(?:(?:dysplastic|atypical|spitz\\w*|reed|blue|halo|congenital|compound|junctional|intradermal|dermal|acral|lentigo|maligna|melanoma|in\\s+situ|\\bMIS\\b|macules?|bap1\\S*|dpn\\b|pem\\b|meltump\\b|sebac\\w*|seb|epidermoid|epidermal|pilar|tri\\w*lemmal|infected|inflamed|ruptured|recurrent|pigmented)\\s+)*(?:cysts?|keratos[ie]s|SK|lesions?|nodules?|warts?|naev[iu]s|nev[iu]s|moles?|BCC|SCC)\\s+(?:(?:at|over|on|of|from|in)\\s+(?:the\\s+)?)?(?!(?:wall|contents?|lining|excision|incision\\w*|biops\\w*|with|and|x)\\b)(?=[A-Za-z])|\\b(?:skin(?:\\s+and)?|excision(?:al)?\\s+biops(?:y|ies)|incision(?:al)?\\s+biops(?:y|ies)|wide\\s+(?:local\\s+)?excision|re-?excision|excisional|excision|excised|incisional|incision|ellipse|shave(?:\\s+biopsy)?|punch(?:\\s+biopsy)?|curett(?:ings?|age)|biops(?:y|ies)|debrided|debridement)\\b|(?:\\(\\s*)?(?:\\?|\\b(?:\\d+(?:\\.\\d+)?\\s*(?:mm|cm)\\b|\\d+(?:\\.\\d+)?\\s*x\\s*\\d|x\\s*\\d+\\b|lesions?|lestions?|nodules?|nodular|mass(?:es)?|lumps?|swellings?|cysts?|cystic|dysplastic|atypical|spitz\\w*|reed|blue|halo|congenital|compound|junctional|intradermal|dermal|acral|lentigo|maligna|melanoma|in\\s+situ|\\bMIS\\b|macules?|bap1\\S*|dpn\\b|pem\\b|meltump\\b|sebac\\w*|seb|epidermoid|epidermal|pilar|tri\\w*lemmal|dermoid|cutaneous|subcut\\w*|eccrine|apocrine|papillomas?|tags?|polyps?|warts?|viral|verruca\\w*|seborrh?o?eic|keratos[ie]s|keratotic|actinic|AK|SK|naev[iu]s|naevi|nev[iu]s|nevi|moles?|pigmented|melanocytic|BCC|SCC|basal|squamous|(?!stomas?\\b)\\w+omas?|\\w+itis|DFSP|pyogenic|scars?|keloid|ulcers?|ulcerated|venous|tumou?rs?|growths?|papules?|plaques?|patch(?:es)?|rash|erythematous|vascular|induration|indurated|perilesional|blister\\w*|abscess\\w*|chronic|xanthelasma|Bowen\\S*|corns?|callus|horn|stitch\\w*|sttich\\w*|stich\\w*|(?:short|long)(?=(?:\\s+(?:and\\s+)?(?:short|long))*\\s+(?:stitch|suture|sttich|stich))|sutures?|previously|infected|inflamed|recurrent|ruptured|superficial|suspicious|suspected|query|multiple|tissue|further|resection)\\b).*$",
+            "dedupe": true,
+            "lower": true
+          },
+          {
+            "field": "procedure",
+            "from": "map",
+            "map": [
+              [
+                "\\b(?:wide\\s+local\\s+excision|wide\\s+excision|wle)\\b",
+                "Wide local excision"
+              ],
+              [
+                "\\bre-?excision\\b",
+                "Re-excision"
+              ],
+              [
+                "\\bincision",
+                "Incision"
+              ],
+              [
+                "\\bshav",
+                "Shave"
+              ],
+              [
+                "\\bpunch",
+                "Punch"
+              ],
+              [
+                "\\b(?:excision|excised|ellipse)\\b",
+                "Excision"
+              ]
+            ]
+          }
+        ]
+      },
+      "version": "2026.12",
+      "generator": "melanocytic_excision",
+      "generatorPath": "generators/melanocytic_excision.js",
+      "schemaPath": "schemas/melanocytic_excision.json"
     },
     {
       "id": "turp",
@@ -3222,7 +3562,10 @@
         "fill": [
           {
             "field": "site",
-            "from": "detail"
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:urinary\\s+bladder|bladder|vesical|turbt|transurethral\\s+resection|resection|biops(?:y|ies)|chips?|tumou?rs?|lesions?|masses?|mass|nodules?|papillary|urothelial|carcinoma|specimen)\\b",
+            "lower": true
           }
         ]
       },
@@ -3349,7 +3692,8 @@
           "tru-cut",
           "trucut",
           "punch",
-          "enucleation"
+          "enucleation",
+          "fasciectomy"
         ],
         "clinical": [
           "lipoma",
@@ -3471,7 +3815,38 @@
               ]
             ]
           }
-        ]
+        ],
+        "alone": {
+          "unless": "\\b(?:sarcoma|liposarcoma|leiomyosarcoma|synovial\\s+sarcoma|rhabdomyosarcoma|malignant|metasta|carcinoma|melanoma|frozen|FS|acoustic|vestibular|cpa\\b|cerebellopontine|intracranial|brain|spinal\\s+cord|intradural|atrial|cardiac|heart|odontogenic|jaw|mandib|maxill|colon|colonic|gastric|stomach|oral|mucosa)\\b",
+          "site": [
+            "baker cyst",
+            "baker's cyst",
+            "popliteal cyst",
+            "bursa",
+            "olecranon bursa",
+            "schwannoma",
+            "neurilemmoma",
+            "neurofibroma",
+            "myxoma",
+            "dupuytren",
+            "palmar fascia",
+            "fasciectomy"
+          ],
+          "procedure": [
+            "baker cyst",
+            "baker's cyst",
+            "popliteal cyst",
+            "bursa",
+            "olecranon bursa",
+            "schwannoma",
+            "neurilemmoma",
+            "neurofibroma",
+            "myxoma",
+            "dupuytren",
+            "palmar fascia",
+            "fasciectomy"
+          ]
+        }
       },
       "version": "2026.09",
       "generator": "softtissue",
@@ -4131,6 +4506,12 @@
           "ganglion",
           "tendon",
           "bursa",
+          "sebaceous cyst",
+          "seb cyst",
+          "epidermal cyst",
+          "epidermoid cyst",
+          "pilar cyst",
+          "trichilemmal",
           "nasal",
           "sinus",
           "ear",
@@ -4180,7 +4561,18 @@
           "hernia",
           "herniotomy",
           "herniorrhaphy",
-          "hernioplasty"
+          "hernioplasty",
+          "baker cyst",
+          "baker's cyst",
+          "popliteal cyst",
+          "olecranon bursa",
+          "bursitis",
+          "schwannoma",
+          "neurilemmoma",
+          "neurofibroma",
+          "myxoma",
+          "dupuytren",
+          "fasciectomy"
         ],
         "bare": true,
         "bias": 2,
@@ -4512,7 +4904,10 @@
         "fill": [
           {
             "field": "segment",
-            "from": "detail"
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:liver|hepatic|hepatectomy|segmentectomy|wedge(?:\\s+resection)?|resection|excision|enucleation|haemangioma|hemangioma|cavernous|fnh|focal\\s+nodular\\s+hyperplasia|adenoma|abscess|cysts?|biliary|hydatid|benign|lesions?|masses?|mass|nodules?|tumou?rs?|metastasis|metastases|query|specimen)\\b",
+            "lower": true
           }
         ]
       },
@@ -5001,7 +5396,10 @@
           },
           {
             "field": "specimenName",
-            "from": "detail"
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:mandible|mandibular|maxilla|maxillary|jaw|dental|tooth|odontogenic|radicular|dentigerous|periapical|keratocyst|okc|ameloblastoma|cysts?|enucleation|curettage|marsupialisation|apicectomy|excision|excised|biopsy|specimen)\\b",
+            "lower": true
           }
         ]
       },
@@ -6634,7 +7032,11 @@
           "ectopic",
           "ectopic pregnancy",
           "tubal pregnancy",
-          "tubal ectopic"
+          "tubal ectopic",
+          "fallopian tube",
+          "salpingectomy",
+          "salpingotomy",
+          "salpingostomy"
         ],
         "procedure": [
           "salpingectomy",
@@ -6659,7 +7061,9 @@
           "adrenal",
           "breast",
           "decidua",
-          "decidual"
+          "decidual",
+          "ovary",
+          "ovarian"
         ],
         "not": [
           "endometrium",
@@ -6694,7 +7098,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "gate": "\\b(?:ectopic|tubal\\s+pregnancy)\\b",
+        "bias": 3
       },
       "version": "2026.09",
       "generator": "fallopian_tube_ectopic",
@@ -12053,7 +12459,11 @@
           "renal biopsy",
           "kidney biopsy",
           "needle core biopsy",
-          "allograft biopsy"
+          "allograft biopsy",
+          "biopsy",
+          "medical biopsy",
+          "core biopsy",
+          "core"
         ],
         "clinical": [
           "nephrotic syndrome",
@@ -12066,7 +12476,7 @@
           "AKI",
           "glomerulonephritis"
         ],
-        "gate": "^(?![\\s\\S]*\\b(?:nephrectomy|mass|tumou?r|carcinoma|RCC|wilms|oncocytoma|frozen|FS)\\b)[\\s\\S]*\\b(?:renal\\s+biopsy|kidney\\s+biopsy|allograft\\s+biopsy|medical\\s+renal|(?:native\\s+kidney|transplant\\s+kidney|renal\\s+allograft)[\\s\\S]*(?:biopsy|core))\\b",
+        "gate": "^(?![\\s\\S]*\\b(?:nephrectomy|mass|tumou?r|carcinoma|RCC|wilms|oncocytoma|lesion|nodule|frozen|FS)\\b)(?:[\\s\\S]*\\b(?:renal\\s+biopsy|kidney\\s+biopsy|allograft\\s+biopsy|medical\\s+renal|medical\\s+biopsy|(?:native\\s+kidney|transplant\\s+kidney|renal\\s+allograft)[\\s\\S]*(?:biopsy|core))\\b|(?=[\\s\\S]*\\b(?:kidney|renal)\\b)(?=[\\s\\S]*\\b(?:biopsy|core)\\b)[\\s\\S]*\\b(?:glomerulonephritis|nephrotic|nephritic|proteinuria|iga\\s+nephropathy|lupus\\s+nephritis|allograft\\s+rejection|\\baki\\b|vasculitis|amyloidosis)\\b)",
         "exclude": [
           "nephrectomy",
           "mass",
@@ -12095,7 +12505,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "sideFromText": true
       },
       "version": "2026.12",
       "generator": "renal_biopsy",
@@ -13156,7 +13567,7 @@
           "malignant melanoma",
           "lentigo maligna"
         ],
-        "gate": "^(?![\\s\\S]*\\b(?:mucosal|sinonasal|nasal|oral|palate|gingiva|pharyn\\w*|laryn\\w*|uveal|choroidal|conjunctiv\\w*|naevus|nevus|frozen|FS)\\b)[\\s\\S]*\\b(?:cutaneous\\s+melanoma|malignant\\s+melanoma|lentigo\\s+maligna\\s+melanoma|melanoma[\\s\\S]*(?:excision|re-excision|skin|WLE|wide\\s+local)|(?:skin|back|leg|arm|scalp|foot|sole|cheek|trunk)[\\s\\S]*melanoma)\\b",
+        "gate": "^(?![\\s\\S]*\\b(?:mucosal|sinonasal|nasal|oral|palate|gingiva|pharyn\\w*|laryn\\w*|uveal|choroidal|conjunctiv\\w*|naevus|nevus|melanoma\\s+in\\s+situ|lentigo\\s+maligna(?!\\s+melanoma)|frozen|FS)\\b)[\\s\\S]*\\b(?:cutaneous\\s+melanoma|malignant\\s+melanoma|lentigo\\s+maligna\\s+melanoma|melanoma[\\s\\S]*(?:excision|re-excision|skin|WLE|wide\\s+local)|(?:skin|back|leg|arm|scalp|foot|sole|cheek|trunk)[\\s\\S]*melanoma)\\b",
         "exclude": [
           "mucosal",
           "sinonasal",
@@ -13171,11 +13582,60 @@
           "conjunctiva",
           "naevus",
           "nevus",
+          "melanoma in situ",
           "frozen",
           "FS"
         ],
         "bias": 4,
-        "fill": []
+        "fill": [
+          {
+            "field": "procedure",
+            "from": "map",
+            "map": [
+              [
+                "\\b(?:wide\\s+local\\s+excision|wide\\s+excision|wle)\\b",
+                "Wide local excision"
+              ],
+              [
+                "\\bre-?excision\\b",
+                "Re-excision"
+              ],
+              [
+                "\\b(?:amputation|digital\\s+excision)\\b",
+                "Amputation / digital excision"
+              ],
+              [
+                "\\b(?:excisional\\s+biopsy|excision)\\b",
+                "Excision (complete excisional biopsy)"
+              ]
+            ]
+          },
+          {
+            "field": "site",
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:skin|melanoma|cutaneous|malignant|lentigo\\s+maligna|wide\\s+local\\s+excision|wide\\s+excision|wle|re-?excision|excisional\\s+biopsy|excision|excised|ellipse|specimen)\\b",
+            "unless": "^(?:lesions?|tumou?rs?|masses?|mass|nodules?)$",
+            "noGuess": true
+          }
+        ],
+        "alone": {
+          "unless": "\\b(?:mucosal|sinonasal|nasal|oral|palate|gingiva|pharyn\\w*|laryn\\w*|uveal|choroidal|conjunctiv\\w*|naevus|nevus|melanoma\\s+in\\s+situ|lentigo\\s+maligna(?!\\s+melanoma)|frozen|FS|biops(?:y|ies)|punch|shave|incisional)\\b",
+          "site": [
+            "melanoma",
+            "cutaneous melanoma",
+            "malignant melanoma",
+            "lentigo maligna melanoma"
+          ],
+          "procedure": [
+            "wide local excision",
+            "wide excision",
+            "excision",
+            "excisional biopsy",
+            "re-excision",
+            "WLE"
+          ]
+        }
       },
       "version": "2026.11",
       "generator": "melanoma",
@@ -13208,13 +13668,27 @@
           "sphenoid wing",
           "olfactory groove",
           "tentorium",
-          "spinal dura"
+          "spinal dura",
+          "frontal",
+          "parietal",
+          "temporal",
+          "occipital",
+          "brain",
+          "cerebral",
+          "cerebellar",
+          "intracranial",
+          "skull base",
+          "cerebellopontine",
+          "cpa"
         ],
         "procedure": [
           "craniotomy",
           "resection of meningioma",
           "excision of dural tumour",
-          "laminectomy"
+          "laminectomy",
+          "resection",
+          "excision",
+          "debulking"
         ],
         "clinical": [
           "meningioma",
@@ -13222,7 +13696,7 @@
           "anaplastic meningioma",
           "dural-based mass"
         ],
-        "gate": "^(?![\\s\\S]*\\b(?:glioma|glioblastoma|astrocytoma|oligodendroglioma|schwannoma|pituitary|solitary\\s+fibrous|frozen|FS)\\b)[\\s\\S]*\\bmeningioma\\b",
+        "gate": "^(?![\\s\\S]*\\b(?:glioma|glioblastoma|astrocytoma|oligodendroglioma|schwannoma|pituitary|solitary\\s+fibrous|biops(?:y|ies)|\\bbx\\b|stereotactic|frozen|FS)\\b)[\\s\\S]*\\bmeningioma\\b",
         "exclude": [
           "glioma",
           "glioblastoma",
@@ -13232,10 +13706,50 @@
           "pituitary",
           "solitary fibrous",
           "frozen",
-          "FS"
+          "FS",
+          "biopsy",
+          "biopsies",
+          "bx",
+          "stereotactic biopsy"
         ],
         "bias": 5,
-        "fill": []
+        "fill": [
+          {
+            "field": "site",
+            "from": "map",
+            "map": [
+              [
+                "\\b(?:parasagittal|falcine|falx)\\b",
+                "Parasagittal / falcine"
+              ],
+              [
+                "\\b(?:sphenoid\\s+wing|skull\\s+base)\\b",
+                "Sphenoid wing / skull base"
+              ],
+              [
+                "\\b(?:olfactory\\s+groove|planum\\s+sphenoidale)\\b",
+                "Olfactory groove / planum sphenoidale"
+              ],
+              [
+                "\\b(?:posterior\\s+fossa|cerebellopontine|\\bcpa\\b|tentorial|tentorium|cerebell)\\b",
+                "Posterior fossa / cerebellopontine angle / tentorial"
+              ],
+              [
+                "\\bintraventricular\\b|\\bventricle\\b",
+                "Intraventricular"
+              ],
+              [
+                "\\bspinal\\b|\\bthoracic\\b|\\bcervical\\s+dura\\b|\\blumbar\\s+dura\\b",
+                "Spinal dura"
+              ],
+              [
+                "\\b(?:convexity|frontal|parietal|temporal|occipital|cerebral|brain)\\b",
+                "Cerebral convexity"
+              ]
+            ]
+          }
+        ],
+        "sideFromText": true
       },
       "version": "2026.11",
       "generator": "meningioma",
@@ -13266,7 +13780,19 @@
           "rib",
           "chest wall",
           "soft tissue",
-          "bone"
+          "bone",
+          "humerus",
+          "humeral",
+          "radius",
+          "ulna",
+          "fibula",
+          "scapula",
+          "clavicle",
+          "sacrum",
+          "vertebra",
+          "spine",
+          "skull",
+          "extremity"
         ],
         "procedure": [
           "wide excision",
@@ -13293,7 +13819,30 @@
           "FS"
         ],
         "bias": 5,
-        "fill": []
+        "fill": [
+          {
+            "field": "site",
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:ewing(?:'s)?\\s*sarcoma|ewing|extraskeletal|wide\\s+local\\s+excision|wide\\s+excision|limb-sparing\\s+resection|resection|excision|amputation|tumou?rs?|masses?|mass|lesions?|specimen)\\b",
+            "unless": "^(?:bone|soft\\s+tissue)$",
+            "noGuess": true
+          }
+        ],
+        "alone": {
+          "unless": "\\b(?:biops(?:y|ies)|bx|fna|cytology|osteosarcoma|chondrosarcoma|rhabdomyosarcoma|frozen|FS)\\b",
+          "site": [
+            "Ewing sarcoma",
+            "extraskeletal Ewing sarcoma"
+          ],
+          "procedure": [
+            "wide excision",
+            "limb-sparing resection",
+            "resection",
+            "excision",
+            "amputation"
+          ]
+        }
       },
       "version": "2026.11",
       "generator": "ewing_sarcoma",
@@ -13353,7 +13902,16 @@
           "FS"
         ],
         "bias": 5,
-        "fill": []
+        "fill": [
+          {
+            "field": "site",
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:rhabdomyosarcoma|embryonal|alveolar|pleomorphic|spindle\\s+cell|botryoid|wide\\s+local\\s+excision|wide\\s+excision|delayed\\s+primary\\s+excision|excision|resection|exenteration|tumou?rs?|masses?|mass|lesions?|specimen)\\b",
+            "unless": "^(?:soft\\s+tissue)$",
+            "noGuess": true
+          }
+        ]
       },
       "version": "2026.11",
       "generator": "rhabdomyosarcoma",
@@ -14555,7 +15113,12 @@
         "fill": [
           {
             "field": "specimenName",
-            "from": "detail"
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:thyroid(?:\\s+gland)?|fna|fnac|fine\\s+needle\\s+aspiration|fine\\s+needle|usg[- ]?guided|ultrasound[- ]?guided|us[- ]?guided|aspirat(?:e|ion)|cytology|smear|specimen)\\b",
+            "lower": true,
+            "unless": "^(?:nodules?|masses?|mass|lesions?|swellings?|cysts?|goitres?|goiters?)$",
+            "noGuess": true
           }
         ]
       },
@@ -14599,7 +15162,11 @@
         "fill": [
           {
             "field": "specimenName",
-            "from": "detail"
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:salivary(?:\\s+gland)?|fna|fnac|fine\\s+needle\\s+aspiration|fine\\s+needle|usg[- ]?guided|ultrasound[- ]?guided|us[- ]?guided|aspirat(?:e|ion)|cytology|smear|specimen|masses?|mass|swellings?|nodules?|lesions?|tumou?rs?|lumps?)\\b",
+            "lower": true,
+            "noGuess": true
           }
         ]
       },
@@ -14781,7 +15348,8 @@
             "strip": "\\b(?:breast|mammary|fine\\s+needle\\s+aspiration|fine\\s+needle|ultrasound[- ]guided|usg[- ]guided|fna|cyst\\s+aspiration|cyst\\s+fluid|aspirate|aspiration|nipple\\s+discharge|discharge\\s+smear|smear|cytology)\\b",
             "lower": true,
             "clock": true,
-            "unless": "^(?:cysts?|fluid|discharge)$"
+            "unless": "^(?:cysts?|fluid|discharge)$",
+            "noGuess": true
           }
         ]
       },
@@ -14831,7 +15399,11 @@
         "fill": [
           {
             "field": "specimenName",
-            "from": "detail"
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:lymph\\s*nodes?|nodes?|\\bln\\b|ebus[- ]?tbna|eus[- ]?fna|tbna|fna|fnac|fine\\s+needle\\s+aspiration|fine\\s+needle|usg[- ]?guided|ultrasound[- ]?guided|aspirat(?:e|ion)|cytology|smear|specimen|masses?|mass|swellings?|enlarged)\\b",
+            "lower": true,
+            "noGuess": true
           }
         ]
       },
@@ -15020,7 +15592,8 @@
             "from": "detail",
             "fallback": "text",
             "lower": true,
-            "strip": "(?:(?<!common\\s)(?<!hepatic\\s)(?<!perihilar\\s)(?<!hilar\\s)(?<!extrahepatic\\s)(?<!intrahepatic\\s)(?<!distal\\s)(?<!proximal\\s)\\bbile\\s+ducts?\\b)|(?:(?<!main\\s)(?<!accessory\\s)\\bpancreatic\\s+ducts?\\b)|(?:\\bpancreatic\\b(?!\\s+ducts?\\b))|\\b(?:pancreas|biliary|ERCP|EUS-?FNA|EUS|FNA|fine\\s+needle\\s+aspiration|fine\\s+needle|aspirate|aspiration|brushing|brushings|brush|fluid|cytology|smear|specimen|percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided|transgastric|transduodenal)\\b|[/]+"
+            "strip": "(?:(?<!common\\s)(?<!hepatic\\s)(?<!perihilar\\s)(?<!hilar\\s)(?<!extrahepatic\\s)(?<!intrahepatic\\s)(?<!distal\\s)(?<!proximal\\s)\\bbile\\s+ducts?\\b)|(?:(?<!main\\s)(?<!accessory\\s)\\bpancreatic\\s+ducts?\\b)|(?:\\bpancreatic\\b(?!\\s+ducts?\\b))|\\b(?:pancreas|biliary|ERCP|EUS-?FNA|EUS|FNA|fine\\s+needle\\s+aspiration|fine\\s+needle|aspirate|aspiration|brushing|brushings|brush|fluid|cytology|smear|specimen|percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided|transgastric|transduodenal)\\b|[/]+",
+            "noGuess": true
           }
         ]
       },
@@ -15069,8 +15642,38 @@
         ],
         "fill": [
           {
+            "field": "specimenType",
+            "from": "map",
+            "map": [
+              [
+                "\\bpelvic\\s+wash(?:ing|ings)?\\b",
+                "Pelvic washing"
+              ],
+              [
+                "\\bperitoneal\\s+wash(?:ing|ings)?\\b",
+                "Peritoneal washing"
+              ],
+              [
+                "\\bpericardial\\b",
+                "Pericardial fluid"
+              ],
+              [
+                "\\b(?:ascitic|ascites|peritoneal)\\b",
+                "Peritoneal (ascitic) fluid"
+              ],
+              [
+                "\\bpleural\\b",
+                "Pleural fluid"
+              ]
+            ]
+          },
+          {
             "field": "specimenName",
-            "from": "detail"
+            "from": "detail",
+            "fallback": "text",
+            "strip": "\\b(?:pleural|ascitic|ascites|peritoneal|pericardial|pelvic|effusion|fluid|washings?|washing|tap|aspirat(?:e|ion)|cytology|smear|specimen)\\b",
+            "lower": true,
+            "noGuess": true
           }
         ]
       },

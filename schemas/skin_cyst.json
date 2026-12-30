@@ -48,6 +48,45 @@
       "cyst",
       "infected cyst"
     ],
+    "alone": {
+      "unless": "\\b(?:brain|cerebell|cerebral|intracranial|cpa\\b|cerebellopontine|dura|mening|spinal|testis|testicular|testicle|ovary|ovarian|renal|kidney|thyroglossal|branchial|odontogenic|jaw|mandib|maxill|periapical|bartholin|nabothian|bronchogenic|pancrea|salivary|parotid|submandibular|baker|ganglion|synovial|mucoid)\\b",
+      "site": [
+        "sebaceous cyst",
+        "seb cyst",
+        "epidermal cyst",
+        "epidermoid cyst",
+        "epidermal inclusion cyst",
+        "pilar cyst",
+        "trichilemmal cyst",
+        "tricholemmal cyst",
+        "steatocystoma",
+        "proliferating trichilemmal"
+      ],
+      "procedure": [
+        "sebaceous cyst",
+        "seb cyst",
+        "epidermal cyst",
+        "epidermoid cyst",
+        "epidermal inclusion cyst",
+        "pilar cyst",
+        "trichilemmal cyst",
+        "tricholemmal cyst",
+        "steatocystoma",
+        "proliferating trichilemmal"
+      ]
+    },
+    "bare": [
+      "sebaceous cyst",
+      "seb cyst",
+      "epidermal cyst",
+      "epidermoid cyst",
+      "epidermal inclusion cyst",
+      "pilar cyst",
+      "trichilemmal cyst",
+      "tricholemmal cyst",
+      "steatocystoma",
+      "proliferating trichilemmal"
+    ],
     "fill": [
       {
         "field": "specimenName",

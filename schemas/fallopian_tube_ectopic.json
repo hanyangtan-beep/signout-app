@@ -33,7 +33,11 @@
    "ectopic",
    "ectopic pregnancy",
    "tubal pregnancy",
-   "tubal ectopic"
+   "tubal ectopic",
+   "fallopian tube",
+   "salpingectomy",
+   "salpingotomy",
+   "salpingostomy"
   ],
   "procedure": [
    "salpingectomy",
@@ -58,7 +62,9 @@
    "adrenal",
    "breast",
    "decidua",
-   "decidual"
+   "decidual",
+   "ovary",
+   "ovarian"
   ],
   "not": [
    "endometrium",
@@ -93,7 +99,9 @@
      ]
     ]
    }
-  ]
+  ],
+  "gate": "\\b(?:ectopic|tubal\\s+pregnancy)\\b",
+  "bias": 3
  },
  "macroExtract": {
   "overallSize": {

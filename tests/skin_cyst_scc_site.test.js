@@ -106,5 +106,48 @@ test('rule: the three skin forms share one Site rule; only they and the sarcoma 
   const deduped = manifest.filter((t) => (t.match?.fill || []).some((r) => r.dedupe)).map((t) => t.id).sort();
   // soft_tissue_sarcoma joins in Phase 84 - deliberate: its LIS lines list the site twice as well ("Right thigh
   // sarcoma, right thigh"), and its Site rule reads the line, not the detail, so the rule above stays the skin forms' own.
-  assert.deepEqual(deduped, ['skin_cyst', 'skin_excision', 'skin_scc', 'soft_tissue_sarcoma']);
+  assert.deepEqual(deduped, ['melanocytic_excision', 'skin_cyst', 'skin_excision', 'skin_scc', 'soft_tissue_sarcoma']);
 });
+
+test('cyst routing: 26BX036622 and cutaneous cyst lines without "skin" route confidently to skin_cyst', () => {
+  const exact = matchParts(parseIntake('Right back seb cyst, excision'), 'Skin', manifest)[0];
+  assert.equal(exact.templateId, 'skin_cyst');
+  assert.equal(exact.tier, 'confident');
+  const part = opened(cyst, 'Right back seb cyst, excision');
+  assert.equal(part.values.specimenName, 'right back');
+  const r = printed(cyst, cystGen, part.values);
+  assert.equal(r.specimens, 'Skin, right back seb cyst, excision');
+  assert.equal(r.diagnosis, 'SKIN, right back seb cyst, excision - EPIDERMAL CYST');
+
+  for (const line of [
+    'Right axilla seb cyst, excision',
+    'Right shoulder epidermoid cyst, excision',
+    'Abdominal wall sebaceous cyst, excision',
+    'Left neck sebaceous cyst, excision',
+    'Scalp pilar cyst, excision',
+    'Right back seb cyst'
+  ]) {
+    const m = matchParts(parseIntake(line), '', manifest)[0];
+    assert.equal(m.templateId, 'skin_cyst', `${line} -> ${m.templateId}`);
+    assert.equal(m.tier, 'confident', `${line} -> ${m.tier}`);
+  }
+});
+
+test('cyst routing: non-cutaneous cysts stay off skin_cyst', () => {
+  for (const line of [
+    'Ovarian dermoid cyst, excision',
+    'Renal cyst, deroofing',
+    'CPA epidermoid cyst, excision',
+    'Left testis, epidermoid cyst, excision',
+    'Ganglion cyst, wrist, excision'
+  ]) {
+    const m = matchParts(parseIntake(line), '', manifest)[0];
+    assert.notEqual(m.templateId, 'skin_cyst', `${line} should not route to skin_cyst`);
+  }
+});
+
+test('cyst sitePhrase: does not duplicate a trailing clinical label', () => {
+  assert.equal(cystGen.sitePhrase({ specimenName: 'right back seb cyst', clinicalLabel: 'seb cyst' }), 'right back seb cyst');
+  assert.equal(cystGen.sitePhrase({ specimenName: 'right back', clinicalLabel: 'seb cyst' }), 'right back seb cyst');
+});
+

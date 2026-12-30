@@ -1,0 +1,1807 @@
+{
+  "id": "melanocytic_excision",
+  "version": "2026.12",
+  "name": "Melanocytic lesion excision",
+  "shortName": "Skin · melanocytic excision, naevus, melanocytoma, MIS",
+  "label": "Melanocytic excision",
+  "organ": "SKIN",
+  "system": "Skin",
+  "kind": "benign resection",
+  "kindLabel": "Excision / biopsy",
+  "rank": 31,
+  "generator": "melanocytic_excision",
+  "style": {
+    "british": true
+  },
+  "specimenNoun": "excision",
+  "maxParts": 10,
+  "defaultParts": 1,
+  "aliases": [
+    "naevus",
+    "nevus",
+    "mole",
+    "dysplastic naevus",
+    "dysplastic nevus",
+    "atypical naevus",
+    "Spitz",
+    "Spitz naevus",
+    "Reed naevus",
+    "blue naevus",
+    "cellular blue",
+    "halo naevus",
+    "congenital naevus",
+    "deep penetrating naevus",
+    "DPN",
+    "BAP1",
+    "melanocytoma",
+    "AST",
+    "PEM",
+    "MELTUMP",
+    "lentigo maligna",
+    "melanoma in situ",
+    "MIS",
+    "pigmented lesion",
+    "PRAME",
+    "margins"
+  ],
+  "match": {
+    "site": [
+      "skin",
+      "scalp",
+      "face",
+      "eyelid",
+      "ear",
+      "lip",
+      "nose",
+      "cheek",
+      "forehead",
+      "trunk",
+      "back",
+      "arm",
+      "forearm",
+      "leg",
+      "thigh",
+      "calf",
+      "foot",
+      "sole",
+      "palm",
+      "hand",
+      "acral"
+    ],
+    "procedure": [
+      "excision",
+      "excision biopsy",
+      "excisional biopsy",
+      "wide local excision",
+      "wide excision",
+      "re-excision",
+      "ellipse",
+      "shave",
+      "shave biopsy",
+      "punch",
+      "punch biopsy",
+      "incision",
+      "incisional biopsy"
+    ],
+    "clinical": [
+      "naevus",
+      "nevus",
+      "naevi",
+      "nevi",
+      "mole",
+      "dysplastic naevus",
+      "dysplastic nevus",
+      "atypical naevus",
+      "atypical nevus",
+      "Spitz",
+      "Spitz naevus",
+      "Spitz nevus",
+      "Reed naevus",
+      "Reed nevus",
+      "blue naevus",
+      "blue nevus",
+      "halo naevus",
+      "halo nevus",
+      "congenital naevus",
+      "congenital nevus",
+      "deep penetrating naevus",
+      "deep penetrating nevus",
+      "BAP1",
+      "melanocytoma",
+      "melanocytic",
+      "lentigo maligna",
+      "melanoma in situ",
+      "MIS",
+      "pigmented lesion",
+      "junctional naevus",
+      "compound naevus",
+      "intradermal naevus",
+      "recurrent naevus"
+    ],
+    "gate": "^(?![\\s\\S]*\\b(?:naevus\\s+sebace\\w*|nevus\\s+sebace\\w*|naevus\\s+lipomatosus|nevus\\s+lipomatosus|epidermal\\s+naev\\w*|epidermal\\s+nev\\w*|becker\\s+naev\\w*|becker\\s+nev\\w*|white\\s+sponge|basal\\s+cell\\s+nevus|gorlin|lentigo\\s+maligna\\s+melanoma|superficial\\s+spreading\\s+melanoma|nodular\\s+melanoma|acral\\s+lentiginous\\s+melanoma|desmoplastic\\s+melanoma|invasive\\s+melanoma|malignant\\s+melanoma|mucosal\\s+melanoma|uveal|choroidal|conjunctiv\\w*|frozen|\\bFS\\b|sentinel|\\bSLN\\b|lymph\\s*node)\\b)[\\s\\S]*\\b(?:naev\\w*|nev[iu]\\w*|moles?|melanocyt\\w*|spitz\\w*|reed\\s+n(?:ae|e)v\\w*|dysplastic\\s+n(?:ae|e)v\\w*|blue\\s+n(?:ae|e)v\\w*|halo\\s+n(?:ae|e)v\\w*|lentigo\\s+maligna|melanoma\\s+in\\s+situ|\\bMIS\\b|pigmented\\s+(?:lesion|macule|papule|nodule|patch))\\b",
+    "alone": {
+      "unless": "\\b(?:invasive\\s+melanoma|malignant\\s+melanoma|superficial\\s+spreading\\s+melanoma|nodular\\s+melanoma|acral\\s+lentiginous\\s+melanoma|desmoplastic\\s+melanoma|lentigo\\s+maligna\\s+melanoma|mucosal\\s+melanoma|uveal|choroidal|conjunctiv\\w*|sebaceous\\s+naev|nevus\\s+sebace|naevus\\s+sebace|naevus\\s+lipomatosus|nevus\\s+lipomatosus|epidermal\\s+naev|epidermal\\s+nevus|becker|white\\s+sponge|basal\\s+cell\\s+nevus|gorlin|frozen|\\bFS\\b|lymph\\s*node|sentinel|\\bSLN\\b)\\b",
+      "site": [
+        "naevus",
+        "nevus",
+        "naevi",
+        "nevi",
+        "mole",
+        "dysplastic naevus",
+        "dysplastic nevus",
+        "atypical naevus",
+        "atypical nevus",
+        "Spitz naevus",
+        "Spitz nevus",
+        "Spitz tumour",
+        "Spitz tumor",
+        "Spitzoid",
+        "Reed naevus",
+        "Reed nevus",
+        "blue naevus",
+        "blue nevus",
+        "cellular blue",
+        "halo naevus",
+        "halo nevus",
+        "congenital naevus",
+        "congenital nevus",
+        "deep penetrating naevus",
+        "deep penetrating nevus",
+        "melanocytoma",
+        "BAP1-inactivated",
+        "lentigo maligna",
+        "melanoma in situ",
+        "pigmented lesion",
+        "pigmented macule",
+        "pigmented papule",
+        "pigmented nodule"
+      ],
+      "procedure": [
+        "naevus",
+        "nevus",
+        "naevi",
+        "nevi",
+        "mole",
+        "dysplastic naevus",
+        "dysplastic nevus",
+        "atypical naevus",
+        "atypical nevus",
+        "Spitz naevus",
+        "Spitz nevus",
+        "Spitz tumour",
+        "Spitz tumor",
+        "Spitzoid",
+        "Reed naevus",
+        "Reed nevus",
+        "blue naevus",
+        "blue nevus",
+        "cellular blue",
+        "halo naevus",
+        "halo nevus",
+        "congenital naevus",
+        "congenital nevus",
+        "deep penetrating naevus",
+        "deep penetrating nevus",
+        "melanocytoma",
+        "BAP1-inactivated",
+        "lentigo maligna",
+        "melanoma in situ",
+        "pigmented lesion",
+        "pigmented macule",
+        "pigmented papule",
+        "pigmented nodule"
+      ]
+    },
+    "exclude": [
+      "mucosal melanoma",
+      "sinonasal",
+      "oral",
+      "conjunctiva",
+      "conjunctival",
+      "uveal",
+      "choroidal",
+      "naevus sebaceus",
+      "nevus sebaceus",
+      "naevus lipomatosus",
+      "nevus lipomatosus",
+      "epidermal naevus",
+      "epidermal nevus",
+      "becker naevus",
+      "becker nevus",
+      "white sponge",
+      "frozen",
+      "FS",
+      "sentinel",
+      "SLN",
+      "lymph node",
+      "nodular melanoma",
+      "superficial spreading melanoma",
+      "acral lentiginous melanoma",
+      "desmoplastic melanoma",
+      "lentigo maligna melanoma",
+      "invasive melanoma",
+      "malignant melanoma"
+    ],
+    "bias": 2,
+    "fill": [
+      {
+        "field": "specimenName",
+        "from": "detail",
+        "fallback": "text",
+        "strip": "^(?!.*lid\\s+margin)(?!.*\\b(?:anal|costal)\\s+margin)\\s*(?:\\S+\\s+){0,3}margins?(?:\\s+\\w{1,2}|\\s+(?:on|of|from|at)\\b.*)?\\s*$|^\\s*\\?\\s*|^\\s*(?:skin\\s+)?(?:(?:dysplastic|atypical|spitz\\w*|reed|blue|halo|congenital|compound|junctional|intradermal|dermal|acral|lentigo|maligna|melanoma|in\\s+situ|\\bMIS\\b|macules?|bap1\\S*|dpn\\b|pem\\b|meltump\\b|sebac\\w*|seb|epidermoid|epidermal|pilar|tri\\w*lemmal|infected|inflamed|ruptured|recurrent|pigmented)\\s+)*(?:cysts?|keratos[ie]s|SK|lesions?|nodules?|warts?|naev[iu]s|nev[iu]s|moles?|BCC|SCC)\\s+(?:(?:at|over|on|of|from|in)\\s+(?:the\\s+)?)?(?!(?:wall|contents?|lining|excision|incision\\w*|biops\\w*|with|and|x)\\b)(?=[A-Za-z])|\\b(?:skin(?:\\s+and)?|excision(?:al)?\\s+biops(?:y|ies)|incision(?:al)?\\s+biops(?:y|ies)|wide\\s+(?:local\\s+)?excision|re-?excision|excisional|excision|excised|incisional|incision|ellipse|shave(?:\\s+biopsy)?|punch(?:\\s+biopsy)?|curett(?:ings?|age)|biops(?:y|ies)|debrided|debridement)\\b|(?:\\(\\s*)?(?:\\?|\\b(?:\\d+(?:\\.\\d+)?\\s*(?:mm|cm)\\b|\\d+(?:\\.\\d+)?\\s*x\\s*\\d|x\\s*\\d+\\b|lesions?|lestions?|nodules?|nodular|mass(?:es)?|lumps?|swellings?|cysts?|cystic|dysplastic|atypical|spitz\\w*|reed|blue|halo|congenital|compound|junctional|intradermal|dermal|acral|lentigo|maligna|melanoma|in\\s+situ|\\bMIS\\b|macules?|bap1\\S*|dpn\\b|pem\\b|meltump\\b|sebac\\w*|seb|epidermoid|epidermal|pilar|tri\\w*lemmal|dermoid|cutaneous|subcut\\w*|eccrine|apocrine|papillomas?|tags?|polyps?|warts?|viral|verruca\\w*|seborrh?o?eic|keratos[ie]s|keratotic|actinic|AK|SK|naev[iu]s|naevi|nev[iu]s|nevi|moles?|pigmented|melanocytic|BCC|SCC|basal|squamous|(?!stomas?\\b)\\w+omas?|\\w+itis|DFSP|pyogenic|scars?|keloid|ulcers?|ulcerated|venous|tumou?rs?|growths?|papules?|plaques?|patch(?:es)?|rash|erythematous|vascular|induration|indurated|perilesional|blister\\w*|abscess\\w*|chronic|xanthelasma|Bowen\\S*|corns?|callus|horn|stitch\\w*|sttich\\w*|stich\\w*|(?:short|long)(?=(?:\\s+(?:and\\s+)?(?:short|long))*\\s+(?:stitch|suture|sttich|stich))|sutures?|previously|infected|inflamed|recurrent|ruptured|superficial|suspicious|suspected|query|multiple|tissue|further|resection)\\b).*$",
+        "dedupe": true,
+        "lower": true
+      },
+      {
+        "field": "procedure",
+        "from": "map",
+        "map": [
+          [
+            "\\b(?:wide\\s+local\\s+excision|wide\\s+excision|wle)\\b",
+            "Wide local excision"
+          ],
+          [
+            "\\bre-?excision\\b",
+            "Re-excision"
+          ],
+          [
+            "\\bincision",
+            "Incision"
+          ],
+          [
+            "\\bshav",
+            "Shave"
+          ],
+          [
+            "\\bpunch",
+            "Punch"
+          ],
+          [
+            "\\b(?:excision|excised|ellipse)\\b",
+            "Excision"
+          ]
+        ]
+      }
+    ]
+  },
+  "macroExtract": {
+    "ellipseSize": {
+      "concept": "specimenDims",
+      "unit": "cm"
+    },
+    "lesionSize": {
+      "concept": "tumourDims",
+      "unit": "cm"
+    },
+    "blocks": {
+      "concept": "blocks",
+      "unit": "count"
+    },
+    "sampling": {
+      "concept": "choice",
+      "map": [
+        [
+          "\\ball\\s+(?:the\\s+tissue\\s+)?(?:is\\s+|are\\s+|been\\s+)?embedded",
+          "All embedded"
+        ],
+        [
+          "representative\\s+(?:sections?|blocks?)|partially\\s+embedded",
+          "Representative sections"
+        ]
+      ]
+    }
+  },
+  "caseFields": [],
+  "partDefaults": [],
+  "options": [
+    {
+      "$use": "includeHeader"
+    },
+    {
+      "id": "macro",
+      "label": "Generate the macroscopic description and block key",
+      "type": "checkbox",
+      "default": true
+    }
+  ],
+  "source": {
+    "template": "WHO Classification of Skin Tumours (5th edition) & MPATH-Dx v2.0 melanocytic lesion excision template",
+    "grounding": "docs/reference/melanocytic_excision-morphology.md"
+  },
+  "fields": [
+    {
+      "id": "specimenName",
+      "label": "Site",
+      "group": "Specimen & Macroscopy",
+      "type": "text",
+      "placeholder": "right back",
+      "default": ""
+    },
+    {
+      "id": "clinicalLabel",
+      "label": "Clinical label",
+      "group": "Specimen & Macroscopy",
+      "type": "text",
+      "placeholder": "pigmented lesion",
+      "default": ""
+    },
+    {
+      "id": "procedure",
+      "label": "Procedure",
+      "group": "Specimen & Macroscopy",
+      "type": "select",
+      "default": "Excision",
+      "options": [
+        "Excision",
+        "Wide local excision",
+        "Re-excision",
+        "Incision",
+        "Shave",
+        "Punch"
+      ]
+    },
+    {
+      "id": "ellipseSize",
+      "label": "Specimen dimensions (cm)",
+      "group": "Specimen & Macroscopy",
+      "type": "text",
+      "placeholder": "2.2 x 1.1 x 0.4",
+      "default": ""
+    },
+    {
+      "id": "lesionAppearance",
+      "label": "Gross lesion appearance",
+      "group": "Specimen & Macroscopy",
+      "type": "select",
+      "default": "None specified",
+      "options": [
+        "None specified",
+        "Pigmented macule",
+        "Pigmented papule",
+        "Pigmented plaque",
+        "Pigmented nodule",
+        "Pale papule / nodule",
+        "Scar / previous biopsy site"
+      ]
+    },
+    {
+      "id": "lesionSize",
+      "label": "Lesion size (cm)",
+      "group": "Specimen & Macroscopy",
+      "type": "text",
+      "placeholder": "0.6",
+      "default": ""
+    },
+    {
+      "id": "orientation",
+      "label": "Orientation suture",
+      "group": "Specimen & Macroscopy",
+      "type": "select",
+      "default": "None",
+      "showIf": {
+        "field": "procedure",
+        "is": [
+          "Excision",
+          "Wide local excision",
+          "Re-excision"
+        ]
+      },
+      "options": [
+        "None",
+        "Suture at 12 o'clock",
+        "Suture marks superior",
+        "Short superior, long lateral",
+        "Other"
+      ]
+    },
+    {
+      "id": "orientationOther",
+      "label": "Orientation detail",
+      "group": "Specimen & Macroscopy",
+      "type": "text",
+      "placeholder": "e.g. suture marks medial tip",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "orientation",
+            "is": "Other"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deepInked",
+      "label": "Deep surface inking",
+      "group": "Specimen & Macroscopy",
+      "type": "select",
+      "default": "Inked",
+      "showIf": {
+        "field": "procedure",
+        "is": [
+          "Excision",
+          "Wide local excision",
+          "Re-excision"
+        ]
+      },
+      "options": [
+        "Inked",
+        "Not inked"
+      ]
+    },
+    {
+      "id": "sampling",
+      "label": "Sampling",
+      "group": "Specimen & Macroscopy",
+      "type": "select",
+      "default": "All embedded",
+      "showIf": {
+        "field": "procedure",
+        "is": [
+          "Excision",
+          "Wide local excision",
+          "Re-excision"
+        ]
+      },
+      "options": [
+        "All embedded",
+        "Representative sections"
+      ]
+    },
+    {
+      "id": "blocks",
+      "label": "Number of blocks",
+      "group": "Specimen & Macroscopy",
+      "type": "text",
+      "placeholder": "2",
+      "default": "2"
+    },
+    {
+      "id": "diagnosis",
+      "label": "Diagnosis (WHO 5th edition)",
+      "group": "Diagnosis & Classification",
+      "type": "select",
+      "default": "Compound melanocytic naevus",
+      "options": [
+        "Junctional melanocytic naevus",
+        "Compound melanocytic naevus",
+        "Intradermal melanocytic naevus",
+        "Congenital-pattern melanocytic naevus",
+        "Halo naevus (Sutton naevus)",
+        "Recurrent / traumatised melanocytic naevus",
+        "Combined melanocytic naevus",
+        "Special-site melanocytic naevus",
+        "Lentiginous junctional melanocytic naevus",
+        "Compound dysplastic naevus, low-grade",
+        "Compound dysplastic naevus, high-grade",
+        "Junctional dysplastic naevus, low-grade",
+        "Junctional dysplastic naevus, high-grade",
+        "Spitz naevus",
+        "Pigmented spindle cell naevus (Reed naevus)",
+        "Spitz melanocytoma (atypical Spitz tumour)",
+        "WNT-activated deep penetrating melanocytoma (DPN)",
+        "BAP1-inactivated melanocytoma",
+        "Common blue naevus",
+        "Cellular blue naevus",
+        "Atypical cellular blue naevus / melanocytoma",
+        "Pigmented epithelioid melanocytoma (PEM)",
+        "Melanocytic tumour of uncertain malignant potential (MELTUMP)",
+        "Melanoma in situ, superficial spreading type",
+        "Melanoma in situ, lentigo maligna type",
+        "Melanoma in situ, acral lentiginous type",
+        "Atypical junctional melanocytic proliferation – see comment",
+        "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      ],
+      "optionGroups": {
+        "Conventional & congenital naevi": [
+          "Junctional melanocytic naevus",
+          "Compound melanocytic naevus",
+          "Intradermal melanocytic naevus",
+          "Congenital-pattern melanocytic naevus",
+          "Halo naevus (Sutton naevus)",
+          "Recurrent / traumatised melanocytic naevus",
+          "Combined melanocytic naevus",
+          "Special-site melanocytic naevus",
+          "Lentiginous junctional melanocytic naevus"
+        ],
+        "Dysplastic / atypical naevi (WHO 2-tier)": [
+          "Compound dysplastic naevus, low-grade",
+          "Compound dysplastic naevus, high-grade",
+          "Junctional dysplastic naevus, low-grade",
+          "Junctional dysplastic naevus, high-grade"
+        ],
+        "Spitz, blue & intermediate melanocytomas": [
+          "Spitz naevus",
+          "Pigmented spindle cell naevus (Reed naevus)",
+          "Spitz melanocytoma (atypical Spitz tumour)",
+          "WNT-activated deep penetrating melanocytoma (DPN)",
+          "BAP1-inactivated melanocytoma",
+          "Common blue naevus",
+          "Cellular blue naevus",
+          "Atypical cellular blue naevus / melanocytoma",
+          "Pigmented epithelioid melanocytoma (PEM)",
+          "Melanocytic tumour of uncertain malignant potential (MELTUMP)"
+        ],
+        "In situ melanoma & escalation": [
+          "Melanoma in situ, superficial spreading type",
+          "Melanoma in situ, lentigo maligna type",
+          "Melanoma in situ, acral lentiginous type",
+          "Atypical junctional melanocytic proliferation – see comment",
+          "Invasive melanoma – upgrade to Melanoma excision synoptic"
+        ]
+      },
+      "reference": {
+        "title": "WHO 5th edition melanocytic lesions — morphology atlas",
+        "intro": "Open-licence H&E reference plates spanning conventional naevi, dysplastic naevi, intermediate melanocytomas, and melanoma in situ (never printed).",
+        "note": "ExpertPath links open with your own ExpertPath login. When signed in to your Google account, curated ExpertPath plates load automatically from your private Drive atlas.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "Conventional melanocytic naevi (junctional, compound & intradermal)",
+            "points": [
+              "Symmetrical, well-circumscribed nested melanocytic proliferations with uniform bland nuclei.",
+              "Dermal component matures cleanly from larger type A nests superficially to smaller type B cords and dispersed type C spindle cells."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/melanocytic_excision/naevus_junctional.jpg",
+                "caption": "Junctional melanocytic naevus: regular, discrete nests of bland melanocytes confined to the dermo-epidermal junction without dermal component (H&E).",
+                "credit": "Robert M. Hurwitz, Larry J. Buckel, Don-John Summerlin, Wikimedia Commons",
+                "license": "CC BY 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Histopathology_of_melanocytic_nevus_1.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/naevus_compound.jpg",
+                "caption": "Compound melanocytic naevus: regular junctional nests at rete tips combined with maturing nested dermal naevocytes (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Compound_nevus_--_intermed_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/naevus_intradermal.jpg",
+                "caption": "Intradermal melanocytic naevus: benign dermal nests and cords of bland naevocytes showing maturation with depth beneath an uninvolved epidermis (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Intradermal_nevus_--_low_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Common Acquired Melanocytic Nevi",
+                "url": "https://app.expertpath.com/document/common-acquired-melanocytic-nevi"
+              }
+            ]
+          },
+          {
+            "heading": "Congenital, halo & special-site naevi",
+            "points": [
+              "Congenital-pattern naevus: single-file interstitial infiltration between reticular collagen bundles with periadnexal and perivascular cuffing.",
+              "Halo (Sutton) naevus: dense symmetric band-like lymphocytic infiltrate obscuring bland maturing naevocytes."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/melanocytic_excision/naevus_congenital.jpg",
+                "caption": "Congenital melanocytic naevus: symmetrical dermal melanocytic proliferation extending into reticular dermis and cuffing adnexal structures (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:SkinTumors-264.jpg"
+              },
+              {
+                "src": "assets/reference/melanocytic_excision/naevus_halo.jpg",
+                "caption": "Halo (Sutton) naevus: dense band-like lymphocytic infiltrate admixed with melanophages engulfing symmetrical maturing naevocytes (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:SkinTumors-281.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Congenital Melanocytic Nevi",
+                "url": "https://app.expertpath.com/document/congenital-melanocytic-nevi"
+              },
+              {
+                "label": "ExpertPath: Halo Nevi",
+                "url": "https://app.expertpath.com/document/halo-nevi"
+              }
+            ]
+          },
+          {
+            "heading": "Dysplastic / atypical melanocytic naevi (low- & high-grade)",
+            "points": [
+              "Architectural disorder: junctional shouldering, bridging of elongated rete ridges, concentric eosinophilic/lamellar fibroplasia, and patchy lymphocytic infiltrate.",
+              "WHO 5th edition 2-tier cytological grading: low-grade (mild-to-moderate atypia) vs. high-grade (severe atypia with enlarged hyperchromatic pleomorphic nuclei)."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/melanocytic_excision/naevus_dysplastic_low.jpg",
+                "caption": "Dysplastic melanocytic naevus (low power): symmetrical broad junctional shouldering over elongated rete ridges with patchy papillary dermal lymphocytes (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Dysplastic_nevus_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/skin_excision/naevus_dysplastic.jpg",
+                "caption": "Dysplastic (Clark) melanocytic naevus (high power): bridging junctional nests, concentric lamellar fibroplasia, and cytological atypia (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Dysplastic_nevus_-_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Atypical/Dysplastic Melanocytic Nevi",
+                "url": "https://app.expertpath.com/document/atypical-dysplastic-melanocytic-nevi"
+              }
+            ]
+          },
+          {
+            "heading": "Spitz naevus, Reed naevus & Spitz melanocytoma (AST)",
+            "points": [
+              "Classic Spitz naevus: symmetrical wedge-shaped compound proliferation of large spindle/epithelioid cells, epidermal hyperplasia, Kamino bodies, clefting, and deep maturation.",
+              "Spitz melanocytoma (AST): increased size/asymmetry, deep expansile nodules, impaired maturation, or dermal mitoses; consider ALK/ROS1/NTRK/p16/PRAME workup."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/naevus_spitz.jpg",
+                "caption": "Spitz naevus: symmetrical vertically oriented nests of large spindle and epithelioid melanocytes with retraction clefts and dermal maturation (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Spitz_nevus_-_intermed_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Spitz (Spindle and Epithelioid Cell) Nevi",
+                "url": "https://app.expertpath.com/document/spitz-spindle-and-epithelioid-cell-nevi"
+              },
+              {
+                "label": "ExpertPath: Atypical/Borderline and Malignant Spitz Tumors",
+                "url": "https://app.expertpath.com/document/atypical-borderline-and-malignant-spitz-tumors"
+              }
+            ]
+          },
+          {
+            "heading": "Blue naevus, cellular blue naevus & atypical cellular blue",
+            "points": [
+              "Common blue naevus: heavily pigmented dermal dendritic melanocytes and melanophages between sclerotic collagen bundles.",
+              "Cellular blue naevus: biphasic lesion with rounded, pale cellular lobules extending in a dumbbell pattern into deep dermis or subcutis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/skin_excision/naevus_blue.jpg",
+                "caption": "Common blue naevus: heavily pigmented dermal dendritic melanocytes and melanophages distributed between thickened dermal collagen bundles (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Blue_nevus_-_low_mag.jpg"
+              },
+              {
+                "src": "assets/reference/melanocytic_excision/naevus_cellular_blue.jpg",
+                "caption": "Cellular blue naevus: circumscribed, pale cellular lobules in a dumbbell-shaped deep dermal to subcutaneous architecture rimmed by pigmented dendritic cells (H&E).",
+                "credit": "LWozniak&KWZielinski, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:SkinTumors-415.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Common Blue Nevi",
+                "url": "https://app.expertpath.com/document/common-blue-nevi"
+              },
+              {
+                "label": "ExpertPath: Cellular Blue Nevi",
+                "url": "https://app.expertpath.com/document/cellular-blue-nevi"
+              }
+            ]
+          },
+          {
+            "heading": "WNT-activated DPN, BAP1-inactivated & pigmented epithelioid melanocytoma",
+            "points": [
+              "WNT-activated DPN: wedge-shaped plexiform deep dermal proliferation tracking neurovascular bundles; nuclear Beta-catenin and LEF1 positive.",
+              "BAP1-inactivated melanocytoma: dome-shaped dermal epithelioid melanocytes next to conventional naevocytes with nuclear BAP1 loss (often BRAF V600E+).",
+              "PEM: heavily pigmented epithelioid and dendritic sheets with abundant melanophages; PRKAR1A loss in ~80% of cases."
+            ],
+            "images": [],
+            "links": [
+              {
+                "label": "ExpertPath: Deep Penetrating/Inverted Type A Nevi",
+                "url": "https://app.expertpath.com/document/deep-penetrating-inverted-type-a-nevi"
+              },
+              {
+                "label": "ExpertPath: BAP1-Inactivated Melanocytoma",
+                "url": "https://app.expertpath.com/document/bap1-inactivated-melanocytoma"
+              },
+              {
+                "label": "ExpertPath: Pigmented Epithelioid Melanocytoma",
+                "url": "https://app.expertpath.com/document/pigmented-epithelioid-melanocytoma"
+              }
+            ]
+          },
+          {
+            "heading": "Melanoma in situ & lentigo maligna",
+            "points": [
+              "MIS (superficial spreading): asymmetrical confluence and prominent upward pagetoid scatter without dermal invasion.",
+              "Lentigo maligna (high-CSD MIS): contiguous basal lentiginous atypical melanocytes extending down follicles over severe solar elastosis."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/melanoma/mel_mis_pagetoid.jpg",
+                "caption": "Melanoma in situ (superficial spreading type): prominent upward pagetoid nests of atypical melanocytes ascending beneath an intact stratum corneum without dermal invasion (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_in_situ_--_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/melanocytic_excision/mis_very_high.jpg",
+                "caption": "Melanoma in situ (high power): pleomorphic atypical intraepidermal melanocytic nest showing nuclear enlargement, hyperchromasia, and upward pagetoid ascent (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_in_situ_--_very_high_mag.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_lm_insitu.jpg",
+                "caption": "Lentigo maligna (in situ high-CSD type): contiguous atypical melanocytes extending along the dermo-epidermal junction and follicular epithelium over solar elastosis (H&E).",
+                "credit": "Nephron, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Lentigo_maligna_-_high_mag.jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Melanoma In Situ, Lentigo Maligna Type",
+                "url": "https://app.expertpath.com/document/melanoma-in-situ-lentigo-maligna-type"
+              },
+              {
+                "label": "ExpertPath: Melanoma In Situ, Superficial Spreading Type",
+                "url": "https://app.expertpath.com/document/melanoma-in-situ-superficial-spreading-type"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "combinedSecond",
+      "label": "Secondary component",
+      "group": "Diagnosis & Classification",
+      "type": "text",
+      "placeholder": "e.g. blue naevus",
+      "default": "",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Combined melanocytic naevus"
+      }
+    },
+    {
+      "id": "specialSite",
+      "label": "Special anatomic site",
+      "group": "Diagnosis & Classification",
+      "type": "select",
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "is": "Special-site melanocytic naevus"
+      },
+      "options": [
+        "Not specified",
+        "Acral (palm / sole)",
+        "Genital / milk-line",
+        "Scalp / ear / flexural",
+        "Conjunctival / mucosal"
+      ]
+    },
+    {
+      "id": "symmetry",
+      "label": "Silhouette / symmetry",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Not specified",
+        "Symmetrical",
+        "Slightly asymmetrical",
+        "Asymmetrical"
+      ]
+    },
+    {
+      "id": "maturation",
+      "label": "Dermal maturation",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Not applicable",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "diagnosis",
+            "not": [
+              "Junctional melanocytic naevus",
+              "Lentiginous junctional melanocytic naevus",
+              "Junctional dysplastic naevus, low-grade",
+              "Junctional dysplastic naevus, high-grade",
+              "Melanoma in situ, superficial spreading type",
+              "Melanoma in situ, lentigo maligna type",
+              "Melanoma in situ, acral lentiginous type",
+              "Invasive melanoma – upgrade to Melanoma excision synoptic"
+            ]
+          }
+        ]
+      },
+      "options": [
+        "Not applicable",
+        "Present (orderly with descent)",
+        "Incomplete / impaired",
+        "Absent"
+      ]
+    },
+    {
+      "id": "cytologicalAtypia",
+      "label": "Cytological atypia",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Not specified",
+        "Absent",
+        "Mild",
+        "Moderate",
+        "Severe / marked"
+      ]
+    },
+    {
+      "id": "pagetoidScatter",
+      "label": "Pagetoid scatter",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Absent",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Absent",
+        "Focal / central",
+        "Extensive / peripheral"
+      ]
+    },
+    {
+      "id": "dermalMitoses",
+      "label": "Dermal mitoses (/mm²)",
+      "group": "Histological Assessment",
+      "type": "text",
+      "placeholder": "0",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "diagnosis",
+            "not": [
+              "Junctional melanocytic naevus",
+              "Lentiginous junctional melanocytic naevus",
+              "Junctional dysplastic naevus, low-grade",
+              "Junctional dysplastic naevus, high-grade",
+              "Melanoma in situ, superficial spreading type",
+              "Melanoma in situ, lentigo maligna type",
+              "Melanoma in situ, acral lentiginous type",
+              "Invasive melanoma – upgrade to Melanoma excision synoptic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "deepMitoses",
+      "label": "Deep / atypical mitoses",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Absent",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "diagnosis",
+            "not": [
+              "Junctional melanocytic naevus",
+              "Lentiginous junctional melanocytic naevus",
+              "Junctional dysplastic naevus, low-grade",
+              "Junctional dysplastic naevus, high-grade",
+              "Melanoma in situ, superficial spreading type",
+              "Melanoma in situ, lentigo maligna type",
+              "Melanoma in situ, acral lentiginous type",
+              "Invasive melanoma – upgrade to Melanoma excision synoptic"
+            ]
+          }
+        ]
+      },
+      "options": [
+        "Absent",
+        "Present"
+      ]
+    },
+    {
+      "id": "ulceration",
+      "label": "Epidermal ulceration",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Absent",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Absent",
+        "Present"
+      ]
+    },
+    {
+      "id": "solarElastosis",
+      "label": "Solar elastosis",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Not specified",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Not specified",
+        "Absent",
+        "Mild",
+        "Moderate",
+        "Severe"
+      ]
+    },
+    {
+      "id": "adnexalExtension",
+      "label": "Follicular / adnexal extension",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Absent",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Absent",
+        "Present"
+      ]
+    },
+    {
+      "id": "regression",
+      "label": "Regression",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Absent",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Absent",
+        "Present"
+      ]
+    },
+    {
+      "id": "associatedNaevus",
+      "label": "Associated benign naevus",
+      "group": "Histological Assessment",
+      "type": "select",
+      "default": "Absent",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Absent",
+        "Present"
+      ]
+    },
+    {
+      "id": "histologicFeatures",
+      "label": "Additional histologic features",
+      "group": "Histological Assessment",
+      "type": "multiselect",
+      "default": [],
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Kamino bodies",
+        "Concentric lamellar fibroplasia",
+        "Bridging of rete ridges",
+        "Junctional shouldering",
+        "Patchy lymphocytic infiltrate",
+        "Prominent melanophages",
+        "Neurotisation / Schwannian change",
+        "Epidermal hyperplasia"
+      ]
+    },
+    {
+      "id": "ihcDone",
+      "label": "Immunohistochemistry / molecular performed",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "checkbox",
+      "default": false,
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "reference": {
+        "title": "Melanocytic IHC & molecular panel",
+        "intro": "Nuclear, cytoplasmic, maturation-gradient, and pathway-specific immunostaining references (never printed).",
+        "note": "ExpertPath links open with your own ExpertPath login. Private Drive atlas adds curated BAP1, Beta-catenin, and PRAME plates automatically when signed in.",
+        "columns": 2,
+        "groups": [
+          {
+            "heading": "SOX10 & S100 (nuclear / pan-melanocytic markers)",
+            "points": [
+              "SOX10 is preferred over Melan-A on sun-damaged skin to avoid over-calling pigmented basal keratinocytes.",
+              "S100 retains high sensitivity across spindle-cell and desmoplastic variants."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/melanoma/mel_sox10_lm.jpg",
+                "caption": "SOX10 immunohistochemistry in lentigo maligna: crisp nuclear staining demonstrating confluent basal melanocytic hyperplasia along sun-damaged epidermis (SOX10 IHC).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:SOX10_immunohistochemistry_of_lentigo_maligna_(original).jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_sox10_ihc.jpg",
+                "caption": "SOX10 immunohistochemistry: clean nuclear labelling without melanin pigment interference (SOX10 IHC).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_SOX10_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_s100_ihc.jpg",
+                "caption": "S100 immunohistochemistry: strong diffuse nuclear and cytoplasmic reactivity (S100 IHC).",
+                "credit": "Ed Uthman, Wikimedia Commons",
+                "license": "CC BY 2.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_Melanoma,_Liver_FNA,_Clot_Section,_S-100_Protein_(8190186117).jpg"
+              }
+            ],
+            "links": [
+              {
+                "label": "ExpertPath: Melanoma In Situ, Lentigo Maligna Type",
+                "url": "https://app.expertpath.com/document/melanoma-in-situ-lentigo-maligna-type"
+              }
+            ]
+          },
+          {
+            "heading": "Melan-A (MART-1) & HMB-45 (cytoplasmic / maturation gradient)",
+            "points": [
+              "HMB-45 normally shows a top-to-bottom maturation gradient in benign compound naevi (positive superficially, waning with depth).",
+              "Patchy or diffuse deep dermal HMB-45 positivity favours blue naevus/DPN or melanoma depending on architecture."
+            ],
+            "images": [
+              {
+                "src": "assets/reference/melanoma/mel_melana_ihc.jpg",
+                "caption": "Melan-A (MART-1) immunohistochemistry: strong granular cytoplasmic staining in melanocytic nests (Melan-A IHC).",
+                "credit": "Mikael Häggström, Wikimedia Commons",
+                "license": "CC0",
+                "url": "https://commons.wikimedia.org/wiki/File:Immunohistochemistry_stain_for_Melan-A_in_a_metastatic_melanoma_to_a_lymph_node.jpg"
+              },
+              {
+                "src": "assets/reference/melanoma/mel_hmb45_ihc.jpg",
+                "caption": "HMB-45 immunohistochemistry (red chromogen): cytoplasmic labelling useful for assessing dermal maturation gradient (HMB-45 IHC).",
+                "credit": "Jensflorian, Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Malignant_melanoma_HMB45.jpg"
+              }
+            ]
+          },
+          {
+            "heading": "PRAME, p16, Ki-67 & pathway markers (BAP1, Beta-catenin, LEF1)",
+            "points": [
+              "PRAME score 4+ (>75% diffuse nuclear positivity) supports melanoma/MIS in appropriate morphological context; interpret alongside H&E.",
+              "Loss of nuclear BAP1 supports BAP1-inactivated melanocytoma; diffuse nuclear Beta-catenin and LEF1 support WNT-activated DPN.",
+              "Retained mosaic p16 and low dermal Ki-67 (<2%) favour benign Spitz naevus over malignant Spitz tumour."
+            ],
+            "images": [],
+            "links": [
+              {
+                "label": "ExpertPath: BAP1-Inactivated Melanocytoma",
+                "url": "https://app.expertpath.com/document/bap1-inactivated-melanocytoma"
+              },
+              {
+                "label": "ExpertPath: Deep Penetrating/Inverted Type A Nevi",
+                "url": "https://app.expertpath.com/document/deep-penetrating-inverted-type-a-nevi"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ihcSox10",
+      "label": "SOX10 / Melan-A",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "select",
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "ihcDone",
+            "is": true
+          }
+        ]
+      },
+      "options": [
+        "Not performed",
+        "Highlights junctional/dermal melanocytes; no dermal invasion",
+        "Confluent basal proliferation with follicular extension",
+        "Strong diffuse positivity",
+        "Equivocal"
+      ]
+    },
+    {
+      "id": "ihcPrame",
+      "label": "PRAME",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "select",
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "ihcDone",
+            "is": true
+          }
+        ]
+      },
+      "options": [
+        "Not performed",
+        "Negative (0)",
+        "Focal / patchy (1+ to 3+)",
+        "Diffuse strong nuclear positivity (4+)"
+      ]
+    },
+    {
+      "id": "ihcHmb45",
+      "label": "HMB-45",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "select",
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "ihcDone",
+            "is": true
+          }
+        ]
+      },
+      "options": [
+        "Not performed",
+        "Stratified maturation gradient retained",
+        "Diffuse / deep dermal positivity",
+        "Negative"
+      ]
+    },
+    {
+      "id": "ihcP16",
+      "label": "p16",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "select",
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "ihcDone",
+            "is": true
+          }
+        ]
+      },
+      "options": [
+        "Not performed",
+        "Retained mosaic nuclear/cytoplasmic expression",
+        "Clonal / complete loss",
+        "Focal loss"
+      ]
+    },
+    {
+      "id": "ihcKi67",
+      "label": "Ki-67",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "select",
+      "default": "Not performed",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "ihcDone",
+            "is": true
+          }
+        ]
+      },
+      "options": [
+        "Not performed",
+        "Low (<2% in dermal component)",
+        "Mildly increased (2-5%)",
+        "Elevated (>5%)"
+      ]
+    },
+    {
+      "id": "ihcSpecial",
+      "label": "Pathway / molecular stains",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "multiselect",
+      "default": [],
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "ihcDone",
+            "is": true
+          }
+        ]
+      },
+      "options": [
+        "BAP1: loss of nuclear expression in epithelioid component (retained in lymphocytes)",
+        "BAP1: retained nuclear expression",
+        "Beta-catenin: diffuse nuclear positivity",
+        "LEF1: nuclear positivity",
+        "BRAF V600E: positive",
+        "BRAF V600E: negative",
+        "ALK: positive",
+        "ROS1: positive",
+        "Pan-TRK: positive",
+        "PRKAR1A: loss of expression"
+      ]
+    },
+    {
+      "id": "ihcNotes",
+      "label": "Additional IHC / molecular notes",
+      "group": "Immunohistochemistry & Molecular",
+      "type": "text",
+      "placeholder": "e.g. FISH / CGH / TERT promoter results",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "ihcDone",
+            "is": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "marginStatus",
+      "label": "Margin status",
+      "group": "Margins",
+      "type": "select",
+      "default": "Clear",
+      "showIf": {
+        "field": "diagnosis",
+        "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "options": [
+        "Clear",
+        "Close",
+        "Involved / extends to edge",
+        "Cannot be assessed"
+      ]
+    },
+    {
+      "id": "marginScheme",
+      "label": "Margin orientation scheme",
+      "group": "Margins",
+      "type": "select",
+      "default": "Unoriented (radial / deep)",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          }
+        ]
+      },
+      "options": [
+        "Unoriented (radial / deep)",
+        "Clock-face (12 / 3 / 6 / 9 / deep)",
+        "Anatomical (superior / inferior / lateral / medial / deep)"
+      ]
+    },
+    {
+      "id": "marginRadial",
+      "label": "Closest radial margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "3",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Unoriented (radial / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marginSuperior",
+      "label": "Superior margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "4",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Anatomical (superior / inferior / lateral / medial / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marginInferior",
+      "label": "Inferior margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "5",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Anatomical (superior / inferior / lateral / medial / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marginLateral",
+      "label": "Lateral margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "3",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Anatomical (superior / inferior / lateral / medial / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marginMedial",
+      "label": "Medial margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "4",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Anatomical (superior / inferior / lateral / medial / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "margin12",
+      "label": "12 o'clock margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "3",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Clock-face (12 / 3 / 6 / 9 / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "margin3",
+      "label": "3 o'clock margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "4",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Clock-face (12 / 3 / 6 / 9 / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "margin6",
+      "label": "6 o'clock margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "5",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Clock-face (12 / 3 / 6 / 9 / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "margin9",
+      "label": "9 o'clock margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "4",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginScheme",
+            "is": "Clock-face (12 / 3 / 6 / 9 / deep)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marginDeep",
+      "label": "Deep margin (mm)",
+      "group": "Margins",
+      "type": "text",
+      "placeholder": "2",
+      "default": "",
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "involvedMargins",
+      "label": "Involved margin(s)",
+      "group": "Margins",
+      "type": "multiselect",
+      "default": [],
+      "showIf": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "not": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+          },
+          {
+            "field": "procedure",
+            "is": [
+              "Excision",
+              "Wide local excision",
+              "Re-excision"
+            ]
+          },
+          {
+            "field": "marginStatus",
+            "is": "Involved / extends to edge"
+          }
+        ]
+      },
+      "options": [
+        "Radial",
+        "Superior",
+        "Inferior",
+        "Lateral",
+        "Medial",
+        "12 o'clock",
+        "3 o'clock",
+        "6 o'clock",
+        "9 o'clock",
+        "Deep"
+      ]
+    },
+    {
+      "id": "additionalNotes",
+      "label": "Additional microscopic notes",
+      "group": "Additional Notes",
+      "type": "textarea",
+      "placeholder": "Optional free text appended to microscopy",
+      "default": ""
+    }
+  ],
+  "snippets": [
+    {
+      "id": "melanocytic_upgrade_melanoma",
+      "label": "Invasive melanoma — use Melanoma excision synoptic",
+      "text": "This specimen contains an invasive cutaneous melanoma. Complete AJCC 8th edition synoptic staging and reporting should be issued using the Melanoma excision template."
+    },
+    {
+      "id": "melanocytic_intermediate_complete_excision",
+      "label": "Complete excision / re-excision advisory",
+      "text": "Given the histopathological findings, complete excision with clear margins and clinical correlation is recommended."
+    },
+    {
+      "id": "melanocytic_partial_sampling",
+      "label": "Partial biopsy caveat",
+      "text": "This is a partial biopsy specimen; complete excision is recommended to allow full architectural assessment and to exclude occult dermal invasion."
+    },
+    {
+      "id": "melanocytic_bap1_genetic",
+      "label": "BAP1 tumour predisposition correlation",
+      "text": "In the setting of multiple, early-onset, or familial BAP1-inactivated melanocytomas, clinical correlation and consideration of genetic counselling for germline BAP1 tumour predisposition syndrome may be warranted."
+    }
+  ],
+  "rules": [
+    {
+      "id": "auto_invasive_upgrade",
+      "when": {
+        "field": "diagnosis",
+        "is": "Invasive melanoma – upgrade to Melanoma excision synoptic"
+      },
+      "addSnippets": [
+        "melanocytic_upgrade_melanoma"
+      ]
+    },
+    {
+      "id": "auto_bap1_note",
+      "when": {
+        "field": "diagnosis",
+        "is": "BAP1-inactivated melanocytoma"
+      },
+      "addSnippets": [
+        "melanocytic_bap1_genetic"
+      ]
+    },
+    {
+      "id": "auto_intermediate_excision",
+      "when": {
+        "all": [
+          {
+            "field": "diagnosis",
+            "is": [
+              "Spitz melanocytoma (atypical Spitz tumour)",
+              "Atypical cellular blue naevus / melanocytoma",
+              "Pigmented epithelioid melanocytoma (PEM)",
+              "Melanocytic tumour of uncertain malignant potential (MELTUMP)"
+            ]
+          },
+          {
+            "field": "marginStatus",
+            "is": "Involved / extends to edge"
+          }
+        ]
+      },
+      "addSnippets": [
+        "melanocytic_intermediate_complete_excision"
+      ]
+    }
+  ],
+  "example": {
+    "schemaId": "melanocytic_excision",
+    "options": {
+      "includeHeader": true,
+      "macro": true
+    },
+    "parts": [
+      {
+        "label": "A",
+        "values": {
+          "specimenName": "right upper back",
+          "clinicalLabel": "pigmented lesion",
+          "procedure": "Excision",
+          "ellipseSize": "1.8 x 1.0 x 0.4",
+          "lesionAppearance": "Pigmented macule",
+          "lesionSize": "0.6",
+          "orientation": "Suture at 12 o'clock",
+          "deepInked": "Inked",
+          "sampling": "All embedded",
+          "blocks": "2",
+          "diagnosis": "Compound dysplastic naevus, low-grade",
+          "symmetry": "Symmetrical",
+          "maturation": "Present (orderly with descent)",
+          "cytologicalAtypia": "Mild",
+          "pagetoidScatter": "Absent",
+          "dermalMitoses": "0",
+          "deepMitoses": "Absent",
+          "ulceration": "Absent",
+          "solarElastosis": "Mild",
+          "adnexalExtension": "Absent",
+          "regression": "Absent",
+          "associatedNaevus": "Absent",
+          "histologicFeatures": [
+            "Bridging of rete ridges",
+            "Concentric lamellar fibroplasia",
+            "Junctional shouldering",
+            "Patchy lymphocytic infiltrate"
+          ],
+          "ihcDone": false,
+          "marginStatus": "Clear",
+          "marginScheme": "Clock-face (12 / 3 / 6 / 9 / deep)",
+          "margin12": "3",
+          "margin3": "2.5",
+          "margin6": "4",
+          "margin9": "3",
+          "marginDeep": "2",
+          "involvedMargins": [],
+          "additionalNotes": ""
+        }
+      }
+    ]
+  }
+}

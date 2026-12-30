@@ -871,9 +871,9 @@ export function frozenScenario(text) {
  * whole tidied triple when a detail parsed. `alone` applies the rule only on a line
  * that `match.alone` reads (see aloneFor). `clock` writes a breast site the house way
  * (see clockSite) and, when the line is not an LIS triple, still takes its clock position and distance from
- * the whole line. `noGuess` empties an options field the line names nothing on (or sets it to the given
+ * the whole line. `noGuess` empties an options field (or blanks a text field) the line names nothing on (or sets it to the given
  * option string when present in `f.options`), so the form's default site ("Frontal lobe", "Upper lobe",
- * "Sigmoid") never prints for a request that did not name it. `side` writes the side the
+ * "Sigmoid", "right lobe nodule") never prints for a request that did not name it. `side` writes the side the
  * line names (see sideFor). `scenario` applies the rule only to a frozen part read as that scenario.
  * `when: {field, is}` applies it only when an earlier rule has set that field to that value: the donor timing and
  * sample fill only a line read as a donor biopsy (Phase 82), so "Liver, needle biopsy" presets nothing hidden. On an
@@ -953,6 +953,7 @@ function applyFill(schema, part, values, history = '') {
       if (rule.clock) v = v ? clockSite(v) : clockSite(text, { tokensOnly: true });
       // `unless` (regex source) skips a value that is only a generic word ("polyp", "biopsy").
       if (v && !(rule.unless && new RegExp(rule.unless, 'i').test(v.trim()))) values[rule.field] = v;
+      else if (rule.noGuess) values[rule.field] = '';
     }
   }
 }

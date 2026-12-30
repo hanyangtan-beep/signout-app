@@ -120,7 +120,8 @@
     "strip": "\\b(?:breast|mammary|fine\\s+needle\\s+aspiration|fine\\s+needle|ultrasound[- ]guided|usg[- ]guided|fna|cyst\\s+aspiration|cyst\\s+fluid|aspirate|aspiration|nipple\\s+discharge|discharge\\s+smear|smear|cytology)\\b",
     "lower": true,
     "clock": true,
-    "unless": "^(?:cysts?|fluid|discharge)$"
+    "unless": "^(?:cysts?|fluid|discharge)$",
+    "noGuess": true
    }
   ]
  },

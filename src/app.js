@@ -8227,7 +8227,12 @@ function prefillFromLine(s, part, r, own) {
 function carriedRow(part) {
   const typed = templateIdOf(state.caseState, part) === GENERIC_ID ? String(part.values?.specimenName || '').trim() : '';
   const line = part.lis || typed;
-  if (!line) return null;
+  if (!line) {
+    if (intake.rows?.length && intake.rows.length === state.caseState?.parts?.length) {
+      return intake.rows.find((r) => r.label === part.label) || null;
+    }
+    return null;
+  }
   const row = (intake.rows || []).find((r) => r.label === part.label && r.raw === line);
   if (row) return row;
   const parsed = parseIntake(line);

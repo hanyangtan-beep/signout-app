@@ -65,13 +65,27 @@
    "sphenoid wing",
    "olfactory groove",
    "tentorium",
-   "spinal dura"
+   "spinal dura",
+   "frontal",
+   "parietal",
+   "temporal",
+   "occipital",
+   "brain",
+   "cerebral",
+   "cerebellar",
+   "intracranial",
+   "skull base",
+   "cerebellopontine",
+   "cpa"
   ],
   "procedure": [
    "craniotomy",
    "resection of meningioma",
    "excision of dural tumour",
-   "laminectomy"
+   "laminectomy",
+   "resection",
+   "excision",
+   "debulking"
   ],
   "clinical": [
    "meningioma",
@@ -79,7 +93,7 @@
    "anaplastic meningioma",
    "dural-based mass"
   ],
-  "gate": "^(?![\\s\\S]*\\b(?:glioma|glioblastoma|astrocytoma|oligodendroglioma|schwannoma|pituitary|solitary\\s+fibrous|frozen|FS)\\b)[\\s\\S]*\\bmeningioma\\b",
+  "gate": "^(?![\\s\\S]*\\b(?:glioma|glioblastoma|astrocytoma|oligodendroglioma|schwannoma|pituitary|solitary\\s+fibrous|biops(?:y|ies)|\\bbx\\b|stereotactic|frozen|FS)\\b)[\\s\\S]*\\bmeningioma\\b",
   "exclude": [
    "glioma",
    "glioblastoma",
@@ -89,10 +103,50 @@
    "pituitary",
    "solitary fibrous",
    "frozen",
-   "FS"
+   "FS",
+   "biopsy",
+   "biopsies",
+   "bx",
+   "stereotactic biopsy"
   ],
   "bias": 5,
-  "fill": []
+  "fill": [
+   {
+    "field": "site",
+    "from": "map",
+    "map": [
+     [
+      "\\b(?:parasagittal|falcine|falx)\\b",
+      "Parasagittal / falcine"
+     ],
+     [
+      "\\b(?:sphenoid\\s+wing|skull\\s+base)\\b",
+      "Sphenoid wing / skull base"
+     ],
+     [
+      "\\b(?:olfactory\\s+groove|planum\\s+sphenoidale)\\b",
+      "Olfactory groove / planum sphenoidale"
+     ],
+     [
+      "\\b(?:posterior\\s+fossa|cerebellopontine|\\bcpa\\b|tentorial|tentorium|cerebell)\\b",
+      "Posterior fossa / cerebellopontine angle / tentorial"
+     ],
+     [
+      "\\bintraventricular\\b|\\bventricle\\b",
+      "Intraventricular"
+     ],
+     [
+      "\\bspinal\\b|\\bthoracic\\b|\\bcervical\\s+dura\\b|\\blumbar\\s+dura\\b",
+      "Spinal dura"
+     ],
+     [
+      "\\b(?:convexity|frontal|parietal|temporal|occipital|cerebral|brain)\\b",
+      "Cerebral convexity"
+     ]
+    ]
+   }
+  ],
+  "sideFromText": true
  },
  "macroExtract": {
   "specimenDims": {

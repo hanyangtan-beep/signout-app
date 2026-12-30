@@ -1,0 +1,52 @@
+{
+  "templateId": "melanocytic_excision",
+  "values": {
+    "specimenName": "right upper back",
+    "clinicalLabel": "pigmented lesion",
+    "procedure": "Excision",
+    "ellipseSize": "1.8 x 1.0 x 0.4",
+    "lesionAppearance": "Pigmented macule",
+    "lesionSize": "0.6",
+    "orientation": "Suture at 12 o'clock",
+    "deepInked": "Inked",
+    "sampling": "All embedded",
+    "blocks": "2",
+    "diagnosis": "Compound dysplastic naevus, low-grade",
+    "symmetry": "Symmetrical",
+    "maturation": "Present (orderly with descent)",
+    "cytologicalAtypia": "Mild",
+    "pagetoidScatter": "Absent",
+    "dermalMitoses": "0",
+    "deepMitoses": "Absent",
+    "ulceration": "Absent",
+    "solarElastosis": "Mild",
+    "adnexalExtension": "Absent",
+    "regression": "Absent",
+    "associatedNaevus": "Absent",
+    "histologicFeatures": [
+      "Bridging of rete ridges",
+      "Concentric lamellar fibroplasia",
+      "Junctional shouldering",
+      "Patchy lymphocytic infiltrate"
+    ],
+    "ihcDone": false,
+    "marginStatus": "Clear",
+    "marginScheme": "Clock-face (12 / 3 / 6 / 9 / deep)",
+    "margin12": "3",
+    "margin3": "2.5",
+    "margin6": "4",
+    "margin9": "3",
+    "marginDeep": "2",
+    "involvedMargins": [],
+    "additionalNotes": ""
+  },
+  "report": "SPECIMEN:\nSkin, right upper back pigmented lesion, excision\n\nMACROSCOPIC DESCRIPTION:\nReceived in formalin is an ellipse of skin measuring 1.8 x 1.0 x 0.4 cm bearing a pigmented macule measuring 0.6 cm. A suture marks 12 o'clock. The deep surface is inked. The specimen is serially sliced and all embedded in 2 blocks.\n\nBLOCK KEY:\n(1-2) Lesion, cross-sections.\n\nMICROSCOPIC EXAMINATION:\nSections show skin containing a compound melanocytic proliferation with junctional shouldering extending beyond the dermal component. Irregularly spaced junctional nests bridge elongated rete ridges over concentric eosinophilic and lamellar papillary dermal fibroplasia, accompanied by a patchy superficial perivascular lymphocytic infiltrate with melanophages. The junctional melanocytes show mild to moderate cytological atypia, while the dermal component matures cleanly with descent. The findings are those of a compound dysplastic naevus, low-grade. On architectural and cytological review, the overall silhouette is symmetrical, dermal maturation is present (orderly with descent) and cytological atypia is mild. No dermal mitotic figures are identified. Mild solar elastosis is present. Additional histological features include bridging of rete ridges, concentric lamellar fibroplasia, junctional shouldering and patchy lymphocytic infiltrate. There is no evidence of melanoma. Excision is complete and the margins are as follows:\n- 12 o'clock: 3 mm\n- 3 o'clock: 2.5 mm\n- 6 o'clock: 4 mm\n- 9 o'clock: 3 mm\n- Deep: 2 mm\n\nDIAGNOSIS:\nSKIN, right upper back pigmented lesion, excision - COMPOUND DYSPLASTIC NAEVUS, LOW-GRADE; completely excised (closest margin 2 mm, deep)",
+  "checks": [
+    {
+      "level": "info",
+      "message": "MPATH-Dx v2.0 context: Class I (low risk) — complete excision/margin clearance generally not required unless atypia or clinical discordance warrants follow-up.",
+      "field": "diagnosis",
+      "part": "A"
+    }
+  ]
+}

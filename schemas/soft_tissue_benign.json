@@ -65,7 +65,8 @@
    "tru-cut",
    "trucut",
    "punch",
-   "enucleation"
+   "enucleation",
+   "fasciectomy"
   ],
   "clinical": [
    "lipoma",
@@ -187,7 +188,38 @@
      ]
     ]
    }
-  ]
+  ],
+  "alone": {
+   "unless": "\\b(?:sarcoma|liposarcoma|leiomyosarcoma|synovial\\s+sarcoma|rhabdomyosarcoma|malignant|metasta|carcinoma|melanoma|frozen|FS|acoustic|vestibular|cpa\\b|cerebellopontine|intracranial|brain|spinal\\s+cord|intradural|atrial|cardiac|heart|odontogenic|jaw|mandib|maxill|colon|colonic|gastric|stomach|oral|mucosa)\\b",
+   "site": [
+    "baker cyst",
+    "baker's cyst",
+    "popliteal cyst",
+    "bursa",
+    "olecranon bursa",
+    "schwannoma",
+    "neurilemmoma",
+    "neurofibroma",
+    "myxoma",
+    "dupuytren",
+    "palmar fascia",
+    "fasciectomy"
+   ],
+   "procedure": [
+    "baker cyst",
+    "baker's cyst",
+    "popliteal cyst",
+    "bursa",
+    "olecranon bursa",
+    "schwannoma",
+    "neurilemmoma",
+    "neurofibroma",
+    "myxoma",
+    "dupuytren",
+    "palmar fascia",
+    "fasciectomy"
+   ]
+  }
  },
  "macroExtract": {
   "weight": {

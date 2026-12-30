@@ -67,7 +67,11 @@
    "renal biopsy",
    "kidney biopsy",
    "needle core biopsy",
-   "allograft biopsy"
+   "allograft biopsy",
+   "biopsy",
+   "medical biopsy",
+   "core biopsy",
+   "core"
   ],
   "clinical": [
    "nephrotic syndrome",
@@ -80,7 +84,7 @@
    "AKI",
    "glomerulonephritis"
   ],
-  "gate": "^(?![\\s\\S]*\\b(?:nephrectomy|mass|tumou?r|carcinoma|RCC|wilms|oncocytoma|frozen|FS)\\b)[\\s\\S]*\\b(?:renal\\s+biopsy|kidney\\s+biopsy|allograft\\s+biopsy|medical\\s+renal|(?:native\\s+kidney|transplant\\s+kidney|renal\\s+allograft)[\\s\\S]*(?:biopsy|core))\\b",
+  "gate": "^(?![\\s\\S]*\\b(?:nephrectomy|mass|tumou?r|carcinoma|RCC|wilms|oncocytoma|lesion|nodule|frozen|FS)\\b)(?:[\\s\\S]*\\b(?:renal\\s+biopsy|kidney\\s+biopsy|allograft\\s+biopsy|medical\\s+renal|medical\\s+biopsy|(?:native\\s+kidney|transplant\\s+kidney|renal\\s+allograft)[\\s\\S]*(?:biopsy|core))\\b|(?=[\\s\\S]*\\b(?:kidney|renal)\\b)(?=[\\s\\S]*\\b(?:biopsy|core)\\b)[\\s\\S]*\\b(?:glomerulonephritis|nephrotic|nephritic|proteinuria|iga\\s+nephropathy|lupus\\s+nephritis|allograft\\s+rejection|\\baki\\b|vasculitis|amyloidosis)\\b)",
   "exclude": [
    "nephrectomy",
    "mass",
@@ -109,7 +113,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "sideFromText": true
  },
  "fields": [
   {
