@@ -239,10 +239,17 @@ const WORD_NUMBER = {
  * the number and the noun ("3 needle core biopsies"). The last count in the scope wins, which
  * is what a macro that revises itself ("…submitted; 4 fragments in total") means.
  */
+const CUTUP_INTO_RE = /\b(?:bisected|trisected|quadrisected|halved|divided|cut|sectioned|sliced|trimmed|embedded|submitted|processed|taken|sampled)\s+(?:into|in)\s*$/i;
+const INTO_RE = /\binto\s*$/i;
+const NON_SPECIMEN_COUNT_RE = /\b(?:blocks?|cassettes?|slides?|levels?|sections?|slices?|halves?|slabs?|representative\s+cross-?sections?)\b/i;
+
 function countOf(text, noun) {
   const re = new RegExp(String.raw`\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a|an|single)\s+(?:[a-z-]+\s+){0,2}(?:${noun})`, 'gi');
   let last = null, m;
   while ((m = re.exec(text))) {
+    if (NON_SPECIMEN_COUNT_RE.test(m[0])) continue;
+    const prev = text.slice(Math.max(0, m.index - 40), m.index);
+    if (CUTUP_INTO_RE.test(prev) || INTO_RE.test(prev)) continue;
     const w = m[1].toLowerCase();
     const n = /^\d/.test(w) ? Number(w) : WORD_NUMBER[w];
     if (Number.isFinite(n)) last = n;
@@ -392,7 +399,82 @@ function blockKey(text) {
   return lines.map((l) => `${l.label} ${l.body}`).join('\n');
 }
 
-export const CONCEPTS = { weight, specimenDims, dims, size, tumourDims, tumourSizeMax, depthOfInvasion, wallThickness, cavityLength, length, diameter, lengthDiameter, blocks, volume, frozenPieces, frozenBlocks, frozenSize, tissuePhrase, nodeCount, nodeSize, blockKey };
+/**
+ * Colonic polyp gross pattern from macro text: distinguishes single small piece, multiple small
+ * pieces, pedunculated polyp, larger intact/cut-up polyp, and piecemeal/EMR fragments.
+ */
+function polypGross(raw) {
+  const text = String(raw || '')
+    .replace(/^\s*\(\s*specimen\s+received\s+in\s+[^)]+\)\s*/i, '')
+    .replace(/^\s*['"‘’“”][^'"‘’“”]+['"‘’“”]\.?\s*/, '')
+    .trim();
+  if (!text) return null;
+  const rawPieceCount = countOf(text, 'pieces?|fragments?|bits?|portions?|polyps?');
+  const vaguePlural = /\b(?:multiple|several|numerous|many|few|a\s+number\s+of)\s+(?:[a-z-]+\s+){0,2}(?:pieces?|fragments?|bits?|portions?|polyps?|strips?)\b/i.test(text)
+    || /\b(?:received|submitted|consists?\s+of|comprises?)\s+(?:[a-z-]+\s+){0,3}(?:polypoid\s+)?(?:fragments|pieces)\b/i.test(text);
+  const scrubbedFragText = text.replace(/\binto\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+fragments?\b/gi, '');
+  const hasFragmentsWord = /\bfragments?\b/i.test(scrubbedFragText) && !/\b(?:no|without)\s+fragments?\b/i.test(scrubbedFragText);
+  const hasPiecemeal = /\bpiecemeal\b|\bfragmented\b/i.test(text);
+  const hasAggregate = /\bin\s+aggregate\b|\baggregate\b/i.test(text);
+  const hasEmrEsd = /\b(?:EMR|ESD)\b|endoscopic\s+(?:mucosal\s+resection|submucosal\s+dissection)/i.test(text);
+  const hasPedunculated = /\bpedunculated\b|\b(?:with\s+(?:a\s+)?(?:[a-z-]+\s+){0,3}(?:stalk|pedicle))\b|\b(?:stalk|pedicle)\s+(?:is\s+|measures|measuring|inked|painted|dyed|identified|present|margin|base)\b/i.test(text);
+  const hasIntactCutup = /\b(?:bisected|trisected|quadrisected|halved|serially\s+slic\w*|serially\s+section\w*|bread-?loaf\w*|pinned\s+on\s+(?:cork|wax|foam|board)|inked|painted\s+with\s+ink|cauteri[sz]ed\s+base|resection\s+base|polypectomy\s+base|en\s+bloc|sessile\s+polyp|intact\s+polyp|polypoid\s+(?:mass|lesion|tumou?r)|(?:EMR|ESD)\s+specimen|mucosal\s+resection\s+specimen)\b/i.test(text);
+  const blk = blocks(text);
+  const maxMm = Math.max(0, ...findDims(text).filter((d) => !/^\s*from\b/i.test(text.slice(d.end, d.end + 10))).map((d) => d.max));
+  const isMulti = (rawPieceCount !== null && rawPieceCount >= 2) || vaguePlural;
+
+  if (hasPiecemeal || (isMulti && (hasEmrEsd || (hasFragmentsWord && (hasAggregate || (blk !== null && blk >= 2) || maxMm >= 10)) || (hasAggregate && ((blk !== null && blk >= 2) || maxMm >= 10))))) {
+    return 'Piecemeal / EMR fragments';
+  }
+  if (hasPedunculated && !isMulti) return 'Pedunculated polyp';
+  if (isMulti) return 'Multiple small pieces';
+  if (hasIntactCutup || hasEmrEsd || (blk !== null && blk >= 2) || maxMm >= 10) return 'Larger polyp / intact excision';
+  if (rawPieceCount === 1 || /\b(?:a|an|one|single)\s+(?:[a-z-]+\s+){0,2}(?:polyp|piece|fragment|biopsy|lesion|nodule)\b/i.test(text)) return 'Single small piece';
+  return null;
+}
+
+/** Binary piece multiplicity for small biopsy templates: 'Single piece', 'Multiple pieces', or null. */
+function pieceMultiplicity(text) {
+  const n = countOf(text, 'pieces?|fragments?|bits?|portions?|biopsies|biopsy|nodules?|cores?|strips?|tissue');
+  if (n === 1) return 'Single piece';
+  if (n !== null && n >= 2) return 'Multiple pieces';
+  if (/\b(?:multiple|several|numerous|many|few|a\s+number\s+of)\s+(?:[a-z-]+\s+){0,2}(?:pieces?|fragments?|bits?|portions?|nodules?|biopsies|cores?|strips?)\b/i.test(text)
+    || /\b(?:received|submitted|consists?\s+of|comprises?)\s+(?:[a-z-]+\s+){0,3}(?:fragments|pieces|nodules|bits)\b/i.test(text)) {
+    return 'Multiple pieces';
+  }
+  if (/\b(?:a|an|one|single)\s+(?:[a-z-]+\s+){0,3}(?:punch|shave|incisional|excisional|skin|mucosal|oral|oesophageal|esophageal|peritoneal|oment\w+|mesenter\w+|endometrial)\s+(?:biopsy|specimen|ellipse|nodule|lesion|polyp|tag|wedge|strip)\b/i.test(text)
+    || /\b(?:bisected|trisected|serially\s+slic\w*)\b/i.test(text)) {
+    return 'Single piece';
+  }
+  return null;
+}
+
+/** Aggregate core biopsy length in mm from explicit totals, "each", or summed individual core lengths. */
+function coreLength(text) {
+  const agg = new RegExp(String.raw`${NUM}\s*${UNIT}\s+(?:in\s+)?(?:aggregate|total)(?:\s+length)?`, 'i').exec(text)
+    || new RegExp(String.raw`(?:aggregate|total)\s+length\s*(?:of|is|:|measures|measuring)?\s*${APPROX}${NUM}\s*${UNIT}`, 'i').exec(text);
+  if (agg) return Math.round(mmOf(agg[1], agg[2]));
+  if (/\b(?:up\s+to|rang\w+|between)\b/i.test(text)) return null;
+  const scoped = sentences(text).filter((s) => /\b(?:cores?|biops\w*|cylinders?|strips?|liver|renal|kidney|tissue)\b/i.test(s)
+    && !(/^\s*(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:blocks?|cassettes?)\b/i.test(s) && !/\b(?:cores?|cylinders?|strips?)\b/i.test(s)));
+  const runs = [];
+  for (const s of scoped) {
+    for (const d of findDims(s)) {
+      if (/^\s*(?:in\s+diameter|wide|thick|across|from)\b/i.test(s.slice(d.end, d.end + 14))) continue;
+      if (d.max < 2 || d.max > 100) continue;
+      if (d.mms.length >= 2 && Math.min(...d.mms) > 3) continue;
+      runs.push(d);
+    }
+  }
+  if (!runs.length) return null;
+  if (/\beach\b/i.test(text) && runs.length === 1) {
+    const n = countOf(text, 'cores?|needle\\s+cores?|core\\s+biops(?:y|ies)|cylinders?|strips?|pieces?');
+    if (n !== null && n >= 1) return Math.round(n * runs[0].max);
+  }
+  return Math.round(runs.reduce((sum, r) => sum + r.max, 0));
+}
+
+export const CONCEPTS = { weight, specimenDims, dims, size, tumourDims, tumourSizeMax, depthOfInvasion, wallThickness, cavityLength, length, diameter, lengthDiameter, blocks, volume, frozenPieces, frozenBlocks, frozenSize, tissuePhrase, nodeCount, nodeSize, blockKey, polypGross, pieceMultiplicity, coreLength };
 
 // ---- Sided adnexa ------------------------------------------------------------------------------
 // "The right ovary measures 2 x 1.5 x 0.8 cm and the left ovary 2.5 x 1.5 x 1 cm." Sentences are split into
@@ -565,7 +647,8 @@ export function applyMacroToCase(caseState, schemaFor) {
       // shave starts at 1 block, not the ellipse's 3.
       const f = (schema.fields || []).find((x) => x.id === field);
       const def = f?.defaultByField ? linkedDefault(f, part.values[f.defaultByField.field]) : defaults[field];
-      const writable = cur === def || cur === '' || cur === undefined || (field in prev && cur === prev[field]);
+      const same = (a, b) => a === b || (f?.type === 'number' && a !== '' && b !== '' && a !== undefined && b !== undefined && String(a) === String(b));
+      const writable = same(cur, def) || cur === '' || cur === undefined || (field in prev && same(cur, prev[field]));
       if (!writable) continue;
       if (field in found) { part.values[field] = found[field]; next[field] = found[field]; filled++; }
       else if (field in prev) part.values[field] = def;

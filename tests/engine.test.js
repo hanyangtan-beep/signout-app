@@ -92,11 +92,13 @@ test('every schema prints British spelling, and the stored value is left America
   const c = createCase(colonic.schema, 1);
   c.parts[0].values.site = 'Cecum';
   assert.equal(colonic.schema.style.british, true);
-  assert.match(generate(colonic.schema, colonic.generator, c).diagnosis, /CAECUM, Caecum polyp/);
+  assert.match(generate(colonic.schema, colonic.generator, c).diagnosis, /CAECUM, polyp/);
+  assert.match(generate(colonic.schema, colonic.generator, c).specimens, /Caecum polyp/);
   assert.ok(colonic.schema.fields.find((f) => f.id === 'site').options.includes('Cecum'),
     'the option value stays as saved cases hold it');
   const off = { ...colonic.schema, style: { british: false } };
-  assert.match(generate(off, colonic.generator, c).diagnosis, /CECUM, Cecum polyp/, 'the flag is what does it');
+  assert.match(generate(off, colonic.generator, c).diagnosis, /CECUM, polyp/, 'the flag is what does it');
+  assert.match(generate(off, colonic.generator, c).specimens, /Cecum polyp/, 'the flag is what does it');
 });
 
 test('no template is left on American spelling', async () => {

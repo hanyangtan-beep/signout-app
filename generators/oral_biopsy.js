@@ -244,20 +244,35 @@ function closing(v) {
   return '';
 }
 
+function applyOralPieceCount(opening, v) {
+  const pc = v?.pieceCount;
+  if (pc === 'Single piece') {
+    return opening
+      .replace(/^Sections show fragments of squamous mucosa\./, 'Sections show a piece of squamous mucosa.')
+      .replace(/^Sections show (ulcerated )?squamous mucosa\b/, 'Sections show a piece of $1squamous mucosa');
+  }
+  if (pc === 'Multiple pieces') {
+    return opening
+      .replace(/^Sections show fragments of squamous mucosa\./, 'Sections show pieces of squamous mucosa.')
+      .replace(/^Sections show (ulcerated )?squamous mucosa\b/, 'Sections show pieces of $1squamous mucosa');
+  }
+  return opening;
+}
+
 export function microscopy(part) {
   const v = part.values;
   const f = finding(v);
   const s = [];
   if (f === DYS) {
     const g = dysplasiaGrade(v);
-    s.push(`Sections show squamous mucosa with ${g ? `${g.toLowerCase()} ` : ''}epithelial dysplasia.`);
+    s.push(applyOralPieceCount(`Sections show squamous mucosa with ${g ? `${g.toLowerCase()} ` : ''}epithelial dysplasia.`, v));
     if (DYSPLASIA_MICRO[g]) s.push(DYSPLASIA_MICRO[g]);
   } else if (f === SCC) {
     s.push(carcinomaSentence(v));
   } else if (OPENING[f]) {
-    s.push(OPENING[f]);
+    s.push(applyOralPieceCount(OPENING[f], v));
   } else {
-    s.push('Sections show fragments of squamous mucosa.');
+    s.push(applyOralPieceCount('Sections show fragments of squamous mucosa.', v));
   }
   const k = keratinSentence(v);
   if (k) s.push(k);

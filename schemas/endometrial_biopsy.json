@@ -378,6 +378,27 @@
       }
     },
     {
+      "id": "pieceCount",
+      "label": "Pieces",
+      "type": "select",
+      "options": [
+        "Auto",
+        "Single piece",
+        "Multiple pieces"
+      ],
+      "default": "Auto",
+      "help": "Auto-filled from <<<MACRO>>> when pasted; click to override.",
+      "showIf": {
+        "field": "specimenType",
+        "not": [
+          "Tissue mass",
+          "Tissue mass, per vaginam",
+          "Uterus, suction evacuation",
+          "Uterus, evacuation of retained products of gestation"
+        ]
+      }
+    },
+    {
       "id": "phase",
       "label": "Background endometrium",
       "type": "select",
@@ -1929,5 +1950,10 @@
         }
       }
     ]
+  },
+  "macroExtract": {
+    "pieceCount": {
+      "concept": "pieceMultiplicity"
+    }
   }
 }

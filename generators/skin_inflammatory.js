@@ -547,7 +547,8 @@ export function overallSentence(v, schema) {
 export function microscopy(part, ctx) {
   const v = part.values;
   const p = patternOf(v);
-  const s = [`Sections show a piece of skin down to the ${DEPTH[v.depth] || 'subcutis'}.`];
+  const skinPiece = v.pieceCount === 'Multiple pieces' ? 'pieces of skin' : 'a piece of skin';
+  const s = [`Sections show ${skinPiece} down to the ${DEPTH[v.depth] || 'subcutis'}.`];
   if (p === NSA) s.push('There is no significant histological abnormality.');
   else s.push(...patternSentences(v), ...stainSentences(v));
   const dif = difSentence(v);

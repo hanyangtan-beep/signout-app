@@ -569,5 +569,12 @@
     }
    }
   ]
+ },
+ "macroExtract": {
+  "fragmentsTotal": {
+   "concept": "count",
+   "unit": "count",
+   "of": "fragments?|pieces?|bits?|portions?|biopsies|cores?|tissue"
+  }
  }
 }

@@ -1086,7 +1086,7 @@ test('biopsy location preservation: cervical, colonic polyp, IBD and sibling bio
     ['Colon, right, biopsy', 'Colon, site not specified', 'right', 'COLON, right, polypectomy'],
     ['DC polyp 1', 'Descending colon', 'polyp 1', 'DESCENDING COLON, polyp 1, polypectomy'],
     ['ICV polyp', 'Colon, site not specified', 'ICV polyp', 'COLON, ICV polyp, polypectomy'],
-    ['Colonic polyp', 'Colon, site not specified', undefined, 'COLON, Colon polyp, polypectomy']
+    ['Colonic polyp', 'Colon, site not specified', undefined, 'COLON, polyp, polypectomy']
   ]) {
     const res = await runPart('colonic_polyp', line, 'Colonoscopy, polyps');
     assert.equal(res.preset.site, wantSite, `${line} site`);

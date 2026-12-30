@@ -100,6 +100,18 @@
    "default": ""
   },
   {
+   "id": "pieceCount",
+   "label": "Pieces",
+   "type": "select",
+   "options": [
+    "Auto",
+    "Single piece",
+    "Multiple pieces"
+   ],
+   "default": "Auto",
+   "help": "Auto-filled from <<<MACRO>>> when pasted; click to override."
+  },
+  {
    "id": "mucosa",
    "label": "Mucosa sampled",
    "type": "select",
@@ -1476,5 +1488,10 @@
     }
    }
   ]
+ },
+ "macroExtract": {
+  "pieceCount": {
+   "concept": "pieceMultiplicity"
+  }
  }
 }

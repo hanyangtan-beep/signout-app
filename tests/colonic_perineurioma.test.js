@@ -18,7 +18,7 @@ test('colonic polyp: perineurioma microscopy, diagnosis and IHC', () => {
   assert.ok(r.microscopy.includes('poorly circumscribed proliferation of bland spindle cells with ovoid nuclei and pale, indistinct cytoplasm'));
   assert.ok(r.microscopy.includes('separating and entrapping serrated / hyperplastic crypts'));
   assert.ok(r.microscopy.endsWith('There is no evidence of dysplasia or malignancy.'));
-  assert.equal(r.diagnosis, 'SIGMOID, Sigmoid polyp, polypectomy - PERINEURIOMA.');
+  assert.equal(r.diagnosis, 'SIGMOID, polyp, polypectomy - PERINEURIOMA.');
   assert.equal(r.issues.length, 0);
 
   const ihc = run(one({ site: 'Rectum', type: 'perineurioma', perineuriomaIhc: 'EMA / GLUT1 / claudin-1 positive; S100 negative' }));

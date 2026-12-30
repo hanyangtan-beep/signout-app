@@ -460,6 +460,19 @@
       ]
     },
     {
+      "id": "pieceCount",
+      "label": "Pieces",
+      "type": "select",
+      "options": [
+        "Auto",
+        "Single piece",
+        "Multiple pieces"
+      ],
+      "default": "Auto",
+      "group": "Specimen",
+      "help": "Auto-filled from <<<MACRO>>> when pasted; click to override."
+    },
+    {
       "id": "headStyle",
       "label": "Specimen line head",
       "type": "select",
@@ -1571,5 +1584,10 @@
         }
       }
     ]
+  },
+  "macroExtract": {
+    "pieceCount": {
+      "concept": "pieceMultiplicity"
+    }
   }
 }

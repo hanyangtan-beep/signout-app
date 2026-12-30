@@ -1084,5 +1084,16 @@
         }
       }
     ]
+  },
+  "macroExtract": {
+    "cores": {
+      "concept": "count",
+      "unit": "count",
+      "of": "cores?|needle\\s+cores?|core\\s+biops(?:y|ies)|cylinders?|strips?|pieces?|fragments?"
+    },
+    "coreLength": {
+      "concept": "coreLength",
+      "unit": "mm"
+    }
   }
 }
