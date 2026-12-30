@@ -1,9 +1,9 @@
 {
   "schema": "signout-entities/v1",
   "source": "signout-app",
-  "templateCount": 147,
-  "coveredTemplateCount": 136,
-  "totalEntities": 2415,
+  "templateCount": 148,
+  "coveredTemplateCount": 137,
+  "totalEntities": 2443,
   "templates": [
     {
       "id": "gastric_biopsy",
@@ -2402,6 +2402,133 @@
         {
           "fieldId": "invType",
           "option": "Mucinous carcinoma"
+        }
+      ]
+    },
+    {
+      "id": "melanocytic_excision",
+      "name": "Melanocytic lesion excision",
+      "organ": "SKIN",
+      "system": "Skin",
+      "kind": "benign resection",
+      "isCytology": false,
+      "hasReference": true,
+      "primaryFieldId": "diagnosis",
+      "entityFields": [
+        "diagnosis"
+      ],
+      "entities": [
+        {
+          "fieldId": "diagnosis",
+          "option": "Junctional melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Compound melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Intradermal melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Congenital-pattern melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Halo naevus (Sutton naevus)"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Recurrent / traumatised melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Combined melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Special-site melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Lentiginous junctional melanocytic naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Compound dysplastic naevus, low-grade"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Compound dysplastic naevus, high-grade"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Junctional dysplastic naevus, low-grade"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Junctional dysplastic naevus, high-grade"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Spitz naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Pigmented spindle cell naevus (Reed naevus)"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Spitz melanocytoma (atypical Spitz tumour)"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "WNT-activated deep penetrating melanocytoma (DPN)"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "BAP1-inactivated melanocytoma"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Common blue naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Cellular blue naevus"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Atypical cellular blue naevus / melanocytoma"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Pigmented epithelioid melanocytoma (PEM)"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Melanocytic tumour of uncertain malignant potential (MELTUMP)"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Melanoma in situ, superficial spreading type"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Melanoma in situ, lentigo maligna type"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Melanoma in situ, acral lentiginous type"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Atypical junctional melanocytic proliferation – see comment"
+        },
+        {
+          "fieldId": "diagnosis",
+          "option": "Invasive melanoma – upgrade to Melanoma excision synoptic"
         }
       ]
     },

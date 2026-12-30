@@ -87,7 +87,7 @@
    "malignant melanoma",
    "lentigo maligna"
   ],
-  "gate": "^(?![\\s\\S]*\\b(?:mucosal|sinonasal|nasal|oral|palate|gingiva|pharyn\\w*|laryn\\w*|uveal|choroidal|conjunctiv\\w*|naevus|nevus|frozen|FS)\\b)[\\s\\S]*\\b(?:cutaneous\\s+melanoma|malignant\\s+melanoma|lentigo\\s+maligna\\s+melanoma|melanoma[\\s\\S]*(?:excision|re-excision|skin|WLE|wide\\s+local)|(?:skin|back|leg|arm|scalp|foot|sole|cheek|trunk)[\\s\\S]*melanoma)\\b",
+  "gate": "^(?![\\s\\S]*\\b(?:mucosal|sinonasal|nasal|oral|palate|gingiva|pharyn\\w*|laryn\\w*|uveal|choroidal|conjunctiv\\w*|naevus|nevus|melanoma\\s+in\\s+situ|lentigo\\s+maligna(?!\\s+melanoma)|frozen|FS)\\b)[\\s\\S]*\\b(?:cutaneous\\s+melanoma|malignant\\s+melanoma|lentigo\\s+maligna\\s+melanoma|melanoma[\\s\\S]*(?:excision|re-excision|skin|WLE|wide\\s+local)|(?:skin|back|leg|arm|scalp|foot|sole|cheek|trunk)[\\s\\S]*melanoma)\\b",
   "exclude": [
    "mucosal",
    "sinonasal",
@@ -102,11 +102,60 @@
    "conjunctiva",
    "naevus",
    "nevus",
+   "melanoma in situ",
    "frozen",
    "FS"
   ],
   "bias": 4,
-  "fill": []
+  "fill": [
+   {
+    "field": "procedure",
+    "from": "map",
+    "map": [
+     [
+      "\\b(?:wide\\s+local\\s+excision|wide\\s+excision|wle)\\b",
+      "Wide local excision"
+     ],
+     [
+      "\\bre-?excision\\b",
+      "Re-excision"
+     ],
+     [
+      "\\b(?:amputation|digital\\s+excision)\\b",
+      "Amputation / digital excision"
+     ],
+     [
+      "\\b(?:excisional\\s+biopsy|excision)\\b",
+      "Excision (complete excisional biopsy)"
+     ]
+    ]
+   },
+   {
+    "field": "site",
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:skin|melanoma|cutaneous|malignant|lentigo\\s+maligna|wide\\s+local\\s+excision|wide\\s+excision|wle|re-?excision|excisional\\s+biopsy|excision|excised|ellipse|specimen)\\b",
+    "unless": "^(?:lesions?|tumou?rs?|masses?|mass|nodules?)$",
+    "noGuess": true
+   }
+  ],
+  "alone": {
+   "unless": "\\b(?:mucosal|sinonasal|nasal|oral|palate|gingiva|pharyn\\w*|laryn\\w*|uveal|choroidal|conjunctiv\\w*|naevus|nevus|melanoma\\s+in\\s+situ|lentigo\\s+maligna(?!\\s+melanoma)|frozen|FS|biops(?:y|ies)|punch|shave|incisional)\\b",
+   "site": [
+    "melanoma",
+    "cutaneous melanoma",
+    "malignant melanoma",
+    "lentigo maligna melanoma"
+   ],
+   "procedure": [
+    "wide local excision",
+    "wide excision",
+    "excision",
+    "excisional biopsy",
+    "re-excision",
+    "WLE"
+   ]
+  }
  },
  "macroExtract": {
   "specimenDims": {

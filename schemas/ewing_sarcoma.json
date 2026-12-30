@@ -66,7 +66,19 @@
    "rib",
    "chest wall",
    "soft tissue",
-   "bone"
+   "bone",
+   "humerus",
+   "humeral",
+   "radius",
+   "ulna",
+   "fibula",
+   "scapula",
+   "clavicle",
+   "sacrum",
+   "vertebra",
+   "spine",
+   "skull",
+   "extremity"
   ],
   "procedure": [
    "wide excision",
@@ -93,7 +105,30 @@
    "FS"
   ],
   "bias": 5,
-  "fill": []
+  "fill": [
+   {
+    "field": "site",
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:ewing(?:'s)?\\s*sarcoma|ewing|extraskeletal|wide\\s+local\\s+excision|wide\\s+excision|limb-sparing\\s+resection|resection|excision|amputation|tumou?rs?|masses?|mass|lesions?|specimen)\\b",
+    "unless": "^(?:bone|soft\\s+tissue)$",
+    "noGuess": true
+   }
+  ],
+  "alone": {
+   "unless": "\\b(?:biops(?:y|ies)|bx|fna|cytology|osteosarcoma|chondrosarcoma|rhabdomyosarcoma|frozen|FS)\\b",
+   "site": [
+    "Ewing sarcoma",
+    "extraskeletal Ewing sarcoma"
+   ],
+   "procedure": [
+    "wide excision",
+    "limb-sparing resection",
+    "resection",
+    "excision",
+    "amputation"
+   ]
+  }
  },
  "macroExtract": {
   "specimenDims": {

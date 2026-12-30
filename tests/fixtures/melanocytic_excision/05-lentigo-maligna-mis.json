@@ -1,0 +1,38 @@
+{
+  "templateId": "melanocytic_excision",
+  "values": {
+    "specimenName": "left cheek",
+    "procedure": "Excision",
+    "ellipseSize": "2.4 x 1.5 x 0.4",
+    "lesionSize": "1.1",
+    "blocks": "4",
+    "diagnosis": "Melanoma in situ, lentigo maligna type",
+    "solarElastosis": "Severe",
+    "adnexalExtension": "Present",
+    "ihcDone": true,
+    "ihcSox10": "Confluent basal proliferation with follicular extension",
+    "ihcPrame": "Diffuse strong nuclear positivity (4+)",
+    "marginStatus": "Clear",
+    "marginScheme": "Anatomical (superior / inferior / lateral / medial / deep)",
+    "marginSuperior": "3",
+    "marginInferior": "5",
+    "marginLateral": "4",
+    "marginMedial": "4",
+    "marginDeep": "3"
+  },
+  "report": "SPECIMEN:\nSkin, left cheek, excision\n\nMACROSCOPIC DESCRIPTION:\nReceived in formalin is an ellipse of skin measuring 2.4 x 1.5 x 0.4 cm bearing a lesion measuring 1.1 cm. The deep surface is inked. The specimen is serially sliced and all embedded in 4 blocks.\n\nBLOCK KEY:\n(1) Tip A. (2-3) Lesion, cross-sections. (4) Tip B.\n\nMICROSCOPIC EXAMINATION:\nSections show severely sun-damaged skin with epidermal atrophy and marked dermal solar elastosis. A contiguous lentiginous proliferation of hyperchromatic, atypical melanocytes lines the basal layer of the dermo-epidermal junction with focal nest formation and extension along the epithelium of hair follicles. No dermal invasive melanoma component is identified on the examined sections. The findings are those of melanoma in situ, lentigo maligna type. Severe solar elastosis is present and follicular/adnexal epithelial extension is present. Immunohistochemistry shows SOX10/Melan-A: confluent basal proliferation with follicular extension; PRAME: diffuse strong nuclear positivity (4+). Excision is complete and the margins are as follows:\n- Superior: 3 mm\n- Inferior: 5 mm\n- Lateral: 4 mm\n- Medial: 4 mm\n- Deep: 3 mm\n\nDIAGNOSIS:\nSKIN, left cheek, excision - MELANOMA IN SITU, LENTIGO MALIGNA TYPE; completely excised (closest margin 3 mm, superior)",
+  "checks": [
+    {
+      "level": "info",
+      "message": "MPATH-Dx v2.0 context: Class II (moderately atypical / melanoma in situ) — consider re-excision to achieve clear margins (typical guideline clearance: 5 mm for MIS / LM where feasible).",
+      "field": "diagnosis",
+      "part": "A"
+    },
+    {
+      "level": "info",
+      "message": "Closest MIS margin is 3 mm (superior); RCPath/NCCN typically recommend 5 mm clearance for MIS/LM where anatomically feasible.",
+      "field": "marginStatus",
+      "part": "A"
+    }
+  ]
+}

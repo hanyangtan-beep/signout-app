@@ -59,7 +59,10 @@
       },
       {
         "field": "specimenName",
-        "from": "detail"
+        "from": "detail",
+        "fallback": "text",
+        "strip": "\\b(?:mandible|mandibular|maxilla|maxillary|jaw|dental|tooth|odontogenic|radicular|dentigerous|periapical|keratocyst|okc|ameloblastoma|cysts?|enucleation|curettage|marsupialisation|apicectomy|excision|excised|biopsy|specimen)\\b",
+        "lower": true
       }
     ]
   },

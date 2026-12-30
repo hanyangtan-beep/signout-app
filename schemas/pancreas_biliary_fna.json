@@ -182,7 +182,8 @@
     "from": "detail",
     "fallback": "text",
     "lower": true,
-    "strip": "(?:(?<!common\\s)(?<!hepatic\\s)(?<!perihilar\\s)(?<!hilar\\s)(?<!extrahepatic\\s)(?<!intrahepatic\\s)(?<!distal\\s)(?<!proximal\\s)\\bbile\\s+ducts?\\b)|(?:(?<!main\\s)(?<!accessory\\s)\\bpancreatic\\s+ducts?\\b)|(?:\\bpancreatic\\b(?!\\s+ducts?\\b))|\\b(?:pancreas|biliary|ERCP|EUS-?FNA|EUS|FNA|fine\\s+needle\\s+aspiration|fine\\s+needle|aspirate|aspiration|brushing|brushings|brush|fluid|cytology|smear|specimen|percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided|transgastric|transduodenal)\\b|[/]+"
+    "strip": "(?:(?<!common\\s)(?<!hepatic\\s)(?<!perihilar\\s)(?<!hilar\\s)(?<!extrahepatic\\s)(?<!intrahepatic\\s)(?<!distal\\s)(?<!proximal\\s)\\bbile\\s+ducts?\\b)|(?:(?<!main\\s)(?<!accessory\\s)\\bpancreatic\\s+ducts?\\b)|(?:\\bpancreatic\\b(?!\\s+ducts?\\b))|\\b(?:pancreas|biliary|ERCP|EUS-?FNA|EUS|FNA|fine\\s+needle\\s+aspiration|fine\\s+needle|aspirate|aspiration|brushing|brushings|brush|fluid|cytology|smear|specimen|percutaneous|CT[- ]?guided|US[- ]?guided|USG[- ]?guided|ultrasound[- ]?guided|transgastric|transduodenal)\\b|[/]+",
+    "noGuess": true
    }
   ]
  },

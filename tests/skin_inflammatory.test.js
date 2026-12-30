@@ -361,7 +361,7 @@ test('routing: medical skin biopsies open this form; lesions stay on the excisio
   assert.equal(here('Skin, back, shave', 'rash'), 'skin_inflammatory');
   assert.equal(here('Skin, back, punch biopsy', 'known melanoma on pembrolizumab, lichenoid rash'), 'skin_inflammatory', 'a rash word lets a tumour history through');
   assert.equal(here('Skin, back, shave', '?BCC'), 'skin_excision');
-  assert.equal(here('Skin, back, punch biopsy', 'pigmented lesion'), 'skin_excision');
+  assert.equal(here('Skin, back, punch biopsy', 'pigmented lesion'), 'melanocytic_excision');
   assert.equal(here('Skin, back', '?BCC'), 'skin_excision');
   assert.equal(here('Skin, back', 'sebaceous cyst'), 'skin_cyst');
   assert.notEqual(here('Skin, nose, excision, BCC'), 'skin_inflammatory');

@@ -76,7 +76,8 @@
       "epididymal",
       "spermatic",
       "morgagni"
-    ]
+    ],
+    "sideFromText": true
   },
   "macroExtract": {
     "dimensions": {

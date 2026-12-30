@@ -43,7 +43,11 @@
   "fill": [
    {
     "field": "specimenName",
-    "from": "detail"
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:lymph\\s*nodes?|nodes?|\\bln\\b|ebus[- ]?tbna|eus[- ]?fna|tbna|fna|fnac|fine\\s+needle\\s+aspiration|fine\\s+needle|usg[- ]?guided|ultrasound[- ]?guided|aspirat(?:e|ion)|cytology|smear|specimen|masses?|mass|swellings?|enlarged)\\b",
+    "lower": true,
+    "noGuess": true
    }
   ]
  },

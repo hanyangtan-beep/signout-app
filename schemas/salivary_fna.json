@@ -37,7 +37,11 @@
   "fill": [
    {
     "field": "specimenName",
-    "from": "detail"
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:salivary(?:\\s+gland)?|fna|fnac|fine\\s+needle\\s+aspiration|fine\\s+needle|usg[- ]?guided|ultrasound[- ]?guided|us[- ]?guided|aspirat(?:e|ion)|cytology|smear|specimen|masses?|mass|swellings?|nodules?|lesions?|tumou?rs?|lumps?)\\b",
+    "lower": true,
+    "noGuess": true
    }
   ]
  },

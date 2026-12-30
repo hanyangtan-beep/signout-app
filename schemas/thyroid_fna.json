@@ -39,7 +39,12 @@
   "fill": [
    {
     "field": "specimenName",
-    "from": "detail"
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:thyroid(?:\\s+gland)?|fna|fnac|fine\\s+needle\\s+aspiration|fine\\s+needle|usg[- ]?guided|ultrasound[- ]?guided|us[- ]?guided|aspirat(?:e|ion)|cytology|smear|specimen)\\b",
+    "lower": true,
+    "unless": "^(?:nodules?|masses?|mass|lesions?|swellings?|cysts?|goitres?|goiters?)$",
+    "noGuess": true
    }
   ]
  },

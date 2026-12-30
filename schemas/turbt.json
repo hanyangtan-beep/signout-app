@@ -59,7 +59,10 @@
   "fill": [
    {
     "field": "site",
-    "from": "detail"
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:urinary\\s+bladder|bladder|vesical|turbt|transurethral\\s+resection|resection|biops(?:y|ies)|chips?|tumou?rs?|lesions?|masses?|mass|nodules?|papillary|urothelial|carcinoma|specimen)\\b",
+    "lower": true
    }
   ]
  },

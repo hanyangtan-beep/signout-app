@@ -5434,6 +5434,70 @@ await check('manual Micro/Dx edits never leak into a new case across Save & new,
   }
 });
 
+await check('melanocytic_excision: intake routing, WHO 5e dysplastic/MIS & IHC wording, Atlas drawer, and UPGRADE_TO melanoma', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, serviceWorkers: 'block' });
+  const tab = await ctx.newPage();
+  const tabErrors = [];
+  tab.on('pageerror', (e) => tabErrors.push(e.message));
+  tab.on('console', (m) => { if (m.type() === 'error') tabErrors.push(m.text()); });
+
+  try {
+    await tab.goto(`http://localhost:${PORT}/index.html`);
+    await tab.waitForSelector('#report-blocks .block', { timeout: 15000 });
+
+    // 1. Intake routing: "Right back dysplastic naevus, excision" -> melanocytic_excision
+    const specBox = tab.locator('#meta-specimen');
+    await specBox.click();
+    await specBox.fill('');
+    await specBox.type('Right back dysplastic naevus, excision', { delay: 2 });
+    await tab.waitForSelector('#intake-preview table tr', { timeout: 5000 });
+    const accept = (d) => d.accept();
+    tab.on('dialog', accept);
+    await tab.click('#btn-build-parts');
+    await tab.waitForTimeout(400);
+    tab.off('dialog', accept);
+    const routed = await tab.locator('select.part-template').first().inputValue();
+    assert(routed === 'melanocytic_excision', `expected melanocytic_excision route, got ${routed}`);
+    assert((await tab.inputValue('#f-A-specimenName')) === 'right back', `expected specimenName "right back", got "${await tab.inputValue('#f-A-specimenName')}"`);
+
+    // 2. WHO 5e MIS diagnosis + QMH IHC wording
+    const dxSel = tab.locator('#f-A-diagnosis');
+    await dxSel.waitFor({ state: 'visible', timeout: 5000 });
+    await dxSel.selectOption('Melanoma in situ, lentigo maligna type');
+    await tab.locator('#f-A-ihcDone').check();
+    await tab.waitForTimeout(200);
+    const prameChip = tab.locator('.chips[data-field="ihcPrame"] .chip', { hasText: 'Diffuse strong nuclear positivity (4+)' });
+    if (await prameChip.count()) await prameChip.first().click();
+    else await tab.locator('#f-A-ihcPrame').selectOption('Diffuse strong nuclear positivity (4+)');
+    await tab.waitForTimeout(250);
+    const repMis = await tab.locator('#report-blocks').innerText();
+    assert(/MELANOMA IN SITU, LENTIGO MALIGNA TYPE/i.test(repMis), `missing MIS LM dx: ${repMis.slice(0, 300)}`);
+    assert(/PRAME: diffuse strong nuclear positivity/i.test(repMis), `missing PRAME IHC: ${repMis.slice(0, 600)}`);
+
+    // 3. Reference Atlas drawer opens cleanly with open-licence plates
+    await tab.locator('.field[data-field="diagnosis"] .ref-toggle').first().click();
+    await tab.waitForSelector('#ref-drawer[data-active-field="diagnosis"] .ref-panel img', { timeout: 5000 });
+    await tab.waitForFunction(() => [...document.querySelectorAll('#ref-drawer[data-active-field="diagnosis"] .ref-panel img')].some((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 });
+    await tab.keyboard.press('Escape');
+    await tab.waitForSelector('#ref-drawer[hidden]', { state: 'hidden', timeout: 5000 });
+
+    // 4. UPGRADE_TO -> melanoma hand-off
+    const up = tab.locator('button', { hasText: 'Upgrade to Melanoma excision synoptic' }).first();
+    assert(await up.count(), 'Upgrade to Melanoma excision synoptic button missing for MIS LM');
+    await up.click();
+    await tab.waitForTimeout(800);
+    const upgraded = await tab.locator('select.part-template').first().inputValue();
+    assert(upgraded === 'melanoma', `expected melanoma after upgrade, got ${upgraded}`);
+    const repMel = await tab.locator('#report-blocks').innerText();
+    assert(/MELANOMA IN SITU/i.test(repMel) && /PRAME/i.test(repMel), 'upgraded melanoma report missing histType/ihcText');
+
+    assert(tabErrors.length === 0, `page errors: ${tabErrors.join(' | ')}`);
+    return 'melanocytic_excision intake routing, right back site, MIS/PRAME wording, Atlas drawer, and UPGRADE_TO -> melanoma verified';
+  } finally {
+    await ctx.close();
+  }
+});
+
 await check('no console error accumulated across the whole run', async () => {
   const fatal = consoleErrors.filter((t) => !/favicon|gapi|accounts\.google|net::ERR/i.test(t));
   assert(fatal.length === 0, `${fatal.length} console errors:\n` + fatal.slice(0, 5).join('\n'));

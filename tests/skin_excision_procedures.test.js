@@ -268,12 +268,15 @@ test('intake: skin curettings open Skin excision on the specimen line alone, wit
   // Phase 68 (2026-10-11): a bare skin punch opens the inflammatory skin biopsy form, as most skin punches on both
   // exports are medical biopsies (77% and 89%); a punch with a lesion history keeps Skin excision.
   assert.equal(route('Skin, back, punch').templateId, 'skin_inflammatory');
-  for (const history of ['?BCC', 'pigmented lesion']) assert.equal(route('Skin, back, punch', history).templateId, 'skin_excision', history);
+  assert.equal(route('Skin, back, punch', '?BCC').templateId, 'skin_excision');
+  // 2026-12-29: melanocytic_excision owns pigmented lesion / melanocytic naevi.
+  assert.equal(route('Skin, back, punch', 'pigmented lesion').templateId, 'melanocytic_excision');
 });
 
 test('picker: the retired form\'s searches find Skin excision', () => {
   const first = (q) => rankTemplates(manifest, q)[0]?.id;
-  for (const q of ['small benign lesion', 'small lesion', 'shave', 'punch', 'curettings', 'curettage', 'wart', 'irritated seborrhoeic keratosis', 'junctional naevus', 'congenital naevus', 'hypertrophic scar']) {
+  for (const q of ['small benign lesion', 'small lesion', 'shave', 'punch', 'curettings', 'curettage', 'wart', 'irritated seborrhoeic keratosis', 'junctional naevus', 'hypertrophic scar']) {
     assert.equal(first(q), 'skin_excision', q);
   }
+  assert.equal(first('congenital naevus'), 'melanocytic_excision', 'congenital naevus');
 });

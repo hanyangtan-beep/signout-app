@@ -65,7 +65,9 @@
       "eyelid",
       "ear",
       "lip",
-      "nose"
+      "nose",
+      "cheek",
+      "forehead"
     ],
     "procedure": [
       "excision",
@@ -181,7 +183,42 @@
           ]
         ]
       }
-    ]
+    ],
+    "alone": {
+      "unless": "\\b(?:oral|buccal|tongue|gingiv|palate|conjunctiv|cornea|cervix|cervical|vagina|vulva|anal|rectum|rectal|nasal\\s+cavity|sinonasal|laryn|pharyn|breast|prostate|bladder|melanoma|sarcoma|lymphoma|frozen|FS|sebaceous\\s+cyst|seb\\s+cyst|epidermal\\s+cyst|epidermoid\\s+cyst|pilar\\s+cyst|trichilemmal|mucocele|chalazion)\\b",
+      "site": [
+        "BCC",
+        "basal cell carcinoma",
+        "basal cell",
+        "seborrhoeic keratosis",
+        "seborrheic keratosis",
+        "dermatofibroma",
+        "keratoacanthoma",
+        "pyogenic granuloma",
+        "actinic keratosis",
+        "Bowen",
+        "skin tag",
+        "fibroepithelial polyp",
+        "verruca",
+        "wart"
+      ],
+      "procedure": [
+        "BCC",
+        "basal cell carcinoma",
+        "basal cell",
+        "seborrhoeic keratosis",
+        "seborrheic keratosis",
+        "dermatofibroma",
+        "keratoacanthoma",
+        "pyogenic granuloma",
+        "actinic keratosis",
+        "Bowen",
+        "skin tag",
+        "fibroepithelial polyp",
+        "verruca",
+        "wart"
+      ]
+    }
   },
   "macroExtract": {
     "ellipseSize": {

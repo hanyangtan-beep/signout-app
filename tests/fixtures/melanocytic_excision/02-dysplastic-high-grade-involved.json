@@ -1,0 +1,34 @@
+{
+  "templateId": "melanocytic_excision",
+  "values": {
+    "specimenName": "left shoulder",
+    "procedure": "Excision",
+    "ellipseSize": "1.6 x 0.9 x 0.3",
+    "lesionSize": "0.7",
+    "blocks": "2",
+    "diagnosis": "Compound dysplastic naevus, high-grade",
+    "symmetry": "Slightly asymmetrical",
+    "cytologicalAtypia": "Severe / marked",
+    "marginStatus": "Involved / extends to edge",
+    "marginScheme": "Anatomical (superior / inferior / lateral / medial / deep)",
+    "involvedMargins": [
+      "Lateral"
+    ],
+    "marginDeep": "2"
+  },
+  "report": "SPECIMEN:\nSkin, left shoulder, excision\n\nMACROSCOPIC DESCRIPTION:\nReceived in formalin is an ellipse of skin measuring 1.6 x 0.9 x 0.3 cm bearing a lesion measuring 0.7 cm. The deep surface is inked. The specimen is serially sliced and all embedded in 2 blocks.\n\nBLOCK KEY:\n(1-2) Lesion, cross-sections.\n\nMICROSCOPIC EXAMINATION:\nSections show skin containing a compound melanocytic proliferation with broad junctional shouldering, frequent bridging and confluent nests along elongated rete ridges, concentric lamellar fibroplasia and a patchy lymphocytic infiltrate. The junctional melanocytes exhibit marked cytological atypia with enlarged, pleomorphic hyperchromatic nuclei and prominent nucleoli, while the dermal component shows retained maturation. The findings are those of a compound dysplastic naevus, high-grade. On architectural and cytological review, the overall silhouette is slightly asymmetrical and cytological atypia is severe / marked. The lesion extends to the surgical resection margin at the lateral margin.\n- Lateral: involved\n- Deep: 2 mm\n\nDIAGNOSIS:\nSKIN, left shoulder, excision - COMPOUND DYSPLASTIC NAEVUS, HIGH-GRADE; lateral margin involved",
+  "checks": [
+    {
+      "level": "info",
+      "message": "MPATH-Dx v2.0 context: Class II (moderately atypical / melanoma in situ) — consider re-excision to achieve clear margins (typical guideline clearance: 5 mm for MIS / LM where feasible).",
+      "field": "diagnosis",
+      "part": "A"
+    },
+    {
+      "level": "warn",
+      "message": "Compound dysplastic naevus, high-grade involves a surgical margin — complete re-excision is recommended.",
+      "field": "marginStatus",
+      "part": "A"
+    }
+  ]
+}

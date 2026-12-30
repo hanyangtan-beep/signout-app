@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { parseIntake, matchParts } from '../src/intake.js';
-import { isComplexIntake, buildIntakePrompt, vetIntakeParts } from '../src/aiextract.js';
+import { isComplexIntake, buildIntakePrompt, vetIntakeParts, buildExtractPrompt, vetExtractedFields } from '../src/aiextract.js';
 
 const manifest = JSON.parse(readFileSync('./templates/manifest.json', 'utf8')).templates;
+const skinCystSchema = JSON.parse(readFileSync('./schemas/skin_cyst.json', 'utf8'));
 
 const DEBULKING_RAW = 'A) Pelvic peritoneum, (B) POD tumor, (C) Omentum, (D) Transverse colon, (E) Uterus & appendages & pelvic peritoneum, (F) Sigmoid, (G) Proximal resection margin of colon, (H) Right paracolic gutter and (I) Appendix';
 
@@ -62,3 +63,40 @@ test('isComplexIntake bumps 5+ part lists, long macro pastes, and debulking hist
   assert.equal(isComplexIntake({ raw: '(A) Colon', clinical: 'CRC', macro: 'x'.repeat(850), parsedParts: [{}] }), true);
   assert.equal(isComplexIntake({ raw: '(A) Uterus', clinical: 'Interval debulking', parsedParts: [{}] }), true);
 });
+
+test('buildExtractPrompt includes placeholder example and anti-template-title rule for skin_cyst specimenName', () => {
+  const req = buildExtractPrompt({
+    schema: skinCystSchema,
+    part: { label: 'A', values: { specimenName: '' } },
+    specimen: 'Right back seb cyst, excision',
+    clinical: 'Skin'
+  });
+  assert.ok(!req.error);
+  assert.match(req.prompt, /specimenName \| Site \| type: text \| example: right axilla/);
+  assert.match(req.system, /NEVER copy the template title/);
+});
+
+test('vetExtractedFields rejects template-title echoes and laterality drops on specimenName', () => {
+  const blankPart = { label: 'A', values: { specimenName: '' } };
+  const echo = vetExtractedFields({
+    fields: [
+      { id: 'specimenName', value: 'Skin cyst', evidence: 'Skin cyst' },
+      { id: 'specimenName', value: 'SKIN', evidence: 'Skin' }
+    ]
+  }, skinCystSchema, blankPart);
+  assert.equal(echo.applied.length, 0);
+  assert.ok(echo.skipped >= 1);
+
+  const ok = vetExtractedFields({
+    fields: [{ id: 'specimenName', value: 'right back', evidence: 'Right back seb cyst, excision' }]
+  }, skinCystSchema, blankPart);
+  assert.equal(ok.applied.length, 1);
+  assert.equal(ok.applied[0].after, 'right back');
+
+  const droppedLat = vetExtractedFields({
+    fields: [{ id: 'specimenName', value: 'back', evidence: 'Right back' }]
+  }, skinCystSchema, { label: 'A', values: { specimenName: 'right back' } });
+  assert.equal(droppedLat.applied.length, 0);
+  assert.equal(droppedLat.skipped, 1);
+});
+

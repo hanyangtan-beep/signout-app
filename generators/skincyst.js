@@ -50,6 +50,10 @@ export function sizePhrase(raw) {
 export function sitePhrase(v) {
   const site = stripDot(v.specimenName);
   const label = stripDot(v.clinicalLabel);
+  if (site && label) {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (new RegExp(`(?:^|\\s)${escaped}$`, 'i').test(site)) return site;
+  }
   return [site, label].filter(Boolean).join(' ');
 }
 

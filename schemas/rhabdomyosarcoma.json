@@ -95,7 +95,16 @@
    "FS"
   ],
   "bias": 5,
-  "fill": []
+  "fill": [
+   {
+    "field": "site",
+    "from": "detail",
+    "fallback": "text",
+    "strip": "\\b(?:rhabdomyosarcoma|embryonal|alveolar|pleomorphic|spindle\\s+cell|botryoid|wide\\s+local\\s+excision|wide\\s+excision|delayed\\s+primary\\s+excision|excision|resection|exenteration|tumou?rs?|masses?|mass|lesions?|specimen)\\b",
+    "unless": "^(?:soft\\s+tissue)$",
+    "noGuess": true
+   }
+  ]
  },
  "macroExtract": {
   "specimenDims": {
