@@ -105,7 +105,7 @@ test('sessile serrated lesion: distorted crypts named, dysplasia typed', () => {
     new RegExp(`There is a focus of high grade dysplasia of intestinal \\(adenomatous\\) type, ${HGD_DEFAULT_TEXT}\\. There is no evidence of invasive malignancy\\.$`));
   assert.match(micro(run({ ...ssl, dysplasia: 'At least high grade dysplasia', hgdReason: 'Fragmented material' })),
     /architecturally distorted serrated crypts.*There is a focus of high grade dysplasia of intestinal \(adenomatous\) type, showing .*\. Invasion cannot be excluded on this fragmented material\.$/);
-  assert.equal(dx(run({ ...ssl, dysplasia: 'No dysplasia' })), 'SIGMOID, Sigmoid polyp, polypectomy - SESSILE SERRATED LESION / ADENOMA.', 'diagnosis term unchanged');
+  assert.equal(dx(run({ ...ssl, dysplasia: 'No dysplasia' })), 'SIGMOID, polyp, polypectomy - SESSILE SERRATED LESION / ADENOMA.', 'diagnosis term unchanged');
 });
 
 test('traditional serrated adenoma: the four features, trimmed by the ticks', () => {
@@ -121,7 +121,7 @@ test('traditional serrated adenoma: the four features, trimmed by the ticks', ()
   const hgd = micro(run({ ...tsa, dysplasia: 'High grade dysplasia', serratedDysplasia: 'Serrated' }));
   assert.match(hgd, /pencillate nuclei, in keeping with a traditional serrated adenoma\. There is a focus of high grade dysplasia of serrated type, showing cribriform/);
   assert.doesNotMatch(hgd, /adenoma with low grade dysplasia/);
-  assert.equal(dx(run({ ...tsa, dysplasia: 'High grade dysplasia' })), 'SIGMOID, Sigmoid polyp, polypectomy - TRADITIONAL SERRATED ADENOMA with HIGH GRADE DYSPLASIA.');
+  assert.equal(dx(run({ ...tsa, dysplasia: 'High grade dysplasia' })), 'SIGMOID, polyp, polypectomy - TRADITIONAL SERRATED ADENOMA with HIGH GRADE DYSPLASIA.');
 });
 
 test('conventional high grade dysplasia: features named, focal option', () => {
@@ -136,12 +136,12 @@ test('conventional high grade dysplasia: features named, focal option', () => {
   const focal = run({ type: 'tubulovillousAdenoma', dysplasia: 'High grade dysplasia', hgdFocal: true });
   assert.equal(micro(focal),
     `Sections show a polypoid fragment of large intestinal mucosa with tubulovillous architecture and low grade dysplasia. There is focal high grade dysplasia, ${HGD_DEFAULT_TEXT}. There is no evidence of invasive malignancy.`);
-  assert.equal(dx(focal), 'SIGMOID, Sigmoid polyp, polypectomy - TUBULOVILLOUS ADENOMA with focal HIGH GRADE DYSPLASIA.');
+  assert.equal(dx(focal), 'SIGMOID, polyp, polypectomy - TUBULOVILLOUS ADENOMA with focal HIGH GRADE DYSPLASIA.');
   assert.equal(dx(run({ dysplasia: 'High grade dysplasia', hgdFocal: true }, { uppercaseDx: false })),
-    'Sigmoid, Sigmoid polyp, polypectomy - Tubular adenoma with focal high grade dysplasia.');
+    'Sigmoid, polyp, polypectomy - Tubular adenoma with focal high grade dysplasia.');
   // Focal is for conventional adenomas with high grade dysplasia only.
-  assert.equal(dx(run({ dysplasia: 'At least high grade dysplasia', hgdFocal: true })), 'SIGMOID, Sigmoid polyp, polypectomy - TUBULAR ADENOMA with at least HIGH GRADE DYSPLASIA.');
-  assert.equal(dx(run({ type: 'sessileSerrated', dysplasia: 'High grade dysplasia', hgdFocal: true })), 'SIGMOID, Sigmoid polyp, polypectomy - SESSILE SERRATED LESION / ADENOMA with HIGH GRADE DYSPLASIA.');
+  assert.equal(dx(run({ dysplasia: 'At least high grade dysplasia', hgdFocal: true })), 'SIGMOID, polyp, polypectomy - TUBULAR ADENOMA with at least HIGH GRADE DYSPLASIA.');
+  assert.equal(dx(run({ type: 'sessileSerrated', dysplasia: 'High grade dysplasia', hgdFocal: true })), 'SIGMOID, polyp, polypectomy - SESSILE SERRATED LESION / ADENOMA with HIGH GRADE DYSPLASIA.');
   assert.doesNotMatch(micro(run({ dysplasia: 'Low grade dysplasia', hgdFocal: true })), /focal/);
 });
 

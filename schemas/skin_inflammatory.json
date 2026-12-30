@@ -214,6 +214,19 @@
       }
     },
     {
+      "id": "pieceCount",
+      "label": "Pieces",
+      "type": "select",
+      "options": [
+        "Auto",
+        "Single piece",
+        "Multiple pieces"
+      ],
+      "default": "Auto",
+      "group": "Specimen",
+      "help": "Auto-filled from <<<MACRO>>> when pasted; click to override."
+    },
+    {
       "id": "size",
       "label": "Specimen size (cm)",
       "type": "text",
@@ -2256,5 +2269,36 @@
         }
       }
     ]
+  },
+  "macroExtract": {
+    "pieceCount": {
+      "concept": "pieceMultiplicity"
+    },
+    "size": {
+      "concept": "frozenSize",
+      "unit": "cm",
+      "min": 1
+    },
+    "handling": {
+      "concept": "choice",
+      "map": [
+        [
+          "\\bserially\\s+slic\\w*|\\bserially\\s+section\\w*|\\bbread-?loaf\\w*",
+          "Serially sliced"
+        ],
+        [
+          "\\bbisected\\b|\\bhalved\\b",
+          "Bisected"
+        ],
+        [
+          "\\bembedded\\s+whole\\b|\\ball\\s+embedded\\b|\\bsubmitted\\s+(?:in\\s+toto|entirely)\\b",
+          "Embedded whole"
+        ]
+      ]
+    },
+    "blocks": {
+      "concept": "blocks",
+      "unit": "count"
+    }
   }
 }

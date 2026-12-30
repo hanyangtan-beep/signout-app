@@ -34,7 +34,7 @@ test('schema offers the two new grades for every adenomatous type but not hyperp
 
 test('existing grades still print the no-invasion sentence', () => {
   assert.match(micro(run({ dysplasia: 'High grade dysplasia' })), /There is no evidence of invasive malignancy\.$/);
-  assert.equal(dx(run({ dysplasia: 'High grade dysplasia' })), 'SIGMOID, Sigmoid polyp, polypectomy - TUBULOVILLOUS ADENOMA with HIGH GRADE DYSPLASIA.');
+  assert.equal(dx(run({ dysplasia: 'High grade dysplasia' })), 'SIGMOID, polyp, polypectomy - TUBULOVILLOUS ADENOMA with HIGH GRADE DYSPLASIA.');
 });
 
 test('at least HGD drops the no-invasion sentence and states invasion cannot be excluded', () => {
@@ -42,20 +42,20 @@ test('at least HGD drops the no-invasion sentence and states invasion cannot be 
   assert.doesNotMatch(micro(r), /no evidence of invasive malignancy/);
   // 2026-10-05 (user request): the high grade dysplasia now names its features (the three ticked by default).
   assert.match(micro(r), /tubulovillous architecture and high grade dysplasia, showing cribriform and back-to-back glands, loss of polarity with full-thickness nuclear stratification and markedly enlarged nuclei with prominent nucleoli\. Invasion cannot be excluded on this material\.$/);
-  assert.equal(dx(r), 'SIGMOID, Sigmoid polyp, polypectomy - TUBULOVILLOUS ADENOMA with at least HIGH GRADE DYSPLASIA.');
+  assert.equal(dx(r), 'SIGMOID, polyp, polypectomy - TUBULOVILLOUS ADENOMA with at least HIGH GRADE DYSPLASIA.');
   assert.match(r, /COMMENT:\nCorrelation with endoscopic and radiological findings, with further sampling or resection as clinically indicated, is advised\./);
 });
 
 test('at least HGD reason qualifiers', () => {
   assert.match(micro(run({ dysplasia: 'At least high grade dysplasia', hgdReason: 'Fragmented material' })), /on this fragmented material\.$/);
   assert.match(micro(run({ dysplasia: 'At least high grade dysplasia', hgdReason: 'Cautery artefact' })), /owing to cautery artefact\.$/);
-  assert.equal(dx(run({ type: 'sessileSerrated', dysplasia: 'At least high grade dysplasia' })), 'SIGMOID, Sigmoid polyp, polypectomy - SESSILE SERRATED LESION / ADENOMA with at least HIGH GRADE DYSPLASIA.');
+  assert.equal(dx(run({ type: 'sessileSerrated', dysplasia: 'At least high grade dysplasia' })), 'SIGMOID, polyp, polypectomy - SESSILE SERRATED LESION / ADENOMA with at least HIGH GRADE DYSPLASIA.');
   assert.deepEqual(snippets({ dysplasia: 'At least high grade dysplasia' }), ['colonic_at_least_hgd']);
 });
 
 test('malignant polypectomy — roadmap example line', () => {
   const r = run({ ...ca, site: 'Rectum' });
-  assert.equal(dx(r), 'RECTUM, Rectum polyp, polypectomy - TUBULOVILLOUS ADENOMA with INVASIVE ADENOCARCINOMA, well differentiated; submucosal invasion; margin clear (2 mm); no lymphovascular invasion.');
+  assert.equal(dx(r), 'RECTUM, polyp, polypectomy - TUBULOVILLOUS ADENOMA with INVASIVE ADENOCARCINOMA, well differentiated; submucosal invasion; margin clear (2 mm); no lymphovascular invasion.');
   const m = micro(r);
   assert.doesNotMatch(m, /no evidence of invasive malignancy/);
   assert.match(m, /^Sections show a polypoid piece of large intestinal mucosa with tubulovillous architecture and high grade dysplasia, from which arises an invasive well differentiated adenocarcinoma/);
@@ -63,10 +63,10 @@ test('malignant polypectomy — roadmap example line', () => {
   assert.deepEqual(snippets({ ...ca }), ['colonic_malignant_polyp_favourable']);
 });
 
-test('carcinoma biopsy of a mass — specimen becomes "<Site> mass, biopsy"', () => {
+test('carcinoma biopsy of a mass — specimen becomes "mass, biopsy"', () => {
   const r = run({ ...ca, caKind: 'Biopsy of mass', backgroundAdenoma: 'Not identified', differentiation: 'Moderately differentiated', depth: 'At least submucosa (biopsy)', margin: 'Not applicable (biopsy)', budding: 'Not scorable' });
   assert.match(r, /^SPECIMEN:\n\(A\) Sigmoid mass\n/);
-  assert.equal(dx(r), 'SIGMOID, Sigmoid mass, biopsy - INVASIVE ADENOCARCINOMA, moderately differentiated; at least submucosal invasion; no lymphovascular invasion.');
+  assert.equal(dx(r), 'SIGMOID, mass, biopsy - INVASIVE ADENOCARCINOMA, moderately differentiated; at least submucosal invasion; no lymphovascular invasion.');
   assert.match(micro(r), /Sections show fragments of large intestinal mucosa infiltrated by an invasive moderately differentiated adenocarcinoma/);
   assert.match(micro(r), /at least into the submucosa; the deeper extent cannot be assessed on this biopsy\./);
   assert.doesNotMatch(micro(r), /margin/);
@@ -117,17 +117,17 @@ test('MMR line, diagnosis tag and follow-up snippets', () => {
 
 test('sentence-case diagnosis keeps MMR / protein abbreviations upper case', () => {
   const r = run({ ...ca, mmr: 'Loss of MLH1 and PMS2' }, { uppercaseDx: false });
-  assert.equal(dx(r), 'Sigmoid, Sigmoid polyp, polypectomy - Tubulovillous adenoma with invasive adenocarcinoma, well differentiated; submucosal invasion; margin clear (2 mm); no lymphovascular invasion; MMR deficient (loss of MLH1 / PMS2).');
+  assert.equal(dx(r), 'Sigmoid, polyp, polypectomy - Tubulovillous adenoma with invasive adenocarcinoma, well differentiated; submucosal invasion; margin clear (2 mm); no lymphovascular invasion; MMR deficient (loss of MLH1 / PMS2).');
 });
 
 test('hyperplastic polyp ignores a stray carcinoma grade', () => {
   const r = run({ type: 'hyperplasticPolyp', dysplasia: 'Invasive adenocarcinoma' });
-  assert.equal(dx(r), 'SIGMOID, Sigmoid polyp, polypectomy - HYPERPLASTIC POLYP.');
+  assert.equal(dx(r), 'SIGMOID, polyp, polypectomy - HYPERPLASTIC POLYP.');
 });
 
 test('a saved case that predates the carcinoma block still generates (generator defaults)', () => {
   const r = run({ dysplasia: 'Invasive adenocarcinoma' });
-  assert.equal(dx(r), 'SIGMOID, Sigmoid mass, biopsy - INVASIVE ADENOCARCINOMA.');
+  assert.equal(dx(r), 'SIGMOID, mass, biopsy - INVASIVE ADENOCARCINOMA.');
   assert.match(micro(r), /infiltrated by an invasive adenocarcinoma composed of/);
   assert.match(micro(r), /The depth of invasion cannot be assessed on this material\.$/);
   assert.equal(normalisePart(schema, { label: 'A', values: { ...base } }).values.dysplasia, 'Low grade dysplasia');
@@ -148,6 +148,6 @@ test('SNOMED form: capitalised terms, lower-case connector, for every type and g
     }
   }
   assert.ok(lines >= 20, `swept ${lines} lines`);
-  assert.equal(dx(run({ type: 'tubularAdenoma' })), 'SIGMOID, Sigmoid polyp, polypectomy - TUBULAR ADENOMA with LOW GRADE DYSPLASIA.');
-  assert.equal(dx(run({ type: 'tubularAdenoma' }, { uppercaseDx: false })), 'Sigmoid, Sigmoid polyp, polypectomy - Tubular adenoma with low grade dysplasia.', 'sentence-case mode unchanged');
+  assert.equal(dx(run({ type: 'tubularAdenoma' })), 'SIGMOID, polyp, polypectomy - TUBULAR ADENOMA with LOW GRADE DYSPLASIA.');
+  assert.equal(dx(run({ type: 'tubularAdenoma' }, { uppercaseDx: false })), 'Sigmoid, polyp, polypectomy - Tubular adenoma with low grade dysplasia.', 'sentence-case mode unchanged');
 });

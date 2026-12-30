@@ -414,7 +414,14 @@ function ihcSentence(v) {
 export function microscopy(part) {
   const v = part.values;
   if (isPog(v)) return pogMicroscopy(part);
-  const s = [AMOUNT[v.amount] || AMOUNT.Moderate];
+  const singleDefault = v.pieceCount === 'Single piece' && (v.amount || 'Moderate') === 'Moderate';
+  const singlePolyp = singleDefault && v.polyp === 'Present' && !hasCarcinoma(v);
+  const opening = singlePolyp
+    ? 'Sections show a polypoid piece of endometrium.'
+    : singleDefault
+      ? 'Sections show a piece of endometrium.'
+      : (AMOUNT[v.amount] || AMOUNT.Moderate);
+  const s = [opening];
   // One paragraph per part, opened by its letter as on the other biopsy forms (83 of 89 released
   // multi-part endometrial and cervical cases letter each part); the single-part rule drops "(A) ".
   const para = () => `(${part.label}) ${s.join(' ')}`;
@@ -444,7 +451,7 @@ export function microscopy(part) {
     if (PHASE[v.phase]) s.push(PHASE[v.phase]);
     if (isGestational(v) && POC[v.poc]) s.push(POC[v.poc]);
     if (hasPolyp(v)) s.push(v.polyp === 'Present'
-      ? 'Fragments of endometrial polyp with fibrotic stroma and thick-walled vessels are present.'
+      ? (singlePolyp ? 'It shows fibrotic stroma and thick-walled vessels, in keeping with an endometrial polyp.' : 'Fragments of endometrial polyp with fibrotic stroma and thick-walled vessels are present.')
       : 'Several clusters of thick-walled vessels are present in several pieces of endometrium, compatible with an endometrial polyp.');
     if (META[v.metaplasia]) s.push(META[v.metaplasia]);
     if (hasHyperplasia(v)) {

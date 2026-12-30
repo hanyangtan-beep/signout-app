@@ -257,7 +257,8 @@ const PSOGI_MICRO = {
 
 /** `{ body, close }`: the lesion sentences, and the closing negative that follows the immunohistochemistry. */
 export function lesionSentences(v) {
-  const t = tissueOf(v);
+  const baseT = tissueOf(v);
+  const t = v.pieceCount === 'Single piece' ? `a piece of ${baseT}` : v.pieceCount === 'Multiple pieces' ? `pieces of ${baseT}` : baseT;
   switch (dxOf(v)) {
     case NEM: {
       const f = arr(v.nemFindings);

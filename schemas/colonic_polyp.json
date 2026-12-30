@@ -81,6 +81,7 @@
    {
     "field": "customSpecimen",
     "from": "detail",
+    "reorderLeadingNum": true,
     "unless": "^(polyps?|biopsy|biopsies|tissue|fragments?|lesion|mass)$"
    },
    {
@@ -88,6 +89,7 @@
     "from": "text",
     "strip": "\\b(?:caec(?:um|al)|cec(?:um|al)|ascending|hepatic\\s+flexure|transverse|splenic\\s+flexure|descending|sigmoid|rectosigmoid|junction|rect(?:um|al)|colon(?:ic)?|large\\s+(?:bowel|intestine)|ac|tc|dc|hf|sf|polypectomy|biops(?:y|ies)|bx|emr|esd|snare|cold|hot|forceps|endoscopic|specimen|others?)\\b",
     "lower": true,
+    "reorderLeadingNum": true,
     "unless": "^(polyps?|biops(?:y|ies)|tissue|fragments?|lesion|mass)$"
    },
    {
@@ -144,6 +146,21 @@
     "Colon, site not specified"
    ],
    "default": "Sigmoid"
+  },
+  {
+   "id": "grossPattern",
+   "label": "Pieces / gross pattern",
+   "type": "select",
+   "options": [
+    "Auto",
+    "Single small piece",
+    "Multiple small pieces",
+    "Pedunculated polyp",
+    "Larger polyp / intact excision",
+    "Piecemeal / EMR fragments"
+   ],
+   "default": "Auto",
+   "help": "Auto-filled from <<<MACRO>>> when pasted; click to override if tissue fragmented on the slide."
   },
   {
    "id": "type",
@@ -1221,5 +1238,10 @@
    },
    "text": "Molecular testing (RAS / BRAF) will follow on this block as a supplementary report."
   }
- ]
+ ],
+ "macroExtract": {
+  "grossPattern": {
+   "concept": "polypGross"
+  }
+ }
 }

@@ -951,6 +951,15 @@ function applyFill(schema, part, values, history = '') {
       // "RLL") keeps its case.
       if (v && rule.lower) v = v.replace(/^[A-Za-z]+/, (w) => (/[a-z]/.test(w) ? w.toLowerCase() : w));
       if (rule.clock) v = v ? clockSite(v) : clockSite(text, { tokensOnly: true });
+      // `reorderLeadingNum` — "(B) 1 Transverse colon polyp" strips down to "1 polyp", which reads
+      // cleanly as "Transverse colon polyp 1". Singular only so plural "2 polyps" keeps its count.
+      if (v && rule.reorderLeadingNum) {
+        const lm = /^(?:no\.?\s*|#\s*)?(\d{1,2})\s+(polyp|lesion|mass)$/i.exec(v.trim());
+        if (lm) {
+          const site = values.site && values.site !== 'Colon, site not specified' ? values.site : '';
+          v = site ? `${site} ${lm[2].toLowerCase()} ${lm[1]}` : `${lm[2].toLowerCase()} ${lm[1]}`;
+        }
+      }
       // `unless` (regex source) skips a value that is only a generic word ("polyp", "biopsy").
       if (v && !(rule.unless && new RegExp(rule.unless, 'i').test(v.trim()))) values[rule.field] = v;
       else if (rule.noGuess) values[rule.field] = '';

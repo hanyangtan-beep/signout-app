@@ -1327,12 +1327,12 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - absent",
     "1": "1 - mild, focal, few portal areas",
     "2": "2 - mild/moderate, focal, most portal areas",
     "3": "3 - moderate, continuous <50%",
-    "4": "4 - severe, continuous >50%"
+    "4": "4 - severe, continuous >50%",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1434,14 +1434,14 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - absent",
     "1": "1 - focal",
     "2": "2 - zone 3, some areas",
     "3": "3 - zone 3, most areas",
     "4": "4 - zone 3 + occasional P-C bridging",
     "5": "5 - zone 3 + multiple P-C bridging",
-    "6": "6 - panacinar or multiacinar"
+    "6": "6 - panacinar or multiacinar",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1471,12 +1471,12 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - absent",
     "1": "1 - 1 focus or fewer per 10x",
     "2": "2 - 2-4 foci per 10x",
     "3": "3 - 5-10 foci per 10x",
-    "4": "4 - more than 10 foci per 10x"
+    "4": "4 - more than 10 foci per 10x",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1506,12 +1506,12 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none",
     "1": "1 - mild, some or all",
     "2": "2 - moderate, some or all",
     "3": "3 - moderate/marked, all",
-    "4": "4 - marked, all"
+    "4": "4 - marked, all",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1548,11 +1548,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none",
     "1": "1 - mild",
     "2": "2 - moderate",
-    "3": "3 - severe"
+    "3": "3 - severe",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1580,10 +1580,10 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none or mild",
     "1": "1 - moderate",
-    "2": "2 - severe"
+    "2": "2 - severe",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1640,12 +1640,12 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - portal inflammation only",
     "1": "1 - minimal",
     "2": "2 - mild",
     "3": "3 - moderate",
-    "4": "4 - severe"
+    "4": "4 - severe",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1876,11 +1876,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none or portal only",
     "1": "1 - periportal or incomplete septal",
     "2": "2 - bridging",
-    "3": "3 - cirrhosis"
+    "3": "3 - cirrhosis",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -1966,11 +1966,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none",
     "1": "1 - <1/3 of portal tracts",
     "2": "2 - 1/3-2/3",
-    "3": "3 - >2/3"
+    "3": "3 - >2/3",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -2058,11 +2058,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none",
     "1": "1 - one duct with evident chronic cholangitis",
     "2": "2 - more than two ducts",
-    "3": "3 - at least one CNSDC"
+    "3": "3 - at least one CNSDC",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -2091,11 +2091,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none",
     "1": "1 - one tract, 10 cells",
     "2": "2 - more than two tracts, 10 cells",
-    "3": "3 - over half, 20 cells, or bridging"
+    "3": "3 - over half, 20 cells, or bridging",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -2258,11 +2258,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - <5%",
     "1": "1 - 5-33%",
     "2": "2 - >33-66%",
-    "3": "3 - >66%"
+    "3": "3 - >66%",
+    "": "-"
    },
    "reference": {
     "title": "NASH CRN and SAF",
@@ -2347,11 +2347,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - no foci",
     "1": "1 - <2 foci per 200x field",
     "2": "2 - 2-4 foci",
-    "3": "3 - >4 foci"
+    "3": "3 - >4 foci",
+    "": "-"
    },
    "group": "Steatosis",
    "showIf": {
@@ -2371,10 +2371,10 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none",
     "1": "1 - few balloon cells",
-    "2": "2 - many or prominent"
+    "2": "2 - many or prominent",
+    "": "-"
    },
    "group": "Steatosis",
    "showIf": {
@@ -2424,10 +2424,10 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - none",
     "1": "1 - up to 2 foci per 20x field",
-    "2": "2 - more than 2 foci"
+    "2": "2 - more than 2 foci",
+    "": "-"
    },
    "showIf": {
     "all": [
@@ -2577,11 +2577,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - absent",
     "1": "1 - minority of triads",
     "2": "2 - most or all triads",
-    "3": "3 - marked, with spillover"
+    "3": "3 - marked, with spillover",
+    "": "-"
    },
    "reference": {
     "title": "Banff rejection activity index",
@@ -2667,11 +2667,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - absent",
     "1": "1 - minority of ducts",
     "2": "2 - most or all ducts",
-    "3": "3 - degeneration or luminal disruption"
+    "3": "3 - degeneration or luminal disruption",
+    "": "-"
    },
    "group": "Transplant",
    "showIf": {
@@ -2692,11 +2692,11 @@
    ],
    "default": "",
    "optionLabels": {
-    "": "-",
     "0": "0 - absent",
     "1": "1 - some venules",
     "2": "2 - most or all venules",
-    "3": "3 - with perivenular necrosis"
+    "3": "3 - with perivenular necrosis",
+    "": "-"
    },
    "group": "Transplant",
    "showIf": {
@@ -3693,5 +3693,26 @@
     }
    }
   ]
+ },
+ "macroExtract": {
+  "cores": {
+   "concept": "count",
+   "unit": "count",
+   "of": "cores?|needle\\s+cores?|core\\s+biops(?:y|ies)|cylinders?|strips?|pieces?|fragments?"
+  },
+  "coreLength": {
+   "concept": "coreLength",
+   "unit": "mm"
+  },
+  "fragmented": {
+   "concept": "choice",
+   "boolean": true,
+   "map": [
+    [
+     "\\bfragmented\\b|\\bfragmentation\\b|\\bmultiple\\s+(?:small\\s+)?fragments?\\b",
+     "true"
+    ]
+   ]
+  }
  }
 }

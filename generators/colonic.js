@@ -153,10 +153,27 @@ export const SSL_FEATURES = {
   'Herniation through the muscularis mucosae': 'herniation through the muscularis mucosae'
 };
 const SSL_DEFAULT = ['Basal dilatation', 'Serration into the crypt base'];
+const GROSS_PHRASE = {
+  'Single small piece': { polyp: 'a polypoid piece', ssl: null },
+  'Multiple small pieces': { polyp: 'polypoid pieces', ssl: 'pieces' },
+  'Pedunculated polyp': { polyp: 'a pedunculated polyp', ssl: 'a pedunculated polyp' },
+  'Larger polyp / intact excision': { polyp: 'a polypoid lesion', ssl: 'a polypoid lesion' },
+  'Piecemeal / EMR fragments': { polyp: 'multiple polypoid fragments', ssl: 'multiple fragments' }
+};
+function grossPiecePhrase(values, { ssl = false } = {}) {
+  const gp = values?.grossPattern;
+  if (!gp || gp === 'Auto') return null;
+  const entry = GROSS_PHRASE[gp];
+  if (!entry) return null;
+  return ssl ? entry.ssl : entry.polyp;
+}
+
 // The lesion is flat more often than polypoid, so the sentence does not say "polypoid piece".
 function sslSentence(values) {
   const f = listOf(phrases(SSL_FEATURES, ticked(values.sslFeatures, SSL_DEFAULT)));
-  return `Sections show large intestinal mucosa with architecturally distorted serrated crypts${f ? `, which show ${f}` : ''}, in keeping with a sessile serrated lesion / adenoma.`;
+  const gp = grossPiecePhrase(values, { ssl: true });
+  const head = gp ? `${gp} of large intestinal mucosa` : 'large intestinal mucosa';
+  return `Sections show ${head} with architecturally distorted serrated crypts${f ? `, which show ${f}` : ''}, in keeping with a sessile serrated lesion / adenoma.`;
 }
 
 // Traditional serrated adenoma: villiform architecture, slit-like serrations, ectopic crypt foci and
@@ -175,9 +192,10 @@ function tsaSentence(values, grade) {
   const cells = picked.includes(TSA_CELLS) ? 'lined by tall columnar cells with abundant eosinophilic cytoplasm and pencillate nuclei' : '';
   const name = `a traditional serrated adenoma${grade === LGD ? ' with low grade dysplasia' : ''}`;
   const body = [arch ? `with ${arch}` : '', cells].filter(Boolean).join(', ');
+  const piece = grossPiecePhrase(values) || 'a polypoid piece';
   return body
-    ? `Sections show a polypoid piece of large intestinal mucosa ${body}, in keeping with ${name}.`
-    : `Sections show a polypoid piece of large intestinal mucosa with features of ${name}.`;
+    ? `Sections show ${piece} of large intestinal mucosa ${body}, in keeping with ${name}.`
+    : `Sections show ${piece} of large intestinal mucosa with features of ${name}.`;
 }
 
 // Dysplasia in a serrated lesion: intestinal (adenomatous) or serrated. The house grades it low or
@@ -208,8 +226,12 @@ const PERINEURIOMA_IHC = {
 };
 
 function perineuriomaMicro(values) {
+  const gp = values.grossPattern !== 'Single small piece' ? grossPiecePhrase(values, { ssl: true }) : null;
+  const open = gp
+    ? `Sections show ${gp} of large intestinal mucosa with a poorly circumscribed proliferation of bland spindle cells with ovoid nuclei and pale, indistinct cytoplasm within a fine collagenous stroma, filling the lamina propria and separating and entrapping serrated / hyperplastic crypts.`
+    : 'Sections show a poorly circumscribed proliferation of bland spindle cells with ovoid nuclei and pale, indistinct cytoplasm within a fine collagenous stroma, filling the lamina propria and separating and entrapping serrated / hyperplastic crypts.';
   const parts = [
-    'Sections show a poorly circumscribed proliferation of bland spindle cells with ovoid nuclei and pale, indistinct cytoplasm within a fine collagenous stroma, filling the lamina propria and separating and entrapping serrated / hyperplastic crypts.',
+    open,
     PERINEURIOMA_IHC[values.perineuriomaIhc] || '',
     values.perineuriomaGanglion ? 'Scattered ganglion cells are identified within the spindle cell proliferation.' : '',
     'There is no evidence of dysplasia or malignancy.'
@@ -217,10 +239,15 @@ function perineuriomaMicro(values) {
   return parts.filter(Boolean).join(' ');
 }
 
+function applyGrossPiece(sentence, values) {
+  const gp = grossPiecePhrase(values);
+  return gp ? sentence.replace(/^Sections show a polypoid (?:piece|fragment) of/, `Sections show ${gp} of`) : sentence;
+}
+
 function lesionMicro(values, grade) {
   const type = templates[values.type] ? values.type : 'tubularAdenoma';
   const t = templates[type];
-  if (type === 'hyperplasticPolyp') return t.micro[grade];
+  if (type === 'hyperplasticPolyp') return applyGrossPiece(t.micro[grade], values);
   if (type === 'perineurioma') return perineuriomaMicro(values);
   if (type === 'sessileSerrated') {
     if (grade === 'No dysplasia') return `${sslSentence(values)} No cytological dysplasia is identified.`;
@@ -229,11 +256,11 @@ function lesionMicro(values, grade) {
   if (type === 'traditionalSerrated') {
     return grade === LGD ? tsaSentence(values, LGD) : `${tsaSentence(values, HGD)} ${serratedDysplasiaSentence(values, HGD)}`;
   }
-  if (grade === LGD) return t.micro[LGD].replace(NO_INVASION, '');
+  if (grade === LGD) return applyGrossPiece(t.micro[LGD].replace(NO_INVASION, ''), values);
   if (isFocalHgd(values)) {
-    return `${t.micro[LGD].replace(NO_INVASION, '')} There is focal high grade dysplasia${hgdShowing(values)}.`;
+    return applyGrossPiece(`${t.micro[LGD].replace(NO_INVASION, '')} There is focal high grade dysplasia${hgdShowing(values)}.`, values);
   }
-  return `${t.micro[HGD].replace(NO_INVASION, '').replace(/\.$/, '')}${hgdShowing(values)}.`;
+  return applyGrossPiece(`${t.micro[HGD].replace(NO_INVASION, '').replace(/\.$/, '')}${hgdShowing(values)}.`, values);
 }
 
 // ---- At least high grade dysplasia -------------------------------------------------------
@@ -440,13 +467,14 @@ function depthDx(values) {
 function invasiveMicro(values) {
   const diff = DIFF[values.differentiation] ? `${DIFF[values.differentiation]} ` : '';
   const lesion = `an invasive ${diff}${carcinomaTypeMicro(values)}`;
+  const piece = isBiopsyOfMass(values)
+    ? (values.grossPattern === 'Single small piece' ? 'a piece of large intestinal mucosa' : 'fragments of large intestinal mucosa')
+    : `${grossPiecePhrase(values) || 'a polypoid piece'} of large intestinal mucosa`;
   let text;
   if (hasBackgroundAdenoma(values)) {
     const arch = ARCHITECTURE[values.type] || ARCHITECTURE.tubularAdenoma;
-    const piece = isBiopsyOfMass(values) ? 'fragments of large intestinal mucosa' : 'a polypoid piece of large intestinal mucosa';
     text = `Sections show ${piece} with ${arch} and high grade dysplasia, from which arises ${lesion}.`;
   } else {
-    const piece = isBiopsyOfMass(values) ? 'fragments of large intestinal mucosa' : 'a polypoid piece of large intestinal mucosa';
     text = `Sections show ${piece} infiltrated by ${lesion}.`;
   }
   const parts = [
@@ -486,6 +514,24 @@ export function specimenName(part) {
   return `${titleCaseSite(s.site)} polyp`;
 }
 
+const SITE_PREFIX_RE = {
+  Cecum: /^(?:caecum|cecum|caecal|cecal)\s+/i,
+  Rectum: /^(?:rectum|rectal)\s+/i,
+  Sigmoid: /^sigmoid(?:\s+colon)?\s+/i,
+  Rectosigmoid: /^rectosigmoid(?:\s+junction)?\s+/i,
+  [UNSPECIFIED]: /^colon(?:ic)?\s+/i
+};
+
+function dxSpecimen(part) {
+  const s = part.values;
+  const custom = (s.customSpecimen || '').trim();
+  if (!custom) return isInvasive(s) && isBiopsyOfMass(s) ? 'mass' : 'polyp';
+  const re = SITE_PREFIX_RE[s.site]
+    || new RegExp(`^${titleCaseSite(s.site).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i');
+  const stripped = custom.replace(re, '').replace(/^[\s,]+/, '').trim();
+  return stripped || custom;
+}
+
 export function microscopy(part) {
   const s = part.values;
   let text;
@@ -493,7 +539,7 @@ export function microscopy(part) {
   else if (isAtLeastHgd(s)) text = atLeastHgdMicro(s);
   else {
     const { t, grade } = resolve(s);
-    text = t === templates.hyperplasticPolyp ? t.micro[grade] : t === templates.perineurioma ? perineuriomaMicro(s) : `${lesionMicro(s, grade)}${NO_INVASION}`;
+    text = t === templates.hyperplasticPolyp ? applyGrossPiece(t.micro[grade], s) : t === templates.perineurioma ? perineuriomaMicro(s) : `${lesionMicro(s, grade)}${NO_INVASION}`;
   }
   const c = (s.comment || '').trim();
   if (c) text += ` ${c}`;
@@ -514,7 +560,7 @@ export function diagnosis(part, ctx) {
     if (isFocalHgd(s)) dxUpper = dxUpper.replace('with HIGH GRADE DYSPLASIA', 'with focal HIGH GRADE DYSPLASIA');
   }
   const dx = upper ? dxUpper : (isInvasive(s) ? sentenceCaseDx(dxUpper) : sentenceCase(dxUpper));
-  return `(${part.label}) ${siteText}, ${specimenName(part)}, ${noun} - ${dx}.`;
+  return `(${part.label}) ${siteText}, ${dxSpecimen(part)}, ${noun} - ${dx}.`;
 }
 
 /**

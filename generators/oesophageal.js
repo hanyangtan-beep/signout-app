@@ -229,10 +229,11 @@ export function microscopy(part) {
   const col = hasColumnar(v);
   const sentences = [];
 
+  const piecePrefix = v.pieceCount === 'Single piece' ? 'a piece of ' : v.pieceCount === 'Multiple pieces' ? 'pieces of ' : '';
   const columnarDesc = hasIM(v) ? 'showing intestinal metaplasia with goblet cells' : 'of cardiac type without goblet cells';
-  if (v.mucosa === 'Squamous and columnar') sentences.push('Sections show squamous and columnar mucosa.');
-  else if (v.mucosa === 'Columnar') sentences.push(`Sections show columnar mucosa ${columnarDesc}.`);
-  else sentences.push('Sections show squamous mucosa.');
+  if (v.mucosa === 'Squamous and columnar') sentences.push(`Sections show ${piecePrefix}squamous and columnar mucosa.`);
+  else if (v.mucosa === 'Columnar') sentences.push(`Sections show ${piecePrefix}columnar mucosa ${columnarDesc}.`);
+  else sentences.push(`Sections show ${piecePrefix}squamous mucosa.`);
 
   if (sq) {
     const changes = [];
